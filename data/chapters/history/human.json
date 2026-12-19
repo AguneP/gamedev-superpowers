@@ -1,0 +1,310 @@
+[
+ {
+  "slug": "first-video-games",
+  "num": "118",
+  "name": "From Tennis for Two to Spacewar!",
+  "level": "intro",
+  "tagline": "A bouncing dot became a game when visitors could change its flight.",
+  "text": "Tap low on the scope. How far from the dashed arc will the ball land? At Brookhaven, visitors turned a knob and pressed a button to find out. An ==analog computer== represented motion with changing voltages. An ==oscilloscope== traced the court and ball. On a low-gravity court a shot hangs in the air longer. Try that on a digital machine and you have another decision to make. How often should you update the ball? Wait too long between steps and even the landing spot can move.",
+  "sections": [
+   [
+    "Implementation example",
+    "The display had one beam. Brookhaven switched among the signals for the ball, court and net at 36 Hz, fast enough for a visitor to see them together. You can separate drawing from motion in the demo. Turn persistence down until only the newest dots remain. Then change the update rate. Only the second change moves the landing marker. The fine reference also takes discrete steps, so it measures disagreement between simulations."
+   ],
+   [
+    "When to use it",
+    "Compare step sizes when a throw misses its intended target or its landing changes with the display rate."
+   ],
+   [
+    "Why it matters today",
+    "The star in Spacewar! pulls on both ships. A pilot can turn a fall into a slingshot, so a physical rule becomes a tactical choice. A modern ==fixed timestep== keeps that choice consistent when drawing slows down."
+   ],
+   [
+    "Timeline",
+    "1958|Brookhaven visitors play Tennis for Two on an oscilloscope.\n1959|The exhibit adds low and high gravity settings for the Moon and Jupiter.\n1962|At MIT, Spacewar! brings ship controls and a gravity well to the PDP-1."
+   ],
+   [
+    "Common myths",
+    "“Pong was the first video game.” People were already playing on lab equipment. Even the word “first” depends on whether you count a demonstration, a computer program or a commercial product."
+   ]
+  ],
+  "related": [
+   [
+    "spacewar-gravity",
+    "Spacewar! and selective gravity"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ],
+   [
+    "arcade-hardware",
+    "Pong and the hardwired paddle"
+   ]
+  ]
+ },
+ {
+  "slug": "spacewar-gravity",
+  "num": "205",
+  "name": "Spacewar! and selective gravity",
+  "level": "intro",
+  "tagline": "One star, two paths and a machine too busy to bend both.",
+  "text": "Fire a shot past a star. Your ship curves and the shot goes straight. Is that a bug? In Spacewar! on MIT’s PDP-1, pulling the ships into a ==gravity well== already stretched the time available to refresh the picture. The team left torpedoes out of that calculation. A pilot could swing around the star while firing straight through it. The shortcut became something you could plan around.",
+  "sections": [
+   [
+    "Implementation example",
+    "Send the probe high over the star and watch the two trails separate. Turn on the pull for the second object. Before either object hits the star, every simulation step now needs two force calculations. That count measures the extra work in this experiment. The original program had its own arithmetic and display timing."
+   ],
+   [
+    "When to use it",
+    "Spend force calculations on objects whose curved paths affect play, provided players can recognize which paths stay straight."
+   ],
+   [
+    "Why it matters today",
+    "When the extra work made the display flicker, Dan Edwards moved repeated ship-outline interpretation to the start of the game. This kind of ==precomputation== still buys time for the parts that change. Try applying gravity to both objects and compare the work before either hits the star."
+   ],
+   [
+    "Timeline",
+    "1961|Martin Graetz, Steve Russell and Wayne Wiitanen develop the game idea.\n1962|The PDP-1 runs Spacewar! at MIT. Dan Edwards adds the heavy star."
+   ],
+   [
+    "Common myths",
+    "“Everything on the screen obeyed the same physics.” The star affected the ships, while torpedoes could cross it. A consistent exception gives a player something to learn."
+   ]
+  ],
+  "related": [
+   [
+    "first-video-games",
+    "From Tennis for Two to Spacewar!"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "integrators",
+    "Numerical integration"
+   ]
+  ]
+ },
+ {
+  "slug": "arcade-hardware",
+  "num": "119",
+  "name": "Pong and the hardwired paddle",
+  "level": "intro",
+  "tagline": "Hit the same ball with the edge of the paddle and send it somewhere new.",
+  "text": "Move both paddles just before contact. On the upper court the return hardly cares where you stand, as long as you reach the ball. How could an arcade designer let you aim without a processor running a physics program? In Pong, ==discrete logic== read the paddle’s position relative to the ball on a hit. That changed the ball’s vertical speed. A short list of possible returns gave you control, at the cost of a visible jump between neighboring aim zones.",
+  "sections": [
+   [
+    "Implementation example",
+    "Try a single segment on the lower paddle. Every return now leaves horizontally. With three segments the top sends the ball up, the middle sends it straight and the bottom sends it down. The arcade board used the paddle counter to change vertical speed. Our equal angles let you see where each decision changes."
+   ],
+   [
+    "When to use it",
+    "Map contact position to a return angle when players should be able to aim by positioning a paddle."
+   ],
+   [
+    "Why it matters today",
+    "A modern sports game can use a ==response curve== to reward precise contact. Keep the incoming shot fixed while tuning it. If a small movement near an edge changes the result too abruptly, soften the transition."
+   ],
+   [
+    "Timeline",
+    "1972|The Magnavox Odyssey brings games into homes with plastic overlays for the TV screen.\n1972|Allan Alcorn builds Atari’s Pong prototype, with the game rules wired into its board."
+   ],
+   [
+    "Common myths",
+    "“A harder swing sent the ball farther.” The circuit sampled where contact happened. You can change the return by parking the paddle at a different height before impact."
+   ]
+  ],
+  "related": [
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ]
+  ]
+ },
+ {
+  "slug": "hardware-generations",
+  "num": "123",
+  "name": "What fits in a console?",
+  "level": "intro",
+  "tagline": "Pack the same image into several generations of memory.",
+  "text": "Your artist doubles the width and height of a sign. Why did the room suddenly run out of memory? Each row has twice as many pixels and there are twice as many rows. In the demo a 64 × 64 ==RGBA8== image costs 16,384 bytes. The original PlayStation’s main memory could hold 128 such images if you spent every byte on signs. A real scene needs space for code, sound and working data too.",
+  "sections": [
+   [
+    "Implementation example",
+    "For a 64 × 64 sign there are 4,096 pixels. At four bytes per pixel you need 16,384 bytes. Pick 1994 and change the side to 256. Sixteen of the old signs now fit inside one new one. The upper bound drops from 128 signs to eight, before paying for anything else. Each labeled step up the chart multiplies memory by 1,024."
+   ],
+   [
+    "When to use it",
+    "Estimate the largest possible asset count before you decide which images to share or stream."
+   ],
+   [
+    "Why it matters today",
+    "During ==streaming== the old room can still be alive when the next one arrives. Check that overlap in a memory capture. Reuse a sign texture across buildings before buying more detail for each copy."
+   ],
+   [
+    "Timeline",
+    "1977|Atari VCS has 128 bytes of work RAM.\n1983|Famicom ships in Japan with 2 KB of work RAM.\n1990|Super Famicom raises that pool to 128 KB.\n1994|PlayStation ships in Japan with 2 MB of main RAM.\n1996|The base Nintendo 64 exposes 4 MB to the CPU.\n2000|PlayStation 2 has 32 MB of main memory.\n2020|PlayStation 5 ships with 16 GB of GDDR6 system memory."
+   ],
+   [
+    "Common myths",
+    "“A small download must fit.” A compressed file can expand when loaded. The chart counts raw pixels and ignores separate video memory, compression, alignment and additional levels of detail."
+   ]
+  ],
+  "related": [
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "tiles-and-sprites",
+    "NES tiles and the missing ninth sprite"
+   ]
+  ]
+ },
+ {
+  "slug": "tiles-and-sprites",
+  "num": "121",
+  "name": "NES tiles and the missing ninth sprite",
+  "level": "core",
+  "tagline": "An enemy can disappear even when most of the screen is empty.",
+  "text": "Set the sprite count to nine, align the creatures and stop rotation. Drag the outlined one above the crowd. The missing creature returns. The NES picture processing unit (==PPU==) could track 64 sprites, yet picked only the first eight covering a given ==scanline==. Rotating their order spreads the loss over time. That gives you a flickering warning instead of an invisible projectile, but the line still has the same limit.",
+  "sections": [
+   [
+    "When to use it",
+    "Reuse tile patterns for a repeating background. Check per-line occupancy when a target limits overlapping sprites."
+   ],
+   [
+    "Implementation example",
+    "The sprite list lives in object attribute memory (==OAM==). The chip checks each entry’s height against the next line and copies matching records into a 32-byte buffer. Each record needs four bytes. Even a transparent row can occupy one of those eight places. Set Sprites to 9, align them and stop rotation. Move the outlined creature one row at a time and look for the missing rows returning."
+   ],
+   [
+    "Why it matters today",
+    "Point at a cloud. Each outlined copy needs just an index into the same art. A full NES ==nametable== uses 32 × 30 tile numbers, or 960 bytes, plus 64 attribute bytes for palettes. Each shared 8 × 8 pattern costs 16 bytes at two bits per pixel. Modern tilemaps keep that reuse while letting you budget moving objects separately."
+   ],
+   [
+    "Timeline",
+    "1983|Nintendo launches the Famicom in Japan with separate background and sprite data.\n1985|The NES brings that graphics system to North America."
+   ],
+   [
+    "Common myths",
+    "“The ninth sprite always vanishes.” Selection happens on each row. A head can survive above the crowded row while the body disappears."
+   ]
+  ],
+  "related": [
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ]
+  ]
+ },
+ {
+  "slug": "mode-7",
+  "num": "200",
+  "name": "Mode 7 and the road to the horizon",
+  "level": "core",
+  "tagline": "Turn a flat track into a road by changing the scale between rows.",
+  "text": "Switch off the line changes and steer. The whole map swings like a sheet of paper. In ==Mode 7== the Super Nintendo could rotate and scale a background with an ==affine transform==. A single transform keeps parallel lines parallel. For a convincing horizon, distant rows need to cover more ground per pixel than the rows under your car.",
+  "sections": [
+   [
+    "Implementation example",
+    "Take a stripe 20 map units wide on a straight piece of road. Near the car, a pixel might cover half a unit, making the stripe 40 pixels wide. Near the horizon, two units per pixel shrink it to ten pixels. The demo divides camera height by the number of rows below the horizon to get that step. Sampling starts below the horizon to avoid dividing by zero."
+   ],
+   [
+    "When to use it",
+    "Use row transforms for a flat track or floor when the camera stays level across the screen."
+   ],
+   [
+    "Why it matters today",
+    "The machine could load new transform values between lines using ==HDMA==, a timed memory transfer. Today a shader can find the same ground point per pixel. Watch the distant checks shimmer as one pixel spans many checks. A filtered, lower-resolution copy helps there."
+   ],
+   [
+    "Timeline",
+    "1990|The Super Famicom launches in Japan. F-Zero scales a track toward the horizon.\n1991|The Super Nintendo reaches North America."
+   ],
+   [
+    "Common myths",
+    "“Mode 7 was a polygon engine.” The track is a sampled background. You need separate art or another technique for a car, a vertical wall or a bridge above the track."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "fixed-point-math",
+    "Fixed-point math"
+   ],
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ]
+  ]
+ },
+ {
+  "slug": "racing-the-beam",
+  "num": "120",
+  "name": "Racing the Atari 2600 beam",
+  "level": "deep",
+  "tagline": "One extra CPU cycle can cost an entire row of detail.",
+  "text": "Set the work slider to 76, then 77. The rocket loses detail. The Atari VCS had 128 bytes of RAM. Even a monochrome 160 × 192 image needs 3,840 bytes. The machine fed the television as it scanned. A tight display loop called a ==kernel== wrote the graphics chip’s registers while the beam advanced. If the work would overrun a line, you could deliberately repeat rows to buy time.",
+  "sections": [
+   [
+    "When to use it",
+    "Count the cycles to each write when a display driver consumes graphics while your code is still producing them."
+   ],
+   [
+    "Implementation example",
+    "On an NTSC line, the chip counts 68 color clocks while the beam returns and 160 while it draws. The CPU gets one cycle for every three clocks. That leaves (68 + 160) ÷ 3 = 76 cycles for the entire line. A color change due at the left edge has a tighter deadline. After 23 cycles the beam is already one clock into the visible picture. Point at the rocket to see which row and clock you are racing."
+   ],
+   [
+    "Why it matters today",
+    "A whole frame can fit its ==frame budget== and still miss an intermediate deadline. Inspect when a result becomes available relative to its consumer. A modern compositor also needs the right image ready before scan-out."
+   ],
+   [
+    "Timeline",
+    "1977|Atari introduces the Video Computer System.\n1979|The Stella Programmer’s Guide documents synchronization and graphics registers."
+   ],
+   [
+    "Common myths",
+    "“The hardware automatically cuts resolution if the code is slow.” Repeating a row is a scheduling choice. A late register change can instead leave a seam partway across the row."
+   ]
+  ],
+  "related": [
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ],
+   [
+    "mode-7",
+    "Mode 7 and the road to the horizon"
+   ]
+  ]
+ }
+]

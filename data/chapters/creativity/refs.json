@@ -1,0 +1,205 @@
+{
+ "toys-and-goals": [
+  {
+   "first": true,
+   "book": "rulesofplay",
+   "where": "Ch. 7 Defining Games",
+   "why": "A definition of games that shows exactly what a toy lacks: an outcome and the rules that make it uncertain."
+  },
+  {
+   "kind": "article",
+   "title": "The Chemistry Of Game Design",
+   "by": "Daniel Cook",
+   "year": 2007,
+   "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+   "why": "Skill atoms: a toy is an action with feedback; a goal adds the reason to learn it."
+  },
+  {
+   "kind": "paper",
+   "title": "MDA: A Formal Approach to Game Design and Game Research",
+   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+   "year": 2004,
+   "venue": "AAAI Workshop on Challenges in Game AI",
+   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "why": "Shows how the same mechanics produce different dynamics and feelings once goals and limits are added."
+  },
+  {
+   "book": "schell3",
+   "where": "The Lens of the Toy",
+   "why": "Schell's advice to make the core of a game fun to play with before adding goals."
+  }
+ ],
+ "creative-constraints": [
+  {
+   "book": "challenges",
+   "where": "Chapter 2, Atomization & Chapter 3, Constraints",
+   "why": "Concrete constraint exercises used to train game designers out of blank-page paralysis.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review",
+   "by": "Oguz A. Acar, Murat Tarakci, Daan van Knippenberg",
+   "year": 2019,
+   "venue": "Journal of Management 45(1)",
+   "doi": "10.1177/0149206318805832",
+   "where": "Synthesis & inverted-U framework",
+   "why": "Empirical evidence across 145 studies explaining why bounded constraints boost originality."
+  },
+  {
+   "book": "racingbeam",
+   "where": "Chapters 2–4",
+   "why": "Shows how extreme Atari 2600 hardware limits gave birth to foundational game genres."
+  },
+  {
+   "book": "schell3",
+   "where": "Chapter 6, The Designer Creates an Experience (Brainstorming & Constraints)",
+   "why": "Practical lenses for using tight boundaries to sharpen a game's core experience."
+  }
+ ],
+ "rapid-prototyping": [
+  {
+   "book": "gdw4",
+   "where": "Chapters 7 & 8, Prototyping & Digital Prototyping",
+   "why": "Step-by-step workflow for paper and graybox prototypes focused on testing one core question fast.",
+   "first": true
+  },
+  {
+   "book": "designinggames",
+   "where": "Part IV, Process (Iteration & Elegance)",
+   "why": "Tynan Sylvester on testing rough builds early and throwing away prototypes without regret."
+  },
+  {
+   "book": "spelunky",
+   "where": "Chapters 1–3, Prototyping & Core Loop",
+   "why": "Derek Yu's candid account of iterating Spelunky from ugly rough builds to a timeless loop."
+  },
+  {
+   "kind": "paper",
+   "title": "The psychology of sunk cost",
+   "by": "Hal R. Arkes, Catherine Blumer",
+   "year": 1985,
+   "venue": "Organizational Behavior and Human Decision Processes 35(1)",
+   "doi": "10.1016/0749-5978(85)90049-4",
+   "where": "Experiments 1–3",
+   "why": "Explains the cognitive bias that makes polished assets emotionally impossible to discard."
+  }
+ ],
+ "combinatorial-ideation": [
+  {
+   "kind": "paper",
+   "title": "Atypical Combinations and Scientific Impact",
+   "by": "Brian Uzzi, Satyam Mukherjee, Michael Stringer, Ben Jones",
+   "year": 2013,
+   "venue": "Science 342(6157)",
+   "doi": "10.1126/science.1240474",
+   "where": "Results: Conventionality and Novelty",
+   "why": "Empirical proof across 17.9M works that breakthroughs mix strong conventional grounding with one atypical pairing.",
+   "first": true
+  },
+  {
+   "book": "schell3",
+   "where": "Chapter 7, The Game Begins With an Idea",
+   "why": "Structured ideation techniques for generating, remixing and filtering original game concepts."
+  },
+  {
+   "book": "challenges",
+   "where": "Chapters 4–6, Mechanics & Mashups",
+   "why": "Exercises for colliding familiar game genres and inverting core assumptions."
+  },
+  {
+   "book": "theoryoffun",
+   "where": "Chapters 3–5, What Games Are & Pattern Learning",
+   "why": "Explains why players need recognizable patterns before a novel twist feels rewarding rather than confusing."
+  }
+ ],
+ "emergent-play-systems": [
+  {
+   "kind": "talk",
+   "title": "Breaking Conventions with The Legend of Zelda: Breath of the Wild",
+   "by": "Hidemaro Fujibayashi, Satoru Takizawa, Takuhiro Dohta",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend",
+   "where": "Multiplicative gameplay & the Chemistry Engine",
+   "why": "Nintendo's walkthrough of 2D prototyping and how a small table of material/element rules powered emergent play.",
+   "first": true
+  },
+  {
+   "book": "rulesofplay",
+   "where": "Chapter 14, Games as Systems of Emergence",
+   "why": "Foundational analysis of how simple coupled rules generate rich complexity without scripted bloat."
+  },
+  {
+   "book": "spelunky",
+   "where": "Chapter 4, Systems and Emergence",
+   "why": "How interlocking traps, shopkeepers and destructible terrain produce unscripted stories every run."
+  },
+  {
+   "kind": "paper",
+   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+   "by": "Richard M. Ryan, Edward L. Deci",
+   "year": 2000,
+   "venue": "American Psychologist 55(1)",
+   "doi": "10.1037/0003-066x.55.1.68",
+   "where": "Autonomy and competence",
+   "why": "Psychological grounding for why player-invented solutions create deeper motivation than linear triggers."
+  }
+ ],
+ "divergence-and-incubation": [
+  {
+   "kind": "paper",
+   "title": "Give your ideas some legs: The positive effect of walking on creative thinking",
+   "by": "Marily Oppezzo, Daniel L. Schwartz",
+   "year": 2014,
+   "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition 40(4)",
+   "doi": "10.1037/a0036577",
+   "where": "Experiments 1–4",
+   "why": "Controlled evidence that walking measurably boosts divergent idea generation by ~60%.",
+   "first": true
+  },
+  {
+   "book": "schell3",
+   "where": "Chapter 7, Brainstorming Tips (Defer Judgement & Incubate)",
+   "why": "Practical habits for separating wild idea generation from analytical filtering."
+  },
+  {
+   "book": "gdw4",
+   "where": "Chapter 6, Conceptualization",
+   "why": "Structured divergent brainstorming, mind-mapping and selection workflows for game teams."
+  },
+  {
+   "book": "designinggames",
+   "where": "Chapter 14, Motivation and Creative Stamina",
+   "why": "Managing creative energy, avoiding burnout and letting tough design problems simmer."
+  }
+ ],
+ "playtesting-and-kill-your-darlings": [
+  {
+   "book": "gdw4",
+   "where": "Chapter 9, Playtesting",
+   "why": "The definitive guide to recruiting testers, observing silently and turning raw notes into fixes.",
+   "first": true
+  },
+  {
+   "book": "everydaythings",
+   "where": "Chapters 1 & 2, Affordances, Signifiers & Conceptual Models",
+   "why": "Explains why players misread rooms and buttons when the designer's mental model isn't visible in the world."
+  },
+  {
+   "book": "schell3",
+   "where": "Chapter 27, Playtesting (The Lens of Playtesting)",
+   "why": "Why you never defend your game during a test and how to diagnose the root cause behind player feedback."
+  },
+  {
+   "kind": "paper",
+   "title": "The Curse of Knowledge in Economic Settings: An Experimental Analysis",
+   "by": "Colin Camerer, George Loewenstein, Martin Weber",
+   "year": 1989,
+   "venue": "Journal of Political Economy 97(5)",
+   "doi": "10.1086/261651",
+   "where": "Main findings",
+   "why": "Empirical demonstration of why creators cannot accurately simulate a first-time player's confusion."
+  }
+ ]
+}

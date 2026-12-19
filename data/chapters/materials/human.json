@@ -1,0 +1,1178 @@
+[
+ {
+  "slug": "surface-finish",
+  "num": "358",
+  "name": "A moving highlight",
+  "level": "intro",
+  "tagline": "Tell polished metal from matte paint by moving a lamp",
+  "text": "Drag a lamp past two red balls. Both have the same color and the same light. On one, a small bright dot races over the paint. On the other, a broad patch fades in and out.\n\nThat bright reflection is a ==highlight==: the lamp itself, mirrored in the surface. Up close, every surface is covered in tiny bumps. ==Roughness== is how much those bumps scatter the reflection. A polished surface sends the light back in almost one direction, so you see a tight dot. A rough one spreads about the same light over many directions, so you see a wide, dimmer patch.\n\nRaise the roughness of the right ball until its patch swallows the sphere, then lower it until it matches the left one. Then switch it to metal: the highlight takes the paint color instead of white, and the red away from it goes dark. A polished surface can also flash between pixels as the camera moves, so very sharp highlights need careful filtering.",
+  "sections": [
+   [
+    "Implementation example",
+    "Keep the lamp moving and match the two finishes. Then switch the right ball to metal. Look at the color in the highlight and the loss of diffuse paint color away from it."
+   ],
+   [
+    "Why it matters today",
+    "Darkening an entire texture to hide a hot spot changes the shadow side too. Check the finish under a second lamp direction. The SIGGRAPH Physically Based Shading in Theory and Practice course connects Hoffman’s light model to the artist controls in Burley’s Disney material and Karis’s Unreal implementation."
+   ]
+  ],
+  "related": [
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ]
+  ]
+ },
+ {
+  "slug": "decals",
+  "num": "172",
+  "name": "Decals",
+  "level": "intro",
+  "tagline": "stick a texture onto surfaces that already exist: bullet holes, grime, road paint",
+  "text": "A blast leaves a perfect black circle on the wall and a long streak across the floor below. A ==decal== projects a small picture through a box. Everything in the box can catch it. Shrink the box and fade the mark on surfaces that face away. Large overlapping marks also shade the same pixels again and again.",
+  "sections": [
+   [
+    "When to use it",
+    "Use decals for detail that is placed at runtime or reused over many surfaces: bullet holes, blood, scorches, tire tracks, footprints, puddles, grime, painted markings, and for hiding seams between materials or breaking up repeated textures. Choose the type by the receiver: projected box decals (deferred or DBuffer) for arbitrary or moving surfaces; clustered or tiled decals when the renderer is forward; mesh decals for roads, cables and trim on known geometry, because they wrap edges and follow splines. If the detail is static, bake it into the texture or use a trim sheet instead: it costs nothing at runtime. Do not project decals onto skinned characters or transparent surfaces unless the engine says it supports it; mask them out with layers, stencil or a cull mask."
+   ],
+   [
+    "Implementation example",
+    "```\n// Pixel shader of the decal box, before lighting (deferred / DBuffer)\nfloat depth  = SceneDepth.Load(pixel);\nfloat3 wpos  = WorldFromDepth(pixel, depth);\nfloat3 lpos  = mul(worldToDecal, float4(wpos, 1)).xyz;     // the box spans -0.5 .. 0.5\nclip(0.5 - abs(lpos));                                      // outside the box: no decal\nfloat3 N     = WorldNormal(pixel);                          // from the G-buffer or from depth\nfloat cosA   = dot(N, -decalForward);\nfloat angle  = smoothstep(cos(radians(70)), cos(radians(50)), cosA);   // angle fade\nfloat2 uv    = lerp(atlasMin, atlasMax, lpos.xy + 0.5);\nfloat4 d     = DecalAtlas.SampleGrad(uv, gradX, gradY);     // gradients from the plane, not from depth edges\nfloat a      = d.a * opacity * angle * distanceFade;\nalbedo       = lerp(albedo, d.rgb, a);\nN            = normalize(lerp(N, DecalNormalToWorld(d), a));   // or reoriented normal mapping\nroughness    = lerp(roughness, d.roughness, a);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Projecting onto everything inside the box, including characters and props that should not be marked; use layers, a stencil bit or a cull mask. Making the box far deeper than the surface, which hits the wrong geometry behind a wall and also costs overdraw; keep the projection depth short. Stretching on steep or curved surfaces; reject or fade where the surface normal is far from the decal direction (Pope Kim's team did this for side stretching). Blending normal maps by plain averaging, which flattens detail; use a proper method such as reoriented normal mapping, and remember that a G-buffer with highly accurate normal encoding may not allow blending at all. Letting overlapping decals flicker because their order depends on camera distance; set an explicit sort order or sorting offset. Using ddx and ddy of a UV rebuilt from depth, which creates wrong mip lines at depth edges."
+   ]
+  ],
+  "related": [
+   [
+    "z-fighting",
+    "Z-fighting"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "anti-tiling",
+    "Hiding texture tiling"
+   ],
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to put detail onto existing surfaces, oldest first.",
+   "rows": [
+    {
+     "name": "Mesh decals",
+     "when": "classic",
+     "idea": "Extra triangles laid just above the surface (or cut from it), drawn with blending. In Unreal they use a decal material on real meshes.",
+     "cost": "One draw and the pixels of its triangles per decal; extra geometry to build.",
+     "good": "Exact fit, wraps edges and follows splines, works in any renderer and gets full lighting.",
+     "bad": "Z-fighting without an offset, built per surface, awkward on moving or skinned geometry.",
+     "src": {
+      "kind": "docs",
+      "title": "Using Mesh Decals in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Deferred (screen-space) box decals",
+     "when": "2012",
+     "idea": "Rasterize a box, rebuild the position from the depth buffer, reject pixels outside the box and write into the G-buffer before lighting.",
+     "cost": "Box overdraw plus a depth read per covered pixel; light once per pixel no matter how many decals.",
+     "good": "Any receiver geometry, no mesh work, one lighting pass.",
+     "bad": "Needs a deferred renderer or depth and normals; packed G-buffers make normal and specular blending hard; stretches on steep surfaces; skinned characters need masking.",
+     "src": {
+      "kind": "talk",
+      "title": "Screen Space Decals in Warhammer 40,000: Space Marine",
+      "by": "Pope Kim",
+      "year": 2012,
+      "url": "https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854"
+     }
+    },
+    {
+     "name": "DBuffer decals",
+     "when": "2010s",
+     "idea": "Decals render into a small decal buffer before the opaque pass; opaque materials blend it in while shading.",
+     "cost": "A depth prepass, the decal buffer's memory and bandwidth, and box overdraw.",
+     "good": "Works with forward and deferred, affects normals, roughness and occlusion cleanly.",
+     "bad": "Not on OpenGL ES or mobile in some engines; less efficient on tile-based GPUs.",
+     "src": {
+      "kind": "docs",
+      "title": "Decal Renderer Feature reference (URP)",
+      "by": "Unity Technologies",
+      "year": 2026,
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/renderer-feature-decal-reference.html"
+     }
+    },
+    {
+     "name": "Clustered or tiled forward decals",
+     "when": "2016",
+     "idea": "Decals are put in per-cluster lists, kept in an atlas, and each pixel loops over its decals while shading the material.",
+     "cost": "A per-pixel loop in every material shader; id Tech 6 allows up to 256 decals per cluster.",
+     "good": "One pass, no box overdraw, MSAA friendly, works for forward renderers.",
+     "bad": "Branching and register pressure in the material shader; hard limits per cluster.",
+     "src": {
+      "kind": "article",
+      "title": "DOOM (2016) - Graphics Study",
+      "by": "Adrian Courrèges",
+      "year": 2016,
+      "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/"
+     }
+    },
+    {
+     "name": "Virtual texture decals",
+     "when": "2020s",
+     "idea": "Roads, splines and decal-like materials are written once into a cached landscape texture instead of drawn every frame.",
+     "cost": "A page cache in memory and the render cost of each page when it is updated.",
+     "good": "Runtime cost does not depend on decal count; fits landscapes.",
+     "bad": "Limited by texture resolution and by landscape coverage; setup is heavier.",
+     "src": {
+      "kind": "docs",
+      "title": "Runtime Virtual Texturing",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "weathering-masks",
+  "num": "173",
+  "name": "Weathering: wear, dirt, wetness and snow",
+  "level": "intro",
+  "tagline": "drive dirt, edge wear, rain and snow from a few masks instead of repainting every asset",
+  "text": "When rain starts, a barrel gets wet even under its lid. A ==mask== says how much of the effect belongs at each spot. Upward faces catch rain and hollows hold puddles. Smooth the wet patches so they reflect the sky more clearly. Facing up alone misses a roof overhead, so sheltered spots need another check.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for reusable assets in a world whose conditions change (rain, seasons, snow), for modular kits that should not look new and identical, and for props that need an aged look without a unique texture each. Pick the source of each mask: baked curvature and AO for edge wear and grime on static meshes, painted vertex colors for art direction, world-space normal and height for snow, dust and moss, and a height or vertex mask for puddles. If the weather is fixed in your game, bake it into the textures instead (Lagarde's Remember Me used ready-made wet textures because its rain was static: fit the feature to the game). Do not run an expensive runtime mask when a baked texture does the same job, and do not use world-up masks on objects that rotate freely and should look the same from any side."
+   ],
+   [
+    "Implementation example",
+    "```\n// after the base material is evaluated (linear color space)\nfloat n = noise3(worldPos * 2.0);                                   // 0..1, world space so it does not swim\nfloat edge   = smoothstep(0.55, 0.75, curvature + (n - 0.5) * 0.3) * dirt;\nfloat cavity = pow(1.0 - ao, 2.0) * dirt;\nalbedo = lerp(albedo, albedo * 0.35, saturate(cavity));            // grime\nalbedo = lerp(albedo, metalColor, edge);  roughness = lerp(roughness, 0.4, edge);   // worn paint\n// wet, after Lagarde: porous things darken, everything gets glossier\nfloat porosity = smoothstep(0.4, 0.8, roughness) * (1.0 - metallic);\nfloat factor   = lerp(1.0, 0.2, porosity);\nalbedo    *= lerp(1.0, factor, wet);\nroughness *= lerp(1.0, factor, 0.5 * wet);\nfloat pool = saturate((wet * 0.6 - height) * 8.0);                 // low spots fill first\nnormal = normalize(lerp(normal, geomNormal, pool));  roughness = lerp(roughness, 0.02, pool);\n// snow on up-facing, unsheltered surfaces\nfloat snowMask = smoothstep(0.55, 0.85, normalWS.y + (n - 0.5) * 0.2) * snow * (1.0 - sheltered);\nsurface = lerp(surface, snowSurface, snowMask);                    // albedo, roughness, flat normal\n```"
+   ],
+   [
+    "Common mistakes",
+    "Darkening every surface the same amount, metals and smooth materials included; the darkening comes from water soaking into rough porous material, so scale it by porosity, skip metal, and work in linear color (Lagarde criticises games that apply one factor to every surface). Snow from the vertex normal only, which ignores normal-map detail (the CoH2 talk uses the pixel normal) and snows under roofs; add a shelter mask, for example a top-down depth map. Making snow a pure color swap: it also needs its own roughness, a flatter normal and a thinner edge, because real snow melts back from edges first. Estimating curvature from screen-space derivatives for edge wear, which changes with resolution and distance and fails at silhouettes; bake it for static meshes. Reusing baked AO on kit pieces placed in new spots, so grime shows in the wrong seams. Puddles with no reflections, which read as dark paint."
+   ]
+  ],
+  "related": [
+   [
+    "height-blending",
+    "Height-based material blending"
+   ],
+   [
+    "decals",
+    "Decals"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF"
+   ],
+   [
+    "material-lobes",
+    "Material lobes"
+   ]
+  ],
+  "family": {
+   "intro": "Where the mask comes from, from simplest to most dynamic.",
+   "rows": [
+    {
+     "name": "Painted vertex or texture masks",
+     "when": "classic",
+     "idea": "Artists paint wear, dirt or puddle locations into vertex colors or a mask texture and the shader blends dry and weathered parameters.",
+     "cost": "One extra channel; no runtime math beyond a lerp.",
+     "good": "Full art control, cheap, works on any hardware.",
+     "bad": "Hand work for each asset and level; static.",
+     "src": {
+      "kind": "article",
+      "title": "Water drop 2b - Dynamic rain and its effects",
+      "by": "Sébastien Lagarde",
+      "year": 2013,
+      "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/"
+     }
+    },
+    {
+     "name": "Baked curvature and AO generators",
+     "when": "2010s",
+     "idea": "Bake curvature, AO, position and world-space normal maps from the mesh, then build wear and dirt masks from them with a generator or smart material, and bake the result into the texture set or keep the mask.",
+     "cost": "Free at runtime if baked into the textures; one mask texture if kept.",
+     "good": "Accurate edges and cavities, art directable, the standard in tools.",
+     "bad": "Tied to the mesh and its UVs; kit pieces reused in new places get wrong grime; static.",
+     "src": {
+      "kind": "docs",
+      "title": "Metal Edge Wear generator",
+      "by": "Adobe (Substance 3D Painter)",
+      "year": 2026,
+      "url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear"
+     }
+    },
+    {
+     "name": "World-space normal and height masks",
+     "when": "2013",
+     "idea": "Compare the pixel normal with the world up vector for snow, dust and moss, add noise, optionally read a height map for puddles or a top-down depth for shelter.",
+     "cost": "A dot product, a few noise samples and a lerp.",
+     "good": "Works on any mesh with no authoring and can change at runtime.",
+     "bad": "Looks the same everywhere without noise; ignores shelter unless you add it; wrong on freely rotated props.",
+     "src": {
+      "kind": "talk",
+      "title": "Company of Heroes 2 Rendering Tech",
+      "by": "Daniel Barrero",
+      "year": 2013,
+      "url": "https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech"
+     }
+    },
+    {
+     "name": "Distance-field contact masks",
+     "when": "2020s",
+     "idea": "Read the distance to the nearest surface from a global distance field to darken grime where objects meet the ground or each other.",
+     "cost": "One global distance field lookup per pixel; needs the field generated.",
+     "good": "Works for any mesh and any placement, with no baking.",
+     "bad": "Coarse, low resolution; only in engines that provide the distance field.",
+     "src": {
+      "kind": "docs",
+      "title": "Utility Material Expressions (Distance Field nodes)",
+      "by": "Epic Games",
+      "year": 2026,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Accumulated state (rain simulation, RVT)",
+     "when": "2013",
+     "idea": "Keep a wetness or snow amount that rises and falls over time and per area, then apply the dry-to-wet blend with that amount.",
+     "cost": "A global value costs nothing; a per-area texture costs one fetch and an update pass.",
+     "good": "Rain that builds up, puddles that dry slowly, snow that melts.",
+     "bad": "Needs a design for state and storage; spatial resolution is limited.",
+     "src": {
+      "kind": "article",
+      "title": "Water drop 3b - Physically based wet surfaces",
+      "by": "Sébastien Lagarde",
+      "year": 2013,
+      "url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "triplanar-mapping",
+  "num": "169",
+  "name": "Triplanar mapping",
+  "level": "core",
+  "tagline": "texture a surface by projecting along x, y and z, so it needs no UVs",
+  "text": "Grass looks fine on top of a cliff and stretches into green ropes down its side. ==Triplanar mapping== projects a picture from each of three axes and blends according to the surface normal. That can triple the reads for each map. Choose object coordinates for a moving boulder or it will slide through a stationary pattern.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it where there are no usable UVs or where UVs would stretch: steep terrain and cliffs, voxel and marching-cubes meshes, runtime-carved caves, procedural or sculpted rocks, and world-aligned detail such as a dirt or brick texture that runs continuously across separate meshes (Godot's docs show exactly this with world triplanar). Blending by up-normal also gives snow or moss on top surfaces. Do not use it on meshes that have good UVs: it costs three fetches per map, throws away authored detail and baked UV2 lighting, and it swims if you project in world space on a moving object. On a budget, switch to biplanar (two fetches), or use one top projection and one side projection. For a flat floor that only ever faces up, plain planar mapping is one fetch and looks identical."
+   ],
+   [
+    "Implementation example",
+    "```\n// p: world or object position / tileSize; n: normalized vertex normal (not the normal-mapped one)\nvec3 w = pow(abs(n), vec3(sharpness));  w /= (w.x + w.y + w.z);       // blend weights, sum to 1\nvec3 s = vec3(n.x < 0.0 ? -1.0 : 1.0, n.y < 0.0 ? -1.0 : 1.0, n.z < 0.0 ? -1.0 : 1.0);\nvec2 uvX = vec2(p.z * s.x,  p.y);     // faces x\nvec2 uvY = vec2(p.x * s.y,  p.z);     // faces y (up)\nvec2 uvZ = vec2(p.x * -s.z, p.y);     // faces z\nvec3 albedo = texture(albedoMap, uvX).rgb * w.x\n            + texture(albedoMap, uvY).rgb * w.y\n            + texture(albedoMap, uvZ).rgb * w.z;\n// normals: tangent-space sample -> undo the u flip -> whiteout blend with the surface normal\nvec3 tx = unpackNormal(texture(normalMap, uvX)); tx.x *= s.x;\nvec3 ty = unpackNormal(texture(normalMap, uvY)); ty.x *= s.y;\nvec3 tz = unpackNormal(texture(normalMap, uvZ)); tz.x *= -s.z;\ntx = vec3(tx.xy + n.zy, tx.z * n.x);\nty = vec3(ty.xy + n.xz, ty.z * n.y);\ntz = vec3(tz.xy + n.xy, tz.z * n.z);\nvec3 N = normalize(tx.zyx * w.x + ty.xzy * w.y + tz.xyz * w.z);       // swizzle each into world space\n// a flat normal map (0,0,1) returns exactly n: use that as a unit test\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using the sampled tangent-space normal as if it were a world normal: its z axis points along the projection axis, so the result is mostly blue and the lighting is wrong on every face; swizzle each projection into world space. Ignoring the sign of the normal: surfaces that face -x, -y or -z show mirrored text and bumps that light the wrong way unless u and the sampled x are flipped. Tuning sharpness by looking at one face: a soft blend smears the texture into mush over a wide band, a hard one shows a seam, and neither is fixed by more samples; height-weighted blending is what makes rock and dirt transitions look natural. Letting the GPU pick the mip after an axis switch: in biplanar mapping the chosen axes change discontinuously and give one-pixel lines, so take derivatives of the position before the selection and use textureGrad. Projecting in the wrong space: world space makes textures swim on moving props, and object space ignores non-uniform scale unless you divide by it. Forgetting baking: in Unity a custom triplanar shader bakes as black albedo in a lightmap without a meta pass, and the repeat of a single tile across a large wall shows as a grid, so add a per-projection offset and a low-frequency variation."
+   ]
+  ],
+  "related": [
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to texture without UVs, oldest first. Cost counts texture fetches per map.",
+   "rows": [
+    {
+     "name": "Triplanar blend",
+     "when": "2007",
+     "idea": "Project along x, y and z, then blend by abs(normal) with a tightened range such as (w - 0.2) * 7, clamped and normalized.",
+     "cost": "3 fetches per map.",
+     "good": "Simple, no UVs, no stretching on any slope.",
+     "bad": "Three times the fetches, a soft band where projections meet, and tiling shows on big surfaces.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Generating Complex Procedural Terrains Using the GPU",
+      "by": "Ryan Geiss",
+      "year": 2007,
+      "url": "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu"
+     }
+    },
+    {
+     "name": "Triplanar with whiteout normals",
+     "when": "2017",
+     "idea": "Swizzle each projection's tangent normal into world space, add the surface normal's matching components, multiply z, then normalize after blending.",
+     "cost": "3 fetches per map and a few ALU per normal.",
+     "good": "Correct lighting on all faces, and a flat normal map leaves the surface normal unchanged.",
+     "bad": "Still three fetches, and you need to handle signs on back faces and object scale.",
+     "src": {
+      "kind": "code",
+      "title": "Normal Mapping for a Triplanar Shader (companion shaders)",
+      "by": "Ben Golus",
+      "year": 2017,
+      "url": "https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader"
+     }
+    },
+    {
+     "name": "Height-aware blend",
+     "when": "2018",
+     "idea": "Modulate the blend weights with each texture's height, so the higher part of a rock or dirt texture wins the transition.",
+     "cost": "3 fetches per map plus a height read.",
+     "good": "Transitions follow the material (cracks and ridges), not a smooth gradient.",
+     "bad": "Needs height data for every texture and a tuned blend offset; the tutorial says it works best with an offset.",
+     "src": {
+      "kind": "article",
+      "title": "Triplanar Mapping",
+      "by": "Jasper Flick (Catlike Coding)",
+      "year": 2018,
+      "url": "https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/"
+     }
+    },
+    {
+     "name": "Biplanar",
+     "when": "2020",
+     "idea": "Use only the two dominant projections, remap their weights so the blend vanishes at the diagonals, and feed derivatives in explicitly.",
+     "cost": "2 fetches per map plus some selection ALU.",
+     "good": "One third fewer fetches and looks close to triplanar at sharpness 8.",
+     "bad": "Abrupt changes at the (1,1,1) diagonals, and the derivative handling is easy to get wrong.",
+     "src": {
+      "kind": "article",
+      "title": "Biplanar mapping",
+      "by": "Inigo Quilez",
+      "year": 2020,
+      "url": "https://iquilezles.org/articles/biplanar/"
+     }
+    },
+    {
+     "name": "Stochastic single-sample triplanar",
+     "when": "2023",
+     "idea": "Pick one projection per pixel with probability proportional to its weight and take a single sample, relying on temporal accumulation to average the noise.",
+     "cost": "1 fetch per map plus a random number per pixel.",
+     "good": "The cheapest of all, and it stays correct on average.",
+     "bad": "Noisy in a single frame, so it needs TAA or DLSS-style accumulation and a good noise source such as blue noise.",
+     "src": {
+      "kind": "paper",
+      "title": "Stochastic Texture Filtering",
+      "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2305.05810"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "height-blending",
+  "num": "170",
+  "name": "Height-based material blending",
+  "level": "core",
+  "tagline": "let the stones poke through the sand instead of cross-fading",
+  "text": "You paint sand onto a cobbled path and the stones turn transparent. Sand should fill the cracks first. In a ==height blend==, painted coverage and surface height compete at each texel. Keep layers close to the highest score and normalize their weights. A very narrow transition can sparkle as the path recedes.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it wherever two materials meet and one should sit on or between the other: sand and cobbles, soil and gravel, moss on rock, snow in gaps, grass over dirt, and painted vertex-color blends on kit meshes. It needs a usable height map per material, which most PBR scans and Substance materials already have. Do not use it for flat painted or stylized layers with no relief, for far terrain where the border is a few pixels wide (a plain lerp or the cheap base map is enough), or when a material has no real height data. A grayscale copy of the albedo as height gives noisy, ugly borders. In those cases keep a normal lerp and break the border up with noise instead."
+   ],
+   [
+    "Implementation example",
+    "```\n// 4 layers: t.rgb = albedo, t.a = height 0..1; w = splat weights (sum 1)\nvec3 heightBlend4(vec4 t0, vec4 t1, vec4 t2, vec4 t3, vec4 w,\n                  float heightStrength, float window) {\n  vec4 s = vec4(t0.a, t1.a, t2.a, t3.a) * heightStrength + w;  // height + painted weight\n  float m = max(max(s.x, s.y), max(s.z, s.w)) - window;        // top of the visible slab\n  vec4 b = max(s - m, 0.0);                                    // layers below the window drop out\n  b /= (b.x + b.y + b.z + b.w + 1e-4);                         // renormalize\n  return t0.rgb * b.x + t1.rgb * b.y + t2.rgb * b.z + t3.rgb * b.w;\n}\n// Reuse b for normal, roughness and AO. Mishkinis's original is heightStrength = 1, window = 0.2.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting a zero-weight layer win: with heightStrength 1 a layer painted at 0 can still beat a layer painted at 1 when its height is high, so pure areas show ghost patches; scale the height down (0.3 to 0.6) so a full painted weight always wins. Packing the height into the alpha of a texture format that has no alpha (BC1 or DXT1), which silently drops it; use BC7, BC3 or ASTC. Giving every material a different average height so one layer always wins; remap each height map so it spans 0 to 1 around a mid gray. Forgetting to renormalize, which leaves dark seams. Blending the heights before mipmapping and then raising the contrast to fix the distance, which shimmers; mip-averaged heights flatten and the blend falls back to a lerp, which is fine. Using more layers than the area needs: every layer is more samples."
+   ]
+  ],
+  "related": [
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "anti-tiling",
+    "Hiding texture tiling"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to blend terrain and kit layers, cheapest and oldest first. All use per-layer weights from a splat map, vertex colors or an index map.",
+   "rows": [
+    {
+     "name": "Linear splat blend",
+     "when": "2000",
+     "idea": "Multiply each layer by its painted weight and add. Splatting paints high-resolution tiling layers with automatic alpha transitions.",
+     "cost": "One multiply-add per layer.",
+     "good": "Trivial, order independent, supported everywhere.",
+     "bad": "Every border is a smooth cross-fade; stones look evenly dusted.",
+     "src": {
+      "kind": "article",
+      "title": "Terrain Texture Compositing by Blending in the Frame-Buffer",
+      "by": "Charles Bloom",
+      "year": 2000,
+      "url": "https://www.cbloom.com/3d/techdocs/splatting.txt"
+     }
+    },
+    {
+     "name": "Height blend with a window",
+     "when": "2013",
+     "idea": "Add each layer's height to its weight, keep layers within a small window of the top one, renormalize.",
+     "cost": "A few extra math ops per layer; no extra texture sample if the height is in the albedo alpha. Unity could not measure a difference from a lerp.",
+     "good": "Natural borders where relief decides the edge; same painted data.",
+     "bad": "Needs good height maps; a window that is too small gives noisy borders; zero-weight layers can leak if the height is not scaled down.",
+     "src": {
+      "kind": "article",
+      "title": "Advanced Terrain Texture Splatting",
+      "by": "Andrey Mishkinis",
+      "year": 2013,
+      "url": "https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting"
+     }
+    },
+    {
+     "name": "Index map with height blending",
+     "when": "2020s",
+     "idea": "Store two texture IDs and a blend value per grid point, interpolate the four neighbors in the shader, and apply height blending to the result.",
+     "cost": "5 to 20 lookups per pixel depending on distance; far fewer bytes than a splat map (32 layers in 36 MB on a 4k terrain, against 512 MB for splat maps).",
+     "good": "Dozens of layers cheaply, and a smaller memory footprint.",
+     "bad": "Only two textures per vertex (more come from interpolating four neighbors); harder to paint with Photoshop-style tools; custom shader.",
+     "src": {
+      "kind": "docs",
+      "title": "Shader Design (Terrain3D)",
+      "by": "Terrain3D contributors",
+      "year": 2026,
+      "url": "https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "anti-tiling",
+  "num": "171",
+  "name": "Hiding texture tiling",
+  "level": "core",
+  "tagline": "make a small repeating texture look like it never repeats",
+  "text": "Look across the desert and the same dark stone appears every six steps. ==Stochastic tiling== picks different offsets for neighboring cells and blends across their edges. Those extra reads hide the grid, but averaging unrelated patches washes out contrast. A distant view reveals both faults better than a close crop.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it on big surfaces seen from far away or at a grazing angle: terrain, roads, floors, big walls, rock faces. Pick the cheapest fix that works, in this order: a larger texture or a lower tile rate, a macro variation overlay plus a detail texture, layers painted at different tile rates with props and decals on top, a 2-sample offset or rotation blend, then hex or histogram-preserving sampling. Do not use hex or stochastic sampling on structured textures such as bricks, planks, floor tiles, wood grain or text: it breaks straight lines into broken crazy paving. Use unique textures, trim sheets or decals there. On mobile, skip the multi-sample techniques and rely on macro variation and decals."
+   ],
+   [
+    "Implementation example",
+    "```\n// Cheap, 2 fetches (after Inigo Quilez, \"technique 3\"). Derivatives come from the ORIGINAL uv.\nvec4 sampleNoTile(sampler2D tex, sampler2D variation, vec2 uv) {\n  vec2 dx = dFdx(uv), dy = dFdy(uv);\n  float k = texture(variation, uv * 0.005).x * 8.0;     // low-frequency noise 0..8\n  float i = floor(k), f = fract(k);\n  vec2 offA = sin(vec2(3.0, 7.0) * (i + 0.0));          // any hash works\n  vec2 offB = sin(vec2(3.0, 7.0) * (i + 1.0));\n  vec4 a = textureGrad(tex, uv + offA, dx, dy);\n  vec4 b = textureGrad(tex, uv + offB, dx, dy);\n  return mix(a, b, smoothstep(0.2, 0.8, f));\n}\n// Hex tiling, 3 fetches (Mikkelsen 2022): c_i = textureGrad(tex, rotate(uv, r_i) * s_i + o_i, dx, dy)\n// with random r_i, s_i, o_i per hex cell, weights w_i from the hex grid raised to a contrast power, then\n// color = mean + sum(w_i * (c_i - mean)) / sqrt(sum(w_i * w_i));   // variance-preserving; see the paper\n```"
+   ],
+   [
+    "Common mistakes",
+    "Sampling the shifted copies with automatic derivatives: the random offsets break the uv continuity, the GPU picks the wrong mip level at tile borders and you get thin bright lines; use textureGrad with derivatives of the original uv. Cross-fading random patches linearly, which ghosts and loses contrast at every border. Rotating a normal map without rotating the normals back, so lighting tilts per tile; Mikkelsen also notes the average normal of the map must sit close to straight up, or the tilt shows. Using different random offsets for albedo, normal and roughness so the layers disagree. Hashing large world coordinates in 32-bit floats, which loses precision far from the origin (Mikkelsen provides a variant for this) and aliases at distance. Hex tiling a brick wall."
+   ]
+  ],
+  "related": [
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "uv-mapping",
+    "UV mapping"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "height-blending",
+    "Height-based material blending"
+   ],
+   [
+    "triplanar-mapping",
+    "Triplanar mapping"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "decals",
+    "Decals"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to hide tiling, cheapest and oldest first. Fetch counts are per texture map and per layer.",
+   "rows": [
+    {
+     "name": "Macro variation and detail textures",
+     "when": "classic",
+     "idea": "Multiply a low-contrast large-scale texture or noise into the base color, and add a high-frequency detail texture up close.",
+     "cost": "1 extra fetch for the macro layer and 1 for the detail layer.",
+     "good": "Cheap, art-directable, works in every engine.",
+     "bad": "Hides large-scale repetition but not a distinctive feature repeating on the base texture.",
+     "src": {
+      "kind": "docs",
+      "title": "Terrain Shaders sample: Problems and Solutions",
+      "by": "Unity Technologies",
+      "year": 2026,
+      "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Solutions.html"
+     }
+    },
+    {
+     "name": "Texture bombing",
+     "when": "2004",
+     "idea": "Divide uv space into cells and place a small image at a random spot in each cell, compositing neighbors.",
+     "cost": "4 to 9 cell lookups per pixel.",
+     "good": "Scatter of discrete features (flowers, stains, pebbles) with no visible grid.",
+     "bad": "Needs images with transparent edges; not for continuous textures.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Chapter 20. Texture Bombing",
+      "by": "R. Steven Glanville",
+      "year": 2004,
+      "url": "https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-20-texture-bombing"
+     }
+    },
+    {
+     "name": "Random tile offset and blend variants",
+     "when": "2015",
+     "idea": "Quilez's three recipes: a random offset or mirror per tile blended across borders, nine voronoi-weighted copies, or two offset copies mixed by low-frequency noise.",
+     "cost": "4, 9 or 2 fetches.",
+     "good": "Short code, no preprocessing, works on any tiling texture.",
+     "bad": "Linear blends soften contrast; derivative handling needs care.",
+     "src": {
+      "kind": "article",
+      "title": "Texture repetition",
+      "by": "Inigo Quilez",
+      "year": 2015,
+      "url": "https://iquilezles.org/articles/texturerepetition/"
+     }
+    },
+    {
+     "name": "Histogram-preserving by-example noise",
+     "when": "2018",
+     "idea": "Blend 3 random patches per triangle of a grid after converting the texture to Gaussian values, then convert back, so contrast and color distribution are preserved.",
+     "cost": "3 fetches of the texture plus lookups of the precomputed transform textures.",
+     "good": "Best fidelity for stochastic textures (moss, sand, bark), about 20 times faster than earlier methods.",
+     "bad": "Needs a precomputation step and engine integration; the original solver is slow.",
+     "src": {
+      "kind": "paper",
+      "title": "High-Performance By-Example Noise using a Histogram-Preserving Blending Operator",
+      "by": "Eric Heitz and Fabrice Neyret",
+      "year": 2018,
+      "url": "https://eheitzresearch.wordpress.com/722-2/"
+     }
+    },
+    {
+     "name": "Practical stochastic textures",
+     "when": "2019",
+     "idea": "Replaces the 3D transform by three 1D transforms, adds a prefiltered lookup table for mip levels and supports compressed formats.",
+     "cost": "Same sampling as above, much cheaper precomputation.",
+     "good": "Practical for production; shipped as a Unity Shader Graph node prototype.",
+     "bad": "Still needs the precomputed transform textures and a custom node.",
+     "src": {
+      "kind": "article",
+      "title": "Procedural Stochastic Textures by Tiling and Blending",
+      "by": "Thomas Deliot and Eric Heitz",
+      "year": 2019,
+      "url": "https://eheitzresearch.wordpress.com/738-2/"
+     }
+    },
+    {
+     "name": "Histogram-preserving blending for randomized tiling",
+     "when": "2019",
+     "idea": "Brent Burley's formulation per color channel with exponentiated blend weights that reduce ghosting and avoid lengthy precomputation.",
+     "cost": "Random tiling with a few fetches plus per-channel math.",
+     "good": "Preserves contrast and structured detail better than a linear blend.",
+     "bad": "More math per pixel than a simple blend.",
+     "src": {
+      "kind": "paper",
+      "title": "On Histogram-Preserving Blending for Randomized Texture Tiling",
+      "by": "Brent Burley",
+      "year": 2019,
+      "url": "https://www.jcgt.org/published/0008/04/02/paper.pdf"
+     }
+    },
+    {
+     "name": "Practical hex tiling",
+     "when": "2022",
+     "idea": "Three hex tiles per pixel with random offset and rotation, blended with a variance-preserving weight that works on the original texture.",
+     "cost": "3 fetches per map. In Unity's sample the hex terrain shader costs 3 to 4 times its basic shader.",
+     "good": "No precomputation; random rotation is especially good for normal maps.",
+     "bad": "Crazy-paving look on regular patterns; some color quality trade-off compared with the histogram method.",
+     "src": {
+      "kind": "paper",
+      "title": "Practical Real-Time Hex-Tiling",
+      "by": "Morten S. Mikkelsen",
+      "year": 2022,
+      "url": "https://www.jcgt.org/published/0011/03/05/paper.pdf"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "subsurface-scattering",
+  "num": "168",
+  "name": "Subsurface scattering and translucency",
+  "level": "core",
+  "tagline": "light that goes in here and comes out over there",
+  "text": "Hold a torch behind an ear and the thin rim glows red. Light enters skin at one spot and leaves nearby. ==Subsurface scattering== spreads diffuse light over a distance that depends on color and scale. A screen blur can approximate that spread, but thin backlit ears also need ==transmission==. Blur the oily reflection too and the face looks like wax.",
+  "sections": [
+   [
+    "When to use it",
+    "Use real subsurface for skin on characters seen close up, and for wax, marble, jade, candles, milk and fruit. Match the technique to the distance: wrap lighting or fast translucency is enough for leaves, grass, background characters and ears; screen-space SSS is for faces that fill part of the screen. Skip the blur when its radius falls under about a pixel, as Unity's HDRP does (no filtering for sub-pixel kernels, 21 samples for medium ones, 55 otherwise). Do not turn it on scene-wide, on transparent surfaces (the blur works on the opaque diffuse buffer), or on stylized characters, where a colored shadow ramp is cheaper and easier to art-direct. If a material only needs to look soft, wrap lighting costs nothing and often reads well enough."
+   ],
+   [
+    "Implementation example",
+    "```\n// one of the two separable passes; run along x, then along y, on the DIFFUSE buffer only\nvec3 sssBlur(vec2 uv, vec2 dir, float depth, vec3 scatterCm) {\n  float radiusPx = SSS_SCALE * max3(scatterCm) / depth;       // kernel shrinks with distance\n  vec3 sum = texture(diffuse, uv).rgb * centerW, wsum = centerW;\n  for (int i = 0; i < N; i++) {                               // N = 7..11, taps baked from the profile\n    vec2 o = uv + dir * kernelOffset[i] * radiusPx * texelSize;\n    float k = saturate(1.0 - abs(linearDepth(o) - depth) * DEPTH_FALLOFF / depth);\n    vec3 w = kernelWeight[i].rgb * k;                         // per-channel weight, 0 across an edge\n    sum += texture(diffuse, o).rgb * w; wsum += w;\n  }\n  return sum / wsum;                                          // renormalize: blur must not change energy\n}\n// final = blurredDiffuse + specular + transmission\n// thin-part transmission, after the Frostbite 2 talk (L, V point away from the surface)\nvec3 H = normalize(L + N * 0.2);                               // distortion\nfloat t = pow(saturate(dot(V, -H)), 4.0) * 1.0;                // power, scale\nvec3 trans = albedo * lightColor * atten * (t + ambient) * thinness;   // thinness: 1 where thin\n```"
+   ],
+   [
+    "Common mistakes",
+    "Blurring the specular lighting as well, so skin goes matte and waxy; blur diffuse only and add specular back sharp. Ignoring depth in the filter, which makes halos: a bright wall or the neck bleeds into an ear or a jaw, so weights must drop where linear depth jumps. Measuring the kernel in pixels instead of world units, so the glow changes with zoom; keep scatter distance in centimeters or meters and scale by depth. Too much scattering: skin needs millimeters, mostly in red, and an even radius for all channels looks like wax or jade; reserve big distances for wax, jade and marble. Applying the whole albedo before the blur, which smears freckles and pores; apply it after the blur, or split it as Unity's Pre- and Post-Scatter mode does. Authoring the thickness map backwards: Frostbite's map is white where light passes easily, Unity's Thickness Map is a real thickness, and swapping the convention gives black ears and glowing torsos."
+   ]
+  ],
+  "related": [
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "eye-shading",
+    "Cornea, iris and catchlights"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to fake subsurface scattering, oldest first. Several of them stack: wrap lighting or a profile blur for reflectance, a thickness trick for transmission.",
+   "rows": [
+    {
+     "name": "Wrap lighting",
+     "when": "2004",
+     "idea": "Let diffuse continue past the terminator: max(0, (N.L + w) / (1 + w)), optionally with a red shift in a lookup.",
+     "cost": "One extra add and divide, no extra pass.",
+     "good": "Free, and it softens lighting well enough for foliage and background characters.",
+     "bad": "No real blur and no transmission; the look is the same at every distance.",
+     "src": {
+      "kind": "article",
+      "title": "Real-Time Approximations to Subsurface Scattering",
+      "by": "Simon Green",
+      "year": 2004,
+      "url": "https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-16-real-time-approximations-subsurface-scattering"
+     }
+    },
+    {
+     "name": "Texture-space diffusion",
+     "when": "2007",
+     "idea": "Unwrap the model into texture space, blur the lighting there with a sum of six Gaussians, and read it back when shading.",
+     "cost": "Several full-resolution blur passes per character plus extra render targets.",
+     "good": "Reference-level skin for hero characters, and a shadow-map transmittance step.",
+     "bad": "Needs clean unique UVs and a stretch correction; cost scales with character count, not screen size.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Advanced Techniques for Realistic Real-Time Skin Rendering",
+      "by": "Eugene d'Eon, David Luebke",
+      "year": 2007,
+      "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin"
+     }
+    },
+    {
+     "name": "Pre-integrated skin",
+     "when": "2011",
+     "idea": "Pre-blur the diffuse response into a lookup indexed by N.L and curvature, and use per-channel bent normals for small bumps.",
+     "cost": "One 2D lookup and a curvature estimate from derivatives.",
+     "good": "No extra pass or buffer, so it suits forward renderers, mobile and VR.",
+     "bad": "Blurs only along lighting gradients, not across texture detail, and curvature estimates can be noisy.",
+     "src": {
+      "kind": "talk",
+      "title": "Pre-Integrated Skin Shading",
+      "by": "Eric Penner",
+      "year": 2011,
+      "url": "https://www.slideshare.net/slideshow/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course/13966747"
+     }
+    },
+    {
+     "name": "Fast translucency",
+     "when": "2011",
+     "idea": "Light the back of a thin object using a baked local-thickness map and a view-versus-bent-light-vector term.",
+     "cost": "About 13 ALU per light and one thickness fetch.",
+     "good": "Cheap enough to use everywhere; great for leaves, ears and wax.",
+     "bad": "Handles transmission only, and the thickness map is baked per mesh rather than computed.",
+     "src": {
+      "kind": "talk",
+      "title": "Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look",
+      "by": "Colin Barre-Brisebois, Marc Bouchard",
+      "year": 2011,
+      "url": "https://colinbarrebrisebois.com/2011/03/07/gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurface-scattering-look/"
+     }
+    },
+    {
+     "name": "Separable screen-space SSS",
+     "when": "2015",
+     "idea": "Approximate the 2D scattering profile with one separable kernel: two 1D blurs of the diffuse lighting in the image.",
+     "cost": "Two passes, about seven samples per pixel, under 0.5 ms per the paper.",
+     "good": "Fits into a deferred or forward+ pipeline as a post-process with one kernel for all pixels.",
+     "bad": "Screen space: no transmission by itself, and halos at depth edges without depth-aware weights.",
+     "src": {
+      "kind": "paper",
+      "title": "Separable Subsurface Scattering",
+      "by": "Jorge Jimenez et al.",
+      "year": 2015,
+      "url": "http://www.iryoku.com/separable-sss/"
+     }
+    },
+    {
+     "name": "Burley normalized diffusion (screen space)",
+     "when": "2018",
+     "idea": "Use the one-parameter normalized diffusion profile with an importance-sampled, per-pixel-rotated kernel and bilateral weights.",
+     "cost": "21 or 55 samples by screen footprint, in a compute shader (21 on PS4).",
+     "good": "One scatter distance per channel, keeps base color as the albedo, and covers thin and thick transmission.",
+     "bad": "More samples than the separable kernel, and the per-pixel rotation noise wants TAA (Unreal's docs say Burley requires it).",
+     "src": {
+      "kind": "talk",
+      "title": "Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time",
+      "by": "Evgenii Golubev",
+      "year": 2018,
+      "url": "http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "microfacet-brdf",
+  "num": "166",
+  "name": "Microfacet BRDF: GGX, Fresnel and energy",
+  "level": "deep",
+  "tagline": "the specular model inside every PBR shader, and the two fixes real engines add to it",
+  "text": "Roughen a white mirror inside a uniformly white room. If it turns gray, light has gone missing. A ==microfacet BRDF== describes tiny tilted mirrors. GGX distributes their slopes, Smith visibility accounts for obstruction and Fresnel sets the reflected fraction. A single bounce loses paths that hit another facet. Kulla and Conty use directional reflectance to estimate that ==multiple scattering== term, trading table reads for a closer energy balance.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for every opaque lit surface in a physically based pipeline: it is the specular half of what PBR maps feed. GGX for D, Smith for G and Schlick for F is the safe default; Unreal Engine 4 and Filament both ship it and differ mainly in the visibility term. Add the energy-compensation lobe when rough metals look darker than polished ones in a white furnace test, and add specular anti-aliasing when glossy, normal-mapped or curved surfaces sparkle and TAA is not enough. Do not use it for cloth, hair, skin, glass or thin films, which need other lobes (see the lobes lesson). Skip it for stylized or unlit looks, where a ramp or a drawn highlight is the better tool, and skip the compensation on non-metals: with F0 = 0.04 it adds at most about 6 percent, hidden under diffuse."
+   ],
+   [
+    "Implementation example",
+    "```\nfloat D_GGX(float NoH, float a) {            // a = alpha = perceptualRoughness^2\n  float a2 = a * a, d = NoH * NoH * (a2 - 1.0) + 1.0;\n  return a2 / (PI * d * d);\n}\nfloat V_SmithGGXCorrelated(float NoV, float NoL, float a) {   // V = G / (4 NoV NoL)\n  float a2 = a * a;\n  float gv = NoL * sqrt(NoV * NoV * (1.0 - a2) + a2);\n  float gl = NoV * sqrt(NoL * NoL * (1.0 - a2) + a2);\n  return 0.5 / max(gv + gl, 1e-6);\n}\nvec3 F_Schlick(vec3 f0, float VoH) { return f0 + (1.0 - f0) * pow(1.0 - VoH, 5.0); }\nfloat specularAA(float a, vec3 hTS) {         // hTS: half vector in tangent space\n  vec2 b = fwidth(hTS.xy / max(abs(hTS.z), 1e-4));\n  float k = min(2.0 * 0.15915494 * max(b.x * b.x, b.y * b.y), 0.18);\n  return sqrt(saturate(a * a + k));           // filtered alpha\n}\nvec3 f0 = mix(vec3(0.16 * reflectance * reflectance), baseColor, metallic);\nvec3 diffuseColor = baseColor * (1.0 - metallic);\nfloat a = specularAA(sq(max(perceptualRoughness, 0.045)), hTS);\nvec3 Fr = D_GGX(NoH, a) * V_SmithGGXCorrelated(NoV, NoL, a) * F_Schlick(f0, VoH);\nfloat E = texture(dfgLut, vec2(NoV, perceptualRoughness)).y;   // albedo with F = 1\nFr *= 1.0 + f0 * (1.0 / max(E, 1e-5) - 1.0);             // multi-scatter compensation\nvec3 F = F_Schlick(f0, VoH);\ncolor = ((1.0 - F) * diffuseColor / PI + Fr) * lightColor * NoL;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Squaring roughness twice, or not at all: the slider then does nothing below 0.3 and everything above it, or the reverse. Alpha is roughness squared, once, in one place. Treating metals like dielectrics: an F0 of 0.04 plus a full diffuse term turns steel into gray plastic, while a metal takes its F0 from base color and has no diffuse. Letting roughness reach zero on punctual lights, so D collapses to one hot pixel or overflows in half precision; clamp perceptual roughness to 0.045 in fp32 or 0.089 in fp16. Using Burley's remap of roughness inside G on image-based lighting; Karis states that remap is for analytic lights only and that applying it to IBL makes glancing angles much too dark. Never running a white furnace test, so the energy loss ships unseen and artists compensate by raising base color on rough metals, which then breaks under any other light. Over-filtering for specular AA: half-vector derivatives are large at grazing angles even on a flat floor, so an unclamped kernel blurs the whole ground; keep the 0.18 clamp and judge on flat ground, not only on bumpy rock."
+   ],
+   [
+    "Why it matters today",
+    "The white furnace gives you a target. A lossless mirror that returns 0.65 after one bounce has 0.35 left to account for. Kulla and Conty distribute missing energy over directions. The shorter shader here follows the Filament approximation and rescales the existing lobe. At unit Fresnel a factor of 1 / 0.65 restores the total, but matching that total alone does not check the highlight shape."
+   ]
+  ],
+  "related": [
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "surface-finish",
+    "A moving highlight"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to stop specular sparkle, oldest first. They fix different causes, so they stack.",
+   "rows": [
+    {
+     "name": "Roughness clamp",
+     "when": "ad hoc",
+     "idea": "Never let roughness go below a floor, so a highlight cannot shrink below about a pixel.",
+     "cost": "Free.",
+     "good": "Removes the divide-by-zero and the one-pixel hot spot on point lights.",
+     "bad": "Does nothing for normal-map variance and caps how mirror-like a surface can look.",
+     "src": {
+      "kind": "docs",
+      "title": "Physically Based Rendering in Filament",
+      "by": "Romain Guy, Mathias Agopian",
+      "year": 2018,
+      "url": "https://google.github.io/filament/Filament.md.html"
+     }
+    },
+    {
+     "name": "Toksvig",
+     "when": "2004",
+     "idea": "In a mip of a normal map the averaged normal gets shorter where the normals disagree; use that shortening to lower the specular power.",
+     "cost": "One extra lookup or a baked gloss map.",
+     "good": "Cheap, and it fixes sparkle that comes from normal maps.",
+     "bad": "Only sees normal maps, not geometry; written for Blinn-Phong power, so the mapping to GGX needs care.",
+     "src": {
+      "kind": "article",
+      "title": "Mipmapping Normal Maps",
+      "by": "Michael Toksvig (NVIDIA)",
+      "year": 2004,
+      "url": "https://developer.download.nvidia.com/whitepapers/2006/Mipmapping_Normal_Maps.pdf"
+     }
+    },
+    {
+     "name": "Kaplanyan et al. NDF filtering",
+     "when": "2016",
+     "idea": "Treat the pixel footprint as a Gaussian in slope space, estimate it from screen-space derivatives of the half vector, and convolve it with the NDF.",
+     "cost": "A few derivatives and some ALU per pixel.",
+     "good": "Handles geometry and normals together, is temporally stable, and works with deferred shading.",
+     "bad": "Derivative estimates break at grazing angles and near edges, and over-blur without a clamp.",
+     "src": {
+      "kind": "paper",
+      "title": "Filtering Distributions of Normals for Shading Antialiasing",
+      "by": "Anton Kaplanyan, Stephen Hill, Anjul Patney, Aaron Lefohn",
+      "year": 2016,
+      "url": "https://research.nvidia.com/sites/default/files/pubs/2016-06_Filtering-Distributions-of/NDFFiltering.pdf"
+     }
+    },
+    {
+     "name": "Projected-space filtering",
+     "when": "2019-2021",
+     "idea": "Filter in projected half-vector space instead of slope space, which keeps the kernel stable near silhouettes and at grazing angles; the practical version is a few lines.",
+     "cost": "About the same as Kaplanyan 2016, with less code.",
+     "good": "Far fewer rim artifacts; simple clamped kernel (variance 1/(2 pi), clamp 0.18).",
+     "bad": "Still an estimate; the paper notes the non-axis-aligned version can flicker in animation.",
+     "src": {
+      "kind": "paper",
+      "title": "Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering",
+      "by": "Yusuke Tokuyoshi, Anton S. Kaplanyan",
+      "year": 2021,
+      "url": "https://jcgt.org/published/0010/02/02/"
+     }
+    },
+    {
+     "name": "Temporal AA",
+     "when": "any",
+     "idea": "Jitter the camera and average many shaded frames, so sparkle averages out over time.",
+     "cost": "A full-screen pass, history buffers and motion vectors.",
+     "good": "Also cleans up edges and other shader aliasing, and works on any BRDF.",
+     "bad": "Ghosting and softness, and a single frame can still sparkle; Godot's docs say it beats the roughness limiter.",
+     "src": {
+      "kind": "docs",
+      "title": "ProjectSettings (Godot 4)",
+      "by": "Godot Engine contributors",
+      "year": 2025,
+      "url": "https://docs.godotengine.org/en/stable/classes/class_projectsettings.html"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "material-lobes",
+  "num": "167",
+  "name": "Clear coat, sheen, anisotropy and thin film",
+  "level": "deep",
+  "tagline": "extra specular lobes for car paint, velvet, brushed metal and soap bubbles",
+  "text": "Tilt a varnished panel. A sharp image of the window rides over the broader reflection in the paint. Each directional response is a ==lobe==. Light reflected by a ==clear coat== cannot also reach the base, and light leaving the base crosses that coat again. Adding both at full strength can create energy. Accounting for both crossings adds work at every shaded point.",
+  "sections": [
+   [
+    "When to use it",
+    "Add a lobe only when the material really has that layer. Clear coat fits car paint, lacquered wood, carbon fiber and varnished props. Sheen fits velvet, felt, peach fuzz and dusty or fuzzy objects. Anisotropy fits brushed metal, CDs and records, and silk or satin. Iridescence fits soap bubbles, oil on water, beetle shells and heat-tinted metal. Each lobe costs ALU, lookups and often G-buffer space, so enable them per material through a variant or a flag, never globally. Do not add a clear coat just to look wet: a lower roughness and a darker albedo read the same for far less. Do not use anisotropy as real hair; use a strand model such as Marschner-based shading. Do not use sheen for hard fabrics such as leather, which the standard lobe already handles. For stylized iridescence, a color ramp indexed by N dot V is cheaper and easier to art-direct than a physical film."
+   ],
+   [
+    "Implementation example",
+    "```\n// lobes top to bottom; approximate a thin coat without refraction or interreflection\nvec3 color = baseDiffuse + baseSpecular;          // from the microfacet lesson\nif (sheenColor != vec3(0)) {                      // sheen sits on the base, under the coat\n  float e = sheenAlbedoLut(NoV, sheenRoughness);   // 2D table, baked once\n  color = color * (1.0 - max3(sheenColor) * e)\n        + sheenColor * D_Charlie(sheenRoughness, NoH) * V_Charlie(NoV, NoL);\n}\nif (clearCoat > 0.0) {                            // coat on top, optional own normal\n  float ac = sq(max(coatRoughness, 0.045));\n  float Fin  = 0.04 + 0.96 * pow(1.0 - NoLc, 5.0);\n  float Fout = 0.04 + 0.96 * pow(1.0 - NoVc, 5.0);\n  float Fh   = 0.04 + 0.96 * pow(1.0 - VoH, 5.0);\n  float Frc = D_GGX(NoHc, ac) * Fh / max(4.0 * LoH * LoH, 1e-6);\n  vec3 coated = color * (1.0 - Fin) * (1.0 - Fout) + vec3(Frc);\n  color = mix(color, coated, clearCoat);  // fractional coverage\n}\n// anisotropic GGX (glTF convention: highlight stretches along the tangent)\nfloat at = mix(alpha, 1.0, anisotropy * anisotropy), ab = alpha;\nfloat d = sq(ToH / at) + sq(BoH / ab) + sq(NoH);\nfloat D = 1.0 / (PI * at * ab * d * d);\n// iridescence: replace f0 in Fresnel by a thin-film Fresnel of (thickness, filmIor, VoH);\n// Belcour-Barla evaluates it analytically; or precompute a (thickness, cosTheta) lookup\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding lobes without scaling the base: the coated surface comes out brighter than the bare one and fails a white furnace test above 1. Forgetting that a coat changes the base's F0: light entering through a 1.5 coat sees a smaller index step, so the base specular should be recomputed (Filament does) or it looks too strong under the coat. Anisotropy without a stable tangent frame: tangents that flip per UV island flip the highlight direction, and glTF requires real tangents for these meshes; also remember the direction is the way the highlight stretches, with the grooves running perpendicular to it. Sheen with no albedo scaling, or at roughness near 0: it adds energy on white cloth and collapses into a thin bright ring. Evaluating thin-film interference at three wavelengths for R, G and B, which aliases into wrong colors and banding; use the Belcour-Barla treatment or a lookup. Leaving every layer on in every shader variant, which multiplies permutations and, in Unreal's Substrate, pushes materials past the per-pixel storage budget (80 bytes by default) and forces simplification."
+   ]
+  ],
+  "related": [
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "subsurface-scattering",
+    "Subsurface scattering and translucency"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "toon-shading",
+    "Toon and cel shading"
+   ],
+   [
+    "hair-shading",
+    "Hair and fiber scattering"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to combine a coat with the layer under it, simplest first.",
+   "rows": [
+    {
+     "name": "Add the lobes",
+     "when": "any",
+     "idea": "Sum the base and the coat lobes with no scaling.",
+     "cost": "Free.",
+     "good": "Trivial, and a fine art-directed choice when only the look matters.",
+     "bad": "Creates energy: the coated surface is brighter than the bare one. Unreal's docs call this operator not physically plausible.",
+     "src": {
+      "kind": "docs",
+      "title": "Overview of Substrate Materials in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2025,
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine"
+     }
+    },
+    {
+     "name": "Albedo scaling",
+     "when": "2001 onward",
+     "idea": "Scale the base by (1 - E_coat), the directional reflectance of the coat, usually from a small lookup.",
+     "cost": "A lookup or a closed-form Fresnel per lobe.",
+     "good": "Energy conserving and passes the furnace test; used by Standard Surface, glTF and OpenPBR.",
+     "bad": "Ignores light bouncing between coat and base and absorption inside the coat.",
+     "src": {
+      "kind": "docs",
+      "title": "OpenPBR Surface specification",
+      "by": "Academy Software Foundation",
+      "year": 2024,
+      "url": "https://academysoftwarefoundation.github.io/OpenPBR/"
+     }
+    },
+    {
+     "name": "Albedo scaling with a corrected base",
+     "when": "2018",
+     "idea": "As above, and recompute the base's F0 through the coat's IOR of 1.5 so the interface under the coat is not too reflective.",
+     "cost": "A few extra ALU for the F0 remap.",
+     "good": "Matches how a coated dielectric darkens and loses contrast.",
+     "bad": "Leaves out the roughening of the base seen through the coat, which Filament notes it skips.",
+     "src": {
+      "kind": "docs",
+      "title": "Physically Based Rendering in Filament",
+      "by": "Romain Guy, Mathias Agopian",
+      "year": 2018,
+      "url": "https://google.github.io/filament/Filament.md.html"
+     }
+    },
+    {
+     "name": "Slabs and layer operators (Substrate)",
+     "when": "2022-",
+     "idea": "Describe matter as slabs, stack them with Vertical Layer, mix them with Horizontal Blend, and let the renderer evaluate the closures.",
+     "cost": "Memory per pixel (80 bytes by default) and extra closures per material.",
+     "good": "Arbitrary stacks such as varnish over colored paint over metal, with energy conservation built in.",
+     "bad": "Beta in the 5.9 docs, costs more than a fixed shading model, and complex stacks can be simplified at runtime.",
+     "src": {
+      "kind": "docs",
+      "title": "Overview of Substrate Materials in Unreal Engine",
+      "by": "Epic Games",
+      "year": 2025,
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "eye-shading",
+  "num": "360",
+  "name": "Cornea, iris and catchlights",
+  "level": "deep",
+  "tagline": "Keep the reflected window separate from the iris beneath it",
+  "text": "A character looks sideways and a painted white dot follows the pupil. A real ==catchlight== reflects off the smooth outer ==cornea==. The colored iris sits deeper, seen along a refracted ray. Separating those surfaces gives the eye depth, at the cost of another intersection and careful handling where the iris meets the white of the eye.",
+  "sections": [
+   [
+    "Implementation example",
+    "Drag the gaze left and right. Compare a baked glint with reflection from the curved surface. Move the lamp independently. The reflected spot should answer the lamp even when the pupil holds still."
+   ],
+   [
+    "Common mistakes",
+    "A second transparent shell can double the highlight if the underlying eye also reflects the same interface. At grazing angles a nearly parallel ray may miss the iris. Fall back to the surrounding eye surface instead of stretching its last texel."
+   ]
+  ],
+  "related": [
+   [
+    "subsurface-scattering",
+    "Subsurface scattering and translucency"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ]
+  ]
+ },
+ {
+  "slug": "hair-shading",
+  "num": "359",
+  "name": "Hair and fiber scattering",
+  "level": "deep",
+  "tagline": "Follow the two highlights that travel across a lock of hair",
+  "text": "A glossy ponytail looks like a plastic helmet. Rotate a lamp and real strands show different bands of light. The ==Marschner model== separates surface reflection (R), transmission through the fiber (TT) and a path with an internal reflection (TRT). The last two pass through pigment. Tracking this directional response needs a stable ==strand tangent== and more work than a single surface highlight.",
+  "sections": [
+   [
+    "Implementation example",
+    "Move the light across the lock. Compare a single band with two shifted bands. Increase pigment absorption and watch the secondary band fade first. This front-lit approximation leaves out backlit TT."
+   ],
+   [
+    "Common mistakes",
+    "A mirrored card can reverse the tangent and swap the highlight shifts. Draw tangent directions before compensating with a painted bright stripe. At distance, filter the strand response as many fibers collapse into a pixel."
+   ]
+  ],
+  "related": [
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ]
+  ]
+ }
+]

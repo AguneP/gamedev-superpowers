@@ -1,0 +1,797 @@
+{
+ "foliage-wind": [
+  {
+   "first": true,
+   "kind": "book-chapter",
+   "title": "Chapter 16. Vegetation Procedural Animation and Shading in Crysis",
+   "by": "Tiago Sousa (Crytek)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis",
+   "why": "The clearest short account of layered vertex wind: main bending from height and a wind vector, detail bending from painted vertex colors, triangle-wave approximations of sine, and the length-preserving rescale. Includes the shader listings."
+  },
+  {
+   "kind": "docs",
+   "title": "Pivot Painter Tool 2.0 in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine",
+   "why": "How per-branch pivots, axes and hierarchy depth are baked into textures, the import settings that keep the data intact (no mipmaps, sRGB off, nearest filter), the four wind levels in the foliage material function, and the optimization advice."
+  },
+  {
+   "kind": "docs",
+   "title": "Nanite Foliage",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage",
+   "why": "Why WPO wind is a poor match for Nanite (conservative cluster bounds, extra programmable raster bins) and the alternative: wind through a bone hierarchy with Nanite Skinning and the experimental Dynamic Wind plugin."
+  },
+  {
+   "kind": "docs",
+   "title": "Wind overview (SpeedTree Runtime SDK)",
+   "by": "SpeedTree (Unity Technologies)",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/speedtree-runtime-sdk/manual/wind-overview.html",
+   "why": "How a shipping middleware does it: per-vertex wind weights and noise offsets, a rolling-wind noise texture, and a small CPU state machine that uploads a few control variables to a constant buffer."
+  },
+  {
+   "kind": "docs",
+   "title": "Games wind (SpeedTree Modeler)",
+   "by": "SpeedTree (Unity Technologies)",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/speedtree-modeler/manual/wind-games.html",
+   "why": "The wind controls artists tune: constant strength, gust frequency, and the rule that shared motion should be slower than branch motion, which should be slower than leaf motion."
+  },
+  {
+   "kind": "talk",
+   "title": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'",
+   "by": "Bill Rockenbeck (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://gdcvault.com/play/1027350/Blowing-from-the-West-Simulating",
+   "why": "A wind field that drives cloth, particles and millions of grass blades at game scale. Only the abstract is public; the Game Developer write-up below summarizes the wind-volume idea."
+  },
+  {
+   "kind": "article",
+   "title": "Using vorticles to simulate wind in Ghost of Tsushima",
+   "by": "Game Developer staff",
+   "year": 2021,
+   "url": "https://gamedeveloper.com/design/using-vorticles-to-simulate-wind-in-i-ghost-of-tsushima-i-",
+   "why": "A readable summary of the talk: heuristics over fluid dynamics, a single authored wind vector outside the Guiding Wind, and small wind volumes (circular vortices and linear gusts) for local swirl."
+  },
+  {
+   "kind": "docs",
+   "title": "Built-in shader support for motion vectors in URP",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Manual/urp/features/motion-vectors-shader-support.html",
+   "why": "Shader Graph vertex animation gets motion vectors only through the Additional Motion Vectors setting (Time-Based or Custom), and Time-Based breaks if the animation depends on parameters that change between frames."
+  },
+  {
+   "kind": "docs",
+   "title": "Shading language: global uniforms",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html",
+   "why": "Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from."
+  }
+ ],
+ "weather-effects": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Water drop 2a – Dynamic rain and its effects",
+   "by": "Sébastien Lagarde (Dontnod)",
+   "year": 2012,
+   "url": "https://seblagarde.wordpress.com/2012/12/27/water-drop-2a-dynamic-rain-and-its-effects/",
+   "why": "The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code."
+  },
+  {
+   "kind": "article",
+   "title": "Water drop 2b – Dynamic rain and its effects",
+   "by": "Sébastien Lagarde (Dontnod)",
+   "year": 2013,
+   "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/",
+   "why": "Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter."
+  },
+  {
+   "kind": "article",
+   "title": "Water drop 1 – Observe rainy world",
+   "by": "Sébastien Lagarde (Dontnod)",
+   "year": 2012,
+   "url": "https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/",
+   "why": "Photos and observations of what rain actually does to a city, which is the checklist for what your system must show."
+  },
+  {
+   "kind": "paper",
+   "title": "Artist-Directable Real-Time Rain Rendering in City Environments",
+   "by": "Natalya Tatarchuk (ATI)",
+   "year": 2006,
+   "venue": "SIGGRAPH 2006 Course 26, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2006/Chapter3-Artist-Directable_Real-Time_Rain_Rendering_in_City_Environments.pdf",
+   "why": "The ToyShop demo: particle rain and image-space rain, splashes, puddles, wet reflections, misty glow, and lightning lightmaps prerendered from several directions. Lagarde's posts build on it."
+  },
+  {
+   "kind": "article",
+   "title": "Simulating Tropical Weather in Far Cry 6",
+   "by": "Colin Weick, Emily Zhou (Ubisoft)",
+   "year": 2022,
+   "url": "https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6",
+   "why": "The production side: weather presets, an hourly forecast per region, a weather manager with overrides, static wetness masked by a wetness shadow map, dynamic wetness by ray casts, puddles as terrain decals, and fixing clouds, fog and lighting together."
+  },
+  {
+   "kind": "docs",
+   "title": "Weather (Shader Graph Production Ready sample)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Shader-Graph-Sample-Production-Ready-Weather.html",
+   "why": "Ready-made rain and snow sub graphs: puddles, rain ripples, drips, drops, a Wet sub graph that darkens and smooths by permeability, a Snow sub graph, and the performance trade-offs of each."
+  },
+  {
+   "kind": "docs",
+   "title": "GPUParticlesCollisionHeightField3D",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_gpuparticlescollisionheightfield3d.html",
+   "why": "A real-time heightmap collider that follows the camera, designed for rain and snow, with its limit stated: it cannot represent overhangs such as interiors."
+  },
+  {
+   "kind": "docs",
+   "title": "Collide with Depth Buffer Block (VFX Graph)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-CollideWithDepthBuffer.html",
+   "why": "Particles collide with a camera's depth buffer, which Unity recommends for fast particles such as sparks or rain drops where precision matters less."
+  },
+  {
+   "kind": "docs",
+   "title": "GPU Raytracing Collisions in Niagara",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine",
+   "why": "Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields."
+  }
+ ],
+ "grass-rendering": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Procedural Grass in 'Ghost of Tsushima'",
+   "by": "Eric Wohllaib (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021, Advanced Graphics Summit",
+   "url": "https://www.youtube.com/watch?v=Ibe1JBF5i5Y",
+   "why": "The original 26-minute talk: how acres of grass fit in memory and time, how single blades are rendered and animated, and how thousands of blades are made to look like a natural field."
+  },
+  {
+   "kind": "video",
+   "title": "Modern Foliage Rendering",
+   "by": "Acerola",
+   "year": 2021,
+   "url": "https://www.youtube.com/watch?v=jw00MbIJcrk",
+   "why": "An 11-minute walk through instanced grass: why geometry grass is affordable, compute-shader generation, frustum and distance culling. The code is on GitHub (GarrettGunnell/Grass, MIT)."
+  },
+  {
+   "kind": "code",
+   "title": "Unity-Grass",
+   "by": "Cain Rademan",
+   "year": 2022,
+   "url": "https://cainrademan.github.io/Unity-Grass/",
+   "why": "A Unity implementation of the Tsushima approach with the tricks written out: cubic Bezier blades of 15 vertices, Voronoi clumps, more vertices toward the tip, curved normals, normal blending at distance and view-space thickening."
+  },
+  {
+   "kind": "code",
+   "title": "GodotGrass",
+   "by": "2Retr0",
+   "year": 2024,
+   "url": "https://github.com/2Retr0/GodotGrass",
+   "why": "The same approach in Godot with MultiMeshInstance3D: tile-based LOD, clumping from cellular noise, scrolling-noise wind, and honest notes on what costs the most (shadows) and what pops (tile LOD)."
+  },
+  {
+   "kind": "paper",
+   "title": "Responsive Real-Time Grass Rendering for General 3D Scenes",
+   "by": "Klemens Jahrmann, Michael Wimmer",
+   "year": 2017,
+   "venue": "I3D 2017",
+   "doi": "10.1145/3023368.3023380",
+   "url": "https://cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG",
+   "why": "Grass blades with a spring-like physical model (recovery, gravity, wind, collision spheres), indirect draws, and per-blade orientation, distance and occlusion culling that removed about three quarters of the blades without a visible loss in density."
+  },
+  {
+   "kind": "video",
+   "title": "Shader Graph Grass",
+   "by": "NedMakesGames",
+   "year": 2021,
+   "url": "https://nedmakesgames.github.io/blog/shader-graph-grass",
+   "why": "A URP Shader Graph grass series; part 2 adds trampling through a renderer feature that writes a top-down push texture."
+  },
+  {
+   "kind": "article",
+   "title": "Creating Interactive Grass in Unreal Engine 4",
+   "by": "Tommy Tran",
+   "year": 2018,
+   "url": "https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1",
+   "why": "Interaction in Unreal: a scene capture and particles build a vector field that bends the grass away from the player."
+  },
+  {
+   "kind": "docs",
+   "title": "Grass and other details (Terrain)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html",
+   "why": "The built-in route: Instanced Mesh detail mode, Grass mesh and Grass Texture modes, noise seed and spread, and the density and distance settings."
+  },
+  {
+   "kind": "docs",
+   "title": "Grass Quick Start in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine",
+   "why": "Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers."
+  },
+  {
+   "kind": "docs",
+   "title": "MultiMeshInstance3D",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html",
+   "why": "The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format."
+  }
+ ],
+ "flow-maps": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Water Flow in Portal 2",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2010,
+   "venue": "SIGGRAPH 2010, Advances in Real-Time Rendering in 3D Graphics and Games",
+   "url": "https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf",
+   "why": "The original two-layer flow shader: distort only the first third of UV space, blend two half-phase layers, fix pulsing with noise and repetition with offsets, scale the normal by flow speed, and flow color maps with a different range. Costs, authoring in Houdini and the 17 percent playtest result are in the slides."
+  },
+  {
+   "kind": "article",
+   "title": "Texture Distortion (Flow, part 2)",
+   "by": "Jasper Flick (Catlike Coding)",
+   "year": 2018,
+   "url": "https://catlikecoding.com/unity/tutorials/flow/texture-distortion/",
+   "why": "A complete Unity implementation step by step: the flow map in RG, the sawtooth and triangle weight, two phases, noise in the alpha channel, UV jump, tiling, flow strength and flow offset, then derivative maps for bumps."
+  },
+  {
+   "kind": "talk",
+   "title": "Water Technology of Uncharted",
+   "by": "Carlos Gonzalez-Ochoa (Naughty Dog)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://gdcvault.com/play/1015517/Water-Technology-of",
+   "why": "How a console series used flow maps in production: the water shader (normal mapping, refraction, reflection, flow), flow-based displacement of the surface, the mesh LOD system, and the ocean built for Uncharted 3. The GDC Vault page has the abstract; third-party copies of the slides are on SlideShare."
+  },
+  {
+   "kind": "docs",
+   "title": "Create a current in the water system (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-create-a-current-in-the-water-system.html",
+   "why": "Unity's version: a current map with direction in R and G and influence in B, neutral value (1, 0.5, 1), linear import, and the rule that a current can't stop and keeps a constant speed, unlike a general flow map."
+  },
+  {
+   "kind": "docs",
+   "title": "Cloud Layer Volume Override reference (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/cloud-layer-volume-override-reference.html",
+   "why": "Distortion modes None, Horizontal and Flowmap: a texture that moves a 2D cloud layer, the same technique applied to the sky."
+  },
+  {
+   "kind": "docs",
+   "title": "Water Body Actors in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/water-body-actors-in-unreal-engine",
+   "why": "Rivers have no waves; velocity values on the spline are written to a flow map that drives the surface, and you can query depth and flow from gameplay. Visualize Water Velocity shows the arrows."
+  },
+  {
+   "kind": "docs",
+   "title": "Godot shading language",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html",
+   "why": "Uniform hints you need for a flow shader: a sampler2D without source_color stays linear data, hint_normal for the ripple texture, repeat_enable and filter modes, and TIME."
+  }
+ ],
+ "water-shading": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Looking Through Water (Flow, part 4)",
+   "by": "Jasper Flick (Catlike Coding)",
+   "year": 2018,
+   "url": "https://catlikecoding.com/unity/tutorials/flow/looking-through-water/",
+   "why": "The whole chain in Unity: making the surface transparent, sampling the depth texture, subtracting the surface depth, underwater fog, fake refraction, and the foreground check that stops objects in front of the water from being refracted."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Rendering Water Caustics (GPU Gems, ch. 2)",
+   "by": "Juan Guardado and Daniel Sánchez-Crespo",
+   "year": 2004,
+   "url": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics",
+   "why": "An aesthetics-first caustics method: shoot a ray from each point of a fine mesh up to the wave, refract it with Snell's law (index 1.33), and use its angle to the sun as the brightness. Cheap, convincing, not physically exact."
+  },
+  {
+   "kind": "code",
+   "title": "WebGL Water",
+   "by": "Evan Wallace",
+   "year": 2011,
+   "url": "https://madebyevan.com/webgl-water/",
+   "why": "A small demo with a heightfield water simulation, raytraced reflection and refraction and real-time caustics. Its linked write-up explains the light-space mesh method; the page itself is the working reference."
+  },
+  {
+   "kind": "article",
+   "title": "Unity Toon Water Shader Tutorial",
+   "by": "Erik Roystan Ross",
+   "year": 2019,
+   "url": "https://roystan.net/articles/toon-water/",
+   "why": "Depth-based color, shoreline foam from the depth difference, and the fix for foam that is too thin on steep or vertical surfaces using the normals buffer. The art style is toon, the technique is general."
+  },
+  {
+   "kind": "docs",
+   "title": "Single Layer Water Shading Model in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine",
+   "why": "A production water pass: scattering, absorption, PhaseG and Color Scale Behind Water, refraction by reading lit scene color and depth after the base pass, downsampled refraction reads, and the mobile fallback."
+  },
+  {
+   "kind": "docs",
+   "title": "Capabilities of the water system (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-capabilities-of-the-water-system.html",
+   "why": "What HDRP water supports and where it breaks: refraction, foam, caustics and underwater view, plus the transparency traps (no correct display behind another refractive object, MSAA and TAA caveats)."
+  },
+  {
+   "kind": "docs",
+   "title": "Customize caustics in the water system (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-caustics-in-the-water-system.html",
+   "why": "Caustics from a chosen simulation band, Virtual Plane Distance, Caustics Resolution, a decal projector for caustics above water, and how a shorter Absorption Distance makes them fade."
+  },
+  {
+   "kind": "docs",
+   "title": "Scene Depth node (Shader Graph)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Depth-Node.html",
+   "why": "Linear 01, Raw and Eye sampling modes, and the URP rule that the depth texture must be enabled or the node returns 0.5."
+  },
+  {
+   "kind": "docs",
+   "title": "Scene Color node (Shader Graph)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Color-Node.html",
+   "why": "In URP the node reads the opaque texture, a copy of the color buffer before transparents; the surface must be Transparent or in a queue after the opaques."
+  },
+  {
+   "kind": "docs",
+   "title": "Screen-reading shaders (Godot 4)",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html",
+   "why": "hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear."
+  }
+ ],
+ "vegetation-impostors": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Octahedral Impostors",
+   "by": "Ryan Brucks (Epic Games)",
+   "year": 2018,
+   "url": "https://shaderbits.com/blog/octahedral-impostors",
+   "why": "The technique as used in Fortnite: hemi- and full-octahedral layouts, frame blending, depth-based parallax and the Unreal Impostor Baker."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "True Impostors, GPU Gems 3 chapter 21",
+   "by": "Eric Risser",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-21-true-impostors",
+   "why": "Impostors that ray-march a stored height field per pixel, so a quad shows real parallax: the upper end of impostor quality."
+  },
+  {
+   "kind": "docs",
+   "title": "Billboard Renderer component reference",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
+   "why": "Unity's built-in billboard LOD for trees and how it plugs into the LOD Group."
+  },
+  {
+   "kind": "docs",
+   "title": "Visibility ranges (HLOD)",
+   "by": "Godot Engine",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html",
+   "why": "Swapping a mesh for a cheaper stand-in by distance with fade margins, Godot's way of building impostor LOD."
+  },
+  {
+   "book": "rtr4",
+   "where": "Ch. 13 Beyond Polygons (impostors and billboards)",
+   "why": "The textbook treatment of billboards, impostors and their error metrics."
+  }
+ ],
+ "atmospheric-scattering": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "A Scalable and Production Ready Sky and Atmosphere Rendering Technique",
+   "by": "Sébastien Hillaire",
+   "year": 2020,
+   "venue": "EGSR 2020, Computer Graphics Forum 39(4)",
+   "url": "https://sebh.github.io/publications/egsr2020.pdf",
+   "why": "The method behind Unreal's SkyAtmosphere. Table 1 gives Earth coefficients, and the four lookup textures (transmittance, multiple scattering, sky view, aerial perspective) show how it stays near 0.3 ms on a PC GPU."
+  },
+  {
+   "kind": "code",
+   "title": "UnrealEngineSkyAtmosphere",
+   "by": "Sébastien Hillaire",
+   "year": 2020,
+   "url": "https://github.com/sebh/UnrealEngineSkyAtmosphere",
+   "why": "A small DirectX 11 project with the shaders from the paper, so you can read the working code and compare it with Bruneton's method and a path tracer."
+  },
+  {
+   "kind": "paper",
+   "title": "Precomputed Atmospheric Scattering",
+   "by": "Eric Bruneton, Fabrice Neyret",
+   "year": 2008,
+   "venue": "Computer Graphics Forum 27(4), EGSR 2008",
+   "doi": "10.1111/j.1467-8659.2008.01245.x",
+   "why": "Precomputes single and multiple scattering into lookup tables, giving correct twilight, aerial perspective and Earth shadows from any viewpoint. The basis of most engine skies for a decade."
+  },
+  {
+   "kind": "code",
+   "title": "Precomputed Atmospheric Scattering: a New Implementation",
+   "by": "Eric Bruneton",
+   "year": 2017,
+   "url": "https://ebruneton.github.io/precomputed_atmospheric_scattering/",
+   "why": "Clean reference code and a WebGL demo of the 2008 method with ozone added. The constants file shows real scale heights and texture sizes."
+  },
+  {
+   "kind": "paper",
+   "title": "Display of the Earth taking into account atmospheric scattering",
+   "by": "Tomoyuki Nishita, Takao Sirai, Katsumi Tadamura, Eihachiro Nakamae",
+   "year": 1993,
+   "venue": "SIGGRAPH 1993",
+   "doi": "10.1145/166117.166140",
+   "why": "The first graphics paper to compute sky color from single scattering through a layered atmosphere. Everything after it is a faster or more accurate version of this idea."
+  },
+  {
+   "kind": "video",
+   "title": "Coding Adventure: Atmosphere",
+   "by": "Sebastian Lague",
+   "year": 2020,
+   "url": "https://www.youtube.com/watch?v=DxfEbulyFcY",
+   "why": "A 22-minute build of an atmosphere shader for a planet, showing the idea of optical depth and why precomputing it into a texture helps. Good before reading the papers."
+  },
+  {
+   "kind": "article",
+   "title": "Simulating the Colors of the Sky",
+   "by": "Scratchapixel",
+   "year": 2022,
+   "url": "https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/simulating-sky/simulating-colors-of-the-sky.html",
+   "why": "A step-by-step tutorial with C++ code for Nishita-style single scattering: Rayleigh, Mie, optical depth, aerial perspective and light shafts. Note that its constants differ slightly from Hillaire's."
+  },
+  {
+   "kind": "article",
+   "title": "Why Is the Sky Blue?",
+   "by": "NOAA NESDIS",
+   "year": 2025,
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+   "why": "A short, reliable explanation of why blue scatters more and why long paths at sunset leave red. Use it to check your own explanation of what the shader should do."
+  },
+  {
+   "kind": "docs",
+   "title": "Sky Atmosphere component",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
+   "why": "Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds."
+  }
+ ],
+ "volumetric-fog": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering",
+   "by": "Bartlomiej Wronski (Ubisoft Montreal)",
+   "year": 2014,
+   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf",
+   "why": "The froxel method as shipped in Assassin's Creed IV: grid sizes, exponential depth, shadow sampling, the integration pass and the costs (about 1.1 ms). Temporal reprojection is described as an extension after the game."
+  },
+  {
+   "kind": "talk",
+   "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+   "by": "Sébastien Hillaire (DICE)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934",
+   "why": "A physically based version: scattering, absorption, albedo and phase parameters, 8x8-pixel froxels, Halton jitter with a temporal filter, and the energy-conserving slice integral. PS4 costs at 900p are given for 8x8 and 16x16 tiles. The original deck is a PPTX on the course page."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Volumetric Light Scattering as a Post-Process (GPU Gems 3, ch. 13)",
+   "by": "Kenny Mitchell",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process",
+   "why": "The screen-space radial blur toward the light, with decay, weight, exposure and density parameters, and its limit: the light has to be on screen."
+  },
+  {
+   "kind": "docs",
+   "title": "Volumetric Fog in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine",
+   "why": "Exponential Height Fog's Volumetric Fog options (View Distance, Scattering Distribution, Albedo, Extinction Scale), per-light Volumetric Scattering Intensity and Cast Volumetric Shadow, and the GridSizeZ quality knob."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Light Shafts in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-light-shafts-in-unreal-engine",
+   "why": "The cheaper screen-space light shafts on a directional light: Occlusion and Bloom settings, and the limit that the sun can be only slightly off screen."
+  },
+  {
+   "kind": "docs",
+   "title": "Fog Volume override reference (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/fog-volume-override-reference.html",
+   "why": "Volumetric Fog toggle, Albedo, Volumetric Fog Distance, Anisotropy, Denoising Mode, Slice Distribution Uniformity and the Balance and Manual control modes in HDRP."
+  },
+  {
+   "kind": "docs",
+   "title": "Local Volumetric Fog reference (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/local-volumetric-fog-volume-reference.html",
+   "why": "Fog boxes with Blend Distance, Size, a 3D Density Mask Texture, Blending Mode and Priority for mist banks and local effects."
+  },
+  {
+   "kind": "docs",
+   "title": "Volumetric fog and fog volumes",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html",
+   "why": "Environment volumetric fog (density, albedo, anisotropy, length, temporal reprojection), FogVolume nodes with FogMaterial, per-light fog energy, and the Forward+ requirement."
+  },
+  {
+   "book": "rtr4",
+   "where": "Ch. 14 Volumetric and Translucency Rendering",
+   "why": "The theory of absorption, scattering and phase functions that froxel fog implements, and how it relates to participating media in games."
+  }
+ ],
+ "ocean-waves": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Simulating Ocean Water",
+   "by": "Jerry Tessendorf",
+   "year": 2001,
+   "venue": "SIGGRAPH course notes (this is the 2004 revision)",
+   "url": "https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf",
+   "why": "The source of the FFT ocean: Gerstner waves first, then the Phillips spectrum, the dispersion relation, grid sizes (128 to 512 usually enough; 2048 for film), the choppy displacement and the Jacobian test for folded crests."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Effective Water Simulation from Physical Models (GPU Gems, ch. 1)",
+   "by": "Mark Finch",
+   "year": 2004,
+   "url": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models",
+   "why": "Sum of sines and Gerstner waves on the GPU: the Q steepness parameter (0 is a sine, 1/(wA) is a sharp crest), the artist-friendly Q/(wA × numWaves), analytic normals and tangents, and how many waves to spend."
+  },
+  {
+   "kind": "article",
+   "title": "Waves (Flow, part 3)",
+   "by": "Jasper Flick (Catlike Coding)",
+   "year": 2018,
+   "url": "https://catlikecoding.com/unity/tutorials/flow/waves/",
+   "why": "A readable Unity build of sine, then Gerstner waves: why each point also moves sideways, direction control, combining several waves, and recomputing normals."
+  },
+  {
+   "kind": "paper",
+   "title": "The Technical Art of Sea of Thieves",
+   "by": "Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin",
+   "year": 2018,
+   "venue": "SIGGRAPH 2018 Talks",
+   "doi": "10.1145/3214745.3214820",
+   "url": "https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf",
+   "why": "A shipped game on Tessendorf's FFT: water color from view angle, sun and a wave-peak mask from the FFT chop, foam at peaks and where objects cut the surface, calm, normal and stormy foam settings, and Snell's window from below."
+  },
+  {
+   "kind": "paper",
+   "title": "Empirical Directional Wave Spectra for Computer Graphics",
+   "by": "Christopher J. Horvath",
+   "year": 2015,
+   "venue": "DigiPro 2015",
+   "doi": "10.1145/2791261.2791267",
+   "why": "The spectra that replaced Phillips in modern ocean shaders: JONSWAP and TMA with wind, fetch and depth, plus directional spread and swell. The ACM site blocks bots, so open it in a browser."
+  },
+  {
+   "kind": "talk",
+   "title": "Wakes, Explosions and Lighting: Interactive Water Simulation in Atlas",
+   "by": "Mark Mihelich",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://www.youtube.com/watch?v=Dqld965-Vv0",
+   "why": "A game FFT ocean combined with interactive wakes and a physically based water BSDF; the Godot ocean below follows its lighting model."
+  },
+  {
+   "kind": "video",
+   "title": "Ocean waves simulation with Fast Fourier transform",
+   "by": "Jump Trajectory",
+   "year": 2020,
+   "url": "https://www.youtube.com/watch?v=kGEqaX4Y4bQ",
+   "why": "A clear Unity walk-through of the GPU FFT ocean: spectrum, dispersion, butterfly passes, cascades and foam. The code is on GitHub as gasgiant/FFT-Ocean."
+  },
+  {
+   "kind": "code",
+   "title": "GodotOceanWaves",
+   "by": "2Retr0",
+   "year": 2024,
+   "url": "https://github.com/2Retr0/GodotOceanWaves",
+   "why": "A complete Godot 4 FFT ocean in compute shaders: JONSWAP and TMA spectra, directional spread and swell, Stockham FFT, cascades with an update-rate control, Jacobian foam and spray particles. The README explains each choice."
+  },
+  {
+   "kind": "docs",
+   "title": "Water system simulation (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-water-system-simulation.html",
+   "why": "Swell and ripple bands, distant and local wind, Chaos as the inverse of directionality, Patch versus Grid, and scripting queries for buoyancy."
+  },
+  {
+   "kind": "docs",
+   "title": "Simulating Waves Using the Water Waves Asset",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine",
+   "why": "The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model."
+  }
+ ],
+ "volumetric-clouds": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
+   "by": "Andrew Schneider and Nathan Vos (Guerrilla)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf",
+   "why": "The original recipe, with the speaker notes: Perlin-Worley 128³ and Worley 32³ textures, a curl-noise texture, height gradients per cloud type, Beer's law plus Henyey-Greenstein plus the powdered-sugar term, 64 to 128 steps with 6 cone samples toward the sun, 20 ms naive and about 2 ms with 1-in-16 temporal updates."
+  },
+  {
+   "kind": "talk",
+   "title": "Nubis: Authoring Real-Time Volumetric Cloudscapes with the Decima Engine",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2017/Nubis%20-%20Authoring%20Realtime%20Volumetric%20Cloudscapes%20with%20the%20Decima%20Engine%20-%20Final%20.pdf",
+   "why": "The lighting model as an attenuation model with three probabilities: two Henyey-Greenstein lobes combined with max() for the silver lining, two Beer terms combined with max() for multiple scattering, and an in-scatter term for dark edges and bases. Also how artists author cloud types and weather maps."
+  },
+  {
+   "kind": "talk",
+   "title": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2022,
+   "venue": "SIGGRAPH 2022, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf",
+   "why": "The vertical profile model for skies (density = profile × coverage, then erode with noise), the distance-based step size (3 m near, plus 60 m at 16,384 m), a multiple-scattering term in the direct light, and the envelope model for clouds you can fly through."
+  },
+  {
+   "kind": "talk",
+   "title": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2023,
+   "venue": "SIGGRAPH 2023, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf",
+   "why": "Where it goes next: clouds modeled or grown with fluid simulation into voxel grids (BC4-compressed at 0.5 byte per voxel), then sampled at render time, plus cone-step and distance-step marching that cut one test scene from 4.2 ms to 1.3 ms."
+  },
+  {
+   "kind": "talk",
+   "title": "Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite",
+   "by": "Sébastien Hillaire (EA Frostbite)",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016, Physically Based Shading in Theory and Practice",
+   "url": "https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/s2016-pbs-frostbite-sky-clouds-new.pdf",
+   "why": "The physically based version: one participating medium for clouds, Wrenninge's octave sum for multiple scattering (keep a ≤ b so energy is conserved), random sample offsets blended by an exponential moving average, and Xbox One costs (0.91 ms at 720p, 1.60 ms at 1080p, worst case)."
+  },
+  {
+   "kind": "talk",
+   "title": "Creating the Atmospheric World of Red Dead Redemption 2: A Complete and Integrated Solution",
+   "by": "Fabian Bauer (Rockstar Games)",
+   "year": 2019,
+   "venue": "SIGGRAPH 2019, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2019/slides_public_release.pptx",
+   "why": "A shipped open-world version: a 512² R16G16 cloud map over 32 km, an altitude lookup, 3D noise plus 2D displacement, phase g = 0.8, a 768² cloud shadow map, and a half-resolution march that casts 1 ray in 4 with blue-noise offsets and a clamped reprojection."
+  },
+  {
+   "kind": "video",
+   "title": "Coding Adventure: Clouds",
+   "by": "Sebastian Lague",
+   "year": 2019,
+   "url": "https://www.youtube.com/watch?v=4QOcCGI6xOU",
+   "why": "A friendly build-it-from-scratch walk-through in Unity: marching a box, density from 3D noise, light marching, phase function and jitter, with each term switched on in turn so you see what it adds."
+  },
+  {
+   "kind": "docs",
+   "title": "Volumetric Clouds Volume Override reference (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/volumetric-clouds-volume-override-reference.html",
+   "why": "Cloud Control modes (Simple, Advanced, Manual), the cloud map and lookup table channels, Num Primary Steps, Num Light Steps, Temporal Accumulation Factor, Powder Effect Intensity, Multi Scattering and cloud shadows."
+  },
+  {
+   "kind": "docs",
+   "title": "Volumetric Cloud Component in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine",
+   "why": "The material-driven cloud volume, multiple-scattering octaves, ray-marched versus Beer shadow maps, sky light capture, and r.VolumetricRenderTarget.Mode 0, 1 and 2 (quarter or half resolution trace plus reconstruction)."
+  },
+  {
+   "kind": "docs",
+   "title": "Sky shaders (Godot 4)",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/sky_shader.html",
+   "why": "The sky shader passes (cubemap, half-resolution, quarter-resolution, full) with a clouds-at-low-resolution example, and why expensive sky code must not run in the radiance cubemap pass every frame."
+  }
+ ],
+ "terrain-clipmaps": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids",
+   "by": "Frank Losasso, Hugues Hoppe",
+   "year": 2004,
+   "venue": "SIGGRAPH 2004 (ACM Transactions on Graphics)",
+   "url": "https://hhoppe.com/proj/geomclipmap/",
+   "why": "The original paper: nested grids centered on the viewer, incremental updates, transition regions and compression of the height pyramid."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Terrain Rendering Using GPU-Based Geometry Clipmaps, GPU Gems 2 chapter 2",
+   "by": "Arul Asirvatham, Hugues Hoppe",
+   "year": 2005,
+   "url": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
+   "why": "The GPU version: vertex texture fetch, toroidal height textures, the block, fix-up and trim layout, and the transition blend of width n/10."
+  },
+  {
+   "kind": "code",
+   "title": "CDLOD: Continuous Distance-Dependent Level of Detail for Rendering Heightmaps",
+   "by": "Filip Strugar",
+   "year": 2009,
+   "url": "https://github.com/fstrugar/CDLOD",
+   "why": "The quadtree alternative with the same vertex morphing idea, with paper and full source."
+  },
+  {
+   "kind": "code",
+   "title": "Terrain3D",
+   "by": "Tokisan Games and contributors",
+   "year": 2024,
+   "url": "https://github.com/TokisanGames/Terrain3D",
+   "why": "An open-source Godot 4 terrain built on geometry clipmaps, so you can read a production implementation."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Settings reference",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Manual/terrain-OtherSettings.html",
+   "why": "Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD."
+  }
+ ]
+}

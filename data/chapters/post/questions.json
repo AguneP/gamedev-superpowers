@@ -1,0 +1,167 @@
+{
+ "post-stack": {
+  "question": "A designer adds bloom as a post-process material placed after the tone mapper. Lamps now barely glow and white walls glow as much as the lamps. What went wrong?",
+  "answers": [
+   "Post-tonemap values are compressed to 0–1, making lamps and white walls look alike",
+   "Bloom expects the HUD layer drawn first so its bright threshold excludes emissive UI",
+   "The tone mapper's shoulder is too soft and needs a hard clip before bloom extracts glow"
+  ],
+  "why": "Bloom works on HDR values, where a lamp at 30 and white paint at 0.8 are far apart. Once the tone mapper compresses both to near 1, the bloom pass cannot tell them apart. Move it before tone mapping."
+ },
+ "hdr-bloom": {
+  "question": "You added bloom, and now a sword's specular glint becomes a blob of light that flickers on and off as the sword moves a few pixels. The bloom has no threshold. What fixes the flicker without losing the glow?",
+  "answers": [
+   "Weight pixels by 1 / (1 + brightness) in the first downsample so single hot pixels cannot dominate",
+   "Lower the render target from 16-bit float to 8-bit so the glint cannot exceed the value 1.0",
+   "Apply the bloom after tone mapping, where the glint is already clamped to white"
+  ],
+  "why": "One very bright pixel that appears and disappears as geometry moves gets spread by the mip chain into a large flickering blob (a firefly). Jimenez's Karis-average weighting in the first downsample tames such outliers while keeping real bright areas bright. Moving bloom after tone mapping or to 8-bit kills the glow you wanted.",
+  "practice": [
+   {
+    "question": "A single 1-pixel specular sparkle on a car chrome bumper causes the whole screen's bloom to flash and pulse wildly as the camera pans. How does mip-chain bloom suppress these fireflies?",
+    "answers": [
+     "Weight the first downsample by Karis average, 1 / (1 + luma), so one hot pixel can't dominate",
+     "Hard-clamp the HDR lighting buffer at 1.0 before downsampling so specular fireflies vanish",
+     "Run bloom after sRGB tone mapping where extreme specular peaks are already rolled below 1.0"
+    ],
+    "why": "When a tiny 10,000-nit pixel flickers in and out of a subpixel sample, plain averaging injects massive energy into mip 1. Karis weighting on the first downsample stabilizes energy without killing normal glow."
+   }
+  ]
+ },
+ "tone-mapping": {
+  "question": "Your night city looks right, but after a designer doubles the brightness of the neon signs, the orange signs turn yellow-white and the blue ones drift toward purple. Exposure is unchanged. What is the likely cause?",
+  "answers": [
+   "Per-channel curves like ACES fit saturate channels separately, shifting hues at high brightness",
+   "Auto-exposure runs after the tone mapper, clipping bright neon before the curve can roll it off",
+   "Double sRGB encoding in the tone mapper and swapchain skews saturated orange and blue ratios"
+  ],
+  "why": "Per-channel tone curves compress the brightest channel most, so a saturated color's channel ratios change as it gets brighter: orange skews yellow, then white, and blue skews purple. Curves that compress luminance first and preserve hue, such as AgX or Khronos PBR Neutral, avoid it.",
+  "practice": [
+   {
+    "question": "Under simple per-channel Reinhard tone mapping, a vivid neon blue sign (0.0, 0.2, 12.0) shifts toward washed-out pastel cyan-white as intensity rises. Why does this happen?",
+    "answers": [
+     "Per-channel curves compress bright blue harder than dim green, shrinking channel saturation",
+     "Reinhard tone mapping clips blue at 1.0 while boosting smaller red and green components",
+     "sRGB gamma encoding injects red and green cross-talk whenever linear blue exceeds 10.0"
+    ],
+    "why": "Applying x / (1 + x) independently sends 12.0 -> 0.92 while 0.2 -> 0.17, narrowing the ratio between channels and shifting hue/saturation. Modern curves like ACES or AgX deliberately control highlight desaturation without ugly hue twists."
+   }
+  ]
+ },
+ "color-grading": {
+  "question": "Why must a 3D color-grading LUT texture be imported with sRGB turned off and lossy texture compression disabled?",
+  "answers": [
+   "Each texel stores an exact output color mapping, so compression blocks or extra gamma curves corrupt every pixel",
+   "Grading LUTs store tangent-space normals and require uncompressed 16-bit signed channels to avoid banding",
+   "Enabling BC1 compression inflates a 32x32x32 LUT beyond the GPU's texture cache size"
+  ],
+  "why": "A grading LUT is a direct lookup table of color transforms. Block compression introduces cross-slice bleeding and artifacts, while unintended sRGB conversion warps the entire transfer curve—even a neutral LUT stops being an identity.",
+  "practice": [
+   {
+    "question": "Your 32x32x32 grading LUT is applied directly to linear HDR values before tone mapping, causing harsh posterization in shadows and flat clipped highlights above 1.0. What fixes both?",
+    "answers": [
+     "Apply the LUT post-tonemap (or in log space) so the 0..1 cube resolves shadows and highlights",
+     "Switch LUT sampling from trilinear to nearest-neighbor so linear shadow slices stop banding",
+     "Scale linear HDR inputs by 0.01 before the LUT lookup and multiply the output by 100 afterward"
+    ],
+    "why": "A 32-step linear cube spends almost all slices on bright values and leaves barely 2-3 slices for dark shadows, while anything above 1.0 clamps at the cube boundary. Log encoding or post-tonemap sRGB distributes precision perceptually."
+   }
+  ]
+ },
+ "lens-effects": {
+  "question": "After a patch, players report colored fringes around the health bar text. The chromatic aberration pass looks fine on the 3D scene. What is the likely cause?",
+  "answers": [
+   "The UI is drawn before the final post pass, so the aberration shifts its red and blue channels as well",
+   "The aberration strength grows with distance from the center and the health bar sits too near it",
+   "The tone mapper is clipping the UI's white text and the clipping shows up as colored edges"
+  ],
+  "why": "Lens effects belong to the 3D image. If the UI is composited before the pass, its sharp edges get red and blue offsets like everything else. Draw the UI after the post stack."
+ },
+ "toon-shading": {
+  "question": "Your cel-shaded character has jagged, crawling stair-steps along the shadow terminator across their face whenever the camera moves. What replaces step(0.5, ndl) to anti-alias the edge cleanly?",
+  "answers": [
+   "smoothstep(0.5 - w, 0.5 + w, ndl) where w = fwidth(ndl) matches one screen pixel across any distance",
+   "A 4x4 blur kernel over the final lit character pass so harsh lighting bands soften everywhere",
+   "Computing step(0.5, ndl) in the vertex shader so rasterization interpolates the shadow edge smoothly"
+  ],
+  "why": "Hard step() thresholds create raw aliasing inside triangles that MSAA cannot fix. Scaling a tight smoothstep band with fwidth(ndl) keeps the cel boundary crisp yet smoothly anti-aliased at every zoom level.",
+  "practice": [
+   {
+    "question": "A toon shader multiplies albedo by 0.4 gray in the shadow band, making brightly colored skin and yellow armor look dirty and muddy. What stylization trick keeps cel shadows vibrant?",
+    "answers": [
+     "Shift shadow tint toward a cooler, saturated hue (or authored color ramp) instead of gray",
+     "Raise metallic to 0.5 on toon surfaces so shadow bands pick up colorful sky reflections",
+     "Disable sRGB conversion on toon diffuse maps so darkened shadow values stay more saturated"
+    ],
+    "why": "Simply scaling RGB down desaturates perceived color and mimics grime. Shifting shadow hues slightly cooler/warmer via a shadow tint or artist ramp preserves clean anime/illustrative readability."
+   }
+  ]
+ },
+ "outline-rendering": {
+  "question": "Why does an inverted-hull outline tear open at the 90-degree corners of a hard-edged cube, and what fixes it?",
+  "answers": [
+   "Hard edges split vertices with divergent face normals; extrude along baked smoothed normals",
+   "Inverted-hull backfaces fail depth testing along 90-degree edges; disable hull depth writes",
+   "Perspective projection shrinks hull extrusion near corners; scale offsets by clip-space z"
+  ],
+  "why": "Hard edges split vertices so each face keeps its own normal. Pushing split copies along different directions opens gaps at every seam; storing averaged smooth normals in a spare UV/color channel keeps the extruded hull watertight.",
+  "practice": [
+   {
+    "question": "Your depth-based screen-space outline shader draws thick black scribbles across flat cobblestone floors whenever the player looks at a grazing angle. What fixes those false floor lines?",
+    "answers": [
+     "Scale the depth-difference threshold up at grazing view angles using 1 - dot(N, V)",
+     "Switch the depth buffer from 24-bit integer to 32-bit float without changing the threshold",
+     "Run the Sobel edge filter on albedo color only and remove depth comparisons completely"
+    ],
+    "why": "Across a flat floor viewed at a shallow angle, neighboring screen pixels span large world-depth jumps that trip a fixed depth threshold. Relaxing the threshold as dot(N, V) approaches zero stops false grazing lines."
+   }
+  ]
+ },
+ "depth-of-field": {
+  "question": "Cutscene feedback: a character in focus has a soft glowing halo where the blurred city behind them seems to leak over their shoulders. The DOF shader blurs every pixel by its own circle of confusion. What fixes it?",
+  "answers": [
+   "Clamp background tap weights to the center pixel's CoC so far blur can't bleed forward",
+   "Increase scatter tap count per pixel so blurred background halos average out smoothly",
+   "Compute each pixel's circle of confusion after tone mapping to tame bright city halos"
+  ],
+  "why": "A gather over neighbours picks up the blurred background around the character's edge. Scatter-as-gather compares each tap's own CoC and depth: a background tap may not contribute more than the sharp center pixel's circle allows, so the halo disappears. More taps only make the halo smoother."
+ },
+ "motion-blur": {
+  "question": "A racing game's spinning wheels blur nicely inside the rims, but the blur stops sharply at the tyre's outline, as if the wheel were a sticker. Each pixel is blurred along its own velocity. What is the standard fix?",
+  "answers": [
+   "Gather along neighbor-tile max velocity using depth tests to smear moving edges outward",
+   "Double per-pixel velocity taps so interior wheel streaks extend past the tire silhouette",
+   "Encode wheel velocity into the depth pre-pass so post-processing dilates the tire rim"
+  ],
+  "why": "Background pixels around the wheel have zero velocity, so blurring each pixel by its own motion never spreads the wheel outward. The reconstruction filter uses the largest nearby velocity (TileMax and NeighborMax) and soft depth tests so the moving foreground smears over the still background."
+ },
+ "screen-space-reflections": {
+  "question": "In a top-down view of a polished marble hall, the SSR reflections of the chandeliers vanish completely, while at eye level they look great. What explains it?",
+  "answers": [
+   "Looking down sends reflected rays off the top edge where screen depth holds nothing",
+   "Marble floor roughness exceeds the grazing angle cutoff used by top-down SSR marches",
+   "Emissive chandeliers write outside the direct-lighting buffer that SSR marches sample"
+  ],
+  "why": "SSR can only find what is already on screen. With the camera pointing down, the chandeliers above the camera are off screen, so the rays have nothing to hit and fall back to the probe. That is why games layer SSR over probes or ray tracing."
+ },
+ "raymarching-sdf": {
+  "question": "Your SDF raymarcher runs at 2 ms on most of the screen, but the GPU profiler shows pixels along object silhouettes and grazing floors hitting the 128-step limit. Why there?",
+  "answers": [
+   "Rays that skim past a surface keep getting tiny distances, so they crawl forward in many short steps",
+   "Silhouette pixels are shaded twice because the normal estimate samples both sides of the edge",
+   "The far plane is hit first at silhouettes, so the loop runs to the limit before it can exit"
+  ],
+  "why": "Sphere tracing steps by the distance to the nearest surface. A ray passing close to a surface without hitting it gets small distances for a long stretch, so it takes many steps. Relaxed or over-relaxed stepping, a looser hit epsilon that grows with distance, and bounding volumes cut the cost.",
+  "practice": [
+   {
+    "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the stretched side. Why?",
+    "answers": [
+     "Non-uniform scaling breaks Lipschitz <= 1, so distances overestimate and step through surfaces",
+     "Multiplying p.x by 2 inverts the signed distance interior along the X axis at grazing angles",
+     "Screen-space derivatives break down whenever coordinates are scaled unevenly inside march loops"
+    ],
+    "why": "Scaling space by 2x compresses distances by half in world space. Unless you divide the returned SDF by the largest scale factor (here 2.0), the ray oversteps and misses thin surfaces."
+   }
+  ]
+ }
+}

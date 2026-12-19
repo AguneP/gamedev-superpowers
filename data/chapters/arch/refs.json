@@ -1,0 +1,592 @@
+{
+ "untangling-the-update-loop": [
+  {
+   "kind": "book",
+   "title": "Game Loop",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "why": "Why a game needs its own loop, and how input, update and render are separated in it.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "Update Method",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/update-method.html",
+   "why": "The per-object update and its traps: objects modified or deleted during iteration, and order-dependent results."
+  },
+  {
+   "kind": "book",
+   "title": "Double Buffer",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/double-buffer.html",
+   "why": "Keeping a 'current' and a 'next' copy of state so everyone in a phase reads the same consistent world."
+  },
+  {
+   "kind": "talk",
+   "title": "'Overwatch' Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+  },
+  {
+   "kind": "docs",
+   "title": "Event function execution order",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/Manual/execution-order.html",
+   "why": "Unity's phases (FixedUpdate, Update, LateUpdate) and why cameras belong in LateUpdate."
+  }
+ ],
+ "component-composition": [
+  {
+   "kind": "book",
+   "title": "Component",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/component.html",
+   "why": "The chapter on splitting one monolithic class into independent components, with the communication options between them.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Evolve Your Hierarchy: Refactoring Game Entities with Components",
+   "by": "Mick West",
+   "year": 2007,
+   "venue": "Cowboy Programming (orig. Game Developer magazine)",
+   "url": "https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/",
+   "why": "First-hand account of moving Tony Hawk-era Neversoft code from a deep hierarchy to components."
+  },
+  {
+   "kind": "talk",
+   "title": "A Data-Driven Game Object System",
+   "by": "Scott Bilas",
+   "year": 2002,
+   "venue": "GDC 2002",
+   "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+   "why": "Dungeon Siege's component-based object system, an early shipped example of composition defined in data."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to components",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Components.html",
+   "why": "Unity's GameObject as a container of components."
+  },
+  {
+   "kind": "docs",
+   "title": "Components in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine",
+   "why": "ActorComponent, SceneComponent and PrimitiveComponent and how Actors are assembled from them."
+  },
+  {
+   "kind": "docs",
+   "title": "Scene organization",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html",
+   "why": "Godot's guidance on composing scenes from child nodes and keeping them loosely coupled."
+  }
+ ],
+ "data-driven-design": [
+  {
+   "kind": "book",
+   "title": "Type Object",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/type-object.html",
+   "why": "One class plus data records per breed; the core pattern behind data-driven content.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "A Data-Driven Game Object System",
+   "by": "Scott Bilas",
+   "year": 2002,
+   "venue": "GDC 2002",
+   "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+   "why": "Dungeon Siege's content defined in data templates, with lessons on tools and validation."
+  },
+  {
+   "kind": "docs",
+   "title": "ScriptableObject",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Unity 6.1 Manual",
+   "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html",
+   "why": "Unity's data asset type and how changes persist in the editor versus at runtime."
+  },
+  {
+   "kind": "docs",
+   "title": "Data Driven Gameplay Elements in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine",
+   "why": "Data Tables and Curve Tables imported from CSV/JSON."
+  },
+  {
+   "kind": "docs",
+   "title": "Resources",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+   "why": "Custom Resource classes as typed, saveable data containers."
+  },
+  {
+   "kind": "video",
+   "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
+   "by": "Ryan Hipple (Unity)",
+   "year": 2017,
+   "venue": "Unite Austin 2017 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+   "why": "Designer-editable variables and data assets in a shipped Unity project."
+  }
+ ],
+ "event-bus": [
+  {
+   "kind": "book",
+   "title": "Observer",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/observer.html",
+   "why": "The pattern, its real cost, the lapsed-listener problem and when synchronous notification hurts.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "Event Queue",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/event-queue.html",
+   "why": "Decoupling when an event is processed from when it is sent, plus the feedback-loop and stale-state pitfalls."
+  },
+  {
+   "kind": "video",
+   "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
+   "by": "Ryan Hipple (Unity)",
+   "year": 2017,
+   "venue": "Unite Austin 2017 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+   "why": "Event channels as ScriptableObject assets so scenes and prefabs never reference each other."
+  },
+  {
+   "kind": "docs",
+   "title": "Using signals",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+   "why": "Godot's built-in observer: declaring, connecting and emitting signals."
+  },
+  {
+   "kind": "docs",
+   "title": "Multicast Delegates in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-delegates-in-unreal-engine",
+   "why": "Unreal's one-to-many delegates, binding and broadcast."
+  },
+  {
+   "kind": "docs",
+   "title": "Configure custom events in the Editor",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html",
+   "why": "UnityEvent: serialized, Inspector-wired callbacks."
+  }
+ ],
+ "command-pattern": [
+  {
+   "kind": "book",
+   "title": "Command",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/command.html",
+   "why": "Input handling, actor commands, undo/redo and why commands are an object-oriented replacement for callbacks.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Developing Your Own Replay System",
+   "by": "Cyrille Wagner",
+   "year": 2004,
+   "venue": "Gamasutra (Game Developer)",
+   "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+   "why": "Recording inputs, delta time and RNG seeds for deterministic replays, versus saving full state."
+  },
+  {
+   "kind": "book",
+   "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+   "by": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+   "year": 1994,
+   "venue": "Addison-Wesley, ISBN 0201633612",
+   "why": "The original catalog entry for Command (undoable operations, queuing, logging).",
+   "url": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"
+  },
+  {
+   "kind": "docs",
+   "title": "UndoRedo",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine class reference",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_undoredo.html",
+   "why": "A ready-made action-based undo/redo stack with do/undo methods and properties."
+  },
+  {
+   "kind": "docs",
+   "title": "Undo",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity Scripting API",
+   "url": "https://docs.unity3d.com/ScriptReference/Undo.html",
+   "why": "Editor undo by recording object state before changes, the store-the-old-value approach."
+  }
+ ],
+ "game-state-stack": [
+  {
+   "kind": "book",
+   "title": "State",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/state.html",
+   "why": "The pushdown automaton section: a stack of states for going back to the previous state, with game examples.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Change scenes manually",
+   "by": "Godot Engine documentation",
+   "year": 2024,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html",
+   "why": "How to keep scenes alive and switch between them (hide, remove from tree, keep in memory), the building blocks for a state stack in Godot."
+  },
+  {
+   "kind": "docs",
+   "title": "SceneManager.LoadScene",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager.LoadScene.html",
+   "why": "Single versus additive scene loading; additive scenes are how Unity projects stack menus and levels."
+  }
+ ],
+ "update-order-and-tick-groups": [
+  {
+   "kind": "book",
+   "title": "Update Method",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/update-method.html",
+   "why": "Per-object update, its ordering pitfalls and modifying the object list during update.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "Game Loop",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "why": "The frame structure that update phases live in, including fixed steps and interpolation."
+  },
+  {
+   "kind": "docs",
+   "title": "Event function execution order",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+   "why": "The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering."
+  },
+  {
+   "kind": "docs",
+   "title": "Actor Ticking in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-ticking-in-unreal-engine",
+   "why": "Tick groups, tick dependencies and what is safe to read in each group."
+  },
+  {
+   "kind": "docs",
+   "title": "Idle and Physics Processing",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+   "why": "_process vs _physics_process and when each runs."
+  },
+  {
+   "kind": "article",
+   "title": "10000 Update() calls",
+   "by": "Valentin Simonov",
+   "year": 2015,
+   "venue": "Unity Blog",
+   "url": "https://unity.com/blog/engine-platform/10000-update-calls",
+   "why": "Measured overhead of engine-called Update methods versus one manager looping over objects."
+  },
+  {
+   "kind": "docs",
+   "title": "System groups",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Entities 1.3 manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html",
+   "why": "Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes."
+  }
+ ],
+ "service-locator-and-dependency-injection": [
+  {
+   "kind": "book",
+   "title": "Service Locator",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/service-locator.html",
+   "why": "The pattern for games, including the null service, logging decorators and scope choices.",
+   "first": true
+  },
+  {
+   "kind": "book",
+   "title": "Singleton",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/singleton.html",
+   "why": "Why singletons are usually the wrong answer and what to use instead."
+  },
+  {
+   "kind": "article",
+   "title": "Inversion of Control Containers and the Dependency Injection pattern",
+   "by": "Martin Fowler",
+   "year": 2004,
+   "venue": "martinfowler.com",
+   "url": "https://martinfowler.com/articles/injection.html",
+   "why": "The article that named dependency injection and compared it directly to service locator."
+  },
+  {
+   "kind": "docs",
+   "title": "Programming Subsystems in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine",
+   "why": "Engine-managed service objects with defined lifetimes (engine, game instance, world, local player)."
+  },
+  {
+   "kind": "docs",
+   "title": "Singletons (Autoload)",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html",
+   "why": "Godot's global nodes, their uses and their trade-offs."
+  },
+  {
+   "kind": "docs",
+   "title": "VContainer",
+   "by": "hadashiA",
+   "year": 2024,
+   "venue": "VContainer documentation",
+   "url": "https://vcontainer.hadashikick.jp/",
+   "why": "A lightweight Unity DI container built with IL2CPP and allocation cost in mind."
+  }
+ ],
+ "data-oriented-design": [
+  {
+   "kind": "talk",
+   "title": "Data-Oriented Design and C++",
+   "by": "Mike Acton (Insomniac Games)",
+   "year": 2014,
+   "venue": "CppCon 2014",
+   "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+   "why": "The talk that popularized DOD: the data and its transforms are the program, so design for how the hardware reads memory.",
+   "first": true
+  },
+  {
+   "book": "dodbook",
+   "where": "Whole book (free HTML edition)",
+   "why": "Already cited per concept; listed here so it shows in the library."
+  },
+  {
+   "kind": "article",
+   "title": "Data-Oriented Design (Or Why You Might Be Shooting Yourself in The Foot With OOP)",
+   "by": "Noel Llopis",
+   "year": 2009,
+   "venue": "Games From Within (Game Developer Magazine)",
+   "url": "https://gamesfromwithin.com/data-oriented-design",
+   "why": "A short, early explanation of why object-per-thing code is slow on modern CPUs and how batching by data fixes it."
+  },
+  {
+   "kind": "talk",
+   "title": "'Overwatch' Gameplay Architecture and Netcode",
+   "by": "Timothy Ford (Blizzard)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "why": "A shipped ECS: components as pure data, systems as behavior, and how that made the netcode simpler."
+  },
+  {
+   "kind": "docs",
+   "title": "Entities overview",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity Entities 1.3 manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html",
+   "why": "Archetypes, chunks, components and systems: a production ECS with a cache-friendly layout you can try right away."
+  },
+  {
+   "kind": "article",
+   "title": "V Rising: Behind the vampire realm built on 1,600 ECS systems",
+   "by": "Unity Technologies / Stunlock Studios",
+   "year": 2024,
+   "venue": "Unity case study",
+   "url": "https://unity.com/resources/stunlock-studios-v-rising",
+   "why": "A shipped PC and PS5 game built on DOTS, with subscene baking and tools so non-programmers could work in the ECS codebase."
+  },
+  {
+   "kind": "article",
+   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+   "by": "Tom Looman",
+   "year": 2026,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "why": "Small, readable data-oriented examples inside an actor-based game: thousands of coin pickups stored as plain arrays and drawn with one InstancedStaticMeshComponent (`URoguePickupSubsystem`), and data-oriented projectiles updated in a subsystem tick instead of as actors."
+  }
+ ],
+ "entity-component-system": [
+  {
+   "kind": "article",
+   "title": "ECS FAQ: Frequently asked questions about Entity Component Systems",
+   "by": "Sander Mertens",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/SanderMertens/ecs-faq",
+   "why": "Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "why": "A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together."
+  },
+  {
+   "kind": "video",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford (GDC)",
+   "year": 2017,
+   "venue": "YouTube (GDC channel)",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "Free recording of the same talk."
+  },
+  {
+   "kind": "docs",
+   "title": "Archetypes concepts",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Entities 1.3 manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-archetypes.html",
+   "why": "How Unity stores entities with the same component set in 16 KiB chunks, and why structural changes cost a move."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Mass Entity in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "why": "Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic."
+  },
+  {
+   "kind": "docs",
+   "title": "ECS",
+   "by": "Bevy contributors",
+   "year": 2024,
+   "venue": "Bevy quick start guide",
+   "url": "https://bevy.org/learn/quick-start/getting-started/ecs/",
+   "why": "Short, readable introduction to entities, components, systems and queries in an engine that is ECS all the way down."
+  },
+  {
+   "kind": "book",
+   "title": "Data Locality",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "venue": "Game Programming Patterns (web edition)",
+   "url": "https://gameprogrammingpatterns.com/data-locality.html",
+   "why": "Why contiguous arrays beat pointer chasing; the cache argument behind ECS."
+  }
+ ],
+ "memory-arenas-and-pools": [
+  {
+   "kind": "paper",
+   "title": "Fast allocation and deallocation of memory based on object lifetimes",
+   "by": "David R. Hanson",
+   "year": 1990,
+   "venue": "Software: Practice and Experience",
+   "doi": "10.1002/spe.4380200104",
+   "why": "The arena idea in print: group allocations by lifetime and free each group at once, with measurements against malloc.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Untangling Lifetimes: The Arena Allocator",
+   "by": "Ryan Fleury",
+   "year": 2022,
+   "url": "https://www.rfleury.com/p/untangling-lifetimes-the-arena-allocator",
+   "why": "A clear modern argument for arenas: how they simplify code and ownership, not only speed it up."
+  },
+  {
+   "kind": "article",
+   "title": "Memory Allocation Strategies",
+   "by": "Ginger Bill",
+   "year": 2019,
+   "url": "https://www.gingerbill.org/series/memory-allocation-strategies/",
+   "why": "A series with complete code for linear, stack, pool and free-list allocators, including alignment."
+  },
+  {
+   "kind": "talk",
+   "title": "Parallelizing the Naughty Dog Engine Using Fibers",
+   "by": "Christian Gyrling",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+   "why": "Shipped engine memory design: tagged per-frame heaps that are freed in bulk once the frames using them are done."
+  },
+  {
+   "kind": "docs",
+   "title": "Allocator overview",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/Packages/com.unity.collections@2.5/manual/allocator-overview.html",
+   "why": "Allocator.Temp, TempJob and Persistent in Unity's Collections package: lifetime-based allocators exposed to C#."
+  }
+ ]
+}

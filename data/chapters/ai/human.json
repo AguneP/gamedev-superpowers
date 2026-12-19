@@ -1,0 +1,592 @@
+[
+ {
+  "slug": "sense-think-act",
+  "num": "326",
+  "name": "Sense, think, act",
+  "level": "intro",
+  "tagline": "every game AI is a loop: notice the world, decide, then move",
+  "text": "A guard who sees you through a wall feels like a cheat. A guard who never notices you standing in front of him feels broken. Both bugs come from mixing up what the guard knows with what is true. Players judge an AI by whether its reactions make sense from where it stands.\n\nAlmost every game AI runs the same three-step loop. ==Sense==: gather what this agent could perceive right now, such as what is in its view cone and not behind a wall, or a noise within earshot. ==Think==: turn that knowledge into a choice: patrol, investigate the last place it saw you, chase, attack. ==Act==: carry the choice out over the next frames, walking, aiming, playing animations. Keeping the three apart is what makes the AI debuggable. When the guard does something odd you can ask which step was wrong: did it not see you, did it see you and choose badly, or did it choose well and fail to walk there?\n\nThe think step usually runs slower than the frame rate, 2 to 10 times a second, because deciding is costly and humans react in about 200 ms anyway. That ==think rate== is also a design knob: a slow brain gives the player a moment to escape. Halo 2's AI keeps a ==memory== of what it saw, separate from the truth, so guards search where you were, not where you are.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the split for every AI that players watch: guards, enemies, companions, animals, traffic. Decide which step to make smarter by asking what players notice: unfair perception, silly decisions, or clumsy movement. For crowds of hundreds, keep sensing and thinking coarse and shared (one grid of threats, one flow field) and spend per-agent time only on acting."
+   ],
+   [
+    "Implementation example",
+    "```\nclass Guard:\n    percepts; beliefs; decision; thinkTimer = rand(0, 1/THINK_HZ)  // stagger\n    update(dt):\n        percepts = sense(world)                // cone + line of sight + hearing\n        if percepts.player: beliefs.lastSeen = (percepts.player.pos, now)\n        thinkTimer -= dt\n        if thinkTimer <= 0:\n            thinkTimer += 1 / THINK_HZ\n            decision = think(beliefs)          // patrol, investigate, chase\n        act(decision, dt)                      // steering and animation only\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading the player's true position in think or act, so the AI knows things it never sensed and feels like a cheat. Running think on every agent on the same frame, which spikes the frame time; stagger the timers. Thinking every frame, so decisions flicker between two options. Letting act make decisions ('if blocked, attack') that bypass think, until nobody can tell why the agent did something. No debug drawing, so every bug report is guesswork."
+   ],
+   [
+    "Why it matters today",
+    "Engines ship the split: Unreal's AI Perception feeds a Blackboard that a Behavior Tree reads, and Unity's and Godot's navigation agents are the act layer. Knowing which layer you are in tells you which tool to reach for."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "perception-and-stealth",
+    "Perception and stealth"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ]
+ },
+ {
+  "slug": "steering-behaviors",
+  "num": "23",
+  "name": "Steering behaviors",
+  "level": "intro",
+  "tagline": "Small pushes that add up to natural movement",
+  "text": "Point a character straight at its target and set its speed to full. It turns instantly, overshoots, spins round and overshoots again, and when twenty of them do it they pile into one pixel. Real animals do none of that: they curve, slow down when they arrive and keep their distance.\n\n==Steering== fixes it with one small step. Each unit works out the velocity it would like to have (straight at the target, at top speed), subtracts the velocity it has, and pushes toward the difference, limited by a maximum force. That limit is what turns a snap into a curve. Every other wish is just another push: ==arrive== shrinks the desired speed inside a slowing radius so the unit stops on the spot, separation pushes away from neighbors closer than about two body widths, obstacle avoidance pushes sideways from a rock ahead. Add the pushes with weights and a group moves like a group. Craig Reynolds showed this with boids in 1987 and wrote the catalogue game developers still use in 1999.\n\nThe cost is tuning. The pushes can cancel each other out, so a unit stuck between two neighbors and a wall can jitter in place, and steering only looks a few meters ahead. Use it for the last few meters of movement, on top of a path from pathfinding.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for crowds, flocks, fish, homing missiles and cars that should move smoothly over open ground. Combine it with a path or a flow field where there are walls, because steering only sees what is nearby and gets stuck in a dead end."
+   ],
+   [
+    "Implementation example",
+    "```\ntoGoal = goal - position\nspeed  = TOP_SPEED * min(1, length(toGoal) / SLOW_RADIUS)\npush   = normalize(toGoal) * speed - velocity\n\nfor n in neighborsWithin(SPACE):\n    push += normalize(position - n.position) * (1 - distance(n) / SPACE) * SPREAD\n\nvelocity += limit(push, MAX_PUSH) * dt\nposition += velocity * dt\n```"
+   ],
+   [
+    "Common mistakes",
+    "Giving every behavior full strength, so two of them cancel out and the unit freezes between a wall and its goal. Let the urgent one win. Dividing by a distance of zero when two units stand on the same spot. Checking every unit against every other one. Turning the model to its exact velocity when it is nearly still, which makes it twitch."
+   ]
+  ],
+  "related": [
+   [
+    "pathfinding",
+    "A* pathfinding"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ]
+ },
+ {
+  "slug": "pathfinding",
+  "num": "26",
+  "name": "A* pathfinding",
+  "level": "core",
+  "tagline": "Find a short route around obstacles",
+  "text": "Click on the far side of a wall and your unit walks straight into the wall and stays there. Moving toward the target is not enough; something has to look at the whole map and find a way around. On a 100 by 100 grid that is 10,000 cells, and the search has to finish within a millisecond or two.\n\n==Dijkstra's algorithm== expands outward from the start in rings of equal cost until it reaches the goal, so it is correct but explores in every direction, including away from the target. ==A*== (Hart, Nilsson and Raphael, 1968) adds a guess. For each cell it scores the cost walked so far plus an estimate of the cost left (the ==heuristic==) and always expands the lowest total next, so the search leans toward the goal. Use Manhattan distance on 4-way grids and octile distance on 8-way grids. As long as the guess never overestimates, A* still returns the shortest path; in the demo it opens well under half the cells Dijkstra does.\n\nThe cost grows with the open area. Weighting the heuristic (g + 1.5h) searches less but returns longer paths, jump point search skips symmetric cells on uniform grids, and a navmesh replaces thousands of cells with a few dozen polygons. Store how each cell was reached, walk back from the goal, then smooth the result.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for units that go to different places on a grid, a set of waypoints or a navigation mesh. When hundreds of units share one goal, a flow field is cheaper. On open ground with no walls, walk straight there. Most engines ship a navigation mesh, so use that first."
+   ],
+   [
+    "Implementation example",
+    "```\nqueue.add(start, 0);  cost[start] = 0\nwhile queue.hasItems:\n    tile = queue.takeLowest()\n    if tile == goal: return followBack(cameFrom, goal)\n    for next in tile.neighbors:\n        c = cost[tile] + stepCost(tile, next)\n        if next not in cost or c < cost[next]:\n            cost[next] = c\n            cameFrom[next] = tile\n            queue.add(next, c + estimate(next, goal))\nreturn none  // no route: handle it\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using an estimate that is too high, such as Manhattan distance on a map with diagonal moves, which can return a longer path. Letting units cut between two diagonal walls. Searching the whole map each time a goal is unreachable, every frame, for every unit. Following tile centers exactly, so units walk in zigzags; smooth the path first. Never recomputing when a door closes."
+   ]
+  ],
+  "related": [
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ],
+  "family": {
+   "intro": "Graph search trades upfront precomputation and memory for faster routes across large maps or crowds.",
+   "rows": [
+    {
+     "name": "Dijkstra's algorithm",
+     "when": "1959",
+     "idea": "Expand the lowest-cost frontier node first until the goal is reached; no directional guess.",
+     "cost": "O(E log V)",
+     "good": "guaranteed shortest path; finds distances to every reachable tile at once",
+     "bad": "explores equally away from the goal, wasting work on single-target queries"
+    },
+    {
+     "name": "A* (A-star)",
+     "when": "1968, SRI",
+     "idea": "Order frontier by cost-so-far g(n) plus an admissible heuristic h(n) toward the goal.",
+     "cost": "far fewer nodes than Dijkstra",
+     "good": "optimal shortest path with a fraction of explored cells; standard game default",
+     "bad": "grid A* still creates jagged paths and slows down on huge open maps",
+     "src": {
+      "kind": "paper",
+      "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+      "by": "Peter E. Hart, Nils J. Nilsson, Bertram Raphael",
+      "year": 1968,
+      "venue": "IEEE Transactions on Systems Science and Cybernetics 4(2)",
+      "doi": "10.1109/tssc.1968.300136"
+     }
+    },
+    {
+     "name": "Jump Point Search (JPS)",
+     "when": "2011",
+     "idea": "Skip symmetric empty-space grid steps by jumping straight along corridors until a forced neighbor appears.",
+     "cost": "10–30× faster than grid A*",
+     "good": "exact same shortest path as A* on uniform-cost grids with tiny open lists",
+     "bad": "uniform-cost grids only; breaks with weighted terrain like mud or roads",
+     "src": {
+      "kind": "paper",
+      "title": "Online Graph Pruning for Pathfinding On Grid Maps",
+      "by": "Daniel Harabor, Alban Grastien",
+      "year": 2011,
+      "venue": "AAAI 2011",
+      "doi": "10.1609/aaai.v25i1.7994"
+     }
+    },
+    {
+     "name": "NavMesh + Funnel smoothing",
+     "when": "2000s → (Recast/Detour)",
+     "idea": "Run A* on a coarse mesh of walkable convex polygons, then pull the path taut through portal edges.",
+     "cost": "very low (hundreds vs millions of nodes)",
+     "good": "smooth natural 3D routes across bridges, ramps and open rooms; modern 3D standard",
+     "bad": "dynamic obstacles need local carving or tile rebuilds"
+    },
+    {
+     "name": "Flow fields (vector fields)",
+     "when": "2006 → (Supreme Commander 2)",
+     "idea": "Run one reverse Dijkstra from the goal and store a unit direction arrow in every cell for all agents to read.",
+     "cost": "O(map) once, O(1) per agent",
+     "good": "scales to thousands of RTS or horde units sharing one destination",
+     "bad": "memory grows with distinct goals; coarse around narrow doorways"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "hierarchical-state-machines",
+  "num": "327",
+  "name": "Hierarchical state machines",
+  "level": "core",
+  "tagline": "group states inside parent states so shared transitions are written once",
+  "text": "A guard has six states: Patrol, Investigate, Chase, Attack, Flee, Stunned. Getting hit must stun it from any of them, and seeing the player must interrupt any calm state. In a flat state machine that is a transition from every state to Stunned and back, and the arrows multiply: six states with two global interrupts already need about twenty transitions. Add one state and you edit every other one. And after the stun wears off, which state should it go back to? A flat machine has forgotten.\n\nA ==hierarchical state machine== (HFSM) puts states inside ==parent states==. Patrol and Investigate live inside Calm; Chase and Attack inside Combat. A transition written on a parent applies to every child: 'saw the player' goes from Calm to Combat once, not from every calm state. An interrupt such as Stunned sits on the root and remembers the active child (==history==), so when it ends the guard resumes exactly what it was doing. David Harel introduced this in his 1987 statecharts.\n\nThe cost is a little more machinery: entering a state enters its parents first, leaving exits children first, and a transition must be checked from the deepest active state upward. In return the number of transitions grows with the number of groups, not with the square of the states.",
+  "sections": [
+   [
+    "When to use it",
+    "Use an HFSM when a character has clear modes (calm, alert, combat, dead) and inside each mode a few states, and when interrupts must return to what was happening. Use it for player controllers too: Grounded (idle, run, crouch) versus Airborne (jump, fall, glide). Move to a behavior tree or utility AI when choices depend on many scored factors rather than modes. A flat machine is still best under about five states."
+   ],
+   [
+    "Implementation example",
+    "```\nCombat = State(parent=Root, initial=Chase)\nCalm   = State(parent=Root, initial=Patrol, history=true)\nCalm.on('seePlayer', goto=Combat)\nCombat.on('lostPlayer', goto=Calm)\nRoot.on('hit', goto=Stunned, rememberHistory=true)\nStunned.on('timeout', goto=HISTORY)        // back to the state it left\n\nfunction dispatch(event):\n    for s in activeLeaf.pathToRoot():\n        t = s.transitionFor(event)\n        if t: change(activeLeaf, t.target); return\n```"
+   ],
+   [
+    "Common mistakes",
+    "Nesting too deep: past three levels nobody can tell which parent handled an event. Putting transitions on children that belong on the parent, which brings back the duplication. Forgetting to run onExit for every state between the leaf and the common ancestor, so a child's timers or effects leak. Re-entering a parent from the top (its initial child) when you meant to resume (history). Using the hierarchy for code reuse only, when the states do not really share transitions."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ]
+  ]
+ },
+ {
+  "slug": "behavior-trees",
+  "num": "49",
+  "name": "Behavior trees and utility AI",
+  "level": "core",
+  "tagline": "how an NPC picks what to do next",
+  "text": "A guard written as a pile of if-statements works for a week. Then designers ask for a reload, a cover check, a retreat when hurt and an investigate state, and every new behavior touches every old one. Nobody can say what the guard will do next, least of all the programmer.\n\nA ==behavior tree== turns the if-pile into a tree you can read. It is ticked several times a second from the root. A ==selector== tries its children in priority order until one succeeds (\"take cover, else fight, else patrol\"); a ==sequence== runs its children in order until one fails (\"see enemy, aim, fire\"). Leaves are conditions and actions, and an action can answer running, success or failure, so a move-to can take several seconds. Damian Isla described the approach for Halo 2 at GDC 2005, and Unreal, many Unity assets and most AAA studios use a version of it. Because the running branch is visible, debugging is a matter of watching which node is lit.\n\nThe cost is reactivity. A tree that only re-checks priorities when a branch finishes will keep patrolling while being shot, so higher-priority conditions must be able to abort the running branch. And trees choose by fixed order; when many needs compete with no clear priority, ==utility AI== scores the options instead.",
+  "sections": [
+   [
+    "When to use it",
+    "Behavior trees for most action-game enemies and companions. Utility AI when the right choice depends on many continuous factors. Finite state machines remain fine for small, fixed sets of states such as animation or door logic."
+   ],
+   [
+    "Implementation example",
+    "```\n// behavior tree\nSelector\n  Sequence [ CanSeePlayer, HasAmmo, Shoot ]\n  Sequence [ LowHealth, FindCover, MoveTo(cover) ]\n  Patrol\n// utility\nfor action in actions: action.score = product(curve_i(input_i)) * (action == current ? 1.2 : 1.0)\nif time - lastDecision > 0.5: current = argmax(actions, score)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Ticking the whole tree every frame for hundreds of NPCs instead of event-driven or time-sliced ticks. Huge trees with no subtrees. Utility scores with no commitment, so NPCs dither. Curves that are never visualized, so nobody knows why an action wins."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ],
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ]
+  ],
+  "family": {
+   "intro": "Game AI architectures trade strict designer predictability against reactive scoring and automatic multi-step planning.",
+   "rows": [
+    {
+     "name": "Finite State Machine (FSM)",
+     "when": "1980s →",
+     "idea": "Named states connected by explicit transition arrows; only one state runs at a time.",
+     "cost": "negligible",
+     "good": "dead simple, rock-solid for animation controllers and small enemy loops",
+     "bad": "transitions explode as states grow (spaghetti graphs)"
+    },
+    {
+     "name": "Hierarchical FSM (HFSM)",
+     "when": "1990s →",
+     "idea": "Nest sub-states inside super-states so shared transitions (like TakeDamage) live in one parent.",
+     "cost": "very low",
+     "good": "tames transition clutter while keeping FSM clarity",
+     "bad": "still rigid when priorities change dynamically mid-action"
+    },
+    {
+     "name": "Behavior Tree (BT)",
+     "when": "2004 → (Halo 2)",
+     "idea": "Tree of Selector, Sequence, Decorator and Leaf tasks ticked from the root; tasks return Running, Success or Failure.",
+     "cost": "low",
+     "good": "modular reusable subtrees, great visual editor debugging, industry standard",
+     "bad": "rigid left-to-right priority can feel robotic without cooldowns or utility selectors"
+    },
+    {
+     "name": "Utility AI",
+     "when": "2000 → (The Sims)",
+     "idea": "Score every candidate action continuously via response curves (health, distance, ammo) and pick the highest.",
+     "cost": "low–medium",
+     "good": "organic nuance and graceful trade-offs in open-ended sims and combat",
+     "bad": "can oscillate between close scores without inertia/hysteresis bonuses"
+    },
+    {
+     "name": "GOAP / HTN Planners",
+     "when": "2005 → (F.E.A.R., Horizon)",
+     "idea": "Search forward/backward over preconditions and effects to assemble multi-step action plans at run time.",
+     "cost": "medium",
+     "good": "emergent tactical improvisation (kick table for cover, flank, reload)",
+     "bad": "harder to author and debug when a designer wants exact scripted beats"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "utility-ai",
+  "num": "328",
+  "name": "Utility AI",
+  "level": "core",
+  "tagline": "score every action from 0 to 1 with response curves and pick the best",
+  "text": "Your survivor NPC should eat when hungry, sleep when tired, flee when a monster is near, and work otherwise. With if-statements you write 'if danger > 0.7 flee, else if hunger > 0.6 eat…' and soon the order of the ifs is the real design, and every new need means reordering them. Worse, a hungry, tired NPC near a weak monster does whatever the first branch says, not what makes sense.\n\n==Utility AI== scores every action and picks the highest. Each action multiplies a few ==considerations==. A consideration reads one input (hunger, distance to food, danger) and maps it to 0–1 through a ==response curve==: linear, quadratic, or an S-shaped logistic that stays low and then rises fast. 'Eat' might be hunger (quadratic) × food nearby (inverse distance) × not in danger. Because the result is multiplied, any consideration at 0 vetoes the action. Dave Mark and Kevin Dill presented this approach at GDC 2010 and it ships in games such as The Sims and many strategy titles.\n\nScores change smoothly, so without care the AI dithers between two actions with close scores. Give the current action a small ==momentum bonus== (about 10%) and re-score a few times a second, not every frame. The cost is tuning: curves are easy to read one at a time but their combinations surprise you, so you need a debug view that shows every score.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when an agent juggles many competing needs or options: needs-based life sims, companions choosing what to do next, choosing a target, a weapon or a cover spot, and strategy AI deciding what to build. Combine it with other structures: a behavior tree or HFSM for the mode, utility for choosing inside it. Avoid it for scripted sequences that must happen in a fixed order."
+   ],
+   [
+    "Implementation example",
+    "```\nlogistic(x, k=10, mid=0.5) = 1 / (1 + exp(-k * (x - mid)))\nEAT   = Action([Consider(hunger, quad(2)), Consider(foodDist, inverse), Consider(danger, 1 - logistic)])\nFLEE  = Action([Consider(danger, logistic(k=12, mid=0.6))])\n\nfunction score(action, npc):\n    s = 1\n    for c in action.considerations: s *= clamp(c.curve(c.input(npc)), 0, 1)\n    n = len(action.considerations); s += (1 - s) * (1 - 1/n) * s   // makeup\n    if action == npc.current: s *= 1.1                             // momentum\n    return s\n\nnpc.current = argmax(ACTIONS, score)   // 4 times per second\n```"
+   ],
+   [
+    "Common mistakes",
+    "Unnormalized inputs (distance in meters, health in points) fed straight into curves, so one consideration dominates. Adding scores instead of multiplying, so an action with one zero consideration still wins. Actions with more considerations always scoring lower because more factors under 1 are multiplied; apply the makeup factor. No momentum, so the NPC flips between eat and sleep every tick. Tuning by editing numbers blind, without a view of the scores over time."
+   ]
+  ],
+  "related": [
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ],
+   [
+    "goap-planning",
+    "Goal-oriented action planning"
+   ],
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ]
+  ]
+ },
+ {
+  "slug": "perception-and-stealth",
+  "num": "329",
+  "name": "Perception and stealth",
+  "level": "core",
+  "tagline": "view cones, line of sight, awareness meters and sound that follows corridors",
+  "text": "In a stealth game the player's whole plan rests on one question: can that guard see me? If the answer is a circle around the guard, walls do not matter and the player is spotted through solid stone. If the answer is instant, one pixel of exposure ends the run. Both feel unfair, and players stop playing.\n\nGood perception is layered. Sight uses a ==view cone== (an angle, often 90–120°, and a range), then a ==line of sight== ray from the eyes to a few points on the player (head, chest, feet), because seeing a hand around a corner is different from seeing nothing. Instead of an instant yes or no, a visible player fills an ==awareness meter==: faster when close, in the center of the cone and lit, slower at the edge and in the dark. Splinter Cell Blacklist and Thief both work this way, which gives the player time to duck back. Hearing should travel along walkable paths, not through walls: a noise is heard if the shortest path through the level to the guard is within its loudness range.\n\nThe cost is rays: 3 rays per guard per check, 30 guards at 10 checks a second is 900 raycasts a second, which is fine, but checking every frame for every guard is not. Run perception on a timer and only cast rays for targets already inside the cone and range.",
+  "sections": [
+   [
+    "When to use it",
+    "Use cones, line of sight and a meter in any game where hiding or flanking matters: stealth, shooters with flanking, horror. Use path-based hearing when walls should block sound (stealth, horror); plain distance is fine for loud shooters. For simple arcade enemies, a range check is enough and is honest as long as walls do not exist."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction senses(guard, player, dt):\n    to = player.chest - guard.eye; d = length(to)\n    seen = 0\n    if d < guard.range and dot(guard.fwd, to / d) >= cos(guard.fov / 2):\n        for p in [player.head, player.chest, player.feet]:\n            if not raycast(guard.eye, p, WALLS): seen += 1/3\n    rate = seen * (1 - d / guard.range) * light(player) * 2\n    guard.awareness = clamp(guard.awareness + (seen ? rate : -0.3) * dt, 0, 1)\n    if seen: guard.lastKnown = player.pos\n\nfunction hear(guard, noise):\n    return navPathLength(noise.pos, guard.pos, cap=noise.loud) <= noise.loud\n```"
+   ],
+   [
+    "Common mistakes",
+    "One ray to the player's pivot (at the feet), so a player behind a knee-high crate is invisible and one standing in a doorway with feet hidden is invisible too. Instant detection, so stealth turns into trial and error; use a meter. Hearing through walls with a straight-line distance check. Perception every frame for every guard on the main thread. Not showing the player the meter or the cone in some form, so they cannot learn the rules."
+   ]
+  ],
+  "related": [
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ]
+ },
+ {
+  "slug": "flow-fields",
+  "num": "60",
+  "name": "Flow fields",
+  "level": "core",
+  "tagline": "one map of arrows, a thousand units",
+  "text": "An RTS player selects 600 units and clicks on the enemy base. Run A* once per unit and the frame stalls for tens of milliseconds, and the paths that come back all hug the same corner, so the army queues in single file.\n\nA ==flow field== turns the problem around. Run one search outward from the goal over the whole grid, giving every cell its cost to reach the goal (the ==integration field==). Then store at each cell an arrow toward its cheapest neighbor. Every unit just reads the arrow under its feet, so the cost no longer grows with the number of units: one search serves 600 robots as cheaply as one. Elijah Emerson described the tiled version used in Supreme Commander 2, where the map is split into sectors and only the sectors on the route are computed.\n\nThe cost moves elsewhere. A flow field is per goal, so 20 different destinations mean 20 fields, and a whole-map field is memory and time you spend even for one unit. Units also still need ==local steering== (separation, avoidance) on top, or they stack on the same arrow. Use it when many units share a goal; use A* when each unit goes somewhere different.",
+  "sections": [
+   [
+    "When to use it",
+    "RTS armies, zombie hordes, crowds and tower defense: many agents, few destinations. For a handful of units with different goals, plain A* per unit is simpler and cheaper."
+   ],
+   [
+    "Implementation example",
+    "```\ncost = grid of 1 (walkable) or INF (wall)\ninteg = grid of INF; integ[goal] = 0; open = queue(goal)\nwhile open: c = open.pop()\n    for n in neighbors(c): if integ[c] + cost[n] < integ[n]: integ[n] = integ[c] + cost[n]; open.push(n)\nfor c in cells: dir[c] = normalize(lowestNeighbour(c, integ) - c)\n// every unit, every tick: no search at all\nv = bilinear(dir, unit.pos) * speed + separation(unit, nearby) ; unit.pos += v * dt\n```"
+   ],
+   [
+    "Common mistakes",
+    "Recomputing the whole field every frame. Units stacking on one cell because there is no separation steering. Diagonal moves that cut through wall corners. Using a flow field for one unit with a unique goal, where A* is cheaper. Rebuilding the whole map when one door opens instead of the affected sectors."
+   ]
+  ],
+  "related": [
+   [
+    "pathfinding",
+    "A* pathfinding"
+   ],
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ]
+ },
+ {
+  "slug": "ai-director",
+  "num": "333",
+  "name": "AI director",
+  "level": "core",
+  "tagline": "pace the game by tracking player stress: build up, peak, then relax",
+  "text": "Spawn a wave of enemies every 30 seconds and two players have opposite problems. The strong one is bored half the time; the weak one never gets a moment to heal and quits. A fixed timer paces the clock, not the player.\n\nAn ==AI director== watches the players and decides when and how much to spawn. Left 4 Dead's director, designed by Michael Booth, tracks an ==intensity== value for each survivor that rises when they take damage, are incapacitated or kill enemies close by, and decays over time. It then runs a ==pacing cycle==: build up (spawn until intensity hits a peak), sustain the peak for a few seconds, fade (stop spawning new threats, let the current ones finish), and relax (30–45 seconds of quiet before building again). It also places items and special enemies where players are about to go, not where they have been.\n\nThe effect is ==structured unpredictability==: every run has different events, but each one has a rhythm of tension and release, like a film. The cost is that tuning moves from level layouts into numbers and curves, and players who notice the director at work may feel managed; keep its decisions inside the fiction (a horde arrives because of an alarm, not because you healed).",
+  "sections": [
+   [
+    "When to use it",
+    "Use it in replayable action games where pacing matters more than authored encounters: co-op shooters, horde modes, survival, roguelites, horror (pace scares by stress). Use it lightly to place pickups and to decide when to spawn ambient threats in open worlds. Do not let it replace authored set pieces that need to play the same every time."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction tick(dt):\n    for p in players: p.intensity = decay(p.intensity, dt) if p.calmFor > 2 else p.intensity\n    I = max(p.intensity for p in players)\n    switch phase:\n        BUILD:   if timer.every(waveGap): spawnAhead(wave)\n                 if I >= PEAK: phase = SUSTAIN; t = 0\n        SUSTAIN: if (t += dt) > 4: phase = FADE\n        FADE:    if I < 0.3 and enemies.empty(): phase = RELAX; t = 0\n        RELAX:   if (t += dt) > relaxTime: phase = BUILD\n```"
+   ],
+   [
+    "Common mistakes",
+    "Spawning in view of the player, which breaks immersion. Using only damage taken as stress, so a skilled player is never pushed. Relax phases so long the game is boring, or so short there is no relief. Making difficulty purely adaptive so skilled players are punished and weak ones are carried; keep a skill floor and ceiling. Opaque tuning: without logging intensity and phases per session, nobody can tell why a run felt flat."
+   ],
+   [
+    "Why it matters today",
+    "Directors are now common far beyond Left 4 Dead: horror games pace scares by player stress, and roguelites and co-op shooters adjust spawns live. The intensity graph is also a strong telemetry signal for designers."
+   ]
+  ],
+  "related": [
+   [
+    "sense-think-act",
+    "Sense, think, act"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ]
+  ]
+ },
+ {
+  "slug": "navmesh-generation",
+  "num": "331",
+  "name": "Navigation mesh generation",
+  "level": "deep",
+  "tagline": "turn level geometry into convex walkable polygons, then path and string-pull through them",
+  "text": "A* on a grid works, but a 500 × 500 m level at 0.5 m cells is a million nodes, and the path it returns is a staircase that agents walk like robots. Grids also ignore the agent's size, so a large creature plans through a gap it cannot fit.\n\nA ==navigation mesh== stores the walkable space as a few hundred convex polygons. Inside a convex polygon an agent can walk in a straight line between any two points, so the graph is small and paths are smooth. Recast, written by Mikko Mononen and used in Unity, Unreal and Godot, builds it automatically: voxelize the level geometry, mark voxels walkable if the slope and the head clearance fit, ==erode by the agent radius== so walls are grown by the agent's size, split the walkable area into regions, trace their contours and triangulate them into convex polygons. Doors between polygons are ==portals==.\n\nA path query is then A* over polygons, followed by the ==funnel algorithm== (string pulling): walk through the portals keeping a funnel of the left and right edges, and add a corner only where the funnel closes. The result hugs corners at exactly the agent's radius. Building costs milliseconds to seconds per tile, so build offline and rebuild only changed tiles at runtime.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a navmesh for any 3D game with walking agents and for 2D games with irregular, non-tile spaces. Use a grid when the world already is a grid (tactics, RTS on tiles) or changes every frame everywhere. Use a flow field when hundreds of agents share one goal. Add off-mesh links for jumps, ladders and doors, and a separate mesh per agent size class (human, large creature, vehicle)."
+   ],
+   [
+    "Implementation example",
+    "```\n// string pulling: portals = [(left, right)] between consecutive polygons\nfunction funnel(start, portals, goal):\n    apex = start; left = right = start; path = [start]\n    for (pl, pr) in portals + [(goal, goal)]:\n        if cross(apex, right, pr) <= 0:              // right edge tightens\n            if apex == right or cross(apex, left, pr) > 0: right = pr\n            else: path.append(left); apex = left; restart from left's portal; continue\n        if cross(apex, left, pl) >= 0:               // left edge tightens\n            if apex == left or cross(apex, right, pl) < 0: left = pl\n            else: path.append(right); apex = right; restart from right's portal; continue\n    path.append(goal); return path\n```"
+   ],
+   [
+    "Common mistakes",
+    "Building with a cell size larger than the agent radius, so doorways close or the mesh leaks through thin walls. One navmesh for all agent sizes, so big creatures plan through gaps they cannot fit. Walking polygon centers instead of string pulling, so agents zigzag. Rebuilding the whole mesh when one door opens; use tiles and obstacles (carving). Forgetting off-mesh links, so agents cannot use ladders or jumps that the player uses all the time."
+   ],
+   [
+    "Why it matters today",
+    "Every major engine ships Recast or a descendant, so the parameters (agent radius, cell size, max slope) are the same everywhere; understanding the build steps is what lets you fix 'agents will not go through that door'."
+   ]
+  ],
+  "related": [
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "rvo-crowd-avoidance",
+    "Reciprocal collision avoidance"
+   ]
+  ]
+ },
+ {
+  "slug": "goap-planning",
+  "num": "330",
+  "name": "Goal-oriented action planning",
+  "level": "deep",
+  "tagline": "let the AI search for a sequence of actions that reaches its goal",
+  "text": "Your soldier should kill the enemy. If it has a loaded gun, shoot. If the gun is empty, reload; if there is no ammo, find some; if there is a grenade and the enemy is behind cover, throw it. Hand-writing every case in a state machine or tree grows fast, and each new action, such as 'pick up a gun from a dead ally', means rewiring the cases.\n\n==Goal-oriented action planning== (GOAP) turns the cases into a search. The world is a set of facts (hasGun, gunLoaded, seesEnemy). Each action lists ==preconditions== (facts that must be true), ==effects== (facts it makes true) and a ==cost==. A goal is a set of facts, such as enemyDead. The planner runs A* through world states: from the current facts, apply every action whose preconditions hold, and stop at the cheapest state that satisfies the goal. The path is the plan. Jeff Orkin built this for F.E.A.R. (2005) from the 1971 STRIPS planner, and his soldiers flanked, took cover and knocked over tables without anyone scripting those sequences.\n\nPlanning is costly next to a tree lookup: each expansion copies a world state and tests every action. Keep facts few (F.E.A.R. used a small fixed set), plan only when the goal or the world changes, and cap expansions. Its sister approach, the ==HTN planner== (hierarchical task network), decomposes tasks with designer-written methods instead of searching freely, which is faster and easier to control.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GOAP when agents have many actions that combine in different orders to reach a few goals, and when you want emergent but sensible sequences: tactical shooters, survival sims, immersive sims. Use an HTN planner when designers want more control over the shape of plans or when planning must be very cheap. Use behavior trees or state machines when behavior is mostly fixed sequences; a planner adds cost and makes behavior harder to predict."
+   ],
+   [
+    "Implementation example",
+    "```\nACTIONS = [\n  Action('shoot',      pre={gunLoaded, seesEnemy}, post={enemyDead},   cost=1),\n  Action('reload',     pre={hasGun, hasAmmo},      post={gunLoaded},   cost=1),\n  Action('getAmmo',    pre={ammoNearby},           post={hasAmmo},     cost=2),\n  Action('throwNade',  pre={hasGrenade},           post={enemyDead},   cost=3),\n]\nfunction plan(start, goal):\n    open = PQ([(h(start), start, [])]); seen = {}\n    while open and expansions++ < 200:\n        (f, s, path) = open.pop()\n        if goal <= s: return path\n        for a in ACTIONS if a.pre <= s:\n            n = s | a.post; g = cost(path) + a.cost\n            if n not in seen or g < seen[n]: seen[n] = g; open.push((g + h(n), n, path + [a]))\n    return none\n```"
+   ],
+   [
+    "Common mistakes",
+    "Too many facts and actions, so the search explodes; F.E.A.R. kept the state small and pushed details into procedural checks. Replanning every frame instead of on change. Plans that assume the world stays still: each action must re-check its preconditions as it runs and fail fast. Costs that do not reflect what designers want, so the AI picks a weird but cheap plan; tune costs, and add procedural preconditions such as 'path exists'. No debug view, so a missing effect (reload does not set gunLoaded) looks like the AI being stupid."
+   ]
+  ],
+  "related": [
+   [
+    "behavior-trees",
+    "Behavior trees"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ]
+ },
+ {
+  "slug": "rvo-crowd-avoidance",
+  "num": "332",
+  "name": "Reciprocal collision avoidance (RVO/ORCA)",
+  "level": "deep",
+  "tagline": "each agent picks a velocity that cannot collide, assuming the other dodges half",
+  "text": "Twenty units cross a square from opposite sides. With repulsion forces they jam in the middle, shove each other through and jitter. With pathfinding alone they walk into each other because paths ignore moving agents. Players see a crowd that behaves like marbles, not people.\n\nVelocity obstacles look at speeds, not positions. For a neighbor B, the ==velocity obstacle== is the set of velocities of A that would collide with B within a ==time horizon== (say 2 s). Pick a velocity outside it and you are safe, if B keeps going. But B does the same, and both dodge, then both swing back: oscillation. ==Reciprocal== velocity obstacles (van den Berg, Lin and Manocha, 2008) fix this by having each agent take half the responsibility. ==ORCA== (Optimal Reciprocal Collision Avoidance, 2011) turns each neighbor into a half-plane of allowed velocities and finds the allowed velocity closest to the preferred one with a small linear program, in time linear in the number of neighbors.\n\nIt needs no communication, only neighbors' positions and velocities, and guarantees no collisions when all agents use it and a solution exists. It does not plan: it fixes the next step only, so pair it with pathfinding for the route. Dense, perfectly symmetric scenes can deadlock, which is why the RVO2 library's examples add a tiny random perturbation.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for crowds of agents moving in open areas: RTS units, pedestrians, zombies, flocks of vehicles, sports players. Use it as the local layer under a navmesh or flow field path. For a few agents, steering separation is simpler. For tightly packed, pushing crowds (concerts, mosh pits), add physics or a density-based model, because ORCA keeps agents apart rather than letting them press together."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each agent a:\n    lines = []\n    for b in neighbors(a, radius = a.neighborDist, max = 10):\n        relPos = b.pos - a.pos; relVel = a.vel - b.vel\n        u = smallestChangeToLeaveVO(relPos, relVel, a.r + b.r, tau)   // vector to VO edge\n        n = outwardNormal(u)\n        lines.append(HalfPlane(point = a.vel + u/2, normal = n))      // take half\n    a.newVel = closestPointInHalfPlanes(a.prefVel, lines, a.maxSpeed) // 2D linear program\nfor each agent a: a.vel = a.newVel; a.pos += a.vel * dt\n```"
+   ],
+   [
+    "Common mistakes",
+    "Updating each agent's velocity in place while others still read it; compute all new velocities, then apply. A time horizon too long (agents dodge things far away and wander) or too short (last-moment swerves). Feeding the goal direction instead of the path's next corner as the preferred velocity, so agents avoid each other into walls. Perfectly symmetric setups that deadlock; perturb. Brute-force neighbor search over all agents; use a grid. Expecting it to handle static walls without obstacle lines (RVO2 adds them separately)."
+   ]
+  ],
+  "related": [
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "navmesh-generation",
+    "Navigation mesh generation"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "spatial-partitioning",
+    "Spatial partitioning"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,470 @@
+[
+ {
+  "slug": "untangling-the-update-loop",
+  "num": "334",
+  "name": "Untangling the update loop",
+  "level": "intro",
+  "tagline": "run the frame in fixed phases so every object reads a consistent world",
+  "text": "Your character jitters on screen while the background scrolls smoothly. A homing missile sometimes hits and sometimes passes through its target. A bullet fired this frame moves twice. None of these bugs is in the object that misbehaves; they all come from when each object updates relative to the others.\n\nIn a small game every object has an update function, and the loop calls them in the order they sit in a list, usually the order they were created. Then order becomes hidden behavior: the camera, created first, follows the player's position from ==last frame==, and the gap between the two changes with every frame time, which is the jitter. Objects created mid-update run in the same frame or not depending on where they land in the list. Robert Nystrom's Game Loop and Update Method chapters describe this trap.\n\nThe fix is to split the frame into ==phases== that always run in the same order: read input, run gameplay logic, step physics, move cameras, then draw. Inside a phase, order should not matter; between phases it is fixed. Spawns and deletions made during a phase wait in a queue and apply at the phase boundary (==deferred changes==). Overwatch runs its systems in a fixed order every tick for exactly this reason. The cost is a little planning: each piece of code must declare which phase it belongs to.",
+  "sections": [
+   [
+    "When to use it",
+    "Use phases from the first prototype that has a camera, physics and more than a handful of interacting objects. Engines already have them (Unity's Update/FixedUpdate/LateUpdate, Unreal's tick groups); the lesson is to put each script in the right one. When you find yourself writing 'execution order' numbers on dozens of scripts, the phases are too coarse: add one, rather than ordering scripts one by one."
+   ],
+   [
+    "Implementation example",
+    "```\nPHASES = [INPUT, GAMEPLAY, PHYSICS, POST_PHYSICS, RENDER]\nfunction frame(dt):\n    for phase in PHASES:\n        for obj in registered[phase]: obj.update(dt)\n        applyQueuedSpawnsAndDestroys()    // never mid-phase\n\ncamera.register(POST_PHYSICS)   // reads the player after it moved\nplayer.register(GAMEPLAY)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Relying on list or creation order, which changes when someone adds an object. Following the player with the camera in the same phase as the player, so it lags one frame depending on order. Creating or deleting objects while iterating the list, so some updates are skipped or doubled. Fixing order bugs with per-script priority numbers until nobody knows the real order. Reading another object's state in the same phase where it is being written, which is a data race the moment the phase goes multithreaded."
+   ],
+   [
+    "Why it matters today",
+    "Order bugs grow with team size and with multithreading. Unity's LateUpdate, Unreal's tick groups and ECS system ordering are all the same idea, and knowing it is the difference between fixing jitter in a minute and chasing it for a week."
+   ]
+  ],
+  "related": [
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ]
+  ]
+ },
+ {
+  "slug": "component-composition",
+  "num": "87",
+  "name": "Component composition over inheritance",
+  "level": "intro",
+  "tagline": "build objects from small parts instead of a deep class tree",
+  "text": "You start with a class tree: GameObject, then Actor, then Character, then Enemy, then FlyingEnemy. It looks tidy until a designer asks for a crate that can be damaged. Crates are not characters, so you copy the health code into Crate. Then a flying pickup, then a door with health. Each new idea lands in two branches at once, and the same ability gets written twice.\n\n==Composition== flips the question from \"what is this object?\" to \"what can it do?\". An object is a container, and behavior comes from the ==components== attached to it: Renderer, Collider, Health, Flies, AIController. Each component does one job and talks to its siblings through a small interface or a message. A damageable crate is a box with Renderer, Collider and Health; a flying enemy adds Flies. Designers make new kinds of objects by combining parts, often without writing code. Scott Bilas built Dungeon Siege this way in 2002, Mick West described refactoring Tony Hawk's games toward it in 2007, and Unity's GameObject, Unreal's Actor components and Godot's node tree are all versions of it.\n\nThe cost is indirection. A component must find its siblings (look them up once at start, never every frame), and the order components update in becomes a thing to manage. Composition is not ECS: here components still carry their own methods and live inside their object.",
+  "sections": [
+   [
+    "When to use it",
+    "Default for gameplay objects in Unity, Unreal and Godot. Use inheritance only for true 'is-a' relationships that will never need mixing, and keep it shallow. Move to ECS for very large counts of similar entities."
+   ],
+   [
+    "Implementation example",
+    "```\nclass Entity:\n    components = []\n    def get<T>(): return first c in components where c is T\n\nclass Health(Component):\n    hp, maxHp\n    onDied = Event()\n    def damage(n):\n        hp -= n\n        if hp <= 0: onDied.raise()\n\n// a breakable crate and an enemy share Health without sharing a base class\ncrate = Entity(Mesh, Collider, Health, LootDropper)\nenemy = Entity(Mesh, Collider, Health, NavAgent, AIBrain)\n\nclass LootDropper(Component):\n    def start(): owner.get<Health>().onDied += drop\n```"
+   ],
+   [
+    "Common mistakes",
+    "God components that do everything (PlayerController with 3,000 lines). Components calling GetComponent or tree searches every frame instead of caching. Hidden ordering dependencies between components on the same object. Rebuilding a class hierarchy out of component base classes. Tight coupling where a component reaches into another's private fields. Too many tiny components that cost more in overhead and wiring than they save."
+   ]
+  ],
+  "related": [
+   [
+    "entity-component-system",
+    "Entity Component System"
+   ],
+   [
+    "event-bus",
+    "Event bus and observer"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "state-machine",
+    "State machine"
+   ],
+   [
+    "gameplay-ability-system",
+    "Gameplay ability system"
+   ]
+  ]
+ },
+ {
+  "slug": "data-driven-design",
+  "num": "92",
+  "name": "Data-driven design",
+  "level": "intro",
+  "tagline": "numbers and content live in data files, not in code",
+  "text": "A designer wants the axe to hit a little harder. They ask a programmer, who changes a constant, rebuilds, and sends a new build ten minutes later. Then the designer wants it a little less. Thirty tweaks like that eat an afternoon, and most of the time is spent waiting.\n\n==Data-driven design== moves what makes a sword different from an axe (damage, speed, mesh, sound, rarity) out of code and into data files. Code defines the kinds of things and the rules; data defines the instances. Robert Nystrom calls the core idea the ==Type Object==: one Monster class plus one data record per breed, instead of a subclass per breed. Unity has ScriptableObjects, Unreal has Data Assets and Data Tables, Godot has Resources, and many teams import spreadsheets. With hot reload, a designer can change the number while the game runs and see the axe hit harder on the next swing.\n\nThe cost: bad data is now a runtime bug. A typo in a file can crash the game, and a reference to a renamed asset can silently become nothing. So a ==schema== with types and ranges, a validator that runs on import and clear error messages (\"axe.damage = -5: must be 1 to 999\") become part of the system.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for anything designers tune or add a lot of: weapons, enemies, items, abilities, loot tables, dialogue, levels, difficulty settings, economy numbers. Keep core rules and algorithms in code. Do not build a scripting language in data unless you truly need one."
+   ],
+   [
+    "Implementation example",
+    "```\n// definition (data asset / JSON row), shared and read-only\nWeaponDef { id: \"axe_iron\", damage: 18, swingTime: 0.7, mesh: \"axe_01\", rarity: COMMON }\n\n// runtime instance\nclass Weapon:\n    def init(def): self.def = def; self.durability = 100\n    def hit(target): target.damage(def.damage * buffs.multiplier)\n\n// import + validate\nfor row in csv(\"weapons.csv\"):\n    assert 0 < row.damage <= 500, f\"{row.id}: damage out of range\"\n    assert exists(row.mesh), f\"{row.id}: missing mesh {row.mesh}\"\n    defs[row.id] = WeaponDef(row)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Writing to a shared definition at runtime (in Unity, changing a ScriptableObject in Play Mode persists in the editor and leaks between instances). No validation, so a typo in a spreadsheet crashes a build days later. Referencing definitions by display name instead of stable ID, breaking saves when names change. Designing a data format so flexible it becomes an untested programming language. Loading every definition and everything it references at startup, hurting memory and load times."
+   ]
+  ],
+  "related": [
+   [
+    "component-composition",
+    "Component composition"
+   ],
+   [
+    "async-asset-loading",
+    "Async asset loading"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ],
+   [
+    "stat-modifiers",
+    "Stat systems and modifiers"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ]
+  ]
+ },
+ {
+  "slug": "event-bus",
+  "num": "88",
+  "name": "Event bus and observer",
+  "level": "core",
+  "tagline": "announce that something happened without knowing who cares",
+  "text": "An enemy dies. The achievement system wants to know, so does the kill counter, the audio, the quest log and the analytics. If the enemy's death code calls each of them directly, it now depends on six systems, and adding a seventh means editing combat code that has nothing to do with achievements.\n\nThe ==observer pattern== lets the enemy announce \"I died\" and lets any number of listeners react, without the sender knowing who they are. Engines build this in: C# events, UnityEvents, Unreal multicast delegates, Godot signals. An ==event bus== goes one step further: a shared hub where senders publish by event type and listeners subscribe by type, so the two sides never reference each other at all. Audio, UI and analytics stay out of gameplay code.\n\nThe cost is that the flow of control becomes invisible. It is hard to see who reacts, in what order, and whether a listener fires another event that fires the first one again. Immediate events run inside the sender's call, which is simple but re-entrant. A ==queued event== is stored and dispatched later at a known point in the frame, which avoids re-entrancy and lets you spread work, at the price of a frame of delay. And every subscription must be removed when its owner dies, or a restart leaves dead listeners behind.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for one-to-many notifications across systems that should not know each other: UI, audio, VFX, achievements, analytics, tutorials. Do not use it for request/response, for logic that needs a guaranteed order, or for tight per-frame data flow; call the function directly or use a query instead."
+   ],
+   [
+    "Implementation example",
+    "```\nbus = EventBus()\n\nstruct EnemyDied { id, position, killer }\n\n// listeners\nachievements.sub = bus.subscribe<EnemyDied>(onKill, owner=achievements)\naudio.sub        = bus.subscribe<EnemyDied>(playDeathSfx, owner=audio)\n\n// sender knows nothing about listeners\nbus.publishQueued(EnemyDied{e.id, e.pos, attacker})\n\n// once per frame, after gameplay update\ndef bus.drain():\n    while queue not empty:\n        ev = queue.pop()\n        for h in handlers[type(ev)]:\n            if h.owner.alive: h.fn(ev)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Forgetting to unsubscribe, so destroyed objects keep receiving events (leaks or null-reference crashes, very common with C# events and lambdas). Relying on listener order. Events that raise other events in a long invisible chain ('event spaghetti') nobody can debug. Using string event names with typos that fail silently. Using the bus for things that should be a direct call, which hides real dependencies. Raising events from worker threads into main-thread listeners."
+   ]
+  ],
+  "related": [
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "service-locator-and-dependency-injection",
+    "Service locator and dependency injection"
+   ],
+   [
+    "component-composition",
+    "Component composition"
+   ],
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ],
+   [
+    "state-machine",
+    "State machine"
+   ]
+  ]
+ },
+ {
+  "slug": "command-pattern",
+  "num": "89",
+  "name": "Command pattern",
+  "level": "core",
+  "tagline": "turn actions into data you can queue, undo, replay and send",
+  "text": "Input code calls player.jump() directly. That works until you want a key rebinding screen, an undo button in your level editor, an AI that drives the same character, or a replay of the bug a tester saw. Each needs its own path into the game, and none of them agree.\n\nA ==command== is an action turned into data: \"jump\", \"move unit 7 to (12, 4)\". Input creates a command and hands it to whoever executes it. That small change pays off many times. Rebinding means changing which command a button makes. A player, an AI and the network can all produce the same commands. Each command can know how to reverse itself, or store the state it changed, so you get ==undo and redo==. And if you record the stream of commands with the tick each one applies to, you can play the match again.\n\nThat last trick has a condition. Replays and ==deterministic lockstep== networking both rest on the same idea: the same starting state, the same seed and the same command list give the same game. That only holds if the simulation itself is deterministic, with a fixed timestep and no unseeded random numbers. The demo shows what happens when it is not: the recording plays back slightly wrong and the error grows.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for undo/redo in editors and puzzle or strategy games, input remapping, replays and kill-cams, turn-based and RTS games, lockstep or rollback networking, and AI that should drive the same interface as the player. Overkill for a simple action game where input directly drives a character controller and nothing needs recording."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct MoveCmd { unitId, from, to, tick }\n    def execute(world): world.units[unitId].pos = to\n    def undo(world):    world.units[unitId].pos = from\n\ndef onClick(target):\n    u = selected\n    processor.submit(MoveCmd(u.id, u.pos, target, world.tick + inputDelay))\n\ndef processor.step(world):\n    for c in pending where c.tick == world.tick (sorted by player, seq):\n        if valid(c, world):\n            c.execute(world); undoStack.push(c); redoStack.clear(); log.append(c)\n\n// replay: same initial state + seed + log -> same result\n```"
+   ],
+   [
+    "Common mistakes",
+    "Commands that hold live object references instead of IDs, so they cannot be saved, sent or replayed. Undo implemented by reversing math that is not exactly reversible (floats, clamping); store the old value instead. Replays that drift because something outside the command stream (frame-rate-dependent physics, unseeded random, iteration over unordered sets) affects the simulation. Undo stacks with no size cap. Making every tiny UI action a command."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "client-prediction",
+    "Client prediction"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ]
+  ]
+ },
+ {
+  "slug": "game-state-stack",
+  "num": "335",
+  "name": "Game state stack",
+  "level": "core",
+  "tagline": "screens on a stack: push to open, pop to go back, only the top one runs",
+  "text": "Open the inventory, press pause, unpause, and enemies start walking behind the inventory screen. Talk to a merchant from inside the inventory, close the dialog, and the game unpauses with the inventory still on screen. Each screen kept its own flag and decided on its own whether gameplay runs, and the flags disagree.\n\nA ==state stack== (a pushdown automaton, in Nystrom's Game Programming Patterns) keeps the active screens in order. Opening a screen ==pushes== it, closing ==pops== it and returns to exactly the screen below. Only the top state receives input. Each state also says whether states below it still update (a transparent HUD lets gameplay run; a pause menu does not) and whether they still draw (a dialog box over the world draws the world underneath).\n\nBecause the stack is the only source of truth, 'is the game paused' is a question with one answer. The same idea organizes the whole game: boot, main menu, loading, gameplay and results are states, and loading a level is a transition with clear enter and exit steps. The cost is discipline: every screen must go through push and pop, never toggle visibility on its own.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a stack for any game with nested screens: pause over gameplay, inventory over gameplay, confirm dialog over inventory, and for top-level flow (menu, loading, play, results). Use a flat state machine instead when screens never nest. Keep in-world UI that does not stop the game (a HUD, a minimap) outside the stack."
+   ],
+   [
+    "Implementation example",
+    "```\nclass StateStack:\n    stack = []; pending = []\n    push(s): pending.append(('push', s))\n    pop():   pending.append(('pop', None))\n    frame(dt, input):\n        stack[-1].handleInput(input)                    // top only\n        for s in reversed(stack):\n            s.update(dt)\n            if s.blocksUpdate: break                   // pause stops gameplay\n        first = max(i for i, s in enumerate(stack) if s.blocksDraw or i == 0)\n        for s in stack[first:]: s.draw()\n        for (op, s) in pending: apply(op, s)          // onExit/onEnter/onPause/onResume\n        pending = []\n```"
+   ],
+   [
+    "Common mistakes",
+    "Screens that set a global paused flag directly, which brings back the disagreement the stack removes. Changing the stack in the middle of iterating it. Sending input to every state, so pressing Escape closes two menus at once. Forgetting onResume, so the state below does not refresh (for example the inventory does not show an item bought in the dialog on top). Using real time instead of gameplay time for in-game timers, so cooldowns tick under a pause menu."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "State machines"
+   ],
+   [
+    "untangling-the-update-loop",
+    "Untangling the update loop"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ]
+  ]
+ },
+ {
+  "slug": "update-order-and-tick-groups",
+  "num": "91",
+  "name": "Update order and tick groups",
+  "level": "core",
+  "tagline": "who runs first each frame decides whether things lag a frame behind",
+  "text": "Your game runs at a locked 120 frames per second, and yet the sword in the hero's hand visibly trails the hand when they turn. Nothing is slow. The sword simply read the hand's position before animation moved it, so it is always drawing where the hand was one frame ago.\n\nEvery frame the engine updates many objects, and ==update order== decides what each one sees. Engines give you ==phases== for this: input, fixed physics steps, gameplay, animation and IK, a late update for things attached to other things, the camera, then rendering. Unity has Update, FixedUpdate and LateUpdate plus Script Execution Order; Unreal has ==tick groups== (PrePhysics, DuringPhysics, PostPhysics, PostUpdateWork) and tick prerequisites between actors; Godot has _process and _physics_process with priorities. The rule is that data flows one way: input, simulation, animation, attachments, camera, render.\n\nThe cost is that order is a design decision you must make on purpose, and keep making. Every new system needs a phase and, sometimes, an explicit dependency on another system, and a dependency in the wrong direction brings the one-frame lag right back. A debug view that lists the systems in the order they ran is worth more than any rule.",
+  "sections": [
+   [
+    "When to use it",
+    "Always, but it matters most for cameras, attachments, characters with IK, physics-driven objects and anything that reads another object's transform. Decide it early; untangling it later is painful."
+   ],
+   [
+    "Implementation example",
+    "```\nphases = [Input, PreSim, Fixed, Sim, Anim, PostAnim, Camera, UI]\n\ndef frame(dt):\n    run(Input)\n    run(PreSim, dt)\n    acc += dt\n    while acc >= FIXED: run(Fixed, FIXED); acc -= FIXED\n    run(Sim, dt)\n    run(Anim, dt)        // poses and IK\n    run(PostAnim, dt)    // weapons snap to final hand pose\n    run(Camera, dt)      // follows final player transform\n    run(UI, dt)\n    render(alpha = acc / FIXED)\n\ndef run(phase, dt):\n    for s in topoSort(systems[phase], by=dependsOn): s.update(dt)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Cameras in Update instead of after movement and animation, causing jitter. Relying on the order objects happen to be created or loaded, which changes between editor and build. Reading physics results in the same phase they are written. Thousands of tiny per-object Update calls with high per-call overhead. Using script execution order or tick prerequisites as a band-aid on hundreds of scripts instead of fixing data flow. Mixing frame-rate dependent movement into the fixed physics step or the other way round."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "delta-time",
+    "Delta time"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ],
+   [
+    "entity-component-system",
+    "Entity Component System"
+   ],
+   [
+    "camera-deadzone",
+    "Camera deadzone"
+   ]
+  ]
+ },
+ {
+  "slug": "service-locator-and-dependency-injection",
+  "num": "90",
+  "name": "Service locator and dependency injection",
+  "level": "core",
+  "tagline": "how code finds audio, saves and analytics without global singletons",
+  "text": "Your loot-drop calculator is twenty lines of math, and you cannot test it without booting the whole game, because it calls AudioManager.Instance.Play() and Telemetry.Instance.Log(). Every class that touches a ==singleton== carries the whole engine along with it.\n\nSingletons are hidden global state: any code can reach them, load order becomes fragile, and you cannot swap one for a test or a different console. A ==service locator== is a registry. Services are registered once at start-up and code asks the locator for an interface (IAudio), so a silent audio service for tests or a platform-specific save service changes in one place. ==Dependency injection== goes further: an object receives what it needs through its constructor or fields, wired up at one composition root, so its dependencies are visible in its signature and nothing reaches out to a global. Martin Fowler named and compared both patterns in 2004. Engines have their own forms: Unreal subsystems, Godot autoloads, Unity containers such as VContainer and Zenject.\n\nThe cost is ceremony. Injection adds constructor parameters and wiring code, and a locator still hides dependencies, just behind one door instead of many. Use it for the handful of true services (audio, saves, analytics, platform), not for every object in the game.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a locator or injection for cross-cutting services that differ by platform, build or test (save, achievements, platform services, audio backend, analytics). Plain direct references are better for things inside one feature. A singleton is acceptable only for truly global, stateless, engine-level utilities. Full DI containers pay off in larger codebases and teams; small projects can use a simple locator."
+   ],
+   [
+    "Implementation example",
+    "```\ninterface ISaveStore { write(slot, bytes); read(slot) }\n\n// composition root, runs first\nservices = Services()\nservices.register<ISaveStore>( platform == CONSOLE ? ConsoleSave() : FileSave() )\nservices.register<IAudio>( headless ? NullAudio() : EngineAudio() )\n\n// injection: dependencies are explicit\nclass Checkpoint:\n    def init(save: ISaveStore, audio: IAudio):\n        self.save = save; self.audio = audio\n    def reached():\n        save.write(\"auto\", world.serialize()); audio.play(\"checkpoint\")\n\n// locator fallback: resolve once, cache\nsave = services.get<ISaveStore>()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Calling the locator everywhere, which is just a singleton with extra steps and still hides dependencies. Services that depend on each other in a cycle at startup. Resolving services every frame instead of caching. Static singletons that survive scene reloads with stale state. Huge DI container setups with reflection costs on platforms with AOT compilation (IL2CPP, consoles) or slow startup. No null fallback, so a missing service crashes far from the cause."
+   ]
+  ],
+  "related": [
+   [
+    "event-bus",
+    "Event bus and observer"
+   ],
+   [
+    "component-composition",
+    "Component composition"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ]
+  ]
+ },
+ {
+  "slug": "data-oriented-design",
+  "num": "61",
+  "name": "Data-oriented design and ECS",
+  "level": "deep",
+  "tagline": "lay out data the way the loop reads it",
+  "text": "Your movement update touches 40,000 units and the profiler says most of the frame is spent waiting, not computing. Each unit is a heap object of a few hundred bytes with its position and velocity mixed in among names, inventories and dialogue. The CPU fetches memory in 64-byte ==cache lines==, so to read 16 useful bytes it drags in 64 and throws most of them away, and every object lives somewhere else in memory.\n\n==Data-oriented design== starts from the data the loop reads, not from the objects in the design document. Put the fields one system needs side by side in arrays (==structure of arrays==), process them in a tight loop with no virtual calls, and keep cold fields elsewhere. Now each cache line holds 16 floats the loop will use, and the hardware prefetcher sees the linear pattern and fetches ahead. Mike Acton's CppCon 2014 talk is the classic argument: the purpose of a program is to transform data, so design for the data and the hardware it runs on.\n\nThe cost is that the code no longer looks like the game's concepts, and a change to what a system reads can mean a change to the layout. It pays off for systems that touch thousands of similar things every frame. Entity Component System frameworks build this layout in.",
+  "sections": [
+   [
+    "When to use it",
+    "Large counts of similar entities: projectiles, crowds, particles, physics bodies, building pieces, AI agents; and any loop that shows memory stalls in the profiler. Overkill for UI, menus and unique gameplay scripts, where readability beats cache layout."
+   ],
+   [
+    "Implementation example",
+    "```\n// object-oriented: each Enemy is a heap object; update() touches scattered memory\nfor e in enemies: e.update(dt)\n// data-oriented: one array per field, one tight loop per system\nstruct Enemies { float x[N], y[N], vx[N], vy[N]; int hp[N]; }\nfor i in 0..count: x[i] += vx[i] * dt; y[i] += vy[i] * dt     // linear, prefetch-friendly, SIMD-able\n// ECS form: system runs over every chunk that has Position + Velocity\nforeach (ref Position p, in Velocity v) in query: p.value += v.value * dt\n```"
+   ],
+   [
+    "Common mistakes",
+    "Converting everything to ECS, including code that runs once per frame and gains nothing. Structural changes (adding or removing components) inside hot loops, which move entities between chunks. Storing big rarely-used fields next to hot ones. Measuring with a debug build, where the gains do not show. Keeping references between entities as pointers instead of IDs."
+   ]
+  ],
+  "related": [
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ]
+ },
+ {
+  "slug": "entity-component-system",
+  "num": "86",
+  "name": "Entity Component System (ECS)",
+  "level": "deep",
+  "tagline": "entities are IDs, components are plain data, systems are loops",
+  "text": "You have 60,000 entities, and composition with component objects has made each one a little tree of heap allocations. The movement loop visits each entity, finds its transform and its velocity, and chases pointers across memory to do two additions. It is clean code, and in the demo it runs about eight times slower than the same data in packed arrays.\n\nAn ==ECS== splits the object apart. An ==entity== is just an ID. ==Components== are plain data structs attached to that ID (Position, Velocity, Health) with no methods. ==Systems== are functions that run over every entity that has a given set of components: \"move everything with Position and Velocity\". Because components of one type sit together, systems stream through arrays, which suits the cache and spreads easily over threads. Blizzard's Overwatch team described their gameplay and netcode built this way at GDC 2017.\n\nThere are two main storage designs. ==Archetype== ECS (Unity Entities, Unreal Mass, Bevy, flecs) groups entities with the exact same component set into tables; iteration is very fast, but adding or removing a component moves the entity to another table. Sparse-set ECS (EnTT) keeps one array per component type; adding and removing is cheap, but queries over several components do more lookups. The cost is a different way of thinking: one-off scripted objects and deep interactions are harder to express. For a few dozen unique objects, plain composition is simpler.",
+  "sections": [
+   [
+    "When to use it",
+    "Use for large numbers of similar simulated things: crowds, projectiles, particles that need gameplay logic, RTS units, boids, destructible debris. Also good when you need deterministic, easily serialized state (networking, rollback). Avoid as the only model for a small number of bespoke objects (bosses, UI, the player rig) where per-object scripting is clearer; hybrid setups are normal."
+   ],
+   [
+    "Implementation example",
+    "```\n// storage: one table per unique component set\narchetype(Position, Velocity): positions[], velocities[], entities[]\n\nsystem Move(query<Position write, Velocity read>):\n    for table in query.matchingTables:\n        for i in 0..table.count:\n            table.positions[i] += table.velocities[i] * dt\n\n// structural change while iterating: defer it\ncmd = CommandBuffer()\nsystem Expire(query<Lifetime>):\n    for each (e, life):\n        life.t -= dt\n        if life.t <= 0: cmd.destroy(e)\ncmd.playback()   // at the sync point\n```"
+   ],
+   [
+    "Common mistakes",
+    "Putting logic or references to other objects inside components, which brings back pointer chasing. Adding and removing tag components every frame in an archetype ECS, which moves entities between tables constantly. Creating or destroying entities in the middle of a query without a command buffer. Converting a whole small game to ECS for speed it never needed. Very fine-grained components that every system needs together, so you gain nothing but query overhead. Reusing entity IDs without a generation counter, so stale handles point at a new entity."
+   ]
+  ],
+  "related": [
+   [
+    "data-oriented-design",
+    "Data-oriented design"
+   ],
+   [
+    "component-composition",
+    "Component composition"
+   ],
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "update-order-and-tick-groups",
+    "Update order and tick groups"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ]
+  ]
+ },
+ {
+  "slug": "memory-arenas-and-pools",
+  "num": "336",
+  "name": "Memory arenas and pools",
+  "level": "deep",
+  "tagline": "allocate by lifetime: a frame arena that resets, pools for same-size objects",
+  "text": "The game runs fine for an hour, then a level load fails to allocate 40 MB on a console with 300 MB free. Elsewhere, a profiler shows 3,000 calls to malloc per frame, each a few hundred nanoseconds. Both problems come from asking a general-purpose heap to manage objects whose lifetimes you already know.\n\nA general heap must handle any size freed in any order, so it searches free lists and leaves holes: ==fragmentation==. Free memory exists, just not in one piece. Games know their lifetimes: most allocations live for one frame (strings, path results, temporary arrays), one level, or the whole run. A ==linear arena== (bump allocator) hands out memory by moving a pointer forward and frees everything at once by resetting it; a ==frame arena== is reset every frame, so per-frame allocations cost one addition and never fragment. A ==pool== holds slots of one size (bullets, particles, enemies) and keeps a free list, so allocation and freeing are O(1) and holes are always the right size.\n\nThe cost is that lifetimes become rules you must follow: a pointer into the frame arena that survives the frame points at garbage next frame. Naughty Dog's engine used tagged per-frame heaps for its job system, and Unity's Collections package exposes the same idea as Allocator.Temp.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a frame arena for anything that dies within the frame: temporary strings, query results, command lists, scratch arrays in systems. Use a level or scene arena for data that lives exactly as long as a level. Use pools for many objects of one type created and destroyed often: bullets, particles, network messages, pathfinding nodes. Keep the general heap for rare, long-lived or variable-size data. In managed languages (C#, GDScript) the same idea is object pooling and reusing buffers to avoid garbage collector spikes."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct Arena { u8* base; size_t cap, top; }\nvoid* arena_alloc(Arena* a, size_t n, size_t align) {\n    size_t p = (a->top + align - 1) & ~(align - 1);\n    assert(p + n <= a->cap);              // overflow: raise cap from the high-water mark\n    a->top = p + n; return a->base + p;\n}\nvoid arena_reset(Arena* a) { a->top = 0; }   // end of frame: frees everything\n\n// pool: free list threaded through unused slots\nT* pool_alloc(Pool* p) { T* s = p->free; p->free = *(T**)s; return s; }\nvoid pool_free(Pool* p, T* s) { *(T**)s = p->free; p->free = s; }\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping a pointer into the frame arena past the end of the frame (caching it on an entity); give arena data a lifetime you can check, and fill reset memory with a pattern in debug. Ignoring alignment, which crashes or slows SIMD code on some platforms. Sizing arenas by guess instead of a measured high-water mark. A pool without handle generations, so a freed and reused slot is mistaken for the old object. Pooling objects that are created once, which only adds complexity."
+   ]
+  ],
+  "related": [
+   [
+    "object-pooling",
+    "Object pooling"
+   ],
+   [
+    "data-oriented-design",
+    "Data-oriented design"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ]
+ }
+]

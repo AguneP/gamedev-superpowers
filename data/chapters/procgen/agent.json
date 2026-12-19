@@ -1,0 +1,329 @@
+{
+ "designed-randomness": {
+  "prompt": "Generate levels from authored chunks, not per-tile rolls. Seed one PRNG per level (seed = hash(worldSeed, levelIndex)) and never call the global Math.random/Random. Draw chunks from a shuffle bag; enforce sequencing rules (max one hard chunk in a row, a flat chunk after every gap). Validate every generated level with a reachability check that uses the player's real jump arc (max gap 4 tiles, max rise 2 tiles here) and reroll with the next seed if it fails, logging the seed. Debug view: seed, chunk ids in order, impossible jumps found, and a button to regenerate the same seed.",
+  "symptoms": [
+   "every level feels random but unfair",
+   "some generated levels are impossible to finish",
+   "players see the same room again and again",
+   "i cannot reproduce a bug a player saw in a random level",
+   "procedural levels look like noise, not design"
+  ],
+  "engines": {
+   "unity": "Use a System.Random or Unity.Mathematics.Random created from the seed, never UnityEngine.Random's shared state (other systems draw from it). Store chunks as prefabs or ScriptableObjects with entry and exit heights, and run a reachability check in an editor test over 1,000 seeds.",
+   "unreal": "Use FRandomStream seeded per level. Chunks can be Level Instances or Packed Level Actors placed by a subsystem; the PCG Framework can do the placement with a seeded graph. Run an automation test that builds many seeds and checks reachability.",
+   "godot": "Create a RandomNumberGenerator, set its seed, and pass it to every function that rolls. Store chunks as PackedScenes with metadata for entry and exit, and instance them in order under one parent node."
+  },
+  "vr": "Seeds matter in VR too, but chunk boundaries must also respect comfort: no chunk sequence should force a sudden drop or a fast turn the player did not choose. Add comfort rules (no drop over a set height, no forced rotation) to the sequencing step.",
+  "avoid": "Do not build a chunk library for content that players never judge as fair or unfair, such as ambient decoration; per-element randomness is cheaper there. Do not generate at all when the game has a handful of levels players will master: hand-made levels are better than any generator for that.",
+  "verify": "Generate 10,000 seeds headless and count failures of the reachability check (target: 0 shipped, all rerolled and logged). Generate the same seed twice and diff the results (target: identical). Log chunk frequency over 1,000 levels and check no chunk appears twice in a row more often than the bag allows.",
+  "terms": [
+   "seed",
+   "shuffle bag",
+   "chunk-based generation",
+   "hand-authored chunks",
+   "procedural level generation",
+   "roguelike level design",
+   "daily seed"
+  ]
+ },
+ "l-systems": {
+  "prompt": "Write expand(axiom, rules, n) that builds a new string by replacing every character in one pass (never edit the string while reading it), and a turtle that reads the result with a stack. Start with axiom F, rule F -> F[+F]F[-F]F, angle 25.7 degrees, 4 iterations, and halve the segment length at each iteration so the plant keeps its size. Symbols: F draw forward, f move without drawing, + and - turn, [ push position and heading, ] pop. Stop expanding if the string passes 200,000 characters. Add 10% seeded jitter on every turn. Debug view: show iteration, string length and segment count, and a toggle that colors segments by depth.",
+  "symptoms": [
+   "trees all look the same or are copy pasted",
+   "branches look hand drawn and not grown",
+   "i need many different plants or trees without modeling each",
+   "the plant generator gets slow at higher iterations",
+   "branches pass through each other"
+  ],
+  "engines": {
+   "unity": "No L-system component. Build the string in C#, then turn it into one Mesh (a tube per segment) or a LineRenderer for debugging. The built-in Tree Editor (GameObject > 3D Object > Tree) is hand-edited, not rule-based. For a forest, bake one Mesh per species and draw it with GPU instancing. Unity.Mathematics.Random(seed) keeps it repeatable.",
+   "unreal": "No L-system node. Generate in C++ with FRandomStream, build a ProceduralMeshComponent or a UStaticMesh at build time, and scatter finished trees with the PCG Framework or Procedural Foliage. SpeedTree assets import directly and bring wind, LODs and billboards that a generated mesh will lack.",
+   "godot": "No built-in L-system. For 2D, draw the segments in a Node2D's _draw() or fill a Line2D; for 3D, build an ArrayMesh once and draw many copies with MultiMeshInstance3D. Use RandomNumberGenerator with a fixed seed."
+  },
+  "vr": "A tree you walk up to is seen close and in stereo, so tubes need real thickness and enough sides to look round, and flat billboards give the trick away. Bake the plant once into a mesh with LODs and not at runtime.",
+  "avoid": "Do not use an L-system when you need one specific, art-directed tree or a plant that must match a concept sketch; rules are hard to steer and the artist will fight them. Do not grow plants at runtime for a whole forest either: bake a few dozen variants and instance them. If the branches must fill a canopy shape or avoid walls, switch to space colonization before you add more rules. And if the need is only rotated and scaled copies of a few trees, scattering with random scale and rotation is simpler.",
+  "verify": "Print the string length and segment count after each iteration and check they follow the expected growth (for F -> F[+F]F[-F]F, 5 times more F per round) and stay under your cap, such as 200,000 characters. Assert that brackets balance and the stack is empty at the end. Time one generation plus mesh build and keep it under a frame budget you choose, or move it to load time. Draw the same seed twice and compare vertex hashes (target: identical), then generate 20 seeds and check by screenshot that no two silhouettes match and none self-intersects more than a small amount.",
+  "terms": [
+   "Lindenmayer systems",
+   "L-system trees",
+   "turtle graphics",
+   "procedural trees",
+   "procedural plants",
+   "branching structures",
+   "fractal plants",
+   "string rewriting",
+   "grammar growth",
+   "space colonization",
+   "SpeedTree",
+   "procedural vegetation"
+  ]
+ },
+ "gradient-noise-fbm": {
+  "prompt": "Implement 2D gradient noise per Perlin 2002: permutation table of 256 shuffled by the seed (duplicated to 512), 8 gradient directions, fade 6t^5-15t^4+10t^3, bilinear blend of the four corner dot products. fBm: sum octaves k = 0..N-1 with frequency lacunarity^k and amplitude gain^k, offset each octave by a constant so octaves do not align at the origin, and divide by the sum of amplitudes so output stays in [-1, 1]. Clamp octave count so the last octave's wavelength is >= 2 pixels. Expose seed, octaves, lacunarity, gain and base frequency. Debug view: the map, one row split into its octaves, and the noise calls per pixel.",
+  "symptoms": [
+   "terrain looks like static",
+   "noise terrain looks blobby and all the same size",
+   "my noise has visible grid lines or creases",
+   "adding octaves makes the terrain too contrasty",
+   "noise never reaches the values i expect"
+  ],
+  "engines": {
+   "unity": "Mathf.PerlinNoise is 2D value-style Perlin in [0,1] with a fixed seed (offset the inputs to vary it). Unity.Mathematics has noise.cnoise (classic Perlin) and noise.snoise (simplex), both Burst-friendly, based on the GLSL work by Gustavson. Sum octaves yourself.",
+   "unreal": "FMath::PerlinNoise2D/3D in C++; the material Noise node offers Perlin, simplex and gradient variants with octave controls; the PCG Framework and Landscape tools have noise nodes. For deterministic terrain, compute in C++ with your own seed offset.",
+   "godot": "FastNoiseLite (resource) has Perlin, simplex, cellular and value noise with fractal types fBm, ridged and ping-pong, plus seed, octaves, lacunarity and gain. NoiseTexture2D bakes it into a texture."
+  },
+  "vr": "Noise terrain seen in VR at human scale needs octaves down to roughly 10–50 cm or the ground looks like smooth plastic; add detail with a normal map rather than more geometry octaves.",
+  "avoid": "Do not use noise when a designer needs a specific shape, such as a hill exactly where the castle sits; paint it or blend noise with a hand-made mask. Do not stack 10+ octaves in a per-pixel shader when a baked texture would do.",
+  "verify": "Histogram 1 million samples of your noise and print min, max and standard deviation; remap thresholds to the measured range. Render a height map with lighting and check for creases along grid lines (target: none with the quintic fade). Time the generator for your map size and octave count and keep it under budget, or bake.",
+  "terms": [
+   "Perlin noise",
+   "simplex noise",
+   "fBm",
+   "fractal Brownian motion",
+   "octaves",
+   "lacunarity",
+   "gain",
+   "persistence",
+   "value noise",
+   "FastNoiseLite",
+   "ridged multifractal"
+  ]
+ },
+ "poisson-disk-sampling": {
+  "prompt": "Implement Bridson 2007: grid cell size r/sqrt(2), one point per cell; active list seeded with one random point; per step pick a random active point, generate k=30 candidates uniformly in the annulus [r, 2r], accept the first whose 5x5 neighboring cells hold no point closer than r, otherwise retire the active point. Seed the RNG. Support a variable radius from a density map (check against max(r_a, r_b)). Debug view: accepted points, active points highlighted, count of pairs closer than r (must be 0), and candidates tried per accepted point.",
+  "symptoms": [
+   "trees spawn inside each other",
+   "random scatter looks clumpy with bare patches",
+   "pickups overlap or appear in a pile",
+   "my scatter gets slow with many objects",
+   "forests look like a grid"
+  ],
+  "engines": {
+   "unity": "No built-in sampler; write Bridson in C# (or a Burst job for large areas). Terrain trees can be placed from your points with TerrainData.SetTreeInstances. Store the seed with the scene so the layout is stable.",
+   "unreal": "The PCG Framework's Self Pruning node removes overlapping points by radius after a Surface Sampler, which gives a similar result; Procedural Foliage simulates growth with collision radii. For exact Bridson, write a PCG custom node or C++.",
+   "godot": "No built-in sampler; write it in GDScript or C# and feed the points to a MultiMeshInstance3D. Seed a RandomNumberGenerator."
+  },
+  "vr": "Spacing matters more in VR because players walk between objects at their own scale: set r from the player's capsule so every gap between trunks is walkable, or deliberately smaller where you want a wall of trees.",
+  "avoid": "Do not use it when the count must be exact and spacing is only nice to have (use a jittered grid), or when objects should clump. For millions of grass blades, use a tiled precomputed blue-noise pattern rather than running the sampler at runtime.",
+  "verify": "After generation, count pairs closer than r with a brute-force check on a test map (target: 0). Measure candidates tried per accepted point (about k on average) and total time for your area. Check coverage: the largest empty circle should be under about 2r.",
+  "terms": [
+   "Poisson disk sampling",
+   "Bridson's algorithm",
+   "blue noise",
+   "Poisson disc",
+   "dart throwing",
+   "minimum distance scatter",
+   "jittered grid"
+  ]
+ },
+ "voronoi-and-worley": {
+  "prompt": "Implement jittered-grid Worley noise: one site per integer cell at cell + jitter * hash2(cell, seed), jitter in [0,1]. For a sample point, check the 3x3 neighboring cells (3x3x3 in 3D), track the two smallest distances F1 and F2 and the id of the nearest cell. Output region id (Voronoi), F1, and F2-F1 for borders. Make it tile by wrapping cell coordinates modulo the period. Debug view: regions colored by id, the chosen output, the two nearest sites for the pointer, and distance tests per pixel.",
+  "symptoms": [
+   "my cracks and cells look blurry",
+   "voronoi regions are cut along straight lines",
+   "the voronoi shader is too slow with many points",
+   "cobblestone texture does not tile",
+   "map regions look too regular or too random"
+  ],
+  "engines": {
+   "unity": "Shader Graph has a Voronoi node (F1 with cell id, jittered grid). Unity.Mathematics has noise.cellular (F1 and F2) for C# and Burst. For mesh fracture use a Delaunay or Voronoi library on the CPU.",
+   "unreal": "The material Noise node has Voronoi variants and there is a VoronoiNoise function with cell id outputs; Chaos Fracture uses Voronoi patterns to break meshes in the editor.",
+   "godot": "FastNoiseLite's Cellular type returns distance, distance2 and their combinations (Distance2Sub is F2 − F1) and cell value; use it in NoiseTexture2D or sample it from code."
+  },
+  "vr": "Fine Worley cracks on surfaces next to the player shimmer in a headset; filter or fade them with distance and prefer normal-mapped cracks to thin unfiltered lines.",
+  "avoid": "Do not compute per-pixel Voronoi when you need region adjacency, area or polygon outlines (for a strategy map); build the real diagram once. Do not use it for organic shapes without borders, where fBm looks better.",
+  "verify": "Compare the 3×3 result against brute force over all sites on a 256 × 256 test image (target: identical ids). Count distance tests per sample. Tile the texture 2 × 2 and look for seams at the edges.",
+  "terms": [
+   "Voronoi diagram",
+   "Worley noise",
+   "cellular noise",
+   "F1",
+   "F2",
+   "Voronoi regions",
+   "Delaunay triangulation"
+  ]
+ },
+ "procedural-scattering": {
+  "prompt": "Scatter per tile (64 m), with layers in order: trees, bushes, rocks, grass. For each layer, take world-anchored blue-noise points with spacing r (trees 4 m, bushes 1.5 m, rocks 2 m, grass 0.3 m) over the tile plus a margin of r, each point carrying a fixed rank in 0-1. Density(p) = smoothstep(slope) * smoothstep(height) * biome(temperature, moisture) * (1 - roadMask) * lowFreqNoise. Keep a point if density(p) > rank. Reject it if it is within r_a + r_b of a kept point from a bigger layer. Yaw, scale and variant come from hash(worldSeed, layerId, pointId). Output one instance buffer per tile and layer. Debug view: points colored by layer, a density heat map, and counts per tile.",
+  "symptoms": [
+   "my forest looks random and clumpy",
+   "trees overlap each other or sit on roads",
+   "the world changes when i come back from another direction",
+   "i need to fill a huge map without placing every tree by hand",
+   "biomes have hard straight edges"
+  ],
+  "engines": {
+   "unity": "Unity 6 has no PCG framework in the core editor. The Terrain tools cover the baseline: Paint Trees with Mass Place Trees and Tree Density, detail painting with a Noise Seed and Noise Spread, and Terrain Settings for Tree Distance, Billboard Start, Fade Length and Max Mesh Trees (SpeedTree trees use the LOD group instead). For custom scatter, generate Poisson or blue-noise points in Burst jobs with Unity.Mathematics.Random seeded from a hash of the tile, then draw with Graphics.RenderMeshInstanced per tile, or add GameObjects and let the GPU Resident Drawer (URP, Forward+) instance them.",
+   "unreal": "Use the Procedural Content Generation Framework plugin (enable it, plus the Geometry Script Interop plugin to sample static meshes): a PCG Graph on a PCG Component or PCG Volume. A typical chain is Surface Sampler on the Landscape, density from landscape layers or textures, filtering and self-pruning (remove overlapping points using bounds), Transform Points for yaw and scale, then Static Mesh Spawner. The component's Seed changes the result. Turn on Is Partitioned, and use Hierarchical Generation with a large grid for trees and a small one for grass; Runtime Generation builds around the player. The PCG Biome Core and Sample plugins are experimental, so check your engine version before shipping with them.",
+   "godot": "No built-in scatter. Generate points in GDScript, C# or a compute shader with RandomNumberGenerator (seed set to a hash of the tile) and write them into a MultiMesh: instance_count, then set_instance_transform per point, or fill the buffer array in one call. Use one MultiMeshInstance3D per tile and layer so tiles are culled and streamed as a unit, and GeometryInstance3D visibility_range_end for distance. For trees you need collision, instance a StaticBody3D only inside a physics ring around the player."
+  },
+  "vr": "Stereo rendering doubles instanced draw work, so keep per-tile instance counts lower than on a flat screen. Fade-in and pop-in of scattered objects are very noticeable with depth cues: dither or fade over a few metres, and keep a hysteresis so objects at the radius do not flicker.",
+  "avoid": "Do not scatter anything the player must find or rely on; pin it by hand and subtract it from the masks. Do not build a biome graph for a small, fixed level. If you only need variety on a handful of props, hand-place with a few random yaw and scale values. And do not use the engine's unseeded random function anywhere in the pipeline, because the world will differ for each player and each streaming order.",
+  "verify": "Generate tile A then tile B, then B then A, and diff the instance lists: they must be identical, and a 2 x 2 block generated at once must match four separate tiles, seams included. Check the minimum distance between any two points of the same layer with a grid: it must be at least r within 1 percent. Raise the density of a layer from 0.2 to 1.0 in steps: the count must rise and no existing point may move. Time one tile on the target hardware and keep it under 2 ms off the main thread.",
+  "terms": [
+   "PCG framework",
+   "Poisson disk sampling",
+   "blue noise scatter",
+   "procedural foliage",
+   "biome generation",
+   "ecotope",
+   "Whittaker diagram",
+   "vegetation scatter",
+   "density map",
+   "foliage painter",
+   "mass place trees"
+  ]
+ },
+ "splines": {
+  "prompt": "Implement a Bezier segment (p0, h0, h1, p1) with eval(t) and tangent(t). Build splines from knots with Bezier handles, or from Catmull-Rom points converted to handles with centripetal knots (knot gap = |P(i+1) - P(i)|^0.5). Per segment build a 16-sample arc-length table of cumulative lengths, and distanceToT(s) with a binary search plus a linear lerp. Carry a rotation-minimizing frame along the table samples with the double-reflection step, starting from up = (0,1,0). Extrude a road: every 1 m along the curve place the cross-section in that frame, with the road UV v = distance / width. Add a closed-loop flag. Debug view: ticks every 1 m, the frames, and a curvature comb.",
+  "symptoms": [
+   "the car speeds up and slows down along my path",
+   "my camera path has kinks or loops at some points",
+   "the road mesh twists or flips along the curve",
+   "i need a road, river or rail that designers can edit",
+   "the curve overshoots between control points"
+  ],
+  "engines": {
+   "unity": "Add the Splines package (com.unity.splines, Unity 2022.3 and later). A SplineContainer holds Bezier splines whose knots have a TangentMode: AutoSmooth (tangents from the neighbor knots, close to Catmull-Rom), Linear, Mirrored, Continuous or Broken. Evaluate(spline index, t, out position, tangent, up) uses normalized t; use the PathIndexUnit.Distance conversion (ConvertIndexUnit) or SplineAnimate with its Speed method for constant speed. CalculateLength gives the length. Spline Extrude builds Circle, Square or Road meshes from a spline. Only Bezier is provided (EvaluateNurbs is a utility).",
+   "unreal": "USplineComponent: point types such as Curve, Linear, Constant, Curve Clamped and Curve Custom Tangent; query by distance with GetLocationAtDistanceAlongSpline, GetRotationAtDistanceAlongSpline, GetTransformAtDistanceAlongSpline and GetUpVectorAtDistanceAlongSpline, and GetSplineLength; ReparamStepsPerSegment sets the arc-length table resolution. Pass bUseConstantVelocity when sampling by time so the speed is steady. USplineMeshComponent bends a mesh between two points and tangents (ForwardAxis, SplineUpDir) for roads and rails; Landscape Splines carve the terrain and place meshes along roads. Roll comes from the control point rotation.",
+   "godot": "Path3D holds a Curve3D (Bezier points with in and out handles and tilt). The curve is baked at bake_interval (default 0.2 m): sample_baked(offset) and sample_baked_with_rotation(offset, cubic, apply_tilt) take the offset as a distance along the curve, so a PathFollow3D's progress (meters) moves at constant speed. Set rotation_mode to ROTATION_ORIENTED, which uses the up vectors baked when Curve3D.up_vector_enabled is on; tilt_enabled adds the per-point tilt as roll. Use loop for closed paths. For roads, extrude a polygon along the path with CSGPolygon3D in Path mode or write the sweep yourself."
+  },
+  "vr": "A camera or platform riding a spline is a comfort risk. Keep the speed profile smooth (ease the distance, not t), match curvature (G2) so lateral acceleration does not jump, and never roll or turn the headset view with the rail; bank only the vehicle and give the player a fixed reference such as a cockpit.",
+  "avoid": "Do not reach for splines for a straight corridor, a grid-aligned path or a pathfinder route; a polyline is simpler and exact. Do not use Catmull-Rom for a path that must not overshoot. Do not use Frenet frames for orientation. If you only need an easing curve for a value, use cubic Bezier easing and skip the arc-length table, because a 1D curve has no speed problem.",
+  "verify": "Walk the spline in 1 m steps for 1000 steps and print the straight-line distance between consecutive samples: the maximum error from 1 m must be under 1 percent; compare with stepping t evenly, which should show a clearly larger spread. Check every joint: position difference under 1e-4 and tangent angle difference under 0.5 degrees. On a 3D test curve with an inflection, print the twist of the normal between consecutive frames: it must stay under 0.5 degrees per step with the rotation-minimizing frame, while the Frenet frame jumps. Feed Catmull-Rom points spaced 1 m and 10 m apart: the centripetal version must have no self-intersection and a bounded overshoot, the uniform one will not.",
+  "terms": [
+   "Bezier curve",
+   "cubic Bezier",
+   "Hermite spline",
+   "Catmull-Rom",
+   "centripetal Catmull-Rom",
+   "B-spline",
+   "NURBS",
+   "arc length parameterization",
+   "constant speed along a curve",
+   "rotation minimizing frame",
+   "parallel transport frame",
+   "Frenet frame",
+   "SplineComponent",
+   "Path3D",
+   "SplineContainer"
+  ]
+ },
+ "dungeon-generation": {
+  "prompt": "Generate a 60 by 40 grid of floor and wall cells from a seed. Implement three carvers: BSP (split until leaves are about 10 by 8, put a room at 70% of each leaf, join sibling rooms with an L-shaped corridor), cellular automata (45% random walls, then 4 smoothing passes with the 5-wall rule) and a drunkard walk (stop at 40% floor). After carving, run a breadth-first flood fill from the start cell and keep the largest region. Put the exit at the cell with the longest path from the start. If the region is under 35% of the grid or the path is under 30 steps, retry, up to 20 attempts. Debug view: unreachable floor in red, the start-to-exit path highlighted, and the floor percentage and region count printed.",
+  "symptoms": [
+   "generated levels have unreachable rooms or an exit that is walled off",
+   "caves split into disconnected islands",
+   "generated levels feel random and have no pacing",
+   "levels are all dead ends with no loops or shortcuts",
+   "roguelike levels need to be generated but must always be finishable"
+  ],
+  "engines": {
+   "unity": "Keep the grid in a plain int[,] or NativeArray<byte> and carve there. Write it to a Tilemap with SetTilesBlock, with a RuleTile for the borders. Run the flood fill on your array, not on tiles read back from the Tilemap. Use Unity.Mathematics.Random(seed) per level. If enemies need to walk it, build the navigation surface after carving (AI Navigation package, NavMeshSurface.BuildNavMesh).",
+   "unreal": "Generate on a grid in C++ with FRandomStream, then spawn room meshes as Instanced Static Mesh instances, or feed the grid into the PCG Framework. For AI set Project Settings > Navigation Mesh > Runtime Generation to Dynamic, so the navmesh rebuilds after spawning. Your grid flood fill stays the authority on reachability.",
+   "godot": "Use TileMapLayer (Godot 4.3+; TileMap is deprecated) with set_cell, and keep your own array for the flood fill. AStarGrid2D gives a ready reachability check: get_id_path returns an empty array when there is no route. Use set_cells_terrain_connect to draw borders after carving, and RandomNumberGenerator with a seed per level."
+  },
+  "vr": "Room-scale play needs corridors wide enough for the player body plus a controller swing, so check minimum width in the same pass as connectivity. Sharp bends and cramped caves are also uncomfortable with smooth locomotion.",
+  "avoid": "Do not use a random carver when the level must teach, pace difficulty or deliver a puzzle with keys, locks and bosses: random shapes carry no intent. Build the mission graph first (start, key, lock, exit, optional loops) and fit rooms to it, or stitch hand-authored rooms along a guaranteed path as Spelunky does. For a short game with a handful of levels, hand-made maps cost less than a generator plus its validators, and they play better. Never ship any carver without a reachability check.",
+  "verify": "Generate 1000 seeds and flood-fill each from the start. Assert that every floor cell you keep and the exit are reachable, and log the failure rate: target 0 after repair, and under 10% of attempts rejected before repair. Print the start-to-exit path length and its minimum, median and maximum over all seeds (target: no seed below the minimum you chose, for example 30 steps). If the game has keys and locks, simulate a playthrough that picks up keys and opens locks, and assert it reaches the exit on every seed. Add a debug overlay that colors unreachable floor red.",
+  "terms": [
+   "procedural dungeon",
+   "roguelike level generation",
+   "cellular automata caves",
+   "drunkard's walk",
+   "BSP dungeon",
+   "room and corridor",
+   "procedural levels",
+   "random level generator",
+   "Spelunky level generation",
+   "flood fill",
+   "PCG",
+   "procedural content generation"
+  ]
+ },
+ "room-templates": {
+  "prompt": "Generate on a 4x4 room grid. Walk the path: random start column on row 0, choose left/right, move until a wall or a 1-in-5 roll, then drop a row; mark types 1 (left-right), 2 (left-right-bottom; set when the walk drops out of it), 3 (left-right-top; set on the room entered from above), 0 (off path). Pick a template per room from a list keyed by type; templates are strings of 10x8 tiles where '1' solid, '0' air, '2' solid with p=0.5. Place entrance in the first path room and exit in the last. Validate templates in a unit test: every template keeps the exits its type promises open. Debug view: room types, the path, the seed.",
+  "symptoms": [
+   "random platformer levels are sometimes impossible",
+   "the exit is sealed off in my cave generator",
+   "random rooms feel samey and undesigned",
+   "i reroll levels until one is valid and it is slow"
+  ],
+  "engines": {
+   "unity": "Store templates as text assets or ScriptableObjects and stamp them into a Tilemap with SetTilesBlock. Use a seeded System.Random. An EditMode test can load every template and check its exits.",
+   "unreal": "Represent rooms as Level Instances or Paper2D tile maps per type and place them on the grid from a subsystem with FRandomStream. Validate templates with an automation test.",
+   "godot": "Store templates as strings or as small TileMapLayer scenes; stamp them with set_cell. A tool script (@tool) can preview a seed in the editor."
+  },
+  "vr": "Side-view room grids do not translate directly to VR, but the structure-first idea does: generate a guaranteed route through connected spaces, then fill each space from authored modules sized for comfortable room-scale movement.",
+  "avoid": "Do not use a fixed room grid when your game's appeal is open, irregular spaces; it shows. Do not use it for a few hand-crafted levels players will replay to master.",
+  "verify": "Generate 10,000 seeds and run a platformer-aware reachability search from entrance to exit (target: 100% reachable without rerolls). Run a unit test over all templates that checks the exits for their type are open. Log how often each template appears and make sure none dominates.",
+  "terms": [
+   "Spelunky level generation",
+   "room templates",
+   "critical path",
+   "chunk-based level generation",
+   "room grid",
+   "Derek Yu"
+  ]
+ },
+ "wave-function-collapse": {
+  "prompt": "Build the simple tiled model on a 24 by 24 grid. Give each tile one socket label per side; two tiles may touch only if the facing labels match. Add a weight per tile. Each cell stores a bitmask of the tiles still allowed. Loop: pick the undecided cell with the lowest weighted entropy (add a tiny seeded random number to break ties), collapse it by weighted random choice, then propagate with a queue: shrink each neighbor to the tiles that still have a partner, and queue any neighbor that changed. If a cell reaches zero options, restart with the next seed, up to 50 tries. Debug view: shade each cell by its option count and flash contradictions red. Log the restart rate over 1000 seeds.",
+  "symptoms": [
+   "generated levels look random and not designed",
+   "tile edges do not line up or seams show between pieces",
+   "the generator sometimes fails or never finishes",
+   "output looks like the sample but has no overall layout",
+   "i need a tile kit assembled into varied layouts"
+  ],
+  "engines": {
+   "unity": "No built-in WFC. Write it on plain arrays: a ulong bitmask per cell holds up to 64 tiles, and Unity.Mathematics math.countbits gives the option count. Use Unity.Mathematics.Random(seed), not UnityEngine.Random. Place the result with Tilemap.SetTilesBlock or instantiate prefabs. Boris the Brave's DeBroglie library and Tessera asset are third-party options. Jobs and Burst help on big grids.",
+   "unreal": "No built-in WFC node in Unreal Engine 5. Write it in C++ with TArray<uint64> bitmasks and FRandomStream(Seed), then spawn the result as Instanced Static Mesh instances or feed it into a custom PCG Framework node. Plugins exist on Fab; check that they accept a seed and expose the contradiction count before relying on one.",
+   "godot": "No built-in solver. GDScript handles about 30 by 30 cells; move to C# or GDExtension beyond that. Write results with TileMapLayer.set_cell (Godot 4.3+; TileMap is deprecated). TileSet terrains only match neighbors you have already placed, they do not solve. Use RandomNumberGenerator with a fixed seed."
+  },
+  "vr": "A long solve is a hitch, and in VR a hitch is a comfort problem. Solve on a worker thread, or one chunk ahead of the player. Tile kits also keep door and wall sizes consistent, which keeps rooms at believable human scale.",
+  "avoid": "Do not use WFC when the level needs a guaranteed layout: a route from entrance to exit, locked doors, a boss room. It only checks neighbors, so it can build a tidy map with no way through. If you only need borders that match, use a bitmask autotile lookup. If you need a skeleton, build a graph or BSP first, fix those tiles, and let WFC fill the details. Also start with a tiny tileset: 100 or more tiles with sparse adjacency fail often and are hard to debug.",
+  "verify": "Generate 1000 seeds at the real grid size and log the first-try contradiction rate and the number of restarts; a good start is under 5% first-try failures and every seed finishing within 50 restarts. After each run, check every neighboring pair against the adjacency table and expect 0 violations. Run the same seed twice and expect identical output. If the level needs a route, flood-fill from the entrance and print how many seeds reach the exit (target 1000 of 1000, or force it with fixed tiles).",
+  "terms": [
+   "WFC",
+   "tiled model",
+   "overlapping model",
+   "constraint solving tiles",
+   "Maxim Gumin",
+   "model synthesis",
+   "procedural tile placement",
+   "Townscaper",
+   "texture synthesis",
+   "adjacency rules",
+   "entropy cell",
+   "Paul Merrell"
+  ]
+ },
+ "hydraulic-erosion": {
+  "prompt": "Implement droplet erosion (after Beyer 2015): per drop, random start; per step (max 30) compute height and gradient by bilinear interpolation; dir = dir*inertia - grad*(1-inertia), normalized; move one cell; dh = newHeight - oldHeight; capacity = max(-dh * speed * water * capacityFactor, minCapacity). If carrying more than capacity or dh > 0, deposit (fill up to dh when going uphill, else (sediment-capacity)*depositRate) bilinearly at the old position; else erode min((capacity-sediment)*erodeRate, -dh) using a radius-3 weighted brush. speed = sqrt(speed^2 - dh*gravity), water *= (1 - evaporation). Expose drops, erode, deposit, inertia, seed. Never erode more than -dh in a step. Debug view: drop paths this frame, total soil moved.",
+  "symptoms": [
+   "noise terrain looks fake and lumpy",
+   "my terrain has no valleys or rivers",
+   "erosion leaves spikes and pits",
+   "erosion simulation takes too long",
+   "terrain looks the same at every slope"
+  ],
+  "engines": {
+   "unity": "Run droplets in a compute shader (Lague's project shows how) or a Burst job over a float array, then write it to TerrainData.SetHeights. Bake in the editor; store the eroded heightmap.",
+   "unreal": "Landscape has an Erosion tool and the Landscape Patch and Water plugins; for procedural maps run droplets in C++ or use an external tool such as Gaea or World Machine and import the height map.",
+   "godot": "Run droplets in C# or a compute shader (RenderingDevice) on an Image or float array, then build a mesh or a HeightMapShape3D. Bake to a 16-bit height texture for runtime."
+  },
+  "vr": "Eroded terrain reads especially well in VR flight and landscape games, where depth cues come from valleys and ridges; bake at high resolution and keep runtime cost at zero.",
+  "avoid": "Do not erode when the terrain is mostly hand-sculpted; use the editor's erosion brush on regions instead. Do not run it at runtime on low-end hardware or when the map regenerates often.",
+  "verify": "Track total soil moved and max height change per 10,000 drops; changes should shrink, not grow (growth means pits or spikes). Check that no cell rises above its neighbors by more than a set amount after erosion. Time the bake and keep it under your load budget, or move it offline.",
+  "terms": [
+   "hydraulic erosion",
+   "thermal erosion",
+   "droplet erosion",
+   "terrain erosion",
+   "sediment",
+   "talus angle",
+   "Gaea",
+   "World Machine"
+  ]
+ }
+}

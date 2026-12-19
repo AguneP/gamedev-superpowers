@@ -1,0 +1,245 @@
+{
+ "authority-models": {
+  "question": "In a co-op looter, each client adds an item to its own inventory when it touches the item and then tells the others. Players report duplicated rare items when two of them grab loot at once. Which change prevents it?",
+  "answers": [
+   "Make the server authoritative: clients request pickups and the server grants one winner",
+   "Send pickup notifications over a reliable ordered RPC so both clients see every grab",
+   "Add a 200 ms local pickup delay so competing clients receive each other's claim first"
+  ],
+  "why": "With client authority both machines legitimately decide they got the item. Only a single authority deciding once removes the race; reliable delivery and delays still let two clients make conflicting decisions."
+ },
+ "rpc-replication": {
+  "question": "A dungeon gate opens via a reliable multicast RPC OnGateOpened(). Players nearby see it swing open, but anyone who connects or walks into relevance range 30 seconds later sees a closed gate blocking them. What fixes it?",
+  "answers": [
+   "Replicate a persistent isOpen state variable in snapshots rather than a one-shot RPC",
+   "Re-broadcast the reliable OnGateOpened() RPC periodically to keep late joiners synced",
+   "Cache every reliable RPC on the server and replay the full match RPC log on connect"
+  ],
+  "why": "RPCs represent transient events (muzzle flashes, hit sounds) and vanish once delivered. Persistent world state (doors, health, pickups) must live in replicated state so late joiners and newly relevant clients initialize accurately.",
+  "practice": [
+   {
+    "question": "When is an unreliable multicast RPC actually preferable to replicating a persistent state variable?",
+    "answers": [
+     "Brief cosmetic cues like sparks or footsteps that late joiners never need to replay",
+     "Synchronizing persistent world flags like whether a boss door was unlocked earlier",
+     "Updating a player's equipped weapon ID whenever they cycle through their loadout"
+    ],
+    "why": "Transient visual/audio cues have no lasting world state; if a packet drops or a player joins later, replaying an old spark burst makes no sense, whereas doors and equipment must persist in replicated state."
+   }
+  ]
+ },
+ "network-interpolation": {
+  "question": "A 20 Hz server sends snapshots every 50 ms, with typical network jitter of +/-18 ms. Setting your client interpolation buffer to only 50 ms causes constant remote-player stutters whenever a packet arrives slightly late. Why buffer ~100 ms?",
+  "answers": [
+   "Holding ~2 snapshot intervals absorbs jitter and drops so playback stays between two states",
+   "A 100 ms buffer lets the client synthesize intermediate 40 Hz physics states between packets",
+   "Clients need at least 100 ms of history to fit a cubic spline ahead of the newest snapshot"
+  ],
+  "why": "With only one interval (50 ms) of buffer, any 10 ms jitter spike runs the playback cursor past the newest received snapshot, forcing stalls or error-prone extrapolation. A 2-tick buffer (~100 ms) keeps interpolation smooth across normal jitter.",
+  "practice": [
+   {
+    "question": "Two received snapshots place a runner at x = 4 m (t = 100 ms) and x = 10 m (t = 160 ms). At interpolation render time t = 120 ms, where does linear interpolation place the runner?",
+    "answers": [
+     "6 m, because alpha = (120 - 100) / (160 - 100) = 1/3, and 4 + (10 - 4) * 1/3 = 6",
+     "7 m, because linear interpolation always places intermediate frames halfway between endpoints",
+     "8 m, because 120 ms sits two-thirds of the way from 100 ms toward the 160 ms snapshot"
+    ],
+    "why": "Linear interpolation blends endpoints by `alpha = (t - t0) / (t1 - t0)`. Here `alpha = 20 / 60 = 1/3`, advancing 2 m past 4 m to 6 m cleanly."
+   },
+   {
+    "question": "When three packets drop in a row, your client extrapolates a sprinting enemy's last velocity for 400 ms—making them run straight through a corner wall before snapping violently backward. How do you tame extrapolation?",
+    "answers": [
+     "Cap extrapolation (~100-150 ms), damp extrapolated speed quickly, and blend recovery smoothly",
+     "Extend extrapolation up to 1,000 ms while running client-side collision sweeps against walls",
+     "Freeze remote characters immediately on the first missed snapshot and snap on packet recovery"
+    ],
+    "why": "Long velocity extrapolation invents motion the player never took—shooting through walls and causing jarring rubber-banding. Short capped extrapolation with velocity decay minimizes false trajectories when packets drop."
+   }
+  ]
+ },
+ "client-prediction": {
+  "question": "A client predicts local movement at 60 Hz, yet whenever the player sprints diagonally they constantly rubber-band backward on every server snapshot even with 0% packet loss. What bug causes perpetual misprediction?",
+  "answers": [
+   "Client and server movement math diverge (e.g. diagonal normalization), triggering constant fixes",
+   "The 100 ms interpolation buffer is too tight for two-axis inputs, forcing premature reconciliation",
+   "Packing X and Y movement axes into separate unreliable fields causes diagonal inputs to split ticks"
+  ],
+  "why": "Client-side prediction only agrees with the server when both run the exact same deterministic movement math and fixed tick step. Even a tiny discrepancy (like unnormalized diagonal speed on one side) triggers nonstop corrections.",
+  "practice": [
+   {
+    "question": "The server acknowledges input sequence 42 and sends a corrected position while inputs 43, 44, and 45 remain unacknowledged in the client's ring buffer. How should the client reconcile?",
+    "answers": [
+     "Snap state to the server's tick-42 snapshot and immediately replay inputs 43 through 45 locally",
+     "Snap state to the server's tick-42 snapshot and replay inputs 42 through 45 to keep momentum",
+     "Discard inputs 43 through 45 and wait for the next server snapshot before accepting movement"
+    ],
+    "why": "The server snapshot already incorporates input 42. Replaying 42 again would double-apply that tick, while dropping 43-45 would freeze input; replaying only the pending inputs (43-45) reconciles smoothly."
+   }
+  ]
+ },
+ "tick-rate-bandwidth": {
+  "question": "A 64-player shooter at 60 Hz sends every player to every client and needs about 2.5 Mbit/s per client, too much for many home connections. What is the best first step?",
+  "answers": [
+   "Send nearby players every tick, distant ones less often, and delta-compress the rest",
+   "Halve the tick rate to 30 Hz for every player and object in the match",
+   "Move to TCP so the operating system batches the small packets into larger ones"
+  ],
+  "why": "Bandwidth scales with rate × relevant entities × bytes; interest management and deltas cut the last two without making the game feel older. Halving the tick doubles the interpolation delay for everyone, and TCP saves only header bytes while adding head-of-line stalls whenever a packet is lost."
+ },
+ "interest-management": {
+  "question": "In a 100-player battle royale, broadcasting every player's 40-byte state at 20 Hz to all 99 other clients sends ~7.9 MB/s of server egress (scaling as O(N^2)). What reduces outbound bandwidth per client dramatically?",
+  "answers": [
+   "Track per-connection spatial relevance sets so the server sends only nearby or relevant entities",
+   "Send all 99 players to every client and let the client frustum-cull distant enemies before drawing",
+   "Drop server replication rate from 20 Hz to 5 Hz globally while relying on client interpolation"
+  ],
+  "why": "100 * 99 * 40 B * 20 Hz = 7,920,000 B/s (~7.9 MB/s) before packet headers. Client-side culling saves zero bandwidth; filtering relevance on the server keeps per-client bandwidth bounded even in huge matches.",
+  "practice": [
+   {
+    "question": "A stationary client repeatedly spawns and despawns a patrolling guard oscillating across a 50 m interest boundary, causing bandwidth spikes from full baseline snapshots. What fixes the churn?",
+    "answers": [
+     "Add boundary hysteresis—subscribe at 50 m and unsubscribe only beyond 55 m",
+     "Use an exact 50.0 m distance check on every tick so transitions are crisp",
+     "Subscribe at 55 m and unsubscribe whenever the guard moves closer than 50 m"
+    ],
+    "why": "Separate enter (50 m) and exit (55 m) radii create a 5 m buffer zone so tiny back-and-forth movements near the threshold don't trigger repeated tear-down and full-state re-creation."
+   }
+  ]
+ },
+ "lag-compensation": {
+  "question": "With server-side lag compensation enabled, a 180 ms-ping sniper kills a 20 ms-ping defender who had already ducked behind a concrete wall on their own screen. Why does this happen, and how do shooters cap the frustration?",
+  "answers": [
+   "The server rewinds hitboxes to the shooter's view time; capping MAX_REWIND (~150-200 ms) limits it",
+   "The shooter's client validates line-of-sight locally and sends a trusted hit confirmation to server",
+   "The server extrapolates the defender forward by 180 ms to match the shooter's latency window"
+  ],
+  "why": "Lag compensation honors 'favor the shooter' by rewinding historical hitboxes to the moment the shooter fired on their display. Bounding max rewind prevents extreme-latency players from landing hits seconds after a target took cover.",
+  "practice": [
+   {
+    "question": "To rewind enemy hitboxes accurately when a player fires, what timing information must the client attach to the fire command?",
+    "answers": [
+     "The rendered server tick and interpolation fraction the shooter actually saw on screen",
+     "Only the client's local wall-clock UTC time and current render frame rate",
+     "The shooter's predicted position three ticks in the future to offset return latency"
+    ],
+    "why": "Because remote players are rendered delayed by the interpolation buffer (in addition to network transit), sending the exact rendered server tick + alpha lets the server reconstruct the exact pose under the shooter's crosshair."
+   }
+  ]
+ },
+ "nat-traversal": {
+  "question": "Your peer-to-peer co-op game uses STUN and hole punching. About 8% of player pairs can never connect, almost always when one of them is on a mobile network. What is the robust fix?",
+  "answers": [
+   "Add a relay fallback (TURN or platform relay) whenever hole punching fails",
+   "Increase STUN hole-punch retries and extend the handshake timeout window",
+   "Guide mobile and symmetric-NAT players to enable manual router port forwarding"
+  ],
+  "why": "Mobile carriers commonly use symmetric or carrier-grade NAT, where the port seen by STUN is not the one used toward the peer, so punching fails no matter how often it is retried. Only a relay both sides can reach always works; asking players to configure routers fails for most of them."
+ },
+ "snapshot-delta-compression": {
+  "question": "Your server delta-encodes each snapshot against the previous one it sent. On a good connection it works, but after any lost packet clients show corrupted positions until a full resync. What is wrong?",
+  "answers": [
+   "Delta-encode against a client-acknowledged baseline, not the last sent packet",
+   "Allocate extra quantization bits so position rounding stops drifting across deltas",
+   "Transmit snapshot deltas over a reliable ordered channel so packets arrive intact"
+  ],
+  "why": "Delta encoding only works if both sides hold the baseline. Encoding against the last sent snapshot assumes it arrived; using the newest acknowledged snapshot keeps every packet decodable on its own. Reliability would add stalls, and quantization precision is unrelated to the corruption."
+ },
+ "deterministic-lockstep": {
+  "question": "An RTS using deterministic lockstep desyncs at minute 4 only in cross-platform matches between Windows x86 and macOS ARM, even with identical input logs and PRNG seed. What is the most likely cause?",
+  "answers": [
+   "Unordered map iteration or platform float/trig differences diverge by 1 ULP and snowball",
+   "Subtle differences in Windows and macOS display vsync cadence skew fixed-tick scheduling",
+   "Endianness or struct-padding mismatches shift serialized input timestamps across architectures"
+  ],
+  "why": "In lockstep, even a single-bit math difference (FMA rounding, libc sin/cos, or iterating unordered containers) snowballs into completely divergent battles. Use fixed-point math (or strict IEEE-754 software routines) and sorted entity IDs.",
+  "practice": [
+   {
+    "question": "Two lockstep peers diverge silently at tick 501, and by tick 900 their armies are in completely different places. What diagnostic workflow pinpoints the first broken system?",
+    "answers": [
+     "Compare per-tick state hashes to pinpoint tick 501, then diff subsystem checksums and inputs",
+     "Replay the input log at 10x speed with full frame profiling to find which peer spiked at tick 501",
+     "Save full world snapshots every 100 ticks and binary-search unit positions backward from tick 900"
+    ],
+    "why": "Per-tick state checksums catch the exact first tick of divergence immediately before errors cascade, letting you log and diff entity updates on that single tick."
+   }
+  ]
+ },
+ "rollback-netcode": {
+  "question": "Your rollback fighting game is responsive, but on 150 ms connections opponents visibly teleport several times a second, with rollbacks of 9 frames. The simulation is deterministic and fast. What is the usual fix?",
+  "answers": [
+   "Add 2–3 frames of local input delay to absorb latency and keep rollbacks short",
+   "Fall back to pure delay-based netcode using the full 9 frames of input delay",
+   "Predict missing remote frames as neutral input rather than repeating last held state"
+  ],
+  "why": "Each frame of input delay removes a frame of prediction, so rollbacks shrink and corrections stop being visible, while the game still feels far better than full delay. Predicting 'no input' is usually wrong more often, since players hold directions, so it causes more rollbacks."
+ },
+ "server-transfer": {
+  "question": "Player 42 crosses a seamless zone border from Server A to Server B. Half a second later, a delayed background save from Server A reaches the database and overwrites Player 42's gold, duplicating traded items. What stops stale writes?",
+  "answers": [
+   "Store a monotonic owner generation/fencing token on the record so storage atomically rejects lower-generation writes",
+   "Wait a fixed 3-second sleep timer on Server B before letting Player 42 open trade windows after crossing borders",
+   "Compare each server's local wall-clock timestamp and accept whichever write carries the newer UTC millisecond"
+  ],
+  "why": "Wall clocks drift and network delays can exceed any arbitrary sleep timeout. A monotonic fencing token incremented at authority handoff lets the database reject late writes from deposed owners with mathematical certainty.",
+  "practice": [
+   {
+    "question": "A transient timeout causes Server A to retry its 'hand off Player 42' RPC even though Server B already processed the first copy—spawning a duplicate Player 42 entity in Zone B. How do you make handoffs retry-safe?",
+    "answers": [
+     "Attach a unique transfer ID and deduplicate on Server B by returning the recorded result",
+     "Generate a fresh transfer ID per retry so Server B distinguishes retries from stale packets",
+     "Use TCP-backed transfers with retries disabled so any dropped handoff reconnects from lobby"
+    ],
+    "why": "In distributed systems, retries are inevitable whenever acknowledgments drop. Keying transfer requests by an idempotency token lets the destination recognize duplicates and reply safely without double-creating state."
+   }
+  ]
+ },
+ "host-migration": {
+  "question": "In a peer-to-peer co-op match, the host drops at tick 73; every surviving peer received the last full checkpoint at tick 60. What extra data lets the replacement host restore exact tick-73 state without rolling back 13 ticks?",
+  "answers": [
+   "The tick-60 checkpoint plus a contiguous confirmed input log for ticks 61-73 to replay",
+   "The tick-60 checkpoint plus each peer's interpolated render positions captured at tick 73",
+   "The tick-60 checkpoint plus the final input snapshot from tick 73 applied to active actors"
+  ],
+  "why": "With deterministic simulation, a recent checkpoint plus every confirmed input tick since that checkpoint reproduces the exact live tick-73 state cleanly—avoiding jarring rollback or trust in untrusted client positions.",
+  "practice": [
+   {
+    "question": "During a brief 3-second Wi-Fi hiccup, Peer B declares the old host dead and becomes host—then the old host reconnects and resumes broadcasting ticks, splitting the lobby into two diverging games. What prevents split-brain?",
+    "answers": [
+     "Use majority quorum or a coordinator-assigned higher epoch/term that fences out old hosts",
+     "Have surviving peers compare frame timestamps and adopt whichever host leads by more ticks",
+     "Elect the peer with the lowest deterministic peer ID whenever heartbeat packets pause briefly"
+    ],
+    "why": "Without quorum or an authoritative epoch lease, transient network partitions inevitably create dual hosts. Monotonic host epochs let every peer and relay discard packets from superseded hosts immediately."
+   }
+  ]
+ },
+ "state-sync-priority": {
+  "question": "A 30 Hz state-sync server keeps a float priority bank per crate and fits 40 updates in each packet. Every tick it adds each crate's priority to its bank, sorts by the bank, sends the top 40, and then zeroes every crate's bank. Playtests show the same low-priority crates still go seconds without updates. What is the bug?",
+  "answers": [
+   "Zeroing every bank throws away the credit of crates that did not fit; reset only the banks of crates whose update was written",
+   "Adding priority before sorting instead of after leaves the bank one tick behind, so tied crates always resolve to the same order",
+   "Sorting by the bank instead of the current priority favours crates that have been idle too long and delays the busy crates"
+  ],
+  "why": "The crates that were not sent keep their bank value precisely so they move toward the top of the next sort. Clearing all banks resets the losers to zero too, so the next tick starts in the same order and the same crates lose again. Fiedler's rule is to reset the accumulator only for objects serialized into the packet.",
+  "practice": [
+   {
+    "question": "A link sends 30 packets a second with 40 robot updates per packet. 30 robots are in view (priority 10) and 90 are background (priority 1); ties are broken fairly. With a priority accumulator, roughly how often does the average background robot get an update?",
+    "answers": [
+     "About every 0.33 s: background robots share 40 × 90/390 ≈ 9.2 slots per tick, so the average wait is 90/9.2 ≈ 9.8 ticks",
+     "Never: in-view robots at priority 10 have ten times the weight, so they keep all 40 slots",
+     "Every tick: 40 slots cover all 120 robots in three ticks, so each robot is sent once every 3 ticks"
+    ],
+    "why": "Total weight is 30·10 + 90·1 = 390. In-view robots take 40·300/390 ≈ 30.8 slots per tick, leaving 40·90/390 ≈ 9.2 slots shared by 90 background robots: about 0.10 updates per robot per tick, one every 9.8 ticks, or roughly 0.33 s."
+   },
+   {
+    "question": "A developer raises every robot's priority from (10 in view, 1 background) to (100 in view, 10 background) hoping background robots will refresh faster. What happens?",
+    "answers": [
+     "Nothing: shares depend on the ratio of weights, so every robot keeps the same update frequency",
+     "Background robots refresh about ten times faster because their weight went from 1 to 10",
+     "In-view robots refresh about ten times faster while background robots keep their old rate"
+    ],
+    "why": "The bank grows ten times faster for every object, which is the same as running the same scheduler ten times slower in virtual time: the ranking and the long-run share w_i / Σw are unchanged."
+   }
+  ]
+ }
+}

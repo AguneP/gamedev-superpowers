@@ -13,5 +13,6 @@ evals/results/
 !skills/game-builds/builds/
 
 # Built by tools/build.py on every publish. Committed copies made any two lesson pull requests conflict.
+web/src/generated/handbook.json
 web/public/handbook/data.js
 web/public/gamedev-superpowers.md

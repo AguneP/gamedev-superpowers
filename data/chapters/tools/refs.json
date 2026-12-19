@@ -1,0 +1,390 @@
+{
+ "in-game-console": [
+  {
+   "kind": "source",
+   "title": "Quake GPL source: cvar.c",
+   "by": "id Software",
+   "year": 1999,
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/cvar.c",
+   "why": "The original cvar system in about 200 lines: registration, lookup by name, set from the console, archive flag for config files.",
+   "first": true
+  },
+  {
+   "kind": "source",
+   "title": "Quake GPL source: cmd.c",
+   "by": "id Software",
+   "year": 1999,
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/cmd.c",
+   "why": "Command buffer, tokenizer and command registry: how a typed line becomes a function call, and how config files run as lines."
+  },
+  {
+   "kind": "docs",
+   "title": "Console Variables C++ in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/console-variables-cplusplus-in-unreal-engine",
+   "why": "Unreal's console variable system: registration, flags such as ECVF_Cheat, setting from .ini files and the command line."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Engine Console Commands Reference",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference",
+   "why": "A searchable list of built-in commands, a good model for naming and grouping your own."
+  }
+ ],
+ "debug-visualization": [
+  {
+   "first": true,
+   "kind": "code",
+   "title": "Dear ImGui",
+   "by": "Omar Cornut",
+   "year": 2026,
+   "url": "https://github.com/ocornut/imgui",
+   "why": "The immediate-mode UI library most studios use for in-game tools, designed for fast iteration and debug tools. The README, backends and demo window show how little code a live inspector needs."
+  },
+  {
+   "kind": "article",
+   "title": "Immediate-Mode Graphical User Interfaces",
+   "by": "Casey Muratori",
+   "year": 2005,
+   "url": "https://caseymuratori.com/blog_0001",
+   "why": "The original explanation of the immediate-mode idea: no widget objects to create and keep in sync, just a call per frame. The same idea drives debug draw."
+  },
+  {
+   "kind": "talk",
+   "title": "In-Game Debugging and Visualization Tools",
+   "by": "David \"Rez\" Graham (Electronic Arts)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://gdcvault.com/play/1016125/In-Game-Debugging-and-Visualization",
+   "why": "Why breakpoints are the wrong way to understand large game data, and how in-game tools, data history and state editing give a faster view. The GDC Vault page has the overview; the recording may need a membership."
+  },
+  {
+   "kind": "talk",
+   "title": "Out of Sight, Out of Mind: Improving Visualization of AI Info",
+   "by": "Bill Merrill (Turtle Rock) and Mika Vehkala (Guerrilla Games)",
+   "year": 2014,
+   "venue": "GDC 2014 AI Summit",
+   "url": "https://gdcvault.com/play/1020590/Out-of-Sight-Out-of",
+   "why": "AI debugging moves from 'what' to 'why' and 'why not'. Two studios show how to put the reasons on screen instead of in logs."
+  },
+  {
+   "kind": "talk",
+   "title": "Physics for Game Programmers: Debugging Physics",
+   "by": "Sergiy Migdalskiy (Valve)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://gdcvault.com/play/1020064/Physics-for-Game-Programmers-Debugging",
+   "why": "Building a physics debugger: what to draw (contacts, normals, bounds) and how to record and step simulation to find a bad frame."
+  },
+  {
+   "kind": "docs",
+   "title": "Visual Logger in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visual-logger-in-unreal-engine",
+   "why": "Record visual state with UE_VLOG during play and scrub through it afterwards, a good model for bugs that happen once."
+  },
+  {
+   "kind": "docs",
+   "title": "Using the Gameplay Debugger in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-gameplay-debugger-in-unreal-engine",
+   "why": "A category-based runtime overlay for AI, Behavior Tree, EQS, perception and navmesh data that also works on networked clients."
+  },
+  {
+   "kind": "docs",
+   "title": "Debug.DrawLine",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Debug.DrawLine.html",
+   "why": "The simplest debug draw: a line in world space with color, duration and depth test, shown in the Scene view and in the Game view when gizmo drawing is on."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of debugging tools",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+   "why": "Godot's Debug menu toggles for a running project: visible collision shapes, paths, navigation and avoidance."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 10 Tools for Debugging and Development",
+   "why": "Logging, debug drawing, in-game menus and consoles, debug cameras and cheats, written from experience shipping games."
+  }
+ ],
+ "hot-reload": [
+  {
+   "first": true,
+   "kind": "video",
+   "title": "Loading Game Code Dynamically (Handmade Hero, Day 21)",
+   "by": "Casey Muratori",
+   "year": 2014,
+   "url": "https://guide.handmadehero.org/code/day021/",
+   "why": "The clearest walk-through of DLL reload: split platform and game code, get functions out of the library, and reload when its file changes. The guide lists each step with timestamps."
+  },
+  {
+   "kind": "video",
+   "title": "Looped Live Code Editing (Handmade Hero, Day 23)",
+   "by": "Casey Muratori",
+   "year": 2014,
+   "url": "https://guide.handmadehero.org/code/day023/",
+   "why": "Adds the companion trick: press a key to record input and state, loop it, and edit the code while the same few seconds replay, so every change is tested on the same moment."
+  },
+  {
+   "kind": "talk",
+   "title": "Inventing on Principle",
+   "by": "Bret Victor",
+   "year": 2012,
+   "venue": "CUSEC 2012",
+   "url": "https://worrydream.com/#!/InventingOnPrinciple",
+   "why": "The argument for why immediate feedback changes what you can make, with live-editing demos of a game level and of code. Watch the first twenty minutes."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Live Coding to recompile Unreal Engine Applications at Runtime",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime",
+   "why": "How Unreal patches C++ while the editor or a packaged desktop build runs, and the limits: no consoles or mobile, and constructor defaults in .cpp files do not reach existing instances."
+  },
+  {
+   "kind": "docs",
+   "title": "Live++: hot-reload for C and C++",
+   "by": "Molecular Matters",
+   "year": 2026,
+   "url": "https://liveplusplus.tech/",
+   "why": "The tool behind Unreal's Live Coding, usable in any C or C++ game: it compiles changes in the background and patches the machine code of the running executable."
+  },
+  {
+   "kind": "docs",
+   "title": "Configuring how Unity enters Play mode",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/configurable-enter-play-mode.html",
+   "why": "The two things Unity does on entering Play mode (domain reload and scene reload), the setting that turns them off, and what you must reset by hand afterwards."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of debugging tools (Debug menu, Synchronize Script Changes)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+   "why": "Godot's Debug menu options for a running project, including reloading edited scripts in the running game."
+  }
+ ],
+ "asset-pipeline": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Asset Systems and Scalability",
+   "by": "Chris Butcher (Bungie), with Casey Muratori",
+   "year": 2016,
+   "venue": "Handmade Con 2016",
+   "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+   "why": "A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need."
+  },
+  {
+   "kind": "talk",
+   "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
+   "by": "Bungie",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+   "why": "A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership."
+  },
+  {
+   "kind": "article",
+   "title": "Accelerating player builds with an incremental build pipeline",
+   "by": "Jonas Echterhoff (Unity)",
+   "year": 2022,
+   "url": "https://unity.com/blog/engine-platform/accelerating-player-builds-with-incremental-build-pipeline",
+   "why": "How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Derived Data Cache in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+   "why": "Epic's disposable, shareable cache of compiled shaders, compressed textures and other derived data, and how a team shares it over a network."
+  },
+  {
+   "kind": "docs",
+   "title": "Cooking Content and Creating Chunks in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cooking-content-and-creating-chunks-in-unreal-engine",
+   "why": "What cooking does to a project and how Primary Asset rules split cooked content into .pak chunks for DLC and patches."
+  },
+  {
+   "kind": "docs",
+   "title": "Import process",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html",
+   "why": "A small, readable pipeline: source next to an .import file, outputs in a hidden folder, and automatic reimport when the source's checksum changes."
+  },
+  {
+   "kind": "docs",
+   "title": "Managing assets with the Asset Database",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AssetDatabase.html",
+   "why": "How Unity keeps source assets and their imported counterparts in sync, and what a refresh does."
+  },
+  {
+   "kind": "code",
+   "title": "meshoptimizer",
+   "by": "Arseny Kapoulkine",
+   "year": 2026,
+   "url": "https://github.com/zeux/meshoptimizer",
+   "why": "The library many pipelines use as a mesh step: indexing, vertex cache and overdraw ordering, quantization and simplification. The README gives the order the passes should run in."
+  },
+  {
+   "kind": "article",
+   "title": "Understanding BCn Texture Compression Formats",
+   "by": "Nathan Reed",
+   "year": 2012,
+   "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/",
+   "why": "What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline."
+  },
+  {
+   "book": "gea3",
+   "where": "Section 1.7 Tools and the Asset Pipeline; Ch. 7 Resources and the File System",
+   "why": "The asset conditioning pipeline in a shipped engine, and how the runtime resource manager consumes what it produces."
+  }
+ ],
+ "telemetry-heatmaps": [
+  {
+   "kind": "talk",
+   "title": "Development Telemetry in Video Games Projects",
+   "by": "Georg Zoeller",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://gdcvault.com/play/1012769/Development-Telemetry-in-Video-Games",
+   "why": "BioWare's internal telemetry on Dragon Age: Origins and Mass Effect: what they logged, the tools they built and how it changed production.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Towards gameplay analysis via gameplay metrics",
+   "by": "Anders Drachen, Alessandro Canossa",
+   "year": 2009,
+   "venue": "MindTrek 2009",
+   "doi": "10.1145/1621841.1621878",
+   "why": "Spatial gameplay metrics from Tomb Raider: Underworld: death and progression maps and what they revealed about level design."
+  },
+  {
+   "kind": "book",
+   "title": "Game Analytics: Maximizing the Value of Player Data",
+   "by": "Magy Seif El-Nasr, Anders Drachen, Alessandro Canossa (eds.)",
+   "year": 2013,
+   "venue": "Springer",
+   "doi": "10.1007/978-1-4471-4769-5",
+   "why": "The reference book: telemetry pipelines, spatial analysis, visualization and the ethics of collecting player data."
+  },
+  {
+   "kind": "article",
+   "title": "Hot Failure: Tuning Gameplay With Simple Player Metrics",
+   "by": "Chris Pruett",
+   "year": 2010,
+   "url": "https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics",
+   "why": "A practical example: logging failures with positions and turning them into maps that pointed at concrete level fixes."
+  }
+ ],
+ "automated-playtest-bots": [
+  {
+   "kind": "talk",
+   "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+   "by": "Robert Masella",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://www.gdcvault.com/play/1026366/Automated-Testing-of-Gameplay-Features",
+   "why": "How Rare wrote thousands of unit, integration and gameplay tests for a live game, ran them on every check-in and kept them fast and reliable.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Augmenting automated game testing with deep reinforcement learning",
+   "by": "Joakim Bergdahl, Camilo Gordillo, Konrad Tollmar, Linus Gisslén",
+   "year": 2020,
+   "venue": "IEEE Conference on Games 2020",
+   "doi": "10.1109/CoG47356.2020.9231552",
+   "why": "EA SEED's agents that explore levels to find unreachable areas, exploits and stuck spots that scripted bots miss."
+  },
+  {
+   "kind": "docs",
+   "title": "Automation Test Framework in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+   "why": "Unreal's unit, feature and functional tests, run from the editor or headless on a build machine."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Test Framework",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html",
+   "why": "Edit Mode and Play Mode tests with NUnit, run from the command line in CI."
+  }
+ ],
+ "replay-systems": [
+  {
+   "kind": "article",
+   "title": "Determinism in League of Legends: Fixing Divergences",
+   "by": "Rick Hoskinson",
+   "year": 2018,
+   "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+   "why": "Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "The Implementation of Rewind in Braid",
+   "by": "Jonathan Blow",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
+   "why": "Study the memory budget for 30 to 60 minutes of accurate rewind on consoles. Check how much history fits before choosing a recording format."
+  },
+  {
+   "kind": "article",
+   "title": "Determinism in League of Legends: Introduction",
+   "by": "Rick Hoskinson",
+   "year": 2017,
+   "url": "https://technology.riotgames.com/news/determinism-league-legends-introduction",
+   "why": "Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin."
+  },
+  {
+   "kind": "article",
+   "title": "Developing Your Own Replay System",
+   "by": "Cyrille Wagner",
+   "year": 2004,
+   "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+   "why": "A practical overview of input versus state recording, file formats and pitfalls."
+  },
+  {
+   "kind": "docs",
+   "title": "Replay System in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine",
+   "why": "Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system."
+  },
+  {
+   "kind": "talk",
+   "title": "'Overwatch' Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+  }
+ ]
+}

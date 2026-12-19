@@ -1,0 +1,379 @@
+{
+ "what-is-game-feel": {
+  "prompt": "Audit feel in three layers and fix them in order. Control: measure input-to-motion latency (target under 50 ms, at most 3 frames at 60 fps) and keep acceleration, turn and stop times explicit tuning values. Space: make every contact (floor, wall, ceiling, hittable object) produce a response in the same frame. Polish: add landing dust, squash and a sound only after control and collision feel right without them. Keep a switch for each polish effect so it can be A/B tested.",
+  "symptoms": [
+   "the controls feel floaty, mushy or stiff but the numbers look fine",
+   "the game works but feels lifeless",
+   "playtesters say the character is hard to steer"
+  ],
+  "engines": {
+   "unity": "Keep handling values on a ScriptableObject so they can be tuned in Play Mode. Read input in Update and apply it in the same frame for kinematic controllers; a Rigidbody driven from FixedUpdate adds up to one physics step of delay.",
+   "unreal": "UCharacterMovementComponent exposes MaxAcceleration, BrakingDecelerationWalking, GroundFriction, GravityScale and AirControl; tune them live with the Details panel during PIE.",
+   "godot": "Put handling values in an exported Resource and apply input in _physics_process with move_and_slide(); enable physics interpolation if rendering runs faster than physics."
+  },
+  "vr": "In VR the player's own head and hands are the real-time control layer; never add latency or smoothing to head tracking. Polish such as screen shake is a comfort risk; use controller haptics and sound instead.",
+  "avoid": "Do not start with polish when the complaint is about control: measure latency and acceleration first. Do not copy another game's numbers blindly; they depend on its camera distance, character size and level scale.",
+  "verify": "Measure input-to-motion latency with a high-speed camera or frame capture (press to first moved pixel) and keep it under 50 ms. Record a short A/B clip with each polish switch off and on. Have two or three players try both versions blind and say which feels better and why.",
+  "terms": [
+   "game feel",
+   "virtual sensation",
+   "Swink",
+   "tight controls",
+   "floaty controls",
+   "responsive controls",
+   "game juice"
+  ]
+ },
+ "juice-and-feedback-layers": {
+  "prompt": "Give every player action an answer on several channels in the same frame: visual on the actor (flash, squash), on the target (knockback, hit flash), in the world (particles, decals), on the camera (small shake or kick) and in audio. Put each layer behind its own toggle and intensity value. Keep the hit target, projectiles and enemy telegraphs readable with all layers on; cap total shake and flash per second. Add an accessibility setting that reduces flashing and shake.",
+  "symptoms": [
+   "hits feel weak even though the damage numbers are right",
+   "the game feels like a spreadsheet",
+   "the screen is so busy that players miss bullets"
+  ],
+  "engines": {
+   "unity": "Group feedback on one component per action (or use a package like Feel by More Mountains) so each layer can be toggled; drive shake with Cinemachine Impulse.",
+   "unreal": "Use Gameplay Cues (GAS) or a per-weapon feedback data asset: Niagara system, camera shake class, sound cue and force feedback effect, each optional.",
+   "godot": "Put each layer on a child node (GPUParticles2D, AudioStreamPlayer, an AnimationPlayer for flash) and trigger them from one signal on hit."
+  },
+  "vr": "Replace screen shake and full-screen flashes with controller haptics, spatial audio and effects on the object itself; moving the player's view without head motion causes discomfort.",
+  "avoid": "Do not use juice to cover slow, imprecise controls; fix control first. Do not add layers that hide gameplay information such as projectiles or telegraphs.",
+  "verify": "Record the same 10-second action clip with each layer off and on. Confirm all layers trigger in the same frame as the hit (frame step the capture). With every layer on, check that a new player can still spot every enemy projectile. Provide and test a reduced-motion setting.",
+  "terms": [
+   "juice",
+   "juiciness",
+   "game juice",
+   "feedback",
+   "screenshake",
+   "polish",
+   "hit feedback",
+   "Juice It or Lose It"
+  ]
+ },
+ "coyote-time": {
+  "prompt": "Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.",
+  "symptoms": [
+   "players say 'I pressed jump!' at ledges",
+   "jumps at the end of platforms get eaten"
+  ],
+  "engines": {
+   "unity": "Track `lastGroundedTime` from CharacterController.isGrounded (or your ground probe). Note isGrounded only updates after Move().",
+   "unreal": "ACharacter has no coyote time built in. Override CanJumpInternal_Implementation() to also allow a jump while time since leaving the floor (or in MOVE_Falling without having jumped) is under the window.",
+   "godot": "In _physics_process: if is_on_floor() reset the timer; allow jump while timer > 0."
+  },
+  "vr": "Only applies to artificial-locomotion jumping. Jumping in VR is a comfort risk on its own; if you have it, coyote time reduces surprise falls.",
+  "avoid": "Don't add coyote time to a game where leaving the ground is meant to be final, such as a precision platformer built around exact edge jumps, or to flying and swimming movement. If the player already gets odd jump failures while standing, the ground check is flickering (slopes, CharacterController.isGrounded between Move calls); fix that first because coyote time would hide it. Keep the window short, around 0.1 s, rather than raising it until the complaints stop.",
+  "verify": "Log the time between leaving the ground and the jump press for every accepted and rejected jump; presses up to the grace window (for example 100 ms) must be accepted and later ones rejected. Write a test that steps the controller at 30, 60 and 144 fps and asserts the window is the same in milliseconds. Check that a coyote jump cannot fire twice and that jumping resets the timer.",
+  "terms": [
+   "coyote jump",
+   "ledge forgiveness",
+   "jump grace period",
+   "late jump",
+   "ledge grace",
+   "platformer jump forgiveness",
+   "grace jump",
+   "jump forgiveness",
+   "edge jump",
+   "Wile E. Coyote",
+   "jump leniency",
+   "coyote"
+  ]
+ },
+ "screen-shake": {
+  "prompt": "Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for explosions, and drain about 1 per second. Each frame, offset the camera by trauma squared times a maximum offset times smooth noise, with a separate noise channel for x, y and roll. Apply the offset after the camera has found its normal position, and scale it with a player setting that goes down to zero.",
+  "symptoms": [
+   "shake feels jittery or cheap",
+   "many small hits make constant noise",
+   "shake is not frame-rate independent"
+  ],
+  "engines": {
+   "unity": "Cinemachine Impulse (CinemachineImpulseSource + Impulse Listener on the camera) or a noise profile you scale by trauma².",
+   "unreal": "UCameraShakeBase with a Perlin Noise pattern; trigger with APlayerCameraManager::StartCameraShake or ClientStartCameraShake, Scale = trauma².",
+   "godot": "No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma²."
+  },
+  "vr": "Do NOT move the player's camera in VR: it is one of the most reliable ways to cause sickness. Shake the world object that was hit, the held weapon's visual, use controller haptics (plus headset haptics on devices that have them, such as PSVR2), audio, and at most a brief vignette pulse.",
+  "avoid": "Don't shake the camera in VR; shake the object or use haptics instead. Don't shake for ordinary shots or footsteps, since constant shake hides the moments that matter, and don't ship it without a setting that goes to zero. If the shake makes shots miss, the game is aiming with the shaken camera; separate the aim camera from the view first.",
+  "verify": "Write tests: at trauma 0 the offset is exactly 0; at trauma 1 it never exceeds the maximum offset; trauma 0.3 gives 0.09 of the full effect (trauma squared); trauma drains to 0 within about 1 s of the last hit. After the shake ends the camera must be back within 0.001 units of its true position. Sample noise by time, not by frame, and check the offset curve over time matches at 30 and 144 fps. Set the accessibility slider to 0 and assert zero offset.",
+  "terms": [
+   "camera shake",
+   "trauma",
+   "trauma-based shake",
+   "Perlin noise shake",
+   "Cinemachine Impulse",
+   "UCameraShakeBase",
+   "camera impulse",
+   "shake camera",
+   "screenshake",
+   "camera jolt",
+   "FastNoiseLite shake",
+   "CameraShake"
+  ]
+ },
+ "acceleration-and-friction": {
+  "prompt": "Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.",
+  "symptoms": [
+   "movement feels icy",
+   "movement feels robotic or too twitchy",
+   "turning around is sluggish"
+  ],
+  "engines": {
+   "unity": "Vector3.MoveTowards(velocity, input * maxSpeed, accel * dt) with separate accel/decel/turn rates.",
+   "unreal": "CharacterMovementComponent: MaxAcceleration, BrakingDecelerationWalking, GroundFriction, bUseSeparateBrakingFriction, BrakingFriction, AirControl.",
+   "godot": "velocity.x = move_toward(velocity.x, dir * max_speed, accel * delta)."
+  },
+  "vr": "In VR artificial locomotion the advice flips: visible acceleration causes vection sickness. Comfort guidance favors constant-speed movement with near-instant start and stop, plus snap turning. Keep acceleration for objects, not for the player's viewpoint.",
+  "avoid": "Don't add acceleration where the player expects exact, instant positions: grid movement, bullet hells, or menu cursors. Don't use it for VR walking or turning, where visible acceleration causes sickness. If the character feels different at different frame rates, fix the delta time handling first instead of changing the numbers.",
+  "verify": "Record velocity over time for a full press and release. Time to reach 90% of top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that reversing direction is faster than starting from rest and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change.",
+  "terms": [
+   "movement smoothing",
+   "ground friction",
+   "MoveTowards",
+   "braking deceleration",
+   "momentum",
+   "ice sliding",
+   "snappy movement",
+   "floaty movement",
+   "air control",
+   "MaxAcceleration",
+   "move_toward",
+   "slippery controls"
+  ]
+ },
+ "easing": {
+  "prompt": "Compute progress as elapsed time over duration, clamped to 0 to 1. Pass it through a curve, then blend from the stored start to the stored end. Use ease-out for things that appear, because they react at once, and ease-in for things that leave. Keep interface moves between 0.15 and 0.3 s.",
+  "symptoms": [
+   "UI motion feels mechanical",
+   "tweens start or stop abruptly",
+   "overshoot looks wrong"
+  ],
+  "engines": {
+   "unity": "AnimationCurve.Evaluate(t) for designer-authored curves; DOTween/LitMotion for tween libraries; Mathf.SmoothStep for a quick ease-in-out.",
+   "unreal": "FMath::InterpEaseInOut / InterpExpoOut; Curve assets in Timelines; UMG animations have curve editors.",
+   "godot": "Tween with set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); ease() for a one-liner."
+  },
+  "vr": "Ease UI panels and objects freely, but never ease or tween the player's camera position. Fade to black instead of moving the view for transitions.",
+  "avoid": "Don't ease a move whose target keeps changing, such as a following camera or a health bar chasing a value; use a damped follow or spring. Don't use curves that overshoot on bounded values like opacity or fill amount. Never ease or tween the player's camera in VR, and don't make frequent menus wait over 0.3 s for a pretty curve.",
+  "verify": "Write a unit test: curve(0) = 0 and curve(1) = 1 within 1e-6, monotonic for non-overshooting curves, and clamped for t outside 0-1. Print the position at 10 equal time slices to see the shape. Measure real duration from start to the last frame at 30 and 144 fps and check it equals the setting within one frame. Reverse the move halfway and assert the position never jumps by more than 1 px between frames.",
+  "terms": [
+   "tweening",
+   "tween",
+   "easing functions",
+   "ease in ease out",
+   "easeOutCubic",
+   "Penner easing",
+   "DOTween",
+   "LitMotion",
+   "smoothstep",
+   "ease-in-out",
+   "UI animation curves",
+   "inbetweening"
+  ]
+ },
+ "input-buffering": {
+  "prompt": "On a press, store the action and the time. Each frame, if the action is allowed and the press is less than 0.1 s old, perform it and clear the buffer. Keep one slot per action, or only the latest press for combat. Clear everything when the player is hurt, dies or opens a menu.",
+  "symptoms": [
+   "inputs pressed slightly early are ignored",
+   "combos drop",
+   "game feels unresponsive while landing or recovering"
+  ],
+  "engines": {
+   "unity": "Input System: record `Time.time` in the action's performed callback; consume in Update/FixedUpdate if `Time.time - pressedAt < buffer`.",
+   "unreal": "Enhanced Input has no buffer; store the timestamp in the Triggered handler. For attacks, open a 'buffer window' with an AnimNotifyState and queue the next action.",
+   "godot": "In _unhandled_input or Input.is_action_just_pressed, store Time.get_ticks_msec() and consume on landing."
+  },
+  "vr": "Buttons buffer the same way. For gesture inputs (swing, throw, grab), buffer the INTENT: e.g. a grab pressed just before the hand reaches an item should still grab it when it arrives within ~0.1–0.2 s.",
+  "avoid": "Don't buffer actions that cannot be undone, such as spending a rare item or confirming a purchase, and don't use one long window for every action. If the real problem is input lag, measure that first; a buffer hides it but doesn't fix it. Turn-based games and menus don't need it.",
+  "verify": "Test with presses at 0, 50, 100 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action.",
+  "terms": [
+   "jump buffering",
+   "input queue",
+   "early press",
+   "buffered input",
+   "input leniency",
+   "pre-input",
+   "fighting game command buffer",
+   "action queuing",
+   "buffer window",
+   "press too early",
+   "input forgiveness",
+   "jump buffer"
+  ]
+ },
+ "invincibility-frames": {
+  "prompt": "When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.",
+  "symptoms": [
+   "player dies instantly from overlapping hits",
+   "damage ticks every frame while touching an enemy"
+  ],
+  "engines": {
+   "unity": "Store `invulnerableUntil = Time.time + duration` and early-out in your damage handler; blink by toggling Renderer.enabled on unscaled time.",
+   "unreal": "AActor::SetCanBeDamaged(false) plus a timer, or a Gameplay Tag (State.Invulnerable) blocking GameplayEffects in GAS.",
+   "godot": "A Timer node; disable the Hurtbox Area's `monitorable` or ignore damage while it runs."
+  },
+  "vr": "Fast full-screen or full-body blinking near the face is uncomfortable and a photosensitivity risk in a headset. Prefer a color tint on the hands, a soft vignette and a haptic cue.",
+  "avoid": "Don't give enemies a shared invincibility timer from every hit, since a weak hit then blocks a strong one; track what each swing already hit instead. Don't use it for continuous damage such as lava or poison, where a damage tick rate is the right tool. In games with one-hit deaths or no health there is nothing to protect.",
+  "verify": "Stand the player in a spike for 3 seconds and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends.",
+  "terms": [
+   "i-frames",
+   "iframes",
+   "mercy invincibility",
+   "invulnerability",
+   "invuln frames",
+   "damage immunity",
+   "post-hit invincibility",
+   "dodge roll i-frames",
+   "grace period after hit",
+   "blinking sprite",
+   "knockback invincibility",
+   "SetCanBeDamaged"
+  ]
+ },
+ "camera-deadzone": {
+  "prompt": "Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.",
+  "symptoms": [
+   "camera jitters with every small movement",
+   "player can't see ahead in the direction of travel"
+  ],
+  "engines": {
+   "unity": "Cinemachine Position Composer (CM3) / Framing Transposer (CM2): Dead Zone and Soft Zone width/height.",
+   "unreal": "No 2D deadzone built in; implement in the PlayerCameraManager or camera actor. SpringArm has CameraLagSpeed for smoothing.",
+   "godot": "Camera2D drag margins: drag_horizontal_enabled, drag_left_margin, drag_right_margin, etc."
+  },
+  "vr": "The head drives the camera in VR, so a deadzone does not apply to it. It is still useful for third-person VR cameras and for recentring world-locked UI only after the head has turned past a threshold.",
+  "avoid": "Don't use a dead zone in fast runners or any game that needs to look ahead; push the view ahead of the player instead. Don't use it for third-person orbit cameras in 3D (use a spring arm or lag) or for VR cameras. If the picture jitters because the camera updates before the player moves in the frame, fix the update order first.",
+  "verify": "Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths.",
+  "terms": [
+   "dead zone",
+   "soft zone",
+   "Cinemachine",
+   "Framing Transposer",
+   "Position Composer",
+   "camera follow",
+   "camera lag",
+   "drag margins",
+   "camera smoothing",
+   "2D camera follow",
+   "look-ahead",
+   "platformer camera"
+  ]
+ },
+ "camera-look-ahead": {
+  "prompt": "Compute the camera target as player position plus a forward offset of 25-35% of the screen width in the facing direction. Switch the offset side only after the player moves a threshold (for example 70 px or 0.3 s) in the new direction. Smooth the camera toward the target with an exponential filter of 0.15-0.3 s (frame-rate independent: k = 1 - exp(-dt/tau)). Move vertically only when the player lands on a new height, or when they leave a vertical window. Draw the target, window and thresholds in a debug overlay.",
+  "symptoms": [
+   "players run into enemies they could not see coming",
+   "the camera bounces on every jump",
+   "quick turns make the view swing and feel seasick",
+   "half the screen shows where the player has already been"
+  ],
+  "engines": {
+   "unity": "Cinemachine Position Composer (Framing Transposer) has Lookahead Time, Lookahead Smoothing, Dead Zone and Soft Zone settings; use a Cinemachine Confiner 2D for level bounds.",
+   "unreal": "Spring arm lag (bEnableCameraLag, CameraLagSpeed) smooths but does not lead; add the forward offset yourself in the camera manager or a custom camera component.",
+   "godot": "Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera's offset or a child target node."
+  },
+  "vr": "Never move the VR camera on its own: look-ahead and smoothing apply only to third-person spectator views or a miniature world in front of the player.",
+  "avoid": "Do not use velocity-based look-ahead in games with frequent direction changes, such as fighting or tight platforming; use a deadzone. Do not apply vertical look-ahead when falls are short and frequent.",
+  "verify": "Log the screen distance ahead of the player in the facing direction and check it stays above the design value (for example 35% of the screen) while running. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths.",
+  "terms": [
+   "look-ahead",
+   "camera lead",
+   "forward focus",
+   "platform snap",
+   "camera window",
+   "Scroll Back",
+   "Lookahead Time",
+   "Position Composer",
+   "Framing Transposer",
+   "camera lag"
+  ]
+ },
+ "attack-phases-and-cancel-windows": {
+  "prompt": "Model each attack as data: startup, active and recovery durations in seconds (or frames at a fixed rate), hitbox shape per active frame, and a list of cancel windows (time range plus allowed follow-ups such as dodge, next combo hit or block). Run attacks as a state machine on the fixed simulation step. Enable the hitbox only during active frames. Buffer inputs pressed in recovery and execute them at the first frame a cancel window allows. Log each attack's phases for tuning.",
+  "symptoms": [
+   "attacks feel sluggish or unresponsive",
+   "players can spam an attack with no risk",
+   "enemies hit you before you can react",
+   "a dodge pressed during an attack is ignored"
+  ],
+  "engines": {
+   "unity": "Drive phases from code on a fixed step, not from Animator state exit times; use Animation Events only for cosmetic cues. Enable hitbox colliders from the phase state.",
+   "unreal": "Use Anim Notify States for active and cancel windows on montages, but keep authoritative timing in the ability (GAS) so it does not depend on frame rate; montages can be interrupted with Montage_Stop or a section jump.",
+   "godot": "Use an AnimationPlayer with method tracks for cosmetic cues and a state machine in _physics_process for phases; enable the hitbox Area2D or Area3D only in the active state."
+  },
+  "vr": "Physical VR melee has no startup set by the game: the player's arm is the wind-up. Use these phases for enemy attacks (telegraph and recovery windows) and for abilities, not for the player's own swing.",
+  "avoid": "Do not add cancel windows that let every attack chain into every other; that removes commitment. Do not use frame counts at a variable frame rate.",
+  "verify": "Log phase start and end times for each attack and compare them with the tuning data at 30, 60 and 144 fps. Test that a dodge pressed during recovery fires exactly when the cancel window opens, and that the hitbox is off outside the active frames (debug-draw it).",
+  "terms": [
+   "startup frames",
+   "active frames",
+   "recovery frames",
+   "frame data",
+   "animation cancel",
+   "cancel window",
+   "wind-up",
+   "anticipation",
+   "commitment",
+   "combo window",
+   "Anim Notify State"
+  ]
+ },
+ "jump-arcs-from-height-and-time": {
+  "prompt": "Expose jump height (world units or tiles) and time to apex (seconds) as the tuning values. Derive gravity = 2*h/t^2 and launch speed = 2*h/t at load and whenever they change. Apply a separate fall gravity multiplier (1.5-3x) while velocity points down, and a cut (multiply upward velocity by 0.3-0.5) when the button is released during the rise. Step physics with a fixed timestep and assert in a test that the measured apex is within 1% of h.",
+  "symptoms": [
+   "the jump feels floaty",
+   "changing gravity breaks every jump in the level",
+   "the jump reaches a different height at 30 and 144 fps",
+   "players cannot do a short hop"
+  ],
+  "engines": {
+   "unity": "Compute gravity from height and time in OnValidate; apply it yourself to a kinematic controller or set Rigidbody2D.gravityScale = g / Physics2D.gravity.magnitude. Apply the fall multiplier in FixedUpdate.",
+   "unreal": "Set JumpZVelocity = 2h/t and GravityScale = (2h/t^2) / 980 on UCharacterMovementComponent; use JumpMaxHoldTime or a custom StopJumping cut for variable height, and raise GravityScale while Velocity.Z < 0 for faster falls.",
+   "godot": "Export jump_height and time_to_apex; compute gravity and jump_velocity in _ready() and apply them in _physics_process with move_and_slide()."
+  },
+  "vr": "Artificial jumping is a strong comfort risk in VR. If you must have it, keep it short and symmetric, never add a fall multiplier, and offer a teleport alternative.",
+  "avoid": "Do not use this for jumps that must follow a hand-made animation curve; drive those by the animation. Do not add a fall multiplier to a game about precise, readable arcs such as artillery or golf.",
+  "verify": "Write a test that runs the jump at a fixed timestep and asserts the measured apex height and time are within 1% of the tuning values. Repeat at 30, 60 and 144 Hz render rates with fixed physics and confirm the apex does not change. Draw the predicted arc in a debug view and compare it with the trajectory.",
+  "terms": [
+   "jump arc",
+   "jump height",
+   "time to apex",
+   "variable jump height",
+   "short hop",
+   "fall gravity",
+   "fall multiplier",
+   "Building a Better Jump",
+   "jump velocity",
+   "JumpZVelocity",
+   "GravityScale"
+  ]
+ },
+ "hit-stop": {
+  "prompt": "When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier attacks. Store the remaining pause on each character and count it down with real time. Keep reading input and buffering it during the pause. Leave particles, audio, camera and UI running, and let the target tremble by a pixel or two.",
+  "symptoms": [
+   "hits feel weightless",
+   "players can't tell whether an attack connected",
+   "combat feels floaty"
+  ],
+  "engines": {
+   "unity": "Prefer per-object freeze (Animator.speed = 0, cache and zero Rigidbody velocity) over Time.timeScale. If you use timeScale, drive the stop timer with Time.unscaledDeltaTime.",
+   "unreal": "Set CustomTimeDilation on the attacker and victim actors (≈0.01) and restore it with a real-time timer. Global time dilation also slows Niagara and UI animations.",
+   "godot": "AnimationPlayer.speed_scale = 0 on both fighters. Engine.time_scale is global, so time the stop with a SceneTreeTimer created with ignore_time_scale = true."
+  },
+  "vr": "Never freeze anything the player is holding or the head: tracked hands can't stop, and a frozen weapon slips out of the hand. Slow or freeze the VICTIM (and its ragdoll), add a short controller haptic pulse and an audio transient.",
+  "avoid": "Don't add hit stop to rapid-fire weapons, to attacks that hit many targets at once, or to ranged shooters where every shot would stutter. In an online game freeze only the visuals unless both sides agree on the pause, or the simulations drift apart. If a hit feels weak, check sound, flash and knockback before adding a freeze. Never freeze anything the player holds in VR.",
+  "verify": "Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms even when hits overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.",
+  "terms": [
+   "hitstop",
+   "hit pause",
+   "hit freeze",
+   "impact frames",
+   "freeze frames",
+   "hitlag",
+   "hit lag",
+   "frame freeze",
+   "juice",
+   "game feel",
+   "CustomTimeDilation",
+   "weighty hits"
+  ]
+ }
+}

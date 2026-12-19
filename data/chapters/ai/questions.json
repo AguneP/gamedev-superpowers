@@ -1,0 +1,154 @@
+{
+ "sense-think-act": {
+  "question": "Testers say guards 'track you perfectly' after you break line of sight and hide in a side room. Perception correctly reports the player as not visible. What is the most likely bug?",
+  "answers": [
+   "Chase reads live player position instead of the guard's stored last-known belief",
+   "A 5 Hz think tick lets the guard chase for one extra decision after sight breaks",
+   "A narrow view cone misses the doorway, making pathfinding fall back to true target"
+  ],
+  "why": "If perception is right but the guard still knows where you are, knowledge leaked past the sense step. Chase must steer toward beliefs.lastSeen; reading the true transform gives the AI wall-hacks."
+ },
+ "steering-behaviors": {
+  "question": "A homing drone chases a stationary beacon using full-throttle Seek (desired = normalize(target - pos) * maxSpeed) and ends up perpetually orbiting and overshooting the beacon. What steering upgrade stops it?",
+  "answers": [
+   "Switch to Arrive steering inside a slowing radius, ramping desired speed smoothly down to zero near the target",
+   "Double the drone's maximum steering force so it can whip backward faster after every overshoot",
+   "Disable velocity integration completely and teleport the drone straight onto the beacon from 10 meters away"
+  ],
+  "why": "Pure Seek demands full speed all the way to distance zero, so finite turning force makes the agent blow past the target and loop endlessly. Arrive scales desired velocity linearly inside a braking radius so the agent settles cleanly.",
+  "practice": [
+   {
+    "question": "Thirty enemies all use Seek toward the player's position and rapidly collapse into a single overlapping stack sharing the exact same coordinate. What local steering force restores believable crowd volume?",
+    "answers": [
+     "Blend in a short-range Separation force pushing inversely away from nearby neighbors inside a personal radius",
+     "Multiply every enemy's Seek speed by a random constant so faster units reach the player slightly earlier",
+     "Run individual A* pathfinding every frame for all thirty enemies using each other's dynamic bounding boxes"
+    ],
+    "why": "Identical Seek targets converge onto one point. Adding lightweight neighborhood Separation (queried via a spatial hash) spreads agents into a natural surrounding pack without expensive per-frame replanning."
+   }
+  ]
+ },
+ "pathfinding": {
+  "question": "To speed up A* across a giant open map, you weight the heuristic by 3.0 (f = g + 3*h). Search expands 5x fewer nodes, yet units now take noticeably longer winding detours instead of shortest paths. Why?",
+  "answers": [
+   "Weighting h by 3 makes it inadmissible (overestimating cost), losing A*'s optimality guarantee",
+   "Weighting h by 3 overrides tile traversal costs so A* cuts through high-cost terrain penalties",
+   "Inflating f-scores breaks binary-heap ordering whenever path cost exceeds straight-line distance"
+  ],
+  "why": "A* guarantees an optimal shortest path only when its heuristic never overestimates true remaining cost (admissible). Inflating `h` (Weighted A*) greedily chases the goal faster—a useful speed-vs-optimality trade-off, not a free lunch.",
+  "practice": [
+   {
+    "question": "On an 8-directional grid where cardinal steps cost 1.0 and diagonal steps cost sqrt(2) ≈ 1.414, using Manhattan distance (|dx| + |dy|) causes suboptimal jagged detours. Which heuristic is both admissible and tight?",
+    "answers": [
+     "Octile distance: max(|dx|, |dy|) + (sqrt(2) - 1) * min(|dx|, |dy|), matching exact unobstructed 8-way travel",
+     "Chebyshev distance multiplied by 2: 2 * max(|dx|, |dy|), which strongly penalizes diagonal movement",
+     "Zero heuristic (h = 0), which avoids diagonal bias by expanding the narrowest possible corridor toward the goal"
+    ],
+    "why": "Manhattan distance assumes only 4-way movement, so it overestimates diagonal travel by up to 41% (inadmissible on an 8-way grid!). Octile distance gives the exact lower bound for cardinal + diagonal moves while expanding far fewer nodes than Dijkstra (h = 0)."
+   }
+  ]
+ },
+ "hierarchical-state-machines": {
+  "question": "Your guard HFSM has Calm (Patrol, Investigate) and Combat (Chase, Attack). A Stunned interrupt on the root works, but after the stun every guard goes back to Patrol, even those that were investigating. What is the fix?",
+  "answers": [
+   "Re-enter Calm with history so it resumes its last active child instead of its initial state",
+   "Move Stunned inside Calm so that it becomes a sibling of Patrol and Investigate",
+   "Add a transition from Stunned to each of the four leaf states and pick one at random"
+  ],
+  "why": "Entering a parent normally starts its initial child. A history transition remembers the last active child of Calm, so a guard that was investigating resumes investigating. Moving Stunned would break Combat interrupts, and many explicit transitions are what the hierarchy exists to avoid."
+ },
+ "behavior-trees": {
+  "question": "A guard's Behavior Tree places Patrol (which stays Running continuously) as child 1 of a Selector and AttackPlayer as child 2. When the player shoots the guard, it calmly keeps patrolling forever. What broke?",
+  "answers": [
+   "Selectors stop at the first Running child; put AttackPlayer before Patrol and use a conditional abort decorator",
+   "Selectors run all children in parallel, so Patrol and AttackPlayer canceled each other's movement vectors",
+   "Behavior Trees cannot interrupt any leaf node once it returns Running until the current level reloads"
+  ],
+  "why": "Priority Selectors try branches left-to-right and return immediately on Running or Success. Putting higher-priority combat left of Patrol—backed by an observer/lower-priority abort decorator—lets threats preempt Patrol cleanly.",
+  "practice": [
+   {
+    "question": "Ticking a deep 50-node Behavior Tree from the root every single frame across 250 NPCs burns 5.5 ms of CPU time even while 90% of guards are peacefully standing idle. How do engines cut tree overhead?",
+    "answers": [
+     "Use blackboard observers to wake branches on state changes and stagger non-urgent AI ticks",
+     "Flatten the 50-node Behavior Tree into a compiled switch table polled every frame per guard",
+     "Cache each guard's last executed leaf node and skip ancestor condition checks until it finishes"
+    ],
+    "why": "Polling unchanged conditions from root every tick wastes cycles linearly with tree depth and agent count. Event-driven aborts let active leaf tasks run directly while blackboard changes re-trigger condition checks on demand."
+   }
+  ]
+ },
+ "utility-ai": {
+  "question": "Your utility NPC switches between Eat and Rest every quarter second when both score about 0.55. Each re-evaluation is correct. What is the standard fix?",
+  "answers": [
+   "Add a momentum bonus to the running action and optionally a minimum time before switching",
+   "Add the considerations instead of multiplying them so that the two scores separate",
+   "Re-evaluate every frame instead of four times a second so the choice settles faster"
+  ],
+  "why": "Close scores that both drift a little will keep crossing. A momentum bonus (about 10%) for the current action, plus a minimum commitment time, adds hysteresis so the NPC switches only when another action is clearly better."
+ },
+ "perception-and-stealth": {
+  "question": "Players hiding behind waist-high cover while crouched are spotted, but standing in a dark doorway with only their legs hidden they are never seen. Your line-of-sight check casts one ray. What is wrong?",
+  "answers": [
+   "One ray checks a single point (pivot or chest), ignoring which body parts show",
+   "A wide view cone collapses the cover and doorway into the same angular sector",
+   "Line-of-sight rays miss crouched capsules and require sphere overlaps instead"
+  ],
+  "why": "One ray answers 'is this one point visible'. Which point it targets decides both bugs. Cast to head, chest and feet and use the fraction clear as partial visibility, as Splinter Cell Blacklist does."
+ },
+ "flow-fields": {
+  "question": "When an RTS player orders 600 units to attack one enemy base, launching 600 separate A* searches freezes the frame for 45 ms. Why do flow fields scale effortlessly here?",
+  "answers": [
+   "One shared Dijkstra cost pass from the goal produces a downhill direction grid that all 600 units sample in O(1)",
+   "Flow fields skip obstacle collision entirely so units march in a straight Euclidean line regardless of walls",
+   "Flow fields precompute every unit-to-unit pairwise route at map load and store them in a 4D lookup table"
+  ],
+  "why": "A* cost scales with agent count; flow-field cost scales with unique destination count. Computing one integration + vector field per shared target lets thousands of units navigate complex terrain for microseconds per tick.",
+  "practice": [
+   {
+    "question": "Units following a grid flow field smoothly cross open plains, yet repeatedly snag on 90-degree wall corners because an adjacent cell's arrow points diagonally across the blocked corner. What fixes corner snagging?",
+    "answers": [
+     "Forbid diagonal neighbor arrows across blocked wall corners and pad wall-adjacent integration costs slightly",
+     "Increase unit collision radius to match two full grid cells so agents bounce wildly off sharp walls",
+     "Switch the entire flow field from 8-direction vectors down to strictly 2-direction horizontal/vertical arrows"
+    ],
+    "why": "Unconstrained diagonal flow arrows cut straight across corner vertices where units' physical radii collide. Blocking corner-cutting neighbor links (and adding a mild wall-clearance cost) curves streams cleanly around corners."
+   }
+  ]
+ },
+ "ai-director": {
+  "question": "Playtests show strong players are bored with your director: intensity rarely passes 0.4, so it rarely reaches its peak. Intensity rises only with damage taken. What change addresses the cause?",
+  "answers": [
+   "Add intensity from nearby kills and close calls so strong play still drives peak waves",
+   "Remove the relax phase completely so the director maintains constant spawn pressure",
+   "Lower the peak intensity threshold to 0.2 globally so every run hits climaxes faster"
+  ],
+  "why": "If stress only counts damage, a player who kills everything before it hurts them looks calm forever. Booth's director also raised intensity for enemies killed nearby. Dropping relax removes pacing, and a low peak for everyone overwhelms weak players."
+ },
+ "navmesh-generation": {
+  "question": "Your ogre (radius 1.2 m) keeps getting stuck in 2 m doorways that humans (radius 0.4 m) walk through. Both use the same navmesh. What is the right fix?",
+  "answers": [
+   "Bake a separate navmesh or agent profile for the ogre's radius to exclude narrow doors",
+   "Raise the ogre's climbable slope and step height so it squeezes past door-frame bevels",
+   "Disable funnel string-pulling on the ogre so its path stays centered along polygon midpoints"
+  ],
+  "why": "A navmesh is eroded by one agent radius. Built for a 0.4 m human, a 2 m door looks passable, but a 2.4 m-wide ogre does not fit. A mesh per size class makes the planner aware of it. Polygon centers do not fix a gap that is too small."
+ },
+ "goap-planning": {
+  "question": "Your GOAP soldier with an empty gun and ammo nearby stands still: the planner returns 'no plan'. Shoot needs gunLoaded; reload needs hasAmmo; getAmmo gives hasAmmo. What should you check first?",
+  "answers": [
+   "Whether reload's effects actually set gunLoaded, since one missing effect breaks the chain",
+   "Whether the A* heuristic overestimates remaining steps, making the planner return no plan",
+   "Whether the search depth cap blocks three-step chains when actions share preconditions"
+  ],
+  "why": "The planner only chains actions whose effects meet the next preconditions. A typo or a missing effect breaks the chain silently. An inadmissible heuristic gives worse plans, not none, and three steps is well within any planner's reach."
+ },
+ "rvo-crowd-avoidance": {
+  "question": "Your RTS units use ORCA and never overlap, but in a narrow canyon they press against the walls and stop. Open-field crossings work. What is missing?",
+  "answers": [
+   "Static walls aren't in the ORCA solver, and preferred velocity should aim at the next corner",
+   "ORCA breaks down past ten neighbors in tight spaces as opposing velocity half-planes cancel",
+   "The avoidance time horizon must drop to zero inside canyons so units stop predicting walls"
+  ],
+  "why": "Agent-agent ORCA knows nothing about walls. RVO2 adds obstacle lines separately, and the preferred velocity must follow a path around walls. ORCA scales with neighbor count; a time horizon of zero disables avoidance."
+ }
+}

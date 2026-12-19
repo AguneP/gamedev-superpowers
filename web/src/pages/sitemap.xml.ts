@@ -1,5 +1,5 @@
 import { builds } from '../lib/builds';
-import { caseSlug, cases, lessons, symptomFamilies } from '../lib/handbook';
+import { caseSlug, cases, lessons, peopleRecords, symptomFamilies } from '../lib/handbook';
 
 const pages = [
   '',
@@ -14,10 +14,12 @@ const pages = [
   'demos/',
   'sources/',
   'books/',
+  'people/',
   ...lessons.map(({ slug }) => `lessons/${slug}/`),
   ...builds.map(({ slug }) => `build/${slug}/`),
   ...symptomFamilies.map(({ slug }) => `symptoms/${slug}/`),
   ...cases.map((study) => `case-studies/${caseSlug(study)}/`),
+  ...peopleRecords.map(({ slug }) => `people/${slug}/`),
 ];
 
 export const GET = ({ site }: { site: URL }) =>

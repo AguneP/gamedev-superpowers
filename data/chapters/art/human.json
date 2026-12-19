@@ -1,0 +1,246 @@
+[
+ {
+  "slug": "shape-language",
+  "num": "260",
+  "name": "Shape language",
+  "level": "intro",
+  "tagline": "Round, square or pointed: a character tells you who it is before it moves",
+  "text": "Show a player a stranger for half a second and they already have an opinion. Most of it comes from the outline. ==Shape language== is the habit of building a design from one family of shapes: circles and soft curves read as friendly and harmless, squares and flat sides as solid and dependable, triangles and sharp points as fast or dangerous. Drag the slider in the demo and one character walks from round to boxy to spiky while its color and size stay the same; your reading of it changes anyway.\n\nThe idea comes from animation studios, where a ==silhouette== has to sell a personality at a glance, and games lean on it even harder because a player decides whether to run, fight or talk in a fraction of a second. Riot describes champion clarity in League of Legends as starting from silhouettes for exactly this reason. The cost is discipline: pick a ==dominant shape== per character or faction and keep secondary shapes in support, or the design reads as noise.",
+  "sections": [
+   [
+    "When to use it",
+    "At the start of character, enemy and prop design, before detail or color, and whenever playtesters misread who is a threat. It matters most in fast games (action, MOBA, shooters) where the decision happens in under a second, and in games with many factions that must be told apart."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each design:\n    fill silhouette black, scale to gameplay size (e.g. 48 px tall)\n    tally outline: round arcs / straight sides / acute corners\n    dominant = family with the largest share\n    assert dominant == intended_family(role)\n    assert share(dominant) >= 0.6\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing all three families evenly, which reads as nothing in particular. Putting the personality in surface detail (a scowl, a badge) that disappears at gameplay size. Giving a harmless pickup sharp points so players avoid it. Making every faction the same body with different colors, which fails for color-blind players and in dark scenes."
+   ]
+  ],
+  "related": [
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "color-value-hierarchy",
+    "Color and value hierarchy"
+   ]
+  ]
+ },
+ {
+  "slug": "silhouette-readability",
+  "num": "111",
+  "name": "Silhouette readability",
+  "level": "intro",
+  "tagline": "Can you recognize a pose with all the detail removed?",
+  "text": "In a fight you rarely see a character clearly. They are small, moving, half in shadow, and you still have to tell a wind-up from a wave in a fraction of a second. What survives all that is the outline. Fill a character with one dark color and the ==silhouette== carries the whole pose: the shape of the edge and the ==negative space==, the gaps of background between limbs.\n\nIn the demo the same swordsman strikes twice. With the arm in front of the body, the arm and blade vanish into the torso and 0% of them read. Move the elbow out and the wedge of sky between arm and body tells you where the sword is. Animators have tested key poses this way for decades, and game teams do it at the size the player actually sees, because a pose that reads in a close-up can turn into a blob at 32 pixels.\n\nThe cost is that some natural poses have to be pushed: attacks are angled toward the camera, weapons held away from the body, and the clearest pose wins over the most realistic one.",
+  "sections": [
+   [
+    "When to use it",
+    "Block in a character or a new animation before spending time on costume details."
+   ],
+   [
+    "Implementation example",
+    "Freeze the pose at its most important frame. Shrink it to 32 pixels tall and ask a teammate which way the character is facing."
+   ],
+   [
+    "Common mistakes",
+    "Checking only the front view. A clear gap can close from an overhead camera."
+   ]
+  ],
+  "related": [
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ]
+  ],
+  "brain": {
+   "fact": "Recognition-by-Components theory demonstrated that humans identify objects rapidly from coarse outline parts and their spatial junctions — even when interior color, texture and fine detail are removed.",
+   "source": {
+    "kind": "paper",
+    "title": "Recognition-by-components: A theory of human image understanding.",
+    "by": "Irving Biederman",
+    "year": 1987,
+    "venue": "Psychological Review 94(2)",
+    "doi": "10.1037/0033-295x.94.2.115",
+    "why": "Classic vision theory explaining why clear outer silhouettes and separated limbs read faster than surface detail."
+   }
+  }
+ },
+ {
+  "slug": "squash-and-stretch",
+  "num": "13",
+  "name": "Squash and stretch",
+  "level": "intro",
+  "tagline": "Change the shape to show speed and impact",
+  "text": "Animators have used this since the 1930s. A falling ball gets longer along its path, flattens when it lands and springs back, and suddenly it feels like it has weight and give. That is ==squash and stretch==, the first of Disney's twelve principles. The rule that makes it work is ==volume preservation==: if the ball gets 30% taller it must get narrower to match, or it looks like it is inflating.\n\nIn the demo both robots make the same jump. The top one is a rigid picture; the bottom one stretches on takeoff, flattens on landing and recovers, and it feels alive. In games the trick is to deform only the artwork, never the collider, so the feel changes and the physics does not.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it on characters, balls, slimes, pickups and buttons. Use small amounts, around 5%, on realistic characters. Leave it off anything meant to feel hard, such as metal crates or stone, because the stiffness is the message there."
+   ],
+   [
+    "Implementation example",
+    "```\nif landedThisFrame: pulse = 0.7\npulse = approach(pulse, 1, dt * 0.3 / 0.15)\n\ntall = pulse * lerp(1, 1.3, abs(velocity.y) / MAX_FALL)\nart.scale.y = tall\nart.scale.x = 1 / tall  // same area\n```"
+   ],
+   [
+    "Common mistakes",
+    "Scaling the object that holds the collider, so the character falls through the floor or gets stuck in it. Leaving the pivot in the center, which lifts the feet off the ground on every squash. Starting the squash a few frames after contact, when the eye expects it at once. Stretching the face and the text along with the body."
+   ]
+  ],
+  "related": [
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "hit-stop",
+    "Hit stop"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ]
+  ],
+  "brain": {
+   "fact": "Observers judge a ball's elasticity from how it bounces, and use that judgment to control their own throws. Squash and stretch exaggerate those deformation and timing cues so the viewer reads the material at a glance.",
+   "source": {
+    "kind": "paper",
+    "title": "The way the ball bounces: Visual and auditory perception of elasticity and control of the bounce pass",
+    "by": "William H. Warren Jr., Elizabeth E. Kim, Robin Husney",
+    "year": 1987,
+    "venue": "Perception 16(3)",
+    "doi": "10.1068/p160309",
+    "why": "Observers judged a ball's elasticity from its bounce motion (and sound) and used it to control their own bounce passes."
+   }
+  }
+ },
+ {
+  "slug": "value-grouping",
+  "num": "112",
+  "name": "Value grouping",
+  "level": "core",
+  "tagline": "Make the exit easy to spot even in grayscale.",
+  "text": "A player running through a busy castle courtyard should find the exit without thinking. What the eye finds first is not color but ==value==, how light or dark a shape is. If every window glows, the exit is one bright patch among many; if the background is held in a few close values and only the exit gets a strong light-against-dark edge, it pops even in grayscale.\n\n==Value grouping== means sorting a scene into a few bands (dark, middle, light) and reserving the strongest ==local contrast== for the thing that matters. The demo shows the same courtyard twice and measures the contrast at the exit and at the windows: in the grouped version the exit's contrast is many times the windows'. Squint, or switch the screenshot to grayscale, and you can check it yourself.\n\nThe cost is restraint again: decorative lights, bright props and busy textures have to give up contrast they would like to have, and lighting, fog and post-processing must keep the grouping rather than flatten it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a value study when players walk past an important landmark."
+   ],
+   [
+    "Implementation example",
+    "Paint the distant hills in nearby midtones. Frame a bright opening with a dark arch and check the composition at half size."
+   ],
+   [
+    "Common mistakes",
+    "Giving every decorative light the same contrast as the goal."
+   ]
+  ],
+  "related": [
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ]
+  ],
+  "brain": {
+   "fact": "The primate visual system routes luminance contrast and color through largely separate pathways; the faster luminance channel carries depth, motion and figure-ground separation, so scenes with flat value contrast blur together even in vivid color.",
+   "source": {
+    "kind": "paper",
+    "title": "Segregation of Form, Color, Movement, and Depth: Anatomy, Physiology, and Perception",
+    "by": "Margaret Livingstone, David Hubel",
+    "year": 1988,
+    "venue": "Science 240(4853)",
+    "doi": "10.1126/science.3283936",
+    "why": "Foundational neuroscience explaining why checking a game level in grayscale immediately reveals readability flaws."
+   }
+  }
+ },
+ {
+  "slug": "timing-and-spacing",
+  "num": "262",
+  "name": "Timing and spacing",
+  "level": "core",
+  "tagline": "How many drawings, and where they sit along the path",
+  "text": "Two animations can have the same start pose, the same end pose and the same length and still feel nothing alike. ==Timing== is how many frames an action takes; ==spacing== is how far apart the drawings sit along the path. Even spacing moves at constant speed and looks mechanical. Drawings bunched near the poses and spread out in the middle make the object ease out of one pose and into the next, which reads as weight. Animators call those bunched frames ==slow in and slow out==, one of the twelve principles Disney's animators wrote down in *The Illusion of Life*.\n\nIn the demo both balls use twelve drawings over one second. Only the gaps between them change, and only the bottom one feels like it has mass. Games add a constraint films do not have: the first frames of an attack are also input latency, so a long wind-up feels sluggish however well it is spaced. Fighting games and action games solve that by keeping anticipation short and putting the slow frames after the hit, in the recovery.",
+  "sections": [
+   [
+    "When to use it",
+    "Whenever motion looks floaty, robotic or weightless: jumps, attacks, UI transitions, camera moves, doors. It applies to code-driven tweens as much as to hand-keyed animation."
+   ],
+   [
+    "Implementation example",
+    "```\ndef ease_in_out(u):            # u in 0..1\n    return u * u * (3 - 2 * u)  # smoothstep: slow, fast, slow\n\nfor frame in range(n):\n    u = frame / (n - 1)\n    pos = lerp(start, end, ease_in_out(u))   # timing: n; spacing: the curve\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding frames to fix floaty motion when the spacing is the problem. Easing a player attack's startup so heavily that the hit lands late and the input feels delayed. Using the engine's default linear interpolation between keys. Holding the same spacing for light and heavy objects, so everything weighs the same."
+   ]
+  ],
+  "related": [
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ],
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ],
+   [
+    "subpixel-animation",
+    "Sub-pixel animation"
+   ]
+  ]
+ },
+ {
+  "slug": "color-value-hierarchy",
+  "num": "261",
+  "name": "Color and value hierarchy",
+  "level": "deep",
+  "tagline": "Value first, then saturation, then hue: decide what the eye finds first",
+  "text": "A level can look gorgeous and still be unplayable: the coin hides in the bushes, the enemy sinks into the wall. The eye goes first to the strongest ==value== contrast (light against dark), then to ==saturation==, and only then to hue. A ==visual hierarchy== spends those three budgets on purpose: the background gets a narrow, desaturated value range, the playfield a little more, and the few things that matter (the player, threats, pickups) get the extremes.\n\nThe demo measures it the way a color scientist would. It converts each layer to CIELAB lightness (L*) and reports the smallest gap between an important object and what sits behind it. With everything at full strength the coin is only 11 L* away from the trees; hold the background back and the player and coin jump out without changing a single sprite. Team Fortress 2 built its whole look on this: muted, warm environments and characters whose team colors and rim light pull them forward.\n\nThe cost is restraint. Every saturated, high-contrast background prop competes with gameplay, so art direction becomes a budget you defend, and you check it in grayscale and under color-blindness filters, not by eye in the editor.",
+  "sections": [
+   [
+    "When to use it",
+    "When players miss pickups, lose their character in busy scenes or complain about visual noise, and at the start of art direction for any level. It also guides VFX: a spell effect that outshines the caster breaks the hierarchy for a moment, so the brightest effects should belong to the most important events."
+   ],
+   [
+    "Implementation example",
+    "```\ndef L_star(rgb):           # sRGB 0..255 -> CIELAB L*\n    y = sum(w * lin(c) for w, c in zip((0.2126, 0.7152, 0.0722), rgb))\n    f = cbrt(y) if y > 0.008856 else 7.787 * y + 16 / 116\n    return 116 * f - 16\n\nfor obj in important_objects:\n    backdrop = median(L_star(p) for p in pixels_behind(obj))\n    assert abs(L_star(obj.color) - backdrop) >= 25\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging contrast by hue: red on green looks loud to most people and is nearly identical in value, and invisible to many color-blind players. Saturating the background to make a level look rich. Letting post effects (bloom, fog, color grading) undo the hierarchy after the art was approved. Checking screenshots in the editor's lighting instead of the final in-game grade."
+   ]
+  ],
+  "related": [
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "shape-language",
+    "Shape language"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ]
+  ]
+ }
+]

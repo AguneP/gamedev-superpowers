@@ -1,0 +1,726 @@
+{
+ "surface-finish": [
+  {
+   "kind": "paper",
+   "title": "Physically-Based Shading at Disney",
+   "by": "Brent Burley (Walt Disney Animation Studios)",
+   "year": 2012,
+   "venue": "SIGGRAPH 2012 course notes",
+   "url": "https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf",
+   "why": "Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Background: Physics and Math of Shading",
+   "by": "Naty Hoffman",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+   "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
+  },
+  {
+   "kind": "talk",
+   "title": "Real Shading in Unreal Engine 4",
+   "by": "Brian Karis (Epic Games)",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 course notes",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf",
+   "why": "A shipped game's decisions one by one: GGX, Schlick-Smith with k = alpha/2, Schlick Fresnel with a Spherical Gaussian power, and the warning that the roughness remap for G is for analytic lights only."
+  },
+  {
+   "kind": "docs",
+   "title": "Physically Based Rendering in Filament",
+   "by": "Romain Guy, Mathias Agopian (Google)",
+   "year": 2018,
+   "url": "https://google.github.io/filament/Filament.md.html",
+   "why": "The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first."
+  }
+ ],
+ "decals": [
+  {
+   "kind": "talk",
+   "title": "The Devil is in the Details: idTech 666",
+   "by": "Tiago Sousa and Jean Geffroy (id Software)",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
+   "why": "The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Screen Space Decals in Warhammer 40,000: Space Marine",
+   "by": "Pope Kim (Relic Entertainment)",
+   "year": 2012,
+   "venue": "SIGGRAPH 2012",
+   "url": "https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854",
+   "why": "The shipped-game version of deferred box decals: the depth-rebuild steps, and the problems they hit (blending normals and specular power in the G-buffer, dynamic objects, side stretching, clipped decals, performance)."
+  },
+  {
+   "kind": "article",
+   "title": "Blending in Detail",
+   "by": "Colin Barré-Brisebois and Stephen Hill",
+   "year": 2012,
+   "url": "https://blog.selfshadow.com/publications/blending-in-detail/",
+   "why": "Why adding normal maps linearly fails and the few lines of reoriented normal mapping that do it right. Use it for the normal part of any decal."
+  },
+  {
+   "kind": "docs",
+   "title": "Decal Renderer Feature reference (URP)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/renderer-feature-decal-reference.html",
+   "why": "Technique Automatic, DBuffer or Screen Space, which surface data each writes (Albedo, Albedo Normal, Albedo Normal MAOS), and their limits (no OpenGL ES for DBuffer, a depth-normal prepass that hurts tile-based GPUs)."
+  },
+  {
+   "kind": "docs",
+   "title": "Decal Projector reference (HDRP)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/decal-projector-reference.html",
+   "why": "Decal Layers, Angle Fade (needs Decal Layers), Start Fade and Draw Distance, Affects Transparent and its shared atlas, and the limits for emissive decals."
+  },
+  {
+   "kind": "docs",
+   "title": "Using decals",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html",
+   "why": "Every Decal node parameter (Normal Fade, Upper and Lower Fade, Distance Fade, Cull Mask, Sorting Offset), per-renderer limits, and performance advice."
+  },
+  {
+   "kind": "docs",
+   "title": "Decal Materials in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine",
+   "why": "The Deferred Decal material domain, Decal Response options, DBuffer textures, and the cost notes (depth prepass, no DBuffer on mobile)."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Mesh Decals in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine",
+   "why": "Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order."
+  }
+ ],
+ "weathering-masks": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Water drop 3b - Physically based wet surfaces",
+   "by": "Sébastien Lagarde",
+   "year": 2013,
+   "url": "https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/",
+   "why": "The key reading for wetness: why porous rough materials darken and smooth ones do not, the porosity factor lerp(1, 0.2, porosity), the roughness change, ignoring metals, and thin water layers and puddles. Numbers and code included."
+  },
+  {
+   "kind": "article",
+   "title": "Water drop 2b - Dynamic rain and its effects",
+   "by": "Sébastien Lagarde",
+   "year": 2013,
+   "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/",
+   "why": "Dry, wet, drenched and puddle regions; puddles painted in vertex color alpha or taken from the height map (black means low, water collects); flattening the normal as water gets deeper."
+  },
+  {
+   "kind": "article",
+   "title": "Water drop 1 - Observe rainy world",
+   "by": "Sébastien Lagarde",
+   "year": 2012,
+   "url": "https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/",
+   "why": "Photo reference of how real wet worlds look (reflections, water collecting in low spots, Fresnel on water layers). Look before you tune numbers."
+  },
+  {
+   "kind": "talk",
+   "title": "Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2",
+   "by": "Daniel Barrero (Relic Entertainment)",
+   "year": 2013,
+   "venue": "Korea Game Conference 2013",
+   "url": "https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech",
+   "why": "Procedural snow on world objects from the up vector and the pixel normal (so normal maps count), how to control the amount, edge fading and virtual extrusion, and why painting snow into every texture does not scale."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-time Rendering of Accumulated Snow",
+   "by": "Per Ohlsson and Stefan Seipel",
+   "year": 2004,
+   "url": "https://ep.liu.se/ecp/013/007/ecp01307.pdf",
+   "why": "A shadow-map-like depth test from above decides how much snow a surface gets, modified by slope, so sheltered surfaces stay clear. The idea behind a shelter mask."
+  },
+  {
+   "kind": "docs",
+   "title": "Metal Edge Wear generator",
+   "by": "Adobe (Substance 3D Painter)",
+   "year": 2026,
+   "url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear",
+   "why": "How a production tool builds an edge wear mask: baked curvature, ambient occlusion, position and world-space normal, plus grunge noise. Copy the inputs and the parameters (Curvature Weight, AO masking, contrast)."
+  },
+  {
+   "kind": "docs",
+   "title": "Mask Editor generator",
+   "by": "Adobe (Substance 3D Painter)",
+   "year": 2026,
+   "url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/mask-editor",
+   "why": "A general mask builder that combines textures, AO, curvature, world-space normal, position gradient and thickness. A good map of which baked inputs a weathering mask can use."
+  },
+  {
+   "kind": "docs",
+   "title": "Utility Material Expressions (Distance Field nodes)",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine",
+   "why": "DistanceToNearestSurface and DistanceFieldGradient, which give a runtime contact and cavity signal for any mesh (they need Generate Mesh Distance Fields in the project settings)."
+  },
+  {
+   "kind": "docs",
+   "title": "Spatial shaders",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html",
+   "why": "NORMAL, INV_VIEW_MATRIX and the world_vertex_coords render mode, which is what you need to get a world-space up mask in a Godot shader."
+  }
+ ],
+ "triplanar-mapping": [
+  {
+   "first": true,
+   "kind": "code",
+   "title": "Normal Mapping for a Triplanar Shader (companion shaders)",
+   "by": "Ben Golus",
+   "year": 2017,
+   "url": "https://github.com/bgolus/Normal-Mapping-for-a-Triplanar-Shader",
+   "why": "Ten triplanar normal-mapping shaders side by side (naive, swizzle, UDN, whiteout, GPU Gems 3, reoriented, derivative and tangent-reconstruction variants) with header comments that rank them. The whiteout shader is the one to copy."
+  },
+  {
+   "kind": "article",
+   "title": "Biplanar mapping",
+   "by": "Inigo Quilez",
+   "year": 2020,
+   "url": "https://iquilezles.org/articles/biplanar/",
+   "why": "Two fetches instead of three: take the two dominant axes, remap the weights to remove the seam near the diagonals, and compute derivatives before the axis choice to avoid mip lines. Albedo only; the page shows the code and the failure cases."
+  },
+  {
+   "kind": "article",
+   "title": "Triplanar Mapping",
+   "by": "Jasper Flick (Catlike Coding)",
+   "year": 2018,
+   "url": "https://catlikecoding.com/unity/tutorials/advanced-rendering/triplanar-mapping/",
+   "why": "A step-by-step build: projections and mirroring fixes, blend offset and exponent, height-weighted blending, separate top maps, and the swizzle-plus-whiteout normal blend, with the meta-pass trap for lightmaps."
+  },
+  {
+   "book": "gpugems3",
+   "where": "Ch. 1 Generating Complex Procedural Terrains Using the GPU (Section 1.5)",
+   "why": "The classic GPU terrain texturing: three planar projections weighted by the normal with a tightened blend, (abs(n) - 0.2) * 7 then normalized, and a note that a 10 to 20 degree blend zone works well."
+  },
+  {
+   "kind": "article",
+   "title": "Blending in Detail",
+   "by": "Colin Barre-Brisebois, Stephen Hill",
+   "year": 2012,
+   "url": "https://blog.selfshadow.com/publications/blending-in-detail/",
+   "why": "Compares linear, overlay, partial-derivative, whiteout, UDN and reoriented normal mapping on real maps. Triplanar normals are a blend problem, so this tells you which blend loses the least."
+  },
+  {
+   "kind": "paper",
+   "title": "Stochastic Texture Filtering",
+   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2305.05810",
+   "why": "Section 4.3 notes that triplanar mapping can be sampled stochastically: choose one projection with probability proportional to its weight and let temporal accumulation or DLSS remove the noise. The general idea is in Section 2.2."
+  },
+  {
+   "kind": "docs",
+   "title": "Triplanar Node",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Triplanar-Node.html",
+   "why": "Inputs and settings of Shader Graph's node in Unity 6: Texture, Sampler, Position, Normal, Tile and Blend, a Default or Normal type, and the Input Space and Normal Output Space options."
+  },
+  {
+   "kind": "docs",
+   "title": "Texturing Material Functions in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/texturing-material-functions-in-unreal-engine",
+   "why": "Reference for WorldAlignedTexture, WorldAlignedNormal, WorldCoordinate3Way and LocalAlignedTexture: inputs, outputs and the transition contrast control."
+  },
+  {
+   "kind": "article",
+   "title": "UE5 Triplanar Deep Dive: From WorldAlignedTexture to High-Quality Normals (Part 1)",
+   "by": "Alina Ledeneva (80 Level)",
+   "year": 2025,
+   "url": "https://80.lv/articles/ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals-part-1",
+   "why": "Why a naive triplanar normal in Unreal lights a sphere like a cube, how to remap each projection's normal into world space, and why to normalize after blending and handle object scale for local space."
+  },
+  {
+   "kind": "docs",
+   "title": "Standard Material 3D and ORM Material 3D (Triplanar Mapping)",
+   "by": "Godot Engine contributors",
+   "year": 2025,
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
+   "why": "Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes."
+  }
+ ],
+ "height-blending": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Advanced Terrain Texture Splatting",
+   "by": "Andrey Mishkinis",
+   "year": 2013,
+   "url": "https://www.gamedeveloper.com/programming/advanced-terrain-texture-splatting",
+   "why": "The four-line height blend this lesson is built on, shown step by step from a plain weighted sum to the version with a depth window (0.2). Short enough to read in five minutes."
+  },
+  {
+   "kind": "article",
+   "title": "Terrain Texture Compositing by Blending in the Frame-Buffer (\"Splatting\" Textures)",
+   "by": "Charles Bloom",
+   "year": 2000,
+   "url": "https://www.cbloom.com/3d/techdocs/splatting.txt",
+   "why": "The original description of splatting: high-resolution tiling layers painted per terrain tile with automatic transitions, and why that beats one giant texture. Gives you the vocabulary for splat maps."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Shaders sample: Performance Comparison",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html",
+   "why": "Measured costs of 4-layer terrain shaders. Its finding is the reason to use height blending: simple and height blending differ too little to measure, while the look differs a lot."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Shaders sample: Layers",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Layers.html",
+   "why": "Per-layer texture sample counts and the layer limits (HDRP up to 8 painted layers; URP can use more but each set of 4 costs another pass)."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Layers",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-TerrainLayer.html",
+   "why": "The Mask Map channel layout (R metallic, G occlusion, B height, A smoothness), channel remapping, and the Enable Height-based Blend option on the Terrain Lit material."
+  },
+  {
+   "kind": "docs",
+   "title": "Landscape Materials",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-materials-in-unreal-engine",
+   "why": "The Landscape Layer Blend node with its Weight, Alpha and Height blend types, and the black-spot trap when every layer uses Height Blend."
+  },
+  {
+   "kind": "docs",
+   "title": "Shader Design (Terrain3D)",
+   "by": "Cory Petkovsek, Roope Palmroos and contributors",
+   "year": 2026,
+   "url": "https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html",
+   "why": "A Godot terrain shader explained line by line: splat maps versus an index map of two texture IDs and a blend value per vertex, with measured lookups and VRAM, and where height blending is applied."
+  },
+  {
+   "kind": "docs",
+   "title": "Runtime Virtual Texturing",
+   "by": "Epic Games",
+   "year": 2026,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine",
+   "why": "How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain."
+  }
+ ],
+ "anti-tiling": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Texture repetition",
+   "by": "Inigo Quilez",
+   "year": 2015,
+   "url": "https://iquilezles.org/articles/texturerepetition/",
+   "why": "Three runnable ways to hide tiling with their costs (4, 9 and 2 texture fetches), the mip and gradient trap, and live Shadertoy links. The best place to start."
+  },
+  {
+   "kind": "paper",
+   "title": "High-Performance By-Example Noise using a Histogram-Preserving Blending Operator",
+   "by": "Eric Heitz and Fabrice Neyret",
+   "year": 2018,
+   "venue": "High-Performance Graphics 2018",
+   "url": "https://eheitzresearch.wordpress.com/722-2/",
+   "why": "Shows why linear blending of random patches loses contrast and how a histogram-preserving blend fixes it, on a triangle grid with 3 patches per pixel. Claims more than 20 times faster than earlier by-example noise."
+  },
+  {
+   "kind": "article",
+   "title": "Procedural Stochastic Textures by Tiling and Blending",
+   "by": "Thomas Deliot and Eric Heitz",
+   "year": 2019,
+   "venue": "GPU Zen 2",
+   "url": "https://eheitzresearch.wordpress.com/738-2/",
+   "why": "The practical version: three 1D histogram transforms instead of a slow 3D solver, a lookup table that fixes color drift in mip levels, and a note on compressed formats."
+  },
+  {
+   "kind": "paper",
+   "title": "Practical Real-Time Hex-Tiling",
+   "by": "Morten S. Mikkelsen",
+   "year": 2022,
+   "venue": "Journal of Computer Graphics Techniques, vol. 11",
+   "url": "https://www.jcgt.org/published/0011/03/05/paper.pdf",
+   "why": "Hex tiling that samples the original texture with no precomputation, with a simple blend that is a good fit for normal maps, and the trade-off for color textures."
+  },
+  {
+   "kind": "code",
+   "title": "hextile-demo",
+   "by": "Morten S. Mikkelsen",
+   "year": 2022,
+   "url": "https://github.com/mmikk/hextile-demo",
+   "why": "MIT-licensed reference code (hextiling.h) and a variant for large worlds that keeps fractional precision far from the origin, plus the warning about normal maps that do not tile as height maps."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Chapter 20. Texture Bombing",
+   "by": "R. Steven Glanville",
+   "year": 2004,
+   "url": "https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-20-texture-bombing",
+   "why": "The classic: a grid of cells, each with a random placement of a small image, and how to limit the work to 9 or even 4 cell lookups per pixel."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Shaders sample: Problems and Solutions",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Solutions.html",
+   "why": "Rotation, procedural and hex break-up with sample counts, plus the cheap non-shader fixes: bigger scale, different tile rate per layer, and props that interrupt empty ground."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain Shaders sample: Performance Comparison",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html",
+   "why": "Relative GPU cost of the same terrain with simple, rotation, procedural and hex break-up (hex is about 3 to 4 times the cost of the basic shader)."
+  },
+  {
+   "kind": "docs",
+   "title": "Terrain3DMaterial",
+   "by": "Terrain3D contributors",
+   "year": 2026,
+   "url": "https://terrain3d.readthedocs.io/en/latest/api/class_terrain3dmaterial.html",
+   "why": "Godot's ready-made options: macro variation noise, dual scaling by camera distance, and the per-texture detiling settings on the texture asset."
+  },
+  {
+   "kind": "article",
+   "title": "Free tool: Hextile for Houdini and Unreal Engine",
+   "by": "Jim Thacker, CG Channel",
+   "year": 2023,
+   "url": "https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/",
+   "why": "Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look."
+  }
+ ],
+ "subsurface-scattering": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time",
+   "by": "Evgenii Golubev (Unity)",
+   "year": 2018,
+   "venue": "SIGGRAPH 2018, Advances in Real-Time Rendering",
+   "url": "http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf",
+   "why": "The whole shipped pipeline in one deck with speaker notes: importance-sampled Burley profile, depth-aware bilateral weights, thin versus thick transmission, a sample-count LOD (none, 21, 55) and per-pixel rotation. The notes explain each step."
+  },
+  {
+   "by": "Epic Games",
+   "title": "Digital Humans",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+   "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+   "kind": "docs"
+  },
+  {
+   "kind": "paper",
+   "title": "Separable Subsurface Scattering",
+   "by": "Jorge Jimenez, Karoly Zsolnai, Adrian Jarabo, Christian Freude, Thomas Auzinger, Xian-Chun Wu, Javier von der Pahlen, Michael Wimmer, Diego Gutierrez",
+   "year": 2015,
+   "venue": "Computer Graphics Forum",
+   "url": "http://www.iryoku.com/separable-sss/",
+   "why": "Two 1D convolutions and about seven samples per pixel, under half a millisecond, with source code and a demo. The easiest high-quality SSS to add to an existing renderer."
+  },
+  {
+   "kind": "paper",
+   "title": "Extending the Disney BRDF to a BSDF with Integrated Subsurface Scattering",
+   "by": "Brent Burley (Walt Disney Animation Studios)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015 course notes",
+   "url": "https://blog.selfshadow.com/publications/s2015-shading-course/burley/s2015_pbs_disney_bsdf_notes.pdf",
+   "why": "Source of normalized diffusion: R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), a profile that integrates to 1 so base color stays the albedo and artists only set a scatter distance per channel."
+  },
+  {
+   "kind": "talk",
+   "title": "Pre-Integrated Skin Shading",
+   "by": "Eric Penner (Electronic Arts)",
+   "year": 2011,
+   "venue": "SIGGRAPH 2011, Advances in Real-Time Rendering",
+   "url": "https://www.slideshare.net/slideshow/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course/13966747",
+   "why": "A skin look with no blur pass: diffuse lighting pre-blurred with a skin profile into a lookup indexed by N.L and curvature, plus per-channel bent normals for small bumps and a pre-integrated shadow term. Needs no extra pass or G-buffer channels."
+  },
+  {
+   "kind": "talk",
+   "title": "Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look",
+   "by": "Colin Barre-Brisebois, Marc Bouchard (DICE)",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://colinbarrebrisebois.com/2011/03/07/gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurface-scattering-look/",
+   "why": "The Frostbite 2 trick used in Battlefield 3: about 13 ALU, a baked local-thickness map made from ambient occlusion with inverted normals, and a pow() of the view against a light vector bent by the normal. The follow-up post explains how to bake the map."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-Time Realistic Skin Translucency",
+   "by": "Jorge Jimenez, David Whelan, Veronica Sundstedt, Diego Gutierrez",
+   "year": 2010,
+   "venue": "IEEE Computer Graphics and Applications 30(4)",
+   "url": "http://www.iryoku.com/translucency/",
+   "why": "Turns a screen-space SSS pipeline into one that also transmits light through thin skin, using the shadow map to estimate thickness and a profile lookup. Includes a short HLSL listing."
+  },
+  {
+   "book": "gpugems3",
+   "where": "Ch. 14 Advanced Techniques for Realistic Real-Time Skin Rendering",
+   "why": "d'Eon and Luebke's texture-space sum-of-six-Gaussians skin: the reference for what the screen-space methods approximate, with the profile theory and shadow-map transmittance."
+  },
+  {
+   "book": "gpugems",
+   "where": "Ch. 16 Real-Time Approximations to Subsurface Scattering",
+   "why": "Simon Green's wrap lighting and the reasoning for why scattering softens lighting and shifts shadow edges toward red. The cheapest rung of the ladder."
+  },
+  {
+   "kind": "docs",
+   "title": "Skin and diffusive surfaces (subsurface scattering) in HDRP",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/skin-and-diffusive-surfaces-subsurface-scattering.html",
+   "why": "How the HDRP setup works: the Diffusion Profile asset, Texturing Mode, thin versus thick Transmission Mode, the High Quality option and the frame settings that must be on."
+  },
+  {
+   "kind": "docs",
+   "title": "Subsurface Profile Shading Model",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/subsurface-profile-shading-model-in-unreal-engine",
+   "why": "Unreal's screen-space SSS: Scatter Radius, Falloff Color, Boundary Color Bleed, the Enable Burley option with Mean Free Path and Transmission settings, and the console variables for scale and sample set."
+  }
+ ],
+ "microfacet-brdf": [
+  {
+   "kind": "paper",
+   "title": "Background: Physics and Math of Shading",
+   "by": "Naty Hoffman",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+   "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Physically Based Rendering in Filament",
+   "by": "Romain Guy, Mathias Agopian (Google)",
+   "year": 2018,
+   "url": "https://google.github.io/filament/Filament.md.html",
+   "why": "The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first."
+  },
+  {
+   "kind": "paper",
+   "title": "Microfacet Models for Refraction through Rough Surfaces",
+   "by": "Bruce Walter, Stephen Marschner, Hongsong Li, Kenneth Torrance",
+   "year": 2007,
+   "venue": "EGSR 2007",
+   "url": "https://www.graphics.cornell.edu/~bjw/microfacetbsdf.pdf",
+   "why": "The paper that brought GGX to graphics. Read it for the plain review of microfacet theory and the argument for GGX's long tail over Beckmann."
+  },
+  {
+   "kind": "paper",
+   "title": "Physically-Based Shading at Disney",
+   "by": "Brent Burley (Walt Disney Animation Studios)",
+   "year": 2012,
+   "venue": "SIGGRAPH 2012 course notes",
+   "url": "https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf",
+   "why": "Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set."
+  },
+  {
+   "kind": "talk",
+   "title": "Real Shading in Unreal Engine 4",
+   "by": "Brian Karis (Epic Games)",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013 course notes",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf",
+   "why": "A shipped game's decisions one by one: GGX, Schlick-Smith with k = alpha/2, Schlick Fresnel with a Spherical Gaussian power, and the warning that the roughness remap for G is for analytic lights only."
+  },
+  {
+   "kind": "paper",
+   "title": "Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs",
+   "by": "Eric Heitz",
+   "year": 2014,
+   "venue": "Journal of Computer Graphics Techniques 3(2)",
+   "url": "https://jcgt.org/published/0003/02/03/",
+   "why": "Why the height-correlated Smith G is the right partner for GGX and why G1(l) * G1(v) over-darkens. The paper also shows where multiple scattering is lost."
+  },
+  {
+   "kind": "talk",
+   "title": "Revisiting Physically Based Shading at Imageworks",
+   "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017 course",
+   "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf",
+   "why": "Shows the white furnace loss (close to 60 percent at roughness 1) and the (1 - E) energy-compensation lobe built from a precomputed albedo table. The speaker notes carry the reasoning."
+  },
+  {
+   "kind": "paper",
+   "title": "Practical multiple scattering compensation for microfacet models",
+   "by": "Emmanuel Turquin (Industrial Light & Magic)",
+   "year": 2019,
+   "url": "https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf",
+   "why": "The cheapest compensation: scale the single-scatter lobe by 1 + F0 * (1/E - 1). Compares it with Kulla-Conty and Heitz's stochastic reference, with furnace tests."
+  },
+  {
+   "kind": "paper",
+   "title": "Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering",
+   "by": "Yusuke Tokuyoshi, Anton S. Kaplanyan",
+   "year": 2021,
+   "venue": "Journal of Computer Graphics Techniques 10(2)",
+   "url": "https://jcgt.org/published/0010/02/02/",
+   "why": "A complete HLSL listing for roughness filtering from half-vector derivatives, with the constants (variance 1/(2 pi), clamp 0.18) and the grazing-angle failure of earlier versions."
+  }
+ ],
+ "material-lobes": [
+  {
+   "kind": "paper",
+   "title": "Production Friendly Microfacet Sheen BRDF",
+   "by": "Alejandro Conty Estevez, Christopher Kulla (Sony Pictures Imageworks)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017 course",
+   "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf",
+   "why": "The exponentiated-sinusoid distribution (Charlie), a fitted shadowing term, albedo-scaling layering, and one non-physical tweak for a softer terminator. Four pages.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Revisiting Physically Based Shading at Imageworks",
+   "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017 course",
+   "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf",
+   "why": "Shows the white furnace loss (close to 60 percent at roughness 1) and the (1 - E) energy-compensation lobe built from a precomputed albedo table. The speaker notes carry the reasoning."
+  },
+  {
+   "kind": "docs",
+   "title": "Physically Based Rendering in Filament",
+   "by": "Romain Guy, Mathias Agopian (Google)",
+   "year": 2018,
+   "url": "https://google.github.io/filament/Filament.md.html",
+   "why": "Read the clear coat, anisotropic and cloth model sections of the main document: Kelemen visibility, the 0.04 coat with the base scaled by (1 - Fc), the base F0 recomputed through the coat's IOR of 1.5, Burley's anisotropic NDF, and the bent reflection vector for image-based lighting."
+  },
+  {
+   "kind": "docs",
+   "title": "OpenPBR Surface specification",
+   "by": "Academy Software Foundation (Autodesk, Adobe and partners)",
+   "year": 2024,
+   "url": "https://academysoftwarefoundation.github.io/OpenPBR/",
+   "why": "The formal vocabulary for layers: slabs stacked vertically and mixed horizontally, with coat, fuzz and thin film. States the albedo-scaling formula f = f_coat + (1 - E_coat) * f_base and says plainly what it ignores (inter-reflection, absorption in the coat)."
+  },
+  {
+   "kind": "docs",
+   "title": "KHR_materials_clearcoat",
+   "by": "Khronos Group",
+   "year": 2020,
+   "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_clearcoat",
+   "why": "A small, implementable spec: coat F0 0.04, Fresnel from the coat normal's N dot V, the base weighted by one minus that, with both factors defaulting to 0 and an optional coat normal."
+  },
+  {
+   "kind": "docs",
+   "title": "KHR_materials_sheen",
+   "by": "Khronos Group",
+   "year": 2019,
+   "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_sheen",
+   "why": "The Charlie distribution and visibility terms in code, the albedo-scaling formula with its lookup E(x), the cheaper N dot V only variant, and the rule that clear coat layers above sheen."
+  },
+  {
+   "kind": "docs",
+   "title": "KHR_materials_anisotropy",
+   "by": "Khronos Group",
+   "year": 2023,
+   "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_anisotropy",
+   "why": "Strength and rotation parameters, a direction texture (red and green) with strength in blue, the rule alpha_t = mix(alpha, 1, strength squared), and the requirement that meshes carry real tangents."
+  },
+  {
+   "kind": "docs",
+   "title": "KHR_materials_iridescence",
+   "by": "Khronos Group",
+   "year": 2022,
+   "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_iridescence",
+   "why": "Thin-film parameters with usable defaults (film IOR 1.3, thickness 100 to 400 nm), how a thickness map drives them, and how the base is weighted to stay energy conserving."
+  },
+  {
+   "kind": "paper",
+   "title": "A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence",
+   "by": "Laurent Belcour, Pascal Barla",
+   "year": 2017,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH 2017)",
+   "url": "https://belcour.github.io/blog/research/publication/2017/05/01/brdf-thin-film.html",
+   "why": "How to anti-alias thin-film interference so an RGB renderer can show it, and how to plug it into microfacet Fresnel. The project page links the paper, code and slides."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Substrate Materials in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine",
+   "why": "Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible."
+  }
+ ],
+ "eye-shading": [
+  {
+   "by": "Disney Research",
+   "title": "High-Quality Capture of Eyes",
+   "url": "https://studios.disneyresearch.com/2014/11/19/high-quality-capture-of-eyes/",
+   "why": "See how the iris and the transparent cornea have different geometry.",
+   "kind": "paper",
+   "year": 2014,
+   "first": true
+  },
+  {
+   "by": "Epic Games",
+   "title": "Digital Humans",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+   "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+   "kind": "docs"
+  },
+  {
+   "by": "Pharr, Jakob and Humphreys",
+   "title": "Specular Reflection and Transmission",
+   "url": "https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission",
+   "why": "Implement refraction and Fresnel reflection at an interface.",
+   "kind": "book"
+  }
+ ],
+ "hair-shading": [
+  {
+   "by": "Marschner et al.",
+   "title": "Light Scattering from Human Hair Fibers",
+   "url": "https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html",
+   "why": "Compare measured highlights with the paths through a fiber.",
+   "kind": "paper",
+   "year": 2003,
+   "first": true
+  },
+  {
+   "by": "Pharr, Jakob and Humphreys",
+   "title": "Scattering from Hair",
+   "url": "https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair",
+   "why": "Trace reflection, refraction and internal bounces in code.",
+   "kind": "book"
+  },
+  {
+   "by": "Epic Games",
+   "title": "Digital Humans",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
+   "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+   "kind": "docs"
+  }
+ ]
+}

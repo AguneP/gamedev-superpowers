@@ -1,0 +1,386 @@
+[
+ {
+  "slug": "in-game-console",
+  "num": "337",
+  "name": "In-game console and cheats",
+  "level": "intro",
+  "tagline": "type a command into the running game instead of rebuilding to test it",
+  "text": "You want to know if the jump feels better at gravity 1,400 instead of 1,200. Change the number, rebuild, launch, load the level, walk to the spot: two minutes for one try. Testing a boss fight means playing 20 minutes to reach it every time. Iteration speed decides how many ideas you can try in a day.\n\nA ==developer console== lets you type into the running game. Quake made it famous in 1996: press the tilde key and a text box drops down. Two kinds of things are registered by name. ==Console variables== (cvars) are named settings you can read and change live, such as gravity, timescale or the field of view. ==Commands== run code with arguments: spawn brute 3, god 1, give rocketlauncher, noclip. A line is split into words, the first word is looked up in the registry, and the rest are passed as arguments. Cvars can also be saved to a config file and set from the command line, so a tester can launch straight into a level with cheats on.\n\nThe cost is small but real: every command is code that ships unless you strip it, and cheats in a multiplayer build are an exploit. Mark cheat commands, disable them in release and on servers, and log their use in bug reports.",
+  "sections": [
+   [
+    "When to use it",
+    "Add a console in the first weeks of a project: tuning values, spawning test situations, toggling debug drawing, jumping to levels. Expose the same registry to an on-screen tuning menu for controllers and to automated tests. Keep cheat commands available to QA builds, because testers need them to reach content fast."
+   ],
+   [
+    "Implementation example",
+    "```\nCVARS = { 'gravity': CVar(1200, min=0, max=5000), 'timescale': CVar(1.0, min=0.01, max=10) }\nCOMMANDS = { 'spawn': Cmd(spawn, flags=CHEAT, help='spawn <type> [count]') }\n\nfunction run(line):\n    words = split(line)\n    if not words: return\n    name, args = words[0], words[1:]\n    if name in CVARS:\n        if not args: print(name, '=', CVARS[name].value)\n        else: CVARS[name].set(parse(args[0]))          // validates range\n    elif name in COMMANDS:\n        c = COMMANDS[name]\n        if c.flags & CHEAT and not cheatsAllowed: print('cheats disabled'); return\n        c.fn(args)\n    else: print('unknown command', name, suggest(name))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coded tuning values with no cvar, so every tweak needs a rebuild. No range validation, so timescale 0 or gravity -1 crashes or freezes the game. Cheat commands left enabled in a multiplayer release. Typed values never saved, so the perfect jump tuning found in a session is lost; print the final values or save them. A console that only works with a keyboard, so console and VR testers cannot use it; add a menu over the same registry."
+   ]
+  ],
+  "related": [
+   [
+    "debug-visualization",
+    "Debug visualization"
+   ],
+   [
+    "hot-reload",
+    "Hot reload"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ]
+  ]
+ },
+ {
+  "slug": "debug-visualization",
+  "num": "134",
+  "name": "Debug drawing and in-game tools",
+  "level": "intro",
+  "tagline": "make the invisible visible: draw hitboxes, rays, paths and numbers in the running game",
+  "text": "A bullet should hit the enemy and it does not. You stare at the screen and see nothing wrong, because the things that decide the outcome are invisible: the hitbox, the ray, the velocity, the frame the check ran. A debugger can show the numbers, but it stops the game and shows one frame at a time.\n\nA ==debug draw== layer shows those things as shapes in the running game. Any code can call line(a, b, color), sphere(center, radius) or text(position, string) at any moment. The calls go into a per-frame list that the renderer draws after the scene and then clears; an optional duration keeps a shape up for a second so a one-frame event can be read. This is ==immediate mode==: you describe what to draw every frame instead of creating and destroying objects. Add a switch per system (physics, AI, navigation, network) and an immediate-mode UI such as Omar Cornut's ==Dear ImGui== for sliders, tables and graphs, and a bug you can see is half fixed.\n\nThe cost is discipline. Draw the data the system really uses, not a copy with its own radius, or the picture lies (the demo's hitbox overlay is the real one). For events too fast to see, keep a few seconds of history and draw trails. And compile the whole layer out of shipping builds.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for anything spatial or hard to see: physics and collision, AI and navigation, cameras, networking and prediction. Build the first version (hitbox lines and a toggle key) in the first week; each new system gets its own draw category the day it is written. Do not build a tool suite before you have a question. For a single hidden value a Debug.DrawLine or an on-screen number is enough, and the engine's own collision, navigation and physics views should be turned on before you write any of your own."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct DebugCmd { Kind kind; vec3 a, b; float radius; Color color; float ttl; string text; };\nlist<DebugCmd> cmds;\n\nvoid dd_line(vec3 a, vec3 b, Color c, float ttl = 0) {\n  if (!cvar(\"debug.draw\")) return;              // off: costs one branch\n  cmds.push({LINE, a, b, 0, c, ttl});\n}\n\nvoid Player::update(float dt) {\n  // ... movement uses hurtbox, vel and ground_hit ...\n  if (cvar(\"debug.physics\")) {\n    dd_box(hurtbox(), GREEN);                       // the box the hit test really uses\n    dd_arrow(pos, pos + vel * 0.1, YELLOW);\n    dd_line(pos, pos + down * ground_len, ground_hit ? GREEN : RED);\n    trail.push(pos);                                // ring buffer, last 3 s\n  }\n}\n\nvoid end_of_frame(float dt) {\n  for (c in cmds) draw(c);\n  cmds.removeIf(c => (c.ttl -= dt) <= 0);          // ttl 0 lives for one frame\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Drawing from a copy of the data (the mesh bounds when physics uses a capsule), so the picture lies and you debug the wrong thing. Leaving debug draw in shipping builds, which costs frame time and shows players hitboxes and AI state. Building strings or allocating shapes every frame even when the category is off. Drawing one-frame events with no duration, so they flash by and cannot be read. Putting everything on screen at once until nothing can be read; give each system a toggle and a color. Letting the console or ImGui share input with the game, so typing a cvar also moves the character."
+   ]
+  ],
+  "related": [
+   [
+    "hitbox-hurtbox",
+    "Hitbox and hurtbox"
+   ],
+   [
+    "raycasting",
+    "Raycasting"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "hot-reload",
+    "Hot reload and live tuning"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "pathfinding",
+    "A* pathfinding"
+   ]
+  ]
+ },
+ {
+  "slug": "hot-reload",
+  "num": "133",
+  "name": "Hot reload and live tuning",
+  "level": "core",
+  "tagline": "change code, shaders, data and art while the game keeps running",
+  "text": "You change a jump height from 4.2 to 4.5. Then you rebuild, relaunch, click through the menu and walk back to the ledge you were testing. That is a minute or more for a change that took two seconds to type, and after the tenth time you stop trying small changes.\n\n==Hot reload== makes the running game pick up the new version and keep going. It comes in four levels, from easy to hard. Data and assets: watch the file and read it again. Shaders: recompile and swap the pipeline at a frame boundary. Scripts: reload the script and keep the objects. Native code: build the game logic as a library that the program reloads, or patch machine code in place as Unreal's Live Coding and Live++ do. Casey Muratori's Handmade Hero shows the library version in a few hundred lines: a small platform layer owns all game memory and calls into a game DLL, and when the DLL changes it is reloaded with the same memory. Bret Victor's talk *Inventing on Principle* gives the reason: creators need an ==immediate connection== to what they make.\n\nThe price is ==state==. Whatever is reloaded must survive being replaced, so keep data separate from code, keep it in memory the loader owns, and be ready to reset what cannot be kept. Pointers into old code, such as function pointers and vtables, are the usual crash after a reload.",
+  "sections": [
+   [
+    "When to use it",
+    "Use data and shader reload from the first week; it costs a day and pays back every day. Add code reload when compile, launch and getting back to the test spot takes more than roughly 10 seconds, and the engine does not already offer it (Unreal has Live Coding, Unity and Godot reload scripts). Skip native-code reload on a small project that rebuilds and relaunches in a few seconds, and never ship file watching in a release build; use a recorded input loop or a saved test scene when the slow part is reaching the situation, not the build."
+   ],
+   [
+    "Implementation example",
+    "```\n// platform layer: owns memory and the loop, is never reloaded\nGameState* state = allocate_persistent(megabytes(64));\nModule game = load(\"game_live.dll\");\ntime_t loaded_at = mtime(\"game.dll\");\nwhile (running) {\n  if (mtime(\"game.dll\") != loaded_at) {          // a new build finished\n    unload(game);\n    copy(\"game.dll\", \"game_live.dll\");           // so the compiler can overwrite game.dll\n    game = load(\"game_live.dll\");\n    loaded_at = mtime(\"game.dll\");\n    toast(\"code reloaded\");\n  }\n  poll_data_files(tuning, on_change: validate_then_apply); // keep old values if parsing fails\n  input = read_input();\n  game.update(state, input, dt);\n  game.render(state, renderer);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping state in globals or function-level statics inside the reloaded module, so it is lost on reload or points into code that was unloaded. Holding function pointers, virtual tables or callbacks into the old module after the swap. Reading a file while the editor is still writing it, then crashing on a half-written config instead of keeping the old values. Changing a struct's layout and reloading with old state still in memory, which silently corrupts everything. Turning off Unity's domain reload for faster Play mode and forgetting that static fields and static event handlers now keep their values between runs. Trusting reload so much that cold-start bugs go unnoticed; restart from scratch regularly, and always in CI."
+   ]
+  ],
+  "related": [
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "debug-visualization",
+    "Debug drawing and in-game tools"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "shader-compilation-hitches",
+    "Shader compilation hitches"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to change a running game, from the cheapest and safest to the most powerful.",
+   "rows": [
+    {
+     "name": "Data and shader reload",
+     "when": "2014",
+     "idea": "Watch the file, parse it again, validate it, apply the values or rebuild the resource and swap it at a frame boundary.",
+     "cost": "A file watcher and a validator; about a day",
+     "good": "Works in any engine, safe because code is not touched",
+     "bad": "Changes values, not behavior",
+     "src": {
+      "kind": "docs",
+      "title": "Refreshing the Asset Database",
+      "by": "Unity Technologies",
+      "year": 2026,
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AssetDatabaseRefreshing.html"
+     }
+    },
+    {
+     "name": "Script reload",
+     "when": "2014",
+     "idea": "The engine reloads edited scripts in the running game and keeps the objects.",
+     "cost": "Built in; keep state in serialized or exported fields",
+     "good": "No extra tooling, logic changes without a restart",
+     "bad": "Non-serialized state can reset or go stale; engine rules differ",
+     "src": {
+      "kind": "docs",
+      "title": "Overview of debugging tools",
+      "by": "Godot Engine contributors",
+      "year": 2026,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html"
+     }
+    },
+    {
+     "name": "Game code in a reloadable library",
+     "when": "2014",
+     "idea": "A host program owns memory and calls update and render in a game library; unload and load the library when its file changes.",
+     "cost": "Plan the split at the start; state must be plain data",
+     "good": "A small, fully understood mechanism for native code",
+     "bad": "Pointers into the old library break; layout changes need a restart",
+     "src": {
+      "kind": "video",
+      "title": "Loading Game Code Dynamically",
+      "by": "Casey Muratori",
+      "year": 2014,
+      "url": "https://guide.handmadehero.org/code/day021/"
+     }
+    },
+    {
+     "name": "Binary patching",
+     "when": "2020",
+     "idea": "Compile changes in the background and patch machine code in the running executable.",
+     "cost": "A tool license or an engine that includes it",
+     "good": "Edit any C++ file without restructuring the game",
+     "bad": "Some changes (layout, constructors) need special handling; desktop only",
+     "src": {
+      "kind": "docs",
+      "title": "Live++: hot-reload for C and C++",
+      "by": "Molecular Matters",
+      "year": 2026,
+      "url": "https://liveplusplus.tech/"
+     }
+    },
+    {
+     "name": "Record and loop input",
+     "when": "2014",
+     "idea": "Record input for a few seconds and replay it in a loop while you edit, so every change is tested on the same moment.",
+     "cost": "Needs state you can copy and a deterministic update",
+     "good": "Turns a hard-to-reach situation into a one-key test",
+     "bad": "Breaks if the update is not deterministic",
+     "src": {
+      "kind": "video",
+      "title": "Looped Live Code Editing",
+      "by": "Casey Muratori",
+      "year": 2014,
+      "url": "https://guide.handmadehero.org/code/day023/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "asset-pipeline",
+  "num": "132",
+  "name": "Asset pipelines and baking",
+  "level": "core",
+  "tagline": "do the slow work once, offline, and never rebuild what did not change",
+  "text": "An artist saves a texture and waits 40 minutes for the build, because switching branches touched the timestamps of 3,500 files and the build tool thought they had all changed. The file the artist saves is almost never the file the game loads, and turning one into the other is slow work.\n\nThe ==asset pipeline== does that work: import (read the source), ==cook or bake== (do the expensive part) and package (store the result where the game can load it fast). A layered image becomes a block-compressed texture, a modeling scene becomes a mesh with its vertices reordered for the GPU, a level becomes lightmaps, probes and a navigation mesh. Baking is a simple trade: work far too slow for a 16 ms frame is fine at 16 minutes on a build machine, so you ship the answer instead of the computation.\n\nTwo rules keep a pipeline usable. Rebuild only what changed: hash everything a step reads (source bytes, settings, tool version, the hashes of its dependencies) into a ==content hash== and reuse the cached output when it matches, never timestamps. And keep builds deterministic: the same inputs give the same output bytes on every machine, so caches can be shared across the team. The cost is waiting, and artists feel it on every edit, so pipeline speed is part of the game's quality.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it as soon as the file you ship differs from the file an artist edits, or when a task (texture compression, atlas packing, lightmaps, navigation meshes, shader variants) takes longer at load time than you can afford. Do not write your own when the project is small and the engine's importer already caches results: then the engine is your pipeline and a custom one is a second thing to maintain. Do not bake what is cheap to compute at load, or what changes while playing (dynamic lights, generated levels); keep those at runtime."
+   ],
+   [
+    "Implementation example",
+    "```\n// one build step: pure function of its inputs, cached by their hash\nBuildResult build(Asset a) {\n  deps = [build(d) for d in a.dependencies]\n  key = hash(a.source_bytes, a.settings, importer(a.type).version, [d.key for d in deps])\n  if cache.has(key): return cache.get(key)        // unchanged: skip the work\n  out = importer(a.type).run(a.source_bytes, a.settings, deps)   // BC7/ASTC, meshopt, bake...\n  cache.put(key, out)                             // same inputs -> same bytes\n  log(\"rebuilt\", a.path, \"because\", changed_inputs(a))\n  return out\n}\n\n// roots: build every asset listed in the manifest\nfor a in manifest: build(a)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Comparing modification times instead of content hashes, so a branch switch or a re-saved identical file rebuilds everything. Leaving the importer version or the import settings out of the key, so an updated tool keeps serving stale outputs. Writing timestamps, absolute paths or unordered maps into outputs, so two machines produce different bytes and shared caches never hit. Making one giant step (one 'bake the world' task) so any edit rebuilds all of it. Baking lighting or navigation that depends on dynamic objects, then showing wrong shadows or blocked paths in play. Treating the cache as the source of truth, so deleting it breaks the build; the cache must always be safe to delete."
+   ]
+  ],
+  "related": [
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "async-asset-loading",
+    "Soft references and async loading"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "hot-reload",
+    "Hot reload and live tuning"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ]
+  ]
+ },
+ {
+  "slug": "telemetry-heatmaps",
+  "num": "339",
+  "name": "Telemetry and heatmaps",
+  "level": "core",
+  "tagline": "log what players do with positions, then aggregate it into maps you can read",
+  "text": "Your playtest notes say 'level 3 feels hard'. Hard where? Twelve testers die, quit and retry in different places, and nobody remembers the details. Designers need to know the exact corner where half the deaths happen before they can fix it.\n\n==Telemetry== means the game logs events as it is played: a death, a kill, a purchase, a quit, each with a time, a ==position== and context (weapon, enemy type, build). Sent to a server or written to files, thousands of sessions become data. A ==heatmap== turns positional events into a picture: divide the map into cells, count events per cell, blur the counts with a small kernel so single cells become readable regions, and color by count. Bungie published Halo 3 death heatmaps per map in 2007, and studios such as BioWare built internal telemetry tools to watch levels during development.\n\nPlotting raw dots does not work past a few hundred events: dots overlap and 300 deaths look like 30. Binning keeps the totals, and a log color scale keeps rare spots visible next to a hot one. The cost is privacy and bandwidth: log what answers a design question, sample when volume is large, and tell players what you collect.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it once more than a handful of people play builds: playtests, betas, live games. Deaths, quits and time spent per area answer level design questions; purchases and progression answer economy questions. Pair numbers with watching sessions: telemetry tells you where, recordings and interviews tell you why. For very small playtests, watching players directly beats any dashboard."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction log(name, pos, ctx):\n    buffer.append({ name, t: now(), session, build, map, pos, ctx })\n    if len(buffer) > 200 or sinceFlush > 10s: flushAsync(buffer); buffer = []\n\nfunction heatmap(events, cell, sigma):\n    bins = zeros(W/cell, H/cell)\n    for e in events: bins[floor(e.pos / cell)] += 1\n    heat = convolve(bins, gaussian(sigma))\n    return heat / max(heat)          // or log1p(heat) / log1p(max) for a log scale\n```"
+   ],
+   [
+    "Common mistakes",
+    "Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot."
+   ]
+  ],
+  "related": [
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting"
+   ],
+   [
+    "ai-director",
+    "AI director"
+   ]
+  ]
+ },
+ {
+  "slug": "automated-playtest-bots",
+  "num": "340",
+  "name": "Automated playtest bots",
+  "level": "core",
+  "tagline": "let bots play every level on every build and report what broke",
+  "text": "A designer lowers the jump height by 10% to make platforming feel tighter. Two weeks later a tester finds that three levels can no longer be finished. Nobody connected the two, and the build shipped to a milestone that way. With 200 levels, no human can replay everything after every change.\n\n==Automated tests== for games come in layers. ==Unit tests== check pure logic (damage formulas, inventory rules) in milliseconds. ==Functional or gameplay tests== load a small test map, script a situation (spawn a player above a pressure plate, press jump) and assert the outcome; Rare's Sea of Thieves team ran thousands of these on every check-in. ==Playtest bots== go further: an agent plays real levels with the game's real movement rules, using search (breadth-first over jumps), navmesh queries or learned policies, and reports levels it cannot finish, places it gets stuck and crashes. Run on every build in continuous integration, they turn 'someone noticed weeks later' into 'the build that broke it is red'.\n\nBots are not players: they do not judge fun, and a bot that knows the map can solve what a human cannot see. The cost is engineering time and keeping tests fast and reliable; a flaky test that fails randomly is soon ignored.",
+  "sections": [
+   [
+    "When to use it",
+    "Use unit and gameplay tests as soon as systems have rules that can regress (combat math, progression, save data). Use reachability bots for games with many levels or generated content, and smoke-test bots (load every level, walk around, check for crashes and frame spikes) for any shipped game. Use learned agents (reinforcement learning) only when scripted search cannot cover the space, as in large open worlds."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction testAllLevels(build):\n    caps = build.characterSettings            // real jump height and distance\n    failures = []\n    for level in build.levels:\n        start, goal = level.start, level.goal\n        path = bfs(start, goal, neighbors = reachableJumps(level, caps))\n        if not path: failures.append((level.name, furthestReached(level)))\n    report(failures)\n    return len(failures) == 0                 // CI turns red on regressions\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hard-coding the jump in the bot instead of reading the character's real settings, so the bot keeps passing after the player can no longer finish. Tests that depend on frame rate or real time and fail randomly; run gameplay tests on a fixed tick. Only testing in the editor, never in a packaged build. Long nightly suites nobody reads; report only new failures, with a link to the replay. Treating bots as a replacement for human playtests; they find breakage, not boredom."
+   ],
+   [
+    "Why it matters today",
+    "Live games ship updates every few weeks to content made over years; automated tests and bots are the only way to know an update did not break an old level. Engines now ship test frameworks (Unreal Automation and Gauntlet, Unity Test Framework) that run headless in CI."
+   ]
+  ],
+  "related": [
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "pathfinding",
+    "Pathfinding"
+   ]
+  ]
+ },
+ {
+  "slug": "replay-systems",
+  "num": "338",
+  "name": "Replay systems",
+  "level": "deep",
+  "tagline": "Find the first tick where a recording and its replay disagree",
+  "text": "The ball lands exactly on its ghost, then shoots off in the wrong direction. The bounce changed its velocity a tick before you could see a gap. A recording of the path can show where the ball went. To explain the bounce you need the decisions that sent it there.",
+  "sections": [
+   [
+    "When to use it",
+    "Use input playback to reproduce decisions on supported builds. Use snapshots for spectators, kill cams or ghosts when a visible path is enough. Add restorable checkpoints for fast seeks or resuming play."
+   ],
+   [
+    "Implementation example",
+    "A checkpoint after tick 120 already includes command 120. To inspect tick 137, load it and apply commands 121 through 137."
+   ],
+   [
+    "Common mistakes",
+    "Counting display frames loses commands when a frame runs several ticks. A state hash cannot restore a world. Sparse checks can miss brief errors. Comparing two playbacks alone can miss a mistake common to both."
+   ]
+  ],
+  "related": [
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ]
+  ]
+ }
+]

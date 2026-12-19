@@ -1,0 +1,134 @@
+{
+ "sprite-sheet-animation": {
+  "prompt": "Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code.",
+  "symptoms": [
+   "animation speed changes with frame rate",
+   "wrong frame shown at sheet edges",
+   "frames bleed into each other"
+  ],
+  "engines": {
+   "unity": "Slice in the Sprite Editor, build an AnimationClip (or a 2D Animation flipbook); in VFX/particles use Texture Sheet Animation.",
+   "unreal": "Paper2D Flipbooks; for particles, Niagara SubUV with SubImage Index.",
+   "godot": "AnimatedSprite2D + SpriteFrames, or Sprite2D hframes/vframes with frame driven by AnimationPlayer."
+  },
+  "vr": "Sprite characters look like cardboard in stereo. Flipbooks still work well for distant VFX (fire, smoke, explosions) on particles.",
+  "avoid": "Do not use flipbook frames for a character with many outfits or one that must aim in any direction; a 2D skeleton avoids redrawing every combination. Do not write your own animator when the engine has one (AnimatedSprite2D, Animator, Paper2D flipbook): use it and check that its speed comes from a clock. Do not give pixel art 24 or more drawings per second; 8 to 12 usually looks better. It does not apply to 3D characters.",
+  "verify": "Log the cell index against time at simulated refresh rates of 30, 60 and 144 Hz for 2 s and assert the cell at time t is floor(t * rate) modulo the cell count at every rate. Assert one loop takes cells / rate seconds within one frame. Switch animation and assert it starts at cell 0. Inject a 100 ms hitch and assert a footstep event still fires exactly once per loop. Overlay all cells in one screenshot and check the feet stay within 1 px of each other and no neighbour pixels leak in at 1.5x scale.",
+  "terms": [
+   "flipbook",
+   "frame animation",
+   "AnimatedSprite2D",
+   "SpriteFrames",
+   "Paper2D Flipbook",
+   "SubUV",
+   "Texture Sheet Animation",
+   "animation frames",
+   "cell animation",
+   "sprite animation",
+   "hframes vframes",
+   "run cycle"
+  ]
+ },
+ "parallax-layers": {
+  "prompt": "Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.",
+  "symptoms": [
+   "Background looks flat",
+   "Scrolling backdrop jumps at the seam"
+  ],
+  "engines": {
+   "unity": "Update background offsets in LateUpdate after the camera moves.",
+   "unreal": "Move background planes from the camera displacement or offset UVs in a material.",
+   "godot": "Assign one Parallax2D per depth plane and set scroll_scale and repeat_size."
+  },
+  "vr": "For nearby scenery use real depth so both eyes and head movement agree.",
+  "avoid": "Don't add parallax to a game with a fixed single screen, or to a 3D game with a perspective camera, where real depth already makes distant things move less. Keep it to about three to five layers: each full-screen layer adds overdraw, which matters on mobile and the web. Skip it where the background has to line up with gameplay, such as platforms or collision drawn in the art.",
+  "verify": "Move the camera a known distance (for example 1,000 px) in a test and assert each layer moved distance × its factor; print the offsets. Scroll past the wrap point of every strip by ten times its width and screenshot the wrap points to check there is no gap. Run at 30 and 144 fps with a smoothed camera follow, and check the layer offsets use this frame's camera position (no one-frame lag). Test a 21:9 window to make sure enough copies are drawn to cover the width.",
+  "terms": [
+   "parallax scrolling",
+   "Parallax2D",
+   "ParallaxBackground",
+   "background layers",
+   "scroll scale",
+   "2D depth illusion",
+   "multi-layer scrolling",
+   "parallax background",
+   "infinite scrolling background",
+   "camera-relative scrolling"
+  ]
+ },
+ "pixel-scaling": {
+  "prompt": "Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.",
+  "symptoms": [
+   "Pixel art shimmers",
+   "Sprite outlines have uneven widths"
+  ],
+  "engines": {
+   "unity": "Use a Pixel Perfect Camera and match the sprite pixels per unit.",
+   "unreal": "Render to a fixed-size target and present with nearest sampling at whole multiples.",
+   "godot": "Use viewport stretch mode and integer stretch scale mode."
+  },
+  "vr": "Check the final projected size. A tilted world-space panel cannot guarantee integer screen pixels.",
+  "avoid": "Don't force integer scaling for games that are not pixel art (filtered 3D, high-resolution or vector art). Don't force it when window sizes are unknown and the black bars would be large, as on many phones and ultrawide monitors. Rotated or smoothly scaled sprites and sub-pixel camera moves are part of some looks and conflict with it. In those cases scale to fit with filtering, or render at a larger internal resolution.",
+  "verify": "Write a function that picks the scale and assert the results for a 320×180 base across common window sizes: 1280×720 gives 4, 1366×768 gives 4, 1920×1080 gives 6, 2560×1440 gives 8, 3440×1440 gives 8. Assert the centred image's offsets are whole pixels. Screenshot a one-pixel-wide line at each size and print the output width of every source column; they must all equal the scale factor. Move the camera by fractional amounts and check nothing shimmers, snapping the camera to whole source pixels if it does.",
+  "terms": [
+   "pixel perfect",
+   "Pixel Perfect Camera",
+   "integer scaling",
+   "nearest neighbor scaling",
+   "uneven pixels",
+   "pixel art scaling",
+   "non-integer scaling",
+   "pixel shimmer",
+   "integer stretch scale",
+   "crisp pixels",
+   "viewport stretch mode",
+   "pixel snapping"
+  ]
+ },
+ "palette-ramps": {
+  "prompt": "Build each material ramp with 4–6 steps at least 10 L* apart. Rotate hue 10–20° per step: darker steps toward blue or violet, lighter steps toward yellow or orange; keep chroma higher in the midtones than at the ends. Share dark and light steps between ramps where possible to keep the palette small. Store the palette as data (an image strip or JSON) and validate every sprite against it in the import step.",
+  "symptoms": [
+   "shadows look gray and muddy",
+   "sprites look flat",
+   "palette keeps growing",
+   "objects look lit by different lights"
+  ],
+  "engines": {
+   "unity": "Import sprites with Filter Mode Point and Compression None so ramp colors stay exact; keep the master palette as a small texture and check it with a validation script in an AssetPostprocessor.",
+   "unreal": "Use Paper2D with texture filter Nearest and compression set to UserInterface2D (RGBA) so colors are not shifted by compression.",
+   "godot": "Import pixel art with Filter off and lossless compression; store palettes as small images and recolor with a shader that reads them by index."
+  },
+  "vr": "Pixel art in VR is usually shown on large in-world panels; hue-shifted ramps help it read at a distance where single pixels blur together.",
+  "avoid": "Do not hue-shift a deliberately monochrome style (Game Boy greens, 1-bit) or a photographic look. Avoid big shifts on skin tones, which turn ill quickly.",
+  "verify": "For each ramp, convert to CIELAB and assert neighboring steps differ by at least 10 L*, the darkest step keeps chroma above about 15, and hue rotates monotonically. Run a script over every sprite and fail the import on any pixel not in the palette.",
+  "terms": [
+   "color ramp",
+   "hue shifting",
+   "palette",
+   "pixel art shading",
+   "chroma"
+  ]
+ },
+ "subpixel-animation": {
+  "prompt": "For slow motions under about 1 px per frame on low-resolution art, animate edge colors instead of positions: compute coverage of the moving edge per pixel and map it to a ramp of N blend colors between shape and background (N = 1–3). Keep sprite and camera positions on whole pixels at the art's resolution (pixel-perfect camera), and keep sub-pixel motion inside the sprite frames. Verify that no blend color appears outside edge pixels.",
+  "symptoms": [
+   "slow sprite motion hops",
+   "pixel art shimmers while camera moves",
+   "idle animation looks jerky"
+  ],
+  "engines": {
+   "unity": "Use the 2D Pixel Perfect Camera (or URP's Pixel Perfect Camera) with Upscale Render Texture so positions snap to the art grid; author sub-pixel motion inside the sprite frames.",
+   "unreal": "Snap Paper2D sprite and camera positions to the art pixel size in code each tick before rendering; keep texture filtering Nearest.",
+   "godot": "Enable Snap 2D Transforms to Pixel and Snap 2D Vertices to Pixel in the project's rendering settings, and use a viewport at the art's native resolution."
+  },
+  "vr": "Pixel art shown on panels in VR is resampled by the lens distortion anyway; author sub-pixel motion in the art and let the panel filter it.",
+  "avoid": "Do not use sub-pixel tricks on fast motion or high-resolution art, where they cost colors and time for no visible gain. Do not use them where the background behind the edge changes.",
+  "verify": "Record the sprite at native resolution over one second and count how many frames the edge pixels change; it should be several times the whole-pixel moves. Scan each frame and assert every blend color appears only on pixels adjacent to the shape's edge.",
+  "terms": [
+   "sub-pixel animation",
+   "pixel snapping",
+   "anti-aliasing",
+   "pixel perfect camera"
+  ]
+ }
+}

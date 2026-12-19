@@ -1,0 +1,365 @@
+{
+ "cpu-vs-gpu-bound": {
+  "question": "Profiling shows 22 ms per frame. `stat unit` reads Game 21 ms, Draw 6 ms, GPU 9 ms. The art team proposes halving shadow map resolution. What should you expect?",
+  "answers": [
+   "Almost no change, because the frame is bound by the game thread and the GPU is already waiting",
+   "About a 50 percent speedup, because shadow maps are usually the most expensive part of a frame",
+   "A slower frame, because lower shadow resolution forces the GPU to filter shadows more often"
+  ],
+  "why": "The frame time matches the game thread, so the GPU (9 ms) idles for most of each frame. Making GPU work cheaper only lengthens that idle time. Look at gameplay code, animation or physics on the game thread instead."
+ },
+ "draw-calls": {
+  "question": "A forest of 4,000 identical pine trees triggers 4,000 separate draw calls and bottlenecks the CPU render thread. Inspecting the trees shows each one uses a unique Material instance just to set a slightly different bark tint. What fixes it?",
+  "answers": [
+   "Share one material and supply per-tree transforms and tints in a GPU instancing buffer",
+   "Cut each pine mesh from 800 to 200 triangles while keeping per-tree material instances",
+   "Enable GPU frustum culling in the vertex shader so off-screen trees skip material binds"
+  ],
+  "why": "Unique material instances break batching and force a separate draw submission per tree. GPU instancing draws all 4,000 copies in one call by reading per-instance transform and tint attributes from a structured buffer.",
+  "practice": [
+   {
+    "question": "Why can statically merging 500 small props scattered across a huge 2 km open world into a single mega-mesh actually make performance worse?",
+    "answers": [
+     "One huge bounding box defeats frustum culling, forcing the GPU to transform off-screen meshes",
+     "Static vertex buffers exceeding 65,535 triangles spill into slower 32-bit index fallback paths",
+     "Merged props lose mipmap precision because combined UV bounds inflate screen-space derivatives"
+    ],
+    "why": "Static batching only pays off when merged props sit close together spatially. Combining distant props into one un-cullable mesh trades CPU draw savings for massive wasted vertex work."
+   }
+  ]
+ },
+ "frustum-culling": {
+  "question": "A tall animated boss abruptly vanishes whenever the camera tilts slightly up so the boss's feet leave the bottom of the screen, even though its torso fills half the viewport. What caused this bug?",
+  "answers": [
+   "The static rest-pose bounding box was never expanded to cover skeletal animation or root offset",
+   "The camera far plane was set too close to the boss's torso during the upward tilt",
+   "Hardware backface culling rejected the boss once its feet dropped below clip-space y = -1"
+  ],
+  "why": "Frustum culling tests the mesh's bounding volume, not individual animated vertices. If animation or vertex shader displacement moves the body outside its rest-pose AABB, the whole mesh pops out prematurely.",
+  "practice": [
+   {
+    "question": "Walking past a tall clock tower, its long cast shadow across the courtyard suddenly disappears the instant the tower itself leaves the camera's left edge. What culling mistake caused it?",
+    "answers": [
+     "Shadow casters were culled against the main camera frustum instead of the light frustum",
+     "The shadow map resolution was too low to rasterize towers past the camera's frustum edge",
+     "Cascaded shadow maps drop any caster whose bounding center falls behind the near plane"
+    ],
+    "why": "An object outside the camera view can still cast shadows straight into the frame. Shadow passes must cull casters against the light frustum (intersected with receivers), not the camera frustum alone."
+   }
+  ]
+ },
+ "overdraw": {
+  "question": "Your 60 FPS shooter plunges to 18 FPS whenever the player walks inside a campfire smoke cloud made of 30 overlapping translucent particles. Why does proximity cause such an extreme drop?",
+  "answers": [
+   "Close quads cover the whole screen 30 layers deep, multiplying fragment shading and blend cost",
+   "Near-camera billboards split out of particle batching, triggering 30x more CPU draw calls",
+   "Overlapping translucent sprites disable GPU vertex caching and fall back to CPU sorting"
+  ],
+  "why": "Transparent layers cannot use early-Z rejection. When 30 stacked quads cover 100% of a 1440p screen, the GPU shades and blends over 110 million fragments per frame—classic fill-rate overdraw. Trim transparent borders and fade particles near the camera.",
+  "practice": [
+   {
+    "question": "Why does sorting opaque meshes front-to-back speed up rendering, while translucent meshes still have to be drawn back-to-front?",
+    "answers": [
+     "Front-to-back lets early-Z reject occluded opaque pixels, whereas alpha blending is order-dependent and needs back-to-front",
+     "Front-to-back minimizes GPU vertex fetches on opaque meshes, while translucent shaders skip the depth buffer completely",
+     "Opaque meshes write stencil masks only when sorted front-to-back, while transparent meshes rely on depth bias"
+    ],
+    "why": "Drawing nearest opaque surfaces first populates the depth buffer so occluded pixels behind them fail early-Z before running expensive fragment shaders. Standard alpha blending (src*a + dst*(1-a)) is non-commutative and requires back-to-front order."
+   }
+  ]
+ },
+ "level-of-detail": {
+  "question": "Your LOD system switches meshes strictly by world distance (20 m, 50 m, 100 m). When the player zooms through a 6x sniper scope, a tree 80 m away stays an ugly 40-triangle card even though it fills half the screen. What fixes this?",
+  "answers": [
+   "Select LODs by projected screen-space coverage (size / FOV) instead of raw world distance",
+   "Force all meshes in the visible frustum to LOD 0 whenever a zoomed scope is active",
+   "Triple global LOD distance thresholds from (20, 50, 100) to (60, 150, 300) meters"
+  ],
+  "why": "Screen-size coverage incorporates camera FOV and object scale automatically, so narrow-FOV zoom pulls high-detail LODs on distant targets without wasting triangles across the whole map.",
+  "practice": [
+   {
+    "question": "A detailed statue flickers rapidly back and forth between LOD 1 and LOD 2 as the player's idle camera sway crosses a boundary. How do you stop the rapid popping?",
+    "answers": [
+     "Add hysteresis thresholds (e.g. drop to LOD 2 at 5% height, return to LOD 1 at 6%)",
+     "Evaluate LOD switches once per second on a fixed timer across all scene meshes",
+     "Crossfade LOD 1 and LOD 2 continuously via alpha blending whenever distance nears the cutoff"
+    ],
+    "why": "A small deadband (hysteresis) between stepping down and stepping back up prevents tiny camera oscillations around a single cutoff from toggling LODs every frame."
+   }
+  ]
+ },
+ "profiling-instrumentation": {
+  "question": "You spend two days optimizing an AI script that saves 4 ms on the CPU, yet the packaged build stays stuck at 45 FPS (22.2 ms). The profiler shows CPU 11 ms and GPU 22 ms. What went wrong?",
+  "answers": [
+   "The frame is GPU-bound at 22 ms, so trimming already-faster CPU work cannot raise FPS",
+   "AI script timings are excluded from total frame duration whenever VSync is turned off",
+   "CPU time must drop below half the GPU budget before the driver queues the next frame"
+  ],
+  "why": "CPU and GPU run in parallel; total frame time is governed by whichever finishes last. Always identify the bound timeline (game thread, render thread, or GPU) before optimizing any subsystem.",
+  "practice": [
+   {
+    "question": "Why should performance captures be taken from a packaged development build on target hardware with VSync off rather than inside the engine editor?",
+    "answers": [
+     "Editor UI overhead and VSync quantization distort timings and hide the true device bottleneck",
+     "Engine editors execute shaders on the CPU software rasterizer instead of the hardware GPU",
+     "Packaged builds disable multithreading, making single-frame traces easier to read"
+    ],
+    "why": "The editor adds gizmos, inspector updates, and debug checks that don't ship, while VSync snaps timings to refresh multiples (16.7 / 33.3 ms), masking whether a pass actually got faster."
+   }
+  ]
+ },
+ "render-scale": {
+  "question": "Your dynamic resolution scaler drops render scale from 1.0 to 0.707 during intense fights (halving pixel count), yet HUD text turns fuzzy and sharpness visibly pumps up and down every few frames. What two mistakes happened?",
+  "answers": [
+   "UI rendered at the scaled 3D resolution instead of native, and scaling lacks hysteresis/cooldown",
+   "0.707 reduces pixel count to one quarter instead of half, exceeding temporal upscaler stability",
+   "Dynamic resolution must step in exact powers of two (1.0 to 0.5) so text stays pixel-aligned"
+  ],
+  "why": "Always render the 3D scene into the scaled viewport, upscale to native, and draw HUD/text afterward at native resolution. Separate scale-down vs scale-up thresholds with a short cooldown prevent distracting pumping.",
+  "practice": [
+   {
+    "question": "Why should dynamic render scale be driven by GPU frame time rather than total FPS or CPU frame time?",
+    "answers": [
+     "Lowering resolution only eases GPU pixel load; when CPU-bound it blurs visuals for zero gain",
+     "GPU timestamps report earlier than CPU timers, letting render scale react before VSync misses",
+     "CPU frame time already includes pixel shading overhead, which double-counts GPU load"
+    ],
+    "why": "If the CPU game thread takes 20 ms while the GPU takes 9 ms, shrinking 3D resolution to 50% still leaves the game at 20 ms—just blurrier. Gate dynamic scale strictly on GPU time."
+   }
+  ]
+ },
+ "occlusion-culling": {
+  "question": "In a dense city level, you mark every chain-link fence, streetlamp, and small wooden crate as an occluder alongside buildings. Occlusion overhead spikes and FPS actually drops. Why?",
+  "answers": [
+   "Tiny or porous props block almost nothing while inflating query cost; keep only large solid occluders",
+   "Dynamic or perforated meshes marked as occluders force a separate CPU software depth pre-pass",
+   "Registering small crates as occluders disables coarse frustum culling on buildings behind them"
+  ],
+  "why": "Large opaque walls, terrain hills, and building shells block huge swaths of geometry for minimal test cost. Tiny props and perforated fences add occluder overhead while blocking almost zero pixels—mark them as occludees only.",
+  "practice": [
+   {
+    "question": "Using single-phase Hi-Z occlusion culling against last frame's depth buffer, objects inside a closet briefly vanish for 1 frame the instant a sliding door opens. Why?",
+    "answers": [
+     "Last frame's depth pyramid still holds the closed door, falsely culling newly exposed props",
+     "The sliding door's animation skips updating its culling bounds until the second motion frame",
+     "Hi-Z culling only refreshes its mip pyramid every fourth frame to save depth bandwidth"
+    ],
+    "why": "Previous-frame Hi-Z lags sudden disocclusions (fast camera turns or opening doors) by 1 frame. Two-phase occlusion culling fixes this by re-testing culled bounds against the current frame's newly drawn depth."
+   }
+  ]
+ },
+ "potentially-visible-sets": {
+  "question": "After baking PVS for an indoor bunker, standing inside a sealed room still draws the entire map because a designer left a 2 cm gap between two wall brushes—and everything disappears if the player noclips outside. Why?",
+  "answers": [
+   "PVS floods visibility through unsealed cracks and has no baked cell outside the map volume",
+   "PVS compilers require strictly axis-aligned rooms and fail whenever walls meet at angles",
+   "A 2 cm portal gap overflows the bitset index and disables frustum culling across the level"
+  ],
+  "why": "PVS conservatively marks any cell reachable by a sightline through portal chains as visible—even through hairline brush leaks—and must fall back to drawing everything when the camera leaves all cells.",
+  "practice": [
+   {
+    "question": "Why is a baked PVS row described as 'conservative', and why does it struggle with destructible walls?",
+    "answers": [
+     "It may keep hidden cells (never dropping visible ones), and static bits can't adapt to new openings",
+     "It drops borderline cells to guarantee low draw counts, and re-bakes on CPU whenever walls break",
+     "It stores per-pixel depth per cell, so blasting an opening invalidates only neighboring pixels"
+    ],
+    "why": "A visibility leak breaks visuals immediately, so PVS errs on the side of keeping borderline cells. Dynamic doorways or breakable walls must be modeled as toggleable portals rather than baked shut."
+   }
+  ]
+ },
+ "portal-rendering": {
+  "question": "In a see-through magic portal, objects sitting physically behind the destination portal frame bleed into the portal view in front of the room you are supposed to see. What projection trick fixes this?",
+  "answers": [
+   "Use an oblique near clip plane aligned to the destination portal surface on the virtual camera",
+   "Push the virtual camera's parallel near plane forward by 5 meters to skip behind-wall props",
+   "Clear the main depth buffer before rendering the destination room into the portal stencil mask"
+  ],
+  "why": "A normal parallel near plane lets geometry between the virtual camera and the destination portal render over the portal opening. An oblique near clip plane slices cleanly along the exact portal plane.",
+  "practice": [
+   {
+    "question": "Placing two see-through portals directly facing each other causes frame time to explode and lock up the GPU unless guarded. What two caps keep portal rendering bounded?",
+    "answers": [
+     "Cap portal recursion depth (e.g. 2 bounces + fallback) and skip tiny screen-size portals",
+     "Disable shadow maps inside portal views and force LOD 3 meshes on every nested camera",
+     "Alternate rendering facing portals on even and odd frames using temporal reprojection"
+    ],
+    "why": "Every visible portal triggers another full scene pass (1 + visiblePortals * depth). Capping recursion depth and pruning tiny or off-screen portals keeps worst-case cost predictable."
+   }
+  ]
+ },
+ "garbage-collection-hitches": {
+  "question": "Your C# game runs at a locked 60 FPS for 40 seconds, then freezes for 18 ms on a steady rhythm that gets more frequent in big battles. Profiling shows string concatenation and new List<Enemy>() inside Update(). Why does this cause periodic spikes instead of steady slowdown?",
+  "answers": [
+   "Per-frame allocations fill the managed heap until a stop-the-world GC sweep pauses gameplay",
+   "Allocating new List instances flushes the GPU command queue once heap usage crosses 64 MB",
+   "String concatenation runs on a background pool thread that blocks Update() every 40 seconds"
+  ],
+  "why": "Allocating small temporary objects in hot loops is cheap individually, so average FPS looks fine—until the managed heap fills and GC pauses gameplay to trace and sweep garbage. Reuse scratch lists and buffers to keep per-frame allocations near zero.",
+  "practice": [
+   {
+    "question": "To avoid 18 ms garbage-collection spikes during combat, a developer calls GC.Collect() at the end of every frame. Why is that usually a bad fix?",
+    "answers": [
+     "Tracing the live heap every frame burns ms nonstop; reuse buffers and collect on transitions",
+     "Calling GC.Collect() in Update() disables incremental collection for the rest of the session",
+     "Managed runtimes ignore explicit GC.Collect() calls until allocated garbage exceeds 1 GB"
+    ],
+    "why": "A full GC walks live references across the heap every single time it runs. Eliminating hot-path allocations (object pools, reusable arrays, avoiding boxing/LINQ) and triggering cleanup on level loads keeps combat hitch-free."
+   }
+  ]
+ },
+ "shader-compilation-hitches": {
+  "question": "Playtesters hit a 120 ms freeze the very first time a boss casts a fire spell—smooth at 120 FPS afterward, and smooth on the second run until the next GPU driver update. What caused it?",
+  "answers": [
+   "On-demand PSO compilation on first draw; driver updates wipe local caches, needing precaching",
+   "The fire spell's 2K particle atlas wasn't mipmapped, stalling VRAM upload on its first cast",
+   "Dynamic branching in the fire fragment shader triggered a CPU fallback on its opening frame"
+  ],
+  "why": "Modern APIs compile shader + render-state Pipeline State Objects (PSOs) into driver machine code. Recording all used PSOs and precaching them on boot or load screens prevents first-sight gameplay freezes.",
+  "practice": [
+   {
+    "question": "Why is pre-compiling shader bytecode (DXIL/SPIR-V) at load time still not enough to prevent pipeline hitches in DX12 and Vulkan?",
+    "answers": [
+     "Drivers compile full PSOs pairing shader code with RT formats, MSAA, blend, and vertex states",
+     "Bytecode caches are bypassed on desktop GPUs whenever async compute queues are active",
+     "DX12 and Vulkan evict preloaded shader bytecode after 30 seconds unless bound to a draw"
+    ],
+    "why": "A shader's final GPU machine code depends on exact pipeline state (blend modes, depth formats, input layout). You must collect and warm the actual PSO state combinations seen in gameplay."
+   }
+  ]
+ },
+ "multithreading": {
+  "question": "Each boid agent steers based on its neighbors' positions. Which parallel job layout guarantees results stay deterministic and independent of which worker thread finishes first?",
+  "answers": [
+   "Read from one frozen current-tick buffer, write to disjoint ranges in a next-tick buffer, and swap after the barrier",
+   "Update each agent's position in place with a per-agent mutex lock so no two threads write simultaneously",
+   "Swap the double buffers as soon as the first worker thread finishes its slice so later workers see fresh positions"
+  ],
+  "why": "In-place writes let fast workers mutate positions that slower workers are still reading, making outcomes race-dependent. Double-buffering with read-only input and disjoint output slices is race-free and deterministic.",
+  "practice": [
+   {
+    "question": "You parallelize a 200-entity movement loop by spawning 200 separate 1-microsecond jobs across 8 worker threads, and it runs slower than the single-threaded loop. Why?",
+    "answers": [
+     "Job dispatch overhead, thread wakeups, and false sharing outweigh 1 microsecond of work",
+     "Worker threads skip auto-vectorized SIMD paths unless data spans a full 4 KB memory page",
+     "Spawning 200 tiny jobs serializes on the OS heap allocator before any worker begins running"
+    ],
+    "why": "Parallel dispatch has fixed per-job overhead (often several microseconds) plus cache ping-pong when adjacent outputs share 64-byte cache lines. Batch items into coarse chunks (e.g., 64+ items per job) and profile against the single-threaded baseline."
+   }
+  ]
+ },
+ "gpu-frame-captures": {
+  "question": "You halve both internal render dimensions (reducing pixel count to 25%), yet total GPU frame time drops by only 10%. What does that diagnostic test tell you?",
+  "answers": [
+   "Pixel work isn't the limit; check vertex load, fixed-res shadows, compute, or stalls",
+   "Translucent particle overdraw dominates GPU time and should be trimmed first",
+   "The GPU profiler is folding VSync presentation wait time into the scene passes"
+  ],
+  "why": "A purely pixel-bound frame drops by roughly 75% when pixel count is cut to 25%. Only a 10% drop means most GPU time lives in resolution-independent work (vertex count, fixed-res shadow maps, compute, or sync bubbles).",
+  "practice": [
+   {
+    "question": "In a RenderDoc/PIX capture, a full-screen post-process blur pass takes 6.8 ms while GPU shader ALU utilization sits at just 18%. What bottleneck does low ALU with high pass time point to?",
+    "answers": [
+     "Memory bandwidth or texture cache thrashing from fetching too many wide texels per pixel",
+     "Excessive trigonometric math instructions stalling the shader arithmetic pipelines",
+     "Too many tiny CPU draw calls starving the command processor during that single pass"
+    ],
+    "why": "When shaders spend 82% of cycles waiting with idle arithmetic units, they are stalled waiting on VRAM/cache reads. Switching RGBA16F to R11G11B10F, downsampling first, or using bilinear-tapped separable kernels relieves bandwidth."
+   }
+  ]
+ },
+ "memory-bandwidth": {
+  "question": "A six-pass post stack runs in 1.1 ms at 1080p on desktop, but 7 ms at 1440p on a handheld PC. Simplifying the shader math in each pass saves almost nothing. What should you try first?",
+  "answers": [
+   "Cut the bytes: smaller HDR formats, merge passes, run blurs at half resolution",
+   "Raise the shader model so the compiler can emit faster math instructions",
+   "Add more post passes with simpler math so each one finishes sooner"
+  ],
+  "why": "Each full-screen pass reads and writes whole images, so its cost follows bytes moved divided by bus bandwidth, which grows with resolution and is several times lower on a handheld. When math cuts do nothing the pass is memory-bound: shrink formats (R11G11B10F instead of RGBA16F), merge passes and reduce resolution."
+ },
+ "temporal-reprojection": {
+  "question": "A skinned character waves its arm while the camera stays completely still, yet the vertex shader outputs the same pose for 'previous' and 'current' positions. What happens with TAA enabled?",
+  "answers": [
+   "A ghost trail smears behind the arm because zero motion vectors reuse stale pixels",
+   "Nothing breaks because a stationary camera keeps all screen-space history valid",
+   "Only thin silhouette edges flicker while the solid interior of the arm stays crisp"
+  ],
+  "why": "Temporal reprojection looks up history at (uv - motionVector). Outputting zero velocity for animated vertices reads the pixel's previous frame color—smearing background or old limbs until neighborhood clamping cuts it off.",
+  "practice": [
+   {
+    "question": "Turning the camera makes the entire scene swim and vibrate by half a pixel every frame under TAA. Inspecting the velocity pass shows it computes screen motion using the jittered projection matrix. Why did that break it?",
+    "answers": [
+     "Sub-pixel Halton jitter enters motion vectors, making reprojection chase the jitter offset",
+     "Jittered projection matrices produce precision drift whenever camera yaw crosses 90 degrees",
+     "Hardware velocity buffers quantize fractional jitter into stepped half-pixel screen offsets"
+    ],
+    "why": "Motion vectors must represent real geometric motion between frames. Always compute clip-space current and previous positions with unjittered projection matrices (or subtract the frame jitter delta)."
+   }
+  ]
+ },
+ "upscaling": {
+  "question": "After enabling a temporal upscaler (FSR2/DLSS/TSR) at 50% internal resolution, static brick walls still look noticeably softer than native even when the camera holds completely still. What texture parameter was forgotten?",
+  "answers": [
+   "Apply a negative mip LOD bias (~log2(renderScale), about -1.0) to fetch native-detail mips",
+   "Disable anisotropic filtering so temporal jitter accumulates sharper brick texture edges",
+   "Widen Halton sub-pixel jitter from 1 pixel to 4 pixels to sample more brick texels per frame"
+  ],
+  "why": "At 50% resolution, screen-space UV derivatives are 2x larger, so hardware selects one mip level too blurry. Biasing mip LOD by log2(renderScale) feeds native-frequency texture detail into temporal accumulation.",
+  "practice": [
+   {
+    "question": "With temporal upscaling active, scrolling waterfall textures and transparent spark particles leave muddy ghost smears across the screen. What input tells the upscaler not to trust stale history there?",
+    "answers": [
+     "A reactive/transparency mask flagging dynamic alpha effects to favor current-frame color",
+     "A stronger negative mip bias on particle atlases so temporal history sharpens faster",
+     "Disabling depth writes on opaque geometry behind waterfalls so motion vectors match"
+    ],
+    "why": "Alpha particles and UV-scrolling water do not write accurate surface motion vectors into the opaque velocity buffer. Painting them into a reactive mask tells the upscaler to reduce history weight cleanly."
+   }
+  ]
+ },
+ "hi-z-occlusion-culling": {
+  "question": "A Hi-Z cull test for a large building reads its 2 x 2 texels at mip 6 and keeps the building, even though it is fully hidden behind a wall that has a doorway in it. Is this a bug?",
+  "answers": [
+   "No: a coarse texel spans the doorway, so it stores the far depth behind it and the test stays conservative",
+   "Yes: the pyramid must store the nearest depth of each 2 x 2 block so the doorway cannot affect it",
+   "Yes: the test should read every pixel under the building at mip 0 for large objects instead of four"
+  ],
+  "why": "Each Hi-Z texel keeps the farthest depth in its area. If the area includes a doorway, that texel holds the depth behind it, so the test cannot prove the building hidden. A wasted draw is the accepted cost; storing the nearest depth would cull visible objects."
+ },
+ "frame-generation": {
+  "question": "A studio turns on frame generation to take its 30 fps console build to \"60 fps\". Testers say aiming feels worse than before. Why?",
+  "answers": [
+   "Input still updates at 30 fps, and the real frame now waits for the generated one, so latency grows",
+   "Generated frames are rendered at half resolution, so the reticle jitters between real and invented frames",
+   "Frame generation runs on the CPU, which takes time from the game thread that reads the controller"
+  ],
+  "why": "The in-between frame needs the next rendered frame, so each real frame is shown about half a base frame later. The game still samples input and simulates 30 times per second. Smoother motion, slower response, worst at low base rates."
+ },
+ "variable-rate-shading": {
+  "question": "With content-adaptive VRS on, 55 percent of tiles shade at 2 x 2 or coarser, yet the GPU frame only drops from 11.0 to 10.6 ms. Which explanation fits best?",
+  "answers": [
+   "The pixel shaders are cheap, so most of the frame is rasterization, bandwidth and passes VRS does not touch",
+   "The rate image is computed from last frame, so VRS needs a few seconds to settle before it saves work",
+   "VRS also lowers depth resolution, so the depth pre-pass gets slower and cancels the shading savings"
+  ],
+  "why": "VRS only skips pixel-shader invocations; depth, coverage, blending and memory traffic stay at full rate. If shading is a small part of the frame, even big rate reductions save little. Depth is still per pixel, so it does not get cheaper or slower."
+ },
+ "mesh-shaders": {
+  "question": "After switching to meshlets of 256 triangles, cone culling almost never rejects anything, while 64-triangle meshlets rejected about 40 percent. Why?",
+  "answers": [
+   "Bigger meshlets cover more curved surface, so their normal cones get too wide to ever face fully away",
+   "Bigger meshlets exceed the task shader's thread count, so the culling test is skipped for them",
+   "Bigger meshlets share fewer vertices, so their bounding spheres no longer pass the frustum test"
+  ],
+  "why": "A meshlet is only rejected when every triangle in it faces away. On a curved mesh a large patch contains normals pointing in many directions, its cone opens past 90 degrees, and the test can never pass. Smaller meshlets have tighter cones."
+ },
+ "virtualized-geometry": {
+  "question": "A homemade cluster LOD system simplifies each 128-triangle cluster on its own. Up close it looks perfect, but where clusters of different levels meet, thin cracks flicker. What did Nanite do differently?",
+  "answers": [
+   "Simplify groups of neighboring clusters with outer borders locked so shared edges match",
+   "Enforce identical LOD levels across all adjacent clusters so level borders never meet",
+   "Draw boundary clusters at both child and parent LOD levels to cover hairline edge gaps"
+  ],
+  "why": "If each cluster moves its own border vertices during simplification, two neighbours at different levels no longer share an edge. Nanite simplifies groups of clusters and locks the group boundary, then regroups differently at the next level so no edge stays locked forever."
+ }
+}

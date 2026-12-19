@@ -1,0 +1,283 @@
+[
+  {
+    "slug": "maddy-thorson",
+    "name": "Maddy Thorson",
+    "discipline": "design",
+    "role": "Game designer & programmer",
+    "knownFor": "Celeste, TowerFall",
+    "bio": "Co-creator of Celeste and TowerFall whose public write-ups on subpixel movement, coyote time, and forgiveness windows set the modern reference for responsive 2D platformer feel."
+  },
+  {
+    "slug": "steve-swink",
+    "name": "Steve Swink",
+    "discipline": "design",
+    "role": "Game designer & author",
+    "knownFor": "Game Feel",
+    "bio": "Author of Game Feel, the foundational vocabulary for dissecting real-time control, spatial simulation, and polish."
+  },
+  {
+    "slug": "ian-schreiber",
+    "name": "Ian Schreiber",
+    "discipline": "design",
+    "role": "Systems designer & educator",
+    "knownFor": "Game Balance, Game Design Concepts",
+    "bio": "Game designer and educator whose open courses and co-authored books break down progression curves, economies, loot math, and playtesting."
+  },
+  {
+    "slug": "brenda-romero",
+    "name": "Brenda Romero",
+    "discipline": "design",
+    "role": "Game designer & author",
+    "knownFor": "Wizardry, Game Balance, Challenges for Game Designers",
+    "bio": "Veteran game designer and co-author of Game Balance and Challenges for Game Designers, spanning tabletop systems, RPG economies, and design pedagogy.",
+    "aliases": ["Brenda Brathwaite"]
+  },
+  {
+    "slug": "jesse-schell",
+    "name": "Jesse Schell",
+    "discipline": "design",
+    "role": "Game designer & author",
+    "knownFor": "The Art of Game Design",
+    "bio": "Designer, studio founder, and author of The Art of Game Design, known for structuring design critique through practical lenses."
+  },
+  {
+    "slug": "daniel-cook",
+    "name": "Daniel Cook",
+    "discipline": "design",
+    "role": "Game designer & writer",
+    "knownFor": "Lostgarden, Triple Town, Cozy Grove",
+    "bio": "Essayist and studio co-founder whose Lostgarden writing formalized skill atoms, core loops, and systemic game economies."
+  },
+  {
+    "slug": "joris-dormans",
+    "name": "Joris Dormans",
+    "discipline": "design",
+    "role": "Game designer & researcher",
+    "knownFor": "Machinations, Game Mechanics: Advanced Game Design",
+    "bio": "Creator of the Machinations diagram language for modeling resource flows, feedback loops, and systemic economies."
+  },
+  {
+    "slug": "robin-hunicke",
+    "name": "Robin Hunicke",
+    "discipline": "design",
+    "role": "Game designer & producer",
+    "knownFor": "MDA Framework, Journey",
+    "bio": "Co-author of the MDA framework and researcher on dynamic difficulty adjustment, bridging player emotion with underlying mechanics."
+  },
+  {
+    "slug": "mark-brown",
+    "name": "Mark Brown",
+    "discipline": "design",
+    "role": "Game design analyst & creator",
+    "knownFor": "Game Maker's Toolkit, Platformer Toolkit",
+    "bio": "Creator of Game Maker's Toolkit and interactive tuning experiments that make abstract design and feel trade-offs tangible."
+  },
+  {
+    "slug": "masahiro-sakurai",
+    "name": "Masahiro Sakurai",
+    "discipline": "design",
+    "role": "Game director",
+    "knownFor": "Super Smash Bros., Kirby",
+    "bio": "Director of Super Smash Bros. and Kirby whose video lessons break down hit-stop, attack pacing, risk-reward, and readable combat timing."
+  },
+  {
+    "slug": "jan-willem-nijman",
+    "name": "Jan Willem Nijman",
+    "discipline": "design",
+    "role": "Game designer",
+    "knownFor": "Vlambeer, Nuclear Throne, Luftrausers",
+    "bio": "Co-founder of Vlambeer whose talks on screen shake, hit-stop, and kinetic feedback became the blueprint for arcade game feel."
+  },
+  {
+    "slug": "martin-jonasson",
+    "name": "Martin Jonasson",
+    "discipline": "design",
+    "role": "Game designer & developer",
+    "knownFor": "Juice It or Lose It",
+    "bio": "Co-presenter of Juice It or Lose It, demonstrating how layered animation, sound, and camera feedback transform a bare prototype."
+  },
+  {
+    "slug": "petri-purho",
+    "name": "Petri Purho",
+    "discipline": "design",
+    "role": "Game designer & developer",
+    "knownFor": "Noita, Crayon Physics Deluxe, Juice It or Lose It",
+    "bio": "Co-creator of Noita and co-presenter of Juice It or Lose It, known for rapid prototyping, playful physics toys, and tactile feedback."
+  },
+  {
+    "slug": "squirrel-eiserloh",
+    "name": "Squirrel Eiserloh",
+    "discipline": "design",
+    "role": "Engine & gameplay programmer",
+    "knownFor": "Math for Game Programmers (GDC)",
+    "bio": "Educator and frequent GDC Math for Game Programmers speaker covering trauma-based camera shake, noise-based RNG, and nonlinear easing."
+  },
+  {
+    "slug": "itay-keren",
+    "name": "Itay Keren",
+    "discipline": "design",
+    "role": "Game designer & programmer",
+    "knownFor": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+    "bio": "Developer whose GDC breakdown of 2D camera deadzones, look-ahead, and framing cataloged decades of platformer camera craft."
+  },
+  {
+    "slug": "kim-swift",
+    "name": "Kim Swift",
+    "discipline": "design",
+    "role": "Game designer & director",
+    "knownFor": "Portal, Left 4 Dead",
+    "bio": "Lead designer on Portal whose design postmortems show how level spaces teach unfamiliar mechanics without walls of tutorial text."
+  },
+  {
+    "slug": "robert-nystrom",
+    "name": "Robert Nystrom",
+    "discipline": "engineering",
+    "role": "Software architect & author",
+    "knownFor": "Game Programming Patterns",
+    "bio": "Author of Game Programming Patterns, translating engine architecture, game loops, spatial grids, and data locality into clear code."
+  },
+  {
+    "slug": "erin-catto",
+    "name": "Erin Catto",
+    "discipline": "engineering",
+    "role": "Physics programmer",
+    "knownFor": "Box2D",
+    "bio": "Creator of Box2D whose GDC physics tutorials established sequential impulses, GJK/EPA, and practical solver stability across the industry."
+  },
+  {
+    "slug": "glenn-fiedler",
+    "name": "Glenn Fiedler",
+    "discipline": "engineering",
+    "role": "Network & physics programmer",
+    "knownFor": "Gaffer on Games, Fix Your Timestep",
+    "bio": "Author of Fix Your Timestep and the Gaffer on Games networking series on snapshots, interpolation, client prediction, and UDP reliability."
+  },
+  {
+    "slug": "fabien-sanglard",
+    "name": "Fabien Sanglard",
+    "discipline": "engineering",
+    "role": "Software engineer & author",
+    "knownFor": "Game Engine Black Book (Wolfenstein 3D, DOOM)",
+    "bio": "Author of the Game Engine Black Books and deep source-code teardowns of classic engines, hardware budgets, and software renderers."
+  },
+  {
+    "slug": "michael-abrash",
+    "name": "Michael Abrash",
+    "discipline": "engineering",
+    "role": "Graphics & systems programmer",
+    "knownFor": "Quake, Graphics Programming Black Book",
+    "bio": "Co-architect of Quake's renderer and author of the Graphics Programming Black Book on BSP trees, PVS, surface caching, and performance."
+  },
+  {
+    "slug": "jason-gregory",
+    "name": "Jason Gregory",
+    "discipline": "engineering",
+    "role": "Lead engine programmer & author",
+    "knownFor": "Game Engine Architecture, Naughty Dog",
+    "bio": "Naughty Dog lead programmer and author of Game Engine Architecture, the comprehensive map of modern engine subsystems."
+  },
+  {
+    "slug": "tom-looman",
+    "name": "Tom Looman",
+    "discipline": "engineering",
+    "role": "Unreal Engine engineer & educator",
+    "knownFor": "Unreal Engine C++ & rendering guides",
+    "bio": "Former Epic Games engineer whose technical articles and courses demystify Unreal Engine C++, gameplay frameworks, and rendering."
+  },
+  {
+    "slug": "jeff-orkin",
+    "name": "Jeff Orkin",
+    "discipline": "engineering",
+    "role": "Game AI architect",
+    "knownFor": "F.E.A.R. (GOAP)",
+    "bio": "Architect of F.E.A.R.'s Goal-Oriented Action Planning (GOAP), showing how simple planners and squad barks create believable AI."
+  },
+  {
+    "slug": "daniel-holden",
+    "name": "Daniel Holden",
+    "discipline": "animation",
+    "role": "Character animation researcher",
+    "knownFor": "Motion Matching, Inertialization, Spring Dampers",
+    "bio": "Researcher and programmer whose open articles and papers explain motion matching, inertial blending, and spring-based character motion."
+  },
+  {
+    "slug": "brian-karis",
+    "name": "Brian Karis",
+    "discipline": "rendering",
+    "role": "Graphics architect",
+    "knownFor": "Unreal Engine PBR, Nanite, TAA",
+    "bio": "Epic Games graphics architect behind Unreal Engine's real-time PBR shading model, temporal anti-aliasing, and Nanite virtualized geometry."
+  },
+  {
+    "slug": "inigo-quilez",
+    "name": "Inigo Quilez",
+    "discipline": "rendering",
+    "role": "Graphics programmer & co-founder of Shadertoy",
+    "knownFor": "Shadertoy, Signed Distance Fields",
+    "bio": "Co-creator of Shadertoy whose articles and live shaders are the standard reference for SDFs, raymarching, smooth blending, and procedural art."
+  },
+  {
+    "slug": "jorge-jimenez",
+    "name": "Jorge Jimenez",
+    "discipline": "rendering",
+    "role": "Graphics researcher",
+    "knownFor": "SMAA, Next Generation Post Processing, Separable SSS",
+    "bio": "Graphics researcher behind SMAA, Call of Duty's dual-filter bloom, and real-time skin subsurface scattering."
+  },
+  {
+    "slug": "eric-lengyel",
+    "name": "Eric Lengyel",
+    "discipline": "rendering",
+    "role": "Engine & graphics author",
+    "knownFor": "Foundations of Game Engine Development",
+    "bio": "Author of Foundations of Game Engine Development and creator of geometric algebra and shader techniques for real-time engines."
+  },
+  {
+    "slug": "alex-vlachos",
+    "name": "Alex Vlachos",
+    "discipline": "rendering",
+    "role": "Graphics & VR programmer",
+    "knownFor": "Valve VR Rendering, Half-Life: Alyx",
+    "bio": "Valve graphics programmer whose GDC talks established adaptive quality, single-pass stereo, and frame-time discipline for VR."
+  },
+  {
+    "slug": "matt-pharr",
+    "name": "Matt Pharr",
+    "discipline": "rendering",
+    "role": "Graphics researcher & author",
+    "knownFor": "Physically Based Rendering (PBRT), ISPC",
+    "bio": "Lead author of Physically Based Rendering, connecting Monte Carlo transport theory directly to production rendering code."
+  },
+  {
+    "slug": "sebastian-aaltonen",
+    "name": "Sebastian Aaltonen",
+    "discipline": "rendering",
+    "role": "Graphics programmer",
+    "knownFor": "GPU-Driven Rendering, Visibility Buffers",
+    "bio": "Co-founder of Second Order and frequent SIGGRAPH speaker on GPU-driven culling, meshlets, and modern compute rendering."
+  },
+  {
+    "slug": "morgan-mcguire",
+    "name": "Morgan McGuire",
+    "discipline": "rendering",
+    "role": "Graphics researcher & author",
+    "knownFor": "The Graphics Codex, Weighted Blended OIT",
+    "bio": "Author of The Graphics Codex and researcher on order-independent transparency, real-time global illumination, and ray tracing."
+  },
+  {
+    "slug": "frank-thomas",
+    "name": "Frank Thomas",
+    "discipline": "animation",
+    "role": "Animator & author",
+    "knownFor": "The Illusion of Life (12 Principles of Animation)",
+    "bio": "Co-author of The Illusion of Life, whose twelve principles of animation—anticipation, squash and stretch, follow-through—underpin modern game feel."
+  },
+  {
+    "slug": "ollie-johnston",
+    "name": "Ollie Johnston",
+    "discipline": "animation",
+    "role": "Animator & author",
+    "knownFor": "The Illusion of Life (12 Principles of Animation)",
+    "bio": "Co-author of The Illusion of Life, codifying the timing, arcs, and exaggeration principles still used to make game characters readable."
+  }
+]

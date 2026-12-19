@@ -1,0 +1,1112 @@
+[
+ {
+  "slug": "foliage-wind",
+  "num": "178",
+  "name": "Foliage wind animation",
+  "level": "intro",
+  "tagline": "bend trunk, branches and leaves in the vertex shader, one layer at a time",
+  "text": "Watch a tree in a storm: the trunk leans slowly, the branches swing a little faster and a beat late, and the leaves flutter fastest of all. A game tree that just sways as one rigid piece reads as cardboard, and one that wobbles with a single sine wave looks like jelly.\n\nGames fake real wind with three stacked layers moved in the ==vertex shader==, no physics at all. How much each vertex moves depends on where it sits on the tree, and that is ==baked into the mesh== as data: vertex colors for height, stiffness and a per-leaf phase, and for branches the position of the joint they rotate around. Crytek's Crysis (Tiago Sousa, GPU Gems 3) called the layers main bending and detail bending; SpeedTree runs whole tree, then branches, then leaves, each faster than the one before; Unreal's Pivot Painter bakes each branch's pivot into a texture so it rotates about its real joint instead of sliding sideways.\n\nIt costs a few dozen instructions per vertex, so the price is in believability, not time. Cap the bend, keep every vertex the same distance from the root so branches do not stretch like taffy, give each tree its own phase, and drive the whole forest from one ==wind direction== and a scrolling gust texture, so you can see a gust roll across the hills.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for trees, bushes, vines, banners and grass: any plant repeated hundreds of times. It costs a handful of vertex instructions and works with instancing. Do not run all three layers on distant or low-poly trees. Past roughly 50 to 80 m (a starting value) leaf flutter is sub-pixel noise, so drop it, and at the billboard switch use one sine lean or none. Do not use shader wind when the wind must push the player, a rope or a physics object, because the CPU never sees the result; keep a CPU wind field for gameplay and feed the shader from it, as Ghost of Tsushima does with wind volumes. On Nanite meshes in Unreal, WPO wind forces conservative culling bounds, so use Nanite skinning or budget for it."
+   ],
+   [
+    "Implementation example",
+    "```\n// per vertex, world space. a = baked weights, pivot = branch joint, root = tree base\ngust   = sample(gustTex, worldXZ * 0.02 - windDir.xz * time * 0.05)   // 0..1, rolls across the field\nwind   = windDir * windSpeed * (0.5 + 0.5 * gust)\nphase  = hash(instanceOrigin)                    // trees must not sway in unison\norigLen = length(pos - root)\n// 1. trunk: slow lean, grows with height squared\npos   += wind * (a.height * a.height) * 0.5\n// 2. branch: rotate around its own pivot\nang    = sin(time * 1.1 + phase + a.branchPhase) * 0.25 * length(wind)\npos    = pivot + rotate(pos - pivot, cross(up, windDir), ang)\n// keep length: bending must not stretch the tree\npos    = root + normalize(pos - root) * origLen\n// 3. leaf: flutter along the normal, after the length fix\npos   += normal * sin(time * 4.0 + a.leafPhase + phase) * a.leafWeight * 0.03\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using the same world-time sine for every instance, so the whole forest pulses in sync like a carpet; derive the phase from the instance origin, not from the vertex. Displacing along the wind without a limit or a length fix, so the top of the tree stretches like rubber (Crysis rescales the bent position back to the original length). Letting the importer damage baked data: vertex colors, pivot textures and bounds must be linear, uncompressed, nearest-filtered and without mipmaps, as the Pivot Painter docs require. Animating the main pass only, so shadows stay still and temporal anti-aliasing smears leaves; run the same function in the shadow caster and motion-vector passes. Forgetting the bounds: swaying vertices leave the mesh's bounding box and the tree pops at the screen edge, so pad the bounds (Unreal Max WPO Displacement). Bending a billboard or LOD1 mesh with different code, so the tree jumps at the switch."
+   ]
+  ],
+  "related": [
+   [
+    "grass-rendering",
+    "Grass rendering and interaction"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "billboarding",
+    "Billboarding"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to move foliage in the wind, from the cheapest to the most authored.",
+   "rows": [
+    {
+     "name": "Whole-object sway",
+     "when": "classic",
+     "idea": "One sine lean of the entire instance about its root, with a per-instance phase.",
+     "cost": "A few instructions per vertex.",
+     "good": "Dirt cheap and enough for distant trees, prototypes and low-poly styles.",
+     "bad": "Everything moves as one rigid piece; leaves never flutter.",
+     "src": {
+      "ref": "Chapter 16. Vegetation Procedural Animation and Shading in Crysis"
+     }
+    },
+    {
+     "name": "Painted vertex-color layers",
+     "when": "2007",
+     "idea": "Main bending from height and a wind vector plus detail bending from weights painted in vertex colors (edge stiffness, per-leaf phase, leaf stiffness).",
+     "cost": "Tens of vertex instructions, no extra textures.",
+     "good": "Layered motion with only the mesh as data, and it runs on instancing.",
+     "bad": "Weights must be painted per asset; branches cannot rotate about a real joint.",
+     "src": {
+      "ref": "Chapter 16. Vegetation Procedural Animation and Shading in Crysis"
+     }
+    },
+    {
+     "name": "Authored wind packages (SpeedTree)",
+     "when": "2000s",
+     "idea": "Wind weights, noise offsets and gust state authored in the modeler and exported with the tree; a noise texture gives rolling wind.",
+     "cost": "Moderate vertex shader plus a small CPU state update.",
+     "good": "Artist-tunable per tree, tested on thousands of shipped games.",
+     "bad": "Tied to the SpeedTree export and its shaders.",
+     "src": {
+      "ref": "Wind overview (SpeedTree Runtime SDK)"
+     }
+    },
+    {
+     "name": "Baked pivot hierarchy (Pivot Painter)",
+     "when": "2010s",
+     "idea": "Each branch and leaf piece stores its pivot, axis and hierarchy depth in textures, so every level rotates about its true joint.",
+     "cost": "A few texture fetches and one pass per hierarchy level, up to four.",
+     "good": "Believable branch motion on any modeled tree; thousands of sub-objects.",
+     "bad": "Needs the 3ds Max export and exact import settings; costly with every level on.",
+     "src": {
+      "ref": "Pivot Painter Tool 2.0 in Unreal Engine"
+     }
+    },
+    {
+     "name": "Skinned wind (Nanite Skinning)",
+     "when": "UE 5.x",
+     "idea": "Wind drives a bone hierarchy and the foliage is skinned, so culling bounds come from the skinning matrices instead of a worst-case WPO bound.",
+     "cost": "Epic quotes about 0.1 ms on the GPU for 100,000 bones.",
+     "good": "Keeps Nanite's tight culling and fixed-function rasterizer.",
+     "bad": "Unreal-only, needs bone data per mesh, and parts of the Nanite Foliage stack are experimental.",
+     "src": {
+      "ref": "Nanite Foliage"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "weather-effects",
+  "num": "180",
+  "name": "Rain, snow and wet weather",
+  "level": "intro",
+  "tagline": "one weather state drives particles, splashes, puddles and wetness, and stops at the roof",
+  "text": "Rain in a game fails in small, obvious ways: drops fall through the roof of the barn you are standing in, the street stays bone dry in a downpour, or the storm stops and everything is instantly dry again. Each effect works alone; they just do not agree with each other.\n\nThe fix is to treat weather as a ==state==, a few numbers such as rain intensity, wetness, snow cover and wind, that many small systems read. Rain particles live only in a box that follows the camera, because rain 50 m away is invisible and costs the same. A top-down depth map of the nearby world, a ==rain occlusion map==, answers \"is this point under a roof?\" for the drops, the splashes and the droplets on the lens alike. Splashes spawn at random points read from that map instead of colliding every drop. ==Wetness== is its own number: it rises when rain starts and falls slowly after it stops, darkening diffuse color and raising gloss, while puddles appear only where a painted water level passes a threshold.\n\nDone this way the whole storm is cheap. In Dontnod's Remember Me the rain occlusion map, splashes, streaks and lens droplets together cost about 2.7 ms on PS3 and Xbox 360, and one table of light, moderate and heavy rain tied every effect's settings to a single rain type, so designers and QA could reason about it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for any outdoor game where rain or snow is part of the mood: third-person adventures, driving games, open worlds. Do not build the full stack when the camera is fixed or far away: a screen overlay or one animated texture on a cylinder around the camera, which Lagarde measured at a constant cost whatever the rain strength, may be all you need, and in a top-down or 2D game a few 2D particles and a color tint do the job. Do not author a wet and a dry version of every asset: Far Cry 6 made wetness a tech-art feature that works by default on all assets. And do not simulate fluids for ripples; a tiled ripple texture with a few layers looks right."
+   ],
+   [
+    "Implementation example",
+    "```\n// once per frame, CPU\nw.rain      = approach(w.rain, target.rain, 0.5 * dt)\nw.wetness   = clamp(w.wetness + (w.rain > 0.05 ? 0.10 : -0.02) * dt, 0, 1)\nsetGlobal(\"_Rain\", w.rain); setGlobal(\"_Wetness\", w.wetness)\nrainBox.center = camera.pos + camera.forward * 10\nrainBox.rate   = 3000 * w.rain\n\n// roof test shared by rain, splashes, lens droplets and snow\ncovered = topDepth(worldXZ) > worldY + 0.1       // something above this point\n\n// surface shader\ndiffuse *= lerp(1.0, 0.3, _Wetness)\ngloss    = min(gloss * lerp(1.0, 2.5, _Wetness), 1.0)\nwater    = saturate((_Wetness - puddleThreshold) * 4) * puddleMask   // painted mask\nnormal   = lerp(normal, rippleNormal(worldXZ, _Rain), water)         // ripples only in water\nsnow     = saturate(normalWS.y * 2 - 1) * _SnowCover * (covered ? 0 : 1)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Spawning rain across the whole map instead of a box around the camera, so cost grows with the world. Skipping the roof test, so rain and snow fall through ceilings, or testing with a physics ray for every drop; one top-down depth map is cheaper and is also what you need for lens droplets and snow. Switching wetness on and off with the rain, instead of letting it rise and dry slowly with puddles lagging behind (Lagarde's table fills puddles slower than it wets the ground). Showing ripples on dry ground and on walls: ripples need enough water, and vertical faces should be masked by a painted weight or the normal. Making rain a flat gray: drops are brighter than a dark background and nearly invisible against a bright one, and a texture can hide drops but never add more than it contains, so author it for maximum intensity. Triggering lightning as one flash with no change in shadows; light the world from the strike direction for a few frames."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "weathering-masks",
+    "Weathering masks"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog"
+   ],
+   [
+    "volumetric-clouds",
+    "Volumetric clouds"
+   ],
+   [
+    "foliage-wind",
+    "Foliage wind animation"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to draw falling rain, from the cheapest to the most physical.",
+   "rows": [
+    {
+     "name": "Scrolling streak texture on a cone or cylinder",
+     "when": "2000s",
+     "idea": "Several layers of a pre-blurred raindrop texture on a mesh attached to the camera, scaled and scrolled at different speeds.",
+     "cost": "Constant, whatever the rain strength (about 1.7 ms on PS3 in Remember Me).",
+     "good": "Predictable cost, no particles to manage.",
+     "bad": "Little depth, tiling, and it needs a depth test to hide drops behind objects.",
+     "src": {
+      "ref": "Water drop 2a – Dynamic rain and its effects"
+     }
+    },
+    {
+     "name": "Full-screen rain post-process",
+     "when": "2005",
+     "idea": "A screen quad with layered projective textures at different depths, as in the ToyShop demo.",
+     "cost": "One full-screen pass.",
+     "good": "Simple to add as a post effect.",
+     "bad": "Falls apart when the camera looks down, because drops fall parallel to the ground.",
+     "src": {
+      "ref": "Artist-Directable Real-Time Rain Rendering in City Environments"
+     }
+    },
+    {
+     "name": "Camera-box GPU particles",
+     "when": "2010s",
+     "idea": "Stretched quads in a box that follows the camera, wind-driven, with depth-buffer or heightfield collision for splashes.",
+     "cost": "Scales with intensity: more rain means more particles.",
+     "good": "Real depth and parallax, reacts to wind.",
+     "bad": "Needs a roof test and a particle budget.",
+     "src": {
+      "ref": "Water drop 2a – Dynamic rain and its effects"
+     }
+    },
+    {
+     "name": "Full weather state machine",
+     "when": "2022",
+     "idea": "Presets, a forecast per region and one manager that drives clouds, fog, rain, wetness and lightning together.",
+     "cost": "Mostly production and tuning; each effect is cheap on its own.",
+     "good": "Weather transitions that make sense across the whole look of the game.",
+     "bad": "Many interlocking systems to polish together.",
+     "src": {
+      "ref": "Simulating Tropical Weather in Far Cry 6"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "grass-rendering",
+  "num": "179",
+  "name": "Grass rendering and interaction",
+  "level": "core",
+  "tagline": "draw a field of blades from tiny instanced data, thin it with distance, bend it with wind and feet",
+  "text": "A meadow that you can run through, where every blade bends in the wind and parts around your legs, is a million tiny objects. Treat each blade as a game object and the frame is gone before you draw anything else.\n\nThe trick is to never make them objects. Each blade is a handful of numbers (position, height, width, bend, a random hash) plus one shared mesh of 7 to 15 vertices that the vertex shader bends along a curve. A ==compute shader== decides which blades exist this frame: it drops blades outside the view, ==thins the field with distance==, and appends the survivors to a buffer that one ==indirect instanced draw== consumes. Sucker Punch's Ghost of Tsushima talk (Eric Wohllaib, GDC 2021) is the reference for how far this goes. Grow blades in clumps that share height and lean, curve the normals so flat blades look round, and widen far blades so a thinned field still covers the ground. Footsteps are one more texture: a top-down render of where things walked, read by each blade to bend away.\n\nThe budget is blades × vertices × overdraw. Thin grass is nearly all edges, so it multisamples and overdraws badly; most of the tuning is choosing how fast density falls with distance and how wide the survivors grow, so a distant hill looks full while drawing a tenth of the blades.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for walkable fields where the player sees silhouettes up close: third-person and first-person games, stealth grass, wind-blown meadows. Do not use per-blade grass for isometric, top-down or far-camera games, or on weak mobile GPUs: textured ground plus instanced clump meshes or cross-quad cards looks the same at that distance and costs a fraction. For very short lawns seen at grazing angles, a fragment-shader approach (Habel et al., 2007) avoids geometry entirely. Do not make grass the thing gameplay depends on: if hiding in grass matters, keep a separate low-resolution coverage map for the AI, because culled blades do not exist."
+   ],
+   [
+    "Implementation example",
+    "```\n// compute shader, one thread per candidate blade in a tile\ncell    = tileOrigin + (id.xy + jitter(hash(tileId, id))) * spacing\nif !insideFrustum(cell, maxHeight): return\nd       = distance(cell, camera)\ndensity = saturate(1 - (d - 10) / 50) * 0.9 + 0.1       // 1.0 near, 0.1 at 60 m\nif hash01(cell) > density: return                       // stable: the same blades survive every frame\nblade        = makeBlade(cell, hash(cell))              // height, bend, clump params from Voronoi cell\nblade.width *= min(1.0 / density, 4.0)                  // fewer blades, wider blades\nblade.push   = tex(trampleTex, cell.xz)                 // xy = direction * strength\nappend(blades, blade)\n\n// vertex shader\np  = bezier(root, c1, c2, tip, t)                       // control points from height, bend, tilt\np += windOffset(root, t) + float3(blade.push.x, 0, blade.push.y) * t * t\np += side * width * viewFacingWiden(tangent, viewDir)   // thicken when seen edge-on\n```"
+   ],
+   [
+    "Common mistakes",
+    "Choosing survivors with a fresh random number every frame, so the field shimmers; use a hash of the blade so the same blades stay. Thinning blades with distance without widening the rest, so the far field turns see-through. Storing every blade in memory: Rademan's struct is about 72 bytes per blade, so a million naive blades is 72 MB; generate them per frame and pack the data. Giving grass full shadow casting, which the Godot port reports as a very high performance cost; fake the shadow with darker roots and a terrain-color blend instead. Leaving glossy specular on thin moving blades, which shimmers; blend the blade normal toward the terrain normal with distance. Centring the trample texture on the player without snapping to texels, so trails swim as the player moves."
+   ]
+  ],
+  "related": [
+   [
+    "foliage-wind",
+    "Foliage wind animation"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering and biomes"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to draw grass, from the cheapest to the most detailed.",
+   "rows": [
+    {
+     "name": "Textured ground and cross-quad cards",
+     "when": "classic",
+     "idea": "Grass is a texture on the terrain plus patches of alpha-tested quads, often crossed or billboarded.",
+     "cost": "Very low geometry, but overdraw grows with density.",
+     "good": "Runs on anything; fine when seen from a distance.",
+     "bad": "Flat from the side, popping when cards turn, hard alpha edges.",
+     "src": {
+      "kind": "paper",
+      "title": "Instant Animated Grass",
+      "by": "Ralf Habel, Michael Wimmer, Stefan Jeschke",
+      "year": 2007,
+      "url": "https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf"
+     }
+    },
+    {
+     "name": "Fragment-shader slices",
+     "when": "2007",
+     "idea": "Implicit billboards ray-traced front to back in a fragment shader, with texture-driven wind and turbulence.",
+     "cost": "Depends on pixels covered, not on grass density or terrain size.",
+     "good": "Parallax and occlusion for short dense lawns, easy to add as a material.",
+     "bad": "Suits short grass at grazing angles; tall individual blades are out of reach.",
+     "src": {
+      "kind": "paper",
+      "title": "Instant Animated Grass",
+      "by": "Ralf Habel, Michael Wimmer, Stefan Jeschke",
+      "year": 2007,
+      "url": "https://www.cg.tuwien.ac.at/research/publications/2007/Habel_2007_IAG/Habel_2007_IAG-Preprint.pdf"
+     }
+    },
+    {
+     "name": "Tessellated geometry blades",
+     "when": "2013",
+     "idea": "Each blade is real geometry; the tessellation shader adds detail and LOD.",
+     "cost": "Hardware tessellation cost, plus instancing for patches.",
+     "good": "Whole fields as geometry with correct parallax.",
+     "bad": "Tessellation is a poor fit on many modern GPUs and platforms.",
+     "src": {
+      "kind": "paper",
+      "title": "Interactive Grass Rendering Using Real-Time Tessellation",
+      "by": "Klemens Jahrmann, Michael Wimmer",
+      "year": 2013,
+      "url": "https://www.cg.tuwien.ac.at/research/publications/2013/JAHRMANN-2013-IGR/JAHRMANN-2013-IGR-paper.pdf"
+     }
+    },
+    {
+     "name": "Blades with physics and culling",
+     "when": "2017",
+     "idea": "Blades on any 3D surface with a spring-like model for wind, gravity, recovery and collision spheres; culling by orientation, distance and occlusion.",
+     "cost": "Physical model under 1 ms in the paper's scenes; the culling removes roughly three quarters of the blades.",
+     "good": "Real interaction and natural density at the same time.",
+     "bad": "More moving parts: patches, indirect draws, a physics pass.",
+     "src": {
+      "ref": "Responsive Real-Time Grass Rendering for General 3D Scenes"
+     }
+    },
+    {
+     "name": "GPU-generated procedural blades",
+     "when": "2021",
+     "idea": "A compute shader generates and culls the blades each frame; a vertex shader bends a Bezier ribbon; clumps and normal tricks make it read as a field.",
+     "cost": "Millions of blades, budgeted in a few milliseconds; memory only for survivors.",
+     "good": "The look of Ghost of Tsushima: lit, animated individual blades.",
+     "bad": "Needs compute and indirect draws; shadows and edge-on aliasing take care.",
+     "src": {
+      "ref": "Procedural Grass in 'Ghost of Tsushima'"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "flow-maps",
+  "num": "177",
+  "name": "Flow maps",
+  "level": "core",
+  "tagline": "slide a texture along a painted vector field, with two phase-shifted copies hiding the reset",
+  "text": "Scroll a water texture across a river and the water slides in one direction straight through the rocks, as if the river were a moving carpet. Real water bends around stones, speeds up in narrows and swirls in pools.\n\nA ==flow map== is a texture whose pixels store a direction instead of a color. The shader reads it at each point and slides the detail texture that way, so water wraps around obstacles. Sliding forever stretches the texture into streaks, so you slide for a short stretch and snap back. To hide the snap, sample twice with the second copy ==half a cycle behind== and crossfade with a triangle wave; each copy fades to zero exactly when it resets. Add a per-pixel noise offset to the time so the whole surface does not pulse in step, and jump the UVs a little each cycle so the same pattern does not keep passing the same rock.\n\nIt is cheap: Valve's version in Left 4 Dead 2 and Portal 2 (Alex Vlachos, SIGGRAPH 2010) cost 2 extra texture fetches and 21 instructions over two scrolling normal maps. The map itself is low resolution, about 4 texels per meter there, and authored with tools. Valve also measured that in the swamp levels players took 17 percent fewer wrong turns, because the water showed which way the river went.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it where the direction of motion matters and varies: rivers around rocks, streams, waterfalls pools, lava, mud, oil, drifting cloud layers (HDRP's Cloud Layer takes a flowmap), energy fields. Valve also used it as a gameplay hint, because players follow the current. Do not use it for open sea, where the surface needs real wave geometry (see ocean waves), or for a uniform current, where plain scrolling is enough. A flow map is baked, so it does not react to a boat or a player: for wakes use a dynamic simulation or a render-to-texture of disturbance. If objects float on the water, sample the same data in gameplay code, as Unity's current maps and Unreal's river velocity do, or the surface and the boat disagree."
+   ],
+   [
+    "Implementation example",
+    "```\n// returns xy = UV, z = weight; one call per phase\nfloat3 FlowUVW(float2 uv, float2 flow, float time, float phase, float2 jump, float offset) {\n  float t = time + phase;\n  float progress = frac(t);                        // 0..1 inside this layer's cycle\n  float cycle = floor(t);                          // changes at each reset\n  float3 r;\n  r.xy = uv - flow * (progress + offset) + phase + jump * cycle;   // slide against the flow\n  r.z  = 1.0 - abs(1.0 - 2.0 * progress);          // triangle: 0 at the reset, 1 halfway\n  return r;\n}\nfloat3 FlowNormal(float2 uv) {\n  float4 fm   = FlowMap.Sample(linearClamp, uv);   // non-sRGB; rg direction, a noise\n  float2 flow = (fm.rg * 2.0 - 1.0) * _FlowStrength;\n  float  time = _Time * _FlowSpeed + fm.a;         // noise breaks the pulsing\n  float3 a = FlowUVW(uv * _Tiling, flow, time, 0.0, _Jump, 0.0);\n  float3 b = FlowUVW(uv * _Tiling, flow, time, 0.5, _Jump, 0.0);\n  float3 n = UnpackNormal(Ripples.Sample(repeatSampler, a.xy)) * a.z\n           + UnpackNormal(Ripples.Sample(repeatSampler, b.xy)) * b.z;\n  n.xy *= saturate(length(flow) * 4.0);            // slow water gets a calmer surface\n  return normalize(n);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Importing the flow map as sRGB or with strong block compression: the direction is data, so it must be linear, and DXT1 blockiness turns into visible blocks in the distortion; use an uncompressed or high-quality format. Forgetting to decode × 2 - 1, so every direction points up and right and the water slides one way. A visible reset: the two weights do not sum to 1, the phase offset is not exactly half a cycle, or you blended unpacked normals without renormalizing. Log wA + wB over random times and check it stays at 1. Strength too high, so the texture smears into streaks. Keep the largest distortion near a third of a tile; if you need faster flow, raise the speed or lower the tiling instead. No noise and no jump: all pixels reset on the same frame, which shows as a pulse, and the same pattern repeats at every point. Put noise in the map's alpha and a small jump per cycle. A flow map that is too coarse or has a seam where two tiles meet, so the direction steps at texel edges; paint or generate it at 4 texels per meter or more, and let the speed fall to zero at banks."
+   ]
+  ],
+  "related": [
+   [
+    "ocean-waves",
+    "Ocean waves: Gerstner and FFT"
+   ],
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "volumetric-clouds",
+    "Volumetric clouds"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "flow-fields",
+    "Flow fields"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to make a surface look as if it moves, simplest first.",
+   "rows": [
+    {
+     "name": "Scrolling UVs",
+     "when": "classic",
+     "idea": "Add time to the UV, in one direction for the whole surface.",
+     "cost": "Free.",
+     "good": "Fine for a uniform current or a conveyor.",
+     "bad": "Moves like a rigid sheet; ignores rocks and bends; the tile repeats.",
+     "src": {
+      "ref": "Texture Distortion (Flow, part 2)"
+     }
+    },
+    {
+     "name": "Single-layer flow map",
+     "when": "1995",
+     "idea": "Offset the UV by the flow vector times a repeating progress value.",
+     "cost": "One fetch for the map and one for the texture.",
+     "good": "Direction varies across the surface.",
+     "bad": "A visible snap at every reset; the texture smears as the distortion grows.",
+     "src": {
+      "ref": "Texture Distortion (Flow, part 2)"
+     }
+    },
+    {
+     "name": "Two-phase flow map",
+     "when": "2010",
+     "idea": "Blend two layers half a cycle apart with a triangle-wave weight; add noise to the time and offsets per cycle.",
+     "cost": "Two extra fetches and about 21 instructions compared with scrolling two normal maps.",
+     "good": "No visible reset; water flows around obstacles; shipped at 360 and low-end PC cost.",
+     "bad": "Pulsing and repetition unless the noise and the jump are added; distortion limited to about a third of a tile.",
+     "src": {
+      "ref": "Water Flow in Portal 2"
+     }
+    },
+    {
+     "name": "Flow with jump, offset and derivative maps",
+     "when": "2018",
+     "idea": "Add a UV jump per cycle, flow strength and flow offset controls, and bumps from height-derivative maps.",
+     "cost": "The same two phases; derivative maps replace normal maps.",
+     "good": "Longer apparent loop time, tunable look, good bump filtering.",
+     "bad": "More parameters to tune; Unity tutorial code, not an engine feature.",
+     "src": {
+      "ref": "Texture Distortion (Flow, part 2)"
+     }
+    },
+    {
+     "name": "Engine current maps and spline velocity",
+     "when": "2022",
+     "idea": "The engine owns the vector field and uses it for the surface, floating objects and effects.",
+     "cost": "Part of the engine's water simulation cost.",
+     "good": "The same data moves the water and the boats.",
+     "bad": "Engine-specific; HDRP's current cannot stop and has constant speed.",
+     "src": {
+      "ref": "Create a current in the water system (HDRP)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "water-shading",
+  "num": "176",
+  "name": "Water shading: depth, refraction, foam and caustics",
+  "level": "core",
+  "tagline": "tint by how much water the light crossed, bend what lies behind, and let the shoreline decide where the foam goes",
+  "text": "Most bad game water is a flat blue sheet with a shine on top: you cannot see the sand at the shore, the deep middle is the same color as the shallows, and a post standing in front of the water gets smeared across it.\n\nAlmost every cue comes from one number: how much water the light crossed. Read the scene depth behind the surface, subtract the surface's own depth, and you have a ==water thickness== in meters. Feed it to ==Beer-Lambert absorption== per color channel, exp(−absorption × thickness), with red absorbed far faster than blue, and shallow water stays clear while deep water turns blue-green. Refraction offsets the screen position you read the scene from by the wave normal; if that offset lands on something in front of the water, discard it, or foreground objects bleed in. ==Fresnel== mixes reflection and refraction: about 2 percent reflection looking straight down, close to all of it at grazing angles. Foam goes where thickness is small (shores, rocks, hulls), and caustics are a scrolling pattern projected on the bed.\n\nThe shading is cheap; the cost is plumbing. The water must read a copy of the opaque scene color and the depth buffer made before it draws, which forces a copy or a split in the render pass, and everything transparent drawn before it will not show through.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for water you can see into: ponds, shores, rivers, shallow bays, pools. The depth read is what makes the shoreline fade, the bed tint and the foam hug the rocks. Do not read scene depth and color for deep open ocean seen from a distance, where nothing below is visible: a color from view angle, sun and a wave-peak mask is enough, and it is how Sea of Thieves blended its deep and sub-surface colors. On mobile and standalone VR skip the color copy and refraction: a depth-faded alpha, or a gradient baked into vertex colors, gives the shore without a full-screen copy. For murky water (swamp, lava, mud) use an opaque material with no refraction at all."
+   ],
+   [
+    "Implementation example",
+    "```\n// transparent water, drawn after the opaque pass; _SceneDepth / _SceneColor were captured before it\nfloat4 WaterFrag(Frag i) {\n  float3 N = WaveNormal(i);                                  // world space\n  float3 V = normalize(_CameraPos - i.worldPos);\n  float surfZ = i.eyeDepth;                                  // linear eye depth of this fragment\n  float2 uv = i.screenUV;\n  float2 uvR = uv + N.xz * 0.05 / max(surfZ, 1.0);            // refracted lookup, fades with distance\n  float sceneZ = LinearEyeDepth(SampleDepth(uvR));\n  if (sceneZ < surfZ) {                                      // sample is in front of the water\n    uvR = uv;  sceneZ = LinearEyeDepth(SampleDepth(uv));     // depth fix: no foreground bleeding\n  }\n  float thickness = (sceneZ - surfZ) / max(i.viewDirVS.z, 0.2);   // along the ray, not the camera axis\n  float3 T = exp(-float3(0.4, 0.08, 0.03) * thickness);      // Beer-Lambert per channel, 1/m\n  float3 below = SampleColor(uvR) * T + _DeepColor * (1.0 - T) * _SunAmbient;\n  float F = 0.02 + 0.98 * pow(1.0 - saturate(dot(N, V)), 5.0);   // Schlick, F0 for IOR 1.33\n  float3 refl = SampleReflection(reflect(-V, N));            // probe, planar or SSR\n  float foam = saturate(1.0 - thickness / 0.4) * Noise(i.worldPos.xz * 0.5 + _Time * 0.05);\n  return float4(lerp(below, refl, F) + foam * _FoamColor, 1.0);\n}\n// caustics: on opaque surfaces under the water, in their own pass or a projector\n// c = Tex(worldXZ * 0.2 + t * 0.03) * Tex(worldXZ * 0.27 - t * 0.04) * 4;   // min() or product of two layers\n// c *= sunShadow * exp(-0.15 * (waterY - worldY)) * step(worldY, waterY);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reading depth and color in the wrong place. In URP the Scene Depth node returns 0.5 if the depth texture is off and may not work on an Opaque surface; the Scene Color node samples the opaque texture, a copy made before transparents, so the water cannot see other transparents behind it. Make the water a Transparent material and turn both textures on. Letting the refracted lookup land on a foreground object, so the player's legs or a boat hull are smeared across the water; compare the scene depth at the offset UV with the surface depth and fall back to the straight UV. Foam from depth difference that is thin on steep walls, because the camera-space depth difference shrinks as the surface gets vertical; Roystan's toon water scales the threshold with the surface normal. Measuring thickness along the camera axis instead of along the ray, so the water tints less at the screen edges; divide by the view ray's forward component. Transparency sorting: water does not write depth, so particles, glass and other refractive materials drawn near it can pop or vanish (HDRP water behind a refractive object with a depth prepass disappears). Put water in its own queue and avoid stacking refractive materials. Caustics painted on everything: mask them to surfaces under the water line, fade them with depth, and take the sun shadow into account."
+   ]
+  ],
+  "related": [
+   [
+    "ocean-waves",
+    "Ocean waves: Gerstner and FFT"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "reflections",
+    "Reflections"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog and light shafts"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to make a water surface see-through, cheapest first.",
+   "rows": [
+    {
+     "name": "Alpha-blended surface",
+     "when": "classic",
+     "idea": "Draw the water as a semi-transparent tinted surface.",
+     "cost": "One transparent draw.",
+     "good": "Works on any hardware.",
+     "bad": "The same tint at every depth; no refraction; the shoreline is a hard line.",
+     "src": {
+      "ref": "Looking Through Water (Flow, part 4)"
+     }
+    },
+    {
+     "name": "Depth-tinted blend",
+     "when": "classic",
+     "idea": "Read the scene depth, subtract the surface depth, and fade and tint by thickness as if it were fog.",
+     "cost": "One depth read; needs the depth texture.",
+     "good": "Shores fade, deep water darkens, foam can follow the same value.",
+     "bad": "Nothing bends; sorting traps with other transparents.",
+     "src": {
+      "ref": "Looking Through Water (Flow, part 4)"
+     }
+    },
+    {
+     "name": "Opaque-texture refraction",
+     "when": "classic",
+     "idea": "Also read a copy of the opaque scene color at a UV offset by the wave normal, with a foreground depth check.",
+     "cost": "A color copy of the frame plus one fetch.",
+     "good": "A convincing bent view of the bed and the shore.",
+     "bad": "Cannot see other transparents behind the water; needs the depth check.",
+     "src": {
+      "ref": "Scene Color node (Shader Graph)"
+     }
+    },
+    {
+     "name": "Single-layer water pass",
+     "when": "2019",
+     "idea": "Render water as an opaque material in its own pass after lighting, with scattering and absorption from the depth and lit color below.",
+     "cost": "An extra pass; optional downsampled color and depth for refraction.",
+     "good": "Physically based absorption and scattering, SSR and shadows on the water.",
+     "bad": "One layer only; mobile uses a simpler fallback.",
+     "src": {
+      "ref": "Single Layer Water Shading Model in Unreal Engine"
+     }
+    },
+    {
+     "name": "Underwater volume",
+     "when": "2022",
+     "idea": "Draw the view from below as a full-screen effect: an analytic absorption formula, or the volumetric fog buffer when it is on.",
+     "cost": "A full-screen pass while the camera is under water.",
+     "good": "A seamless waterline; light shafts below the surface when volumetric fog is on.",
+     "bad": "Needs volume bounds for finite water; some custom-mesh limits.",
+     "src": {
+      "kind": "docs",
+      "title": "Underwater view (HDRP water system)",
+      "by": "Unity Technologies",
+      "year": 2025,
+      "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-underwater-view.html"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vegetation-impostors",
+  "num": "386",
+  "name": "Vegetation impostors",
+  "level": "core",
+  "tagline": "a tree photographed from 64 directions, drawn as two triangles",
+  "text": "A forest of 10,000 trees at 5,000 triangles each is 50 million triangles, most of them on trees so far away they cover a dozen pixels. The classic answer was a ==billboard==: a flat picture of the tree on a quad that turns to face you. It looks fine from the side and like a cardboard cutout from above, and it swims as you walk around it.\n\nAn ==octahedral impostor==, popularised by Ryan Brucks for Fortnite (2018), fixes the cutout. Render the tree once, offline, from many directions spread over a hemisphere, say 8 by 8 = 64 views, and pack them into one ==atlas== texture. The directions are laid out on an octahedron unfolded into a square, so a direction maps straight to a cell with a few additions. At runtime each far tree is still one quad facing the camera, but the shader picks the cell for the direction you see it from and blends the nearest views, so the tree shows its correct side as you circle it and from above.\n\nThe cost moves from triangles to texture memory: a 2048 by 2048 atlas with color and normals is about 16 to 32 MB per species. Trees switch from mesh to impostor beyond a set distance, and a short dither or fade hides the swap.",
+  "sections": [
+   [
+    "When to use it",
+    "Use impostors for forests, rocks and buildings far from the camera in open worlds, and for any object repeated hundreds of times at distance. Keep full meshes near the player, where parallax and wind animation show. A plain billboard is enough for objects seen only from the side, like distant grass clumps."
+   ],
+   [
+    "Implementation example",
+    "```\n// direction -> hemi-octahedral cell (atlas of N x N views)\nvec2 octCell(vec3 v, float N) {\n  v.y = max(v.y, 0.0);\n  v /= abs(v.x) + abs(v.y) + abs(v.z);            // onto the octahedron\n  vec2 g = vec2(v.x + v.z, v.x - v.z);             // unfold the top half into a square\n  return clamp((g * 0.5 + 0.5) * N - 0.5, 0.0, N - 1.001);\n}\n// fragment: blend the four cells around the continuous position\nvec2 b = floor(gp), f = gp - b;\nvec4 c = mix(mix(cell(b), cell(b + vec2(1, 0)), f.x),\n             mix(cell(b + vec2(0, 1)), cell(b + 1.0), f.x), f.y);\nif (c.a < 0.5) discard;\n```"
+   ],
+   [
+    "Common mistakes",
+    "A single-view billboard for trees seen from above, so they look like cardboard. Nearest-cell lookup without blending, so the tree visibly jumps as you orbit. Baking without normals, so impostors do not respond to the sun and look pasted on. Switching from mesh to impostor at a fixed distance on every tree in the same frame, so a ring of popping follows the player. Mismatched lighting or color between mesh and impostor."
+   ],
+   [
+    "Why it matters today",
+    "Even with Nanite and mesh shaders, alpha-tested foliage is expensive, so far vegetation is still impostors in most open-world games. Unreal ships an Impostor Baker, Unity's SpeedTree pipeline bakes billboards, and Godot uses visibility ranges to swap in a far mesh."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "grass-rendering",
+    "Grass rendering and interaction"
+   ],
+   [
+    "foliage-wind",
+    "Foliage wind animation"
+   ],
+   [
+    "terrain-clipmaps",
+    "Terrain clipmaps"
+   ]
+  ]
+ },
+ {
+  "slug": "atmospheric-scattering",
+  "num": "152",
+  "name": "Sky and atmospheric scattering",
+  "level": "core",
+  "tagline": "a sky that turns blue at noon and red at dusk because it is simulated",
+  "text": "A painted skybox cannot follow a day: the sun moves and the sky stays the same picture. A sky that turns deep blue at noon, pale near the horizon and orange-red at dusk, from the same few numbers, is a simulation of lit air.\n\nSunlight entering the atmosphere is bounced sideways by air molecules. That ==Rayleigh scattering== is far stronger for short wavelengths (about one over wavelength to the fourth), so blue is scattered roughly four to six times more than red and reaches you from every direction. At sunset the light crosses much more air, the blue has been scattered out of the beam, and orange and red are left. Haze and dust cause ==Mie scattering==, nearly color-neutral and strongly forward-facing, which gives the white glow around the sun. Density falls exponentially with height: a scale height of about 8 km for molecules, 1.2 km for haze.\n\nRendering it means marching each view ray, asking at each sample how much sunlight survives to get there, and adding up what scatters toward you: a march inside a march, too slow per pixel. Engines precompute small ==lookup tables== instead. Bruneton and Neyret (2008) store multiple scattering in large 4D tables; Sébastien Hillaire's 2020 method, used in Unreal's Sky Atmosphere, uses four small textures, costs about 0.3 ms on a PC GPU and lets you change the planet at runtime.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the time of day changes, the player can see the horizon at dawn or dusk, or the camera can leave the ground (space, mountains, flight), because a hand-painted sky cannot follow the sun. It also gives you aerial perspective: distant mountains fade into a believable blue haze for free. Do not use it for a fixed time of day, a stylized look, or a mobile game with a still sky: a painted skybox, an HDRI or a color gradient keyed to sun height is cheaper and easier to art direct. Whatever you choose, light the world from the same sun color and sky light, or the sky and the scene will not match. If you need clouds, treat them as a separate system that the atmosphere lights."
+   ],
+   [
+    "Implementation example",
+    "```\n// single scattering, per view ray (units: km)\nconst vec3 betaR = vec3(5.802, 13.558, 33.1) * 1e-3;  // per km\nconst float betaM = 3.996e-3, extM = 4.44e-3;\nconst float Hr = 8.0, Hm = 1.2, Rg = 6360.0, Ra = 6460.0;\nvec3 sky(vec3 ro, vec3 rd, vec3 sun) {          // ro is above ground, in km from planet center\n  vec2 hit = raySphere(ro, rd, Ra);              // near/far along the ray\n  float len = hit.y / 16.0, t = 0.0;\n  vec3 sumR = vec3(0), sumM = vec3(0);\n  float odR = 0.0, odM = 0.0;                    // optical depth from camera\n  for (int i = 0; i < 16; i++) {\n    vec3 p = ro + rd * (t + 0.5 * len);\n    float h = length(p) - Rg;\n    float dR = exp(-h / Hr) * len, dM = exp(-h / Hm) * len;\n    odR += dR; odM += dM;\n    vec2 od = lightDepth(p, sun);                // 8 samples toward the sun\n    vec3 tau = betaR * (odR + od.x) + extM * (odM + od.y);\n    vec3 att = exp(-tau);\n    sumR += att * dR; sumM += att * dM;\n    t += len;\n  }\n  float mu = dot(rd, sun);\n  return sunLux * (sumR * betaR * phaseR(mu) + sumM * betaM * phaseM(mu, 0.8));\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing units, such as a planet radius in km with scattering coefficients per meter, which gives a white or black sky. Marching only from the camera to the ground and forgetting that rays can leave the atmosphere, which cuts off the horizon. Too few samples near the horizon, where the path through the air is longest, giving banding or a hard line. Skipping tone mapping and exposure: the sky is HDR, with the sun thousands of times brighter than the blue around it. Ignoring ozone, which keeps twilight blue instead of gray. Lighting the scene with a different sun color than the sky shows."
+   ]
+  ],
+  "related": [
+   [
+    "gamma-linear",
+    "Gamma and linear color"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog and light shafts"
+   ],
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "raymarching-sdf",
+    "Raymarching signed distance fields"
+   ]
+  ],
+  "family": {
+   "intro": "Sky renderers differ in how much of the scattering they solve at runtime and how much they store in textures, oldest first.",
+   "rows": [
+    {
+     "name": "Single scattering",
+     "when": "1993",
+     "idea": "March each view ray, attenuate sunlight to each sample with the optical depth, and scatter once toward the eye.",
+     "cost": "Slow per pixel unless optical depth is tabulated.",
+     "good": "Simple, gives blue sky, red sunsets and aerial perspective.",
+     "bad": "No multiple scattering, so shadowed air and deep twilight look too dark.",
+     "src": {
+      "kind": "paper",
+      "title": "Display of the Earth taking into account atmospheric scattering",
+      "by": "Nishita et al.",
+      "year": 1993,
+      "url": "https://doi.org/10.1145/166117.166140"
+     }
+    },
+    {
+     "name": "Precomputed scattering tables",
+     "when": "2008",
+     "idea": "Precompute single and multiple scattering into 2D and 4D textures; at runtime one or two lookups give the sky color.",
+     "cost": "Cheap per frame; the precompute is slow and fixes the atmosphere.",
+     "good": "Correct twilight, multiple scattering, aerial perspective from any altitude.",
+     "bad": "Changing the atmosphere means re-running a heavy precompute.",
+     "src": {
+      "kind": "paper",
+      "title": "Precomputed Atmospheric Scattering",
+      "by": "Bruneton, Neyret",
+      "year": 2008,
+      "url": "https://doi.org/10.1111/j.1467-8659.2008.01245.x"
+     }
+    },
+    {
+     "name": "Small runtime lookup textures",
+     "when": "2020",
+     "idea": "Rebuild four small textures every frame: transmittance, an isotropic multiple-scattering approximation, a sky-view lat-long texture and an aerial-perspective volume.",
+     "cost": "About 0.3 ms on a PC GPU in the paper.",
+     "good": "Parameters can change at runtime, scales from mobile to high end, works from ground to space.",
+     "bad": "Multiple scattering is an approximation; the sky-view texture needs care near the horizon.",
+     "src": {
+      "kind": "paper",
+      "title": "A Scalable and Production Ready Sky and Atmosphere Rendering Technique",
+      "by": "Hillaire",
+      "year": 2020,
+      "url": "https://sebh.github.io/publications/egsr2020.pdf"
+     }
+    },
+    {
+     "name": "Aerial perspective volume",
+     "when": "2020",
+     "idea": "A small camera-aligned 3D texture holds in-scattered light and transmittance (32 × 32 screen cells and 32 depth slices over 32 km by default). Opaque objects and particles read it by depth instead of marching the atmosphere.",
+     "cost": "tiny; one low-resolution volume per frame and a single lookup per pixel",
+     "good": "distant objects get the right haze color and fade, from the same atmosphere as the sky",
+     "bad": "coarse depth slices and a fixed range; local fog and light-shaft scattering are not part of it",
+     "src": {
+      "ref": "A Scalable and Production Ready Sky and Atmosphere Rendering Technique"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "volumetric-fog",
+  "num": "151",
+  "name": "Volumetric fog and light shafts",
+  "level": "core",
+  "tagline": "let the air itself catch the light",
+  "text": "A spotlight in a smoky club should show a cone of light, sun through a window should cut bright shafts, and a pillar's shadow should carve a dark wedge through the haze. Ordinary distance fog only fades surfaces toward a color; it cannot do any of this, because it never lights the air.\n\n==Volumetric fog== treats the air as a material. Each point has a density (how much light it removes per meter), a color and a ==phase function== that says whether it scatters light forward toward you, as haze does around the sun. The standard real-time method is a ==froxel grid==: cut the camera's view frustum into a coarse 3D grid of cells, finer near the camera. A compute shader fills each cell with density and with the light scattered in, using the shadow maps; a second pass adds the cells up front to back, and every surface and particle reads the result with one 3D texture lookup. Bart Wronski's Assassin's Creed IV talk (2014) used grids around 160×90×64 for about 1.1 ms; Sébastien Hillaire's Frostbite version (2015) used 8×8-pixel tiles and 64 depth slices.\n\nThe grid is coarse, so the sample position is jittered every frame and blended with the reprojected previous frame, which brings temporal smearing when lights move fast. The cheap alternative, a radial blur from the light on screen (Mitchell, GPU Gems 3), costs almost nothing but vanishes when the light leaves the screen.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when light and shadow in the air are part of the look and the lights can change: indoor shafts through windows, spotlights in dust, forests with haze, caves and horror corridors, sunsets over a valley. It is the right tool when fog must react to dynamic lights and shadows and when the density varies from place to place, such as a local mist bank. Do not use it for plain distance haze that never meets a light: exponential height fog is almost free. For a single, fixed god ray, a soft additive cone mesh or a baked card is cheaper and easier to art direct. Use the screen-space radial blur only when the light is always on screen, such as a sun over a horizon. On mobile and standalone VR, plan on baked or faked shafts."
+   ],
+   [
+    "Implementation example",
+    "```\n// compute pass: one thread per froxel\nvec3 uvw = (vec3(id) + jitter(frame)) / vec3(gridSize);\nfloat z  = near * pow(far / near, uvw.z);            // exponential slices\nvec3 wp  = reconstructWorld(uvw.xy, z);\nfloat sigma = baseDensity * exp(-heightFalloff * wp.y) + localDensity(wp);\nvec3 Ls = vec3(0);\nfor (each light) Ls += radiance(light) * shadow(light, wp) * phaseHG(dot(viewDir, lightDir), g);\nvec4 now = vec4(albedo * sigma * Ls, sigma);\nvec4 hist = textureHistory(reproject(wp));            // previous frame\nvolume[id] = mix(hist, now, 0.1);                     // temporal\n\n// integration pass: one thread per (x, y) column, march along z\nvec3 S = vec3(0); float T = 1.0;\nfor (int s = 0; s < slices; s++) {\n  vec4 v = volume[ivec3(xy, s)];\n  float t = exp(-v.a * sliceThickness(s));\n  S += T * (v.rgb - v.rgb * t) / max(v.a, 1e-5);       // energy conserving\n  T *= t;\n  accum[ivec3(xy, s)] = vec4(S, T);\n}\n// composite: color = color * accum.a + accum.rgb\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding the integrated light on top of the scene without multiplying the scene by the transmittance, so the fog only brightens and never hides. Summing slices as scatter times thickness, which blows up at high density; use the closed-form slice integral. No jitter or temporal blending, so the grid shows as slices and flickers; or too much history, leaving ghost trails when the camera or a light moves. Letting every point light cast a volumetric shadow, which multiplies the cost. A grid too coarse near the camera, so shafts look blocky at the player's eye. A hard seam where the fog volume ends at its maximum distance."
+   ]
+  ],
+  "related": [
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "shadow-maps",
+    "Shadow maps"
+   ],
+   [
+    "reprojection",
+    "Reprojection"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "lighting-models",
+    "Forward, deferred and clustered shading"
+   ],
+   [
+    "hdr-bloom",
+    "HDR rendering and bloom"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to get light shafts and fog, cheapest first.",
+   "rows": [
+    {
+     "name": "Exponential height fog",
+     "when": "2006",
+     "idea": "Fog density falls off exponentially with height. Integrate it in closed form along each view ray, in the pixel shader, with no volume and no ray march.",
+     "cost": "a few operations per pixel",
+     "good": "smooth, noise-free distance and valley fog for almost nothing; the cheapest fog that still looks like fog",
+     "bad": "one global layer: no local density, no light shafts, no shadows in the fog, no per-light scattering",
+     "src": {
+      "kind": "talk",
+      "title": "Real-time Atmospheric Effects in Games",
+      "by": "Carsten Wenzel (Crytek)",
+      "year": 2006,
+      "venue": "SIGGRAPH 2006, Advanced Real-Time Rendering in 3D Graphics and Games",
+      "url": "https://advances.realtimerendering.com/s2006/Wenzel-Real-time_Atmospheric_Effects_in_Games.pdf"
+     }
+    },
+    {
+     "name": "Screen-space radial blur",
+     "when": "2007",
+     "idea": "Blur the bright, unoccluded sky pixels along rays toward the light's screen position.",
+     "cost": "One full-screen pass with tens of samples per pixel.",
+     "good": "Cheap and works on old hardware.",
+     "bad": "Needs the light on screen; no real density or shadowed local fog.",
+     "src": {
+      "kind": "book-chapter",
+      "title": "Volumetric Light Scattering as a Post-Process",
+      "by": "Kenny Mitchell",
+      "year": 2007,
+      "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process"
+     }
+    },
+    {
+     "name": "Froxel volume (compute)",
+     "when": "2014",
+     "idea": "A 3D grid in the view frustum holds density and in-scattered light; integrate along depth and sample from surfaces.",
+     "cost": "About 1 ms on 2013 consoles in AC IV.",
+     "good": "Works for any number of lights, shadows and local density, fully dynamic.",
+     "bad": "Coarse grid needs jitter and temporal filtering; memory and tuning.",
+     "src": {
+      "kind": "talk",
+      "title": "Volumetric Fog",
+      "by": "Bartlomiej Wronski",
+      "year": 2014,
+      "url": "https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf"
+     }
+    },
+    {
+     "name": "Physically based unified volumes",
+     "when": "2015",
+     "idea": "Describe all participating media (fog, smoke, particles) with scattering, absorption and phase, and put them in one froxel grid.",
+     "cost": "About 0.8 to 3 ms on PS4 at 900p, depending on tile size.",
+     "good": "Energy conserving, artist parameters match physical ones, particles and fog share lighting.",
+     "bad": "More setup; cost scales with grid resolution.",
+     "src": {
+      "kind": "talk",
+      "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+      "by": "Sébastien Hillaire",
+      "year": 2015,
+      "url": "https://www.slideshare.net/slideshow/physically-based-and-unified-volumetric-rendering-in-frostbite/51840934"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ocean-waves",
+  "num": "175",
+  "name": "Ocean waves: Gerstner and FFT",
+  "level": "deep",
+  "tagline": "sum a few sharp trochoidal waves, or run an inverse FFT on a wind spectrum for a real sea state",
+  "text": "Sum a few sine waves on a big plane and you get smooth green hills, not a sea. Real wind waves have sharp crests and wide flat troughs, and from a ship's deck the sea never repeats.\n\nA ==Gerstner wave== copies what water does: near the surface water moves in circles, so each vertex moves up and down and also back and forth along the wave, bunching under the crest. One number sets the shape: steepness k·A is 0 for a sine, about 1 for a pointed cusp, and above 1 the crest loops through itself. Sum 4 to 16 waves and you have a cheap analytic ocean the CPU can also evaluate to float boats. Jerry Tessendorf's ==FFT ocean== (SIGGRAPH course, 2001) takes the statistical route used in films and games since: choose a wind, build a random spectrum of wave amplitudes (Phillips or JONSWAP), advance each component with the deep-water dispersion relation ω = √(g·k), and run an ==inverse FFT== to get heights. Extra FFTs give slopes and a horizontal displacement for choppy crests; where its Jacobian drops below zero the crest folds over, and foam goes there.\n\nAn FFT grid of 128 to 512 per side tiles seamlessly, and the repeat shows from the air, so games layer several patch sizes (cascades), as Atlas and Sea of Thieves do. The cost is a handful of 2D FFTs per cascade per frame on the GPU, plus the CPU-side readback or duplicate math for anything that has to float.",
+  "sections": [
+   [
+    "When to use it",
+    "Use Gerstner for stylized water, mobile, lakes and bays, and anywhere gameplay needs exact heights on the CPU (boats, buoyancy, networked physics), because the formula is analytic. Use an FFT ocean when the sea state is itself a feature: storms, wind that changes from calm to rough, a horizon full of swell, or a photographic look. Do not build either for a pond, a puddle or a river: scrolling normal maps, or flow maps for rivers, look the same at that scale and cost almost nothing. If you only ever see a few waves from the shore, four Gerstner waves plus a normal map are enough. If your engine ships a water system (HDRP Water, the Unreal Water plugin), start there and replace it only for a missing feature."
+   ],
+   [
+    "Implementation example",
+    "```\n// Gerstner: world position of a surface point that started at xz0 (units: meters, seconds)\nfloat3 Gerstner(float2 xz0, float t, out float3 N, out float J) {\n  float3 p = float3(xz0.x, 0, xz0.y);\n  N = float3(0, 1, 0);  float jxx = 1, jzz = 1, jxz = 0;\n  for (int i = 0; i < WAVES; i++) {\n    float k  = 6.2831853 / wave[i].length;\n    float w  = sqrt(9.81 * k);                       // deep-water dispersion\n    float2 d = wave[i].dir;                          // unit vector\n    float A  = wave[i].amp;\n    float Q  = wave[i].steep / (k * A * WAVES);      // steep 0..1 shared by all waves\n    float ph = k * dot(d, xz0) - w * t + wave[i].phase;\n    p.xz += Q * A * d * cos(ph);                     // pull toward the crest\n    p.y  += A * sin(ph);\n    N.xz -= d * (k * A * cos(ph));\n    N.y  -= Q * k * A * sin(ph);\n    jxx -= Q * k * A * d.x * d.x * sin(ph);  jzz -= Q * k * A * d.y * d.y * sin(ph);\n    jxz -= Q * k * A * d.x * d.y * sin(ph);\n  }\n  N = normalize(N);  J = jxx * jzz - jxz * jxz;      // J < 0: crest folds, spawn foam\n  return p;\n}\n// FFT outline, per cascade (patch size Lp, N x N):\n//  once : h0(k) = (gauss() + i*gauss()) * sqrt(Spectrum(k, wind) / 2)      k = 2*pi*(n, m) / Lp\n//  frame: h(k,t) = h0(k)*e^{i w t} + conj(h0(-k))*e^{-i w t},  w = sqrt(g*|k|)\n//         inverse FFT of h, i*kx*h, i*kz*h          -> height, slopes\n//         inverse FFT of -i*kx/|k|*h, -i*kz/|k|*h   -> displacement D (scale by lambda)\n//         inverse FFT of kx*kx/|k|*h, kz*kz/|k|*h, kx*kz/|k|*h -> dDx/dx, dDz/dz, dDx/dz\n//         J = (1 + l*dDx/dx)*(1 + l*dDz/dz) - (l*dDx/dz)^2 ; foam += J < 0.2 ; foam *= decay\n```"
+   ],
+   [
+    "Common mistakes",
+    "Summing steepness without a limit, so the crests loop and the normals flip; keep the sum of Q·k·A below 1 and print it. Reading the height for a boat at (x, z) by evaluating the wave at (x, z), when the surface point that ends up there started somewhere else: horizontal displacement means you must invert it (a few fixed-point iterations) or the boat floats beside the wave. Using the wrong sign for the choppiness in an FFT ocean, so the troughs sharpen and the crests round off; the sign depends on your FFT convention, so look at a profile and flip it. Letting the tile show: a single patch repeats every few hundred meters and foam makes it obvious, so add cascades with sizes that are not multiples of each other. Evenly spaced wavelengths and nearly equal directions, which make a visible moire pattern; use ratios like 0.7, random phases and spread the directions around the wind. Computing normals from the displaced mesh by finite differences with a coarse grid, so lighting pops when the LOD changes; use the analytic normal or the FFT slopes, and fade the small waves out with distance."
+   ]
+  ],
+  "related": [
+   [
+    "water-shading",
+    "Water shading: depth, refraction, foam and caustics"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "normal-map",
+    "Normal map"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ],
+   [
+    "integrators",
+    "Integrators"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to move a water surface, cheapest first.",
+   "rows": [
+    {
+     "name": "Scrolling normal maps",
+     "when": "classic",
+     "idea": "Keep the mesh flat and slide one or two normal maps across it in different directions.",
+     "cost": "One or two texture fetches.",
+     "good": "Works everywhere; right for ponds, puddles and distant sea.",
+     "bad": "The silhouette stays flat; no big waves; the tiling shows.",
+     "src": {
+      "ref": "Waves (Flow, part 3)"
+     }
+    },
+    {
+     "name": "Sum of sines",
+     "when": "2004",
+     "idea": "Add a handful of sine waves in the vertex shader and take the normal from their derivatives.",
+     "cost": "A few sin and cos per vertex per wave.",
+     "good": "Cheap, analytic, readable on the CPU.",
+     "bad": "Round crests; looks like pond ripples at storm scale.",
+     "src": {
+      "ref": "Effective Water Simulation from Physical Models (GPU Gems, ch. 1)"
+     }
+    },
+    {
+     "name": "Gerstner waves",
+     "when": "2004",
+     "idea": "Move each point in a circle: up and down plus toward the crest, with a steepness control; sum 4 to 16.",
+     "cost": "The same sum plus a horizontal term; needs a subdivided or tessellated mesh.",
+     "good": "Sharp crests, analytic normals and foam test, exact buoyancy; shipped as the default Unreal Water model.",
+     "bad": "Hand-tuned and regular; loops if the steepness sums above 1.",
+     "src": {
+      "ref": "Effective Water Simulation from Physical Models (GPU Gems, ch. 1)"
+     }
+    },
+    {
+     "name": "FFT ocean",
+     "when": "2001",
+     "idea": "Generate a random wave spectrum from the wind and run an inverse FFT each frame for height, slope and choppy displacement.",
+     "cost": "Several 2D inverse FFTs per frame (height, slopes, displacement); grids of 128 to 512 per side are typical.",
+     "good": "Wind and sea state drive the look; natural variety; Jacobian foam.",
+     "bad": "Tiles; needs compute; reading heights back on the CPU is awkward.",
+     "src": {
+      "ref": "Simulating Ocean Water"
+     }
+    },
+    {
+     "name": "Cascaded FFT with empirical spectra",
+     "when": "2015",
+     "idea": "Sum several FFT patches of different sizes, using JONSWAP or TMA spectra with directional spread.",
+     "cost": "One FFT set per cascade; an update-rate control can run the cascades below frame rate.",
+     "good": "No visible tiling at a distance; calm to storm from wind, fetch and depth.",
+     "bad": "More memory and tuning; cascades must be sized so their waves do not interfere.",
+     "src": {
+      "kind": "paper",
+      "title": "Empirical Directional Wave Spectra for Computer Graphics",
+      "by": "Christopher J. Horvath",
+      "year": 2015,
+      "venue": "DigiPro 2015",
+      "doi": "10.1145/2791261.2791267"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "volumetric-clouds",
+  "num": "174",
+  "name": "Volumetric clouds",
+  "level": "deep",
+  "tagline": "raymarch a slab of noise between two heights and light it like a cloud, not like smoke",
+  "text": "Flat cloud textures on a sky dome fall apart the moment the sun moves or the player flies: they have no thickness, no shadowed underside and no silver lining. Clouds that you can watch build up over a mountain have to be volumes.\n\nThe renderer marches each ray through a slab of sky, say from 1.5 km to 4 km high, asks how dense the cloud is at each step and lights what it finds. Density comes from 3D noise: Guerrilla's Horizon Zero Dawn (Schneider and Vos, SIGGRAPH 2015) used a 128³ ==Perlin-Worley== texture for billowy base shapes and a 32³ Worley texture to erode the edges. A ==weather map== paints where clouds are and which type, and a height profile per type puts stratus low and flat, cumulus puffy, cumulonimbus tall. Lighting has three parts: ==Beer-Lambert== falloff, exp(−density × distance); a Henyey-Greenstein phase function that brightens clouds toward the sun for the silver lining; and a ==powder term== that darkens thin edges facing the light.\n\nThe full march cost about 20 ms on a PS4, far too much. The fix made it shippable: trace a quarter-resolution buffer, update only 1 of every 16 pixels in each 4×4 block per frame, and reproject the rest from the previous frame, which brought it to about 2 ms. The price is that fast camera turns and quickly changing clouds show smearing at their edges for a few frames.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when clouds are part of the world, not wallpaper: the sun moves, the weather changes, the camera climbs or flies, clouds must shadow the ground, or the horizon is a selling point. Do not use it for a fixed time of day, a flat or stylized sky, ground-only views on mobile or standalone VR, or a budget under about 1 ms. A painted dome or a 2D cloud layer scrolled by a flow map costs one texture fetch. Cloud meshes with a soft alpha and a distortion map gave Sea of Thieves art-directed storm clouds with real silhouettes and no raymarching. If you do raymarch, start at half resolution with one octave of multiple scattering, and spend the saved milliseconds elsewhere."
+   ],
+   [
+    "Implementation example",
+    "```\n// one ray per pixel, run on 1 of 16 pixels per frame; units are meters\nfloat4 TraceClouds(float3 ro, float3 rd, float jitter) {\n  float2 seg = RaySlab(ro, rd, 1500.0, 4000.0);          // enter / exit the layer\n  float T = 1.0; float3 L = 0; float t = seg.x;\n  float cosT = dot(rd, sunDir);\n  for (int i = 0; i < 96 && t < seg.y && T > 0.02; i++) {\n    float ds = 3.0 + 60.0 * t / 16384.0;                 // Nubis: short near, long far\n    float3 p = ro + rd * (t + jitter * ds);\n    float h = saturate((p.y - 1500.0) / 2500.0);\n    float3 w = Weather.Sample(p.xz).rgb;                 // coverage, rain, type\n    float prof = HeightGradient(w.b, h) * w.r;\n    float d = saturate(Base(p) * prof - (1.0 - prof));   // shape\n    d = saturate(d - Detail(p) * (1.0 - h) * 0.3);       // erode the edges\n    if (d > 0.0) {\n      float od = LightDepth(p, sunDir, 6);               // 6 cone samples toward the sun\n      float beer = max(exp(-od), 0.7 * exp(-0.25 * od)); // second term: multiple scattering\n      float phase = max(HG(cosT, 0.6), 0.5 * HG(cosT, 0.89));  // 0.89 = tight silver-lining lobe\n      float powder = lerp(1.0, 2.0 * (1.0 - exp(-2.0 * od)), saturate(1.0 - cosT));\n      float3 E = sunColor * beer * phase * powder + skyAmbient * (1.0 - 0.5 * h);\n      float a = exp(-d * 0.05 * ds);                     // extinction 0.05 / m at d = 1\n      L += T * (1.0 - a) * E;  T *= a;\n    }\n    t += ds * (d > 0.0 ? 1.0 : 2.0);                     // bigger steps through empty sky\n  }\n  return float4(L, 1.0 - T);   // then reproject: history = lerp(clampedHistory, new, 1/16 or 1)\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Every ray starts at the same depth, so the steps show as rings in the sky; offset the start by a blue-noise or per-frame jitter and let temporal accumulation smooth it. Using only Beer's law, so clouds look like dark smoke with a bright rim; add the second, slower Beer term or a multiple-scattering octave, an ambient term, and the powder darkening that depends on the view angle. Reprojecting without clamping the history to the neighborhood, which leaves ghost trails behind moving clouds and fast camera turns; clamp, and reset where the reprojected pixel left the screen. Marching the lighting with full-quality samples at every step; use the cheap noise (no detail erosion) for light samples once transmittance falls below about 0.7, as Horizon did, and stop when it is near zero. A flat slab with no aerial perspective, so the clouds are cut out sharply at the horizon; fade them into the sky color with distance, and use a curved shell if the camera can fly high. Doing it all in low-range color: the sun is thousands of times brighter than the sky, so keep the result in HDR and let the tone mapper handle exposure."
+   ]
+  ],
+  "related": [
+   [
+    "atmospheric-scattering",
+    "Sky and atmospheric scattering"
+   ],
+   [
+    "volumetric-fog",
+    "Volumetric fog and light shafts"
+   ],
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ],
+   [
+    "raymarching-sdf",
+    "Raymarching signed distance fields"
+   ],
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "flow-maps",
+    "Flow maps"
+   ],
+   [
+    "weather-effects",
+    "Weather effects"
+   ],
+   [
+    "frame-budget",
+    "Frame budget"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to put clouds in the sky, cheapest first.",
+   "rows": [
+    {
+     "name": "Sky dome or cloud layer texture",
+     "when": "classic",
+     "idea": "Paint the clouds on a dome or a 2D layer, scroll it with the wind or distort it with a flow map.",
+     "cost": "One texture fetch per sky pixel.",
+     "good": "Almost free, fully art-directed, fine on mobile and VR.",
+     "bad": "No depth, no flying through, no response to weather or to the sun beyond a tint.",
+     "src": {
+      "kind": "docs",
+      "title": "Understand clouds (HDRP Cloud Layer)",
+      "by": "Unity Technologies",
+      "year": 2025,
+      "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/understand-clouds.html"
+     }
+    },
+    {
+     "name": "Cloud meshes with soft shading",
+     "when": "2018",
+     "idea": "Hand-built cloud geometry with a distortion map for a fluffy look, wrapped around the player and thinned or thickened by a weather map.",
+     "cost": "Ordinary mesh draws; no raymarch.",
+     "good": "Real silhouettes and parallax, strong art direction (storms, skull-shaped clouds).",
+     "bad": "Shapes are authored, so new cloud types and weather need new content.",
+     "src": {
+      "kind": "paper",
+      "title": "The Technical Art of Sea of Thieves",
+      "by": "Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin",
+      "year": 2018,
+      "venue": "SIGGRAPH 2018 Talks",
+      "doi": "10.1145/3214745.3214820",
+      "url": "https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf"
+     }
+    },
+    {
+     "name": "Raymarched noise layer",
+     "when": "2015",
+     "idea": "March a slab with Perlin-Worley density, weather map and height gradients; Beer, phase and powder lighting; temporal update.",
+     "cost": "About 20 ms naive, about 2 ms with 1-in-16 temporal updates.",
+     "good": "Fully dynamic coverage, type and time of day; 20 MB of memory for the whole sky.",
+     "bad": "Needs reprojection and tuning; ghosting and noise are the price.",
+     "src": {
+      "ref": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn"
+     }
+    },
+    {
+     "name": "Multiple-scattering clouds in a unified atmosphere",
+     "when": "2016",
+     "idea": "Treat clouds as one participating medium, sum octaves of scattering, share transmittance with the sky and fog.",
+     "cost": "0.91 ms at 720p and 1.60 ms at 1080p on Xbox One in the worst case (half-resolution main view).",
+     "good": "Energy conserving; clouds, sky, aerial perspective and shadows agree.",
+     "bad": "Single constant-height slab; octave sum cannot do side or back scattering well.",
+     "src": {
+      "ref": "Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite"
+     }
+    },
+    {
+     "name": "Vertical profile and envelope models",
+     "when": "2022",
+     "idea": "Describe a cloud by a density profile over height (skies) or an envelope (near clouds), then add noise, with distance-based step sizes.",
+     "cost": "One test scene went from 4.2 ms to 1.3 ms with cone-step and distance-step marching.",
+     "good": "Skies, fly-through clouds and VFX from one lighting model.",
+     "bad": "Needs an authoring tool and discipline to keep the profiles consistent.",
+     "src": {
+      "ref": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX"
+     }
+    },
+    {
+     "name": "Voxel clouds",
+     "when": "2023",
+     "idea": "Model or grow clouds (even with fluid simulation) in voxel grids, compress them, and sample them while marching.",
+     "cost": "Memory heavy: BC4 compression is 0.5 byte per voxel.",
+     "good": "True 3D shapes, hero clouds that look different from every side.",
+     "bad": "Large data and an offline pipeline; not for a whole procedural sky.",
+     "src": {
+      "ref": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "terrain-clipmaps",
+  "num": "385",
+  "name": "Terrain clipmaps",
+  "level": "deep",
+  "tagline": "nested rings of the same grid, each twice as coarse, that follow the camera",
+  "text": "An open world might be 16 km across with a height sample every metre: 256 million vertices if you drew it all as one mesh. You do not need that. A hill 5 km away covers a few pixels, and a 1-metre grid there wastes a million triangles on them.\n\n==Geometry clipmaps==, from Losasso and Hoppe (SIGGRAPH 2004), keep the terrain as a set of nested square rings centered on the camera. Each ring is the same grid, say 255 by 255 vertices, with twice the spacing of the ring inside it. The finest ring covers 255 m at 1 m spacing, the next 510 m at 2 m, and eight rings reach 65 km with only about half a million vertices. Detail falls off with distance automatically, and the vertex count never changes.\n\nAs the camera moves, each ring slides with it, but only in steps of two of its own cells, so its outer edge always lands on vertices of the coarser ring. Where two rings meet, the fine ring has extra vertices in the middle of the coarse ring's edges, which would open thin ==T-junction== cracks. GPU Gems 2 (chapter 2) closes them by blending each fine vertex's height toward the coarse level near the ring's edge, a ==transition region== about a tenth of the ring wide, so the seam closes and rings never visibly pop.",
+  "sections": [
+   [
+    "When to use it",
+    "Use clipmaps for large height-field terrain seen from the ground or low flight: open worlds, flight and driving games. Use them when the camera moves continuously and you want a fixed vertex budget. For small maps a few static LOD chunks are simpler, and for terrain with caves and overhangs use meshes or voxels instead."
+   ],
+   [
+    "Implementation example",
+    "```\n// vertex shader for one clipmap level\nuniform vec2 levelOrigin;   // snapped to 2 * spacing\nuniform float spacing, n, w;\nvoid main() {\n  vec2 world = levelOrigin + gridPos * spacing;\n  float hFine = sampleHeight(world, level);\n  float hCoarse = sampleHeight(world, level + 1);     // what the coarser ring draws here\n  vec2 d = abs(world - cameraXZ) / spacing;\n  float a = clamp((max(d.x, d.y) - (n * 0.5 - w - 1.0)) / w, 0.0, 1.0);\n  float h = mix(hFine, hCoarse, a);                  // seam matches the coarse ring\n  gl_Position = viewProj * vec4(world.x, h, world.y, 1.0);\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Snapping each ring to its own spacing instead of twice it, so its edges fall between coarse vertices and cracks open. No transition blend, so rings pop and T-junction cracks flicker at their seams. Rebuilding the whole height texture when the camera moves instead of updating only the new strip. Using clipmaps for small maps where a handful of static LOD chunks would do."
+   ],
+   [
+    "Why it matters today",
+    "The same nested-rings idea drives terrain in many engines and plugins (Godot's Terrain3D uses clipmaps), and clipmaps also appear in virtual texturing and in Unreal's virtual shadow maps. CDLOD, a related quadtree scheme by Strugar, is the common alternative when the terrain must be streamed in tiles."
+   ]
+  ],
+  "related": [
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "vegetation-impostors",
+    "Vegetation impostors"
+   ]
+  ]
+ }
+]

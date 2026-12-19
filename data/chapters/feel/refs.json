@@ -1,0 +1,425 @@
+{
+ "what-is-game-feel": [
+  {
+   "first": true,
+   "book": "gamefeel",
+   "where": "Ch. 1 Defining Game Feel (real-time control, simulated space, polish)",
+   "why": "The source of the three-layer definition, with measurements of classic games' controllers."
+  },
+  {
+   "kind": "article",
+   "title": "Game Feel: The Secret Ingredient",
+   "by": "Steve Swink",
+   "year": 2007,
+   "url": "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient",
+   "why": "Swink's short article version of the idea, with Super Mario 64 and other examples of control that feels physical."
+  },
+  {
+   "kind": "article",
+   "title": "Principles of Virtual Sensation",
+   "by": "Steve Swink",
+   "year": 2006,
+   "url": "https://www.gamedeveloper.com/design/principles-of-virtual-sensation",
+   "why": "Swink's earlier essay on how input, response and context combine into the feeling of handling a virtual object."
+  },
+  {
+   "kind": "talk",
+   "title": "Juice It or Lose It",
+   "by": "Martin Jonasson, Petri Purho",
+   "year": 2012,
+   "venue": "GDC Europe 2012",
+   "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+   "why": "The classic live demo: one plain breakout clone gains feel one effect at a time."
+  },
+  {
+   "kind": "interactive",
+   "title": "Platformer Toolkit",
+   "by": "Mark Brown (Game Maker's Toolkit)",
+   "year": 2022,
+   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "why": "Playable sandbox that changes acceleration, jump and gravity values while you play; the quickest way to feel what each number does."
+  }
+ ],
+ "juice-and-feedback-layers": [
+  {
+   "kind": "talk",
+   "title": "Juice It or Lose It",
+   "by": "Martin Jonasson, Petri Purho",
+   "year": 2012,
+   "venue": "GDC Europe 2012",
+   "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+   "first": true,
+   "why": "Builds a breakout clone from flat to juicy one effect at a time, which is exactly the layering this lesson's demo does."
+  },
+  {
+   "kind": "talk",
+   "title": "The Art of Screenshake",
+   "by": "Jan Willem Nijman (Vlambeer)",
+   "year": 2013,
+   "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+   "why": "Nijman adds around thirty small tricks to a shooter live, from bigger bullets to permanence and camera kick, and shows the effect of each."
+  },
+  {
+   "kind": "paper",
+   "title": "Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience",
+   "by": "Kieran Hicks, Kathrin Gerling, Patrick Dickinson, Vero Vanden Abeele",
+   "year": 2019,
+   "venue": "CHI PLAY 2019",
+   "doi": "10.1145/3311350.3347171",
+   "why": "A controlled study of how levels of visual juiciness change player experience in the same game."
+  },
+  {
+   "book": "gamefeel",
+   "where": "Polish chapter (effects that sell impacts)",
+   "why": "Explains polish as the layer that emphasizes interactions without changing the simulation."
+  }
+ ],
+ "coyote-time": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Celeste & Forgiveness",
+   "by": "Maddy Thorson",
+   "year": 2020,
+   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "why": "A shipped game's list of forgiveness mechanics (coyote time, jump buffering, corner correction, halved gravity at the apex) with the reasoning behind each."
+  },
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Building a Better Jump",
+   "by": "Kyle Pittman (Minor Key Games)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "why": "Derives jump velocity and gravity from designer terms (height, distance to peak), the clean way to set up the jump that coyote time extends."
+  },
+  {
+   "kind": "interactive",
+   "title": "Platformer Toolkit",
+   "by": "Mark Brown (Game Maker's Toolkit)",
+   "year": 2022,
+   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "why": "Playable sandbox: toggle coyote time and jump buffer and feel the difference immediately. Good for convincing designers."
+  }
+ ],
+ "screen-shake": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+   "by": "Squirrel Eiserloh",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "why": "Origin of the trauma model: shake = trauma² × noise, translational vs rotational shake, and why Perlin noise beats random offsets. Also covers smoothing and framing."
+  },
+  {
+   "kind": "talk",
+   "title": "The Art of Screenshake",
+   "by": "Jan Willem Nijman (Vlambeer)",
+   "year": 2013,
+   "venue": "INDIGO Classes 2013",
+   "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+   "why": "Shows shake as one of about 30 small feedback tweaks that change how a shooter feels, and how much is too much."
+  },
+  {
+   "kind": "code",
+   "title": "Bevy example: 2D screen shake",
+   "by": "Bevy contributors",
+   "year": 2025,
+   "url": "https://bevy.org/examples/camera/2d-screen-shake/",
+   "why": "Compact open-source implementation of the trauma model, explicitly derived from the Eiserloh talk."
+  }
+ ],
+ "acceleration-and-friction": [
+  {
+   "first": true,
+   "book": "gamefeel",
+   "where": "Case study: Super Mario Brothers (measured acceleration, friction, air control)",
+   "why": "A frame-measured breakdown of how a classic controller's acceleration and deceleration create its feel."
+  },
+  {
+   "kind": "docs",
+   "title": "Sonic Physics Guide",
+   "by": "Sonic Retro community",
+   "year": 2024,
+   "url": "https://info.sonicretro.org/Sonic_Physics_Guide",
+   "why": "Exact acceleration, deceleration, friction and air values of the Genesis games, including the 'braking is stronger than friction' rule."
+  },
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Building a Better Jump",
+   "by": "Kyle Pittman",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "why": "Expressing motion parameters in designer-friendly units (time to peak, distance) instead of raw accelerations."
+  },
+  {
+   "kind": "interactive",
+   "title": "Platformer Toolkit",
+   "by": "Mark Brown (Game Maker's Toolkit)",
+   "year": 2022,
+   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "why": "Sliders for acceleration, deceleration and turn speed to feel each one."
+  }
+ ],
+ "easing": [
+  {
+   "first": true,
+   "kind": "book-chapter",
+   "title": "Motion, Tweening, and Easing (Ch. 7 of Programming Macromedia Flash MX)",
+   "by": "Robert Penner",
+   "year": 2002,
+   "url": "http://robertpenner.com/easing/penner_chapter7_tweening.pdf",
+   "why": "The original definitions of the easing equations every tween library still copies."
+  },
+  {
+   "kind": "docs",
+   "title": "Easing Functions Cheat Sheet",
+   "by": "Andrey Sitnik, Ivan Solovev",
+   "year": 2024,
+   "url": "https://easings.net/",
+   "why": "Visual reference of each curve with formulas; useful to agree on a curve name with designers."
+  },
+  {
+   "book": "illusion",
+   "where": "Principle 6: Slow In and Slow Out",
+   "why": "Why eased motion reads as natural: the animation principle easing implements."
+  },
+  {
+   "kind": "video",
+   "title": "The Beauty of Bézier Curves",
+   "by": "Freya Holmér",
+   "year": 2021,
+   "url": "https://www.youtube.com/watch?v=aVwxzDHniEw",
+   "why": "How custom curves (like CSS cubic-bezier or AnimationCurve) are built, for when the stock easings aren't enough."
+  },
+  {
+   "kind": "article",
+   "title": "Animating in C++: Curves and Easing Functions",
+   "by": "Tom Looman",
+   "year": 2025,
+   "venue": "tomlooman.com",
+   "url": "https://tomlooman.com/unreal-engine-animation-cpp-curves-and-easing-functions/",
+   "why": "Builds a small animation subsystem driven by curve assets or by math easing functions (FMath::InterpEaseInOut, EEasingFunc), and covers FRuntimeFloatCurve for curves edited inline."
+  }
+ ],
+ "input-buffering": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Celeste & Forgiveness",
+   "by": "Maddy Thorson",
+   "year": 2020,
+   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "why": "Jump buffering explained alongside coyote time, from a game where both were tuned frame by frame."
+  },
+  {
+   "kind": "article",
+   "title": "SF Seminar, Hour 9: The Basics of Attacking — Attack Composition",
+   "by": "Capcom (Shadaloo C.R.I.)",
+   "year": 2019,
+   "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+   "why": "Fighting-game view of startup/active/recovery frames, the timeline that input buffers are designed around."
+  },
+  {
+   "book": "gamefeel",
+   "where": "Input metrics and Response metrics chapters",
+   "why": "Why perceived responsiveness depends on accepting input slightly outside the 'correct' moment."
+  }
+ ],
+ "invincibility-frames": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "How to Create Invulnerability Frames in Unity",
+   "by": "Aleksandr Hovhannisyan",
+   "year": 2020,
+   "url": "https://dev.to/aleksandrhovhannisyan/invincibility-frames-in-unity-how-to-make-a-player-flash-when-taking-damage-4nkm",
+   "why": "Trace the early return in the damage handler and the coroutine that flashes the model. Keeping the collider on the parent lets contacts continue while damage is blocked."
+  },
+  {
+   "kind": "article",
+   "title": "Mercy Invincibility (trope page, with game history)",
+   "by": "TV Tropes",
+   "year": 2024,
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility",
+   "why": "Catalog of how classic games implement post-hit invulnerability, its typical lengths and its visual language (blinking, knockback)."
+  },
+  {
+   "book": "gamefeel",
+   "where": "Polish metrics chapter",
+   "why": "Blinking and knockback as feedback that communicates the state change."
+  }
+ ],
+ "camera-deadzone": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+   "by": "Itay Keren",
+   "year": 2015,
+   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "why": "Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk."
+  },
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+   "by": "Squirrel Eiserloh",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "why": "Smoothing, framing and multi-target cameras that build on a deadzone."
+  },
+  {
+   "kind": "book",
+   "title": "Real-Time Cameras",
+   "by": "Mark Haigh-Hutchinson",
+   "year": 2009,
+   "venue": "Morgan Kaufmann, ISBN 9780123116345",
+   "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+   "why": "The only full book on game cameras (3D and 2D): dead zones, damping, collision, look-at."
+  }
+ ],
+ "camera-look-ahead": [
+  {
+   "kind": "talk",
+   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+   "by": "Itay Keren (Untame)",
+   "year": 2015,
+   "venue": "GDC 2015, Independent Games Summit",
+   "url": "https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and",
+   "first": true,
+   "why": "The talk that catalogs side-scroller camera techniques: position locking, camera windows, platform snapping, forward focus, dual forward focus and more."
+  },
+  {
+   "kind": "article",
+   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+   "by": "Itay Keren",
+   "year": 2015,
+   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "why": "The illustrated written version of the talk, with an animated example of each technique from shipped games."
+  },
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+   "by": "Squirrel Eiserloh",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "why": "The math for smoothing, trauma-based shake and framing several targets, with frame-rate independent filters."
+  }
+ ],
+ "attack-phases-and-cancel-windows": [
+  {
+   "kind": "article",
+   "title": "SF Seminar, Hour 9: The Basics of Attacking – Attack Composition",
+   "by": "Capcom (Shadaloo C.R.I.)",
+   "year": 2019,
+   "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+   "first": true,
+   "why": "Capcom's own explanation of startup, active and recovery frames and how they decide which attacks are safe."
+  },
+  {
+   "kind": "talk",
+   "title": "Master of the Katana: Melee Combat in Ghost of Tsushima",
+   "by": "Chris Zimmerman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://gdcvault.com/play/1027019/Master-of-the-Katana-Melee",
+   "why": "Sucker Punch on building Ghost of Tsushima's melee: commitment, enemy attack timing, and making hard fights readable."
+  },
+  {
+   "kind": "article",
+   "title": "Anatomy of an Enemy Attack in Dark Souls 3",
+   "by": "Jerry Zhang",
+   "year": 2022,
+   "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+   "why": "Breaks a Dark Souls 3 enemy attack into anticipation, attack and recovery phases and explains how each gives the player a choice."
+  },
+  {
+   "kind": "paper",
+   "title": "Principles of traditional animation applied to 3D computer animation",
+   "by": "John Lasseter",
+   "year": 1987,
+   "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
+   "doi": "10.1145/37402.37407",
+   "why": "Anticipation, follow-through and timing from traditional animation; the wind-up and recovery phases are these principles applied to combat."
+  }
+ ],
+ "jump-arcs-from-height-and-time": [
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Building a Better Jump",
+   "by": "Kyle Pittman (Minor Key Games)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "first": true,
+   "why": "Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here."
+  },
+  {
+   "kind": "article",
+   "title": "Celeste & Forgiveness",
+   "by": "Maddy Thorson",
+   "year": 2020,
+   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "why": "Celeste's jump details: variable height, halved gravity near the apex while the button is held, and other forgiveness rules around the jump."
+  },
+  {
+   "kind": "interactive",
+   "title": "Platformer Toolkit",
+   "by": "Mark Brown (Game Maker's Toolkit)",
+   "year": 2022,
+   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "why": "Playable: change jump height, duration and fall gravity while you play and see the arc."
+  },
+  {
+   "book": "gamefeel",
+   "where": "Case study: Super Mario Brothers (measured jump and gravity values)",
+   "why": "Frame measurements of a classic jump with different rising and falling gravity."
+  }
+ ],
+ "hit-stop": [
+  {
+   "first": true,
+   "kind": "video",
+   "title": "Stop for Big Moments! [Design Specifics]",
+   "by": "Masahiro Sakurai",
+   "year": 2022,
+   "url": "https://www.youtube.com/watch?v=OdVkEOzdCPw",
+   "why": "Watch how a brief pause draws attention to an impact, then compare the same timing trick on events beyond combat."
+  },
+  {
+   "kind": "video",
+   "title": "Eight Hit Stop Techniques [Design Specifics]",
+   "by": "Masahiro Sakurai",
+   "year": 2022,
+   "url": "https://www.youtube.com/watch?v=tycbMSjDDLg",
+   "why": "Compare eight ways to shape the pause around a hit. Try one change at a time on the same attack."
+  },
+  {
+   "kind": "talk",
+   "title": "Juice It or Lose It",
+   "by": "Martin Jonasson, Petri Purho",
+   "year": 2012,
+   "venue": "GDC Europe / Nordic Game",
+   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+   "why": "Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution."
+  },
+  {
+   "kind": "video",
+   "title": "Secrets of Game Feel and Juice",
+   "by": "Mark Brown (Game Maker's Toolkit)",
+   "year": 2015,
+   "url": "https://www.youtube.com/watch?v=216_5nu4aVQ",
+   "why": "Short, well-chosen examples of freeze frames and related feedback in shipped games."
+  },
+  {
+   "book": "gamefeel",
+   "where": "Polish metrics chapter (effects that sell impacts)",
+   "why": "Frames hit stop as 'polish' that changes perceived physicality without changing the simulation."
+  }
+ ]
+}

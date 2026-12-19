@@ -1,0 +1,126 @@
+{
+ "raycast-rendering": {
+  "prompt": "Form unnormalized camera-plane rays through column centers. Advance to the nearer grid crossing until the first solid cell. Sample a texture column from the fractional hit coordinate. Compare focal length divided by forward depth with focal length divided by ray length. Expose the visited cells.",
+  "symptoms": [
+   "Walls bend outward at the screen edges",
+   "Fisheye walls"
+  ],
+  "engines": {
+   "unity": "Write the DDA loop in C# into a Texture2D (SetPixels32 + Apply) or in a full-screen shader. Physics.Raycast is for gameplay queries.",
+   "unreal": "Prototype in a post-process material, or fill a UTexture2D on the CPU. LineTraceByChannel is for gameplay queries.",
+   "godot": "Fill an Image each frame and upload it with ImageTexture.update(), or write the loop in a canvas_item shader."
+  },
+  "vr": "Column raycasting cannot look up or down correctly, so it breaks in a headset. VR needs a true perspective view per eye.",
+  "avoid": "Use this first-hit column renderer for a level camera and opaque grid walls. Choose a renderer with vertical clipping for windows or stairs. Measure cost per column on the target hardware before choosing a resolution.",
+  "verify": "Face a perpendicular wall at depth d. Require a projected unit height of focalLength / d within one pixel. Switch to Euclidean distance and check for shorter outer columns. Log crossed cells as well as ray count.",
+  "terms": [
+   "Wolfenstein 3D",
+   "DDA algorithm",
+   "digital differential analyzer",
+   "ray casting engine",
+   "pseudo 3D",
+   "2.5D",
+   "Doom-style raycaster",
+   "fisheye correction",
+   "grid raycasting",
+   "column rendering",
+   "Catacomb 3D",
+   "Lode Vandevenne tutorial"
+  ]
+ },
+ "build-portals": {
+  "prompt": "Propagate the intersection of the incoming angular interval and each projected opening through a chain of convex rooms. Reject empty windows. Count candidates against unfiltered connectivity. In a general graph, revisit a room only for newly exposed portions of the window.",
+  "symptoms": [
+   "Rendering rooms hidden around corners",
+   "A linked room disappears at a door edge"
+  ],
+  "engines": {
+   "unity": "Store openings in room-local coordinates and debug the clipped window with Gizmos.",
+   "unreal": "Draw the clipped portal polygon with debug lines before filtering room submissions.",
+   "godot": "Display the clipped cone with a Node2D draw callback and compare against the full level."
+  },
+  "vr": "Union the eyes’ visibility or traverse separately. A door visible in either eye must survive.",
+  "avoid": "Skip portal graphs in open terrain or rooms whose walls can disappear without updating connectivity.",
+  "verify": "Sweep the camera past two offset doors. Compare the visible pixels to an unculled render. Test revisiting one room through a wider second window and shutting a door completely.",
+  "terms": [
+   "Build engine",
+   "Duke Nukem 3D",
+   "Ken Silverman",
+   "wall bunches",
+   "nextsector"
+  ]
+ },
+ "playstation-polygons": {
+  "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding. For crossing panels, compare far-to-near depth buckets against a per-pixel depth test and count mismatches.",
+  "symptoms": [
+   "A checkerboard bends at the triangle seam",
+   "Vertices crawl during a slow pan",
+   "Polygons pop through each other"
+  ],
+  "engines": {
+   "unity": "In a custom shader, snap projected XY to a virtual pixel grid and keep clip W for perspective interpolation.",
+   "unreal": "Prototype a separate vertex-position effect in a material. Inspect the projected triangle edges before changing UVs.",
+   "godot": "Use a spatial shader to quantize POSITION.xy after dividing by w, then multiply back by w."
+  },
+  "vr": "Keep tracked geometry stable. Confine deliberate snapping to a flat display inside the scene.",
+  "avoid": "Avoid forcing a global painter sort for a retro effect. Keep hardware depth testing unless reproducing the ordering artifact itself.",
+  "verify": "Pan over a tilted checker. Toggle rounding without changing UV interpolation, then subdivide with rounding disabled. Cross two surfaces to isolate a separate draw-order error.",
+  "terms": [
+   "PlayStation 1",
+   "PS1",
+   "PSX",
+   "GTE",
+   "affine texture mapping",
+   "vertex snapping",
+   "ordering table"
+  ]
+ },
+ "doom-renderer": {
+  "prompt": "Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.",
+  "symptoms": [
+   "A step seals the view behind it",
+   "Ceiling leaks through a doorway",
+   "Hidden walls still consume fill time"
+  ],
+  "engines": {
+   "unity": "Write columns and floor runs to a CPU pixel array and upload once per frame to a point-filtered Texture2D.",
+   "unreal": "Use a transient texture for the color buffer. Draw the BSP and exposed column intervals in a separate debug overlay.",
+   "godot": "Update one ImageTexture from an Image and draw the leaf outlines with a Node2D."
+  },
+  "vr": "Present this fixed-horizon renderer on a virtual screen. It cannot track arbitrary head pitch and roll.",
+  "avoid": "Use ordinary meshes and depth testing for arbitrary stacked spaces, overhangs and free camera rotation.",
+  "verify": "Cross every stair in both directions. Compare fully stepped and uninterrupted frames. Assert that solid ranges stay ordered and disjoint and each completed pixel is covered exactly once.",
+  "terms": [
+   "DOOM",
+   "sectors",
+   "subsectors",
+   "solidsegs",
+   "visplanes",
+   "colormaps",
+   "John Carmack"
+  ]
+ },
+ "quake-surface-cache": {
+  "prompt": "Filter candidate surfaces by a per-leaf visibility set. Cache lit patches per surface and mip level. Validate texture and lighting state including removal of a dynamic contribution. Compare per-frame rebuilds, cache hits and the output against always shading the same visible patches.",
+  "symptoms": [
+   "Static walls relight on every frame",
+   "A moving light leaves a stale patch"
+  ],
+  "engines": {
+   "unity": "Compare baked lightmaps with mixed lighting in the Profiler. Track allocations separately from shading cost.",
+   "unreal": "Inspect lightmap density and profile a moving light separately from the baked contribution.",
+   "godot": "Use LightmapGI for static illumination and measure the cost of an added moving light."
+  },
+  "vr": "Share view-independent lighting across eyes while preserving each eye’s visibility.",
+  "avoid": "Avoid a CPU surface cache for GPU materials that already combine light and albedo cheaply, or for highly view-dependent effects.",
+  "verify": "Warm a stationary view and require zero further builds while the working set fits. Move a light away and check the old patch is restored. Compare all pixels against always rebuilding.",
+  "terms": [
+   "Quake",
+   "surface caching",
+   "software rasterizer",
+   "lightmap cache",
+   "Michael Abrash",
+   "PVS"
+  ]
+ }
+}

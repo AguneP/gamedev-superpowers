@@ -1,0 +1,448 @@
+{
+ "rigid-bodies": [
+  {
+   "title": "Rigid Body Dynamics",
+   "by": "NVIDIA PhysX",
+   "why": "Inspect inertia, forces at positions and wake conditions.",
+   "kind": "doc",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Box2D documentation: Simulation",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/documentation/md_simulation.html",
+   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+  },
+  {
+   "title": "Architecture of Jolt Physics",
+   "by": "Jolt Physics",
+   "why": "Find the solver jobs, island building and sleeping rules.",
+   "kind": "doc",
+   "url": "https://jrouwe.github.io/JoltPhysics/"
+  }
+ ],
+ "friction-restitution": [
+  {
+   "kind": "talk",
+   "title": "Fast and Simple Physics using Sequential Impulses",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
+   "why": "The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.",
+   "first": true
+  },
+  {
+   "title": "Rigid Body Collision",
+   "by": "NVIDIA PhysX",
+   "why": "Compare broad phases and inspect the material rules for friction and bounce.",
+   "kind": "doc",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
+  },
+  {
+   "kind": "docs",
+   "title": "Box2D documentation: Simulation",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/documentation/md_simulation.html",
+   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+  }
+ ],
+ "integrators": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Integration Basics",
+   "by": "Glenn Fiedler (Gaffer On Games)",
+   "year": 2004,
+   "url": "https://gafferongames.com/post/integration_basics/",
+   "why": "The shortest path from F = ma to working code: explicit Euler, semi-implicit Euler and RK4 on the same spring, with the energy gain and the phase drift visible in the plots."
+  },
+  {
+   "kind": "paper",
+   "title": "Advanced Character Physics",
+   "by": "Thomas Jakobsen (IO Interactive)",
+   "year": 2001,
+   "venue": "GDC 2001",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf",
+   "why": "The Hitman paper that made Verlet integration the default for ropes, cloth and ragdolls: position-only state, velocity implied by the last position, and a stability argument that needs no mathematics."
+  },
+  {
+   "kind": "talk",
+   "title": "Numerical Methods",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf",
+   "why": "The Box2D author compares explicit, implicit and semi-implicit Euler with eigenvalue plots, shows where each goes unstable, and explains why semi-implicit Euler is the cheap, stable default."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Physically Based Modeling: Principles and Practice, Differential Equation Basics",
+   "by": "Andrew Witkin and David Baraff",
+   "year": 1997,
+   "venue": "SIGGRAPH 97 course notes",
+   "url": "https://www.cs.cmu.edu/~baraff/sigcourse/notesb.pdf",
+   "why": "The classic course notes on how a physical system becomes a differential equation, Euler's method and why the step size matters. The companion chapter on implicit methods covers what to do for very stiff systems."
+  },
+  {
+   "kind": "paper",
+   "title": "Geometric numerical integration illustrated by the Stormer-Verlet method",
+   "by": "Ernst Hairer, Christian Lubich, Gerhard Wanner",
+   "year": 2003,
+   "venue": "Acta Numerica 12",
+   "doi": "10.1017/S0962492902000144",
+   "url": "https://doi.org/10.1017/S0962492902000144",
+   "why": "The mathematics behind 'energy only wobbles': symplectic methods keep a nearby energy exactly, so errors do not accumulate. Read the introduction, skip the proofs."
+  },
+  {
+   "kind": "article",
+   "title": "Floating Point Determinism",
+   "by": "Glenn Fiedler (Gaffer On Games)",
+   "year": 2010,
+   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "why": "What decides whether a fixed step and a clean integrator give the same result on two machines: compilers, instruction sets and operation order. Read it before promising determinism."
+  },
+  {
+   "kind": "docs",
+   "title": "Box2D documentation: Simulation",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/documentation/md_simulation.html",
+   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D v3 solver.c: integrate velocities, then positions",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/solver.c",
+   "why": "A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 13 Collision and Rigid Body Dynamics",
+   "why": "Places the integrator inside a full engine: the rigid body step, why the step is fixed and what the engine does when it cannot keep up."
+  },
+  {
+   "title": "Rigid Body Dynamics",
+   "by": "NVIDIA PhysX",
+   "why": "Inspect inertia, forces at positions and wake conditions.",
+   "kind": "doc",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
+  }
+ ],
+ "physics-joints": [
+  {
+   "title": "Box2D revolute_joint.c",
+   "by": "Box2D",
+   "why": "Inspect anchor, motor and angular limit impulses separately.",
+   "kind": "source",
+   "url": "https://github.com/erincatto/box2d/blob/main/src/revolute_joint.c",
+   "first": true
+  },
+  {
+   "title": "Joints",
+   "by": "NVIDIA PhysX",
+   "why": "Compare joint frames, allowed degrees of freedom, drives and limits.",
+   "kind": "doc",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/Joints.html"
+  },
+  {
+   "kind": "talk",
+   "title": "Understanding Constraints",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+   "why": "Derives constraints from first principles, runs the solver on small examples, and measures convergence against mass ratio: the source of the rule that heavy-on-light needs far more iterations."
+  }
+ ],
+ "constraint-solvers": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Fast and Simple Physics using Sequential Impulses",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
+   "why": "The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides."
+  },
+  {
+   "kind": "talk",
+   "title": "Understanding Constraints",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+   "why": "Derives constraints from first principles, runs the solver on small examples, and measures convergence against mass ratio: the source of the rule that heavy-on-light needs far more iterations."
+  },
+  {
+   "kind": "article",
+   "title": "Solver2D",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/posts/2024/02/solver2d/",
+   "why": "Eight solvers (PGS, soft step, TGS, XPBD) run on the same scenes, with what each one gets right and wrong. The best single comparison of the options, and it explains why Box2D v3 moved to substeps."
+  },
+  {
+   "kind": "paper",
+   "title": "Position Based Dynamics",
+   "by": "Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "year": 2007,
+   "venue": "J. Visual Communication and Image Representation 18(2)",
+   "doi": "10.1016/j.jvcir.2007.01.005",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "why": "The method: predict positions, project constraints, derive velocities from the displacement. Covers distance, bending, collision and volume constraints for cloth and soft bodies."
+  },
+  {
+   "kind": "paper",
+   "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+   "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+   "year": 2016,
+   "venue": "Motion in Games 2016",
+   "doi": "10.1145/2994258.2994272",
+   "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+   "why": "Removes the dependence of PBD stiffness on step and iteration count by adding a compliance term. The update fits in a few lines and gives constraint forces as a side effect."
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Muller",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "doi": "10.1145/3309486.3340247",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "Shows that n substeps with one iteration each beat one step with n iterations at the same cost, with cloth and rigid body figures you can compare at a glance."
+  },
+  {
+   "kind": "video",
+   "title": "Ten Minute Physics (XPBD, cloth and rigid body tutorials)",
+   "by": "Matthias Muller",
+   "year": 2022,
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/index.html",
+   "why": "Short videos with runnable JavaScript for each step: tutorial 09 introduces XPBD, 14 builds a stable cloth, 22 a rigid body simulator with position-based dynamics."
+  },
+  {
+   "kind": "paper",
+   "title": "Detailed Rigid Body Simulation with Extended Position Based Dynamics",
+   "by": "Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim",
+   "year": 2020,
+   "venue": "SCA 2020",
+   "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf",
+   "why": "Everything needed for a full rigid body solver on substeps: contacts, joints, friction and soft-body interaction, with the pseudocode."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D v3 solver.c: warm start, solve, relax, restitution",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/solver.c",
+   "why": "A shipping substep solver: the stage order inside each substep and how contact and joint constraints are walked color by color."
+  },
+  {
+   "book": "gea3",
+   "where": "Ch. 13 Collision and Rigid Body Dynamics",
+   "why": "Where constraints and the solver sit in the whole engine, from contact points to joints."
+  },
+  {
+   "title": "Position Based Dynamics",
+   "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "year": 2006,
+   "venue": "VRIPHYS 2006"
+  }
+ ],
+ "simulation-islands": [
+  {
+   "title": "Simulation Islands",
+   "by": "Erin Catto",
+   "why": "See why static ground must not join independent piles and how islands split.",
+   "kind": "doc",
+   "url": "https://box2d.org/posts/2023/10/simulation-islands/",
+   "first": true
+  },
+  {
+   "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+   "by": "Jorrit Rouwe",
+   "why": "Examine the job structure of a shipped multithreaded physics engine.",
+   "kind": "talk",
+   "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
+   "year": 2022
+  },
+  {
+   "title": "Architecture of Jolt Physics",
+   "by": "Jolt Physics",
+   "why": "Find the solver jobs, island building and sleeping rules.",
+   "kind": "doc",
+   "url": "https://jrouwe.github.io/JoltPhysics/"
+  },
+  {
+   "title": "Rigid Body Dynamics",
+   "by": "NVIDIA PhysX",
+   "why": "Inspect inertia, forces at positions and wake conditions.",
+   "kind": "doc",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
+  },
+  {
+   "title": "About Havok Physics for Unity",
+   "by": "Unity",
+   "why": "Compare the Havok backend with Unity Physics before assuming the same behavior.",
+   "kind": "doc",
+   "url": "https://docs.unity3d.com/Packages/com.havok.physics@1.3/manual/index.html"
+  }
+ ],
+ "stacking-stability": [
+  {
+   "kind": "talk",
+   "title": "Fast and Simple Physics using Sequential Impulses",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
+   "why": "The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.",
+   "first": true
+  },
+  {
+   "title": "Contact Manifolds",
+   "by": "Erin Catto",
+   "why": "Follow persistent contact features from collision detection into the solver.",
+   "kind": "talk",
+   "url": "https://box2d.org/files/ErinCatto_ContactManifolds_GDC2007.pdf",
+   "year": 2007
+  },
+  {
+   "kind": "article",
+   "title": "Solver2D",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/posts/2024/02/solver2d/",
+   "why": "Eight solvers (PGS, soft step, TGS, XPBD) run on the same scenes, with what each one gets right and wrong. The best single comparison of the options, and it explains why Box2D v3 moved to substeps."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D v3 solver.c: integrate velocities, then positions",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/solver.c",
+   "why": "A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity."
+  }
+ ],
+ "position-based-dynamics": [
+  {
+   "title": "Position Based Dynamics",
+   "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "year": 2006,
+   "venue": "VRIPHYS 2006",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+   "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+   "year": 2016,
+   "venue": "Motion in Games 2016",
+   "doi": "10.1145/2994258.2994272",
+   "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+   "why": "Inspect how compliance and the accumulated multiplier set the response of an isolated constraint."
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Muller",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "doi": "10.1145/3309486.3340247",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "Shows that n substeps with one iteration each beat one step with n iterations at the same cost, with cloth and rigid body figures you can compare at a glance."
+  },
+  {
+   "title": "A Survey on Position Based Dynamics, 2017",
+   "by": "Jan Bender, Matthias Müller, Miles Macklin",
+   "why": "Compare bending, stretching, volume and compliance formulations.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf",
+   "year": 2017
+  }
+ ],
+ "cloth-simulation": [
+  {
+   "title": "Cloth Simulation",
+   "by": "Matthias Müller",
+   "why": "Read the actual cloth topology, substep and constraint loops in the browser demo.",
+   "kind": "source",
+   "url": "https://raw.githubusercontent.com/matthias-research/pages/master/tenMinutePhysics/14-cloth.html",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Ten Minute Physics 14: The secret of cloth simulation (notes and demo)",
+   "by": "Matthias Muller",
+   "year": 2022,
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf",
+   "why": "Compare a distance across a fold with an angle between triangles. The distance changes very little near flat."
+  },
+  {
+   "title": "Position Based Dynamics",
+   "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "year": 2006,
+   "venue": "VRIPHYS 2006"
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Muller",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "doi": "10.1145/3309486.3340247",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "Compare cloth stretch and frame cost when the same number of XPBD iterations is split across smaller steps."
+  }
+ ],
+ "soft-bodies": [
+  {
+   "title": "Unbreakable Soft Body Simulation with XPBD",
+   "by": "Matthias Müller",
+   "why": "Follow a tetrahedron’s volume constraint and the relation between simulation and display meshes.",
+   "kind": "doc",
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/10-softBodies.pdf",
+   "first": true
+  },
+  {
+   "title": "Jolt SoftBodyMotionProperties.cpp",
+   "by": "Jolt Physics",
+   "why": "Inspect the order of soft-body integration, constraints and collisions.",
+   "kind": "source",
+   "url": "https://raw.githubusercontent.com/jrouwe/JoltPhysics/master/Jolt/Physics/SoftBody/SoftBodyMotionProperties.cpp"
+  },
+  {
+   "title": "Position Based Dynamics",
+   "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "year": 2006,
+   "venue": "VRIPHYS 2006"
+  },
+  {
+   "title": "A Survey on Position Based Dynamics, 2017",
+   "by": "Jan Bender, Matthias Müller, Miles Macklin",
+   "why": "Compare bending, stretching, volume and compliance formulations.",
+   "kind": "paper",
+   "url": "https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf",
+   "year": 2017
+  }
+ ]
+}

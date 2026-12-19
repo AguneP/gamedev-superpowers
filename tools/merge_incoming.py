@@ -77,21 +77,34 @@ def save_skills(path, skills):
     path.write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
 
 
-def all_concepts():
-    out = list(load(D / "concepts.json"))
-    for path in sorted(D.glob("concepts-*.json")):
-        out.extend(load(path))
+def all_humans():
+    out = []
+    for ch_dir in sorted((D / "chapters").iterdir()):
+        if ch_dir.is_dir() and (ch_dir / "human.json").exists():
+            out.extend(load(ch_dir / "human.json"))
     return out
 
 
 def merge_families(name, staged):
-    families = load(D / "families.json")
+    by_slug_path = {}
+    for ch_dir in sorted((D / "chapters").iterdir()):
+        hp = ch_dir / "human.json"
+        if not hp.exists():
+            continue
+        items = load(hp)
+        for item in items:
+            by_slug_path[item["slug"]] = (hp, items)
+
+    touched = {}
     for slug, change in staged["families"].items():
-        family = families.get(slug)
+        assert slug in by_slug_path, f"{slug}: unknown lesson"
+        hp, items = by_slug_path[slug]
+        target = next(it for it in items if it["slug"] == slug)
+        family = target.get("family")
         if family is None:
             assert change.get("intro") and change.get("rows"), f"{slug}: a new family needs intro and rows"
-            families[slug] = {"intro": change["intro"], "rows": []}
-            family = families[slug]
+            family = {"intro": change["intro"], "rows": []}
+            target["family"] = family
         elif change.get("intro"):
             family["intro"] = change["intro"]
         for row in change["rows"]:
@@ -103,7 +116,9 @@ def merge_families(name, staged):
             names = [r["name"] for r in family["rows"]]
             position = names.index(after) + 1 if after in names else len(names)
             family["rows"].insert(position, row)
-    save(D / "families.json", families, newline=False)
+        touched[hp] = items
+    for hp, items in touched.items():
+        save(hp, items)
     print(f"{name}: rows added to {len(staged['families'])} families")
 
 
@@ -116,48 +131,60 @@ def merge(name):
     curriculum = load(D / "chapters.json")
     current = next((item["chapters"][chapter] for item in curriculum if chapter in item["chapters"]), None)
     assert current or chapter in CHAPTERS, f"{name}: unknown chapter {chapter}"
-    title = CHAPTERS[chapter][2] if chapter in CHAPTERS else current["title"]
     lessons = staged["lessons"]
     slugs = [lesson["slug"] for lesson in lessons]
 
-    concepts_path = D / f"concepts-{name}.json"
-    existing = {c["slug"]: c for c in load(concepts_path, [])}
-    others = {c["slug"] for c in all_concepts()} - set(existing)
+    ch_dir = D / "chapters" / chapter
+    ch_dir.mkdir(parents=True, exist_ok=True)
+    human_list = load(ch_dir / "human.json", [])
+    existing = {c["slug"]: c for c in human_list}
+    others = {c["slug"] for c in all_humans()} - set(existing)
     clash = others & set(slugs)
     assert not clash, f"{name}: slugs already used elsewhere: {clash}"
-    top = max(int(c["num"]) for c in all_concepts() if str(c.get("num", "")).isdigit())
+    top = max((int(c["num"]) for c in all_humans() if str(c.get("num", "")).isdigit()), default=0)
 
-    concepts, refs = [], load(D / "refs" / f"{name}.json", {})
-    questions, families = load(D / "questions.json"), load(D / "families.json")
-    terms = load(D / "terms.json", {})
+    agent_map = load(ch_dir / "agent.json", {})
+    refs_map = load(ch_dir / "refs.json", {})
+    q_map = load(ch_dir / "questions.json", {})
+
     for lesson in lessons:
         for key in CONCEPT_KEYS:
             assert lesson.get(key), f"{lesson.get('slug')}: missing {key}"
         for key in REF_KEYS:
             assert lesson["refs"].get(key), f"{lesson['slug']}: refs missing {key}"
         old = existing.get(lesson["slug"])
-        if old:
-            num = old["num"]
-        else:
-            top += 1
-            num = str(top)
-        concept = {key: lesson[key] for key in CONCEPT_KEYS}
-        concept.update(category_id=chapter, category=title, num=num)
-        concepts.append(concept)
-        refs[lesson["slug"]] = {key: lesson["refs"][key] for key in REF_KEYS}
+        num = old["num"] if old else str(top := top + 1)
+        human_rec = {
+            "slug": lesson["slug"],
+            "num": num,
+            "name": lesson["name"],
+            **({"level": lesson["level"]} if lesson.get("level") else {}),
+            "tagline": lesson["tagline"],
+            "text": lesson["text"],
+            "sections": lesson["sections"],
+            **({"related": lesson["related"]} if lesson.get("related") else {}),
+            **({"brain": lesson["brain"]} if lesson.get("brain") else {}),
+            **({"family": lesson["family"]} if lesson.get("family") else {}),
+        }
+        existing[lesson["slug"]] = human_rec
+        agent_map[lesson["slug"]] = {
+            "prompt": lesson["prompt"],
+            "symptoms": lesson["refs"]["symptoms"],
+            "engines": lesson["refs"]["engines"],
+            "vr": lesson["refs"]["vr"],
+            **({"avoid": lesson["refs"]["avoid"]} if lesson["refs"].get("avoid") else {}),
+            **({"verify": lesson["refs"]["verify"]} if lesson["refs"].get("verify") else {}),
+            **({"terms": lesson["terms"]} if lesson.get("terms") else {}),
+        }
+        refs_map[lesson["slug"]] = lesson["refs"]["refs"]
         quiz = lesson["question"]
         assert len(quiz["answers"]) == len(set(quiz["answers"])) == 3, f"{lesson['slug']}: the question needs exactly 3 different answers"
-        questions[lesson["slug"]] = quiz
-        if lesson.get("family"):
-            families[lesson["slug"]] = lesson["family"]
-        if lesson.get("terms"):
-            terms[lesson["slug"]] = lesson["terms"]
-    save(concepts_path, concepts)
-    save(D / "refs" / f"{name}.json", refs)
-    save(D / "questions.json", questions)
-    save(D / "families.json", families, newline=False)
-    if terms:
-        save(D / "terms.json", dict(sorted(terms.items())))
+        q_map[lesson["slug"]] = quiz
+
+    save(ch_dir / "human.json", list(existing.values()))
+    save(ch_dir / "agent.json", agent_map)
+    save(ch_dir / "refs.json", refs_map)
+    save(ch_dir / "questions.json", q_map)
 
     if current:
         current["lessons"] += [slug for slug in slugs if slug not in current["lessons"]]

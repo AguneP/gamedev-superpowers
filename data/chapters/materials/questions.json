@@ -1,0 +1,189 @@
+{
+ "surface-finish": {
+  "question": "A polished prop has the right pigment but its white reflection is too broad. Which control should you test first?",
+  "answers": [
+   "Decrease roughness while keeping the pigment fixed",
+   "Increase metalness while keeping roughness fixed",
+   "Darken the base color while keeping the lamp fixed"
+  ],
+  "why": "Roughness controls the spread of reflected directions. Changing material class also changes which colors reflect."
+ },
+ "decals": {
+  "question": "Bullet holes on a thin door appear on its back and the jamb. What can keep the mark on the struck face?",
+  "answers": [
+   "Use a shallow box and reject normals facing away from the hit",
+   "Reduce the decal texture size and soften its alpha border",
+   "Move the projector farther back and extend its depth range"
+  ],
+  "why": "Projection reaches every receiver in the volume. Depth limits reach and a normal test excludes the jamb and reverse face.",
+  "practice": [
+   {
+    "question": "A bullet-hole box decal placed near a doorway corner smears into long ugly streaks along the perpendicular wall face inside the box. What shader check prevents stretching?",
+    "answers": [
+     "Compare G-buffer normal against the decal projection axis and fade grazing angles",
+     "Shrink decal box depth to 1 mm so the projector never clips neighboring corner walls",
+     "Disable mipmaps on decal textures so stretched grazing UVs sample sharper texels"
+    ],
+    "why": "Box projection projects straight along one local axis, so faces nearly parallel to that axis smear texels sideways. Checking dot(surfaceNormal, decalForward) cleanly clips perpendicular surfaces."
+   }
+  ]
+ },
+ "weathering-masks": {
+  "question": "Snow piles up on upward-facing steps indoors. Which extra input distinguishes them from identical steps outside?",
+  "answers": [
+   "Visibility toward the sky from the receiving surface",
+   "A steeper cutoff on the upward surface direction",
+   "A finer curvature bake along the edges of each step"
+  ],
+  "why": "Both staircases have the same shape. A roof changes exposure, which a local normal cannot measure.",
+  "practice": [
+   {
+    "question": "Your procedural snow shader uses dot(worldNormal, up) > 0.7 to place snow on rooftops, yet snow also paints across the floors inside covered rooms and caves. What mask is missing?",
+    "answers": [
+     "A sky-visibility or top-down height/shadow mask to block snow under overhead roofs",
+     "A stricter normal cutoff like 0.95 so angled interior surfaces exclude snow naturally",
+     "A baked curvature mask so snow gathers only along exposed convex rooftop edges"
+    ],
+    "why": "World-up normals alone cannot distinguish an outdoor rooftop from an indoor floor. Combining the slope test with sky visibility (top-down depth map or baked sky AO) keeps snow outdoors."
+   }
+  ]
+ },
+ "triplanar-mapping": {
+  "question": "A triplanar boulder rolls and the moss stays fixed in the valley. Which pair of inputs makes the moss travel with it?",
+  "answers": [
+   "Object position and an object-space surface normal",
+   "World position and an object-space surface normal",
+   "View position and a view-space surface normal"
+  ],
+  "why": "The coordinates anchor the samples and the normal selects the projections. Both need a frame attached to the rock.",
+  "practice": [
+   {
+    "question": "Why should triplanar mapping be reserved for steep cliffs and UV-less voxels rather than enabled on every material in a scene?",
+    "answers": [
+     "Each projected map costs 3 texture fetches (9 for albedo, normal, and ORM), multiplying bandwidth cost",
+     "Triplanar shaders disable hardware mipmapping because world positions have no screen derivatives",
+     "Triplanar blending breaks deferred G-buffer packing by requiring extra world-space tangent targets"
+    ],
+    "why": "Sampling along X, Y, and Z triples texture fetches per surface channel. Reserve full triplanar for vertical stretches or optimize by skipping projections whose blend weight is zero."
+   }
+  ]
+ },
+ "height-blending": {
+  "question": "At a three-way terrain seam every layer occasionally gets zero weight and the result flashes black. How do you make the blend well-defined?",
+  "answers": [
+   "Keep the winning layer and normalize with a zero-sum fallback",
+   "Sharpen all three cutoffs until the transition becomes thinner",
+   "Divide each raw height by the sum of the painted coverages"
+  ],
+  "why": "Thresholding can discard every contribution. Preserve a valid winner or a defined base before dividing.",
+  "practice": [
+   {
+    "question": "In a height-blended terrain shader, reducing the height contrast parameter from 0.2 toward 0.001 makes the transition look better up close—what visual artifact appears at distance?",
+    "answers": [
+     "Hard binary transitions alias and shimmer because mipmapped height averages still switch abruptly",
+     "The two layers blend 50/50 uniformly across the entire terrain regardless of painted weights",
+     "Lower contrast doubles texture fetches by forcing all four splat layers to sample twice"
+    ],
+    "why": "Too small a blend window turns height blending into a hard step function that aliases across pixels. Keep a modest blend margin (or widen slightly with distance) for crisp yet stable borders."
+   }
+  ]
+ },
+ "anti-tiling": {
+  "question": "A randomized ground texture develops blurry lines exactly at cell borders. Which gradients should drive mip selection?",
+  "answers": [
+   "Derivatives of continuous UVs taken before adding cell offsets",
+   "Derivatives of the final UVs including each random jump",
+   "A fixed highest-resolution mip for every distance and cell"
+  ],
+  "why": "A discontinuous offset looks like a huge pixel footprint to implicit derivatives. Carry the original gradients through each local transform.",
+  "practice": [
+   {
+    "question": "You add procedural UV jitter inside sampleNoTile(tex, uv) using floor(uv), and ugly 1-pixel shimmering seams appear along every tile boundary. Why?",
+    "answers": [
+     "Discontinuous UV jumps spike ddx/ddy derivatives, picking the coarsest 1x1 mip at seams",
+     "Integer discontinuities from floor(uv) wrap bilinear filter taps across opposite borders",
+     "Adding random cell offsets disables hardware anisotropic filtering along tile boundaries"
+    ],
+    "why": "GPUs choose mip levels from 2x2 quad UV derivatives. A sudden UV jump across a tile border tricks the GPU into selecting a tiny mip; pass continuous ddx(uv)/ddy(uv) via tex2Dgrad / textureGrad."
+   }
+  ]
+ },
+ "subsurface-scattering": {
+  "question": "After adding a skin diffusion pass, eyebrow hairs bleed into cheeks and sharp glints disappear. What should the pass filter?",
+  "answers": [
+   "Diffuse skin light within matching depth and mask bounds",
+   "Final lit face color inside the character's screen bounds",
+   "Specular highlights across pixels sharing similar normals"
+  ],
+  "why": "Short surface reflections should stay sharp. A skin mask and depth rejection keep unrelated pixels out of the diffusion kernel.",
+  "practice": [
+   {
+    "question": "With screen-space SSS enabled, a character's brightly sunlit ear bleeds an unnatural glowing pink halo onto a dark stone wall standing 4 meters behind their head. What guard stops cross-object bleed?",
+    "answers": [
+     "Reject or downweight blur taps across large scene-depth discontinuities and mismatched material stencil IDs",
+     "Shrink the diffusion blur kernel radius globally to 1 pixel so light never travels past any silhouette edge",
+     "Render all stone walls after transparent particles so walls paint over the character's ear halos"
+    ],
+    "why": "A naive 2D screen-space blur doesn't know two adjacent pixels sit 4 meters apart in 3D space. Bilateral depth weighting and skin-profile stencil masks confine subsurface diffusion strictly to continuous skin surfaces."
+   }
+  ]
+ },
+ "microfacet-brdf": {
+  "question": "A lossless rough conductor dims in a white furnace even with Fresnel forced to one. Smooth samples pass. Which experiment isolates the loss?",
+  "answers": [
+   "Integrate the single-scatter lobe and test energy compensation",
+   "Increase base color until the roughest sample matches white",
+   "Clamp the GGX peak and reduce the number of integration samples"
+  ],
+  "why": "At unit reflectance, blocked paths can bounce again. Measure integrated return over view angles before and after compensation.",
+  "practice": [
+   {
+    "question": "Glossy normal-mapped cobblestones sparkle with distracting bright white fireflies whenever the camera pans back to mid-distance. What shader fix calms sub-pixel specular aliasing without blurring textures?",
+    "answers": [
+     "Use specular anti-aliasing (Toksvig or ddx/ddy variance) to widen roughness per mip",
+     "Disable mipmapping on the cobblestone normal map so bump normals stay sharp at distance",
+     "Clamp HDR specular output to 1.0 before tone mapping so hot grazing pixels cannot sparkle"
+    ],
+    "why": "When many sharp normal orientations fall inside one pixel footprint, sampling a single averaged normal under-represents true micro-variation and strobes wildly. Folding screen-space normal variance into roughness converts sub-pixel sparkle into smooth broad sheen."
+   }
+  ]
+ },
+ "material-lobes": {
+  "question": "At grazing angles the varnished sphere returns more light than its white surroundings. Which layer test is most revealing?",
+  "answers": [
+   "Attenuate the base for entry and exit through the coat",
+   "Sharpen the coat while keeping the full base underneath",
+   "Tint the full reflection by the grayscale roughness map"
+  ],
+  "why": "Grazing Fresnel reflection leaves less light for the lower layer. Narrowing a normalized highlight changes its distribution without paying that energy cost.",
+  "practice": [
+   {
+    "question": "A brushed stainless-steel counter shows a round circular specular dot instead of the crisp elongated streak perpendicular to the brush grain. What BRDF upgrade produces directional brushed highlights?",
+    "answers": [
+     "An anisotropic GGX lobe with separate tangent/bitangent roughnesses (ax, ay) via a brush map",
+     "Raising isotropic roughness to 0.8 while stretching the albedo texture's horizontal UVs 4x",
+     "Layering a thin-film iridescence lobe with a 400 nm thickness map aligned to the brush grain"
+    ],
+    "why": "Isotropic NDFs assume symmetric microfacets and always yield circular highlights. Anisotropic GGX stretches the normal distribution along one tangent axis, producing realistic elongated reflections on brushed metal, hair, and satin."
+   }
+  ]
+ },
+ "eye-shading": {
+  "question": "An eye close-up has a sharp white dot that rotates with the iris even as the lamp moves. Which change restores a useful gaze cue?",
+  "answers": [
+   "Compute the glint from the outer normal and light direction",
+   "Put the glint in a higher-resolution iris color texture",
+   "Increase the iris depth while retaining the painted white dot"
+  ],
+  "why": "The glint is a reflection at the outer interface. The iris is seen through that interface and has its own motion."
+ },
+ "hair-shading": {
+  "question": "One mirrored lock has the secondary highlight on the opposite side even with identical pigment. Where should you look?",
+  "answers": [
+   "Compare root-to-tip tangent signs across mirrored cards",
+   "Increase the absorption coefficient on the mirrored lock",
+   "Match the mip bias of both pigment textures at a distance"
+  ],
+  "why": "The longitudinal shifts are signed relative to the fiber. Absorption affects their brightness, not which way the fiber runs."
+ }
+}

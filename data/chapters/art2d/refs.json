@@ -1,0 +1,182 @@
+{
+ "sprite-sheet-animation": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "What is a sprite sheet?",
+   "by": "CodeAndWeb",
+   "year": 2024,
+   "url": "https://www.codeandweb.com/what-is-a-sprite-sheet",
+   "why": "Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls."
+  },
+  {
+   "kind": "book",
+   "title": "The Animator's Survival Kit",
+   "by": "Richard Williams",
+   "year": 2001,
+   "venue": "Faber & Faber, ISBN 9780571202287",
+   "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+   "why": "Timing on ones and twos (24 vs 12 drawings per second): why 8–12 fps sprite animation still reads as smooth."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Manual — Sprite Editor: slicing",
+   "by": "Unity",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html",
+   "why": "Grid and automatic slicing with pivot settings."
+  },
+  {
+   "book": "animatorskit",
+   "where": "Walks, Runs & Frame Timing",
+   "why": "Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight."
+  }
+ ],
+ "parallax-layers": [
+  {
+   "kind": "docs",
+   "title": "2D parallax",
+   "by": "Godot contributors",
+   "year": "",
+   "venue": "Godot manual",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+   "where": "Scroll scale and repeat size",
+   "why": "Connect relative motion with seamless repetition.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Motion Parallax as an Independent Cue for Depth Perception",
+   "by": "Brian Rogers, Maureen Graham",
+   "year": 1979,
+   "venue": "Perception 8(2)",
+   "doi": "10.1068/p080125",
+   "where": "Experiments 1 & 2",
+   "why": "Classic vision study proving relative layer velocity alone generates a strong perception of 3D depth."
+  },
+  {
+   "book": "colorandlight",
+   "where": "Atmospheric Perspective",
+   "why": "Shows how combining slower motion with reduced contrast and cooler haze separates far parallax planes."
+  },
+  {
+   "kind": "docs",
+   "title": "Parallax2D",
+   "by": "Godot Engine",
+   "year": "stable",
+   "why": "Scroll scale, repeat size and how parallax layers follow the camera.",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_parallax2d.html"
+  }
+ ],
+ "pixel-scaling": [
+  {
+   "kind": "docs",
+   "title": "Multiple resolutions",
+   "by": "Godot contributors",
+   "year": "",
+   "venue": "Godot manual",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html",
+   "where": "Integer scaling",
+   "why": "See examples of uneven pixel sizes and integer scaling.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "2D Pixel Perfect",
+   "by": "Unity Technologies",
+   "year": "",
+   "venue": "Unity manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest",
+   "where": "Overview & Assets Pixels Per Unit",
+   "why": "Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer."
+  },
+  {
+   "book": "rtr4",
+   "where": "Chapter 6, Magnification & Point Sampling",
+   "why": "Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints."
+  },
+  {
+   "kind": "article",
+   "title": "Choosing the resolution of your 2D art assets",
+   "by": "Unity",
+   "year": "blog",
+   "why": "Reference resolutions, pixels per unit and scaling for 2D games.",
+   "url": "https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets"
+  }
+ ],
+ "palette-ramps": [
+  {
+   "kind": "article",
+   "title": "Pixelblog 1: Color Palettes",
+   "by": "Raymond Schlitter (Slynyrd)",
+   "year": "2018",
+   "why": "Building palettes from crossing hue-shifted ramps, with worked examples.",
+   "url": "https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "8 Bit & '8 Bitish' Graphics-Outside the Box",
+   "by": "Mark Ferrari",
+   "year": "GDC 2016",
+   "why": "How a professional pixel artist plans palettes and ramps for limited hardware.",
+   "url": "https://www.youtube.com/watch?v=aMcJ1Jvtef0"
+  },
+  {
+   "kind": "docs",
+   "title": "Palette List",
+   "by": "Lospec",
+   "year": "ongoing",
+   "why": "Hundreds of published game palettes to study how ramps are shared.",
+   "url": "https://lospec.com/palette-list"
+  },
+  {
+   "kind": "docs",
+   "title": "Pixel Art Tutorials",
+   "by": "Lospec",
+   "year": "ongoing",
+   "why": "Index of ramp, shading and palette tutorials by working pixel artists.",
+   "url": "https://lospec.com/pixel-art-tutorials"
+  },
+  {
+   "book": "colorandlight",
+   "where": "Warm light, cool shadow",
+   "why": "Why light and shadow shift in hue in the real world."
+  }
+ ],
+ "subpixel-animation": [
+  {
+   "kind": "docs",
+   "title": "2D Pixel Perfect",
+   "by": "Unity",
+   "year": "package",
+   "why": "Why positions must snap to the art grid, and how the camera does it.",
+   "url": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Pixelblog catalogue",
+   "by": "Raymond Schlitter (Slynyrd)",
+   "year": "ongoing",
+   "why": "Tutorials on pixel-art animation, including anti-aliasing and small-scale motion.",
+   "url": "https://www.slynyrd.com/pixelblog-catalogue"
+  },
+  {
+   "kind": "docs",
+   "title": "Pixel Art Tutorials",
+   "by": "Lospec",
+   "year": "ongoing",
+   "why": "Collected tutorials on anti-aliasing and sub-pixel animation.",
+   "url": "https://lospec.com/pixel-art-tutorials"
+  },
+  {
+   "kind": "docs",
+   "title": "Multiple resolutions",
+   "by": "Godot Engine",
+   "year": "stable",
+   "why": "Pixel snapping and native-resolution viewports for pixel art.",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "audio-attenuation": {
+  "prompt": "Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility.",
+  "symptoms": [
+   "far sounds are too loud then cut off suddenly",
+   "cannot tell how far away an enemy is by sound",
+   "sounds behind walls sound like they are in the room",
+   "too many sounds play at once and the mix turns to mush"
+  ],
+  "engines": {
+   "unity": "AudioSource: Volume Rolloff = Logarithmic, Min/Max Distance, Spatial Blend = 1; AudioLowPassFilter driven by distance or occlusion; Steam Audio / Meta XR Audio for HRTF.",
+   "unreal": "Sound Attenuation assets (Natural Sound falloff, Attenuation Shape, Focus, Low Pass by distance, Occlusion); MetaSounds for custom curves.",
+   "godot": "AudioStreamPlayer3D: attenuation_model = Inverse Distance, unit_size, max_distance, attenuation_filter_cutoff_hz (distance low-pass)."
+  },
+  "vr": "Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put the listener on the head, and make close sounds near-field so a whisper at the ear sounds close.",
+  "avoid": "Keep UI, music, narration and the player's own voice 2D; do not give them distance curves. Do not build custom curves and raycast occlusion for a small 2D game, where a pan and a distance volume are enough, or when the engine default already sounds right. Occlusion raycasts cost per sound: do them only for audible sounds and at 5 to 10 Hz, not every frame for every voice.",
+  "verify": "Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change.",
+  "terms": [
+   "distance falloff",
+   "rolloff",
+   "inverse distance",
+   "3D audio",
+   "spatial audio",
+   "spatial blend",
+   "Sound Attenuation",
+   "min max distance",
+   "HRTF",
+   "AudioStreamPlayer3D",
+   "inverse square law",
+   "6 dB per doubling"
+  ]
+ },
+ "sound-variation": {
+  "prompt": "For every frequently repeated sound (footsteps, impacts, gunshots, UI ticks), author 4–10 variations and play them from a random container with no immediate repeats (shuffle or avoid the last 1–2). Add per-play pitch spread of ±1–2 semitones and volume spread of ±1–2 dB. Select footstep sets by surface from a physics material or terrain layer under the foot, triggered by animation events, not timers. Layer heel and toe (or body and detail) and randomize each independently.",
+  "symptoms": [
+   "footsteps sound like a loop",
+   "gunfire sounds robotic",
+   "same sound on every floor",
+   "footsteps out of sync with feet"
+  ],
+  "engines": {
+   "unity": "Use an AudioRandomContainer (Unity 6+) with Avoid Repeating Last and pitch and volume randomization, or a small script with an array of clips; raycast down from foot bones on animation events to read a PhysicsMaterial or terrain layer.",
+   "unreal": "Use a MetaSound with a Random node (with no-repeat settings) or a Sound Cue Random node plus Modulator; drive surface selection from Physical Materials via the footstep anim notify.",
+   "godot": "Use AudioStreamRandomizer with playback mode Random (avoid repeats), random pitch and random volume offset; read the surface from a RayCast3D hit's collider metadata or physics material."
+  },
+  "vr": "Your own footsteps in VR are usually silent, because the player's real feet make the sound; use surface sets for other characters and for movement you drive with the stick.",
+  "avoid": "Do not randomize sounds that carry precise information (a weapon's reload click players time by ear, a rhythm cue) beyond a small volume change. Do not spread pitch on dialogue.",
+  "verify": "Log every played clip for one minute of walking and count back-to-back repeats; it should be zero. Measure the pitch distribution in the log and confirm it stays inside the configured range. Walk across each surface boundary and confirm the set changes within one step.",
+  "terms": [
+   "random container",
+   "footstep system",
+   "pitch randomization",
+   "sound variation",
+   "surface types",
+   "physical material"
+  ]
+ },
+ "audio-ducking": {
+  "prompt": "Route every sound into buses by role (dialogue, player feedback, weapons, music, ambience, UI). Duck music and ambience when dialogue plays: 6–12 dB, attack 20–80 ms, release 300–800 ms, triggered by the dialogue bus level (sidechain) rather than by per-line scripts. Define a priority order and give each bus a target loudness. Mix at the target loudness of the platform and check on headphones, TV speakers and a phone.",
+  "symptoms": [
+   "dialogue is hard to hear",
+   "music drowns out voices",
+   "mix sounds muddy in combat",
+   "music pumps between words"
+  ],
+  "engines": {
+   "unity": "Create Audio Mixer groups per role and add a Duck Volume effect to the music group with Send from the dialogue group; tune threshold, attenuation, attack and release.",
+   "unreal": "Route through Submixes or Sound Classes; use Sound Class Mixes for priority ducks or a submix effect with sidechain (Dynamics Processor with key from the dialogue submix).",
+   "godot": "Create buses per role and put an AudioEffectCompressor on the music bus with its sidechain set to the dialogue bus."
+  },
+  "vr": "Dialogue is spatialized in VR, so it competes with music from the same direction less, but keep ducking for narration and UI voice, which are not spatialized.",
+  "avoid": "Do not duck music in rhythm or music games, or under sounds that are part of the score. Do not duck the player's own feedback sounds (hits, low health) under dialogue during combat.",
+  "verify": "Record the mix during a dialogue line with music and combat and measure the dialogue bus against the rest with a loudness meter (short-term LUFS); dialogue should lead by the target margin (for example 6–10 dB). Listen on TV speakers and a phone. Plot the music bus gain over a line and check there is no pumping between words.",
+  "terms": [
+   "ducking",
+   "sidechain",
+   "audio mixer",
+   "bus",
+   "submix",
+   "snapshot",
+   "dialogue intelligibility"
+  ]
+ },
+ "sound-occlusion": {
+  "prompt": "For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff (for example 20 kHz open to about 1 kHz fully occluded). Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.",
+  "symptoms": [
+   "you hear enemies clearly through solid walls",
+   "a sound behind a pillar is as loud as one in plain view",
+   "audio jumps abruptly when walking around a corner",
+   "sounds in another room seem to come through the wall instead of the doorway",
+   "dozens of raycasts per sound every frame show up in the profiler"
+  ],
+  "engines": {
+   "unity": "No built-in occlusion: Physics.Raycast/Linecast toward the listener driving AudioLowPassFilter.cutoffFrequency and volume, or the Steam Audio / FMOD / Wwise integrations.",
+   "unreal": "Sound Attenuation > Occlusion (Enable Occlusion, Occlusion Trace Channel, Low Pass Filter Frequency, Volume Attenuation, Interpolation Time); Audio Gameplay Volumes; Wwise Spatial Audio or Steam Audio plugins.",
+   "godot": "AudioStreamPlayer3D attenuation_filter_cutoff_hz / attenuation_filter_db driven by RayCast3D or PhysicsDirectSpaceState3D.intersect_ray; Area3D reverb_bus for rooms."
+  },
+  "vr": "Head tracking makes players lean around corners and expect sound to follow, so smooth occlusion changes over 50–100 ms and use propagation through doorways rather than through walls. Spatializers (HRTF on Quest, PSVR2 3D audio, Steam Audio on PC) work best fed with direction and occlusion values that come from propagation.",
+  "avoid": "Don't add ray-based occlusion to 2D games, to non-diegetic sound (music, UI), or to open outdoor levels with few walls: distance attenuation is enough. In a small game with a few rooms, authored reverb zones and trigger volumes that apply a low-pass can be simpler than raycasts per voice. Only cast for voices that are audible and close enough to matter. If the project already uses Wwise or FMOD with a spatial audio package, use its occlusion rather than writing your own.",
+  "verify": "Place a source behind a wall, walk the listener from open sight to behind the wall, and log the occlusion value over time. It should change smoothly over about 100 to 200 ms with no flicker as a ray grazes a corner. Record the output and check that at full occlusion the energy above about 1 kHz drops and the level falls by the amount you set (for example 10 to 20 dB). With 100 voices, check in the profiler that ray casts per frame stay low because each voice casts a few times a second. Test a pillar: the direct sound should be muffled while the reverb stays.",
+  "terms": [
+   "obstruction",
+   "audio occlusion",
+   "muffled sound behind walls",
+   "low pass filter walls",
+   "sound through walls",
+   "Steam Audio",
+   "Wwise Spatial Audio",
+   "reverb zones",
+   "Audio Gameplay Volumes",
+   "sound propagation",
+   "AudioLowPassFilter",
+   "audio raycast"
+  ]
+ },
+ "voice-limiting": {
+  "prompt": "Give every event a priority, a max instance count with a steal mode (oldest, quietest or furthest), and a minimum audible distance; cap total real voices per platform (e.g. 32 to 64), let the middleware virtualise inaudible voices instead of stopping them, and keep dialogue and player feedback in a protected high-priority bus. Duck music and ambience under dialogue with a side-chain. Profile voice counts in the worst battle, not in a quiet test scene.",
+  "symptoms": [
+   "sounds randomly drop out in big fights",
+   "an important line of dialogue gets cut by footsteps",
+   "a wall of identical gunshot or impact sounds clips the mix",
+   "audio crackles or distorts when many enemies die or explode at once",
+   "audio CPU spikes when many emitters are in range",
+   "looping sounds restart from the beginning when you return to them"
+  ],
+  "engines": {
+   "unity": "AudioSource.priority (0 = highest, 256 = lowest); Project Settings > Audio: Max Virtual Voices / Max Real Voices; AudioMixer Duck Volume effect and snapshots for ducking.",
+   "unreal": "Sound Concurrency assets (Max Count, Resolution Rule, Volume Scale) on sounds/attenuation; Max Channels in Audio project settings; Virtualization Mode on Sound Wave/Cue; Submix and Sound Class Mix for ducking.",
+   "godot": "AudioStreamPlayer/3D max_polyphony per player; Compressor bus effect with sidechain for ducking; no built-in global virtual voice system, so pool and cull players yourself."
+  },
+  "vr": "Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so set a much lower real-voice cap on Quest (often 16–32 spatialized). Keep the player's own hands, weapon and voice chat at top priority, since those dropping out is the most noticeable.",
+  "avoid": "Don't build a voice manager for a small game that never plays more than a dozen sounds at once; the engine's default limits are enough. Per-event instance limits on a few repeated sounds (footsteps, impacts, UI clicks) fix most problems, so add those first. In Godot there is no global virtual voice system, so keep it to max_polyphony and a small pool of players rather than a new system. Never let the limiter steal dialogue or the player's own feedback sounds.",
+  "verify": "Log real and virtual voice counts every frame in the worst scene (a big fight, an explosion, a physics pile-up) and check the peak stays under your cap (for example 32 to 64 real voices). Spawn 100 copies of one sound and confirm no more than its instance limit play, using the steal mode you chose. Check a looping ambience that went virtual resumes at the right position, not from the start. In a stress test with 200 simultaneous sounds, confirm dialogue and the player's weapon sound are never stolen.",
+  "terms": [
+   "voice management",
+   "polyphony",
+   "max polyphony",
+   "virtual voices",
+   "voice stealing",
+   "Sound Concurrency",
+   "audio ducking",
+   "sidechain ducking",
+   "too many sounds at once",
+   "audio mud",
+   "audio channel limit",
+   "FMOD virtual voices"
+  ]
+ },
+ "adaptive-music": {
+  "prompt": "Drive music from a small set of smoothed game parameters (intensity 0 to 1, state such as explore/combat/victory). Use synced stems for intensity changes (fade layers over 1 to 4 s), and switch sections only on the next bar or beat with authored transitions and stingers. Add hold times and hysteresis (combat music stays at least 8 s after the last enemy). Build it in middleware (Wwise interactive music, FMOD transition markers, Unreal Quartz/MetaSounds, Godot AudioStreamInteractive) so the composer can tune it without code.",
+  "symptoms": [
+   "combat music cuts in mid-phrase with a jarring jump",
+   "the same loop repeats until players mute the music",
+   "music stays intense long after the fight ends",
+   "layers drift out of sync with each other",
+   "transitions land off the beat"
+  ],
+  "engines": {
+   "unity": "AudioSource.PlayScheduled / SetScheduledEndTime with AudioSettings.dspTime for bar-aligned stitching; several synced AudioSources + AudioMixer snapshots for layers; or FMOD/Wwise.",
+   "unreal": "Quartz subsystem (clock, quantized PlayQuantized on beat/bar) with MetaSounds for layers and crossfades; Wwise/FMOD plugins for larger scores.",
+   "godot": "AudioStreamInteractive (clips + transition table with beat/bar sync), AudioStreamSynchronized (vertical layers) and AudioStreamPlaylist, all in Godot 4.3+."
+  },
+  "vr": "Many VR players turn music down, so use diegetic or spatialized sources and soft layers instead of loud stingers. Tie intensity to actual threat rather than to the player's head or hand speed, because VR players move constantly.",
+  "avoid": "Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.",
+  "verify": "Log every music change with a timestamp, bar and beat position, and the reason. Assert section changes land on a bar boundary (time modulo bar length within about 20 ms). Flip the intensity input ten times a second for 60 seconds and check the music changes state no more than once per hold time (for example 8 s). Start all stems from one scheduled call and measure drift after 5 minutes; they should stay within a few milliseconds. Record the output and look for clicks or gaps at each transition.",
+  "terms": [
+   "dynamic music",
+   "interactive music",
+   "vertical layering",
+   "horizontal resequencing",
+   "music stems",
+   "music transitions",
+   "FMOD",
+   "Wwise",
+   "Quartz",
+   "MetaSounds",
+   "AudioStreamInteractive",
+   "beat sync"
+  ]
+ },
+ "hrtf-spatial-audio": {
+  "prompt": "Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Resonance-style plugins, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.",
+  "symptoms": [
+   "cannot tell if a sound is in front or behind",
+   "footsteps hard to locate",
+   "sounds feel inside the head",
+   "VR audio feels flat"
+  ],
+  "engines": {
+   "unity": "Install a spatializer plugin (Steam Audio, Meta XR Audio) and select it in Project Settings > Audio > Spatializer Plugin; enable Spatialize on 3D AudioSources.",
+   "unreal": "Enable a binaural spatialization plugin (Steam Audio, Resonance or the platform's) in Project Settings > Platforms > Audio, and set attenuation settings to use binaural spatialization.",
+   "godot": "Godot's built-in 3D audio pans across speakers; for binaural HRTF use an extension such as Steam Audio's Godot integration where available."
+  },
+  "vr": "Required: the listener must follow the tracked head every frame, and sources must stay world-locked. Even small listener lag breaks the illusion that sounds come from the world.",
+  "avoid": "Do not use HRTF for speaker output, music, UI or 2D sounds. Avoid it on low-end platforms where the convolution budget is better spent on voices.",
+  "verify": "Blind test with headphones: play a click from 12 random azimuths (including mirrored front and back pairs) and have testers point; front/back errors should drop clearly versus panning. Profile the audio thread with the maximum HRTF voice count and keep it under the platform's DSP budget. Confirm the listener transform updates every frame from the camera.",
+  "terms": [
+   "HRTF",
+   "head-related transfer function",
+   "binaural audio",
+   "spatial audio",
+   "ITD",
+   "ILD",
+   "Steam Audio",
+   "spatializer"
+  ]
+ },
+ "audio-latency": {
+  "prompt": "Query the platform's native sample rate and buffer size and use them (Android AudioManager properties or Oboe/AAudio, iOS preferredIOBufferDuration, WASAPI shared-mode period). Target 128–256 frames at 48 kHz for interactive sound, larger for background playback. Keep the audio callback real-time safe: no allocation, no locks, no I/O, no logging. Measure underruns and the callback's worst-case duration on the slowest target device. Schedule sounds against the audio clock and compensate input timing by the reported output latency in rhythm games.",
+  "symptoms": [
+   "audio crackles or pops",
+   "sound lags behind input",
+   "rhythm timing feels off",
+   "clicks on some phones only"
+  ],
+  "engines": {
+   "unity": "Set Project Settings > Audio > DSP Buffer Size (Best latency, Good latency, Best performance) and test on each device; schedule music with AudioSettings.dspTime.",
+   "unreal": "Adjust the platform's audio callback buffer size in Project Settings > Platforms > (platform) > Audio, and use Quartz for sample-accurate scheduling.",
+   "godot": "Set audio/driver/output_latency in Project Settings and read AudioServer.get_output_latency() to compensate timing."
+  },
+  "vr": "Audio latency adds to motion-to-sound delay; keep it low so hits and footsteps line up with what the player sees and feels in the controllers.",
+  "avoid": "Do not chase the smallest buffer for games where sound does not answer input (ambient, story games, background music apps); a larger buffer saves battery and avoids crackles.",
+  "verify": "Log callback durations and count underruns for 10 minutes of heavy gameplay on the slowest device; underruns must be zero. Measure input-to-sound latency with a microphone recording a tap and its sound (or a loopback test) and compare to the computed buffers × period plus device latency.",
+  "terms": [
+   "audio latency",
+   "buffer size",
+   "underrun",
+   "audio callback",
+   "DSP buffer",
+   "Oboe",
+   "AAudio",
+   "real-time audio thread"
+  ]
+ }
+}

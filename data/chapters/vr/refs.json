@@ -1,0 +1,379 @@
+{
+ "motion-to-photon": [
+  {
+   "kind": "article",
+   "title": "Latency Mitigation Strategies",
+   "by": "John Carmack",
+   "year": "2013",
+   "why": "Where VR latency comes from and the strategies (late latching, prediction, time warp) that reduce it.",
+   "url": "https://danluu.com/latency-mitigation/",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The Latent Power of Prediction",
+   "by": "Meta",
+   "year": "developer blog",
+   "why": "How the runtime predicts head pose for the display time and why short frames make prediction accurate.",
+   "url": "https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/"
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": "GDC 2015",
+   "why": "Latency, prediction and the rendering choices that keep it low.",
+   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+  },
+  {
+   "kind": "docs",
+   "title": "OpenXR Specification (xrWaitFrame, xrLocateViews)",
+   "by": "Khronos",
+   "year": "1.1",
+   "why": "The frame loop and predicted display time that standard runtimes expose.",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html"
+  }
+ ],
+ "vr-comfort": [
+  {
+   "kind": "paper",
+   "title": "A Discussion of Cybersickness in Virtual Environments",
+   "by": "Joseph J. LaViola Jr.",
+   "year": 2000,
+   "venue": "ACM SIGCHI Bulletin",
+   "doi": "10.1145/333329.333344",
+   "why": "The sensory-conflict explanation of simulator sickness and the factors that make it worse.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Combating VR Sickness through Subtle Dynamic Field-of-View Modification",
+   "by": "Ajoy S. Fernandes, Steven K. Feiner",
+   "year": 2016,
+   "venue": "IEEE 3DUI 2016",
+   "doi": "10.1109/3DUI.2016.7460053",
+   "why": "The study behind the movement vignette: restricting the FOV while moving reduced sickness without players noticing much."
+  },
+  {
+   "kind": "paper",
+   "title": "Point & Teleport Locomotion Technique for Virtual Reality",
+   "by": "Evren Bozgeyikli, Andrew Raij, Srinivas Katkoori, Rajiv Dubey",
+   "year": 2016,
+   "venue": "CHI PLAY 2016",
+   "doi": "10.1145/2967934.2968105",
+   "why": "Teleport compared with other locomotion methods for sickness and usability."
+  },
+  {
+   "kind": "docs",
+   "title": "Tunneling Vignette Controller (XR Interaction Toolkit)",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "XR Interaction Toolkit manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html",
+   "why": "A ready-made movement vignette driven by locomotion providers, with the parameters worth tuning."
+  }
+ ],
+ "world-scale-ipd": [
+  {
+   "kind": "paper",
+   "title": "The Perception of Egocentric Distances in Virtual Environments: A Review",
+   "by": "Rebekka S. Renner, Boris M. Velichkovsky, Jens R. Helmert",
+   "year": 2013,
+   "venue": "ACM Computing Surveys",
+   "doi": "10.1145/2543581.2543590",
+   "why": "What makes distances look wrong in VR (camera separation, FOV, rendering quality) and how much each matters.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Variation and Extrema of Human Interpupillary Distance",
+   "by": "Neil A. Dodgson",
+   "year": 2004,
+   "venue": "Proc. SPIE 5291, Stereoscopic Displays and Virtual Reality Systems XI",
+   "doi": "10.1117/12.529999",
+   "why": "The measured range of adult IPD (roughly 50–75 mm, mean ~63 mm), and why one fixed value fits nobody."
+  },
+  {
+   "kind": "docs",
+   "title": "XR Origin and tracking origin mode",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "XR Core Utilities manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.3/manual/xr-origin.html",
+   "why": "Floor vs device origin, camera offset, and why the rig should not be scaled."
+  }
+ ],
+ "haptics": [
+  {
+   "kind": "paper",
+   "title": "Vibrotactile Display: Perception, Technology, and Applications",
+   "by": "Seungmoon Choi, Katherine J. Kuchenbecker",
+   "year": 2013,
+   "venue": "Proceedings of the IEEE",
+   "doi": "10.1109/JPROC.2012.2221071",
+   "why": "How people perceive vibration (frequency, amplitude, duration) and how to design effects that read clearly.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Haptics SDK for Unity",
+   "by": "Meta",
+   "year": 2024,
+   "venue": "Meta Horizon OS developer docs",
+   "url": "https://developers.meta.com/horizon/documentation/unity/unity-haptics-sdk/",
+   "why": "Designed haptic clips (Haptics Studio) and amplitude/frequency control on Quest controllers."
+  },
+  {
+   "kind": "docs",
+   "title": "InputDevice.SendHapticImpulse",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Scripting Reference",
+   "url": "https://docs.unity3d.com/ScriptReference/XR.InputDevice.SendHapticImpulse.html",
+   "why": "The cross-platform amplitude + duration impulse call, and its limits."
+  },
+  {
+   "kind": "docs",
+   "title": "OpenXR specification: haptic output (XrHapticVibration)",
+   "by": "Khronos Group",
+   "year": 2024,
+   "venue": "OpenXR 1.1 specification",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+   "why": "The standard vibration action: duration, frequency and amplitude, as exposed by every OpenXR runtime."
+  }
+ ],
+ "physics-hands": [
+  {
+   "kind": "paper",
+   "title": "Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality",
+   "by": "Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit",
+   "year": 2018,
+   "venue": "IEEE VR 2018",
+   "doi": "10.1109/VR.2018.8448284",
+   "why": "Driving virtual hands with physics so they collide and grasp believably while following tracking.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "XR Grab Interactable: movement type Velocity Tracking",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "XR Interaction Toolkit manual",
+   "url": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html",
+   "why": "The velocity-tracking approach for held objects, so they collide with the world instead of clipping."
+  },
+  {
+   "kind": "docs",
+   "title": "Rigidbody.velocity and continuous collision detection",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Scripting Reference",
+   "url": "https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html",
+   "why": "Setting velocity in FixedUpdate and using continuous detection for fast-moving hands."
+  }
+ ],
+ "vr-ui": [
+  {
+   "kind": "docs",
+   "title": "Hands UI best practices",
+   "by": "Meta",
+   "year": "Horizon OS design",
+   "why": "Placement distances for touch and ray-cast UI, and keeping angular size constant.",
+   "url": "https://developers.meta.com/horizon/design/hands-ui-best-practices/",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Typography",
+   "by": "Meta",
+   "year": "Horizon OS design",
+   "why": "Minimum text sizes, font weights and contrast for headset legibility.",
+   "url": "https://developers.meta.com/horizon/design/styles_typography/"
+  },
+  {
+   "kind": "docs",
+   "title": "Horizon OS panel sizing",
+   "by": "Meta",
+   "year": "essentials",
+   "why": "Default and minimum panel sizes and why oversized panels force head turns.",
+   "url": "https://developers.meta.com/horizon/essentials/horizon-os-panel-sizing/"
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": "GDC 2015",
+   "why": "Resolution and filtering limits that decide how small text can be.",
+   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+  }
+ ],
+ "single-pass-stereo": [
+  {
+   "kind": "docs",
+   "title": "Single Pass Instanced rendering",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Manual (XR)",
+   "url": "https://docs.unity3d.com/Manual/SinglePassInstancing.html",
+   "why": "How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "OVR_multiview extension",
+   "by": "Khronos Group",
+   "year": 2016,
+   "venue": "OpenGL ES registry",
+   "url": "https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt",
+   "why": "The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix."
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "why": "Instanced stereo rendering and other VR-specific rendering costs, as shipped in Valve's renderer."
+  },
+  {
+   "kind": "article",
+   "title": "Turing Multi-View Rendering in VRWorks",
+   "by": "Swaroop Bhonde (NVIDIA)",
+   "year": 2018,
+   "venue": "NVIDIA Technical Blog",
+   "url": "https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/",
+   "why": "How one draw renders several views (up to four) with per-view positions; covers canted and wide-FOV headsets."
+  }
+ ],
+ "foveated-rendering": [
+  {
+   "kind": "paper",
+   "title": "Foveated 3D Graphics",
+   "by": "Brian Guenter, Mark Finch, Steven Drucker, Desney Tan, John Snyder",
+   "year": 2012,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH Asia 2012)",
+   "doi": "10.1145/2366145.2366183",
+   "why": "The first rendering system that lowered resolution outside the gaze point and measured how far users let it go.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Towards Foveated Rendering for Gaze-Tracked Virtual Reality",
+   "by": "Anjul Patney et al. (NVIDIA)",
+   "year": 2016,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH Asia 2016)",
+   "doi": "10.1145/2980179.2980246",
+   "why": "Why naive foveation shimmers, and contrast-preserving filtering that hides the lower peripheral rate."
+  },
+  {
+   "kind": "docs",
+   "title": "Foveated rendering",
+   "by": "Unity",
+   "year": 2024,
+   "venue": "Unity Manual (XR)",
+   "url": "https://docs.unity3d.com/Manual/xr-foveated-rendering.html",
+   "why": "Unity's cross-platform foveation API (fixed and gaze-based) for URP on supported XR providers."
+  },
+  {
+   "kind": "docs",
+   "title": "Fixed Foveated Rendering (FFR)",
+   "by": "Meta",
+   "year": 2024,
+   "venue": "Meta Horizon OS developer docs",
+   "url": "https://developers.meta.com/horizon/documentation/unity/os-fixed-foveated-rendering/",
+   "why": "Levels, costs and where the low-rate rings sit on Quest."
+  },
+  {
+   "kind": "article",
+   "title": "Variable Rate Shading: a scalpel in a world of sledgehammers",
+   "by": "Jacques van Rhyn (Microsoft)",
+   "year": 2019,
+   "venue": "DirectX Developer Blog",
+   "url": "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/",
+   "why": "The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation."
+  }
+ ],
+ "reprojection": [
+  {
+   "kind": "paper",
+   "title": "The Asynchronous Time Warp for Virtual Reality on Consumer Hardware",
+   "by": "J.M.P. van Waveren",
+   "year": 2016,
+   "venue": "ACM VRST 2016",
+   "doi": "10.1145/2993369.2993375",
+   "why": "The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.",
+   "first": true
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering Performance",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "why": "Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback."
+  },
+  {
+   "kind": "article",
+   "title": "Introducing Application SpaceWarp",
+   "by": "Meta",
+   "year": 2021,
+   "venue": "Meta Horizon developer blog",
+   "url": "https://developers.meta.com/horizon/blog/introducing-application-spacewarp/",
+   "why": "Why Quest apps may render at half rate and let the compositor synthesise every other frame from app-supplied motion vectors and depth."
+  },
+  {
+   "kind": "docs",
+   "title": "Application SpaceWarp (Unity)",
+   "by": "Meta",
+   "year": 2024,
+   "venue": "Meta Horizon OS developer docs",
+   "url": "https://developers.meta.com/horizon/documentation/unity/unity-asw/",
+   "why": "Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts."
+  }
+ ],
+ "vr-frame-budget": [
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": "GDC 2015",
+   "why": "Stereo rendering, MSAA, radial density masking and fixed foveation for VR budgets.",
+   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": "GDC 2015",
+   "why": "The recorded talk for the slides above.",
+   "url": "https://www.gdcvault.com/play/1021771/Advanced-VR"
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering Performance",
+   "by": "Alex Vlachos (Valve)",
+   "year": "GDC 2016",
+   "why": "Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame.",
+   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
+  },
+  {
+   "kind": "docs",
+   "title": "Rendering best practices",
+   "by": "Meta",
+   "year": "Horizon developer resources",
+   "why": "Frame budgets, MSAA and post-processing guidance for standalone headsets.",
+   "url": "https://developers.meta.com/horizon/resources/bp-rendering"
+  },
+  {
+   "kind": "docs",
+   "title": "VRWorks",
+   "by": "NVIDIA",
+   "year": "developer",
+   "why": "Multi-view and variable-rate shading features for VR rendering on PC GPUs.",
+   "url": "https://developer.nvidia.com/vrworks"
+  }
+ ]
+}

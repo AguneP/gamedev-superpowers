@@ -26,8 +26,7 @@ VERIFY_ENGINES = (
 
 
 def load_handbook():
-    source = (ROOT / "web/public/handbook/data.js").read_text(encoding="utf-8")
-    return json.loads(source.removeprefix("window.DATA = ").rstrip().rstrip(";"))
+    return json.loads((ROOT / "web/src/generated/handbook.json").read_text(encoding="utf-8"))
 
 
 def citation(ref):

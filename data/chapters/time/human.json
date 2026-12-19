@@ -1,0 +1,327 @@
+[
+ {
+  "slug": "anatomy-of-a-frame",
+  "num": "290",
+  "name": "What happens in a frame?",
+  "level": "intro",
+  "tagline": "Follow a button press into the next picture",
+  "text": "You press right. When does the hero actually move? The game reads ==input==, updates the world, then draws one picture called a ==frame==. A 60 Hz screen starts a refresh about every 16.67 ms. If the picture arrives too late, you may see the old pose again.",
+  "sections": [
+   [
+    "Implementation example",
+    "Hold the pointer on the far right. The arrow records a request, the bright outline marks the updated position and the solid hero shows the last picture. Moving after the sample has to wait for another turn."
+   ],
+   [
+    "Common mistakes",
+    "Reading a button in the drawing code makes behavior depend on how many views you draw. Two cameras could spend one jump twice."
+   ]
+  ],
+  "related": [
+   [
+    "delta-time",
+    "Delta time"
+   ]
+  ]
+ },
+ {
+  "slug": "delta-time",
+  "num": "14",
+  "name": "Delta time",
+  "level": "intro",
+  "tagline": "Move by seconds, not by frames",
+  "text": "Double the frame rate and your runner wins the race. Three pixels per frame gives you 90 pixels a second at 30 fps and 180 at 60. The code never mentioned time, so the faster computer ran a faster game.\n\nMeasure the seconds since the last update, called ==delta time==, and multiply the speed by it. At 180 pixels per second, a 30 fps frame moves the runner 6 pixels and a 60 fps frame moves it 3. Both cover the same ground in a second. In the demo, the top runners take about 4.9 seconds at 30 fps and 1 second at 144 fps. The bottom runners arrive together.\n\nNow switch Code to lerp smoothing. Moving 10% of the remaining way each frame looks harmless, but after one second 4% of the distance is left at 30 fps and only 0.2% at 60. The bottom lane works out the blend from the elapsed time, and the runners agree again.\n\nA stalled frame still asks for a huge step: half a second at that speed is a 90 pixel jump, enough to skip a thin wall. A ==time cap== of 0.1 seconds limits the jump to 18 pixels. The price is that the game runs slow for that moment.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for everything that happens over time on screen: movement, timers, fades, camera follow. Use a fixed timestep for physics and for anything that must give the same result every run, because dt keeps the speed right but still changes the exact path."
+   ],
+   [
+    "Implementation example",
+    "```\ndt = min(clock.lastFrame, 0.1)\n\nposition += velocity * dt  // speed: once\ncooldown -= dt  // timer: once\ncamera.x = lerp(camera.x, target.x, 1 - exp(-8 * dt))\n\nif jumped: velocity.y = JUMP_SPEED  // one-time: never\n```"
+   ],
+   [
+    "Common mistakes",
+    "Multiplying twice, once when computing the velocity and again when moving, so the character gets slower as the frame rate goes up. Multiplying mouse movement by dt; the mouse already reports how far it moved. Using the game's dt for a pause menu that runs while game time is stopped. Testing on a single monitor. Cap the game at 30 fps for a minute and these mistakes show up."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ],
+   [
+    "easing",
+    "Easing"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ]
+  ]
+ },
+ {
+  "slug": "frame-budget",
+  "num": "15",
+  "name": "Frame budget",
+  "level": "core",
+  "tagline": "How much time one frame can spend",
+  "text": "A 60 fps average can hide a missed landing cue. On a 60 Hz display the screen refreshes every 16.67 ms, and that is your ==frame budget==: input, game logic, physics and drawing all have to fit. With VSync on, a frame that takes 19 ms has missed its refresh, so the previous picture stays up for 33 ms. You were 2.3 ms late, and the player saw one picture for twice as long.\n\nThe budget shrinks quickly: 11.1 ms at 90 Hz, 8.3 ms at 120 Hz. The CPU and the GPU usually work side by side, so the slower one sets the pace. Averages hide the trouble. Put two 40 ms frames among 98 that take 10 ms and the average is a healthy 10.6 ms. The ==99th percentile==, the time that 99 of 100 frames stay within, reports 40 ms.\n\nThe demo starts with about 10.4 ms of work against an 11.1 ms budget. Tap to add a 6 ms spike and a red mark shows the repeated picture, while the average barely moves. Now lower Update and Render until the same tap causes no repeat. That empty space is the cost of a steady game: a typical frame has to use much less than the budget allows.",
+  "sections": [
+   [
+    "When to use it",
+    "Set the budget at the start of a project and check it every week, not at the end. Set it per platform: a phone also has to stay cool for half an hour, so it can use much less than its peak speed. In VR a missed frame can make people ill, so leave more room."
+   ],
+   [
+    "Implementation example",
+    "```\nBUDGET = 1000 / 60  // ms\n\nframe = { cpu: measureCpu(), gpu: readGpuTimer() }\nhistory.add(max(frame.cpu, frame.gpu))\n\nif percentile(history, 99) > BUDGET:\n    if frame.gpu > frame.cpu: inspect passes, pixels, shaders\n    else:                     inspect scripts, physics, draw calls\n```"
+   ],
+   [
+    "Common mistakes",
+    "Trusting average FPS, which hides the one slow frame per second that players feel. Timing the draw calls on the CPU and calling it GPU time; the GPU does that work later. Measuring inside the editor, or in an empty level. Adding up CPU and GPU times, when they run side by side and the slower one sets the pace."
+   ]
+  ],
+  "related": [
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "draw-calls",
+    "Draw calls"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ]
+  ],
+  "brain": {
+   "fact": "Classic flicker fusion is around 50-90 Hz, but with sharp edges and eye movements people saw flicker artifacts at over 500 Hz. The visual system is sensitive enough to timing that even occasional missed frames show up as judder.",
+   "source": {
+    "kind": "paper",
+    "title": "Humans perceive flicker artifacts at 500 Hz",
+    "by": "James Davis, Yi-Hsuan Hsieh, Hung-Chi Lee",
+    "year": 2015,
+    "venue": "Scientific Reports 5",
+    "doi": "10.1038/srep07861",
+    "why": "Classic flicker fusion is 50-90 Hz, but with sharp edges and eye movements people saw artifacts above 500 Hz."
+   },
+   "caveat": "This measured flicker artifacts on a specially driven display, not frame drops in games; it shows temporal sensitivity, not a required frame rate."
+  }
+ },
+ {
+  "slug": "fixed-timestep",
+  "num": "17",
+  "name": "Fixed timestep",
+  "level": "core",
+  "tagline": "Physics that ticks at a steady rate",
+  "text": "A jump clears the wall until a slow frame changes the arc. Even when speed uses seconds, gravity applied in one large step gives a different path from two small ones. A ==fixed timestep== spends time from an ==accumulator== in equal pieces. A 40 ms frame buys two 16.67 ms steps and leaves about 6.67 ms. Catching up costs CPU time and can itself delay the next frame.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for physics, character controllers, fighting games, replays and network simulation. Read buttons every frame and hand them to the next step. A menu, a particle effect or a simple puzzle game does not need it."
+   ],
+   [
+    "Implementation example",
+    "```\nsaved += frameTime\nsteps = 0\nwhile saved >= STEP and steps < 5:\n    before = now\n    now = simulate(now, STEP)\n    saved -= STEP\n    steps += 1\nsaved = saved % STEP  // local slowdown policy: keep the fraction\ndraw(blend(before, now, saved / STEP))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Having no limit on the steps. A slow frame asks for more steps, which make the next frame slower still, until the game locks up. Drawing only the last state, so motion stutters on a 144 Hz screen. Reading a button press inside the step, where a frame with no steps loses it. Assuming a fixed step makes two machines agree. Floating-point results and update order can still differ."
+   ]
+  ],
+  "related": [
+   [
+    "delta-time",
+    "Delta time"
+   ],
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
+   ],
+   [
+    "tunneling",
+    "Tunneling"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "network-interpolation",
+    "Interpolation and extrapolation (netcode)"
+   ]
+  ]
+ },
+ {
+  "slug": "physics-interpolation",
+  "num": "292",
+  "name": "Rendering between physics ticks",
+  "level": "core",
+  "tagline": "Smooth a moving body without moving its collider",
+  "text": "A 120 Hz screen shows the same 30 Hz platform four times, then it jumps. ==Interpolation== draws between the last two completed physics poses. The ==remainder== of the simulation clock tells you how far to blend. The result is smooth but trails the simulation timeline by one tick.",
+  "sections": [
+   [
+    "Implementation example",
+    "Suppose the last positions were 40 and 60, and 5 ms remain after a 20 ms step. The fraction is 5/20, so the picture goes at 45. The collider stays at 60. After a teleport both stored positions should point to the exit."
+   ],
+   [
+    "Common mistakes",
+    "A camera following the raw collider still jerks even if the platform looks smooth. Follow its rendered pose."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "time-slicing",
+    "Time slicing"
+   ]
+  ]
+ },
+ {
+  "slug": "time-slicing",
+  "num": "16",
+  "name": "Time slicing",
+  "level": "core",
+  "tagline": "Spread heavy work over several frames",
+  "text": "Ninety guards reconsider their routes together and the camera skips every sixth frame. At 40 microseconds per decision that burst costs 3.6 ms. With ==time slicing==, fifteen guards think each frame for 0.6 ms. Movement still runs every frame. A guard may wait five frames for a turn, so urgent alarms need a faster path.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for decisions, path requests, visibility checks, spawning and loading: work that can be a few frames late without anyone noticing. Keep input, physics and anything the player is looking at closely on every frame."
+   ],
+   [
+    "Implementation example",
+    "```\n// fixed groups\ngroups[frame % GROUPS].forEach(think)\nagents.forEach(move)\n\n// or a time limit for a queue of jobs\nstopAt = now + 2 ms\nwhile queue.hasItems and now < stopAt: queue.take().run()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Giving agents dt when they only think every sixth frame; pass the time since their last turn. Starting every timer at zero, so all of them fire together again. Splitting one long job by count when its items have very different costs. Making groups so small that a guard needs half a second to notice the player."
+   ]
+  ],
+  "related": [
+   [
+    "frame-budget",
+    "Frame budget"
+   ],
+   [
+    "pathfinding",
+    "A* pathfinding"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees and utility AI"
+   ],
+   [
+    "async-asset-loading",
+    "Soft references and async loading"
+   ]
+  ]
+ },
+ {
+  "slug": "frame-pacing",
+  "num": "291",
+  "name": "Frame pacing and present modes",
+  "level": "core",
+  "tagline": "See which finished picture reaches the screen",
+  "text": "A pan stutters even when the frame counter looks healthy. ==Frame pacing== describes the spacing between pictures you actually see. With presentation synchronized to refresh (VSync), ==FIFO== shows queued images in order and ==mailbox== replaces a waiting image with a newer one. Immediate presentation can change the image during scanout, leaving a visible tear.",
+  "sections": [
+   [
+    "Implementation example",
+    "At 60 Hz, pictures ready at 5, 10 and 15 ms all beat the first refresh. With room to queue them FIFO shows the 5 ms picture first. Mailbox shows the 15 ms picture and discards two renders. Neither policy can invent a missing picture."
+   ],
+   [
+    "Common mistakes",
+    "A full FIFO queue can stall the producer. Treating it as unlimited predicts impossible delays and hides back-pressure."
+   ]
+  ],
+  "related": [
+   [
+    "time-slicing",
+    "Time slicing"
+   ],
+   [
+    "input-latency",
+    "From click to photon"
+   ]
+  ]
+ },
+ {
+  "slug": "input-latency",
+  "num": "293",
+  "name": "From click to photon",
+  "level": "deep",
+  "tagline": "Find the delay hidden behind a high frame rate",
+  "text": "Your aim feels heavy at a steady 120 fps. ==Input latency== includes the wait to sample a device, CPU work, queued GPU work, rendering and display scanout. Two frames waiting in a ==render queue== at 120 fps can add about 16.7 ms. Sampling closer to when the GPU can work reduces stale input but leaves less slack.",
+  "sections": [
+   [
+    "Implementation example",
+    "Time a flash at the same screen location for many clicks. A high-speed camera that sees the switch indicator and the screen includes delays outside the PC. A software marker from simulation start to GPU completion covers a shorter interval. NVIDIA Reflex schedules CPU work closer to when the GPU can accept it. Compare queue time before and after enabling it under the same GPU load."
+   ],
+   [
+    "Common mistakes",
+    "A timestamp after presenting can mark a submission well before the pixels change. Label the endpoints on every trace."
+   ]
+  ],
+  "related": [
+   [
+    "frame-pacing",
+    "Frame pacing and present modes"
+   ],
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
+   ]
+  ]
+ },
+ {
+  "slug": "simulation-determinism",
+  "num": "294",
+  "name": "Deterministic simulation",
+  "level": "deep",
+  "tagline": "Give the same runner the coin, whichever job finishes first",
+  "text": "Two runners reach a coin together. Both finish the race at the same time in two recordings, yet a different runner earns the point. In the demo, the second run visits the runners in reverse order. Try giving the lower actor ID priority. Which rule survives the reorder?\n\nA ==deterministic simulation== gives the same result from the same starting state and tick inputs under the conditions you support. A fixed clock answers when to award the coin. A ==tie-breaker== answers who gets it. An ID works only if the same runner gets that ID on both runs.\n\nA ==state hash== condenses many fields into one number you can compare across runs. Keep the fields in a stable order. If a check fails, the scores, timers and random stream positions tell you where to look. Recording all those values every tick costs space and time.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a repeatability test for input replays, synchronized simulations and bugs that depend on job completion order."
+   ],
+   [
+    "Implementation example",
+    "At tick 108, actors 7 and 12 both claim coin 3. Collect both claims before granting it. Choose the smaller actor ID in this game. Reverse the storage order and run again. Actor 7 should still have the coin, and the total score should increase by exactly one."
+   ],
+   [
+    "Common mistakes",
+    "Sorting scores after awarding the wrong player only makes the report easier to read. Resolve the tie before changing state. Avoid using memory addresses or worker completion order as identifiers. A matching hash can hide a collision or a missing field."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "simulation-islands",
+    "Sleeping and simulation islands"
+   ]
+  ]
+ }
+]

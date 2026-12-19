@@ -1,0 +1,390 @@
+{
+ "input-actions": {
+  "prompt": "Map two physical bindings to one action. Combine held states per event and buffer rising edges. Clear or reconcile bindings on focus and context changes.",
+  "symptoms": [
+   "Jump fires twice when two bound buttons overlap",
+   "Releasing a gamepad button cancels a held keyboard action"
+  ],
+  "engines": {
+   "unity": "Enable the relevant Input Action Map.",
+   "unreal": "Set Enhanced Input mapping context priorities.",
+   "godot": "Bind multiple events through InputMap."
+  },
+  "vr": "Keep left and right hand actions distinct for two-handed interactions.",
+  "avoid": "Keep raw device events for text entry and rebinding capture.",
+  "verify": "Press A, press B, release A, release B. Assert one press and one release. Test a tap between ticks and focus loss.",
+  "terms": [
+   "action mapping",
+   "input context",
+   "pressed edge"
+  ]
+ },
+ "state-machine": {
+  "prompt": "Define the states, and for each one a table from event to next state. Change state through one function that runs the old state's exit code, switches and runs the new state's enter code. Ignore events with no entry. Put timers inside the state that owns them so they reset on entry. Log every change.",
+  "symptoms": [
+   "boolean flags like isJumping && !isAttacking everywhere",
+   "impossible state combinations",
+   "behavior bugs on transitions"
+  ],
+  "engines": {
+   "unity": "Animator state machines are for animation, not gameplay logic. Write a small C# FSM (or use Unity Behavior / visual scripting state graphs).",
+   "unreal": "StateTree for gameplay/AI logic; Animation Blueprint state machines for animation only.",
+   "godot": "No built-in gameplay FSM; a node-per-state pattern is common. AnimationTree has an AnimationNodeStateMachine for animation."
+  },
+  "vr": "Player-hand interaction (empty, hovering, grabbing, holding, two-handed) is a classic place for an explicit FSM; most grab bugs are missing transitions.",
+  "avoid": "Do not build a state machine for something with one or two modes (a boolean is enough), or for independent things such as walking and aiming, which are two small machines. Do not drive gameplay from the engine's animation state machine (Animator, AnimationTree); keep animation and logic apart. Past about ten states, or when many states share behaviour, switch to nested states or a behavior tree rather than adding a framework first. The signal that you need one: several flags (isJumping, isAttacking) combined with if-statements that can reach impossible mixes.",
+  "verify": "Test every state against every event and assert the expected next state, including events that must be ignored. Fuzz 10,000 random events and assert exactly one state is active at all times and enters minus exits is never more than one. Hurt the character mid-attack and assert the hitbox is off afterwards (cleanup lives in exit code). Re-enter a state and assert its timer is back at zero. Log every transition and read one run to check none are surprising.",
+  "terms": [
+   "FSM",
+   "state pattern",
+   "HFSM",
+   "hierarchical state machine",
+   "StateTree",
+   "state graph",
+   "AnimationNodeStateMachine",
+   "game states",
+   "character states",
+   "player states",
+   "enum states",
+   "state transitions"
+  ]
+ },
+ "camera-system": {
+  "prompt": "Collect candidate shots after movement. Select by priority with a stable tie rule. Rebase blends from the displayed pose and write the output once.",
+  "symptoms": [
+   "A cinematic interrupted halfway jumps back toward the player before moving on",
+   "Two active cameras fight for the last update"
+  ],
+  "engines": {
+   "unity": "Configure Cinemachine Brain update timing and blends.",
+   "unreal": "Choose view targets through PlayerCameraManager.",
+   "godot": "Drive one active Camera2D from resolved shot targets."
+  },
+  "vr": "Avoid forced view rotation or cinematic travel in a headset.",
+  "avoid": "Cut between distant rooms where interpolation would travel through scenery.",
+  "verify": "Reverse candidate order and interrupt a blend at 50%. Assert the same winner and continuous camera position.",
+  "terms": [
+   "camera priority",
+   "view target",
+   "virtual camera"
+  ]
+ },
+ "particle-system": {
+  "prompt": "Describe an effect with data: rate, lifetime range, starting speed and angle range, gravity, drag, and curves for size and opacity over life. Keep particles in a fixed array and reuse the dead ones. Carry the fraction of unspawned particles to the next frame, so the rate does not depend on frame rate. Set a maximum count for each effect.",
+  "symptoms": [
+   "effects allocate every frame",
+   "spawning many particles spikes the CPU",
+   "effects look uniform and fake"
+  ],
+  "engines": {
+   "unity": "Particle System (CPU) for small counts and collisions; VFX Graph (GPU, compute) for thousands. Set Max Particles to the real peak.",
+   "unreal": "Niagara: CPU or GPU sim per emitter; Fixed Bounds on GPU emitters; Scalability settings per platform. For many short bursts, push events into a Niagara Data Channel instead of spawning a component per effect.",
+   "godot": "GPUParticles3D (GPU) or CPUParticles3D; ParticleProcessMaterial curves for size/colour over life."
+  },
+  "vr": "Particles are flat quads; stereo makes that obvious when they are close. Use soft particles, mesh particles near the camera, and keep big translucent particles out of the player's face (fill cost x2).",
+  "avoid": "Do not write your own particle system when the engine has one; configure it. Use an animated sprite for one explosion that must look identical each time, and real physics objects for debris the player can touch. Do not move to GPU particles (VFX Graph, Niagara GPU) for a few hundred particles: the CPU system is simpler and supports collisions. If an effect is slow because of big transparent sprites, adding or removing particles will not help; that is overdraw, so check the overdraw view and test at 50% resolution before changing counts.",
+  "verify": "Log the live particle count over time and assert the peak stays under the maximum you set. Run at 30 fps and 120 fps for 5 s and assert the number of particles spawned is equal within 2%. Fire 20 effects at once and check p99 frame time stays under budget, with GPU ms at the worst moment compared before and after. Take a screenshot of the effect at 1, 25, 50 and 100% of its life to check the size and opacity curves.",
+  "terms": [
+   "particles",
+   "emitter",
+   "VFX Graph",
+   "Niagara",
+   "Shuriken",
+   "GPUParticles3D",
+   "CPUParticles",
+   "Cascade",
+   "particle effects",
+   "fire smoke sparks",
+   "VFX",
+   "ParticleProcessMaterial"
+  ]
+ },
+ "object-pooling": {
+  "prompt": "Create the expected maximum at load time. To spawn, take an inactive object, reset every field and activate it. To despawn, deactivate it and return it. Decide what happens when the pool is empty: skip the spawn, take over the oldest object, or grow and log a warning. Record the highest count used so you can size the pool.",
+  "symptoms": [
+   "GC spikes when many things spawn",
+   "Instantiate/Destroy shows in the profiler",
+   "frame hitches during combat"
+  ],
+  "engines": {
+   "unity": "UnityEngine.Pool.ObjectPool<T>; reset state in actionOnGet; prefer SetActive over Destroy. Turn on Incremental GC as a second line of defense.",
+   "unreal": "No generic actor pool; write one (hide, disable collision and tick, park at a fixed spot) and pre-spawn during loading. Project Orion has a reference implementation. Pooling also cuts garbage for the UObject GC. Niagara has its own component pooling (Pooling Method on spawn).",
+   "godot": "Manual pools: remove_child / add_child or set process_mode = DISABLED and hide, instead of queue_free()."
+  },
+  "vr": "A GC spike is a dropped frame in the headset. Pool projectiles, impact effects, decals and audio sources, and pre-warm pools during loading screens.",
+  "avoid": "Pooling fixes repeated short garbage-collection or instantiate spikes during play: things created and destroyed many times a second, such as bullets, hit effects and damage numbers. It does not fix a one-time freeze on first use or at load time. That is asset loading (large textures, scenes, meshes read when first needed), where async loading and preloading fix it, or shader compilation, where a warm-up fixes it. A pool of objects whose assets are not loaded stalls just the same. Tell them apart: if the stall happens only the first time and the profiler shows load, deserialize or texture upload, do not pool; if it repeats and the profiler shows GC.Alloc growth, Instantiate or Destroy cost or GC spikes, pool. Also skip it for things made once per level, for C++ or Rust code with no collector pause, and for spawn rates of a few per second.",
+  "verify": "Run a stress test at your highest expected spawn rate (for example 500 spawns per second) for 60 s. After warm-up, assert Instantiate calls are 0, GC allocation per frame is near 0 B and no frame is above 2x the median. Compare GC collection count and allocated bytes per minute before and after. Log the pool's high-water mark and assert it never exceeds the pool size and 'pool empty' events are 0 in normal play. Correctness test: return an object twice and assert it is ignored, and compare every field of a reused object against a fresh one.",
+  "terms": [
+   "pooling",
+   "object pool",
+   "ObjectPool",
+   "bullet pool",
+   "spawn pool",
+   "recycling objects",
+   "avoid Instantiate",
+   "avoid Destroy",
+   "queue_free",
+   "pre-spawn",
+   "instantiate hitches",
+   "actor pooling"
+  ]
+ },
+ "seeded-noise": {
+  "prompt": "Build every value from the seed and the coordinates, not from a shared stream of random numbers. Add three to five octaves of 2D noise, doubling the frequency and halving the strength each time, and divide by the total strength. Save the seed and a version number for the generator. Give terrain, trees and loot their own seeds derived from the main one.",
+  "symptoms": [
+   "the same seed gives a different world",
+   "worlds look blobby or repetitive",
+   "generation differs between platforms"
+  ],
+  "engines": {
+   "unity": "Mathf.PerlinNoise has NO seed (offset the input instead). Prefer Unity.Mathematics noise.snoise/cnoise and Unity.Mathematics.Random(seed); avoid UnityEngine.Random for world gen.",
+   "unreal": "FRandomStream(Seed) for deterministic randoms; FMath::PerlinNoise2D/3D (unseeded, offset input).",
+   "godot": "FastNoiseLite with .seed, .fractal_octaves; RandomNumberGenerator with .seed (don't use the global randi())."
+  },
+  "vr": "No VR-specific concern, but deterministic generation also makes multiplayer and bug reproduction easier.",
+  "avoid": "Do not use noise for levels, landmarks, quests or anything that must be exactly authored: noise makes ground, so place important things by hand. Do not use an engine's unseeded noise (Mathf.PerlinNoise, FMath::PerlinNoise) when the world must be reproduced from a seed; offset the input or use a seeded generator. If maps are hand-made and nothing is saved by seed, there is no reason to add it. If generation is slow, that is a job for chunking, time slicing or jobs, not a different noise.",
+  "verify": "Generate the world twice with seed 42, including once in a fresh process, and assert the heightmap hashes match; a different seed must give a different hash. Generate chunk (3,5) first and again after generating others, and assert identical hashes (order independence). Keep a golden hash for seed 42 per generator version in the repo so a change without a version bump fails. Fire an unrelated random call (a particle effect) and assert the map hash does not change. Assert samples at integer coordinates are not all zero, and render a heightmap image to check for coastlines with three to five octaves.",
+  "terms": [
+   "Perlin noise",
+   "simplex noise",
+   "value noise",
+   "FastNoiseLite",
+   "FBM",
+   "fractal noise",
+   "octaves",
+   "Worley noise",
+   "cellular noise",
+   "random seed",
+   "PRNG",
+   "world seed"
+  ]
+ },
+ "gameplay-ability-system": {
+  "prompt": "Model every action as data: an ability with activation requirements (required and blocking tags, cost, cooldown), and effects that add or remove tags and change attributes over time. Check activation in one place, apply costs and cooldowns as effects, and let states such as Stunned or Dead block abilities through tags rather than through if-statements scattered across classes. Predict activation on the client in multiplayer and let the server confirm.",
+  "symptoms": [
+   "every new ability needs changes to the character class",
+   "cooldowns, costs and stuns are implemented slightly differently in each ability",
+   "abilities check each other with long chains of booleans or casts",
+   "buffs stack or expire wrongly when several apply at once",
+   "multiplayer abilities desync or feel laggy because prediction was added per ability"
+  ],
+  "engines": {
+   "unity": "No built-in equivalent; build abilities and effects as ScriptableObjects with a tag set per character. Community GAS-style packages exist; check maintenance before adopting.",
+   "unreal": "Gameplay Ability System plugin (UAbilitySystemComponent, UGameplayAbility, UGameplayEffect, UAttributeSet) plus GameplayTags; Lyra shows a full setup. For smaller projects, a custom action component like Project Orion's.",
+   "godot": "No built-in equivalent; use Resources for ability and effect definitions and a node component holding attributes and active effects. Community plugins exist."
+  },
+  "vr": "VR abilities are often triggered by physical gestures rather than buttons, so keep gesture recognition separate from the ability itself and let the ability system handle cost, cooldown and blocking. Give clear haptic and audio feedback when an ability is blocked or on cooldown.",
+  "avoid": "Do not adopt a full framework (Unreal's GAS plugin, or a hand-built tag and effect system) for a game with fewer than about 10 abilities, no stacking buffs, one player and no designers authoring content. Signals that a plain approach is enough: each ability is one method, cooldown is a single float, and 'can I act' is one bool such as isStunned. Move to tags and effects when the same 'can the player act' check is copied into three or more places, buffs must be removed cleanly, or you need client prediction in multiplayer. Even then build the smallest slice you need (tags plus cooldown and cost) before the rest.",
+  "verify": "Write unit tests with a fake clock: grant an ability, add a blocking tag such as Stunned and assert activation fails with cost unchanged; try activation with too little resource and assert the attribute is not spent; activate, advance time to cooldown minus 0.01 s and assert it is still blocked, then at plus 0.01 s assert it works. Apply a buff and remove it and assert the attribute returns exactly to its base value. Save and load in the middle of a cooldown and assert the remaining time survives. For multiplayer, test with 150 ms latency and 2% loss and assert a server-rejected activation rolls back on the client.",
+  "terms": [
+   "GAS",
+   "gameplay effects",
+   "gameplay tags",
+   "attribute sets",
+   "cooldown system",
+   "buff system",
+   "ability cooldown",
+   "mana cost",
+   "Lyra",
+   "GameplayAbility",
+   "GameplayCues",
+   "ability component"
+  ]
+ },
+ "animation-blending-ik": {
+  "prompt": "Drive locomotion with a 1D or 2D blend space on speed (and direction), with clips that share foot timing (synchronized by normalized time); on top, run two-bone foot IK: raycast from above each foot to the ground, set the IK target to hit point + foot height and align to the hit normal, lower the pelvis by the larger foot offset, and fade IK weight out when the foot is in the air or the character is moving fast.",
+  "symptoms": [
+   "feet float or sink on stairs and slopes",
+   "character pops between walk and run",
+   "feet slide while walking",
+   "hands do not touch the weapon grip"
+  ],
+  "engines": {
+   "unity": "Animator blend trees; Animator IK pass (OnAnimatorIK, SetIKPosition) or the Animation Rigging package (Two Bone IK constraint).",
+   "unreal": "Blend Spaces and the AnimGraph; Control Rig or Leg IK / Two Bone IK nodes; IK Rig for retargeting.",
+   "godot": "AnimationTree with BlendSpace1D/2D; IKModifier3D nodes since 4.6 (TwoBoneIK3D for legs and arms, plus ChainIK3D, FABRIK3D and others); SkeletonIK3D is deprecated."
+  },
+  "vr": "Full-body avatars are driven by IK from the head and hands (and estimated legs); use the same foot IK for remote avatars, and never let IK move the local player's camera.",
+  "avoid": "Do not add foot IK for flat ground, a side-view or top-down camera where feet are small or hidden, or characters far from the camera. Each foot costs a raycast and a solve every frame, so limit it by distance or significance for crowds rather than running it for 100 NPCs. Do not blend clips whose footfalls do not line up by lengthening the blend; fix the clips or sync them by normalized time. The signal that you need IK is feet floating or sinking on stairs and slopes.",
+  "verify": "Walk a test course with stairs, a 30 degree slope and flat ground. Log the gap between each planted foot and the ground and assert it is under about 2 cm, the planted foot's world speed is under about 5 cm/s, and the pelvis height changes smoothly (no frame-to-frame jump above a small threshold). Sweep speed from walk to run and assert footfall phases of the blended clips differ by under about 0.05 of a cycle. Assert IK weight is zero while airborne. Measure IK cost per character at 50 characters.",
+  "terms": [
+   "blend tree",
+   "blend space",
+   "inverse kinematics",
+   "foot IK",
+   "foot placement",
+   "two bone IK",
+   "FABRIK",
+   "Animation Rigging",
+   "Control Rig",
+   "AnimationTree",
+   "foot sliding"
+  ]
+ },
+ "async-asset-loading": {
+  "prompt": "Reference big or optional assets (meshes, textures, sounds, ability VFX, other levels) with soft references or addressable keys, never hard ones from always-loaded objects. Request them asynchronously ahead of need (on entering a trigger, on menu hover, when an enemy type is about to spawn), show a placeholder or delay the feature until the handle completes, and release handles when done. Audit the dependency chain of your core classes with the engine's size map or reference viewer.",
+  "symptoms": [
+   "opening one menu or spawning one item freezes the game for a moment",
+   "memory use is far higher than what is on screen",
+   "the load screen gets longer every time content is added",
+   "an asset pops in late or appears untextured after being requested",
+   "deleting an unused asset breaks references in unrelated levels"
+  ],
+  "engines": {
+   "unity": "Addressables (LoadAssetAsync / Release, reference-counted) or AssetReference fields; Resources.LoadAsync for small projects; SceneManager.LoadSceneAsync for scenes.",
+   "unreal": "TSoftObjectPtr / TSoftClassPtr plus UAssetManager::LoadPrimaryAsset or FStreamableManager::RequestAsyncLoad; keep the returned FStreamableHandle alive while in use; Asset Bundles, and the Size Map / Reference Viewer to audit hard references.",
+   "godot": "ResourceLoader.load_threaded_request() then load_threaded_get_status() / load_threaded_get(); export a path string instead of a preload() when the resource is optional."
+  },
+  "vr": "Never load synchronously during gameplay in VR: the freeze becomes a frozen or reprojected view. Preload during fades or loading screens and keep a head-locked loading indicator responsive while background loads run.",
+  "avoid": "Do not turn a small game into soft references and handle management if everything fits in memory and the load screen is under a few seconds: load it all up front. Keep hard references for what is always resident (player, core UI). Check that the freeze really is loading before building this: it stalls on first use only, and the capture shows Resources.Load, LoadObject, a synchronous scene or texture load or a texture upload on the main thread. If the stall comes back on every use it is garbage collection or instantiation, and if the assets are already loaded but the first draw of a new material still stalls it is shader compilation. Neither is fixed by async loading.",
+  "verify": "Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Log the time of the load call and the frame times around it: with async loading no frame during the load should be above 2x the median, and the log should show request time, ready time and the frame it was used. Log resident memory before and after entering and leaving an area; it should return to within about 5% of the baseline, which proves handles are released. In Unreal, check the Size Map of the player class stays under your memory budget. Test with the slowest storage you ship on (or throttle the disk) and confirm the placeholder or delay still covers the wait.",
+  "terms": [
+   "Addressables",
+   "soft references",
+   "TSoftObjectPtr",
+   "hard references",
+   "AssetReference",
+   "LoadAsync",
+   "FStreamableManager",
+   "load_threaded_request",
+   "background loading",
+   "asset manager",
+   "hard reference chain",
+   "loading screen"
+  ]
+ },
+ "chunk-streaming": {
+  "prompt": "Split the world into equal chunks. Each time the player enters a new chunk, request every chunk inside the load radius, nearest first, and release those beyond a radius at least one chunk larger. Read files in the background, then spend at most 1 or 2 ms per frame adding finished chunks to the scene.",
+  "symptoms": [
+   "startup gets slower as the world grows",
+   "hitches when crossing area borders",
+   "memory grows the further the player travels",
+   "load/unload thrashing at a boundary"
+  ],
+  "engines": {
+   "unity": "Additive scenes with SceneManager.LoadSceneAsync / UnloadSceneAsync, or Addressables.LoadSceneAsync; set Application.backgroundLoadingPriority. Keep separate load and unload radii.",
+   "unreal": "World Partition with streaming sources and per-grid Loading Range; Data Layers; HLOD for what is unloaded. Level Streaming Volumes for older setups.",
+   "godot": "ResourceLoader.load_threaded_request() then load_threaded_get(); add/remove chunk scenes as children."
+  },
+  "vr": "A stall during a load is felt as the world freezing to the head. Loads must be fully async and leave headroom in the frame. For big transitions, fade to black or a static loading environment rather than hitching.",
+  "avoid": "Do not stream a world that loads in a couple of seconds or fits in memory on your lowest device: use one scene and a loading screen, because streaming makes saves, AI and quests handle places that are not loaded. Do not hand-write it in Unreal when World Partition covers the case. If the hitch comes from creating hundreds of objects in the frame a chunk arrives, smaller chunks do not fix it; spread the instantiation over frames. A freeze when a big texture or scene first loads is asset loading, so use async loading and preloading for that.",
+  "verify": "Log elapsed time from cold launch to the first controllable frame. Compare medians over five runs at the same spawn before and after, then double the distant content and check startup stays within 10%. Pace back and forth across a chunk border for 30 s and count loads per chunk: with separate load and unload radii each chunk should load once per real crossing, not every pace. Run a scripted straight path at your maximum vehicle speed and log frame time (no frame above 2x the median, and under 2 ms per frame spent adding chunks). Assert the chunk ahead is always loaded before the player reaches it. Run for 10 minutes and check the resident chunk count and memory stay flat. Edit a chunk, unload it, reload it, and assert the edit survived.",
+  "terms": [
+   "world streaming",
+   "open world loading",
+   "level streaming",
+   "World Partition",
+   "streaming sources",
+   "additive scenes",
+   "infinite world",
+   "chunk loading",
+   "Minecraft chunks",
+   "load radius hysteresis",
+   "Data Layers",
+   "Level Streaming Volumes"
+  ]
+ },
+ "save-games": {
+  "prompt": "Save an explicit, versioned data structure (not a dump of live objects): a version number, then only the state that matters, with stable IDs for world objects. Write to a temporary file and rename it over the old one (or keep two slots) so a crash or power loss mid-write never destroys the last good save; add a checksum. On load, migrate old versions step by step. Save asynchronously, and use the platform's save API on consoles.",
+  "symptoms": [
+   "opened chests or killed bosses reset after loading",
+   "a patch breaks existing saves",
+   "loading a save shows the default state for a frame before the saved state pops in",
+   "saving causes a visible hitch",
+   "a crash or power loss during save corrupts the file"
+  ],
+  "engines": {
+   "unity": "Plain C# save-data classes serialized with JsonUtility (or a JSON library) to Application.persistentDataPath; PlayerPrefs only for small settings. On consoles use the platform save-data API.",
+   "unreal": "USaveGame subclass with UGameplayStatics::AsyncSaveGameToSlot / AsyncLoadGameFromSlot; mark actor properties with the SaveGame specifier and serialize them with FMemoryWriter plus FObjectAndNameAsStringProxyArchive (ArIsSaveGame = true).",
+   "godot": "Group persistent nodes, have each return a Dictionary, write with FileAccess as JSON or with store_var for binary; ResourceSaver for Resource-based saves."
+  },
+  "vr": "Autosave at natural pauses rather than during action, and use async writes to avoid save hitches. Save the player's position and facing so loading does not drop them inside geometry or facing a wall. Each store has its own save service and rules (Steam Cloud on PC, Meta's cloud backup on Quest, the save-data library on PS5); test restoring a save on a second device.",
+  "avoid": "Do not build versioned migrations, slots, checksums and stable-ID registries for a game with no lasting progress (arcade, single session, jam game): a high score and settings go in PlayerPrefs, ConfigFile or one small JSON file. Do not serialize the live scene or engine objects to avoid writing a data structure; any code change breaks old saves. Add each extra only when the game needs it: a version number from day one, atomic write (temp file then rename) once the save holds more than a few values, stable IDs once the world has objects that change.",
+  "verify": "Round trip test: save, load, save again and assert both files are byte-identical (or the same hash). Keep a fixture save file from each shipped version in the repo and assert the current build loads and migrates every one. Simulate a crash by truncating the temp file mid-write and assert the previous save still loads, and corrupt one byte and assert the checksum rejects it. Time the save on the main thread: it should stay below one frame (16 ms) or run async with no frame above 2x the median.",
+  "terms": [
+   "save system",
+   "save and load",
+   "serialization",
+   "savegame",
+   "PlayerPrefs",
+   "persistence",
+   "atomic save",
+   "save file corruption",
+   "save versioning",
+   "USaveGame",
+   "persistentDataPath",
+   "autosave"
+  ]
+ },
+ "save-migrations": {
+  "prompt": "Deserialize to versioned data. Apply ordered pure migrations using historical IDs. Validate the complete result before publishing and preserve unknown future saves.",
+  "symptoms": [
+   "A reordered catalog corrupts old numeric inventory IDs",
+   "A missing count defaults to zero and deletes old items"
+  ],
+  "engines": {
+   "unity": "Keep versioned serializable DTOs apart from scene objects.",
+   "unreal": "Migrate SaveGame data before spawning actors.",
+   "godot": "Validate parsed dictionaries before building nodes."
+  },
+  "vr": "Migrate gameplay preferences separately from device calibration.",
+  "avoid": "Avoid a migration for a purely visual change with identical stored meaning.",
+  "verify": "Load fixtures for every released version and compare canonical current objects. Assert a second migration is a no-op and future bytes stay unchanged.",
+  "terms": [
+   "schema evolution",
+   "serialization",
+   "save version"
+  ]
+ },
+ "script-vm": {
+  "prompt": "Implement per-actor instruction pointers, wait timers and a bounded dispatch loop. Validate opcodes and branch targets. Yield explicitly on budget exhaustion.",
+  "symptoms": [
+   "A script jumps to itself and never executes WAIT",
+   "One guard waiting at a gate blocks all patrols"
+  ],
+  "engines": {
+   "unity": "Tick interpreter instances from a bounded Update pass.",
+   "unreal": "Advance each script from a scheduled gameplay tick.",
+   "godot": "Store the program in a Resource and state per actor."
+  },
+  "vr": "Keep script work off the headset pose submission path.",
+  "avoid": "Prefer a small state machine when behavior has only two fixed states.",
+  "verify": "Run two instances at different offsets. Insert a self-jump and assert the update returns within the dispatch budget while the other actor advances.",
+  "terms": [
+   "bytecode",
+   "program counter",
+   "instruction budget"
+  ]
+ },
+ "fixed-point-math": {
+  "prompt": "Introduce a Fixed type for all simulation state: int64 storage with 32 fractional bits (or int32 with 16 if range allows), operators +,-,* (128-bit or split multiply, then >> FRAC with rounding), / (pre-shift, check divide-by-zero), comparisons, saturating variants, and conversions from float only at load time or for display. Provide sin/cos via a 4096-entry table with interpolation, sqrt via integer Newton steps, and atan2 via table. Add unit tests that compare with double precision over the expected range and a fuzz test for overflow. Ban float in the simulation module with a lint rule.",
+  "symptoms": [
+   "objects teleport or wrap around when they go far from the origin",
+   "slow movement stops completely because small steps round to 0",
+   "replays diverge only between platforms or compiler settings",
+   "jittery rotation from a coarse sine table",
+   "audio crackles or clips after gain changes in integer DSP code"
+  ],
+  "engines": {
+   "unity": "No fixed-point type in the engine or Unity.Mathematics. Write or adopt a Fixed struct for simulation code, keep it in a separate assembly with no UnityEngine float maths, and convert to Vector3 only for rendering.",
+   "unreal": "No engine fixed-point type. Implement one in a plain C++ module (int64 with operators), keep it out of Blueprint-exposed gameplay floats, and convert to FVector for display.",
+   "godot": "No built-in fixed type, but GDScript ints are 64-bit, so a 32.32 or 48.16 scheme works in script; use C# or GDExtension for heavy maths and convert to Vector3 for nodes."
+  },
+  "vr": "Rendering in VR should stay in floats, but if a VR game uses lockstep or rollback, cross-play between Quest (ARM), PC VR (x86) and PSVR2 (x86) is exactly the case where float results can differ. Keep the shared simulation in fixed point and quantize tracked head and hand poses into it at a known precision.",
+  "avoid": "Don't use fixed-point for rendering, UI, audio effects, or any code whose results never need to match across machines; floats are simpler and fast. If the game isn't lockstep, rollback or replay-critical, or ships on one platform and build, a float simulation with a fixed timestep and a seeded RNG is usually deterministic enough, but test it. Look for an existing library before writing your own.",
+  "verify": "Unit test every operation against double precision over the expected range, and require an error below one unit of the last place (2^-16 for 16.16). Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0.",
+  "terms": [
+   "fixed point",
+   "fixed-point arithmetic",
+   "16.16",
+   "fixed_t",
+   "FRACBITS",
+   "Q16.16",
+   "integer math determinism",
+   "cross-platform determinism",
+   "float vs fixed",
+   "FixedMath",
+   "deterministic floats"
+  ]
+ }
+}

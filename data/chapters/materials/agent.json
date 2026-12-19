@@ -1,0 +1,379 @@
+{
+ "surface-finish": {
+  "prompt": "Render two equal spheres under the same white light with a GGX distribution, Smith visibility and Schlick Fresnel. Expose roughness and metalness separately and keep exposure fixed.",
+  "symptoms": [
+   "paint looks too polished",
+   "highlights spread too far"
+  ],
+  "engines": {
+   "unity": "Compare Lit material smoothness with one minus roughness.",
+   "unreal": "Drive Roughness and Metallic from separate material parameters.",
+   "godot": "Set StandardMaterial3D roughness and metallic independently."
+  },
+  "vr": "Inspect tiny specular highlights in motion at eye resolution.",
+  "avoid": "Use a simpler unlit material when the artwork must stay constant under changing light.",
+  "verify": "Sweep roughness at fixed metalness and compare highlight width at the same exposure.",
+  "terms": [
+   "specular highlight",
+   "roughness",
+   "metallic workflow",
+   "PBR"
+  ]
+ },
+ "decals": {
+  "prompt": "Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. Draw the box; in the pixel shader rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.",
+  "symptoms": [
+   "bullet holes or grime need to go onto any surface, including curved and moving ones",
+   "my decal flickers or z-fights with the wall",
+   "the decal stretches on steep or curved surfaces",
+   "decals look flat and ignore lighting and the normal map",
+   "frame time rises when many decals overlap or one decal covers the screen",
+   "i need to hide the seam between two materials or break up a repeating texture"
+  ],
+  "engines": {
+   "unity": "URP: add the Decal Renderer Feature to the Renderer asset, then put Decal Projector components in the scene with a Shader Graph material of the Decal type. Technique is Automatic, DBuffer or Screen Space. DBuffer writes Albedo, Albedo Normal or Albedo Normal MAOS (it can also change metallic, smoothness and occlusion), needs a depth-normal prepass and does not work on OpenGL ES or on particles and terrain details. Screen Space reconstructs normals from depth (Normal Blend Low, Medium, High = 1, 3 or 5 depth samples) and is recommended for tile-based mobile GPUs. Decals do not project onto transparent surfaces, and the SRP Batcher is not used, so use one atlas and GPU instancing. HDRP adds Decal Layers, Angle Fade (needs Decal Layers) and Affects Transparent (its textures share one atlas).",
+   "unreal": "A Decal Actor with a material whose Material Domain is Deferred Decal (Blend Mode Translucent or Alpha Composite). Decal Response chooses which of Color, Normal and Roughness it writes; DBuffer decals write into small buffers before the base pass, need the depth prepass and are not supported on mobile. The Decal Actor has Fade Screen Size, Fade Start Delay, Fade Duration and Sort Order (higher renders on top). Mesh decals apply a decal material to a static or skeletal mesh with no projection, so they follow splines and wrap edges, but they sort by depth with no artist sort order. For roads and landscape detail consider Runtime Virtual Texturing, which caches the result instead of drawing it every frame. Substrate needs DBuffer decals on, per the decal docs.",
+   "godot": "Decal node (Godot 4). Albedo, Normal, ORM and Emission textures; Albedo Mix 0 for normal and ORM-only decals such as footsteps or wet puddles; Normal Fade (0.0 to 0.999) against stretching, Upper and Lower Fade, Distance Fade, Cull Mask, and Sorting Offset for overlapping order. Decals cannot change height or use custom shaders. Forward+ clusters decals together with lights and probes (default limit 512 clustered elements, Max Clustered Elements). Mobile and Compatibility allow 8 decals per mesh; Compatibility allows 64 per view (Max Decals). Rendering > Textures > Decals > Filter controls decal filtering."
+  },
+  "vr": "Projected decals reconstruct from the depth buffer, so with single-pass stereo each eye must read its own depth. Keep decal counts and screen coverage low because the cost is per eye. Close up in VR a flat decal on a curved surface or one without a normal map is obvious, so give hero decals normals and angle fade.",
+  "avoid": "If the detail never changes, bake it into the texture, a trim sheet or a mesh instead; that costs nothing at runtime. Do not use projected decals on skinned characters, on transparent surfaces or in a mobile tile-based renderer with a tight budget unless you know the engine path supports it. For roads and long strips on known geometry, a mesh decal or spline mesh is cheaper and cleaner than a stack of boxes. For a few bullet holes in a small game, a pooled quad with a depth bias is enough.",
+  "verify": "Draw the decal boxes in wireframe and an overdraw heat map. Check that a decal that touches no surface produces zero pixels, and that moving the box by 1 meter moves the mark without a seam. Print the number of active decals per frame (should be at or under the cap) and the screen fraction covered by the largest box; under about 25 percent is a good starting target. Put a decal on a wall that meets a floor at 90 degrees and confirm the angle fade removes the stretched part on the floor. Capture GPU time with 0, 64 and 256 decals; expect it to grow roughly with covered pixels, not with the count.",
+  "terms": [
+   "deferred decals",
+   "DBuffer decals",
+   "screen-space decals",
+   "projected decals",
+   "box decals",
+   "decal projector",
+   "mesh decals",
+   "forward decals",
+   "clustered decals",
+   "tiled decals",
+   "Decal Renderer Feature",
+   "Decal Actor",
+   "bullet holes",
+   "blood splatter",
+   "decal atlas",
+   "Decal node",
+   "Runtime Virtual Texture"
+  ]
+ },
+ "weathering-masks": {
+  "prompt": "Build a weathering layer applied after the base material. Inputs per pixel: curvature (0.5 flat), AO, height (0 low, 1 high), shading normal in world space, world position; globals dirt, wet and snow in 0 to 1. Edge wear = smoothstep(0.55, 0.75, curvature + (noise - 0.5) * 0.3) * dirt. Cavity grime = (1 - AO)^2 * dirt. Wet: porosity = smoothstep(0.4, 0.8, roughness) * (1 - metallic); albedo *= lerp(1, lerp(1, 0.2, porosity), wet); roughness *= lerp(1, lerp(1, 0.2, porosity), 0.5 * wet); pool = saturate((wet * 0.6 - height) * 8): flat normal, roughness 0.02. Snow = smoothstep(0.55, 0.85, N.up + noise) * snow. Debug: one grayscale view per mask.",
+  "symptoms": [
+   "dirt and wear need to appear on any asset without hand painting each one",
+   "i want rain to make the world wet and leave puddles",
+   "snow should cover only the tops of objects and not the undersides",
+   "wet surfaces look like plastic or are too dark everywhere, even on metal",
+   "the edges of my props look too clean and brand new"
+  ],
+  "engines": {
+   "unity": "No built-in weathering node in Lit or Terrain Lit that I could find; build it as a Shader Graph subgraph using the Normal Vector node (World space) and the Position node (World space) with a noise node. Use baked curvature and AO packed into a mask texture or vertex colors. Wet or dirty patches can also come from decals: URP DBuffer Surface Data Albedo Normal MAOS changes base color, normal, metallic, smoothness and occlusion, so a decal can darken and gloss a spot. For terrain the Shader Graph Terrain Shaders sample has an Altitude Mask and a Terrain Angle Mask (white on flat, black on steep) that drive snow and rock automatically.",
+   "unreal": "In a material, take the Pixel Normal in world space and use its Z (Unreal is Z-up) for the up mask; Absolute World Position drives height. DistanceToNearestSurface and DistanceFieldGradient give contact and cavity masks for any mesh when Generate Mesh Distance Fields is on. Paint masks with mesh vertex color, or write wetness into a Runtime Virtual Texture over the landscape. Water over a base layer can be built with Substrate's vertical layering; the UE 5.9 docs page marks Substrate as Beta. Landscape Layer Blend can drive the wet and snowy variants of a layer.",
+   "godot": "StandardMaterial3D has no wetness or snow. In a spatial fragment shader, NORMAL is in view space; the world normal is (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, and render_mode world_vertex_coords gives world-space vertex data in vertex(). Use that .y for the up mask. Decal nodes can carry wetness: set Albedo Mix to 0 for normal and ORM-only decals such as puddles and footprints. Terrain3D has an Auto Shader that picks textures by slope and height, and its world-normal blend adjustment lets a normal map shape an overlay."
+  },
+  "vr": "Wet and snowy looks depend on highlights and reflections that differ per eye, so check puddle reflections (probes or screen-space) in stereo; a screen-space-only puddle can look wrong in a headset. Keep the noise that breaks masks in world space so it does not swim between eyes.",
+  "avoid": "If the conditions do not change at runtime, bake the weathering into the textures (a Substance smart material or generator): it is cheaper, art-directable and exact. Do not use screen-space curvature for edge wear on low-poly assets; bake it. Do not run all four effects on every pixel of a mobile game: turn on only the ones that change (usually wetness or snow), and use a decal or a vertex color blend for the rest. If a prop is rotated at will and should look the same from every side, a world-up snow mask will put snow on the wrong face.",
+  "verify": "Add one debug view per mask (edge wear, cavity, wet, pool, snow) in grayscale, and check each on a cube, a sphere and a rotated prop. Check that at wet = 1 and porosity 1 the albedo is multiplied by 0.2 (Lagarde's chosen floor; his measured data spans 0.2 to 1.0), that a metal albedo does not change, and that puddle pixels have roughness near 0.02 and a flat normal. At snow = 1 the faces with normal.y below 0.5 must be unchanged, and a surface under a roof must stay clear. Compare GPU time with all effects on and with all at 0; the branch for amount 0 should cost close to nothing if you skip it.",
+  "terms": [
+   "procedural wear",
+   "edge wear",
+   "cavity dirt",
+   "wet surfaces",
+   "wetness shader",
+   "puddles",
+   "rain wetness",
+   "snow accumulation",
+   "procedural snow",
+   "moss mask",
+   "smart material",
+   "smart mask",
+   "curvature mask",
+   "dirt mask",
+   "dynamic weather materials",
+   "material layering",
+   "world aligned blend",
+   "up vector blend"
+  ]
+ },
+ "triplanar-mapping": {
+  "prompt": "Add a triplanar function: inputs position (world or object), normal, texture set, tile size in meters, sharpness. Build uvX = p.zy, uvY = p.xz, uvZ = p.xy, flipping u by the sign of the matching normal component so grain and text do not mirror on back faces. Weights w = pow(abs(n), sharpness), w /= w.x + w.y + w.z; start sharpness at 4 (2 for soft soil, 8 for rock). Blend albedo, normal and packed data by w. For normals use the whiteout blend: add the surface normal's matching components, multiply z, swizzle to world space, normalize after blending. Use world position for terrain, object position for moving props. Add a debug view that colors pixels by dominant axis, and a checker toggle.",
+  "symptoms": [
+   "texture stretches on cliffs and steep terrain",
+   "voxel or marching-cubes mesh has no UVs to texture with",
+   "terrain texture streaks down vertical faces",
+   "triplanar normals look flat or lit from the wrong side",
+   "visible seam or muddy band where two projections meet"
+  ],
+  "engines": {
+   "unity": "Shader Graph (Unity 6, Shader Graph 17): Triplanar node with inputs Texture, Sampler, Position, Normal, Tile and Blend (a value of 0 weights all planes equally; higher favors the plane the normal faces), Type Default or Normal, Input Space defaulting to AbsoluteWorld and, for Normal type, Normal Output Space defaulting to Tangent. It samples three times per node, so use one node per map. HDRP Lit: Base UV Mapping can be set to Triplanar (or Planar), and Detail UV Mapping follows it; tiling and offset are in object space there. I found no triplanar option in the URP Lit reference, so use Shader Graph. Trap: custom triplanar shaders need a meta pass or they bake as black albedo.",
+   "unreal": "Material functions: WorldAlignedTexture (TextureObject, TextureSize in world units, WorldPosition, an up-axis input and a projection transition contrast; outputs XY Texture, Z Texture and XYZ Texture), WorldAlignedNormal (outputs XY, XYZ, XYZFlatTop and Z), WorldCoordinate3Way (three textures with blend exponent and multiplier inputs, plus a Normal input) and LocalAlignedTexture (projects in local space). Landscape: the Landscape Layer Coords node has Mapping Type TCMT Auto, XY, XZ or YZ, and XZ and YZ are the ones recommended for side-projected textures. Per the 80 Level article, the simple normal blend can light a sphere like a cube; Unreal's WorldAlignedNormal_HighQuality is the accurate and costlier one, so check which your function uses.",
+   "godot": "StandardMaterial3D (UV1 and UV2): Triplanar (uv1_triplanar, default off), Sharpness (uv1_triplanar_sharpness, default 1.0; lower blends softer, higher sharper, so raise it), and World Triplanar (uv1_world_triplanar). By default triplanar is computed in object local space; World Triplanar switches to world space so one texture continues across meshes. For terrain or custom blending write a spatial shader; Visual Shader also has a triplanar texture parameter node."
+  },
+  "vr": "Three fetches per map hurt on standalone headsets, so use biplanar or a top-plus-side pair there. Triplanar weights depend only on position and normal, not on the eye, so there is no extra per-eye swimming; the risk is shimmer from wrong mips at axis switches, which the gradient fix removes.",
+  "avoid": "Do not use triplanar on meshes with good authored UVs: you pay three fetches per map and lose baked UV2 lighting and unique detail. Do not use world-space projection on moving or rotating props, where the texture swims; use object space. Do not triplanar a surface that only ever faces up; plain planar is one fetch. On mobile or standalone VR choose biplanar (two fetches) or a top-plus-side pair, and drop the normal map on far LODs.",
+  "verify": "Four tests. Weights: for 100,000 random unit normals check that w.x + w.y + w.z is 1 within 1e-5 and that the three weights are equal at (1,1,1)/sqrt(3). Flat normal map: feed a constant (0,0,1) tangent normal and require the blended world normal to equal the geometric normal within 1 degree for all normals; the naive and swizzle-only versions fail this. Seams: render a checker on a sphere and compare adjacent pixels across the blend band; no step larger than one texel color change, and in biplanar mode an edge detector should find no one-pixel lines. Cost: confirm in a frame capture that a triplanar material issues 3 samples per map (2 for biplanar) and note the frame time against the UV version (starting thresholds).",
+  "terms": [
+   "triplanar",
+   "tri-planar",
+   "box mapping",
+   "box projection",
+   "world aligned texture",
+   "world-aligned texture",
+   "WorldAlignedTexture",
+   "WorldAlignedNormal",
+   "Triplanar node",
+   "biplanar",
+   "RoundCube mapping",
+   "autotexture",
+   "planar projection",
+   "UV-free texturing",
+   "uv1_triplanar",
+   "stochastic triplanar",
+   "terrain texturing"
+  ]
+ },
+ "height-blending": {
+  "prompt": "Add height blending to the terrain or layered-material shader. Per layer you have albedo, normal, roughness and a height in the albedo alpha (0 to 1, centered near 0.5). Weights come from a splat map (RGBA = 4 layers) and sum to 1. Per pixel: s_i = height_i * heightStrength + weight_i; m = max(s_i) - window; w_i = max(s_i - m, 0); w_i /= (sum(w_i) + 1e-4). Start with heightStrength 0.5 and window 0.2, and expose both. Blend albedo, normal and roughness with the same w_i, then renormalize the normal. Add two debug views: the winning layer as a flat color, and w_i as RGB.",
+  "symptoms": [
+   "terrain texture transitions look like a blurry cross-fade",
+   "sand fades over the rocks instead of settling between them",
+   "grass to dirt blend looks smeared and fake",
+   "a vertex color blend between two materials looks like a low-opacity overlay",
+   "the border between two terrain layers is a straight soft line that ignores the stone shapes"
+  ],
+  "engines": {
+   "unity": "Built-in Terrain with the Terrain Lit shader (URP and HDRP): give each Terrain Layer a Mask Map (R metallic, G occlusion, B height, A smoothness) and turn on Enable Height-based Blend on the Terrain Lit material; with it off, the per-layer Opacity as Density option appears instead. Use Channel Remapping on the mask map to stretch the height range. For custom control the Shader Graph Terrain Shaders sample (Shader Graph 17.3, Unity 6.3) has Blend Layers Alpha plus a HeightMask node and array-texture shaders that need only 6 samples for 4 layers. Painted layers: up to 8 in HDRP; URP adds a pass for each set of 4.",
+   "unreal": "Landscape material: add one Landscape Layer Blend node and set each layer's Blend Type to LB Weight Blend, LB Alpha Blend or LB Height Blend; the Height input shows up on LB Height Blend layers, so wire it to the height channel of that layer's texture. If every layer is LB Height Blend, areas with no weight can render black and normals can become (0,0,0); make one layer LB Alpha Blend (Epic's example is a Soil layer) or paint a non-zero base. To blend placed meshes and road splines into the landscape, write them into a Runtime Virtual Texture with the Runtime Virtual Texture Output node instead of overlaying geometry.",
+   "godot": "StandardMaterial3D has no height blending. The Terrain3D plugin (C++ GDExtension for Godot 4) does it: put height in the albedo alpha and roughness in the normal alpha of each texture set (up to 32 sets); without a height texture there is no height blending. It stores a base ID, an overlay ID and a blend value per vertex rather than a splat map, and Terrain3DMaterial.displacement_sharpness (default 0.5) softens the transition. For your own material, use a spatial shader with a Texture2DArray (sampler2DArray), vertex color or a splat texture as weights, and the formula above."
+  },
+  "vr": "Height blending is a per-pixel effect and holds up in stereo; the cost is the extra samples in both eyes. In VR the player looks at the ground up close, so keep the blend on near layers and drop parallax and extra layers first when the budget is tight.",
+  "avoid": "Skip it for flat or stylized materials with no relief, for far terrain where the border is a few pixels wide, and for materials that have no real height map (a gray copy of the albedo makes noisy borders). Do not choose a plain lerp to save time: the Unity sample could not measure a cost difference between simple and height blending, so cost is not the reason. The real reasons to skip are missing height data and too many layers, because every extra layer adds texture samples.",
+  "verify": "Render the debug view that shows the winning layer as a flat color next to the normal output, and check at a sand-to-rock border that the border follows the stone shapes and not a straight soft line. Check that a pixel painted at weight 1 for one layer shows only that layer (the other three w_i must be exactly 0). Print the sum of w_i before normalizing and count pixels where it is under 0.001: it should be 0. Compare GPU time with a plain lerp on the target device; expect no measurable change when height is in the albedo alpha, and one extra sample per layer when it is a separate texture.",
+  "terms": [
+   "height blend",
+   "height lerp",
+   "heightmap-based blending",
+   "texture splatting",
+   "splat map",
+   "terrain layer blending",
+   "LB Height Blend",
+   "Landscape Layer Blend",
+   "Enable Height-based Blend",
+   "HeightMask",
+   "vertex color blending",
+   "material blending",
+   "depth blending",
+   "Terrain Lit",
+   "index map terrain"
+  ]
+ },
+ "anti-tiling": {
+  "prompt": "Write sampleNoTile(tex, uv) and use it in the ground and wall shaders behind a quality switch. Mode 0 is a plain sample. Mode 1 samples twice with offsets chosen by a low-frequency noise (Quilez technique 3, 2 fetches). Mode 2 is hex tiling, 3 fetches: per hex cell, hash to a random offset (and a rotation of up to 180 degrees); weights from the hex barycentric coordinates raised to a contrast power (start 0.6), then a variance-preserving blend toward the texture's mean color. Always sample with textureGrad using derivatives of the original uv so mipmaps stay continuous. Rotate normal-map vectors back by the same angle. Debug views: tint each hex cell, and a flat checker test texture.",
+  "symptoms": [
+   "i can see the texture repeating on the ground from far away",
+   "the terrain shows a grid of bright and dark blobs",
+   "large floors or walls look like wallpaper",
+   "the texture is seamless but the repetition still shows",
+   "randomizing uv offsets made visible lines appear at the tile borders"
+  ],
+  "engines": {
+   "unity": "Unity 6 has no stochastic sampling in the standard Lit shaders. The Shader Graph Terrain Shaders sample (Shader Graph 17.3, Unity 6.3) has three tile break-up layer types: Rotation (2 samples per texture, the second rotated 90 degrees and blended by a mask), Procedural (2 samples, procedural mask) and Hex (3 samples with random offset, rotation and scale per hex). Per layer in CNM packing Hex takes 9 samples, Rotation 7, Procedural 6 and Simple 3; in the cheaper CSNOH packing 6, 5, 4 and 2. The Unity Labs procedural-stochastic-texturing package adds a Sample Procedural Texture 2D node (histogram-preserving) but is an archived fork built on Shader Graph 6.7, so expect to port it.",
+   "unreal": "I found no built-in stochastic or anti-tiling node in the UE 5.9 material expression docs. Common routes: multiply a large-scale macro texture or noise into Base Color, use Mohsen Tabasi's free MIT-licensed Hextile HLSL shader for Unreal (an implementation of Mikkelsen's paper), or write the sampling in a Custom node with explicit gradients. For terrain, interrupt repetition with decals and with road or spline meshes written into a Runtime Virtual Texture.",
+   "godot": "No built-in anti-tiling in StandardMaterial3D. In a spatial shader use textureGrad() (available in Godot 4) with derivatives of the original uv and port the Quilez or hex code almost line for line. The Terrain3D plugin offers Terrain3DMaterial.macro_variation_enabled (two noise patterns at different scales and colors), dual_scaling_enabled (one texture gets a second scale by camera distance), and per-texture detiling_rotation and detiling_shift on Terrain3DTextureAsset. Godot's own decal docs also recommend Decal nodes to break up repetition."
+  },
+  "vr": "Break-up shaders add 2 to 3 times the texture fetches in both eyes, and the ground you stand on is the most scrutinized surface. Spend the budget on the nearest ground and use macro variation farther out. Test head motion for shimmer: wrong gradients make the tile borders crawl.",
+  "avoid": "Do not start with hex or histogram-preserving sampling. A bigger tile size, one macro-variation overlay, layers at different tile rates and some props or decals remove most visible repetition for a fraction of the cost, and Unity's own guide lists these first. Skip stochastic sampling on structured textures (bricks, planks, tiles, text) where it breaks straight lines, and on mobile where 3 samples per layer is too much. If a texture is a unique hand-made asset, use a bigger texture or trim sheet instead.",
+  "verify": "First render a flat numbered or checker test texture on the surface to see tile borders and rotation directly, and confirm there is no thin line at any border (compare neighboring pixels across a border; a mip bug shows as a 1-pixel bright line). Then take a screenshot of open ground at the farthest visible distance with the technique on and off, and compute the autocorrelation of the luminance: the peak at the tile period should drop by at least half (a starting threshold, not a law). Record GPU time: expect the sample count to rise by the number of extra fetches, 2x or 3x.",
+  "terms": [
+   "texture tiling",
+   "tile breakup",
+   "tiling breakup",
+   "detiling",
+   "de-tiling",
+   "anti-tile",
+   "stochastic texturing",
+   "stochastic sampling",
+   "procedural stochastic texturing",
+   "hex tiling",
+   "hextile",
+   "texture bombing",
+   "histogram-preserving blending",
+   "macro variation",
+   "macro texture",
+   "detail texture",
+   "texture repetition",
+   "no-tile texture",
+   "randomized texture tiling"
+  ]
+ },
+ "subsurface-scattering": {
+  "prompt": "Add subsurface as an opt-in material flag. Render diffuse and specular lighting into separate buffers, with a mask for SSS pixels. After lighting, blur the diffuse buffer only: two separable passes, 7 to 11 samples each, weights from Burley's profile R(r) = (e^(-r/d) + e^(-r/3d)) / (8 pi d r), d per RGB channel in centimeters (start skin at 0.5 in red, half that in green, a quarter in blue). Scale the radius by 1/depth, drop a tap when linear depth differs from the center by more than the kernel width, and renormalize. Add specular back unblurred. For thin parts add transmission: pow(saturate(dot(V, -normalize(L + N * 0.2))), 4) * thinness (1 where thin). Debug views: SSS mask, thinness, blur radius in pixels.",
+  "symptoms": [
+   "skin looks like plastic or wax",
+   "ears and fingers do not glow when lit from behind",
+   "leaves and grass look opaque and flat against the sun",
+   "bright halo around a character's silhouette or ears after the skin blur",
+   "marble, candle or jade looks like painted stone"
+  ],
+  "engines": {
+   "unity": "HDRP only. On the Lit material set Material Type to Subsurface Scattering (blur plus transmission) or Translucent (transmission only, no blur) and assign a Diffusion Profile asset (Assets > Create > Rendering > HDRP Diffusion Profile); with no profile HDRP does no SSS. Profile fields: Scattering Color, Multiplier, Max Radius, World Scale (1 unit = 1 meter), Texturing Mode (Post-Scatter, or Pre- and Post-Scatter), Dual Lobe settings, and for transmission Transmission Mode (Thick Object uses shadow maps, Thin Object is for leaves), Transmission Tint and Min-Max Thickness (mm). Material inputs: Subsurface Mask, Thickness Map and Thickness. Enable SSS and Transmission in the HDRP Asset and Frame Settings; the High Quality option costs about 2.5 times more. SSS materials do not use Metallic. URP has no SSS, so use wrap lighting or a Shader Graph with the fast translucency formula.",
+   "unreal": "Shading models: Subsurface (Opacity plus Subsurface Color; cheap, no blur), Preintegrated Skin (same inputs, tuned for skin), Subsurface Profile (screen-space; asset with Scatter Radius, Subsurface Color, Falloff Color, Boundary Color Bleed, plus a Burley Normalized group with Enable Burley, Mean Free Path Color and Distance, and a Transmission group; Burley requires Temporal AA, and Metallic is unavailable) and Two Sided Foliage (Subsurface Color sets how much light passes through leaves). Opacity masks the SSS strength. Console: r.SSS.Scale, r.SSS.SampleSet, r.SSS.Checkerboard, ShowFlag.VisualizeSSS 1. Substrate (Beta in the 5.9 docs) puts SSS on the Slab: SSS MFP, SSS MFP Scale, and profile, wrapped or simple-volume types.",
+   "godot": "StandardMaterial3D, Forward+ renderer only (not Mobile or Compatibility): Subsurface Scattering group with subsurf_scatter_enabled, subsurf_scatter_strength (default 0), a strength texture and subsurf_scatter_skin_mode (tuned for skin). Transmittance: subsurf_scatter_transmittance_enabled with color, depth (0.1) and boost. Back Lighting (backlight_enabled, backlight color) for leaves, grass and ears. Project Settings > Rendering > Environment > Subsurface Scattering: quality (1), scale (0.05) and depth_scale (0.01); high scale values show sample artifacts and a large depth scale lets light leak across depth gaps. The cheap route in any renderer is Diffuse Mode = Lambert Wrap."
+  },
+  "vr": "A screen-space pass runs per eye and faces are viewed close, so the kernel covers many pixels: cap its radius in pixels and its sample count. On standalone headsets use wrap lighting or a pre-integrated lookup, which need no extra pass or buffer.",
+  "avoid": "Do not enable screen-space SSS for the whole scene or for distant characters; below about a pixel of kernel radius it costs a full-screen pass for no visible change. Do not use it on transparent materials or stylized characters. For leaves and grass use wrap lighting or fast translucency; for a soft toon look use a colored shadow ramp. If your skin looks wrong, check specular, roughness and normal maps before adding more scattering.",
+  "verify": "Four numbers. Energy: blur a flat white SSS plane lit by a directional light and compare the mean of a 128 by 128 region before and after; the ratio should be within 1 percent of 1.0. Halo: put an SSS head 0.5 m in front of a bright red wall and compare red in the head's silhouette pixels (within 3 pixels of the edge) before and after the blur; with depth weights on, the change should stay under 3 percent of the unblurred value, and noticeably more with them off. Specular: the specular buffer must be bit-identical before and after the pass. Transmission: the term must read 0 (within 0.01) when the light is on the camera side of a thin plane and clearly above 0 when it is behind; log the SSS pixel count at 1, 5 and 20 meters and expect it to drop to 0 where the radius falls under a pixel.",
+  "terms": [
+   "SSS",
+   "subsurface scattering",
+   "sub-surface scattering",
+   "translucency",
+   "transmission",
+   "BSSRDF",
+   "diffusion profile",
+   "Diffusion Profile",
+   "Subsurface Profile",
+   "separable SSS",
+   "screen-space SSS",
+   "SSSSS",
+   "pre-integrated skin",
+   "normalized diffusion",
+   "Burley diffusion",
+   "wrap lighting",
+   "half lambert",
+   "fast translucency",
+   "back lighting",
+   "thin translucency",
+   "Two Sided Foliage",
+   "thickness map",
+   "skin shading",
+   "Preintegrated Skin"
+  ]
+ },
+ "microfacet-brdf": {
+  "prompt": "Write one shared shading include with D_GGX, a height-correlated Smith visibility V and Schlick Fresnel. Inputs: baseColor, metallic, perceptualRoughness, reflectance (default 0.5). Use alpha = r*r, with r clamped to at least 0.045 (0.089 in half precision). f0 = lerp(0.16 * reflectance^2, baseColor, metallic); diffuse = baseColor * (1 - metallic). Bake a 32x32 table of the specular albedo E over (NoV, r) once, and multiply the specular lobe by 1 + f0 * (1/E - 1). Add specular AA: kernel = 2 * 0.159 * fwidth(h.xy / |h.z|)^2, clamped to 0.18, added to alpha^2. Debug views: a row of white-furnace spheres (roughness 0 to 1) and a toggle that shows D, V and F separately.",
+  "symptoms": [
+   "rough metal looks dark and muddy next to polished metal",
+   "specular highlights sparkle or crawl on glossy normal-mapped surfaces",
+   "the highlight on a very smooth surface is a single hot pixel or vanishes",
+   "the roughness slider does nothing for half its range and then jumps",
+   "metal and plastic look like the same material"
+  ],
+  "engines": {
+   "unity": "HDRP and URP Lit use Smoothness, which is 1 minus perceptual roughness, so invert a roughness map. HDRP Mask Map packs R metallic, G occlusion, B detail mask, A smoothness. The Metallic workflow fixes dielectric F0 near 4 percent; HDRP's Specular Color Material Type sets it directly. HDRP Lit has Surface Options > Geometric Specular AA with Screen Space Variance (0 to 1) and Threshold; the docs list no defaults, so read them in the Inspector. I found no equivalent switch in the URP Lit reference. The docs do not say whether multi-scatter compensation is on, so run the white furnace test below.",
+   "unreal": "Default Lit takes Base Color, Metallic, Specular (default 0.5, about 4 percent reflectivity; leave it unless you are doing gems) and Roughness (0 mirror, 1 matte). The Material details panel has Normal Curvature To Roughness (normal_curvature_to_roughness in the Python API), a flag that changes roughness from screen-space normal changes; I found no page describing the exact filter, so compare with and without it. Substrate (Beta in the 5.9 docs; on by default in new projects since 5.7) drops Metallic and Specular for Diffuse Albedo, F0, F90 and Roughness on the Slab node, with dielectric F0 around 0.02 to 0.06 and conductors above 0.5. Substrate has a helper node that converts Base Color, Specular and Metallic.",
+   "godot": "StandardMaterial3D: roughness (default 1.0), metallic, and metallic_specular (default 0.5), which scales dielectric specular strength. Specular Mode defaults to SchlickGGX, Diffuse Mode to Burley. Specular AA lives in Project Settings > Rendering > Anti Aliasing > Screen Space Roughness Limiter: enabled by default, amount 0.25, limit 0.18, Forward+ and Mobile only, and the docs say TAA reduces specular aliasing more than the limiter does."
+  },
+  "vr": "Sparkle that differs between the two eyes is very noticeable and tiring, so keep specular AA on and the light roughness clamp in place. MSAA does not help: Godot's docs state it has no effect on shader-induced aliasing.",
+  "avoid": "Do not reach for this in toon, pixel or flat-shaded looks where highlights are drawn rather than computed; a ramp or a hard highlight is cheaper and easier to art-direct. Do not add multi-scatter compensation to every material by reflex: for dielectrics it adds about 6 percent at most and costs a lookup, so enable it for metals and rough specular only. Do not add specular AA when the game already runs TAA and has no glossy normal-mapped surfaces. Do not use this model for cloth, hair or skin.",
+  "verify": "Run three checks. White furnace: render spheres with base color 1, metallic 1 and roughness 0, 0.25, 0.5, 0.75 and 1 in a uniform white environment with tone mapping off, and print each sphere's mean; with compensation every mean should be within 3 percent of 1.0, and without it the roughness 1 sphere should read well below 1 (Kulla and Conty report close to 60 percent missing). Normalization: integrate D(h) * cos(theta_h) over the hemisphere numerically for alpha 0.1, 0.5 and 1; each should come out within 1 percent of 1. Sparkle: rotate a roughness 0.15 sphere with a high-frequency normal map for 120 frames and record the per-pixel standard deviation of highlight luminance; specular AA should cut it by at least half while the mean highlight brightness moves less than 10 percent (starting thresholds).",
+  "terms": [
+   "GGX",
+   "Trowbridge-Reitz",
+   "Cook-Torrance",
+   "Smith G",
+   "Schlick Fresnel",
+   "F0",
+   "NDF",
+   "specular BRDF",
+   "multiple scattering",
+   "multiscatter",
+   "energy compensation",
+   "white furnace test",
+   "specular anti-aliasing",
+   "geometric specular AA",
+   "Normal Curvature To Roughness",
+   "screen space roughness limiter"
+  ]
+ },
+ "material-lobes": {
+  "prompt": "Evaluate coat, sheen and base separately. For a thin dielectric coat, estimate transmission on entry and exit with (1 − F(NoL)) × (1 − F(NoV)). Evaluate the coat reflection with F(VoH). Reduce the base by directional sheen albedo. Check a lossless white furnace and isolate each lobe. Record shader and storage costs with optional lobes off and on.",
+  "symptoms": [
+   "car paint looks like flat colored plastic with no depth",
+   "velvet or cloth looks like hard plastic with no glow at the edges",
+   "brushed metal highlight is a round dot instead of a streak",
+   "need a soap bubble, oil slick or beetle shell color shift with angle",
+   "adding a coat or sheen layer makes the material brighter than the original"
+  ],
+  "engines": {
+   "unity": "HDRP Lit: Surface Options > Material Type is Standard, Anisotropy, Iridescence, Subsurface Scattering, Translucent or Specular Color. Coat Mask (0 to 1, default 0) is the only documented clear coat input, so check the Inspector before promising a separate coat roughness. Anisotropy has an Anisotropy slider, Anisotropy Map and Tangent Map; Iridescence has Iridescence Mask and a Layer Thickness map (the value 1 is 3 micrometers) with a remap range. For cloth, HDRP has Fabric Shader Graphs and presets (HDRP > Fabric > Cotton/Wool for diffuse fabrics with a Fuzz Map, Silk for anisotropic ones). URP: Lit has none of these; Complex Lit adds a Clear Coat checkbox with Mask and Smoothness only. For sheen, anisotropy or iridescence in URP, write a Shader Graph.",
+   "unreal": "Legacy shading models: Clear Coat adds Clear Coat and Clear Coat Roughness inputs (plus an optional second bottom normal); Cloth adds Fuzz Color and a Cloth mask; Anisotropy and Tangent inputs (anisotropy range -1 to 1) are on the material root. No built-in iridescence in the legacy path. Substrate (Beta in the 5.9 docs; on by default in new projects since 5.7) replaces these with a Slab BSDF: Anisotropy, Fuzz Roughness, Fuzz Amount, Fuzz Color, Second Roughness and weight, F0 and F90; a Substrate Thin-Film node computes F0 and F90 from film parameters; Vertical Layer stacks a coat over a base; Simple Clear Coat is the quick legacy-style node. Substrate Add is not energy plausible, so avoid it for physical layers.",
+   "godot": "BaseMaterial3D / StandardMaterial3D has Clearcoat (clearcoat_enabled, clearcoat 1.0 and clearcoat_roughness 0.5 once on; the docs call it a smaller specular blob added on top), Anisotropy (anisotropy_enabled, strength, flowmap; aligned to tangent space and best with flowmaps) and Rim (rim_enabled, rim, rim_tint) for fuzzy fabrics that scatters light and responds to lights, unlike an emission rim. There is no sheen BRDF or iridescence in the material; write a ShaderMaterial for them."
+  },
+  "vr": "View-dependent lobes (sheen, iridescence, coat Fresnel) differ per eye, which adds a convincing depth cue. High-frequency anisotropy or flow maps crawl as the head moves, so keep them smooth. On standalone headsets every layer is extra fetches and registers; bake sheen or iridescence into a view-angle ramp instead.",
+  "avoid": "Do not add a lobe because the material name sounds like it needs one. If the surface shows one highlight and no second reflection, rim glow, stretched streak or color shift, plain GGX is right. A wet look is usually a roughness drop and a darker albedo, not a coat. Hair needs a strand model, not anisotropy on a card. On low-end targets, replace sheen and iridescence with a ramp indexed by N dot V, and keep clear coat to hero materials.",
+  "verify": "Per-layer furnace test: with base albedo 1 and a uniform white environment, print the maximum pixel value for coat strength 0, 0.5 and 1, then the same for sheen color 0, 0.5 and 1; no value may exceed 1.0 (plus 0.02), and strength 0 must match the bare material to within 1/255. Anisotropy: set strength 0 and require identical output to the isotropic path; set it to 1 on a flat quad under a point light and measure the highlight's extent along the tangent and the bitangent, which should differ by a factor above 3 at roughness 0.3. Iridescence: render a sphere with film thickness 400 nm, IOR 1.3, and print the hue at N dot V 1.0, 0.6 and 0.2; at least two of the three should differ by 30 degrees or more (starting thresholds).",
+  "terms": [
+   "clear coat",
+   "clearcoat",
+   "lacquer",
+   "car paint",
+   "coat",
+   "sheen",
+   "fuzz",
+   "cloth shading",
+   "velvet",
+   "Charlie",
+   "Ashikhmin",
+   "anisotropy",
+   "anisotropic GGX",
+   "brushed metal",
+   "flow map",
+   "iridescence",
+   "thin film",
+   "goniochromatic",
+   "layered materials",
+   "albedo scaling",
+   "Substrate",
+   "Standard Surface",
+   "OpenPBR",
+   "KHR_materials_clearcoat",
+   "KHR_materials_sheen",
+   "KHR_materials_anisotropy",
+   "KHR_materials_iridescence"
+  ]
+ },
+ "eye-shading": {
+  "prompt": "Intersect the outer eye, compute reflection from its normal, refract the view ray into a recessed iris plane and reject invalid intersections. Keep the sharp reflected component out of skin diffusion.",
+  "symptoms": [
+   "reflected glints follow the iris",
+   "eyes look flat from the side"
+  ],
+  "engines": {
+   "unity": "Separate corneal smoothness from the iris mask in HDRP.",
+   "unreal": "Check the eye material against the geometry and iris depth it expects.",
+   "godot": "Use separate normal inputs for the outer highlight and iris lookup in a spatial shader."
+  },
+  "vr": "Intersect the iris from each eye position independently.",
+  "avoid": "Use a painted eye for small characters when gaze and lighting stay fixed.",
+  "verify": "Freeze gaze, sweep the lamp and check that the glint moves without shifting the pupil. Repeat from grazing views.",
+  "terms": [
+   "eye shader",
+   "corneal refraction",
+   "iris depth",
+   "catchlight"
+  ]
+ },
+ "hair-shading": {
+  "prompt": "Build consistent root-to-tip tangents. Isolate R, TT and TRT in reference views. Test shifted longitudinal lobes and absorption against a fiber reference under a moving light. Profile transparent overdraw separately.",
+  "symptoms": [
+   "hair looks like plastic",
+   "strand highlights flip on mirrored cards"
+  ],
+  "engines": {
+   "unity": "Check root-to-tip direction on HDRP Hair materials.",
+   "unreal": "Inspect Tangent and Scatter in the Hair shading model.",
+   "godot": "Supply an oriented tangent attribute to a custom hair-card shader."
+  },
+  "vr": "Test coverage stability and overdraw separately for each eye.",
+  "avoid": "Use a simpler anisotropic highlight on distant clumps.",
+  "verify": "Rotate a white key through front and back views. Compare the hue and peak angle of each isolated path.",
+  "terms": [
+   "Marschner",
+   "R TT TRT",
+   "hair cards",
+   "fiber scattering"
+  ]
+ }
+}

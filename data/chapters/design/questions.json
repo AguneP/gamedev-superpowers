@@ -1,0 +1,198 @@
+{
+ "core-loop-and-verbs": {
+  "question": "A team adds a grappling hook to their platformer. Playtesters use it only on the three marked grapple points and forget it exists elsewhere. What does that suggest about the design?",
+  "answers": [
+   "The grapple doesn't combine with jump, dash, or combat, leaving it outside the loop",
+   "The grapple hook lacks strong visual signifiers and sound cues on its anchor points",
+   "Players need a dedicated tutorial challenge explaining all grapple control timings"
+  ],
+  "why": "A verb earns its place by interacting with the others and with many challenges. If it is only useful on special markers, it is a separate mini-game. Let it pull enemies, extend jumps or cancel a dash, and it joins the loop."
+ },
+ "mda-framework": {
+  "question": "A designer wants a stealth level to feel 'more tense'. The team doubles guard vision range. Playtesters now say it feels 'frustrating, not tense'. In MDA terms, what went wrong?",
+  "answers": [
+   "They tuned a mechanic without tracking the dynamic: near-misses became instant detection",
+   "Tension is a presentation aesthetic driven by audio and lighting rather than mechanics",
+   "Guard patrol speed also needs to double because wider vision cones alone feel static"
+  ],
+  "why": "Tension comes from a dynamic of near misses, being almost seen. Doubling vision range turned near misses into certain detection. Measure the dynamic (how often players are nearly seen versus caught) and tune the mechanic toward it."
+ },
+ "teaching-through-level-design": {
+  "question": "Telemetry shows 82% of players dismiss your wall-jump popup in under a second, then suffer a massive death spike at the first bottomless wall-jump pit two rooms later. What level progression fixes this?",
+  "answers": [
+   "Teach wall-jumping in a safe shaft, test it over a mild hazard, then escalate to the pit",
+   "Hold the wall-jump modal open for 3 seconds before enabling dismiss so players read the prompt",
+   "Show a brief slow-motion button prompt whenever a player approaches a wall-jumpable surface"
+  ],
+  "why": "Players learn verbs by executing them, not reading prose. Kishotenketsu-style onboarding—safe introduction, controlled development, twist, and mastery test—lets players build muscle memory before failure becomes punishing.",
+  "practice": [
+   {
+    "question": "Playtesters accidentally trigger a weight-plate door while dodging an enemy in room 1, walk through without noticing what opened it, and then stall completely in room 2. What failed in room 1?",
+    "answers": [
+     "Combat noise masked the new rule instead of isolating a deliberate cause-and-effect beat",
+     "The weight plate blended into the floor palette and needed a pulsing objective waypoint icon",
+     "Room 2 introduced the plate too soon without repeating the exact room-1 encounter layout first"
+    ],
+    "why": "If a player can pass an onboarding room by accident, the level never verified comprehension. Isolate the mechanic first so the player must intentionally trigger it and watch the result before layering combat on top."
+   }
+  ]
+ },
+ "telegraphing": {
+  "question": "A boss's sweeping heavy slash deals 45% HP damage 110 ms after its windup begins. Testers complain they get hit out of nowhere and resort to blind dodge-spamming. Why does the attack feel unfair?",
+  "answers": [
+   "110 ms falls below human visual reaction time (~200-250 ms) plus input/display latency",
+   "Attacks dealing over 30% HP need at least 1,000 ms of windup for players to plan a counter",
+   "Horizontal sweeps are harder to read than overhead slams unless camera zoom pulls back first"
+  ],
+  "why": "Human simple visual reaction time averages ~200-250 ms before accounting for animation readability, controller latency, and display lag. High-damage threats need clear 350-600 ms anticipation poses plus audio cues so players can react skillfully.",
+  "practice": [
+   {
+    "question": "In a dark dungeon with four melee enemies circling the player, testers keep getting blindsided by attacks that start just off-screen or blend into the crowd. What improves readability most?",
+    "answers": [
+     "Pair directional windup audio, high-contrast weapon glints, and an attacker-token cap",
+     "Slow every melee windup by 40% whenever more than two enemies enter the player's radius",
+     "Pull the camera farther back during group fights so all circling enemies stay inside the frame"
+    ],
+    "why": "Visual-only telegraphs fail off-screen or in visual clutter. Pairing unmistakable audio cues and bright value contrast with AI attack tokens ensures players always have a fair cue to read."
+   }
+  ]
+ },
+ "feedback-latency": {
+  "question": "A heavy hammer swing takes 420 ms before its hitbox connects, and testers complain the controls feel laggy even though measured display latency is 24 ms. What fixes responsiveness without speeding up the strike?",
+  "answers": [
+   "Trigger an immediate frame-1 anticipation pose, grunt/whoosh audio, and subtle camera dip on button press",
+   "Move the active damage hitbox to frame 1 while leaving the 420 ms swing animation playing afterward",
+   "Increase the game's simulation tick rate from 60 Hz to 240 Hz while keeping the same animation blend-in"
+  ],
+  "why": "Players judge responsiveness by time-to-first-acknowledgment, not time-to-damage. If an animation blends slowly out of idle with no immediate cue, the game feels unresponsive even when the engine is fast; instant frame-1 feedback keeps heavy attacks snappy.",
+  "practice": [
+   {
+    "question": "A rhythm game passes tight timing checks on a 144 Hz monitor with wired headphones, yet players miss beats consistently on living-room TVs with Bluetooth speakers. Why can't engine optimization alone fix this?",
+    "answers": [
+     "TV processing and wireless audio add 40-150 ms of external lag requiring A/V calibration",
+     "60 Hz living-room displays quantize audio playback callbacks to 16.7 ms intervals on console",
+     "Bluetooth audio compression drifts song tempo gradually over long tracks unless resynced"
+    ],
+    "why": "External display pipelines and wireless audio codecs introduce variable latency outside the engine's visibility. Shipping a manual audio/visual calibration wizard lets the judgment window compensate for each player's hardware."
+   }
+  ]
+ },
+ "flow-and-difficulty": {
+  "question": "Campaign telemetry shows near-zero deaths and falling session length across Chapter 3, followed by a 40% quit spike at Chapter 4's boss. What does the flow-channel model diagnose?",
+  "answers": [
+   "Chapter 3 sat in the boredom zone below player skill, then Chapter 4 spiked straight into anxiety",
+   "Chapter 3's low death count indicates over-generous checkpoint spacing rather than a pacing gap",
+   "Chapter 4's boss likely suffers from unreadable hitboxes since skill should plateau by Chapter 3"
+  ],
+  "why": "Flow requires challenge to track rising player skill inside a narrow band between boredom and anxiety. Long flat stretches fail to prepare players for sudden spikes; build sawtooth tension-and-release ramps that test each prerequisite before the boss.",
+  "practice": [
+   {
+    "question": "A dynamic difficulty system silently cuts boss HP in half after three player deaths; players catch on, feel patronized, and even die on purpose to speedrun faster. What adjustment preserves agency?",
+    "answers": [
+     "Tune subtle bounds like drop rates or aggro cadence, or offer explicit opt-in assist toggles",
+     "Apply the 50% boss HP cut only after ten consecutive deaths so speedrunners won't trigger it",
+     "Hide the boss health bar and damage numbers so players cannot detect the covert HP reduction"
+    ],
+    "why": "Obvious covert rubber-banding undermines the meaning of mastery and invites reverse-incentive exploits. Subtle invisible pacing (like ammo/health drop tuning) or transparent, opt-in accessibility assists protect player dignity."
+   }
+  ]
+ },
+ "risk-reward": {
+  "question": "A stealth level offers a laser-trapped vault shortcut that saves 6 seconds of walking, but touching a beam triggers an alarm that costs half your mission score. Telemetry shows 97% of players skip it. Why?",
+  "answers": [
+   "The tiny payoff versus severe penalty makes the safe path a strictly dominant strategy",
+   "Players avoid optional shortcuts on first playthroughs unless the main route is visibly blocked",
+   "Mission-score penalties discourage stealth pacing unless alarms only alert nearby guards instead"
+  ],
+  "why": "Risk-reward only creates tension when expected value and playstyle goals make both choices genuinely tempting. If the payoff barely outweighs the safer path—or the penalty dwarfs the reward—players rationally converge on one dominant option.",
+  "practice": [
+   {
+    "question": "In an action roguelike, a 'Glass Cannon' relic triples damage while halving max HP, yet 90% of winning runs pick it effortlessly. What broke its intended risk-reward trade-off?",
+    "answers": [
+     "Tripled burst kills enemies before they swing, neutralizing the low-HP downside",
+     "Halving max HP makes flat healing potions overfill the bar, skewing sustain math",
+     "Players gravitate toward high damage numbers even when the relic lowers survival"
+    ],
+    "why": "Nominal downsides only count if enemies survive long enough to enforce them. When offense scales past the one-shot threshold, 'low defense' stops being a real risk and the item collapses build diversity."
+   }
+  ]
+ },
+ "reward-schedules": {
+  "question": "A daily dungeon grants a guaranteed epic chest every 10th completion with flat, predictable filler on runs 1-9. Telemetry shows a sharp drop-off right after run 10 before players resume days later. Why?",
+  "answers": [
+   "Fixed-ratio schedules trigger a post-reinforcement pause right after each guaranteed payout",
+   "Daily limits create sunk-cost fatigue once players calculate the exact hour cost of ten runs",
+   "Guaranteed milestone loot devalues random drops unless runs 1-9 scale up in difficulty too"
+  ],
+  "why": "In behavioral psychology, fixed-ratio schedules drive accelerating effort approaching the milestone followed by a slump right after collection. Layering variable-ratio surprises or overlapping milestones smooths out the post-payout cliff.",
+  "practice": [
+   {
+    "question": "A rare boss drop has a pure 1% independent roll per kill with no pity mechanic. Across 10,000 players doing 300 kills each, roughly how many still see zero drops—causing 'bugged loot table' reports?",
+    "answers": [
+     "About 490 players (~4.9%, since 0.99^300 ≈ 0.049), showing why pure RNG yields harsh tails",
+     "Nearly 0 players, because 300 independent rolls at 1% have an expected value of three drops",
+     "About 3,700 players (~37%, since 1/e ≈ 0.37 holds regardless of whether you do 100 or 300 runs)"
+    ],
+    "why": "At p = 0.01, missing 300 times in a row has probability 0.99^300 ≈ 4.9%—nearly 500 frustrated players out of 10,000. Adding a pity counter or bad-luck protection trims the extreme dry-streak tail without inflating average drop rate."
+   }
+  ]
+ },
+ "player-motivation-sdt": {
+  "question": "A puzzle game's players drop off after day 3. The team plans to double daily login rewards. Surveys show players enjoy the puzzles but 'can't tell if they're getting better'. What change does SDT suggest first?",
+  "answers": [
+   "Show competence feedback: solve times, personal bests and harder puzzles unlocked by skill",
+   "Double the login rewards, since bigger external rewards raise motivation for any activity",
+   "Remove the puzzle choice and assign a daily puzzle, so players have a clear goal"
+  ],
+  "why": "The survey points to an unmet competence need. External rewards do not fix that and can crowd out enjoyment. Assigning puzzles would also cut autonomy."
+ },
+ "dynamic-difficulty-adjustment": {
+  "question": "A DDA system lowers enemy count by 30% after each player death. Players discover that dying twice before a boss makes it much easier and start doing it on purpose. Which change best fixes this?",
+  "answers": [
+   "Adjust in small bounded steps over time based on overall performance, with a floor near the boss",
+   "Raise the reduction to 50% so the first death is enough and players do not need to die twice",
+   "Show the current difficulty level on screen so players can see the system working"
+  ],
+  "why": "Large, immediate, per-death changes are easy to exploit and make difficulty swing. Small, bounded steps from a running performance measure, with designer limits at key fights, track the player without rewarding failure."
+ },
+ "hicks-law-choice": {
+  "question": "A tactical shooter packs 24 grenades, gadgets, and callouts onto a single radial wheel; playtesters freeze for two seconds mid-firefight or only ever use slot 1. What principle explains the stall?",
+  "answers": [
+   "Decision time grows logarithmically with choices (Hick's law); trim combat wheels to ~4-6 items",
+   "Radial wheels lose angular accuracy past 12 slices because thumbstick deadzones blur narrow wedges",
+   "Spatial memory breaks down on circular menus compared with vertical lists of the same 24 items"
+  ],
+  "why": "Under Hick's law (RT = a + b * log2(n + 1)), cramming dozens of unfamiliar options into a time-pressured menu spikes cognitive load. Group secondary actions into calm menus and keep urgent combat wheels small and spatially memorable.",
+  "practice": [
+   {
+    "question": "A strategy HUD exposes 18 build commands on turn 1; veterans execute orders in 300 ms while newcomers stare paralyzed for 15 seconds. How do you help newcomers without handicapping veterans?",
+    "answers": [
+     "Use progressive disclosure and grouped categories while keeping spatial slots and hotkeys fixed",
+     "Replace the 18-button HUD with a nested context menu that surfaces only 3 relevant verbs at a time",
+     "Reorder the HUD dynamically by usage frequency so newcomers see common buildings in slot 1"
+    ],
+    "why": "Spatial memory flattens Hick's law for experts, so shuffling layouts destroys mastery. Progressively unlocking tools into stable, logically grouped positions eases novice overload while preserving veteran muscle memory."
+   }
+  ]
+ },
+ "fitts-law": {
+  "question": "Console testers frequently overshoot small 28 px confirmation buttons placed in the middle of a 1080p screen when using a virtual cursor. According to Fitts's law, what makes selection fastest and cleanest?",
+  "answers": [
+   "Enlarge hit areas, pin key actions to screen edges as infinite stops, or use focus snapping",
+   "Space buttons farther apart across the viewport so cursor acceleration separates neighboring hits",
+   "Lower virtual cursor sensitivity by 60% globally so players overshoot center buttons less often"
+  ],
+  "why": "Fitts's law relates acquisition time to log2(2D / W): wider targets (W) and shorter travel distances (D) dramatically cut selection time and error. Screen edges provide effectively infinite depth along the travel axis, and discrete focus snapping eliminates analog overshoot.",
+  "practice": [
+   {
+    "question": "An FPS applies identical reticle-slowdown aim assist to both mouse and controller players; mouse users complain their aim feels sticky and drags off headshots. Why does the same assist backfire on mouse?",
+    "answers": [
+     "Direct mouse displacement already gives precision, so slowdown fights flick muscle memory",
+     "High mouse polling rates sample targets too densely, causing slowdown zones to stall the reticle",
+     "Mouse inputs lack a center deadzone, making friction-based slowdown trigger on idle micro-drift"
+    ],
+    "why": "Analog sticks control turn velocity with deadzones and limited travel, so aim slowdown expands an enemy's effective Fitts width. Mice map hand displacement directly to angle; altering gain mid-flick breaks established muscle memory."
+   }
+  ]
+ }
+}

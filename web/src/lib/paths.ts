@@ -1,0 +1,165 @@
+import { lessons } from './handbook';
+
+export interface CuratedPath {
+  id: string;
+  name: string;
+  audience: string;
+  tone: string;
+  description: string;
+  lessons: string[];
+}
+
+const RAW_PATHS: CuratedPath[] = [
+  {
+    id: 'foundations',
+    name: 'Base Foundations',
+    audience: 'Start here · All levels',
+    tone: '1',
+    description:
+      'Build from the ground up: game history and hardware origins, core design loops, game feel, visual readability, and your first fixed-timestep loop.',
+    lessons: [
+      'first-video-games',
+      'arcade-hardware',
+      'tiles-and-sprites',
+      'core-loop-and-verbs',
+      'mda-framework',
+      'risk-reward',
+      'teaching-through-level-design',
+      'what-is-game-feel',
+      'juice-and-feedback-layers',
+      'coyote-time',
+      'shape-language',
+      'silhouette-readability',
+      'fixed-timestep',
+      'playtesting-and-kill-your-darlings',
+    ],
+  },
+  {
+    id: 'game-designer',
+    name: 'Game Designer',
+    audience: 'Design & Systems',
+    tone: '2',
+    description:
+      'From toys and constraints to core loops, player motivation, economies, balance simulations, and tactile feel.',
+    lessons: [
+      'toys-and-goals',
+      'creative-constraints',
+      'rapid-prototyping',
+      'core-loop-and-verbs',
+      'mda-framework',
+      'telegraphing',
+      'flow-and-difficulty',
+      'risk-reward',
+      'player-motivation-sdt',
+      'feedback-loops',
+      'progression-curves',
+      'economy-sinks-and-faucets',
+      'balancing-with-simulation',
+      'what-is-game-feel',
+      'playtesting-and-kill-your-darlings',
+    ],
+  },
+  {
+    id: 'gameplay-programmer',
+    name: 'Gameplay Programmer',
+    audience: 'Engineering & Feel',
+    tone: '4',
+    description:
+      'Tight controls, solid simulation loops, collision queries, physics solvers, AI navigation, and clean gameplay architecture.',
+    lessons: [
+      'fixed-timestep',
+      'coyote-time',
+      'input-buffering',
+      'jump-arcs-from-height-and-time',
+      'camera-deadzone',
+      'hitbox-hurtbox',
+      'separating-axis',
+      'tunneling',
+      'integrators',
+      'constraint-solvers',
+      'state-machine',
+      'behavior-trees',
+      'pathfinding',
+      'entity-component-system',
+      'object-pooling',
+    ],
+  },
+  {
+    id: 'graphics-shaders',
+    name: 'Graphics & Shaders',
+    audience: 'Rendering & GPU',
+    tone: '5',
+    description:
+      'Follow triangles from clip space to PBR shading, shadows, HDR post-processing, ray tracing, and GPU-driven pipelines.',
+    lessons: [
+      'triangle-to-pixel',
+      'rasterization',
+      'mipmaps',
+      'pbr-maps',
+      'normal-map',
+      'lighting-models',
+      'image-based-lighting',
+      'shadow-maps',
+      'hdr-bloom',
+      'tone-mapping',
+      'signed-distance-fields',
+      'ray-tracing',
+      'compute-shaders',
+      'gpu-driven-rendering',
+    ],
+  },
+  {
+    id: 'multiplayer-netcode',
+    name: 'Multiplayer & Netcode',
+    audience: 'Online Systems',
+    tone: '6',
+    description:
+      'Build responsive networked games: server authority, interpolation, client prediction, lag compensation, lockstep, and rollback.',
+    lessons: [
+      'fixed-timestep',
+      'authority-models',
+      'rpc-replication',
+      'network-interpolation',
+      'client-prediction',
+      'tick-rate-bandwidth',
+      'snapshot-delta-compression',
+      'lag-compensation',
+      'deterministic-lockstep',
+      'rollback-netcode',
+    ],
+  },
+  {
+    id: 'visual-polish',
+    name: 'Art & Visual Polish',
+    audience: 'Art & Tech Art',
+    tone: '3',
+    description:
+      'Make scenes read instantly and feel alive: silhouette, value grouping, animation timing, parallax, juice, PBR surfaces, and bloom.',
+    lessons: [
+      'shape-language',
+      'silhouette-readability',
+      'value-grouping',
+      'color-value-hierarchy',
+      'squash-and-stretch',
+      'timing-and-spacing',
+      'sprite-sheet-animation',
+      'parallax-layers',
+      'juice-and-feedback-layers',
+      'screen-shake',
+      'hit-stop',
+      'pbr-maps',
+      'hdr-bloom',
+    ],
+  },
+];
+
+const validSlugs = new Set(lessons.map((lesson) => lesson.slug));
+for (const path of RAW_PATHS) {
+  for (const slug of path.lessons) {
+    if (!validSlugs.has(slug)) {
+      throw new Error(`Invalid lesson slug "${slug}" in ready path "${path.id}"`);
+    }
+  }
+}
+
+export const READY_PATHS = RAW_PATHS;

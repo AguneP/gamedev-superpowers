@@ -1,7 +1,7 @@
 {
   "version": 4,
   "updated": "2026-12-19",
-  "mission": "Make every chapter a course a learner can climb from intro to deep: experience first, then the idea, then the cost, with a live demo, real sources and agent instructions kept apart from the human lesson.",
+  "mission": "Build an open learning and research library for the whole craft of making games—ordered from the base up: deeper history of games & play, base game logic, game design & systems, game feel, narrative & diegesis, art & audio, and deep engineering & tech—with practitioner profiles, primary sources, ready-made and custom learning paths, and agent specs kept apart from human lessons.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
     "deep_dive_lesson": [
@@ -19,8 +19,758 @@
   },
   "tracks": [
     {
+      "id": "next-history-play",
+      "title": "Next: deeper history of games & play",
+      "description": "Go beyond hardware specs: how tabletop rulesets, arcade constraints, and landmark games invented the grammar of play we still use.",
+      "items": [
+        {
+          "slug": "tabletop-roots-of-video-games",
+          "status": "open",
+          "kind": "lesson",
+          "title": "From tabletop and wargames to digital systems",
+          "chapter": "history",
+          "level": "intro",
+          "summary": "How chess, Kriegsspiel, Dungeons & Dragons, and board-game economies created hit points, turns, fog of war, and stats before CPUs existed.",
+          "sources": [
+            {
+              "title": "Jon Peterson, Playing at the World",
+              "url": "https://playingattheworld.blogspot.com/"
+            },
+            {
+              "title": "Raph Koster, A Theory of Fun for Game Design",
+              "url": "https://www.theoryoffun.com/"
+            }
+          ]
+        },
+        {
+          "slug": "arcade-grammar-and-constraints",
+          "status": "open",
+          "kind": "lesson",
+          "title": "How arcade constraints invented the core loop",
+          "chapter": "history",
+          "level": "intro",
+          "summary": "Three-minute sessions, one-screen readability, escalating risk, and coin-op pacing that shaped Space Invaders, Pac-Man, and Donkey Kong.",
+          "sources": [
+            {
+              "title": "Toru Iwatani, Pac-Man GDC Classic Postmortem",
+              "url": "https://www.gdcvault.com/play/1014658/Classic-Game-Postmortem-PAC"
+            }
+          ]
+        },
+        {
+          "slug": "genre-inventions-and-design-grammar",
+          "status": "open",
+          "kind": "lesson",
+          "title": "How landmark games invented modern genres",
+          "chapter": "history",
+          "level": "core",
+          "summary": "Trace concrete design breakthroughs—Super Mario Bros.'s World 1-1, Zelda's open world, Half-Life's seamless storytelling, Dark Souls's bonfire loop—and why they still work.",
+          "sources": [
+            {
+              "title": "Shigeru Miyamoto & Takashi Tezuka, Super Mario Bros. World 1-1",
+              "url": "https://www.youtube.com/watch?v=zRGRJRUWAFY"
+            },
+            {
+              "title": "Mark Brown, Game Maker's Toolkit",
+              "url": "https://www.youtube.com/@GMTK"
+            }
+          ]
+        },
+        {
+          "slug": "hardware-limits-as-creative-catalysts",
+          "status": "open",
+          "kind": "lesson",
+          "title": "When technical limits created iconic design",
+          "chapter": "history",
+          "level": "core",
+          "summary": "How fog in Silent Hill, speed ramps in Space Invaders, and tile reuse in NES games turned hardware ceilings into defining artistic choices.",
+          "sources": [
+            {
+              "title": "Nick Montfort & Ian Bogost, Racing the Beam",
+              "url": "https://mitpress.mit.edu/9780262012577/racing-the-beam/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-game-logic",
+      "title": "Next: base game logic & foundations",
+      "description": "The mental models that come before game design tactics or code: what makes a system a game, how rules shape choice, and how players read a world.",
+      "items": [
+        {
+          "slug": "rules-state-and-formal-systems",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Rules, game state, and formal systems",
+          "chapter": "design",
+          "level": "intro",
+          "summary": "Every game is a state machine governed by rules and goals. Model objects, attributes, relationships, and state transitions before writing code.",
+          "sources": [
+            {
+              "title": "Katie Salen & Eric Zimmerman, Rules of Play",
+              "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/"
+            }
+          ]
+        },
+        {
+          "slug": "agency-and-meaningful-choices",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Agency, decisions, and meaningful choices",
+          "chapter": "design",
+          "level": "intro",
+          "summary": "Why fake choices feel hollow: discerning awareness, consequences, trade-offs, and dominant strategies in player decision trees.",
+          "sources": [
+            {
+              "title": "Sid Meier, Interesting Decisions (GDC)",
+              "url": "https://www.gdcvault.com/play/1015756/Interesting"
+            },
+            {
+              "title": "Jesse Schell, The Art of Game Design",
+              "url": "https://www.schellgames.com/art-of-game-design"
+            }
+          ]
+        },
+        {
+          "slug": "affordances-signifiers-and-mental-models",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Affordances, signifiers, and player mental models",
+          "chapter": "design",
+          "level": "intro",
+          "summary": "How players predict what an object does before touching it, why broken mental models cause frustration, and how signifiers replace tutorials.",
+          "sources": [
+            {
+              "title": "Don Norman, The Design of Everyday Things",
+              "url": "https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/"
+            }
+          ]
+        },
+        {
+          "slug": "information-uncertainty-and-randomness",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Information, uncertainty, and input vs. output randomness",
+          "chapter": "design",
+          "level": "core",
+          "summary": "Perfect vs. imperfect information, hidden state, fog of war, and why randomness before a player's choice feels tactical while randomness after feels unfair.",
+          "sources": [
+            {
+              "title": "Greg Costikyan, Uncertainty in Games",
+              "url": "https://mitpress.mit.edu/9780262527538/uncertainty-in-games/"
+            },
+            {
+              "title": "Keith Burgun, Randomness and Game Design",
+              "url": "https://www.gamedeveloper.com/design/randomness-and-game-design"
+            }
+          ]
+        },
+        {
+          "slug": "time-space-and-game-logic",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Turn-based, real-time, and hybrid game logic",
+          "chapter": "design",
+          "level": "core",
+          "summary": "How discrete turns, simultaneous resolution, active pause, and continuous time change cognitive load, clarity, and system design.",
+          "sources": [
+            {
+              "title": "Ian Schreiber, Game Design Concepts",
+              "url": "https://gamedesignconcepts.wordpress.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-design",
+      "title": "Next: design and feel",
+      "description": "Playable, feel-able demos first; sources from GDC Vault and practitioners.",
+      "items": [
+        {
+          "slug": "onboarding-tutorials",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Teaching by design: tutorials",
+          "chapter": "design",
+          "level": "intro",
+          "summary": "Teach through level layout instead of text.",
+          "sources": [
+            {
+              "title": "Itay Keren, Teaching by Design (Mushroom 11), GDC 2017",
+              "url": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for"
+            },
+            {
+              "title": "George Fan, How I Got My Mom to Play Through Plants vs. Zombies, GDC 2012",
+              "url": "https://www.gdcvault.com/play/1015541/"
+            }
+          ]
+        },
+        {
+          "slug": "forgiveness-mechanics",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Forgiveness beyond coyote time",
+          "chapter": "feel",
+          "level": "core",
+          "summary": "Corner correction, apex hang and other invisible help.",
+          "sources": [
+            {
+              "title": "Maddy Thorson, Celeste & Forgiveness",
+              "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+            }
+          ]
+        },
+        {
+          "slug": "combat-lethality",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Lethality and combat balance",
+          "chapter": "design",
+          "level": "core",
+          "summary": "Tuning how fast fights end.",
+          "sources": [
+            {
+              "title": "Theodore Fishman, Honoring the Blade (Ghost of Tsushima), GDC 2021",
+              "url": "https://gdcvault.com/play/1027184/Honoring-the-Blade-Lethality-and"
+            }
+          ]
+        },
+        {
+          "slug": "melee-enemy-behaviour",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Designing melee enemies",
+          "chapter": "design",
+          "level": "core",
+          "summary": "Attack tokens, spacing and readable threat.",
+          "sources": [
+            {
+              "title": "How Naughty Dog defined melee in The Last of Us Part II",
+              "url": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-"
+            }
+          ]
+        },
+        {
+          "slug": "frame-data-balance",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Frame data for asymmetric balance",
+          "chapter": "feel",
+          "level": "deep",
+          "summary": "Startup, active and recovery frames as a balance tool.",
+          "sources": [
+            {
+              "title": "Matthew DeLucas, Aiding Asymmetrical Balance with Frame Data",
+              "url": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data"
+            }
+          ]
+        },
+        {
+          "slug": "value-chains",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Value chains in game economies",
+          "chapter": "sysdesign",
+          "level": "core",
+          "summary": "Model what players want and what produces it.",
+          "sources": [
+            {
+              "title": "Daniel Cook, Value chains",
+              "url": "https://lostgarden.com/2021/12/12/value-chains/"
+            }
+          ]
+        },
+        {
+          "slug": "systemic-feedback",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Systemic feedback in competitive games",
+          "chapter": "sysdesign",
+          "level": "deep",
+          "summary": "Positive and negative loops across a match.",
+          "sources": [
+            {
+              "title": "Fabian Fischer, Systemic Feedback in Competitive Games",
+              "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-more-design",
+      "title": "Next: more game design",
+      "description": "Problems the Game design chapter does not reach yet.",
+      "items": [
+        {
+          "slug": "loops-and-arcs",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Loops and arcs",
+          "level": "intro",
+          "summary": "Some parts of a game are repeated and mastered; others are used once. Know which one you are making.",
+          "sources": [
+            {
+              "title": "Daniel Cook, Loops and Arcs",
+              "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/"
+            }
+          ]
+        },
+        {
+          "slug": "cursed-design-problems",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Cursed design problems",
+          "level": "deep",
+          "summary": "Some goals contradict each other. Recognize them, then choose what to give up.",
+          "sources": [
+            {
+              "title": "Alex Jaffe, Cursed Problems in Game Design, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025756/"
+            }
+          ]
+        },
+        {
+          "slug": "optimizing-the-fun-out",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Players optimize the fun out",
+          "level": "core",
+          "summary": "If the best strategy is boring, players will use it anyway. Find it first and change the reward.",
+          "sources": [
+            {
+              "title": "Soren Johnson, Water Finds a Crack",
+              "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/"
+            }
+          ]
+        },
+        {
+          "slug": "metrics-driven-balance",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Balancing with player data",
+          "level": "core",
+          "summary": "Use pick rates and win rates to find problems, and know what the numbers cannot tell you.",
+          "sources": [
+            {
+              "title": "Anthony Giovannetti, 'Slay the Spire': Metrics Driven Design and Balance, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025731/"
+            },
+            {
+              "title": "How Slay the Spire's Devs Use Data to Balance Their Deck-Builder",
+              "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder"
+            }
+          ]
+        },
+        {
+          "slug": "showing-enemy-intent",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Showing what will happen next",
+          "level": "core",
+          "summary": "What changes in a strategy game when the player can see the next enemy move.",
+          "sources": [
+            {
+              "title": "Matthew Davis, 'Into the Breach' Design Postmortem, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025772/"
+            }
+          ]
+        },
+        {
+          "slug": "puzzle-design",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Designing puzzles",
+          "level": "core",
+          "summary": "Teach one idea at a time, then combine them, so the solution feels like the player’s own discovery.",
+          "sources": [
+            {
+              "title": "Brett Taylor, Puzzle Game Magic Secrets, GDC",
+              "url": "https://www.gdcvault.com/play/1026440/"
+            }
+          ]
+        },
+        {
+          "slug": "skill-based-matchmaking",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Skill ratings and matchmaking",
+          "level": "deep",
+          "summary": "Estimate a player’s skill, and how sure you are about it, from match results.",
+          "sources": [
+            {
+              "title": "TrueSkill 2: An Improved Bayesian Skill Rating System, Microsoft Research 2018",
+              "url": "https://www.microsoft.com/en-us/research/publication/trueskill-2-improved-bayesian-skill-rating-system/"
+            }
+          ]
+        },
+        {
+          "slug": "dark-patterns",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Dark patterns",
+          "level": "core",
+          "summary": "Tricks that make people spend or play more than they meant to. How to recognize them and what to do instead.",
+          "sources": [
+            {
+              "title": "Deceptive Patterns",
+              "url": "https://www.deceptive.design/"
+            },
+            {
+              "title": "DarkPattern.games",
+              "url": "https://darkpatterns.games/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-level-design",
+      "title": "Next: level design",
+      "description": "Only one lesson covers level design today.",
+      "items": [
+        {
+          "slug": "level-blockout",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Blockouts",
+          "level": "intro",
+          "summary": "Build the level from plain boxes and play it before any art exists.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Blockout",
+              "url": "https://book.leveldesignbook.com/process/blockout"
+            },
+            {
+              "title": "Joel Burgess & Lee Perry, Level Design Fundamentals & Techniques, GDC",
+              "url": "https://www.gdcvault.com/play/1022444/"
+            }
+          ]
+        },
+        {
+          "slug": "guiding-with-shape-and-light",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Guiding players with shape and light",
+          "level": "core",
+          "summary": "Lead the eye with openings, landmarks and light instead of arrows.",
+          "sources": [
+            {
+              "title": "David Shaver & Robert Yang, Invisible Intuition, GDC 2018",
+              "url": "https://www.gdcvault.com/play/1025179/"
+            }
+          ]
+        },
+        {
+          "slug": "level-flow",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Level flow",
+          "level": "core",
+          "summary": "Loops, dead ends and choices: how a layout decides the way people move.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Flow",
+              "url": "https://book.leveldesignbook.com/process/layout/flow"
+            },
+            {
+              "title": "Deathmatch Map Design: The Architecture of Flow",
+              "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow"
+            }
+          ]
+        },
+        {
+          "slug": "encounter-design",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Combat encounters",
+          "level": "core",
+          "summary": "Place cover, enemies and entrances so a fight has a beginning, a middle and an end.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Encounter",
+              "url": "https://book.leveldesignbook.com/process/combat/encounter"
+            }
+          ]
+        },
+        {
+          "slug": "multiplayer-maps",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Multiplayer maps",
+          "level": "deep",
+          "summary": "One map that works for casual and competitive players.",
+          "sources": [
+            {
+              "title": "Andrew Yoder, Maps for Casual and Competitive Play, GDC 2018",
+              "url": "https://www.gdcvault.com/play/1025183/"
+            }
+          ]
+        },
+        {
+          "slug": "level-design-principles",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Principles of good level design",
+          "level": "intro",
+          "summary": "A short checklist for judging a level, tested on one small example.",
+          "sources": [
+            {
+              "title": "Dan Taylor, Ten Principles of Good Level Design",
+              "url": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-narrative",
+      "title": "Next: narrative, world & diegesis",
+      "description": "Diegetic vs. non-diegetic UI, audio and world cues, environmental storytelling, ludonarrative alignment, and interactive dialogue systems.",
+      "items": [
+        {
+          "slug": "diegetic-and-non-diegetic",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Diegetic vs. non-diegetic UI, audio, and world cues",
+          "chapter": "narrative",
+          "level": "intro",
+          "summary": "The four-quadrant model (diegetic, non-diegetic, spatial, meta): when Dead Space's spine health bar or dynamic music beats a HUD overlay, and when clarity wins over immersion.",
+          "sources": [
+            {
+              "title": "Marcus Andrews, Game UI Discoveries (Dead Space)",
+              "url": "https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want"
+            },
+            {
+              "title": "Erik Fagerholt & Magnus Lorentzon, Beyond the HUD",
+              "url": "https://odr.chalmers.se/items/2059170f-f000-4676-a03f-6585c0959326"
+            }
+          ]
+        },
+        {
+          "slug": "environmental-storytelling",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Environmental storytelling & spatial narrative",
+          "chapter": "narrative",
+          "level": "intro",
+          "summary": "Telling stories through prop placement, architecture, wear, and sightlines so players deduce what happened instead of reading lore logs.",
+          "sources": [
+            {
+              "title": "Harvey Smith & Matthias Worch, What Happened Here? Environmental Storytelling (GDC 2010)",
+              "url": "https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmental"
+            }
+          ]
+        },
+        {
+          "slug": "ludonarrative-alignment",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Ludonarrative harmony and dissonance",
+          "chapter": "narrative",
+          "level": "core",
+          "summary": "Aligning what the mechanics reward with what the story claims—so gameplay verbs reinforce theme instead of contradicting cutscenes.",
+          "sources": [
+            {
+              "title": "Clint Hocking, Ludonarrative Dissonance in Bioshock",
+              "url": "https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html"
+            }
+          ]
+        },
+        {
+          "slug": "narrative-pacing-and-framing",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Narrative pacing, tension, and interactive arcs",
+          "chapter": "narrative",
+          "level": "core",
+          "summary": "Balancing player-controlled pacing with dramatic structure, beats, quiet valleys, and payoffs across open and linear games.",
+          "sources": [
+            {
+              "title": "Emily Short, Interactive Storytelling essays",
+              "url": "https://emshort.blog/"
+            }
+          ]
+        },
+        {
+          "slug": "branching-structures",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Shapes of branching stories",
+          "level": "intro",
+          "summary": "Time cave, gauntlet, branch and bottleneck: what each shape costs to write and how it feels.",
+          "sources": [
+            {
+              "title": "Sam Kabo Ashwell, Standard Patterns in Choice-Based Games",
+              "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/"
+            }
+          ]
+        },
+        {
+          "slug": "storylets",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Storylets",
+          "level": "core",
+          "summary": "Small pieces of story that appear when their conditions are met, instead of one fixed tree.",
+          "sources": [
+            {
+              "title": "Emily Short, Storylets: You Want Them",
+              "url": "https://emshort.blog/2019/11/29/storylets-you-want-them/"
+            },
+            {
+              "title": "Emily Short, Beyond Branching",
+              "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/"
+            }
+          ]
+        },
+        {
+          "slug": "dynamic-dialogue-rules",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Dialogue that reacts to the world",
+          "level": "deep",
+          "summary": "Match facts about the game against thousands of lines and pick the most specific one.",
+          "sources": [
+            {
+              "title": "Elan Ruskin, AI-driven Dynamic Dialog through Fuzzy Pattern Matching, GDC 2012",
+              "url": "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "dialogue-scripting",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Writing dialogue in a script language",
+          "level": "core",
+          "summary": "Let writers work in text files with choices and variables, and keep the game code separate.",
+          "sources": [
+            {
+              "title": "inkle, Writing with ink",
+              "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-art-audio-net-vr",
+      "title": "Next: art, audio, multiplayer and VR",
+      "description": "Audio demos you hear; netcode you can break with a latency slider.",
+      "items": [
+        {
+          "slug": "xrd-2d-look-3d",
+          "status": "open",
+          "kind": "lesson",
+          "title": "A 2D look from 3D: Guilty Gear Xrd",
+          "chapter": "art3d",
+          "level": "deep",
+          "summary": "Held frames, hand-edited normals and stepped animation.",
+          "sources": [
+            {
+              "title": "Junya C. Motomura, GuiltyGearXrd's Art Style, GDC 2015",
+              "url": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The"
+            }
+          ]
+        },
+        {
+          "slug": "baked-reverb",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Room acoustics and baked reverb",
+          "chapter": "audio",
+          "level": "deep",
+          "summary": "Simulated impulse responses per room.",
+          "sources": [
+            {
+              "title": "Steam Audio",
+              "url": "https://valvesoftware.github.io/steam-audio/"
+            }
+          ]
+        },
+        {
+          "slug": "ecs-netcode",
+          "status": "open",
+          "kind": "lesson",
+          "title": "ECS netcode: Overwatch",
+          "chapter": "net",
+          "level": "deep",
+          "summary": "Deterministic systems, prediction and rewind in an ECS.",
+          "sources": [
+            {
+              "title": "Timothy Ford, Overwatch Gameplay Architecture and Netcode, GDC 2017",
+              "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and"
+            }
+          ]
+        },
+        {
+          "slug": "who-shot-first",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Who shot first: Halo: Reach networking",
+          "chapter": "net",
+          "level": "deep",
+          "summary": "Priority, authority and shot resolution.",
+          "sources": [
+            {
+              "title": "David Aldridge, I Shot You First, GDC 2011",
+              "url": "https://www.gdcvault.com/play/1014345/I-Shot-You-First-Networking"
+            }
+          ]
+        },
+        {
+          "slug": "state-sync-priority",
+          "status": "done",
+          "kind": "lesson",
+          "title": "State sync with a priority accumulator",
+          "chapter": "net",
+          "level": "core",
+          "summary": "Send what matters most within a bandwidth budget.",
+          "sources": [
+            {
+              "title": "Glenn Fiedler, State Synchronization",
+              "url": "https://gafferongames.com/post/state_synchronization/"
+            }
+          ]
+        },
+        {
+          "slug": "using-ggpo",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Using a rollback library",
+          "chapter": "net",
+          "level": "core",
+          "summary": "Save, load and advance callbacks with GGPO.",
+          "sources": [
+            {
+              "title": "GGPO SDK",
+              "url": "https://github.com/pond3r/ggpo"
+            }
+          ]
+        },
+        {
+          "slug": "vr-stereo-tricks",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Stereo rendering tricks",
+          "chapter": "vr",
+          "level": "deep",
+          "summary": "Hidden-area stencil mesh and adaptive quality.",
+          "sources": [
+            {
+              "title": "Alex Vlachos, Advanced VR Rendering, GDC 2015",
+              "url": "https://www.gdcvault.com/play/1021771/Advanced-VR"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "next-history",
-      "title": "Next: history and landmark engines",
+      "title": "Next: hardware history & landmark engines",
       "description": "Each lesson explains the hardware limit, the trick, and the modern technique that descends from it.",
       "items": [
         {
@@ -174,234 +924,6 @@
             {
               "title": "Quake III Arena source",
               "url": "https://github.com/id-Software/Quake-III-Arena"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "next-design",
-      "title": "Next: design and feel",
-      "description": "Playable, feel-able demos first; sources from GDC Vault and practitioners.",
-      "items": [
-        {
-          "slug": "onboarding-tutorials",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Teaching by design: tutorials",
-          "chapter": "design",
-          "level": "intro",
-          "summary": "Teach through level layout instead of text.",
-          "sources": [
-            {
-              "title": "Itay Keren, Teaching by Design (Mushroom 11), GDC 2017",
-              "url": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for"
-            },
-            {
-              "title": "George Fan, How I Got My Mom to Play Through Plants vs. Zombies, GDC 2012",
-              "url": "https://www.gdcvault.com/play/1015541/"
-            }
-          ]
-        },
-        {
-          "slug": "forgiveness-mechanics",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Forgiveness beyond coyote time",
-          "chapter": "feel",
-          "level": "core",
-          "summary": "Corner correction, apex hang and other invisible help.",
-          "sources": [
-            {
-              "title": "Maddy Thorson, Celeste & Forgiveness",
-              "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
-            }
-          ]
-        },
-        {
-          "slug": "combat-lethality",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Lethality and combat balance",
-          "chapter": "design",
-          "level": "core",
-          "summary": "Tuning how fast fights end.",
-          "sources": [
-            {
-              "title": "Theodore Fishman, Honoring the Blade (Ghost of Tsushima), GDC 2021",
-              "url": "https://gdcvault.com/play/1027184/Honoring-the-Blade-Lethality-and"
-            }
-          ]
-        },
-        {
-          "slug": "melee-enemy-behaviour",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Designing melee enemies",
-          "chapter": "design",
-          "level": "core",
-          "summary": "Attack tokens, spacing and readable threat.",
-          "sources": [
-            {
-              "title": "How Naughty Dog defined melee in The Last of Us Part II",
-              "url": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-"
-            }
-          ]
-        },
-        {
-          "slug": "frame-data-balance",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Frame data for asymmetric balance",
-          "chapter": "feel",
-          "level": "deep",
-          "summary": "Startup, active and recovery frames as a balance tool.",
-          "sources": [
-            {
-              "title": "Matthew DeLucas, Aiding Asymmetrical Balance with Frame Data",
-              "url": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data"
-            }
-          ]
-        },
-        {
-          "slug": "value-chains",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Value chains in game economies",
-          "chapter": "sysdesign",
-          "level": "core",
-          "summary": "Model what players want and what produces it.",
-          "sources": [
-            {
-              "title": "Daniel Cook, Value chains",
-              "url": "https://lostgarden.com/2021/12/12/value-chains/"
-            }
-          ]
-        },
-        {
-          "slug": "systemic-feedback",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Systemic feedback in competitive games",
-          "chapter": "sysdesign",
-          "level": "deep",
-          "summary": "Positive and negative loops across a match.",
-          "sources": [
-            {
-              "title": "Fabian Fischer, Systemic Feedback in Competitive Games",
-              "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "next-art-audio-net-vr",
-      "title": "Next: art, audio, multiplayer and VR",
-      "description": "Audio demos you hear; netcode you can break with a latency slider.",
-      "items": [
-        {
-          "slug": "xrd-2d-look-3d",
-          "status": "open",
-          "kind": "lesson",
-          "title": "A 2D look from 3D: Guilty Gear Xrd",
-          "chapter": "art3d",
-          "level": "deep",
-          "summary": "Held frames, hand-edited normals and stepped animation.",
-          "sources": [
-            {
-              "title": "Junya C. Motomura, GuiltyGearXrd's Art Style, GDC 2015",
-              "url": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The"
-            }
-          ]
-        },
-        {
-          "slug": "baked-reverb",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Room acoustics and baked reverb",
-          "chapter": "audio",
-          "level": "deep",
-          "summary": "Simulated impulse responses per room.",
-          "sources": [
-            {
-              "title": "Steam Audio",
-              "url": "https://valvesoftware.github.io/steam-audio/"
-            }
-          ]
-        },
-        {
-          "slug": "ecs-netcode",
-          "status": "open",
-          "kind": "lesson",
-          "title": "ECS netcode: Overwatch",
-          "chapter": "net",
-          "level": "deep",
-          "summary": "Deterministic systems, prediction and rewind in an ECS.",
-          "sources": [
-            {
-              "title": "Timothy Ford, Overwatch Gameplay Architecture and Netcode, GDC 2017",
-              "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and"
-            }
-          ]
-        },
-        {
-          "slug": "who-shot-first",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Who shot first: Halo: Reach networking",
-          "chapter": "net",
-          "level": "deep",
-          "summary": "Priority, authority and shot resolution.",
-          "sources": [
-            {
-              "title": "David Aldridge, I Shot You First, GDC 2011",
-              "url": "https://www.gdcvault.com/play/1014345/I-Shot-You-First-Networking"
-            }
-          ]
-        },
-        {
-          "slug": "state-sync-priority",
-          "status": "done",
-          "kind": "lesson",
-          "title": "State sync with a priority accumulator",
-          "chapter": "net",
-          "level": "core",
-          "summary": "Send what matters most within a bandwidth budget.",
-          "sources": [
-            {
-              "title": "Glenn Fiedler, State Synchronization",
-              "url": "https://gafferongames.com/post/state_synchronization/"
-            }
-          ]
-        },
-        {
-          "slug": "using-ggpo",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Using a rollback library",
-          "chapter": "net",
-          "level": "core",
-          "summary": "Save, load and advance callbacks with GGPO.",
-          "sources": [
-            {
-              "title": "GGPO SDK",
-              "url": "https://github.com/pond3r/ggpo"
-            }
-          ]
-        },
-        {
-          "slug": "vr-stereo-tricks",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Stereo rendering tricks",
-          "chapter": "vr",
-          "level": "deep",
-          "summary": "Hidden-area stencil mesh and adaptive quality.",
-          "sources": [
-            {
-              "title": "Alex Vlachos, Advanced VR Rendering, GDC 2015",
-              "url": "https://www.gdcvault.com/play/1021771/Advanced-VR"
             }
           ]
         }
@@ -1243,299 +1765,6 @@
       ]
     },
     {
-      "id": "next-more-design",
-      "title": "Next: more game design",
-      "description": "Problems the Game design chapter does not reach yet.",
-      "items": [
-        {
-          "slug": "loops-and-arcs",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Loops and arcs",
-          "level": "intro",
-          "summary": "Some parts of a game are repeated and mastered; others are used once. Know which one you are making.",
-          "sources": [
-            {
-              "title": "Daniel Cook, Loops and Arcs",
-              "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/"
-            }
-          ]
-        },
-        {
-          "slug": "cursed-design-problems",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Cursed design problems",
-          "level": "deep",
-          "summary": "Some goals contradict each other. Recognize them, then choose what to give up.",
-          "sources": [
-            {
-              "title": "Alex Jaffe, Cursed Problems in Game Design, GDC 2019",
-              "url": "https://www.gdcvault.com/play/1025756/"
-            }
-          ]
-        },
-        {
-          "slug": "optimizing-the-fun-out",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Players optimize the fun out",
-          "level": "core",
-          "summary": "If the best strategy is boring, players will use it anyway. Find it first and change the reward.",
-          "sources": [
-            {
-              "title": "Soren Johnson, Water Finds a Crack",
-              "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/"
-            }
-          ]
-        },
-        {
-          "slug": "metrics-driven-balance",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Balancing with player data",
-          "level": "core",
-          "summary": "Use pick rates and win rates to find problems, and know what the numbers cannot tell you.",
-          "sources": [
-            {
-              "title": "Anthony Giovannetti, 'Slay the Spire': Metrics Driven Design and Balance, GDC 2019",
-              "url": "https://www.gdcvault.com/play/1025731/"
-            },
-            {
-              "title": "How Slay the Spire's Devs Use Data to Balance Their Deck-Builder",
-              "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder"
-            }
-          ]
-        },
-        {
-          "slug": "showing-enemy-intent",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Showing what will happen next",
-          "level": "core",
-          "summary": "What changes in a strategy game when the player can see the next enemy move.",
-          "sources": [
-            {
-              "title": "Matthew Davis, 'Into the Breach' Design Postmortem, GDC 2019",
-              "url": "https://www.gdcvault.com/play/1025772/"
-            }
-          ]
-        },
-        {
-          "slug": "puzzle-design",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Designing puzzles",
-          "level": "core",
-          "summary": "Teach one idea at a time, then combine them, so the solution feels like the player’s own discovery.",
-          "sources": [
-            {
-              "title": "Brett Taylor, Puzzle Game Magic Secrets, GDC",
-              "url": "https://www.gdcvault.com/play/1026440/"
-            }
-          ]
-        },
-        {
-          "slug": "skill-based-matchmaking",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Skill ratings and matchmaking",
-          "level": "deep",
-          "summary": "Estimate a player’s skill, and how sure you are about it, from match results.",
-          "sources": [
-            {
-              "title": "TrueSkill 2: An Improved Bayesian Skill Rating System, Microsoft Research 2018",
-              "url": "https://www.microsoft.com/en-us/research/publication/trueskill-2-improved-bayesian-skill-rating-system/"
-            }
-          ]
-        },
-        {
-          "slug": "dark-patterns",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Dark patterns",
-          "level": "core",
-          "summary": "Tricks that make people spend or play more than they meant to. How to recognize them and what to do instead.",
-          "sources": [
-            {
-              "title": "Deceptive Patterns",
-              "url": "https://www.deceptive.design/"
-            },
-            {
-              "title": "DarkPattern.games",
-              "url": "https://darkpatterns.games/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "next-level-design",
-      "title": "Next: level design",
-      "description": "Only one lesson covers level design today.",
-      "items": [
-        {
-          "slug": "level-blockout",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Blockouts",
-          "level": "intro",
-          "summary": "Build the level from plain boxes and play it before any art exists.",
-          "sources": [
-            {
-              "title": "The Level Design Book, Blockout",
-              "url": "https://book.leveldesignbook.com/process/blockout"
-            },
-            {
-              "title": "Joel Burgess & Lee Perry, Level Design Fundamentals & Techniques, GDC",
-              "url": "https://www.gdcvault.com/play/1022444/"
-            }
-          ]
-        },
-        {
-          "slug": "guiding-with-shape-and-light",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Guiding players with shape and light",
-          "level": "core",
-          "summary": "Lead the eye with openings, landmarks and light instead of arrows.",
-          "sources": [
-            {
-              "title": "David Shaver & Robert Yang, Invisible Intuition, GDC 2018",
-              "url": "https://www.gdcvault.com/play/1025179/"
-            }
-          ]
-        },
-        {
-          "slug": "level-flow",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Level flow",
-          "level": "core",
-          "summary": "Loops, dead ends and choices: how a layout decides the way people move.",
-          "sources": [
-            {
-              "title": "The Level Design Book, Flow",
-              "url": "https://book.leveldesignbook.com/process/layout/flow"
-            },
-            {
-              "title": "Deathmatch Map Design: The Architecture of Flow",
-              "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow"
-            }
-          ]
-        },
-        {
-          "slug": "encounter-design",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Combat encounters",
-          "level": "core",
-          "summary": "Place cover, enemies and entrances so a fight has a beginning, a middle and an end.",
-          "sources": [
-            {
-              "title": "The Level Design Book, Encounter",
-              "url": "https://book.leveldesignbook.com/process/combat/encounter"
-            }
-          ]
-        },
-        {
-          "slug": "multiplayer-maps",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Multiplayer maps",
-          "level": "deep",
-          "summary": "One map that works for casual and competitive players.",
-          "sources": [
-            {
-              "title": "Andrew Yoder, Maps for Casual and Competitive Play, GDC 2018",
-              "url": "https://www.gdcvault.com/play/1025183/"
-            }
-          ]
-        },
-        {
-          "slug": "level-design-principles",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Principles of good level design",
-          "level": "intro",
-          "summary": "A short checklist for judging a level, tested on one small example.",
-          "sources": [
-            {
-              "title": "Dan Taylor, Ten Principles of Good Level Design",
-              "url": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "next-narrative",
-      "title": "Next: story and dialogue",
-      "description": "The course has no lessons on interactive stories yet.",
-      "items": [
-        {
-          "slug": "branching-structures",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Shapes of branching stories",
-          "level": "intro",
-          "summary": "Time cave, gauntlet, branch and bottleneck: what each shape costs to write and how it feels.",
-          "sources": [
-            {
-              "title": "Sam Kabo Ashwell, Standard Patterns in Choice-Based Games",
-              "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/"
-            }
-          ]
-        },
-        {
-          "slug": "storylets",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Storylets",
-          "level": "core",
-          "summary": "Small pieces of story that appear when their conditions are met, instead of one fixed tree.",
-          "sources": [
-            {
-              "title": "Emily Short, Storylets: You Want Them",
-              "url": "https://emshort.blog/2019/11/29/storylets-you-want-them/"
-            },
-            {
-              "title": "Emily Short, Beyond Branching",
-              "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/"
-            }
-          ]
-        },
-        {
-          "slug": "dynamic-dialogue-rules",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Dialogue that reacts to the world",
-          "level": "deep",
-          "summary": "Match facts about the game against thousands of lines and pick the most specific one.",
-          "sources": [
-            {
-              "title": "Elan Ruskin, AI-driven Dynamic Dialog through Fuzzy Pattern Matching, GDC 2012",
-              "url": "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf"
-            }
-          ]
-        },
-        {
-          "slug": "dialogue-scripting",
-          "status": "open",
-          "kind": "lesson",
-          "title": "Writing dialogue in a script language",
-          "level": "core",
-          "summary": "Let writers work in text files with choices and variables, and keep the game code separate.",
-          "sources": [
-            {
-              "title": "inkle, Writing with ink",
-              "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "next-accessibility",
       "title": "Next: accessibility and localization",
       "description": "Let more people play. The course has no lessons on either yet.",
@@ -1667,6 +1896,41 @@
       ]
     },
     {
+      "id": "next-research-community",
+      "title": "Next: practitioners, research hub & community writing",
+      "description": "Grow the editorial graph connecting lessons, people, multi-format media (talks, interviews, papers, books, blog posts), and developer essays.",
+      "items": [
+        {
+          "slug": "expand-people-profiles",
+          "status": "open",
+          "kind": "platform",
+          "title": "Expand practitioner profiles across every discipline",
+          "summary": "Grow /people/ beyond the first 35 profiles to cover more game designers, audio directors, artists, level designers, and engine pioneers—with interviews, talks, and curated work timelines."
+        },
+        {
+          "slug": "canonical-source-records",
+          "status": "open",
+          "kind": "platform",
+          "title": "Normalize recurring talks, papers, and videos into stable Source IDs",
+          "summary": "Promote recurring GDC talks, SIGGRAPH papers, YouTube breakdowns, and blog posts into first-class records (like data/library.json and data/people.json) so edits and credits propagate cleanly."
+        },
+        {
+          "slug": "community-writing-and-submissions",
+          "status": "open",
+          "kind": "platform",
+          "title": "Community articles, postmortems & non-GitHub submission flow",
+          "summary": "Publish curated community write-ups and research notes with author credit and topic links, plus a lightweight submission flow so designers and artists do not need Git to contribute."
+        },
+        {
+          "slug": "junior-senior-entry-flows",
+          "status": "done",
+          "kind": "platform",
+          "title": "Explicit junior vs. senior entry points across the site",
+          "summary": "Give beginners a guided foundation-first start while letting senior developers jump directly into trade-offs, symptoms, primary sources, and practitioners."
+        }
+      ]
+    },
+    {
       "id": "quality-gaps",
       "title": "Known gaps to close",
       "description": "Honest list of what this round left weaker than the bar.",
@@ -1710,6 +1974,65 @@
           "kind": "platform",
           "title": "Per-puzzle difficulty in GameDev Daily",
           "summary": "Difficulty ramps only by round format; rate puzzles and ramp within formats."
+        }
+      ]
+    },
+    {
+      "id": "platform-and-tooling",
+      "title": "Site performance, testing, and build-guide tooling",
+      "description": "Keep the site fast, lightweight, and verifiable end-to-end.",
+      "items": [
+        {
+          "slug": "slim-roadmap-sources-books-payloads",
+          "status": "done",
+          "kind": "platform",
+          "summary": "Eliminated 1.96 MB handbook/data.js fetches on /roadmap/, /sources/, and /books/ via build-time JSON payloads."
+        },
+        {
+          "slug": "smoke-test-for-astro-dist",
+          "status": "done",
+          "kind": "platform",
+          "summary": "Rewrote tools/smoke.py to verify web/dist end-to-end (hero study lab, deep dives, fidelity badges, poster cards, zero data.js fetches)."
+        },
+        {
+          "slug": "build-guide-starter-scaffolds",
+          "status": "done",
+          "kind": "platform",
+          "summary": "Added minimal runnable starter scaffolds with syntax highlighting and Copy buttons to all 11 Build-It guides."
+        },
+        {
+          "slug": "tree-shake-three-js-bundle",
+          "status": "done",
+          "kind": "platform",
+          "summary": "Replace global 756 KB vendor/three.min.js with a tree-shaken ES module bundle exporting only the Three.js primitives used by demos."
+        },
+        {
+          "slug": "retire-public-data-js-and-ssr-indices",
+          "status": "done",
+          "kind": "platform",
+          "title": "Retire 3 MB public data.js & SSR Sources, Books, Symptoms and Learn",
+          "summary": "Moved build data to build-only web/src/generated/handbook.json, server-rendered /sources/ (774 KB → 47 KB), /books/ (212 KB → 51 KB), /symptoms/ (864 KB → 74 KB), and /learn/ (233 KB → 24 KB), and stripped inline agent briefs from all 312 human lesson pages."
+        },
+        {
+          "slug": "people-practitioner-graph",
+          "status": "done",
+          "kind": "platform",
+          "title": "Ship /people/ practitioner profiles & bidirectional research links",
+          "summary": "Added validated data/people.json (35 practitioners across design, engineering, rendering, and animation), /people/ directory, /people/<slug>/ profile pages, and links from lessons, sources, and books."
+        },
+        {
+          "slug": "ready-and-custom-learning-paths",
+          "status": "done",
+          "kind": "platform",
+          "title": "Ready-made learning paths & custom shareable Path Builder on /learn/",
+          "summary": "Added curated role/foundation paths plus a custom Path Builder on /learn/ with search, chapter quick-add, step reordering, live XP/mastery progress, and shareable URLs."
+        },
+        {
+          "slug": "chapter-human-agent-data-split",
+          "status": "done",
+          "kind": "platform",
+          "title": "Chapter-organized human/agent data layout & single relational graph compiler",
+          "summary": "Consolidated 79 batch-named JSON files into 30 chapter folders (data/chapters/<id>/{human,agent,refs,questions}.json) and moved canonical Source/Book/Person graph compilation into tools/build.py."
         }
       ]
     },
@@ -2074,37 +2397,6 @@
           "status": "done",
           "kind": "questions",
           "summary": "Audit and upgrade vocabulary-recall questions across game feel, AI, animation, audio, procgen, VR, and architecture chapters."
-        }
-      ]
-    },
-    {
-      "id": "platform-and-tooling",
-      "title": "Site performance, testing, and build-guide tooling",
-      "description": "Keep the site fast, lightweight, and verifiable end-to-end.",
-      "items": [
-        {
-          "slug": "slim-roadmap-sources-books-payloads",
-          "status": "done",
-          "kind": "platform",
-          "summary": "Eliminated 1.96 MB handbook/data.js fetches on /roadmap/, /sources/, and /books/ via build-time JSON payloads."
-        },
-        {
-          "slug": "smoke-test-for-astro-dist",
-          "status": "done",
-          "kind": "platform",
-          "summary": "Rewrote tools/smoke.py to verify web/dist end-to-end (hero study lab, deep dives, fidelity badges, poster cards, zero data.js fetches)."
-        },
-        {
-          "slug": "build-guide-starter-scaffolds",
-          "status": "done",
-          "kind": "platform",
-          "summary": "Added minimal runnable starter scaffolds with syntax highlighting and Copy buttons to all 11 Build-It guides."
-        },
-        {
-          "slug": "tree-shake-three-js-bundle",
-          "status": "done",
-          "kind": "platform",
-          "summary": "Replace global 756 KB vendor/three.min.js with a tree-shaken ES module bundle exporting only the Three.js primitives used by demos."
         }
       ]
     }
