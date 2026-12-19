@@ -1,8 +1,8 @@
-# Looks flat, fake or pasted on
+# Looks off, flat, fake or unreadable
 
 Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
 
-**Check first:** Switch off textures and look at plain gray shapes. If it still looks wrong, the cause is shape or lighting. If it looks fine, the cause is the material or texture.
+**Check first:** Desaturate the frame to grayscale first to check figure-ground separation, value grouping and silhouettes. Then switch off textures and inspect plain gray shapes: if it still reads poorly, fix shape language or lighting; if it reads cleanly, fix materials, palette ramps or texel density.
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 

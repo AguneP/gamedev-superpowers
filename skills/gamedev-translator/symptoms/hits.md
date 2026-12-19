@@ -2,7 +2,7 @@
 
 Open this page when the symptom could come from several areas and the checks in the translator did not settle it.
 
-**Check first:** Draw the hitboxes and slow the game down. If the overlap is wrong, fix the shapes, the timing or the network view. If it is right, the player lacked a warning or the numbers are off.
+**Check first:** Draw the hitboxes and slow the game down. If the overlap is wrong, fix shapes, timing or network lag compensation. If hits connect cleanly but feel weak, check swing anticipation and follow-through, target recoil or stagger, layered impact audio, and knockback before reaching for hit stop.
 
 Then match what the user sees to one line below and read that lesson. Skip areas the project does not have (no network code, no VR, no physics engine).
 

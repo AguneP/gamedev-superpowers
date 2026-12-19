@@ -197,9 +197,10 @@ Skip it when the request already names the technique or area (open that skill di
 
 1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Trace to the first place state goes wrong; a guard is a fix only when the state it handles is legitimate. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
 2. **Let the project answer.** Read the code and settings involved, including the scripts that trigger the symptom, not only the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and the object counts.
-3. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
-4. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
-5. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
+3. **Separate technical bugs from craft trade-offs.** Engineering bugs (overlap flicker, frame-rate jitter, texture shimmer) usually have one direct root cause. Feel, combat, design and art complaints ("hits feel weak", "the jump sucks", "the art feels off") are multi-lever craft problems where the right fix depends on genre and aesthetic. Translate the vague feeling into concrete craft vocabulary first (such as figure-ground separation, value contrast, anticipation and follow-through, target recoil, or jump-arc gravity), check genre fit, and inspect which lever is actually missing before applying any single trick like hit stop, screen shake, coyote time or bloom.
+4. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
+5. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
+6. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
 Tell the user the translation in one line ("The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period"), then make the change. {REPLY}
 

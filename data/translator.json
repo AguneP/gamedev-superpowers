@@ -22,17 +22,22 @@
     {
       "says": "The controls feel bad, stiff, floaty or slippery",
       "checks": [
-        ["Starting, stopping or turning feels wrong", ["acceleration-and-friction"]],
-        ["Jumps at ledges are lost", ["coyote-time"]],
-        ["Buttons pressed slightly early are lost", ["input-buffering"]],
-        ["Everything responds late", ["feedback-latency"]],
-        ["It changes with the frame rate", ["delta-time", "fixed-timestep"]]
+        ["The jump feels floaty, sluggish or hard to judge mid-air (check gravity, apex timing and fall multiplier before adding forgiveness timers)", ["jump-arcs-from-height-and-time", "acceleration-and-friction"]],
+        ["Starting, stopping or turning feels icy or abrupt", ["acceleration-and-friction", "what-is-game-feel"]],
+        ["Presses right after leaving a ledge are ignored (fit for responsive platformers; skip for realistic or exact-edge games)", ["coyote-time"]],
+        ["Buttons pressed slightly before landing or recovery are lost", ["input-buffering"]],
+        ["Motion feels rigid or lacks anticipation and snap", ["timing-and-spacing", "easing"]],
+        ["Everything responds late at a steady frame rate", ["feedback-latency"]],
+        ["Movement changes with the frame rate", ["delta-time", "fixed-timestep"]]
       ]
     },
     {
       "says": "Combat feels weak or has no impact",
       "checks": [
-        ["Hits land but carry no weight", ["hit-stop", "screen-shake"]],
+        ["Swings lack wind-up, snap or follow-through (the attack feels floaty before contact)", ["attack-phases-and-cancel-windows", "timing-and-spacing"]],
+        ["Targets do not visibly recoil, flinch, stagger or react to the direction of force", ["physical-hit-reactions", "juice-and-feedback-layers"]],
+        ["Impact sound is thin, buried in the mix or sounds identical on every strike", ["sound-variation", "audio-ducking"]],
+        ["Deliberate heavy blows, parries or finishers need a brief contact pause (skip for fluid, crowd, momentum-based or VR melee)", ["hit-stop", "screen-shake"]],
         ["Hits miss or land when they should not", ["hitbox-hurtbox"]],
         ["Attacks and landings look rigid", ["squash-and-stretch", "easing"]],
         ["Sounds vanish or turn to mush in big fights", ["voice-limiting"]]
@@ -60,19 +65,19 @@
     {
       "says": "It is boring",
       "checks": [
-        ["It was never fun, even as a prototype", ["rapid-prototyping", "playtesting-and-kill-your-darlings"]],
-        ["Too easy or too hard", ["flow-and-difficulty"]],
-        ["There is one obvious best choice", ["risk-reward", "damage-formulas"]],
-        ["Fun at first, then repetitive", ["reward-schedules", "progression-curves", "emergent-play-systems"]]
+        ["The core verb or toy is not fun yet, even in a graybox prototype (fix the core interaction before adding rewards)", ["toys-and-goals", "core-loop-and-verbs", "rapid-prototyping", "playtesting-and-kill-your-darlings"]],
+        ["The challenge curve feels flat, punishing or repetitive", ["flow-and-difficulty", "dynamic-difficulty-adjustment"]],
+        ["Players repeat one obvious best choice with no real tension", ["risk-reward", "damage-formulas", "emergent-play-systems"]],
+        ["Fun at first, then runs out of long-term goals or variety", ["progression-curves", "player-motivation-sdt", "reward-schedules"]]
       ]
     },
     {
       "says": "Players are lost or confused",
       "checks": [
-        ["They do not understand a mechanic", ["teaching-through-level-design"]],
-        ["They do not see where to go", ["value-grouping"]],
-        ["They freeze in menus or skill wheels", ["hicks-law-choice"]],
-        ["They cannot tell characters or actions apart", ["silhouette-readability"]]
+        ["They do not understand a mechanic or verb without text tutorials", ["teaching-through-level-design", "core-loop-and-verbs"]],
+        ["They do not see where to go or miss the focal point (check value hierarchy, sightlines and framing)", ["value-grouping", "color-value-hierarchy", "teaching-through-level-design", "camera-look-ahead"]],
+        ["They freeze in menus, skill wheels or overly dense choices", ["hicks-law-choice", "fitts-law"]],
+        ["They cannot tell characters, threats or actions apart at a glance", ["silhouette-readability", "shape-language", "telegraphing"]]
       ]
     },
     {
@@ -95,6 +100,18 @@
         ["VR hands or held objects", ["physics-hands"]],
         ["The camera sees through, but nothing passes", ["frustum-culling", "bsp-trees"]],
         ["Sound, not objects", ["sound-occlusion"]]
+      ]
+    },
+    {
+      "says": "The art feels off, messy or unreadable",
+      "checks": [
+        ["Characters, hazards or pickups blend into the background (weak figure-ground separation or busy value contrast)", ["value-grouping", "color-value-hierarchy"]],
+        ["Characters or props do not read at a glance or fail to signal their role (weak silhouette or shape language)", ["silhouette-readability", "shape-language"]],
+        ["Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue)", ["palette-ramps", "color-value-hierarchy", "color-grading"]],
+        ["Assets look mismatched in sharpness or scale next to each other (inconsistent texel density or modularity)", ["texel-density", "modular-kits"]],
+        ["Animations feel stiff, floaty or evenly spaced (missing anticipation, ease or follow-through)", ["timing-and-spacing", "squash-and-stretch", "secondary-motion"]],
+        ["Character joints pinch, collapse or candy-wrapper when limbs bend", ["topology-for-deformation", "dual-quaternion-skinning"]],
+        ["Pixel art shimmers, mixes pixel sizes or smears when moving", ["pixel-scaling", "subpixel-animation"]]
       ]
     },
     {
@@ -261,8 +278,8 @@
     }
   ],
   "goals": [
-    ["2D platformer", ["acceleration-and-friction", "coyote-time", "input-buffering", "camera-deadzone"]],
-    ["Action or fighting combat", ["hitbox-hurtbox", "telegraphing", "hit-stop", "state-machine"]],
+    ["2D platformer", ["jump-arcs-from-height-and-time", "acceleration-and-friction", "coyote-time", "input-buffering", "camera-deadzone"]],
+    ["Action or fighting combat", ["hitbox-hurtbox", "attack-phases-and-cancel-windows", "telegraphing", "physical-hit-reactions", "juice-and-feedback-layers"]],
     ["Shooter", ["raycasting", "tunneling", "fitts-law", "object-pooling"]],
     ["RPG or looter", ["stat-modifiers", "damage-formulas", "progression-curves", "loot-tables-and-pity"]],
     ["Roguelike or generated world", ["seeded-noise", "dungeon-generation", "wave-function-collapse", "data-driven-design"]],
@@ -274,7 +291,7 @@
     ["Retro or pixel art game", ["pixel-scaling", "sprite-sheet-animation", "tiles-and-sprites", "palette-tricks", "ordered-dithering"]],
     ["Game jam or a new idea", ["creative-constraints", "rapid-prototyping", "combinatorial-ideation"]],
     ["3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D)", ["prerendered-views", "tile-reuse", "ordered-dithering", "palette-tricks", "creative-constraints"]],
-    ["Stylized, anime or painterly look", ["toon-shading", "outline-rendering", "color-grading", "tone-mapping"]],
+    ["Stylized, anime or painterly look", ["value-grouping", "color-value-hierarchy", "shape-language", "toon-shading", "outline-rendering", "color-grading"]],
     ["Physics toys, ragdolls, ropes or vehicles", ["integrators", "constraint-solvers", "ragdolls", "fixed-timestep", "tunneling"]],
     ["Huge crowds, swarms or particle counts", ["draw-calls", "spatial-partitioning", "gpu-driven-rendering", "compute-shaders"]],
     ["Browser game with 3D or heavy effects", ["webgpu", "compute-shaders", "frame-budget", "async-asset-loading"]],
@@ -288,6 +305,7 @@
     ["my game lags when the boss spawns", "One freeze on first appearance, not a low frame rate. Either its shaders compile or its assets load on that frame.", ["shader-compilation-hitches", "async-asset-loading"]],
     ["make the enemies smarter", "Could be routes, movement or decisions. The code has a path but picks its target at random, so it is decisions.", ["behavior-trees"]],
     ["the water looks fake", "The water is one flat tint: no absorption that deepens with depth, no refraction of the bed, no Fresnel reflection, no foam at the shore.", ["water-shading"]],
-    ["my character skates around", "Code moves the capsule at a fixed speed while the walk clip strides at another, so planted feet slide. Let the clip drive travel, or match the speeds.", ["root-motion"]]
+    ["my character skates around", "Code moves the capsule at a fixed speed while the walk clip strides at another, so planted feet slide. Let the clip drive travel, or match the speeds.", ["root-motion"]],
+    ["the art feels off", "Vague visual discomfort usually comes from figure-ground separation, value contrast or silhouette—not shaders. Desaturate to grayscale first: if the player blends into the background or shapes fail to read in silhouette, fix value grouping, shape language and hue-shifted palette ramps before tweaking post-processing.", ["value-grouping", "silhouette-readability", "color-value-hierarchy"]]
   ]
 }

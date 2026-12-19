@@ -657,6 +657,115 @@
       ]
     },
     {
+      "id": "next-art-direction",
+      "title": "Next: art direction & visual lingua",
+      "description": "The shared craft vocabulary artists use to diagnose why a scene feels off—composition, areas of rest, saturation budgets, tangents, proportion, and lighting for readability.",
+      "items": [
+        {
+          "slug": "composition-and-focal-point",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Composition, focal points, and leading lines",
+          "chapter": "art",
+          "level": "intro",
+          "summary": "How framing, contrast anchors, and leading lines direct a player's eye to the objective in milliseconds—without UI arrows.",
+          "sources": [
+            {
+              "title": "Marcos Mateu-Mestre, Framed Ink: Drawing and Composition for Visual Storytellers",
+              "url": "https://designstudiopress.com/products/framed-ink"
+            },
+            {
+              "title": "Valve, Team Fortress 2 Art Direction & Visual Design (GDC / SIGGRAPH)",
+              "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "areas-of-rest-and-detail-density",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Detail density, areas of rest, and visual noise",
+          "chapter": "art",
+          "level": "intro",
+          "summary": "Why putting high-frequency detail everywhere makes a scene unreadable—and how grouping noise around gameplay focal points creates calm, readable spaces.",
+          "sources": [
+            {
+              "title": "Valve, Dota 2 Character Art Guide (Detail Frequency & Value Gradients)",
+              "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935"
+            }
+          ]
+        },
+        {
+          "slug": "color-harmony-and-saturation-budgets",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Color harmony, temperature, and saturation budgets",
+          "chapter": "art",
+          "level": "intro",
+          "summary": "Reserve high saturation for gameplay signals and focal points; use warm/cool temperature contrast and controlled palettes instead of neon-everywhere color.",
+          "sources": [
+            {
+              "title": "James Gurney, Color and Light: A Guide for the Realist Painter",
+              "url": "https://gurneyjourney.blogspot.com/"
+            },
+            {
+              "title": "Valve, Dota 2 Character Art Guide",
+              "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935"
+            }
+          ]
+        },
+        {
+          "slug": "tangents-and-depth-clarity",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Tangents, overlap, and depth readability",
+          "chapter": "art",
+          "level": "core",
+          "summary": "Why edges that barely kiss flatten 3D and 2D scenes, and how clear overlap, atmospheric perspective, and figure-ground separation keep depth unmistakable.",
+          "sources": [
+            {
+              "title": "Scott Robertson & Thomas Bertling, How to Draw / Visual Clarity Principles",
+              "url": "https://designstudiopress.com/products/how-to-draw"
+            }
+          ]
+        },
+        {
+          "slug": "scale-proportion-and-consistency",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Scale, proportion, and consistent art direction",
+          "chapter": "art",
+          "level": "core",
+          "summary": "How camera-adjusted proportions (heroic heads/hands, readable doorways, consistent bevel widths) stop assets from feeling mismatched or amateurish.",
+          "sources": [
+            {
+              "title": "Jason Mitchell, Illustrative Rendering in Team Fortress 2 (Valve)",
+              "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "lighting-for-readability-and-mood",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Lighting for readability, framing, and mood",
+          "chapter": "art",
+          "level": "core",
+          "summary": "Art-directing key, fill, rim, and bounce light to separate characters from backgrounds and guide attention—before touching PBR equations.",
+          "sources": [
+            {
+              "title": "Jeremy Birn, Digital Lighting & Rendering",
+              "url": "https://www.3drender.com/light/"
+            },
+            {
+              "title": "James Gurney, Color and Light",
+              "url": "https://gurneyjourney.blogspot.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "next-art-audio-net-vr",
       "title": "Next: art, audio, multiplayer and VR",
       "description": "Audio demos you hear; netcode you can break with a latency slider.",

@@ -33,7 +33,7 @@ python tools/smoke.py                           # after changing a demo; needs E
 python tools/demo_shot.py <slug> out.png        # render a demo and look at the PNG before calling it done
 ```
 
-A change to `data/skills.json`, `data/translator.json`, `data/symptoms.json` or `tools/build_skills.py` changes when and how the plugin fires. Run a few eval cases before and after (it uses the local Claude Code account and costs money, so ask first). `evals/README.md` explains the cases and how to read the lift:
+A change to `data/skills.json`, `data/translator.json`, `data/symptoms.json` or `tools/build_skills.py` changes when and how the plugin fires. Run a few eval cases before and after (it spawns multiple Claude Code eval subagents against your local plan/quota, so ask first). `evals/README.md` explains the cases and how to read the lift:
 
 ```
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --case "vague-*" --runs 1

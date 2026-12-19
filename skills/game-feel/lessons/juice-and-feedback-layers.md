@@ -12,11 +12,11 @@ Same rules, eight layers of answer. Background for people (explanation and inter
 
 ## Use it when
 
-Use it for the actions players repeat most: shooting, hitting, jumping, collecting, clicking a button. Turn it down in puzzle and strategy games where a calm screen helps thinking, and in long sessions where loud feedback becomes tiring.
+Use it selectively for the actions players repeat most when your aesthetic calls for lively arcade responsiveness. Restrained, tactical, horror, puzzle, and simulation games often feel stronger with minimal or diegetic feedback—too much bounce, flash, and shake hides readability and clashes with the tone.
 
 ## Do not use it when
 
-Do not use juice to cover slow, imprecise controls; fix control first. Do not add layers that hide gameplay information such as projectiles or telegraphs.
+Do not use juice to cover slow, imprecise controls or weak animation; fix control and pose readability first. Skip heavy arcade juice in restrained, tactical, horror, or simulation games where extra bounce and flash clash with tone or hide gameplay telegraphs.
 
 ## Build
 
