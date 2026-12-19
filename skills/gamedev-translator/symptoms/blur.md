@@ -60,6 +60,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 
 ## Shaders & post-processing
 
+- fine textures, wires and text look smeared; turning up sharpness makes noise and shimmer worse: [Sharpening after TAA](../../game-shaders/lessons/contrast-adaptive-sharpening.md)
 - players complain the image looks blurry or broken at the edges: [Lens effects: chromatic aberration, vignette and grain](../../game-shaders/lessons/lens-effects.md)
 - sharp character has a blurry halo around it: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)
 - motion blur stops at the edge of moving objects; the whole screen smears for one frame after a camera cut; characters blur when they walk on the spot; the weapon or HUD is blurred: [Motion blur](../../game-shaders/lessons/motion-blur.md)

@@ -163,5 +163,34 @@
     "why": "Scaling space by 2x compresses distances by half in world space. Unless you divide the returned SDF by the largest scale factor (here 2.0), the ray oversteps and misses thin surfaces."
    }
   ]
+ },
+ "contrast-adaptive-sharpening": {
+  "question": "After you turn on temporal anti-aliasing the picture is soft, so you add a plain sharpen pass. At a strength that restores the stone texture, bright signs get a light rim and a dark rim along their edges. Lowering the strength removes the rims but the stone goes soft again. What change fits?",
+  "answers": [
+   "Scale the strength per pixel by how much room the local contrast has before black or white, so busy bright edges get less and faint detail more",
+   "Move the sharpen pass before the anti-aliasing resolve so the history can smooth the rims away on later frames",
+   "Increase the radius of the sharpen filter so the rims spread out and become too faint to see"
+  ],
+  "why": "A fixed strength has to be a compromise: whatever restores faint texture overshoots at strong edges. Contrast adaptive sharpening lowers the weight where the neighbourhood is already contrasty and close to black or white, and keeps most of it in low-contrast detail. Sharpening before the resolve feeds the sharpening into the history and makes it flicker, and a wider radius spreads the halo rather than removing it.",
+  "practice": [
+   {
+    "question": "A pixel's four neighbours and itself range from 0.2 to 0.8. What is the amplitude contrast adaptive sharpening computes, using amp = sqrt(min(min, 1 - max) / max)?",
+    "answers": [
+     "0.5, because min(0.2, 0.2) / 0.8 = 0.25 and its square root is 0.5",
+     "0.25, because min(0.2, 0.2) / 0.8 = 0.25 and the square root is only for display",
+     "0.75, because the contrast 0.8 - 0.2 = 0.6 divided by 0.8 gives 0.75"
+    ],
+    "why": "The room before the signal limit is the smaller of the distance to black (0.2) and the distance to white (1 - 0.8 = 0.2), divided by the highest value 0.8, which is 0.25. The square root then raises it to 0.5, so this pixel gets half of the full weight. The contrast itself does not enter, only the headroom."
+   },
+   {
+    "question": "The sharpened value is (w * (b + d + f + h) + e) / (1 + 4 * w) with w negative. Why divide by 1 + 4 * w?",
+    "answers": [
+     "The weights add up to 1 + 4w, which is below 1, so dividing keeps flat areas at their original brightness",
+     "It scales the result into the 0 to 1 range so the final clamp is never needed",
+     "It averages the four neighbours so a lone bright pixel cannot dominate"
+    ],
+    "why": "On a flat patch of value v the numerator is 4wv + v = v(1 + 4w), so dividing by 1 + 4w returns v: sharpening changes only the places where neighbours differ. The division does not keep results in range, which is why the code still clamps, and it is not an average of the neighbours."
+   }
+  ]
  }
 }
