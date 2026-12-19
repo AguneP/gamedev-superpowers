@@ -80,7 +80,7 @@ If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` o
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet
 ```
 
-Commit the generated files together with your change. CI fails if `skills/` does not match `data/`.
+Run `build.py` first: it creates two files the website needs (`data.js` and `gamedev-superpowers.md`), which git ignores. Commit `skills/` and `README.md` together with your change. CI fails if they do not match `data/`.
 
 ## Credit
 

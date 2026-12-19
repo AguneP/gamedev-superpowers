@@ -10570,5 +10570,37 @@
   "final": "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html",
   "blocked": false,
   "page_title": "Skinning - Blender 5.3 Manual"
+ },
+ "https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://devblogs.microsoft.com/directx/gears-vrs-tier2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
+  "blocked": false,
+  "page_title": "Moving Gears to Tier 2 Variable Rate Shading - DirectX Developer Blog"
+ },
+ "https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine",
+  "blocked": false,
+  "page_title": "How Northlight makes Alan Wake 2 shine"
+ },
+ "https://factorio.com/blog/post/fff-340": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://factorio.com/blog/post/fff-340",
+  "blocked": false,
+  "page_title": "Friday Facts #340 - Deep desyncs | Factorio"
  }
 }

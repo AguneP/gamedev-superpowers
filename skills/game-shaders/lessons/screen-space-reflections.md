@@ -52,3 +52,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [FidelityFX Stochastic Screen Space Reflections (SSSR)](https://gpuopen.com/fidelityfx-sssr/) (AMD GPUOpen, 2020). Open-source, production-quality Hi-Z SSR with denoising, ready to drop into an engine.
 - [Screen Space Reflections in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/screen-space-reflections-in-unreal-engine) (Epic Games, 2025). Quality and Max Roughness settings and how SSR combines with Lumen and reflection captures.
 - [Use the screen space reflection (SSR) override](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html) (Unity Technologies, 2025). HDRP's PBR Accumulation and Approximation algorithms, object thickness, edge fade and the fallback hierarchy.
+
+Shipped games:
+
+- **Killzone Shadow Fall**: Each reflection tries the screen first, then a cubemap placed by an artist, then a background cubemap. A miss falls through to the next one, so there is always something to show. The half-resolution ray trace took about 0.73 ms on PS4. [Reflections and Volumetrics of Killzone Shadow Fall](https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx)

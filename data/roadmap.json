@@ -196,6 +196,10 @@
             {
               "title": "Itay Keren, Teaching by Design (Mushroom 11), GDC 2017",
               "url": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for"
+            },
+            {
+              "title": "George Fan, How I Got My Mom to Play Through Plants vs. Zombies, GDC 2012",
+              "url": "https://www.gdcvault.com/play/1015541/"
             }
           ]
         },
@@ -881,6 +885,782 @@
             {
               "title": "Andrew Schneider, Nubis³, SIGGRAPH 2023 Advances",
               "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-production",
+      "title": "Next: game production",
+      "description": "Planning, teams and shipping. A new chapter: the course does not cover production yet.",
+      "items": [
+        {
+          "slug": "roles-on-a-game-team",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Who does what on a game team",
+          "level": "intro",
+          "summary": "One door needs a designer, an artist, a programmer, a sound designer and more. Follow one feature through the whole team.",
+          "sources": [
+            {
+              "title": "Liz England, The Door Problem",
+              "url": "https://lizengland.com/blog/2014/04/the-door-problem/"
+            }
+          ]
+        },
+        {
+          "slug": "scope-and-cutting",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Scope: what to cut and when",
+          "level": "intro",
+          "summary": "Spot a plan that does not fit the time left, and cut whole features early instead of polish late.",
+          "sources": [
+            {
+              "title": "Blazej Zywiczynski, Fear of Scope, GDC",
+              "url": "https://www.gdcvault.com/play/1027880/"
+            },
+            {
+              "title": "Tom Francis, Dealing with Scope Change in 'Heat Signature' and 'Gunpoint', GDC",
+              "url": "https://www.gdcvault.com/play/1024932/"
+            }
+          ]
+        },
+        {
+          "slug": "one-page-design-docs",
+          "status": "open",
+          "kind": "lesson",
+          "title": "One-page designs",
+          "level": "intro",
+          "summary": "Put a system on a single page that the team will really read.",
+          "sources": [
+            {
+              "title": "Stone Librande, One-Page Designs, GDC 2010",
+              "url": "https://www.gdcvault.com/play/1012356/"
+            },
+            {
+              "title": "Stone Librande, Simulating a City, One Page at a Time, GDC",
+              "url": "https://www.gdcvault.com/play/1017708/"
+            }
+          ]
+        },
+        {
+          "slug": "preproduction-first-playable",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Preproduction and the first playable",
+          "level": "core",
+          "summary": "Find the fun before building the whole game, and know when you are ready for full production.",
+          "sources": [
+            {
+              "title": "Mark Cerny, D.I.C.E. Summit 2002",
+              "url": "https://www.youtube.com/watch?v=QOAW9ioWAvE"
+            },
+            {
+              "title": "Valve's Design Process for Creating Half-Life 2, GDC 2006 slides",
+              "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "vertical-slice",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Vertical slices: what they prove",
+          "level": "core",
+          "summary": "One small part at final quality. What it proves, what it costs, and when it misleads you.",
+          "sources": [
+            {
+              "title": "Greg Donovan, The Vertical Slice Challenge, GDC",
+              "url": "https://www.gdcvault.com/play/1022328/"
+            },
+            {
+              "title": "Ron Gilbert, The Vertical Slice",
+              "url": "https://grumpygamer.com/vertical_slice"
+            }
+          ]
+        },
+        {
+          "slug": "small-mixed-teams",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Small mixed teams: the Cabal",
+          "level": "core",
+          "summary": "How Valve designed Half-Life with small groups drawn from several disciplines, and how that changed for a bigger sequel.",
+          "sources": [
+            {
+              "title": "Ken Birdwell, The Cabal: Valve's Design Process For Creating Half-Life",
+              "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-"
+            },
+            {
+              "title": "Valve's Design Process for Creating Half-Life 2, GDC 2006",
+              "url": "https://www.gdcvault.com/play/1013450/"
+            }
+          ]
+        },
+        {
+          "slug": "fixed-time-variable-scope",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Fixed time, variable scope",
+          "level": "core",
+          "summary": "Give work a deadline and let its size change, instead of guessing how long a fixed list will take.",
+          "sources": [
+            {
+              "title": "Ryan Singer, Shape Up",
+              "url": "https://basecamp.com/shapeup"
+            }
+          ]
+        },
+        {
+          "slug": "finishing-a-game",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Finishing a game",
+          "level": "intro",
+          "summary": "Why the last part takes so long, and habits that get a small team to release.",
+          "sources": [
+            {
+              "title": "Derek Yu, Finishing a Game",
+              "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game"
+            }
+          ]
+        },
+        {
+          "slug": "learning-from-postmortems",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Learning from postmortems",
+          "level": "core",
+          "summary": "What hundreds of postmortems agree on, and how to write one that helps your next project.",
+          "sources": [
+            {
+              "title": "Washburn et al., What Went Right and What Went Wrong: 155 Postmortems, ICSE 2016",
+              "url": "https://www.microsoft.com/en-us/research/publication/what-went-right-and-what-went-wrong-an-analysis-of-155-postmortems-from-game-development/"
+            },
+            {
+              "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+              "url": "https://arxiv.org/abs/2009.02440"
+            }
+          ]
+        },
+        {
+          "slug": "version-control-for-games",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Version control for games",
+          "level": "core",
+          "summary": "Large binary files, scene conflicts and file locking.",
+          "sources": [
+            {
+              "title": "Git Large File Storage",
+              "url": "https://git-lfs.com/"
+            },
+            {
+              "title": "Unity Manual, Smart merge",
+              "url": "https://docs.unity3d.com/Manual/SmartMerge.html"
+            },
+            {
+              "title": "Unreal Engine, One File Per Actor",
+              "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine"
+            }
+          ]
+        },
+        {
+          "slug": "build-automation",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Automatic builds",
+          "level": "core",
+          "summary": "Every change produces a build someone can play, and a broken one is caught the same day.",
+          "sources": [
+            {
+              "title": "Riot Games, The Legends of Runeterra CI/CD Pipeline",
+              "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline"
+            },
+            {
+              "title": "GameCI",
+              "url": "https://game.ci/"
+            }
+          ]
+        },
+        {
+          "slug": "store-page-and-wishlists",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Store pages, wishlists and demos",
+          "level": "intro",
+          "summary": "What a store page has to do before launch, and how wishlists and demo events fit in.",
+          "sources": [
+            {
+              "title": "Steamworks, Wishlists",
+              "url": "https://partner.steamgames.com/doc/marketing/wishlist"
+            },
+            {
+              "title": "Steamworks, Next Fest",
+              "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest"
+            }
+          ]
+        },
+        {
+          "slug": "early-access",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Early access",
+          "level": "core",
+          "summary": "When releasing an unfinished game helps it, and what you promise the people who buy it.",
+          "sources": [
+            {
+              "title": "Steamworks, Early Access",
+              "url": "https://partner.steamgames.com/doc/store/earlyaccess"
+            }
+          ]
+        },
+        {
+          "slug": "age-ratings",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Age ratings",
+          "level": "core",
+          "summary": "How a game gets its rating in each region, and which content changes it.",
+          "sources": [
+            {
+              "title": "International Age Rating Coalition",
+              "url": "https://www.globalratings.com/"
+            },
+            {
+              "title": "PEGI, What do the labels mean?",
+              "url": "https://pegi.info/what-do-the-labels-mean"
+            },
+            {
+              "title": "ESRB Ratings Guide",
+              "url": "https://www.esrb.org/ratings-guide/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-qa",
+      "title": "Next: QA and testing",
+      "description": "Finding problems before players do. A new chapter: the course only touches testing in a few lessons today.",
+      "items": [
+        {
+          "slug": "running-a-playtest",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Running a playtest",
+          "level": "intro",
+          "summary": "Watch people play without helping them, and treat each design as a guess you are checking.",
+          "sources": [
+            {
+              "title": "Mike Ambinder, Valve's Approach to Playtesting, GDC 2009",
+              "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf"
+            },
+            {
+              "title": "Steamworks, Steam Playtest",
+              "url": "https://partner.steamgames.com/doc/features/playtest"
+            }
+          ]
+        },
+        {
+          "slug": "bug-reports-and-triage",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Bug reports and triage",
+          "level": "intro",
+          "summary": "A report someone else can reproduce, and how to decide which bugs get fixed first.",
+          "sources": [
+            {
+              "title": "Introducing the Quality Assurance Pipeline",
+              "url": "https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline"
+            },
+            {
+              "title": "Duri Price, Game Testing to Ensure Compliance and Market Success, GDC",
+              "url": "https://www.gdcvault.com/play/1013389/"
+            }
+          ]
+        },
+        {
+          "slug": "embedded-qa",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Testers inside the team",
+          "level": "core",
+          "summary": "What changes when testers join a feature from the start instead of at the end.",
+          "sources": [
+            {
+              "title": "Inside BioWare's Embedded QA Process",
+              "url": "https://www.gamedeveloper.com/production/video-inside-bioware-s-embedded-qa-process"
+            },
+            {
+              "title": "Evolving Test in the Video Game Industry",
+              "url": "https://www.gamedeveloper.com/design/evolving-test-in-the-video-game-industry"
+            }
+          ]
+        },
+        {
+          "slug": "automated-gameplay-tests",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Automated gameplay tests",
+          "level": "deep",
+          "summary": "Test rules and features in the real game without a person playing, and keep the tests fast and reliable.",
+          "sources": [
+            {
+              "title": "Robert Masella, Automated Testing of Gameplay Features in 'Sea of Thieves', GDC 2019",
+              "url": "https://www.gdcvault.com/play/1026366/"
+            },
+            {
+              "title": "Riot Games, Automated Testing for League of Legends",
+              "url": "https://www.riotgames.com/en/news/automated-testing-league-legends"
+            },
+            {
+              "title": "Factorio, Friday Facts #366",
+              "url": "https://factorio.com/blog/post/fff-366"
+            }
+          ]
+        },
+        {
+          "slug": "store-review-and-compatibility",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Store review and compatibility checks",
+          "level": "core",
+          "summary": "What platforms check before release, and how to check it yourself first.",
+          "sources": [
+            {
+              "title": "Steamworks, Review Process",
+              "url": "https://partner.steamgames.com/doc/store/review_process"
+            },
+            {
+              "title": "Steamworks, Steam Deck and Steam Machine Compatibility Review",
+              "url": "https://partner.steamgames.com/doc/steamdeck/compat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-more-design",
+      "title": "Next: more game design",
+      "description": "Problems the Game design chapter does not reach yet.",
+      "items": [
+        {
+          "slug": "loops-and-arcs",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Loops and arcs",
+          "level": "intro",
+          "summary": "Some parts of a game are repeated and mastered; others are used once. Know which one you are making.",
+          "sources": [
+            {
+              "title": "Daniel Cook, Loops and Arcs",
+              "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/"
+            }
+          ]
+        },
+        {
+          "slug": "cursed-design-problems",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Cursed design problems",
+          "level": "deep",
+          "summary": "Some goals contradict each other. Recognize them, then choose what to give up.",
+          "sources": [
+            {
+              "title": "Alex Jaffe, Cursed Problems in Game Design, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025756/"
+            }
+          ]
+        },
+        {
+          "slug": "optimizing-the-fun-out",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Players optimize the fun out",
+          "level": "core",
+          "summary": "If the best strategy is boring, players will use it anyway. Find it first and change the reward.",
+          "sources": [
+            {
+              "title": "Soren Johnson, Water Finds a Crack",
+              "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/"
+            }
+          ]
+        },
+        {
+          "slug": "metrics-driven-balance",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Balancing with player data",
+          "level": "core",
+          "summary": "Use pick rates and win rates to find problems, and know what the numbers cannot tell you.",
+          "sources": [
+            {
+              "title": "Anthony Giovannetti, 'Slay the Spire': Metrics Driven Design and Balance, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025731/"
+            },
+            {
+              "title": "How Slay the Spire's Devs Use Data to Balance Their Deck-Builder",
+              "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder"
+            }
+          ]
+        },
+        {
+          "slug": "showing-enemy-intent",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Showing what will happen next",
+          "level": "core",
+          "summary": "What changes in a strategy game when the player can see the next enemy move.",
+          "sources": [
+            {
+              "title": "Matthew Davis, 'Into the Breach' Design Postmortem, GDC 2019",
+              "url": "https://www.gdcvault.com/play/1025772/"
+            }
+          ]
+        },
+        {
+          "slug": "puzzle-design",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Designing puzzles",
+          "level": "core",
+          "summary": "Teach one idea at a time, then combine them, so the solution feels like the player’s own discovery.",
+          "sources": [
+            {
+              "title": "Brett Taylor, Puzzle Game Magic Secrets, GDC",
+              "url": "https://www.gdcvault.com/play/1026440/"
+            }
+          ]
+        },
+        {
+          "slug": "skill-based-matchmaking",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Skill ratings and matchmaking",
+          "level": "deep",
+          "summary": "Estimate a player’s skill, and how sure you are about it, from match results.",
+          "sources": [
+            {
+              "title": "TrueSkill 2: An Improved Bayesian Skill Rating System, Microsoft Research 2018",
+              "url": "https://www.microsoft.com/en-us/research/publication/trueskill-2-improved-bayesian-skill-rating-system/"
+            }
+          ]
+        },
+        {
+          "slug": "dark-patterns",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Dark patterns",
+          "level": "core",
+          "summary": "Tricks that make people spend or play more than they meant to. How to recognize them and what to do instead.",
+          "sources": [
+            {
+              "title": "Deceptive Patterns",
+              "url": "https://www.deceptive.design/"
+            },
+            {
+              "title": "DarkPattern.games",
+              "url": "https://darkpatterns.games/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-level-design",
+      "title": "Next: level design",
+      "description": "Only one lesson covers level design today.",
+      "items": [
+        {
+          "slug": "level-blockout",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Blockouts",
+          "level": "intro",
+          "summary": "Build the level from plain boxes and play it before any art exists.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Blockout",
+              "url": "https://book.leveldesignbook.com/process/blockout"
+            },
+            {
+              "title": "Joel Burgess & Lee Perry, Level Design Fundamentals & Techniques, GDC",
+              "url": "https://www.gdcvault.com/play/1022444/"
+            }
+          ]
+        },
+        {
+          "slug": "guiding-with-shape-and-light",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Guiding players with shape and light",
+          "level": "core",
+          "summary": "Lead the eye with openings, landmarks and light instead of arrows.",
+          "sources": [
+            {
+              "title": "David Shaver & Robert Yang, Invisible Intuition, GDC 2018",
+              "url": "https://www.gdcvault.com/play/1025179/"
+            }
+          ]
+        },
+        {
+          "slug": "level-flow",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Level flow",
+          "level": "core",
+          "summary": "Loops, dead ends and choices: how a layout decides the way people move.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Flow",
+              "url": "https://book.leveldesignbook.com/process/layout/flow"
+            },
+            {
+              "title": "Deathmatch Map Design: The Architecture of Flow",
+              "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow"
+            }
+          ]
+        },
+        {
+          "slug": "encounter-design",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Combat encounters",
+          "level": "core",
+          "summary": "Place cover, enemies and entrances so a fight has a beginning, a middle and an end.",
+          "sources": [
+            {
+              "title": "The Level Design Book, Encounter",
+              "url": "https://book.leveldesignbook.com/process/combat/encounter"
+            }
+          ]
+        },
+        {
+          "slug": "multiplayer-maps",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Multiplayer maps",
+          "level": "deep",
+          "summary": "One map that works for casual and competitive players.",
+          "sources": [
+            {
+              "title": "Andrew Yoder, Maps for Casual and Competitive Play, GDC 2018",
+              "url": "https://www.gdcvault.com/play/1025183/"
+            }
+          ]
+        },
+        {
+          "slug": "level-design-principles",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Principles of good level design",
+          "level": "intro",
+          "summary": "A short checklist for judging a level, tested on one small example.",
+          "sources": [
+            {
+              "title": "Dan Taylor, Ten Principles of Good Level Design",
+              "url": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-narrative",
+      "title": "Next: story and dialogue",
+      "description": "The course has no lessons on interactive stories yet.",
+      "items": [
+        {
+          "slug": "branching-structures",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Shapes of branching stories",
+          "level": "intro",
+          "summary": "Time cave, gauntlet, branch and bottleneck: what each shape costs to write and how it feels.",
+          "sources": [
+            {
+              "title": "Sam Kabo Ashwell, Standard Patterns in Choice-Based Games",
+              "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/"
+            }
+          ]
+        },
+        {
+          "slug": "storylets",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Storylets",
+          "level": "core",
+          "summary": "Small pieces of story that appear when their conditions are met, instead of one fixed tree.",
+          "sources": [
+            {
+              "title": "Emily Short, Storylets: You Want Them",
+              "url": "https://emshort.blog/2019/11/29/storylets-you-want-them/"
+            },
+            {
+              "title": "Emily Short, Beyond Branching",
+              "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/"
+            }
+          ]
+        },
+        {
+          "slug": "dynamic-dialogue-rules",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Dialogue that reacts to the world",
+          "level": "deep",
+          "summary": "Match facts about the game against thousands of lines and pick the most specific one.",
+          "sources": [
+            {
+              "title": "Elan Ruskin, AI-driven Dynamic Dialog through Fuzzy Pattern Matching, GDC 2012",
+              "url": "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf"
+            }
+          ]
+        },
+        {
+          "slug": "dialogue-scripting",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Writing dialogue in a script language",
+          "level": "core",
+          "summary": "Let writers work in text files with choices and variables, and keep the game code separate.",
+          "sources": [
+            {
+              "title": "inkle, Writing with ink",
+              "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-accessibility",
+      "title": "Next: accessibility and localization",
+      "description": "Let more people play. The course has no lessons on either yet.",
+      "items": [
+        {
+          "slug": "planning-accessibility",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Accessibility from the start",
+          "level": "intro",
+          "summary": "Which barriers stop people from playing, and which options remove them.",
+          "sources": [
+            {
+              "title": "The Last of Us Part II: Accessibility Features Detailed",
+              "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed"
+            },
+            {
+              "title": "Game Accessibility Guidelines",
+              "url": "https://gameaccessibilityguidelines.com/full-list/"
+            }
+          ]
+        },
+        {
+          "slug": "readable-text",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Text people can read",
+          "level": "intro",
+          "summary": "Size, contrast and spacing on a TV, a monitor and a handheld.",
+          "sources": [
+            {
+              "title": "Xbox Accessibility Guideline 101: Text display",
+              "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101"
+            }
+          ]
+        },
+        {
+          "slug": "subtitles-and-captions",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Subtitles and captions",
+          "level": "intro",
+          "summary": "Show speech and important sounds clearly: speaker names, line length and background.",
+          "sources": [
+            {
+              "title": "Xbox Accessibility Guideline 104: Subtitles and captions",
+              "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104"
+            }
+          ]
+        },
+        {
+          "slug": "more-than-one-cue",
+          "status": "open",
+          "kind": "lesson",
+          "title": "More than color, more than sound",
+          "level": "core",
+          "summary": "Never put important information in only one color or only one sound.",
+          "sources": [
+            {
+              "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
+              "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103"
+            }
+          ]
+        },
+        {
+          "slug": "remappable-controls",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Controls people can change",
+          "level": "core",
+          "summary": "Remapping, hold or toggle, and playing without fast presses.",
+          "sources": [
+            {
+              "title": "Xbox Accessibility Guideline 107: Input",
+              "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107"
+            }
+          ]
+        },
+        {
+          "slug": "photosensitivity",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Flashing and photosensitivity",
+          "level": "core",
+          "summary": "Which flashes are dangerous, and how to measure them in your own game.",
+          "sources": [
+            {
+              "title": "Xbox Accessibility Guideline 118: Photosensitivity",
+              "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118"
+            }
+          ]
+        },
+        {
+          "slug": "localization-ready-text",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Text that survives translation",
+          "level": "core",
+          "summary": "Longer words, plurals and word order: prepare strings before translators see them.",
+          "sources": [
+            {
+              "title": "W3C, Text Size in Translation",
+              "url": "https://www.w3.org/International/articles/article-text-size"
+            },
+            {
+              "title": "ICU, Formatting Messages",
+              "url": "https://unicode-org.github.io/icu/userguide/format_parse/messages/"
+            }
+          ]
+        },
+        {
+          "slug": "pseudolocalization",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Pseudolocalization",
+          "level": "core",
+          "summary": "Fake a translation to find layout problems before paying for a real one.",
+          "sources": [
+            {
+              "title": "Unity Localization, Pseudo-Localization",
+              "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.4/manual/Pseudo-Localization.html"
+            },
+            {
+              "title": "Pseudo-Localization: A Must in Video Gaming",
+              "url": "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming"
             }
           ]
         }

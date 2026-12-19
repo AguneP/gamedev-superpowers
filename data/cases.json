@@ -916,5 +916,160 @@
   "url": "https://valvedev.info/archives/abrash/chap68.html",
   "problem": "Evaluating dynamic lighting per pixel in software on a 1996 Pentium was far too slow for textured 3D polygons.",
   "tradeoff": "Baking lit textures into a surface-space cache let the camera rotate freely without relighting bricks each frame, at the cost of cache memory management and mip-level rebuilds."
+ },
+ {
+  "game": "Call of Duty: Advanced Warfare",
+  "studio": "Sledgehammer Games / Activision",
+  "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+  "by": "Jorge Jimenez",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014 Advances in Real-Time Rendering",
+  "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
+  "concepts": [
+   "post-stack",
+   "hdr-bloom",
+   "motion-blur",
+   "depth-of-field"
+  ],
+  "takeaway": "Each effect got its own small slice of the frame. On Xbox One, bloom cost 0.35 ms, motion blur 0.52 ms while running, and depth of field 1.27 ms in a portrait shot. Bloom used a 13-tap downsample and a 9-tap upsample, one mip level at a time, so it stopped pulsing.",
+  "problem": "A blur that only mixes nearby colors bleeds across edges and gives moving or out-of-focus objects hard outlines. Very bright subpixels also make bloom flicker, and at 60 fps the whole frame has 16.6 ms.",
+  "tradeoff": "The blurs also work out how transparent each edge should be. To afford that, depth of field filters at half resolution, sorts samples into only two layers, and needs extra passes to clean up the noise."
+ },
+ {
+  "game": "Guilty Gear series",
+  "studio": "Arc System Works",
+  "title": "Guilty Gear Toon Line Control Techniques",
+  "by": "Junya C. Motomura",
+  "year": 2025,
+  "venue": "ASW Academy",
+  "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng",
+  "concepts": [
+   "outline-rendering"
+  ],
+  "takeaway": "Every 3D fighting game from the studio since Guilty Gear Xrd draws its outlines with an enlarged, inside-out copy of the character. Artists can set the width and color at each vertex, or switch the line off, and see the result inside their modeling tool.",
+  "problem": "A full-screen edge filter treats the whole image the same way, so artists cannot easily thin, recolor or remove one line. It is also hard to check in the modeling software.",
+  "tradeoff": "The mesh is drawn twice, no line appears where two meshes intersect, and the width has to be corrected for camera distance and field of view. The team also had to modify Unreal Engine to support the extra pass."
+ },
+ {
+  "game": "Killzone Shadow Fall",
+  "studio": "Guerrilla Games",
+  "title": "Reflections and Volumetrics of Killzone Shadow Fall",
+  "by": "Michal Valient",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx",
+  "concepts": [
+   "screen-space-reflections",
+   "reflections"
+  ],
+  "takeaway": "Each reflection tries the screen first, then a cubemap placed by an artist, then a background cubemap. A miss falls through to the next one, so there is always something to show. The half-resolution ray trace took about 0.73 ms on PS4.",
+  "problem": "Rays traced through the depth buffer only find what is on screen, so reflections vanish at the edges. Nearby objects such as the weapon also blocked them until the team let rays pass underneath.",
+  "tradeoff": "Tracing at half resolution and picking a different pixel each frame gives a jittery image that has to be blended with the previous one. The blur ignores depth, so rough reflections can leak across surfaces; the team did not notice problems in the game."
+ },
+ {
+  "game": "Dreams",
+  "studio": "Media Molecule",
+  "title": "Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4",
+  "by": "Alex Evans",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2015/AlexEvans_SIGGRAPH-2015-sml.pdf",
+  "concepts": [
+   "raymarching-sdf"
+  ],
+  "takeaway": "Sculptures stayed lists of up to 100,000 simple distance-field shapes, but after three years the team threw away every renderer it had prototyped. The fields were turned into clouds of points instead, and one test scene drew 28 million of them in 4.4 ms.",
+  "problem": "Pixels at the edge of a shape can need far more steps than pixels on its surface, so cost jumps around the screen. The result was slower than polygons and did not look different enough from them.",
+  "tradeoff": "Point splats gave the painterly look the art director wanted, but each frame is close to white noise and depends on temporal anti-aliasing. At the time of the talk, random transparency still left noise and ghosting."
+ },
+ {
+  "game": "Left 4 Dead",
+  "studio": "Valve",
+  "title": "The AI Systems of Left 4 Dead",
+  "by": "Michael Booth",
+  "year": 2009,
+  "venue": "Valve publications",
+  "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+  "concepts": [
+   "ai-director"
+  ],
+  "takeaway": "The director keeps one stress value per survivor and watches the highest. Threats build until it peaks, hold for 3 to 5 seconds, then stop until the team has calmed down. The estimate is crude, and the pacing still works.",
+  "problem": "Constant combat is tiring and long quiet stretches are boring. Players also had to want to replay a small number of maps.",
+  "tradeoff": "It changes how often fights happen, not how hard they are, so difficulty needs its own settings. Boss encounters are left out of the pacing, because removing them changed the overall rhythm too much."
+ },
+ {
+  "game": "Horizon Zero Dawn",
+  "studio": "Guerrilla Games",
+  "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
+  "by": "Andrew Schneider, Nathan Vos",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf",
+  "concepts": [
+   "volumetric-clouds"
+  ],
+  "takeaway": "The clouds first cost about 20 ms. Updating 1 of every 16 pixels per frame and reprojecting the rest brought them to a target of around 2 ms, with about 20 MB of memory, and replaced the studio’s older cloud assets.",
+  "problem": "A ray can need 64 to 128 samples through the cloud layer, plus 6 more toward the sun at each step inside a cloud. That is far too much work for every pixel of every frame.",
+  "tradeoff": "Most of the image is always from an earlier frame. Where there is no history, such as the edge of the screen, the game falls back to a low-resolution result."
+ },
+ {
+  "game": "Left 4 Dead 2 and Portal 2",
+  "studio": "Valve",
+  "title": "Water Flow in Portal 2",
+  "by": "Alex Vlachos",
+  "year": 2010,
+  "venue": "SIGGRAPH 2010 Advances in Real-Time Rendering",
+  "url": "https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf",
+  "concepts": [
+   "flow-maps"
+  ],
+  "takeaway": "Water that flowed toward the correct path helped players find their way: in Left 4 Dead 2 playtests they took 17% fewer wrong turns. It cost 2 extra texture reads and 21 shader instructions over scrolling two normal maps.",
+  "problem": "Early playtesters got lost in the swamps. A scrolling normal map moves the same way everywhere, so it cannot flow around obstacles or point anywhere.",
+  "tradeoff": "The ripples only look right for a short distance, so two copies fade in and out half a cycle apart. That needs a noise texture to hide the pulsing, an offset to hide repeats, and a flow map for each water surface."
+ },
+ {
+  "game": "Gears 5",
+  "studio": "The Coalition",
+  "title": "Moving Gears to Tier 2 Variable Rate Shading",
+  "by": "Chris Wallis",
+  "year": 2021,
+  "venue": "DirectX Developer Blog",
+  "url": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
+  "concepts": [
+   "variable-rate-shading"
+  ],
+  "takeaway": "An edge filter on the previous frame finds flat areas and shades those more coarsely. The team measured up to 14% better GPU performance with no visible loss, and making the map of coarse areas took under 0.1 ms.",
+  "problem": "New effects for Xbox Series X|S and PC were expensive, and the target stayed at 4K and 60 fps. The older version set one shading rate per draw call, which forced small compromises in quality.",
+  "tradeoff": "Some passes show coarse shading more than others, so they use a second, more careful map. The map also has to be rescaled when dynamic resolution changes, and a slow edge filter can cost more than it saves."
+ },
+ {
+  "game": "Alan Wake 2",
+  "studio": "Remedy Entertainment",
+  "title": "How Northlight Makes Alan Wake 2 Shine",
+  "by": "Remedy Entertainment",
+  "year": 2023,
+  "venue": "Remedy Northlight blog",
+  "url": "https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine",
+  "concepts": [
+   "mesh-shaders",
+   "gpu-driven-rendering"
+  ],
+  "takeaway": "Meshes are split into small groups of triangles called meshlets, and the GPU skips each group that is hidden. Anything in the scene can hide anything else, with precision down to a single pixel.",
+  "problem": "The team wanted more geometric detail than in any game it had shipped, without losing performance to geometry the player cannot see.",
+  "tradeoff": "It needed a new GPU-driven rendering pipeline built around mesh shaders, not a switch on the old one."
+ },
+ {
+  "game": "Factorio",
+  "studio": "Wube Software",
+  "title": "Friday Facts #340: Deep Desyncs",
+  "by": "Klonan (Wube Software)",
+  "year": 2020,
+  "venue": "Factorio blog",
+  "url": "https://factorio.com/blog/post/fff-340",
+  "concepts": [
+   "simulation-determinism"
+  ],
+  "takeaway": "A value that is cached but not saved can break determinism. Each unit group stored its top speed and recalculated it on load, so a game loaded while a unit was walking on slow ground no longer matched the others.",
+  "problem": "Players using mods reported rare desyncs that looked like bugs in the mods. One was so fragile that the team had to narrow it down to the exact tick.",
+  "tradeoff": "The cached speed had been safe until a later version let the ground and scripts change a unit’s speed. Now the unit has to tell its group to recalculate: one more link to keep right whenever speed can change."
  }
 ]

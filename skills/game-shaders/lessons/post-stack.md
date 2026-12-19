@@ -52,3 +52,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine, 2025). Godot's fixed post order in the Environment resource: glow (bloom) before tonemap, then adjustments and the color correction LUT.
 - [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) (Adrian Courrèges, 2016). A frame of a shipped game taken apart pass by pass, ending with TAA, motion blur, bloom, tone mapping and the UI, so you can see what each pass adds.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 12 Image-Space Effects). The textbook overview of image-space passes and why they run in this order.
+
+Shipped games:
+
+- **Call of Duty: Advanced Warfare**: Each effect got its own small slice of the frame. On Xbox One, bloom cost 0.35 ms, motion blur 0.52 ms while running, and depth of field 1.27 ms in a portrait shot. Bloom used a 13-tap downsample and a 9-tap upsample, one mip level at a time, so it stopped pulsing. [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare)

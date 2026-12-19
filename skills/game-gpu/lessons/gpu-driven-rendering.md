@@ -71,3 +71,4 @@ In the reply, link the source behind one design decision by name and say what yo
 Shipped games:
 
 - **DOOM Eternal**: GPU triangle culling plus merging survivors into one indirect draw per pipeline state saved up to 5 ms, and only works because the engine keeps very few uber shader variants. [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf)
+- **Alan Wake 2**: Meshes are split into small groups of triangles called meshlets, and the GPU skips each group that is hidden. Anything in the scene can hide anything else, with precision down to a single pixel. [How Northlight Makes Alan Wake 2 Shine](https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine)

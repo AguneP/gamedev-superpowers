@@ -65,3 +65,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Full Screen Pass Renderer Feature reference for URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) (Unity Technologies, 2025). Pass Material, Injection Point and the Requirements options (Depth, Normal, Color) that give a full-screen shader the buffers an edge filter needs.
 - [Post Process Materials in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-materials-in-unreal-engine) (Epic Games, 2025). SceneTexture inputs, Blendable Location, and CustomDepth and CustomDepth Stencil, the building blocks for stencil and edge-detection outlines.
 - [BaseMaterial3D](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html) (Godot Engine contributors, 2025). Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits.
+
+Shipped games:
+
+- **Guilty Gear series**: Every 3D fighting game from the studio since Guilty Gear Xrd draws its outlines with an enlarged, inside-out copy of the character. Artists can set the width and color at each vertex, or switch the line off, and see the result inside their modeling tool. [Guilty Gear Toon Line Control Techniques](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng)

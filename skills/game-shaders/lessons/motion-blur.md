@@ -51,3 +51,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Motion Blur as a Post-Processing Effect, GPU Gems 3 chapter 27](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-27-motion-blur-post-processing-effect) (Gilberto Rosado (Rainbow Studios), 2007). Camera-only motion blur reconstructed from the depth buffer and the previous view-projection matrix: the simplest version, and where it breaks.
 - [Motion Blur in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-blur-in-unreal-engine) (Epic Games, 2025). Amount (shutter fraction), Max and Per Object Scale, and the velocity pass that skinned meshes must write.
 - [Motion Blur Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Motion-Blur.html) (Unity Technologies, 2025). Camera-only and camera-and-objects modes, quality, intensity and clamp in URP.
+
+Shipped games:
+
+- **Call of Duty: Advanced Warfare**: Each effect got its own small slice of the frame. On Xbox One, bloom cost 0.35 ms, motion blur 0.52 ms while running, and depth of field 1.27 ms in a portrait shot. Bloom used a 13-tap downsample and a 9-tap upsample, one mip level at a time, so it stopped pulsing. [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare)

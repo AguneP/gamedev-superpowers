@@ -22,7 +22,7 @@ Any other section title is treated as agent guidance and copied into the skill, 
 python tools/build.py && python tools/build_skills.py
 ```
 
-`build.py` also updates the counts in `README.md`. Commit the regenerated `skills/` and `README.md` with the change, because CI runs both scripts and fails on any diff in them. `data.js` changes on every build (it holds the build date), so leave it out of a commit unless lesson data changed.
+`build.py` also updates the counts in `README.md`. Commit the regenerated `skills/` and `README.md` with the change, because CI runs both scripts and fails on any diff in them. `data.js` and `gamedev-superpowers.md` are ignored by git, so run `build.py` once after cloning or the website will not start. CI rebuilds them for every publish.
 
 ## Checks
 
