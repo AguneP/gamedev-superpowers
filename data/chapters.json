@@ -290,6 +290,7 @@
      "ai-director",
      "navmesh-generation",
      "goap-planning",
+     "htn-planning",
      "rvo-crowd-avoidance"
     ]
    },

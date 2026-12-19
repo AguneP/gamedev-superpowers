@@ -506,5 +506,35 @@
    "url": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
    "why": "Grid pathfinding with per-cell weight scales, useful for path distance in place of straight-line distance when walls matter."
   }
+ ],
+ "htn-planning": [
+  {
+   "kind": "book-chapter",
+   "title": "Exploring HTN Planners through Example",
+   "by": "Troy Humphreys",
+   "year": 2013,
+   "venue": "Game AI Pro, ch. 12",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+   "why": "The source for this lesson: compound and primitive tasks, methods with conditions, the task stack with rollback, re-planning triggers, expected effects and priority checks, with a full example from Transformers: Fall of Cybertron.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+   "by": "Jeff Orkin",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "why": "The goal-driven planner an HTN is usually compared with: facts, actions with preconditions, effects and costs, searched with A*."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "The Behavior Tree Starter Kit",
+   "by": "Alex J. Champandard, Philip Dunstan",
+   "year": 2013,
+   "venue": "Game AI Pro, chapter 6",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+   "why": "The reactive alternative: how a behavior tree ticks and chooses, to compare with deciding a whole plan ahead of time."
+  }
  ]
 }

@@ -8,7 +8,7 @@ AI is making implementation cheap, fast. Without real repertory — knowing what
 
 ## What you can use today
 
-- **Build repertory & research.** The [website](https://gamedevsuperpowers.com/) covers 315 game development techniques across 30 chapters, with live demos, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/), a symptom finder, 81 case studies from shipped games, [GameDev Daily](https://gamedevsuperpowers.com/daily/), and a cross-linked research hub of [sources](https://gamedevsuperpowers.com/sources/), [books](https://gamedevsuperpowers.com/books/) and [practitioner profiles](https://gamedevsuperpowers.com/people/).
+- **Build repertory & research.** The [website](https://gamedevsuperpowers.com/) covers 316 game development techniques across 30 chapters, with live demos, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/), a symptom finder, 81 case studies from shipped games, [GameDev Daily](https://gamedevsuperpowers.com/daily/), and a cross-linked research hub of [sources](https://gamedevsuperpowers.com/sources/), [books](https://gamedevsuperpowers.com/books/) and [practitioner profiles](https://gamedevsuperpowers.com/people/).
 - **Steer coding agents.** The plugin ships 30 skills, a translator that maps vague symptoms ("the jump feels unfair", "bullets pass through walls") to concrete causes, engine notes, build guides, and verification skills (`game-verify` plus Godot, Unity, Unreal and Web).
 
 ## Where we're going
