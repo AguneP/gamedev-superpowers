@@ -722,5 +722,33 @@
    "why": "Inspect eye geometry, corneal refraction and skin shading together.",
    "kind": "docs"
   }
+ ],
+ "multiscatter-energy": [
+  {
+   "kind": "talk",
+   "title": "Revisiting Physically Based Shading at Imageworks",
+   "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017 course",
+   "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf",
+   "why": "The source for this lesson: the furnace loss, the (1 − E) lobe and why its albedo is exact, the 32 by 32 table, the average-Fresnel factor and the appendix correction.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Practical multiple scattering compensation for microfacet models",
+   "by": "Emmanuel Turquin (Industrial Light & Magic)",
+   "year": 2019,
+   "url": "https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf",
+   "why": "A cheaper compensation to compare against, with furnace tests and a comparison with Kulla-Conty and a stochastic reference."
+  },
+  {
+   "kind": "docs",
+   "title": "Physically Based Rendering in Filament",
+   "by": "Romain Guy, Mathias Agopian (Google)",
+   "year": 2018,
+   "url": "https://google.github.io/filament/Filament.md.html",
+   "why": "Shows the same compensation in a shipping renderer, with copyable GLSL for the lookup."
+  }
  ]
 }

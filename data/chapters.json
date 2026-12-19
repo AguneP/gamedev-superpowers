@@ -377,6 +377,7 @@
      "anti-tiling",
      "subsurface-scattering",
      "microfacet-brdf",
+     "multiscatter-energy",
      "material-lobes",
      "eye-shading",
      "hair-shading"

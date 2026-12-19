@@ -1367,7 +1367,7 @@
         },
         {
           "slug": "multiscatter-energy",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multiple-scattering energy compensation",
           "chapter": "materials",

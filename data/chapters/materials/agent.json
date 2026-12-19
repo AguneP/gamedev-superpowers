@@ -375,5 +375,33 @@
    "hair cards",
    "fiber scattering"
   ]
+ },
+ "multiscatter-energy": {
+  "prompt": "Add Kulla-Conty multiple-scattering compensation to a GGX specular lobe. Offline, integrate the single-scatter lobe with Fresnel = 1 using the same D and Smith visibility as the shader: E[roughness][mu] on a 32 x 32 grid (4 KB as floats) and Eavg[roughness] = 2 * integral of E * mu dmu on 32 entries. At runtime, per light or per probe sample: Eo = E(NoV), Ei = E(NoL), Ea = Eavg. Favg = f0 + (1 - f0) / 21 for Schlick Fresnel. Fms = Favg^2 * Ea / (1 - Favg * (1 - Ea)). Add fms = Fms * (1 - Eo) * (1 - Ei) / (pi * max(1 - Ea, 1e-4)) to D * V * F, then multiply by NoL. Index the tables by roughness alone, including anisotropic materials. Add a debug view of the white furnace and a view of 1 - E.",
+  "symptoms": [
+   "rough metal looks darker than polished metal",
+   "roughness slider on a metal also changes its brightness",
+   "rough gold or copper looks pale after I fixed the darkening",
+   "artists raise base color on rough metals to compensate"
+  ],
+  "engines": {
+   "unity": "Do not assume the built-in Lit shader compensates: render the white furnace spheres to see. A custom Shader Graph function or HDRP custom lighting needs the two tables as a 2D texture and a 1D texture, baked offline with the same BRDF.",
+   "unreal": "Do not assume the default Lit material compensates: render the furnace spheres to see. A custom shading path needs the two tables as texture assets.",
+   "godot": "Do not assume StandardMaterial3D compensates: render the furnace spheres to see. In a custom spatial shader, sample the two tables as textures in light()."
+  },
+  "vr": "The change is the same in both eyes. The cost is two small texture reads per light or probe sample, so measure it against the mobile VR budget before adding it to every material.",
+  "avoid": "Do not add it to cloth, hair or skin lobes, or to stylised looks where highlights are drawn. Do not index a separate table per anisotropy axis. Do not demand that a tinted metal reads 100 percent in a furnace, since Fresnel absorption is real. Do not reuse tables baked with a different D or V.",
+  "verify": "Run three checks. White furnace: base color 1, metallic 1, spheres at roughness 0, 0.25, 0.5, 0.75 and 1 in a uniform white environment with tone mapping off; each sphere's mean should be within 3 percent of 1.0 (a starting threshold), and without the lobe the roughness 1 sphere should read well below 1. Identity: for roughness 0.1, 0.5 and 1 and for several view cosines, integrate the added lobe over the light hemisphere on a grid finer than the table and compare with 1 - E(mu); with Fresnel = 1 they should agree within about 2 percent. Tinted metal: render gold-like f0 with and without the Fresnel factor and confirm the factor reduces brightness, keeps the colour close to the single-bounce colour with at most slight extra saturation, and that no channel exceeds the single-bounce value plus (1 - E).",
+  "terms": [
+   "multiple scattering",
+   "energy compensation",
+   "Kulla-Conty",
+   "white furnace test",
+   "directional albedo",
+   "energy preservation",
+   "average Fresnel",
+   "microfacet",
+   "GGX"
+  ]
  }
 }

@@ -185,5 +185,34 @@
    "Match the mip bias of both pigment textures at a distance"
   ],
   "why": "The longitudinal shifts are signed relative to the fiber. Absorption affects their brightness, not which way the fiber runs."
+ },
+ "multiscatter-energy": {
+  "question": "In a white furnace test, a perfect rough mirror (Fresnel = 1) returns 0.62 of the room's light at one viewing angle. How much should the added multiple-scattering lobe return at that angle?",
+  "answers": [
+   "0.38, exactly the missing part, 1 − E",
+   "0.62, so the total reaches 1.24 and the mirror shines brighter than the room",
+   "Whatever the roughness slider says, since the lobe is separate from the table"
+  ],
+  "why": "The lobe is built so that its own directional albedo is 1 − E(μ_o): the divisor 1 − E_avg cancels the integral of (1 − E) over the light directions. The total then returns to 1. Doubling would create light.",
+  "practice": [
+   {
+    "question": "The added lobe is divided by π (1 − E_avg). What is that divisor for?",
+    "answers": [
+     "It cancels the cosine-weighted integral of (1 − E) over the light directions, so the lobe returns exactly 1 − E(μ_o)",
+     "It converts perceptual roughness to alpha before the lookup",
+     "It makes the lobe brighter near grazing angles"
+    ],
+    "why": "E_avg is the cosine-weighted average of E, so the integral over the light directions comes out as (1 − E_avg) and divides away."
+   },
+   {
+    "question": "After adding the lobe with Fresnel = 1, a rough gold-like metal looks pale and too bright. What is missing?",
+    "answers": [
+     "A factor from the average Fresnel, since light that bounces twice also loses some to Fresnel at each bounce",
+     "A larger E table, because pale colour means the table is too coarse",
+     "A higher roughness, because pale colour means too little scattering"
+    ],
+    "why": "The lobe at Fresnel = 1 assumes a perfect mirror. The Fresnel factor tints and dims the extra light, which is where the lost saturation comes back."
+   }
+  ]
  }
 }

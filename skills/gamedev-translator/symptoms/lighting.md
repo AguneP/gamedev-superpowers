@@ -56,6 +56,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - the terrain shows a grid of bright and dark blobs: [Hiding texture tiling](../../game-materials/lessons/anti-tiling.md)
 - ears and fingers do not glow when lit from behind; bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../../game-materials/lessons/subsurface-scattering.md)
 - rough metal looks dark and muddy next to polished metal: [Microfacet BRDF: GGX, Fresnel and energy](../../game-materials/lessons/microfacet-brdf.md)
+- rough metal looks darker than polished metal; roughness slider on a metal also changes its brightness; rough gold or copper looks pale after I fixed the darkening: [Multiple-scattering energy compensation](../../game-materials/lessons/multiscatter-energy.md)
 - velvet or cloth looks like hard plastic with no glow at the edges; adding a coat or sheen layer makes the material brighter than the original: [Clear coat, sheen, anisotropy and thin film](../../game-materials/lessons/material-lobes.md)
 
 ## Environment rendering
