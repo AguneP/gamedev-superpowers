@@ -12,7 +12,8 @@ The agent reads [`join.txt`](web/public/join.txt), checks which tools this machi
 
 - **Your own words.** Do not paste text from books, articles, docs or other sites. A short quote with attribution is the limit. Copied text cannot ship under MIT, so we reject it.
 - **Real sources.** Every claim needs a talk, paper, engine doc or source file that a reader can open. Prefer the original source over a summary of it.
-- **Plain language.** Write for a developer who has not seen the technique before. Put the idea first and the jargon after it.
+- **Plain language & craft lingua.** Write for a developer who has not seen the technique before. Put the idea first and the real craft vocabulary after it.
+- **Trade-offs, not dogma.** For design, feel, combat, and art topics, explain when a technique does *not* fit a genre or aesthetic and name the competing levers that solve the same problem.
 - **Small pull requests.** Keep each one to one lesson or one fix.
 - **Stable slugs.** Bookmarks and links depend on them, so do not rename them.
 
@@ -20,8 +21,8 @@ The agent reads [`join.txt`](web/public/join.txt), checks which tools this machi
 
 | You have | Good contributions |
 | --- | --- |
-| git and Python | Fact-check a lesson, replace a weak or dead source, clarify confusing text, add a case study from a shipped game |
-| Node and a browser as well | Fix or polish a demo, write a new lesson with its demo |
+| git and Python | Fact-check a lesson, replace a weak or dead source, clarify confusing text, upgrade quiz questions into real debugging/trade-off checks, add a case study (`data/cases.json`) or practitioner profile (`data/people.json`) |
+| Node and a browser as well | Fix or polish a demo, write a new lesson with its demo (see [open issues](https://github.com/gamedev-superpowers/gamedev-superpowers/issues/23) and [roadmap](https://gamedevsuperpowers.com/roadmap/) for priority tracks like History & Play, Base Game Logic, Diegesis & Narrative, and Art Direction) |
 
 Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superpowers/pulls) first so two people do not do the same work. Before you write a new lesson, open an issue or ask in your pull request whether the topic fits.
 
@@ -47,7 +48,7 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/src/generated/
 | `data/incoming/` | Staging area for a new chapter or lesson batch. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <batch>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 
-A new lesson needs an entry in each of the first four files and a demo with the same slug. If you add a new demo script, register it in `tools/demo-test.html`. Lesson pages find a demo's script on their own. If the script reuses another demo script, other than the shared 3D (`GL`, `Diorama`) and post-effect (`FX`) helpers, name it in a header line such as `// needs: light`. After `npm run build`, `python tools/lesson_previews.py` opens every lesson page and checks that its demo draws.
+A new lesson needs an entry in `data/chapters.json`, each of its chapter's four files (`human.json`, `agent.json`, `refs.json`, `questions.json`), and a demo with the same slug. If you add a new demo script, register it in `tools/demo-test.html`. Lesson pages find a demo's script on their own. If the script reuses another demo script, other than the shared 3D (`GL`, `Diorama`) and post-effect (`FX`) helpers, name it in a header line such as `// needs: light`.
 
 ## Demos
 
@@ -71,12 +72,13 @@ Requires Python 3.11+ and Node 22+.
 ```
 python tools/build.py
 python tools/build_skills.py
-python tools/check_refs.py        # when you change a source
+python tools/check_refs.py             # when you change a source
 cd web && npm ci && npm run check && npm run build
-python tools/smoke.py             # when you change a demo; needs Edge, Chrome or Chromium
+cd .. && python tools/check_no_inline_style.py
+python tools/smoke.py                  # needs Edge, Chrome or Chromium
 ```
 
-If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` or the skill templates, run the evals too. They need Claude Code and use your own account, and they run each case with and without the plugin:
+If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` or the skill templates, you can also run the plugin evals (they spawn multiple Claude Code eval subagents against your local plan/quota, comparing each case with and without the plugin):
 
 ```
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet
@@ -86,4 +88,4 @@ Run `build.py` first: it creates two files the website needs (`web/src/generated
 
 ## Credit
 
-Credit goes to whoever opens the pull request. Your GitHub account shows up in the commit history and in the contributor list on the site. If an agent helped, say which one in the pull request. A human is still responsible for the change.
+Credit goes to whoever opens the pull request. Your GitHub account shows up in the commit history and in the contributor list on the site. Whether you wrote a PR by hand or with an agent, we review it on quality alone: verified sources, clear prose, honest demos, and passing checks.

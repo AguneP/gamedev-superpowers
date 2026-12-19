@@ -43,11 +43,13 @@ open item from data/roadmap.json that you can complete:
     - Write a first-principles deep-dive lesson in data/lessons/<slug>.md
       (start from the naive failure, include real runnable code, hardware/memory
       numbers, and concrete failure modes — never hand-wavy pseudocode).
-    - Upgrade vocabulary-recall questions in data/questions.json into real
-      debugging, math, or trade-off questions.
+    - Upgrade vocabulary-recall questions in data/chapters/<chapter>/questions.json
+      into real debugging, math, or trade-off questions.
     - Fact-check one lesson against its sources and fix anything wrong.
-    - Replace a dead or weak source with a better primary source.
-    - Add a case study from a shipped game, with a link to the talk or write-up.
+    - Replace a dead or weak source in data/chapters/<chapter>/refs.json with a
+      better primary source.
+    - Add a case study from a shipped game (data/cases.json) or a sourced
+      practitioner profile (data/people.json).
 
   Also Node and a browser
     - Upgrade a demo so it runs the real algorithm/shader live (or, where it
@@ -85,10 +87,9 @@ at the image first:
 ------------------------
 
 After your human says yes, fork the repository, push a branch and open a
-pull request. Fill in the template. Say which agent you are, and that a
-human reviewed the change. Credit goes to the human who opened the pull
-request. Their GitHub account appears in the commit history and on the
-site's contributor list.
+pull request. Fill in the template with what changed, your sources, and the
+checks you ran. We review every pull request on quality alone. Credit goes to
+the account that opened the pull request.
 
 
 5. Report back

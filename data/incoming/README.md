@@ -1,8 +1,7 @@
 # Incoming lessons (staging)
 
-New lessons are written here first, one file per batch, then merged into `data/` by the maintainer
-(`python tools/merge_incoming.py`). Do not edit `data/chapters.json`, `data/questions.json`,
-`data/skills.json` or `data/concepts*.json` directly while staging.
+New lessons are written here first, one file per batch, then merged into `data/chapters/<chapter>/` by the maintainer
+(`python tools/merge_incoming.py`). Do not edit `data/chapters.json`, `data/skills.json`, or `data/chapters/<chapter>/{human,agent,refs,questions}.json` directly while staging.
 
 File: `data/incoming/<batch-name>.json`. `chapter` is a new chapter key listed in `tools/merge_incoming.py` or an existing key from `data/chapters.json` (for example `light`, `textures`, `feel`); lessons are appended to an existing chapter.
 
@@ -66,4 +65,4 @@ To add variants to existing technique families, stage `data/incoming/<batch-name
 {"families": {"shadow-maps": {"rows": [{"after": "PCSS (contact-hardening)", "name": "Contact shadows", "when": "2016", "idea": "...", "cost": "...", "good": "...", "bad": "...", "src": {"kind": "talk", "title": "...", "by": "...", "year": 2016, "url": "https://..."}}]}}}
 ```
 
-`after` names an existing row (see `data/families.json`); without it the row goes last. `src` is `{"ref": "<title of a ref already on that lesson>"}` or a full source. A family for a lesson that has none needs `intro` too.
+`after` names an existing row (see `"family"` inside `data/chapters/<chapter>/human.json`); without it the row goes last. `src` is `{"ref": "<title of a ref already on that lesson>"}` or a full source. A family for a lesson that has none needs `intro` too.
