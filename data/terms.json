@@ -3742,5 +3742,19 @@
   "balance controller",
   "SIMBICON",
   "stance foot"
+ ],
+ "state-sync-priority": [
+  "priority accumulator",
+  "state synchronization priority",
+  "replication priority",
+  "network update priority",
+  "priority scheduling",
+  "weighted fair queueing",
+  "object prioritization",
+  "bandwidth prioritization",
+  "NetPriority",
+  "GetNetPriority",
+  "fair share scheduling",
+  "starvation in state sync"
  ]
 }

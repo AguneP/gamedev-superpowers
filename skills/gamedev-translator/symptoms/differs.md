@@ -64,6 +64,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Multiplayer
 
 - game state differs per player: [Authority models](../../game-networking/lessons/authority-models.md)
+- far away objects drift out of sync on clients: [State sync with a priority accumulator](../../game-networking/lessons/state-sync-priority.md)
 - players see different outcomes of the same battle; desyncs only between PC builds from different compilers or CPUs: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
 - desync after rollback: [Rollback netcode](../../game-networking/lessons/rollback-netcode.md)
 

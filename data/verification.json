@@ -11611,5 +11611,28 @@
   "final": "https://www.youtube.com/watch?v=tycbMSjDDLg",
   "blocked": false,
   "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html",
+  "blocked": false,
+  "page_title": "NetworkTransform | Netcode for GameObjects | 2.13.3"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html",
+  "blocked": false,
+  "page_title": "MultiplayerSynchronizer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine",
+  "blocked": true
  }
 }

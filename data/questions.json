@@ -5077,5 +5077,34 @@
     "why": "Reusing the old local transform under a moved root shifts the mesh twice. Rebase the snapshot so its world pose stays fixed."
    }
   ]
+ },
+ "state-sync-priority": {
+  "question": "A 30 Hz state-sync server keeps a float priority bank per crate and fits 40 updates in each packet. Every tick it adds each crate's priority to its bank, sorts by the bank, sends the top 40, and then zeroes every crate's bank. Playtests show the same low-priority crates still go seconds without updates. What is the bug?",
+  "answers": [
+   "Zeroing every bank throws away the credit of crates that did not fit; reset only the banks of crates whose update was written",
+   "Adding priority before sorting instead of after leaves the bank one tick behind, so tied crates always resolve to the same order",
+   "Sorting by the bank instead of the current priority favours crates that have been idle too long and delays the busy crates"
+  ],
+  "why": "The crates that were not sent keep their bank value precisely so they move toward the top of the next sort. Clearing all banks resets the losers to zero too, so the next tick starts in the same order and the same crates lose again. Fiedler's rule is to reset the accumulator only for objects serialized into the packet.",
+  "practice": [
+   {
+    "question": "A link sends 30 packets a second with 40 robot updates per packet. 30 robots are in view (priority 10) and 90 are background (priority 1); ties are broken fairly. With a priority accumulator, roughly how often does the average background robot get an update?",
+    "answers": [
+     "About every 0.33 s: background robots share 40 × 90/390 ≈ 9.2 slots per tick, so the average wait is 90/9.2 ≈ 9.8 ticks",
+     "Never: in-view robots at priority 10 have ten times the weight, so they keep all 40 slots",
+     "Every tick: 40 slots cover all 120 robots in three ticks, so each robot is sent once every 3 ticks"
+    ],
+    "why": "Total weight is 30·10 + 90·1 = 390. In-view robots take 40·300/390 ≈ 30.8 slots per tick, leaving 40·90/390 ≈ 9.2 slots shared by 90 background robots: about 0.10 updates per robot per tick, one every 9.8 ticks, or roughly 0.33 s."
+   },
+   {
+    "question": "A developer raises every robot's priority from (10 in view, 1 background) to (100 in view, 10 background) hoping background robots will refresh faster. What happens?",
+    "answers": [
+     "Nothing: shares depend on the ratio of weights, so every robot keeps the same update frequency",
+     "Background robots refresh about ten times faster because their weight went from 1 to 10",
+     "In-view robots refresh about ten times faster while background robots keep their old rate"
+    ],
+    "why": "The bank grows ten times faster for every object, which is the same as running the same scheduler ten times slower in virtual time: the ranking and the long-run share w_i / Σw are unchanged."
+   }
+  ]
  }
 }

@@ -43,6 +43,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 - cheaters teleport or grant items: [Authority models](../../game-networking/lessons/authority-models.md)
 - other players jitter or teleport; characters slide past corners and snap back; movement is choppy at 20 Hz send rate: [Interpolation and extrapolation (netcode)](../../game-networking/lessons/network-interpolation.md)
 - you snap back or rubber-band when the server corrects you: [Client-side prediction and reconciliation](../../game-networking/lessons/client-prediction.md)
+- resting props never snap back to where the server has them: [State sync with a priority accumulator](../../game-networking/lessons/state-sync-priority.md)
 - objects jitter by a millimeter: [Snapshot compression and delta encoding](../../game-networking/lessons/snapshot-delta-compression.md)
 - the whole game stutters when one player's connection hiccups: [Deterministic lockstep and input replays](../../game-networking/lessons/deterministic-lockstep.md)
 - opponent teleports during online matches: [Rollback netcode](../../game-networking/lessons/rollback-netcode.md)
