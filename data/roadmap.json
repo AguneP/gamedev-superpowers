@@ -1322,7 +1322,7 @@
         },
         {
           "slug": "contrast-adaptive-sharpening",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Sharpening after TAA",
           "chapter": "post",

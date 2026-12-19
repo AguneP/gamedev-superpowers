@@ -412,6 +412,7 @@
      "hdr-bloom",
      "tone-mapping",
      "color-grading",
+     "contrast-adaptive-sharpening",
      "lens-effects",
      "toon-shading",
      "outline-rendering",

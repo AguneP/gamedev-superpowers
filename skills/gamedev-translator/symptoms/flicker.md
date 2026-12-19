@@ -73,6 +73,7 @@ Then match what the user sees to one line below and read that lesson. Skip areas
 ## Shaders & post-processing
 
 - bright pixels flicker or sparkle with bloom on: [HDR rendering and bloom](../../game-shaders/lessons/hdr-bloom.md)
+- turning up sharpness makes noise and shimmer worse: [Sharpening after TAA](../../game-shaders/lessons/contrast-adaptive-sharpening.md)
 - toon shadow edges are jagged or noisy on a character's face; toon bands shimmer when the light moves: [Toon and cel shading](../../game-shaders/lessons/toon-shading.md)
 - focus pumps or flickers when the camera moves: [Depth of field and bokeh](../../game-shaders/lessons/depth-of-field.md)
 - raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../../game-shaders/lessons/raymarching-sdf.md)

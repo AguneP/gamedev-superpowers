@@ -391,6 +391,50 @@
   }
  },
  {
+  "slug": "contrast-adaptive-sharpening",
+  "num": "",
+  "name": "Sharpening after TAA",
+  "level": "core",
+  "tagline": "win back the detail that anti-aliasing blurred, without halos",
+  "text": "Temporal anti-aliasing smooths jagged edges by blending each frame with the frames before it, and the price is a soft picture: fine textures, thin wires and small text lose their bite. The obvious repair is to sharpen afterwards. A plain sharpen filter subtracts a little of each pixel's neighbours from the pixel itself, which exaggerates every difference, and it exaggerates all of them by the same amount. A strong edge, already close to the brightest and darkest the screen can show, gets pushed past anything that was in its neighbourhood: a bright rim on the light side and a dark rim on the dark side. Those rims are ==halos==, and a sharpened game with halos looks crunchy and cheap. In the demo, the left picture is the kind of result you get.\n\n==Contrast adaptive sharpening==, from AMD's FidelityFX toolkit, keeps the same cross-shaped kernel but picks its strength for every pixel. It reads the pixel and its four neighbours, finds the lowest and highest value among them, and measures how much room that contrast has before it would run into black or white, as a fraction of the highest value. A pixel on a busy bright edge has almost no room, so it gets a weak ==negative lobe==, which is the weight on its neighbours. A pixel in faint, low-contrast detail has plenty of room and gets nearly the full amount. A square root eases the result, and one sharpness setting chooses the strongest weight, between one eighth and one fifth. Drag the sharpness slider to 1 in the demo: the fixed filter's halo grows quickly, while the adaptive one's grows far less and the stripes still brighten.\n\nThe cost is one full-screen pass that reads the nearest 3 x 3 pixels of each output pixel, so it is cheap enough to run on every frame. Where it sits in the frame matters. Run it on the final image after anti-aliasing and tone mapping, so the amplitude, which measures distance to white, sees display values from 0 to 1, and before the interface is drawn so that text and icons stay crisp. AMD also built it to resize in the same pass, which helps when the render resolution changes every frame. It cannot invent detail: raise the blur in the demo to 1.6 and the stripes are gone, so there is nothing left for it to sharpen. Treat it as a way to restore what the anti-aliasing softened, and give players a slider for the rest.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when temporal anti-aliasing or upscaling leaves the image softer than you want and a plain sharpen filter produces bright and dark rims around high-contrast edges. It suits games with fine textures, foliage, wires and small text, and it is cheap: one pass over the final image. Skip it when the image is already crisp, when the source is noisy or heavily compressed, since sharpening raises noise along with detail, and when the softness is ghosting or blur from motion, which sharpening makes more visible rather than fixing. Offer a strength slider, because taste and display size differ."
+   ],
+   [
+    "Implementation example",
+    "```\n// one full-screen pass on the final colour (0..1), after anti-aliasing and tone mapping, before the UI\nvec3 sharpen(sampler2D img, ivec2 p, float sharpness) {   // sharpness: 0 = gentle, 1 = strongest\n  vec3 b = texelFetch(img, p + ivec2( 0,-1), 0).rgb, d = texelFetch(img, p + ivec2(-1, 0), 0).rgb;\n  vec3 e = texelFetch(img, p, 0).rgb;\n  vec3 f = texelFetch(img, p + ivec2( 1, 0), 0).rgb, h = texelFetch(img, p + ivec2( 0, 1), 0).rgb;\n  vec3 mn = min(min(min(b, d), min(e, f)), h);          // lowest and highest of the plus shape\n  vec3 mx = max(max(max(b, d), max(e, f)), h);\n  vec3 amp = sqrt(clamp(min(mn, 1.0 - mx) / max(mx, 1e-4), 0.0, 1.0));   // room before black or white\n  float peak = -1.0 / mix(8.0, 5.0, clamp(sharpness, 0.0, 1.0));         // -1/8 .. -1/5\n  vec3 w = amp * peak;                                   // negative lobe, per pixel\n  return clamp((w * (b + d + f + h) + e) / (1.0 + 4.0 * w), 0.0, 1.0);   // divide so flat areas keep their value\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Sharpening before temporal anti-aliasing, so the history blends the sharpening into mush and flickers. Sharpening the HDR image before tone mapping, where the distance-to-white measure has no meaning, then wondering why bright areas ring. Forgetting to divide by one plus four times the weight, so flat areas change brightness. Running it after the interface is drawn, which puts halos around text. Pushing the slider to the maximum to hide a blur that comes from a too-low render scale, and ending up with crawling noise instead. Applying a fixed filter strength and then lowering it until the halos vanish, which also removes the detail you wanted back."
+   ]
+  ],
+  "related": [
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection"
+   ],
+   [
+    "upscaling",
+    "Upscaling"
+   ],
+   [
+    "tone-mapping",
+    "Tone mapping and exposure"
+   ],
+   [
+    "render-scale",
+    "Render scale"
+   ]
+  ]
+ },
+ {
   "slug": "lens-effects",
   "num": "383",
   "name": "Lens effects: chromatic aberration, vignette and grain",

@@ -723,5 +723,34 @@
    "url": "https://www.youtube.com/watch?v=Cp5WWtMoeKg",
    "why": "A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading."
   }
+ ],
+ "contrast-adaptive-sharpening": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "AMD FidelityFX Contrast Adaptive Sharpening (CAS)",
+   "by": "AMD GPUOpen",
+   "year": 2023,
+   "venue": "AMD GPUOpen",
+   "url": "https://gpuopen.com/fidelityfx-cas/",
+   "why": "What the technique is for: per-pixel adaptive sharpening that targets an even level across the image, built to restore detail after temporal anti-aliasing, with optional scaling in the same pass."
+  },
+  {
+   "kind": "code",
+   "title": "FidelityFX CAS source (ffx_cas.h)",
+   "by": "AMD GPUOpen",
+   "venue": "GitHub, GPUOpen-Effects/FidelityFX-CAS",
+   "url": "https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h",
+   "why": "The reference shader: the 3 x 3 window, the soft minimum and maximum, the amplitude with its square root, the sharpness-to-weight mapping from -1/8 to -1/5 and the normalised kernel sum."
+  },
+  {
+   "kind": "docs",
+   "title": "CompositorEffect",
+   "by": "Godot Engine contributors",
+   "year": "Godot 4",
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html",
+   "why": "The hook for custom full-screen passes in Godot, with the stages at which the callback can run."
+  }
  ]
 }
