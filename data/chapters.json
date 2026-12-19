@@ -394,6 +394,7 @@
      "reflections",
      "image-based-lighting",
      "lighting-models",
+     "clustered-shading",
      "shadow-resolution",
      "ray-tracing",
      "soft-shadows",

@@ -511,5 +511,23 @@
    "temporal accumulation",
    "noisy ray tracing"
   ]
+ },
+ "clustered-shading": {
+  "prompt": "Build clustered shading in three passes: (1) On resize or FOV change, run a compute shader to compute view-space AABBs for a 3D frustum grid (e.g. 16x9x24 = 3,456 clusters) using exponential depth slices z_i = near * (far/near)^(i/nz). (2) Each frame, reset a global atomic index counter and overflow counter to 0, then cull every finite-range local light sphere against each cluster AABB (batch lights in workgroup shared memory above ~1,024 lights), cap per-cluster count (e.g. 64), and compact indices into a global buffer with bounds clamping. (3) In the fragment shader, map (fragCoord, positive viewZ) to the cluster index using precomputed sliceScale/sliceBias uniforms and evaluate inverse-square falloff multiplied by a smooth window that reaches exact zero at light.radius. Keep directional lights outside the cluster loop and expose a heatmap debug view plus overflow counter.",
+  "symptoms": [
+   "near foreground geometry slows down because of distant lights in the same screen tile",
+   "hard square seams appear where point lights clip at cluster boundaries",
+   "bright lamps disappear or flicker in dense areas when the camera turns",
+   "every fragment evaluates slice 0 after switching to a right-handed camera",
+   "one large-radius local light ruins clustered culling performance"
+  ],
+  "engines": {
+   "unity": "URP Forward+ uses clustered light culling and supports transparency and MSAA with the same light lists. HDRP uses tiled/clustered culling for lights, decals, and reflection probes.",
+   "unreal": "Uses clustered/tiled light grids in both deferred and forward shading paths; inspect overlap with Light Complexity view mode.",
+   "godot": "Forward+ is clustered forward. Use the viewport Cluster debug draw modes to inspect light counts per cluster and catch overflows."
+  },
+  "vr": "Clustered forward works well for desktop PC VR where MSAA is preferred for stereo sharpness and transparent effects share the light list. On standalone mobile VR headsets, keep cluster grids coarse, local light counts low, and ranges tight to stay inside the 11.1 ms (90 Hz) stereo frame budget.",
+  "avoid": "Don't build a custom clustered renderer inside Unity, Unreal, or Godot when the engine's built-in Forward+ or deferred path already ships one. Don't use clustering for fewer than ~8 dynamic lights where a simple forward loop is faster and simpler.",
+  "verify": "Toggle a cluster-count heatmap and assert overflowCount stays 0 on the heaviest camera angle in the scene. Verify exponential slice indices increase monotonically from near to far without NaN on right-handed viewZ. Confirm every local light has a finite culling radius and that screenshots match an uncapped brute-force reference within floating-point tolerance."
  }
 }

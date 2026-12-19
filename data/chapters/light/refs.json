@@ -957,5 +957,63 @@
    "url": "https://github.com/NVIDIA/Q2RTX",
    "why": "NVIDIA's Quake II RTX source: path tracing plus denoising in a complete, playable game."
   }
+ ],
+ "clustered-shading": [
+  {
+   "kind": "paper",
+   "title": "Clustered Deferred and Forward Shading",
+   "by": "Ola Olsson, Markus Billeter, Ulf Assarsson",
+   "year": 2012,
+   "venue": "High-Performance Graphics 2012",
+   "doi": "10.2312/EGGH/HPG12/087-096",
+   "url": "https://www.cse.chalmers.se/~uffe/clustered_shading_preprint.pdf",
+   "why": "Introduces 3D view-space clustering of lights to overcome 2D tiled shading's depth-discontinuity problem.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "The devil is in the details: idTech 666",
+   "by": "Tiago Sousa, Jean Geffroy",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
+   "why": "Production clustered forward architecture in DOOM (2016) binning lights, decals, and reflection probes into one frustum grid."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-time many-light management and shadows with clustered shading",
+   "by": "Ola Olsson, Emil Persson, Markus Billeter",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015 Courses",
+   "doi": "10.1145/2776880.2792712",
+   "why": "Practical course notes on cluster bounds, light-list compaction, and scaling shadows with clustered shading."
+  },
+  {
+   "kind": "talk",
+   "title": "Real Shading in Unreal Engine 4",
+   "by": "Brian Karis (Epic Games)",
+   "year": 2013,
+   "venue": "SIGGRAPH 2013, Physically Based Shading in Theory and Practice",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf",
+   "why": "Defines the smooth windowed inverse-square attenuation function that reaches exact zero at the light culling radius."
+  },
+  {
+   "kind": "docs",
+   "title": "Forward and Forward+ rendering paths in URP",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/rendering/forward-plus-rendering-path.html",
+   "why": "Documents Unity URP's clustered Forward+ path, light limits, and trade-offs vs Forward and Deferred."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of renderers",
+   "by": "Godot Engine contributors",
+   "year": 2024,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html",
+   "why": "Compares Godot's clustered Forward+ renderer against Mobile and Compatibility paths."
+  }
  ]
 }

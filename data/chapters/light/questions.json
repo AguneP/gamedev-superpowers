@@ -272,5 +272,25 @@
     "why": "With alpha = 0.05, history decays exponentially and takes dozens of frames to flush out sudden lighting changes. Variance-guided neighborhood clamping or reactive history reset lets lighting respond briskly."
    }
   ]
+ },
+ "clustered-shading": {
+  "question": "After switching a clustered shader to a right-handed camera (near = 0.1, far = 1000, 24 slices), every fragment collapses into slice 0. Which bug caused it?",
+  "answers": [
+   "Passing negative view-space Z into log(), producing NaN that clamps to slice 0",
+   "Using logarithmic slices instead of linear slices on a wide FOV projection",
+   "Forgetting to rebuild cluster AABBs when local lights move each frame"
+  ],
+  "why": "In right-handed view space, visible objects have negative Z. Taking log(viewZ) without negating it yields NaN, which commonly clamps or casts to slice 0.",
+  "practice": [
+   {
+    "question": "With near = 0.1 m, far = 1000 m, and 24 linear depth slices, why does a foreground hallway (1 m to 30 m) lose depth culling?",
+    "answers": [
+     "Slice 0 spans 0.1 m to 41.7 m, so the entire hallway sits in one slice",
+     "Linear slices overflow uint32 global index offsets beyond 16 meters",
+     "Axis-aligned bounding boxes shrink below zero depth past slice 8"
+    ],
+    "why": "Linear spacing divides 999.9 m evenly into 41.66 m slices, lumping the foreground into slice 0 while distant empty space eats most slices. Exponential slicing keeps the depth ratio constant."
+   }
+  ]
  }
 }
