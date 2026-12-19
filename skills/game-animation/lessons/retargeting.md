@@ -66,3 +66,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/) (Lucas Kovar, John Schreiner, Michael Gleicher, 2002). Fixes skating after editing or retargeting: it satisfies footplant constraints exactly with smooth changes, needs no nonlinear optimisation, and lets leg length change slightly. The algorithm behind many game foot-lock fixes.
 - [Animation Rigging: constraint components](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/ConstraintComponents.html) (Unity Technologies, 2025). The IK constraints you layer on a retargeted pose in Unity: Two Bone IK, Chain IK, Multi-Aim, Override Transform and Damped Transform.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Covers skeletons, local and global poses, blending and retargeting inside a full animation pipeline, so you can see where retargeting sits in an engine.
+
+Shipped games:
+
+- **The Sims 4**: The animation team used block models and inverse kinematics to retarget interactions. A useful place to inspect the result is the frame where a hand first touches an object. [Animation Summit: Animation and Customization in 'The Sims 4'](https://www.gdcvault.com/play/1027958)

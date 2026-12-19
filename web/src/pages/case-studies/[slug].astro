@@ -22,7 +22,13 @@ import { renderInline } from '../../lib/markdown';
 import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
-  return cases.map((study) => ({ params: { slug: caseSlug(study) } }));
+  const slugs = new Set<string>();
+  return cases.map((study) => {
+    const slug = caseSlug(study);
+    if (!slug || slugs.has(slug)) throw new Error(`Missing or duplicate case study slug for ${study.title}`);
+    slugs.add(slug);
+    return { params: { slug } };
+  });
 }
 
 const sortedCases = [...cases].sort((a, b) => a.game.localeCompare(b.game) || a.title.localeCompare(b.title));

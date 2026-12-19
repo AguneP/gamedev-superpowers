@@ -43,3 +43,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [CCDIKSolver](https://threejs.org/docs/pages/CCDIKSolver.html) (Three.js). Check link ordering, iteration limits and per-link rotation restrictions.
 - [FABRIK Animation Blueprint in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine) (Epic Games). Compare precision, chain roots and iteration caps.
 - [SkeletonModification2DFABRIK](https://docs.godotengine.org/en/stable/classes/class_skeletonmodification2dfabrik.html) (Godot Engine). Inspect the chain, per-joint configuration, target and stopping controls in a planar engine solver.
+
+Shipped games:
+
+- **GRAIL**: Upakai parented the foot targets to the board and solved each leg from hip to foot with a modified FABRIK solver. Extra targets pull the knees toward the intended side. [How the procedural animation of the skateboarder works!](https://upakai.itch.io/grail/devlog/734501/how-the-procedural-animation-of-the-skateboarder-works)

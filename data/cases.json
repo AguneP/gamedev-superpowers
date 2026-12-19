@@ -708,11 +708,12 @@
   "concepts": [
    "flow-and-difficulty",
    "pathfinding",
-   "behavior-trees"
+   "behavior-trees",
+   "ai-director"
   ],
-  "takeaway": "The AI Director estimates each survivor's emotional intensity and cycles build-up, peak, fade and relax, spawning enemies out of sight along the nav-mesh flow distance.",
-  "problem": "Fixed enemy placements make co-op levels predictable on replays and either bore skilled teams or crush struggling ones.",
-  "tradeoff": "An AI Director pacing intensity waves and spawning off-screen along nav-mesh flow keeps every run tense, at the cost of extra nav-mesh authoring and tuning heuristics."
+  "takeaway": "Valve used the highest of four survivor intensity estimates to pace encounters. The director maintained full pressure for 3 to 5 seconds after a peak, then let the fight wind down. The navigation mesh helped it place new threats out of sight.",
+  "problem": "Constant combat is tiring and long quiet stretches are boring. Players also had to want to replay a small number of maps.",
+  "tradeoff": "The director adjusts how often threats appear. The team still had to tune difficulty separately and keep boss encounters outside the pacing cycle to preserve their impact."
  },
  {
   "game": "The Lab / SteamVR",
@@ -982,21 +983,6 @@
   "tradeoff": "Point splats gave the painterly look the art director wanted, but each frame is close to white noise and depends on temporal anti-aliasing. At the time of the talk, random transparency still left noise and ghosting."
  },
  {
-  "game": "Left 4 Dead",
-  "studio": "Valve",
-  "title": "The AI Systems of Left 4 Dead",
-  "by": "Michael Booth",
-  "year": 2009,
-  "venue": "Valve publications",
-  "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
-  "concepts": [
-   "ai-director"
-  ],
-  "takeaway": "The director keeps one stress value per survivor and watches the highest. Threats build until it peaks, hold for 3 to 5 seconds, then stop until the team has calmed down. The estimate is crude, and the pacing still works.",
-  "problem": "Constant combat is tiring and long quiet stretches are boring. Players also had to want to replay a small number of maps.",
-  "tradeoff": "It changes how often fights happen, not how hard they are, so difficulty needs its own settings. Boss encounters are left out of the pacing, because removing them changed the overall rhythm too much."
- },
- {
   "game": "Horizon Zero Dawn",
   "studio": "Guerrilla Games",
   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
@@ -1151,5 +1137,217 @@
   "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
   "problem": "A spinning enemy can lose all its rotation when physics takes over, even if the first pose looks right.",
   "tradeoff": "Keeping the motion costs another pose sample. The animated pose may also put a joint beyond its limit or a foot inside the terrain."
+ },
+ {
+  "game": "Guilty Gear Xrd",
+  "studio": "Arc System Works",
+  "title": "GuiltyGear Xrd’s Art Style: The X Factor Between 2D and 3D",
+  "by": "Junya C. Motomura",
+  "venue": "GDC 2015",
+  "year": 2015,
+  "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
+  "concepts": [
+   "toon-shading"
+  ],
+  "problem": "A small change in a surface normal can flip a whole patch of a face from light to dark when shading has only two tones.",
+  "takeaway": "The artists edited the direction of the normals and used a vertex color channel to move the shadow threshold. Follow the edge of a cheek shadow as the head turns to see why both controls matter.",
+  "tradeoff": "Artists had to shape the shading on the mesh itself. The vertex controls let them see the effect as they worked."
+ },
+ {
+  "game": "Day of Defeat: Source",
+  "studio": "Valve",
+  "title": "Shading in Valve’s Source Engine, §8.6 Color Correction",
+  "by": "Jason Mitchell, Gary McTaggart and Chris Green",
+  "venue": "SIGGRAPH 2006 course notes",
+  "year": 2006,
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf#page=12",
+  "concepts": [
+   "color-grading",
+   "lens-effects"
+  ],
+  "problem": "While waiting to respawn, players watched a surviving teammate. Valve wanted this short interval to look like archival footage of the war.",
+  "takeaway": "Valve remapped the scene colors through a volume texture, then added film grain. The same scene could lose saturation during spectator mode without a second set of textures.",
+  "tradeoff": "A color lookup sees one pixel at a time. Two pixels of the same color get the same result, so the varying grain needs its own layer."
+ },
+ {
+  "game": "The Order: 1886",
+  "studio": "Ready At Dawn",
+  "title": "The Order: 1886 – A closer look at Ready At Dawn’s stunning PS4 exclusive",
+  "by": "Fred Dutton interviewing Ru Weerasuriya",
+  "venue": "PlayStation Blog",
+  "year": 2013,
+  "url": "https://blog.playstation.com/archive/2013/06/25/the-order-1886-a-closer-look-at-ready-at-dawns-stunning-ps4-exclusive",
+  "concepts": [
+   "lens-effects"
+  ],
+  "problem": "The team wanted a shot to feel like something captured by a movie camera. A perfectly clean render looked unfamiliar to them.",
+  "takeaway": "Ru Weerasuriya describes modeling lenses in the engine to get optical distortion. Watch straight lines near the edges of the frame, where a lens changes the shape of the image.",
+  "tradeoff": "The studio deliberately gave up some of the clean, crisp image it could render to get the imperfections it associated with film."
+ },
+ {
+  "game": "Overgrowth",
+  "studio": "Wolfire Games",
+  "title": "Angular and linear keyframe blending",
+  "by": "David Rosen",
+  "venue": "Wolfire Games Blog",
+  "year": 2010,
+  "url": "https://www.wolfire.com/blog/2010/04/Angular-and-linear-keyframe-blending/",
+  "concepts": [
+   "keyframe-animation"
+  ],
+  "problem": "In a simplified roll, the hand passed through the thigh between two good poses. Moving the wrist along a straight line cut across the body.",
+  "takeaway": "Rosen illustrates a one-second roll with five keys and 60 display frames. Interpolating local rotations from the pelvis outward makes the wrist follow the arc of the arm.",
+  "tradeoff": "The choice depends on the action. A punch can need both straight and curved paths, and a swing may need a different pivot."
+ },
+ {
+  "game": "Overgrowth",
+  "studio": "Wolfire Games",
+  "title": "Animation Bootcamp: An Indie Approach to Procedural Animation",
+  "by": "David Rosen",
+  "venue": "GDC 2014",
+  "year": 2014,
+  "url": "https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach",
+  "concepts": [
+   "procedural-animation"
+  ],
+  "problem": "A small team wanted movement to respond to the player without drawing every intermediate pose for each action.",
+  "takeaway": "Rosen shows how a few authored poses and procedural rules work together. Watch which parts of a move keep their silhouette while the character responds to a change of direction.",
+  "tradeoff": "Using fewer keyframes moves work into the rules that connect poses. Those rules have to handle changes in motion during the action."
+ },
+ {
+  "game": "Gears of War 4",
+  "studio": "The Coalition",
+  "title": "Inertialization: High-Performance Animation Transitions in Gears of War",
+  "by": "David Bollo",
+  "venue": "GDC 2018",
+  "year": 2018,
+  "url": "https://media.gdcvault.com/gdc2018/presentations/bollo_david_inertialization_high_performance.pdf",
+  "concepts": [
+   "inertialization"
+  ],
+  "problem": "Switching to a sprint immediately changed the character’s orientation. A conventional crossfade would keep evaluating both animations while the transition lasted.",
+  "takeaway": "The Coalition kept the immediate turn and smoothed the visible discontinuity. The old pose and its velocity supplied the starting offset, which decayed as the new animation played.",
+  "tradeoff": "The system needs a history of the displayed poses, including earlier corrections. It also has to limit overshoot when a fast movement ends abruptly."
+ },
+ {
+  "game": "Gears of War 4",
+  "studio": "The Coalition",
+  "title": "Motion Warping in 'Gears of War 4': Doing More with Less",
+  "by": "Steven Dickinson",
+  "venue": "GDC 2017",
+  "year": 2017,
+  "url": "https://www.gdcvault.com/play/1024219/Motion-Warping-in-Gears-of",
+  "concepts": [
+   "root-motion"
+  ],
+  "problem": "Covering every change in distance and direction with a blend required many clips. The clips also needed similar timing and style to blend well.",
+  "takeaway": "The Coalition introduced warp points. They let the team describe where an action has to meet its surroundings and adjust the motion to reach that location.",
+  "tradeoff": "The animation now needs explicit spatial constraints. Defining those points lets the team reuse one system across different actions."
+ },
+ {
+  "game": "The Sims 4",
+  "studio": "Maxis",
+  "title": "Animation Summit: Animation and Customization in 'The Sims 4'",
+  "by": "Yusun Chung",
+  "venue": "GDC 2022",
+  "year": 2022,
+  "url": "https://www.gdcvault.com/play/1027958",
+  "concepts": [
+   "retargeting"
+  ],
+  "problem": "One interaction has to work across the characters and furniture players can customize. A hand that meets one object can miss another.",
+  "takeaway": "The animation team used block models and inverse kinematics to retarget interactions. A useful place to inspect the result is the frame where a hand first touches an object.",
+  "tradeoff": "Customization also needs a way to check the content. The team used its SAGE art graph editor for verification."
+ },
+ {
+  "game": "Spellsouls: Duel of Legends",
+  "studio": "Nordeus",
+  "title": "Shading of 'Spellsouls': Achieving AAA Quality on Mobile",
+  "by": "Srdja Stetic-Kozic",
+  "venue": "GDC 2018 · iOS soft launch",
+  "year": 2018,
+  "url": "https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf",
+  "concepts": [
+   "skeletal-skinning",
+   "dual-quaternion-skinning"
+  ],
+  "problem": "In a late battle with 40 units, CPU skinning occupied two cores. Sending the deformed meshes to the GPU every frame added more work.",
+  "takeaway": "Nordeus baked bone transforms into textures. Interpolating two matrix samples took six texture reads per bone influence. Dual quaternions fit into two textures and let the hardware filter samples recorded at 15 frames per second.",
+  "tradeoff": "Scale can require a third texture. Blending two animations doubles the texture reads, so count transitions as well as visible units."
+ },
+ {
+  "game": "EA Sports FC 24",
+  "studio": "Electronic Arts",
+  "title": "Warp: High-Fidelity Cloth Simulation in 'EA SPORTS FC 24'",
+  "by": "Robin Taillandier",
+  "venue": "GDC 2024",
+  "year": 2024,
+  "url": "https://gdcvault.com/play/1034184/Warp-High-Fidelity-Cloth-Simulation",
+  "concepts": [
+   "secondary-motion"
+  ],
+  "problem": "A shirt needs enough geometry to fold, and each fold needs to stay outside the player as the torso and legs move.",
+  "takeaway": "EA shipped Warp in Frostbite to simulate jerseys and shorts with GPU compute shaders. Watch a shirt near the waist, where both the cloth mesh and contact with the body shape the silhouette.",
+  "tradeoff": "Denser meshes give folds more room to form. They also leave the GPU with more points to move and check against the player’s body."
+ },
+ {
+  "game": "Cyberpunk 2077",
+  "studio": "CD Projekt Red",
+  "title": "Cyberpunk 2077: A New Look at JALI Tech for Facial Animation",
+  "by": "Arti Sergeev quoting Sebastian Kalemba",
+  "venue": "80 Level",
+  "year": 2020,
+  "url": "https://80.lv/articles/cyberpunk-2077-a-new-look-at-jali-tech-for-facial-animation",
+  "concepts": [
+   "facial-animation"
+  ],
+  "problem": "Capturing a facial performance for every NPC line across multiple languages would have required coordinating actors and studios around the world, sometimes for late recording changes.",
+  "takeaway": "CD Projekt Red used JALI to automate facial animation. A useful test is to compare the same conversation in two languages and watch whether the mouth follows the new recording.",
+  "tradeoff": "The team could accommodate late voice pickups while relying on generated facial motion for lines that lacked a dedicated facial capture session."
+ },
+ {
+  "game": "GRAIL",
+  "studio": "Upakai",
+  "title": "How the procedural animation of the skateboarder works!",
+  "by": "Upakai",
+  "venue": "Godot Wild Jam 69 · playable prototype",
+  "year": 2024,
+  "url": "https://upakai.itch.io/grail/devlog/734501/how-the-procedural-animation-of-the-skateboarder-works",
+  "concepts": [
+   "chain-ik"
+  ],
+  "problem": "The skateboard pitches beneath the rider. Both feet need to travel with the board, but letting the leg solver choose any bend can turn a knee backward.",
+  "takeaway": "Upakai parented the foot targets to the board and solved each leg from hip to foot with a modified FABRIK solver. Extra targets pull the knees toward the intended side.",
+  "tradeoff": "The foot position alone leaves the bend ambiguous. The rig also needs guides for the elbows and knees, and the developer added a spring to keep the pelvis from feeling fixed."
+ },
+ {
+  "game": "Uncharted: Drake’s Fortune",
+  "studio": "Naughty Dog",
+  "title": "Creating a Character in Uncharted: Drake’s Fortune",
+  "by": "Christian Gyrling",
+  "venue": "GDC 2008",
+  "year": 2008,
+  "url": "https://media.gdcvault.com/gdc08/slides/S6169i1.pdf",
+  "concepts": [
+   "animation-compression"
+  ],
+  "problem": "Turning the neck with inverse kinematics distorted it in low poses. Replacing the neck and spine motion made the character stiff.",
+  "takeaway": "Naughty Dog added a look direction to each base pose, preserving the underlying sway. Gyrling reports compressed clips under 1 KB each for this system and nine clips and nine blends in a typical combat pose.",
+  "tradeoff": "Small clips still cost time to blend. The team measured about 10 microseconds on the SPUs in ordinary combat, with two to three times the work during direction changes."
+ },
+ {
+  "game": "Far Cry 6",
+  "studio": "Ubisoft",
+  "title": "Far Cry 6 – How AI Helped Animate Yara’s Hero",
+  "by": "Ubisoft interviewing Olivier Pomarez and Raphael Saint-Pierre",
+  "venue": "Ubisoft News",
+  "year": 2022,
+  "url": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-6/news-updates/27176jslYNMPt7vBfCaRQ1/far-cry-6-how-ai-helped-animate-yaras-hero",
+  "concepts": [
+   "motion-matching"
+  ],
+  "problem": "Adding more captured movements made the animation tree harder to manage. Actors could not record every possible way of joining those movements.",
+  "takeaway": "Choreograph let the team search captured motion for reusable segments and stitch them together. A player could move from a walk to a jog without a separate rule for each possible starting pose.",
+  "tradeoff": "Storing more motion increases memory use. Ubisoft discusses learned motion matching as a research direction in this interview and explicitly distinguishes it from the system shipped in Far Cry 6."
  }
 ]

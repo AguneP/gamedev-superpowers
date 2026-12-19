@@ -63,3 +63,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Color Lookup override reference for URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/color-lookup) (Unity Technologies, 2025). The Lookup Texture and Contribution properties in Unity 6 URP.
 - [Create an LUT in Adobe Photoshop (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/LUT-Authoring-Photoshop.html) (Unity Technologies, 2025). A concrete authoring workflow: export a log-encoded neutral image, grade it in Photoshop, export a 32-point CUBE file, and use it in the External tonemapping mode.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Adjustments (brightness, contrast, saturation) and Color Correction with a 1D or 3D LUT applied after tonemapping, and how to import a 3D LUT texture.
+
+Shipped games:
+
+- **Day of Defeat: Source**: Valve remapped the scene colors through a volume texture, then added film grain. The same scene could lose saturation during spectator mode without a second set of textures. [Shading in Valve’s Source Engine, §8.6 Color Correction](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf#page=12)

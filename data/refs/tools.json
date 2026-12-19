@@ -164,15 +164,6 @@
     "year": 2026,
     "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
     "why": "Godot's Debug menu options for a running project, including reloading edited scripts in the running game."
-   },
-   {
-    "kind": "talk",
-    "title": "The Implementation of Rewind in Braid",
-    "by": "Jonathan Blow",
-    "year": 2010,
-    "venue": "GDC 2010",
-    "url": "https://www.gdcvault.com/play/1012210/The-Implementation-of-Rewind-in",
-    "why": "A related problem: restoring the exact game state at any earlier time. It shows what it takes for state to be small, separate and reproducible, which is also what makes reload and replay safe."
    }
   ],
   "engines": {

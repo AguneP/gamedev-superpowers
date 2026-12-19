@@ -1040,6 +1040,14 @@
     "venue": "GDC 2016",
     "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
     "why": "The talk that introduced motion matching to games: the For Honor team's declarative approach, capturing 5 to 10 minutes of running and finding the frame that matches the current pose and the future plan. Free to watch on GDC Vault."
+   },
+   {
+    "kind": "article",
+    "title": "Far Cry 6 – How AI Helped Animate Yara’s Hero",
+    "by": "Ubisoft interviewing Olivier Pomarez and Raphael Saint-Pierre",
+    "year": 2022,
+    "url": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-6/news-updates/27176jslYNMPt7vBfCaRQ1/far-cry-6-how-ai-helped-animate-yaras-hero",
+    "why": "Compare the cost of the motion database in Far Cry 6 with the learned alternative Ubisoft was researching. The developers explicitly separate the prototype from the shipped game."
    }
   ],
   "engines": {

@@ -41,7 +41,7 @@
     "by": "Tiago Sousa, Jean Geffroy",
     "year": 2016,
     "venue": "SIGGRAPH 2016 Advances in Real-Time Rendering",
-    "url": "https://advances.realtimerendering.com/s2016/index.html",
+    "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
     "why": "Production use of clustered forward shading in DOOM (2016): lights, decals and probes binned into one cluster structure at 60 fps."
    },
    {
@@ -293,7 +293,7 @@
     "by": "Tomasz Stachowiak",
     "year": 2015,
     "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
-    "url": "https://advances.realtimerendering.com/s2015/index.html",
+    "url": "https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx",
     "why": "Frostbite's SSR for glossy surfaces: importance-sampled rays, ray reuse between neighbors and temporal filtering."
    },
    {

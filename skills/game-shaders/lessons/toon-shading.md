@@ -63,3 +63,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Spatial shader reference](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) (Godot Engine contributors, 2025). render_mode diffuse_toon and specular_toon, and the light() function whose LIGHT, ATTENUATION, DIFFUSE_LIGHT and SPECULAR_LIGHT you override to write your own ramp.
 - [Get Main Light Direction node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.5/manual/Main-Light-Direction-Node.html) (Unity Technologies, 2025). The Shader Graph node that returns the world-space direction of the main light, the input for N dot L in a custom toon graph.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 15 Non-Photorealistic Rendering). A survey of toon shading, outlines and stylization with the math behind each.
+
+Shipped games:
+
+- **Guilty Gear Xrd**: The artists edited the direction of the normals and used a vertex color channel to move the shadow threshold. Follow the edge of a cheek shadow as the head turns to see why both controls matter. [GuiltyGear Xrd’s Art Style: The X Factor Between 2D and 3D](https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf)

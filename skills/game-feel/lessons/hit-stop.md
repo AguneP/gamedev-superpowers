@@ -44,7 +44,8 @@ Never freeze anything the player is holding or the head: tracked hands can't sto
 
 In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
 
-- [Masahiro Sakurai on Creating Games — Hitstop (and the follow-up on hit stop techniques)](https://www.youtube.com/@sora_sakurai_en) (Masahiro Sakurai, 2022). The Smash Bros. director explains why the freeze exists, how its length scales with damage, and the extra tricks layered on it (target shake, smear frames).
+- [Stop for Big Moments! [Design Specifics]](https://www.youtube.com/watch?v=OdVkEOzdCPw) (Masahiro Sakurai, 2022). Watch how a brief pause draws attention to an impact, then compare the same timing trick on events beyond combat.
+- [Eight Hit Stop Techniques [Design Specifics]](https://www.youtube.com/watch?v=tycbMSjDDLg) (Masahiro Sakurai, 2022). Compare eight ways to shape the pause around a hit. Try one change at a time on the same attack.
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution.
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter (effects that sell impacts)). Frames hit stop as 'polish' that changes perceived physicality without changing the simulation.

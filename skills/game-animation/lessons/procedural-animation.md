@@ -65,3 +65,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Control Rig Full-Body IK in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine) (Epic Games, 2026). Setting up the position-based Full Body IK node: root, bone settings with limits and preferred angles, and effectors for head, hands and feet.
 - [Animation Rigging](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html) (Unity, 2026). Constraints that add procedural motion on top of clips: Two Bone IK, Chain IK, Multi-Aim, Damped Transform and more, built on C# Animation Jobs.
 - [Inverse Kinematics Returns to Godot 4.6](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/) (Silc Renew, 2025). The new IKModifier3D family (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D) explained by its author, including what 'deterministic' means for IK.
+
+Shipped games:
+
+- **Overgrowth**: Rosen shows how a few authored poses and procedural rules work together. Watch which parts of a move keep their silhouette while the character responds to a change of direction. [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach)

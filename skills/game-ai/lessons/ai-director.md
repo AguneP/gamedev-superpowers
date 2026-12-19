@@ -52,4 +52,4 @@ In the reply, link the source behind one design decision by name and say what yo
 
 Shipped games:
 
-- **Left 4 Dead**: The director keeps one stress value per survivor and watches the highest. Threats build until it peaks, hold for 3 to 5 seconds, then stop until the team has calmed down. The estimate is crude, and the pacing still works. [The AI Systems of Left 4 Dead](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)
+- **Left 4 Dead**: Valve used the highest of four survivor intensity estimates to pace encounters. The director maintained full pressure for 3 to 5 seconds after a peak, then let the fight wind down. The navigation mesh helped it place new threats out of sight. [The AI Systems of Left 4 Dead](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)

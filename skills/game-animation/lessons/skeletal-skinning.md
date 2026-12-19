@@ -66,3 +66,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Skeletal Mesh Rendering Paths in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine) (Epic Games, 2026). How a real engine skins: GPU vertex shader, compute Skin Cache, Deformer Graph, bone limits per section, default versus unlimited bone influences.
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 4 Animation in the "Dawn" Demo). A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer.
+
+Shipped games:
+
+- **Spellsouls: Duel of Legends**: Nordeus baked bone transforms into textures. Interpolating two matrix samples took six texture reads per bone influence. Dual quaternions fit into two textures and let the hardware filter samples recorded at 15 frames per second. [Shading of 'Spellsouls': Achieving AAA Quality on Mobile](https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf)

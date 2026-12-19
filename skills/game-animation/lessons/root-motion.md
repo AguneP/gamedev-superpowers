@@ -72,3 +72,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Using AnimationTree: Root motion](https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html) (Godot Engine, 2026). Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame.
 - [Pose Warping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine) (Epic Games, 2026). Orientation Warping and Stride Warping change the pose to match the capsule, the middle path between in-place and fully data-driven movement.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). How engines extract and apply the root transform and where the animation update sits relative to physics.
+
+Shipped games:
+
+- **Gears of War 4**: The Coalition introduced warp points. They let the team describe where an action has to meet its surroundings and adjust the motion to reach that location. [Motion Warping in 'Gears of War 4': Doing More with Less](https://www.gdcvault.com/play/1024219/Motion-Warping-in-Gears-of)

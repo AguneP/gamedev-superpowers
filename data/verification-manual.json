@@ -59,5 +59,11 @@
   "how": "manual",
   "blocked": true,
   "note": "Automated fetch returned no HTTP status. Confirmed the article and title on Arm Community via search (Vulkan Multipass at GDC 2017)."
+ },
+ "https://upakai.itch.io/grail/devlog/734501/how-the-procedural-animation-of-the-skateboarder-works": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
  }
 }

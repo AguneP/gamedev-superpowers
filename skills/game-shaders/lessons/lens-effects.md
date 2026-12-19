@@ -51,3 +51,8 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Film Grain Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Film-Grain.html) (Unity Technologies, 2025). Grain types (thin, medium, large and custom textures), intensity and the Response setting that keeps grain out of highlights.
 - [Vignette Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-vignette.html) (Unity Technologies, 2025). Intensity, smoothness, center and the rounded option, which shows the usual controls for a vignette.
 - [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/) (Ellis, Ford-Williams, Hamilton and others, 2012). The checklist studios use for player options; visual effects that some players cannot tolerate should be adjustable or removable.
+
+Shipped games:
+
+- **Day of Defeat: Source**: Valve remapped the scene colors through a volume texture, then added film grain. The same scene could lose saturation during spectator mode without a second set of textures. [Shading in Valve’s Source Engine, §8.6 Color Correction](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf#page=12)
+- **The Order: 1886**: Ru Weerasuriya describes modeling lenses in the engine to get optical distortion. Watch straight lines near the edges of the frame, where a lens changes the shape of the image. [The Order: 1886 – A closer look at Ready At Dawn’s stunning PS4 exclusive](https://blog.playstation.com/archive/2013/06/25/the-order-1886-a-closer-look-at-ready-at-dawns-stunning-ps4-exclusive)

@@ -9,11 +9,19 @@
    {
     "first": true,
     "kind": "video",
-    "title": "Masahiro Sakurai on Creating Games — Hitstop (and the follow-up on hit stop techniques)",
+    "title": "Stop for Big Moments! [Design Specifics]",
     "by": "Masahiro Sakurai",
     "year": 2022,
-    "url": "https://www.youtube.com/@sora_sakurai_en",
-    "why": "The Smash Bros. director explains why the freeze exists, how its length scales with damage, and the extra tricks layered on it (target shake, smear frames)."
+    "url": "https://www.youtube.com/watch?v=OdVkEOzdCPw",
+    "why": "Watch how a brief pause draws attention to an impact, then compare the same timing trick on events beyond combat."
+   },
+   {
+    "kind": "video",
+    "title": "Eight Hit Stop Techniques [Design Specifics]",
+    "by": "Masahiro Sakurai",
+    "year": 2022,
+    "url": "https://www.youtube.com/watch?v=tycbMSjDDLg",
+    "why": "Compare eight ways to shape the pause around a hit. Try one change at a time on the same attack."
    },
    {
     "kind": "talk",
@@ -181,19 +189,19 @@
    {
     "first": true,
     "kind": "article",
+    "title": "How to Create Invulnerability Frames in Unity",
+    "by": "Aleksandr Hovhannisyan",
+    "year": 2020,
+    "url": "https://dev.to/aleksandrhovhannisyan/invincibility-frames-in-unity-how-to-make-a-player-flash-when-taking-damage-4nkm",
+    "why": "Trace the early return in the damage handler and the coroutine that flashes the model. Keeping the collider on the parent lets contacts continue while damage is blocked."
+   },
+   {
+    "kind": "article",
     "title": "Mercy Invincibility (trope page, with game history)",
     "by": "TV Tropes",
     "year": 2024,
     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Main/MercyInvincibility",
     "why": "Catalog of how classic games implement post-hit invulnerability, its typical lengths and its visual language (blinking, knockback)."
-   },
-   {
-    "kind": "video",
-    "title": "Masahiro Sakurai on Creating Games (channel)",
-    "by": "Masahiro Sakurai",
-    "year": 2023,
-    "url": "https://www.youtube.com/@sora_sakurai_en",
-    "why": "Several episodes on invincibility, dodge frames and fairness in action games."
    },
    {
     "book": "gamefeel",

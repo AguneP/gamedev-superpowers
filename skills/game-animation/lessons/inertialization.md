@@ -42,3 +42,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Inertialization: High-Performance Animation Transitions in 'Gears of War'](https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation) (David Bollo (Microsoft), 2018). The blending method motion matching depends on: a decaying offset from the old pose instead of evaluating two animations, with the maths for vectors and quaternions. Free on GDC Vault.
 - [Animation Blueprint Blend Nodes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine) (Epic Games). Check inertialization placement, duration and the handling of outgoing notifications.
 - [Dead Blending](https://www.theorangeduck.com/page/dead-blending) (Daniel Holden, 2023). A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails.
+
+Shipped games:
+
+- **Gears of War 4**: The Coalition kept the immediate turn and smoothed the visible discontinuity. The old pose and its velocity supplied the starting offset, which decayed as the new animation played. [Inertialization: High-Performance Animation Transitions in Gears of War](https://media.gdcvault.com/gdc2018/presentations/bollo_david_inertialization_high_performance.pdf)

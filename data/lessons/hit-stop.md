@@ -119,7 +119,7 @@ In a networked game the attacker and the target may be simulated on different ma
 
 ### Sources
 
-- Masahiro Sakurai, Masahiro Sakurai on Creating Games (video series; hit stop is one of its first topics): https://www.youtube.com/@sora_sakurai_en
+- Masahiro Sakurai, [Stop for Big Moments!](https://www.youtube.com/watch?v=OdVkEOzdCPw) and [Eight Hit Stop Techniques](https://www.youtube.com/watch?v=tycbMSjDDLg)
 - Martin Jonasson and Petri Purho, "Juice It or Lose It", GDC Europe 2012: https://www.gdcvault.com/play/1016487/Juice-It-or-Lose
 - Jakob Nielsen, "Response Time Limits", 1993: https://www.nngroup.com/articles/response-times-3-important-limits/
 - Mark Brown, "Secrets of Game Feel and Juice", 2015: https://www.youtube.com/watch?v=216_5nu4aVQ

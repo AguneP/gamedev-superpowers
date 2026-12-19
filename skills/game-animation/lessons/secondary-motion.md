@@ -67,3 +67,7 @@ In the reply, link the source behind one design decision by name and say what yo
 - [Panel Cloth Editor overview (Chaos Cloth)](https://dev.epicgames.com/documentation/en-us/unreal-engine/panel-cloth-editor-overview) (Epic Games, 2026). Epic's current cloth authoring path: a Dataflow graph, XPBD cloth constraints and level-set collision, from UE 5.3 on.
 - [SpringBoneSimulator3D (Godot class reference)](https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html) (Godot Engine contributors, 2026). Godot's built-in spring bones: chains from a root to an end bone, per-joint stiffness, drag and gravity, collision children, external force for wind, and the warning about scaled skeletons.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, The principles of follow-through and overlapping action). Where the idea comes from: parts of a body stop at different times, and loose parts drag, overshoot and settle. Read it to know what the simulation should look like before tuning numbers.
+
+Shipped games:
+
+- **EA Sports FC 24**: EA shipped Warp in Frostbite to simulate jerseys and shorts with GPU compute shaders. Watch a shirt near the waist, where both the cloth mesh and contact with the body shape the silhouette. [Warp: High-Fidelity Cloth Simulation in 'EA SPORTS FC 24'](https://gdcvault.com/play/1034184/Warp-High-Fidelity-Cloth-Simulation)
