@@ -628,5 +628,45 @@
     "Flow fields"
    ]
   ]
+ },
+ {
+  "slug": "htn-planning",
+  "num": "",
+  "name": "HTN planning",
+  "level": "deep",
+  "tagline": "plan a whole sequence from a hierarchy your designers wrote",
+  "text": "A guard built as a behavior tree decides again on every tick. A guard built on an ==HTN planner== (hierarchical task network) decides once, ahead of time, and hands back a list of steps to run. Designers write the hierarchy. The root task, BeGuard, is ==compound==, which means it can be done in several ways. Each way is a ==method==: a condition and a list of subtasks, tried in order. In the demo, the first method of BeGuard needs \"sees enemy\" and becomes Attack, which is compound too: with ammo it becomes take cover, fire a burst and reload, and without ammo it becomes charge and hit. The leaves are ==primitive tasks==, single steps the character can really perform.\n\nThe planner works forward from the situation as it is now. It keeps a stack of tasks to process and a working copy of the world. It pops a task. A compound task is replaced by the subtasks of its first method whose condition is true in the working copy. A primitive task joins the plan if its precondition holds, and its effects are written into the working copy, because the planner assumes the step will succeed. That is why fire a burst can require \"in cover\" before any cover exists: take cover has already set it in the copy. When a precondition fails, or no method fits, the planner restores the world and stack it saved when it last chose a method and tries that task's next method. Turn off \"cover free\" in the demo and watch Attack give up on the ammo method and fall back to charging. There are no costs and no heuristic to sort by, so the order of the methods is the priority.\n\nA plan is only as good as the world staying put. In the system Troy Humphreys describes for Transformers: Fall of Cybertron, the planner runs again when the plan finishes or fails, when there is no plan, and when a sensor changes the world state, and his chapter reports that it was considerably faster than the team's earlier GOAP planner. Because it plans forward, a planner can also stop after the first few steps and plan the rest later. The costs are authoring and debugging: every behavior is a method somebody wrote, and a character that does something odd usually has a method that was skipped for a reason nobody can see, so show the rejected methods in a debug view.",
+  "sections": [
+   [
+    "When to use it",
+    "Use an HTN when designers want to author what a character does in which situation and need predictable results, and when the behavior is naturally layered: do X by doing A then B then C, with alternatives for when A is impossible. It suits characters that need a short plan whose steps depend on each other, such as taking cover before firing. Compared with GOAP, the author supplies the structure, so there is far less to search and the results are easier to predict. Compared with a behavior tree, it produces the whole sequence ahead of time and can look at what the earlier steps will have changed. Skip it when one-step reactions are enough, where a state machine or tree is simpler, when you want the AI to invent sequences nobody wrote, which is GOAP's strength, and when the world changes faster than a plan can run."
+   ],
+   [
+    "Implementation example",
+    "```\nplan(root, world):\n    stack = [Task(root, from=0)]; ws = copy(world); plan = []; history = []\n    while stack:\n        t = stack.pop()\n        if t is compound:\n            m = first index >= t.from whose condition holds in ws, or none\n            if m is none: if not rollback(): return FAIL; continue\n            history.push(snapshot(stack, plan, ws, t, m))   # state before using method m\n            stack.push(t.methods[m].subtasks, reversed)     # first subtask ends up on top\n        else:                                                # primitive\n            if not t.precondition(ws): if not rollback(): return FAIL; continue\n            plan.append(t); t.applyEffects(ws)              # assume it will succeed\n    return plan\n\nrollback():\n    h = history.pop()  ->  if none: return false\n    restore stack, plan, ws from h; stack.push(Task(h.task, from=h.method + 1))\n    return true\n```"
+   ],
+   [
+    "Common mistakes",
+    "Rolling back the stack but not the working world, so the effects of a rejected branch leak into the next one. Having no final method with no condition, so a situation nobody thought of yields no plan and the character stands still. Putting methods in the wrong order: the first valid method wins, so the most urgent and most specific ones go first. Letting a task's own effects trigger a re-plan while the plan is running; the chapter's fix is to record why something is needed in the world state, such as a tired flag that a later recovery task clears, so the plan does not depend on the order of two tasks. Planning every frame instead of when the plan ends, fails, or a sensor changes the world. Shipping without a debug view that shows which methods were tried and why each was rejected."
+   ]
+  ],
+  "related": [
+   [
+    "goap-planning",
+    "Goal-oriented action planning"
+   ],
+   [
+    "behavior-trees",
+    "Behavior trees and utility AI"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "hierarchical-state-machines",
+    "Hierarchical state machines"
+   ]
+  ]
  }
 ]

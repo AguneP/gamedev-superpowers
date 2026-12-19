@@ -1150,7 +1150,7 @@
         },
         {
           "slug": "htn-planning",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "HTN planning",
           "chapter": "ai",

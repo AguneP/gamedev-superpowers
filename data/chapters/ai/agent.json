@@ -374,5 +374,35 @@
    "spatial reasoning",
    "tactical analysis"
   ]
+ },
+ "htn-planning": {
+  "prompt": "Implement a total-order forward-decomposition HTN planner. Data: a domain of compound tasks, each with an ordered list of methods {condition on the world, subtasks}, and primitive tasks {precondition, effects, operator}. World state is a small struct of booleans or numbers. plan(root, world): copy the world into a working state, push the root on a stack, then repeat until the stack is empty: pop a task. If it is compound, pick the first method (starting at the task's resume index) whose condition is true in the working state, record a snapshot of the stack, the plan length and the working state, and push the method's subtasks so the first one is on top. If it is primitive, check its precondition against the working state, append it to the plan and apply its effects. On a failed precondition or no valid method, restore the most recent snapshot and resume that compound task from its next method; if there is no snapshot, return no plan. Run the plan one primitive operator at a time, re-checking each remaining task's precondition against a working copy, and plan again when the plan finishes, fails, or a sensor changes a fact the plan depends on. Add a debug view that lists each decomposition, rejected methods and rollbacks.",
+  "symptoms": [
+   "designers keep adding special cases to the behavior tree",
+   "the character stands still when nothing matches",
+   "the character picks a lower-priority behavior when a better one applies",
+   "the character keeps re-planning in the middle of a plan",
+   "the character does a step that cannot work in the current situation"
+  ],
+  "engines": {
+   "unity": "No built-in HTN planner. Write the planner as plain C#: the domain as data, the world as a struct, and operators that drive a NavMeshAgent and Animator. Run planning on a timer or in a job, not every frame.",
+   "unreal": "Behavior Trees and State Tree are the shipped tools, not a task-network planner. Write the planner in C++ or Blueprint, with tasks as objects holding preconditions, effects and an operator, and run it from a controller or a custom Behavior Tree task.",
+   "godot": "No built-in planner. Write it in GDScript or C# with the world in a Dictionary or a small struct, and let a NavigationAgent do the walking inside operators."
+  },
+  "vr": "Planning cost is the same in VR but the frame budget is smaller: plan on a timer or spread it across frames, and keep characters near the player from re-planning in a single frame.",
+  "avoid": "Do not use an HTN when a character needs one-step reactions that a state machine or behavior tree covers more simply, or when you want sequences nobody wrote, which is what GOAP is for. Do not plan every frame, and do not make a plan depend on the order of two tasks whose effects trigger a re-plan. Do not ship without a catch-all method at the end of each compound task.",
+  "verify": "Write unit tests that give the planner a world and assert the exact plan: for example, with an enemy visible, ammo and cover, assert [TakeCover, FireBurst, Reload]; with an enemy visible, ammo and no cover, assert [Charge, MeleeHit] and exactly one rollback. Assert that a rollback restores the working world and the stack by planning twice from the same inputs and comparing the plans. Enumerate every combination of the world's boolean facts and assert that each either returns a plan or the documented failure, with an empty stack on success. Log planning time and steps per plan and keep them under the budget, count re-plans per character per minute and look for thrashing, and check that a character with no matching condition follows the catch-all method.",
+  "terms": [
+   "HTN",
+   "hierarchical task network",
+   "HTN planner",
+   "task decomposition",
+   "compound task",
+   "primitive task",
+   "method",
+   "total-order forward decomposition",
+   "domain",
+   "world state"
+  ]
  }
 }

@@ -166,6 +166,7 @@ Search this file for a word from the symptom or the technique instead of reading
 - [AI director](../game-ai/lessons/ai-director.md): the game is boring between waves; weak players get overwhelmed and quit; every run plays the same; difficulty spikes feel random; enemies spawn in front of the player
 - [Navigation mesh generation](../game-ai/lessons/navmesh-generation.md): agents walk in zigzags; large enemies get stuck in doorways; ai walks into walls or clips corners; navmesh does not go through a door; pathfinding is slow on a big map; rebuilding the navmesh causes a hitch
 - [Goal-oriented action planning](../game-ai/lessons/goap-planning.md): my behavior tree has too many hand written sequences; adding a new action means rewiring the ai; the planner takes too long; the ai picks a strange plan; the ai keeps executing a plan that no longer works
+- [HTN planning](../game-ai/lessons/htn-planning.md): designers keep adding special cases to the behavior tree; the character stands still when nothing matches; the character picks a lower-priority behavior when a better one applies; the character keeps re-planning in the middle of a plan; the character does a step that cannot work in the current situation
 - [Reciprocal collision avoidance (RVO/ORCA)](../game-ai/lessons/rvo-crowd-avoidance.md): units jam and push through each other; crowd agents jitter when passing; agents oscillate left and right when meeting head on; rts units overlap; crowd avoidance is slow with many agents
 
 ## Architecture

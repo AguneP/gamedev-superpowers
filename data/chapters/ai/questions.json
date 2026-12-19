@@ -179,5 +179,34 @@
     "why": "Overlapping circles add, so a cell can exceed 1 and the inverse can go below 0. Ranking negatives below zero works only until another multiplication: two negative factors give a positive product, and the most dangerous cell scores highly. Clamping or normalising keeps every map in the 0 to 1 range that the recipe assumes. Dividing by the overlap count would throw away the point of the map, which is that crowded ground is worse."
    }
   ]
+ },
+ "htn-planning": {
+  "question": "In your HTN, Attack has two methods: (1) needs \"has ammo\" and is TakeCover, FireBurst, Reload; (2) has no condition and is Charge, MeleeHit. The guard has ammo but no free cover, so TakeCover's precondition fails when the planner reaches it. What should the planner do next?",
+  "answers": [
+   "Restore the world and stack saved when Attack chose method 1, and try method 2",
+   "Drop TakeCover from the plan and carry on with FireBurst and Reload",
+   "Report that there is no plan and try again from the root on the next frame"
+  ],
+  "why": "A failed precondition means the method that produced the task cannot work here, so the planner rolls back to the last method choice, with the world and stack as they were, and tries the next method of that compound task. Dropping TakeCover would leave FireBurst with its own precondition unmet, since only TakeCover sets \"in cover\", and giving up from the root would repeat the same failure and leave the guard standing still. This rollback is the core of forward decomposition.",
+  "practice": [
+   {
+    "question": "While planning, the planner applies each primitive task's effects to its own copy of the world as it adds the task to the plan. Why?",
+    "answers": [
+     "So later tasks check their preconditions against what the earlier tasks will have done, such as FireBurst needing the \"in cover\" that TakeCover sets",
+     "So the real world changes as soon as the plan is found and the character can skip the first step",
+     "So each task's cost can be added up and the cheapest plan chosen at the end"
+    ],
+    "why": "The plan has not run yet, so the real world has not changed. The planner assumes each step will succeed and records its effects in a working copy, which lets a later precondition refer to an earlier step. There are no costs in this kind of planner: the order of the methods decides priority."
+   },
+   {
+    "question": "BeGuard's methods in order are (1) \"heard noise\" then Investigate, (2) \"sees enemy\" then Attack, (3) otherwise Patrol. The guard both hears a noise and sees an enemy. What does the planner choose, and what is the fix if that is wrong?",
+    "answers": [
+     "Investigate, because the first method whose condition holds wins; put \"sees enemy\" first",
+     "Attack, because the planner knows an enemy in view is more dangerous than a noise",
+     "Both, because the planner merges every method whose condition holds into one plan"
+    ],
+    "why": "Methods are tried in order and the first valid one is used, so the order is the priority list. The planner has no idea which behavior is more important unless the author puts it first. Merging methods would give a plan nobody wrote."
+   }
+  ]
  }
 }
