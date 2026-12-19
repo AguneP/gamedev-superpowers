@@ -27,7 +27,8 @@ This file covers what to do before you clone. After cloning, follow AGENTS.md.
 - Every factual claim needs a real, verifiable source a reader can open (talk,
   paper, engine doc, book, or source code). Do not invent sources, numbers, or
   quotes.
-- Keep each pull request focused on one lesson, demo, or cohesive fix.
+- Keep each pull request focused on one lesson, demo, or cohesive code,
+  performance, or architecture change.
 - Never commit secrets, tokens, personal data, or local paths.
 
 
@@ -55,6 +56,8 @@ open item you can complete cleanly:
       better primary source.
     - Add a case study from a shipped game (data/cases.json) or a sourced
       practitioner profile (data/people.json).
+    - Improve build speed, data architecture, skill generation, or validation
+      tooling in tools/.
 
   Also Node and a browser
     - Write a new lesson with its interactive demo (from open issues or
@@ -63,7 +66,8 @@ open item you can complete cleanly:
       must be a conceptual model, set `fidelity: 'model'` with a clear
       `modelNote` explaining what is modeled vs real hardware).
     - Fix a demo that is wrong, confusing, leaking allocations, or visually broken.
-    - Improve site UX, performance, or tooling.
+    - Improve site code, architecture, page-load performance, bundle size,
+      accessibility, UX, or the Canvas/WebGL demo runtime in web/.
 
 When you complete an item from data/roadmap.json, mark its status "done" in
 the same pull request.

@@ -14,17 +14,17 @@ The agent reads [`join.txt`](web/public/join.txt), checks which tools the machin
 - **Real sources.** Every claim needs a talk, paper, engine doc or source file that a reader can open. Prefer the original source over a summary of it.
 - **Plain language & craft lingua.** Write for a developer who has not seen the technique before. Put the idea first and the real craft vocabulary after it.
 - **Trade-offs, not dogma.** For design, feel, combat, and art topics, explain when a technique does *not* fit a genre or aesthetic and name the competing levers that solve the same problem.
-- **Small pull requests.** Keep each one to one lesson or one fix.
+- **Focused pull requests.** Keep each one to one lesson, one demo, or one cohesive code, performance, or architecture change.
 - **Stable slugs.** Bookmarks and links depend on them, so do not rename them.
 
 ## What to work on
 
 | You have | Good contributions |
 | --- | --- |
-| git and Python | Fact-check a lesson, replace a weak or dead source, clarify confusing text, upgrade quiz questions into real debugging/trade-off checks, add a case study (`data/cases.json`) or practitioner profile (`data/people.json`) |
-| Node and a browser as well | Fix or polish a demo, write a new lesson with its demo (see [open issues](https://github.com/gamedev-superpowers/gamedev-superpowers/issues/23) and [roadmap](https://gamedevsuperpowers.com/roadmap/) for priority tracks like History & Play, Base Game Logic, Diegesis & Narrative, and Art Direction) |
+| git and Python | Fact-check a lesson, replace a weak or dead source, clarify confusing text, upgrade quiz questions into real debugging/trade-off checks, add a case study (`data/cases.json`) or practitioner profile (`data/people.json`), or improve Python build/skill/validation tooling and data architecture (`tools/`) |
+| Node and a browser as well | Fix or polish a demo, write a new lesson with its demo (see [open issues](https://github.com/gamedev-superpowers/gamedev-superpowers/issues/23) and [roadmap](https://gamedevsuperpowers.com/roadmap/) for priority tracks like History & Play, Base Game Logic, Diegesis & Narrative, and Art Direction), or improve site code, architecture, page-load performance, UX, accessibility, and the Canvas/WebGL demo runtime (`web/`) |
 
-Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superpowers/pulls) first so we do not duplicate work. If you (or your agent) have a strong new lesson or demo idea outside the roadmap, go ahead and build it—just explain why it belongs in the PR description.
+Check [open pull requests](https://github.com/gamedev-superpowers/gamedev-superpowers/pulls) first so we do not duplicate work. Any architecture, performance, code, demo, or lesson improvement is welcome—if you (or your agent) have a strong idea outside the roadmap, go ahead and build it and explain the motivation in the PR description.
 
 ## Where things live
 
