@@ -1,0 +1,53 @@
+# State sync with a priority accumulator
+
+Also called: priority accumulator, state synchronization priority, replication priority, network update priority, priority scheduling, weighted fair queueing, object prioritization, bandwidth prioritization, NetPriority, GetNetPriority, fair share scheduling, starvation in state sync.
+
+Send what matters most without starving everything else. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/state-sync-priority/
+
+## Symptoms
+
+- some networked objects stop updating
+- far away objects drift out of sync on clients
+- resting props never snap back to where the server has them
+- link is saturated but half the objects are stale
+- the same actors always win the snapshot
+
+## Use it when
+
+Use it inside state synchronization when a client has more moving objects than fit in its packet at the tick rate you want, especially when importance changes with view, distance or interaction. Run interest management first so the bank only covers objects this client is subscribed to. Do not use it for deterministic lockstep or rollback, which exchange inputs instead of state; if every relevant object already fits in every packet, plain updates, on-change updates or delta-compressed snapshots are simpler.
+
+## Do not use it when
+
+Do not add a priority bank when every relevant object already fits in each packet: send all of them, send on change, or use delta compression. It does not replace interest management (filter to the relevant set first) and it does not fit deterministic lockstep or rollback games, which send inputs rather than state. If your objects rarely change, an on-change or event path costs less than a tick scheduler.
+
+## Build
+
+The complete design. Build the parts this game needs at its current scale and skip the rest.
+
+Give each replicated object a priority weight and a float bank per connection. Each tick add the weight to the bank (for example 1,000,000 for the owned player, 100 for objects being interacted with, 10 for visible moving objects, 1 for idle ones), sort by bank descending, and write state updates while they fit the byte budget: packet rate times allowed bits per second, minus header bytes. Reset the bank to zero only for objects whose update was written; objects that did not fit keep their credit into the next tick. With variable-size updates, skip one that does not fit and try the next. Keep an object's weight raised after a state change such as coming to rest until an update carrying it is acknowledged. Log each object's time since its last sent update and its extrapolation error; the oldest age must stay bounded as the run grows.
+
+- **Unity:** Netcode for GameObjects' NetworkTransform sends threshold-gated delta updates with interpolation. With Use Unreliable Deltas it gives each instance a rolling tick slot so one full axial sync goes out per second across the tick rate. NGO does not expose a per-object priority bank for custom state, so schedule your own serialized updates per tick and budget their bytes yourself.
+- **Unreal:** Set AActor::NetPriority (APawn defaults to 3.0, AActor to 1.0) and tune NetUpdateFrequency with MinNetUpdateFrequency. AActor::GetNetPriority scales the base priority by distance, view and time since the actor was last replicated, which is the engine's anti-starvation factor. Override GetNetPriority only when you need your own weighting, such as an explicit bank.
+- **Godot:** MultiplayerSynchronizer sets replication_interval (always mode) or delta_interval (on-change mode) and visibility filters, with no built-in per-object priority. Keep a bank per synchronized object in your own script and choose which properties or RPC updates go out on each server tick.
+
+## Traps
+
+Sorting by current priority instead of the running bank, so the same busy objects win every tick and the rest starve. Resetting the bank of objects that did not fit in the packet; their saved credit is exactly what earns them a turn later. Dropping an object to idle priority the moment it stops or changes state, before an update carrying that new state is acknowledged, which leaves its client extrapolating the old motion. Banking objects before interest management has filtered the client's relevant set. Treating the weights as send rates; only their ratio matters, so 10 against 1 gives roughly ten times the update share, not ten updates per second. Stopping at the first variable-size update that does not fit instead of skipping it and trying the next.
+
+## Check that it worked
+
+Run at least 60 s with more high-priority objects than packet slots and log, per object, the time since its last sent or received update and its extrapolation error against server truth. Assert the oldest age stays bounded: for a background object that is roughly the relevant object count divided by the background share of updates per tick, times the tick period. Compare with a top-priority-only scheduler and confirm no object waits forever. Assert every packet stays within the byte budget and contains at most the k highest banks. Then run with 5% loss and check that a recently rested object keeps elevated priority until an acknowledgement arrives.
+
+## In VR
+
+Bundle a remote avatar's head and hands under one priority weight so all three poses update together; the local player's hands stay local.
+
+## Sources
+
+In the reply, link the source behind one design decision by name and say what you took from it. Cite a source for the technique you build; one about measuring the problem supports only the measurement. The first one is the best place to start.
+
+- [State Synchronization](https://gafferongames.com/post/state_synchronization/) (Glenn Fiedler, 2015). The technique with worked numbers: state updates that carry velocity, a priority accumulator, a bandwidth limit, skip-if-it-does-not-fit packing and resetting only the objects that were sent.
+- [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) (Glenn Fiedler, 2014). The strategy state synchronization departs from: send every object in every snapshot and let clients interpolate. Read it when deciding between the two.
+- [Actor Priority in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine) (Epic Games, UE 5). How Unreal shares a saturated connection: NetPriority is only a ratio, and GetNetPriority folds in distance, view and time since the actor was last replicated.
+- [NetworkTransform](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html) (Unity Technologies, 2025). Unity's built-in transform sync: threshold-gated delta updates, interpolation, and rolling tick slots that spread a full axis sync over one second.
+- [MultiplayerSynchronizer](https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html) (Godot Engine contributors, Godot 4). The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.

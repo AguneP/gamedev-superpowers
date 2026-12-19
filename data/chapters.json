@@ -494,6 +494,7 @@
      "client-prediction",
      "tick-rate-bandwidth",
      "interest-management",
+     "state-sync-priority",
      "lag-compensation",
      "nat-traversal",
      "snapshot-delta-compression",

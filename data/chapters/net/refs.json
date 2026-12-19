@@ -623,5 +623,51 @@
    "why": "Host migration of mission hosts in a shipped console game.",
    "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
   }
+ ],
+ "state-sync-priority": [
+  {
+   "kind": "article",
+   "title": "State Synchronization",
+   "by": "Glenn Fiedler",
+   "year": 2015,
+   "why": "The technique with worked numbers: state updates that carry velocity, a priority accumulator, a bandwidth limit, skip-if-it-does-not-fit packing and resetting only the objects that were sent.",
+   "url": "https://gafferongames.com/post/state_synchronization/",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Snapshot Interpolation",
+   "by": "Glenn Fiedler",
+   "year": 2014,
+   "why": "The strategy state synchronization departs from: send every object in every snapshot and let clients interpolate. Read it when deciding between the two.",
+   "url": "https://gafferongames.com/post/snapshot_interpolation/"
+  },
+  {
+   "kind": "docs",
+   "title": "Actor Priority in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "why": "How Unreal shares a saturated connection: NetPriority is only a ratio, and GetNetPriority folds in distance, view and time since the actor was last replicated.",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine"
+  },
+  {
+   "kind": "docs",
+   "title": "NetworkTransform",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Netcode for GameObjects 2.13 documentation",
+   "why": "Unity's built-in transform sync: threshold-gated delta updates, interpolation, and rolling tick slots that spread a full axis sync over one second.",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html"
+  },
+  {
+   "kind": "docs",
+   "title": "MultiplayerSynchronizer",
+   "by": "Godot Engine contributors",
+   "year": "Godot 4",
+   "venue": "Godot Engine documentation",
+   "why": "The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html"
+  }
  ]
 }

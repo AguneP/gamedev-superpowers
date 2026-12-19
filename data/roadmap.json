@@ -723,7 +723,7 @@
         },
         {
           "slug": "state-sync-priority",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "State sync with a priority accumulator",
           "chapter": "net",

@@ -1,0 +1,261 @@
+{
+ "rpc-replication": {
+  "symptoms": [
+   "gate stays closed for late joiners",
+   "RPC arrived before the state",
+   "reconnecting loses a switch"
+  ],
+  "engines": {
+   "unity": "In Netcode for GameObjects use an [Rpc(SendTo.Server)] request and a server-written NetworkVariable<bool>. Apply its current value in OnNetworkSpawn.",
+   "unreal": "Route Server RPCs through an owned actor. Replicate the flag with RepNotify and share pose logic with initialization.",
+   "godot": "Check multiplayer.get_remote_sender_id() inside the request RPC. Synchronize the flag with MultiplayerSynchronizer."
+  },
+  "vr": "Keep local hand feedback immediate while waiting for confirmation. Let the shared gate follow the confirmed state.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "RPC vs NetworkVariable",
+    "by": "Unity",
+    "year": "NGO",
+    "where": "Choosing between RPCs and NetworkVariables",
+    "why": "Explains why a connected audience and a future observer need different information.",
+    "url": "https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Replicated Object Execution Order",
+    "by": "Epic Games",
+    "year": "UE 5",
+    "where": "RPCs and replicated properties",
+    "why": "Check the actual ordering guarantees before coupling messages.",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 5, Object Replication & Chapter 6, RPCs",
+    "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
+   },
+   {
+    "kind": "docs",
+    "title": "High-level multiplayer",
+    "by": "Godot Engine",
+    "year": "stable",
+    "why": "RPC modes, authority and MultiplayerSynchronizer for replicated state.",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+   }
+  ],
+  "avoid": "Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.",
+  "verify": "Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change."
+ },
+ "interest-management": {
+  "symptoms": [
+   "bandwidth spikes in crowds",
+   "players pop in near a boundary",
+   "replication graph sends too much"
+  ],
+  "engines": {
+   "unity": "In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.",
+   "unreal": "Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).",
+   "godot": "Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells."
+  },
+  "vr": "Group the head and hands of a remote avatar so they appear together. Keep tracking local.",
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "Interest management for distributed virtual environments",
+    "by": "Elvis S. Liu & Georgios K. Theodoropoulos",
+    "year": 2014,
+    "where": "ACM Computing Surveys · spatial filtering",
+    "why": "Compare ways to partition space and select recipients.",
+    "doi": "10.1145/2535417",
+    "first": true
+   },
+   {
+    "kind": "docs",
+    "title": "Actor Relevancy",
+    "by": "Epic Games",
+    "year": "UE 5",
+    "where": "Relevancy checks",
+    "why": "Shows how owner and distance rules interact per connection.",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 10, Scalability & Bandwidth Filtering",
+    "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
+   },
+   {
+    "kind": "article",
+    "title": "State Synchronization",
+    "by": "Glenn Fiedler",
+    "year": "2015",
+    "why": "Priority accumulators that decide which objects fit in each packet.",
+    "url": "https://gafferongames.com/post/state_synchronization/"
+   }
+  ],
+  "avoid": "Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.",
+  "verify": "Log outbound bytes per client per second with N entities spread over the world (try 1,000), once with broadcasting and once filtered. In the crowded area assert each client stays under your budget, and the sent entity count equals the number inside the radius plus your gameplay rules. Walk an observer back and forth over the edge for 30 s and assert no more than about two spawn or despawn events per crossing (wider exit radius works). Assert a newly revealed entity arrives with its full baseline on the same tick. Repeat with 150 ms latency and 2% loss."
+ },
+ "server-transfer": {
+  "symptoms": [
+   "freeze at zone border",
+   "server handoff duplicates inventory",
+   "seamless travel stalls"
+  ],
+  "engines": {
+   "unity": "Preload additive scenes, then coordinate the owner record and reconnection in your session service.",
+   "unreal": "Seamless travel can preserve selected actors during map changes. A separate server process still needs a transfer protocol.",
+   "godot": "Stage the destination scene with threaded loading. Restore stable entity IDs before routing new peer input."
+  },
+  "vr": "Continue local head tracking during a stall. Avoid snapping the tracking origin to a delayed network pose.",
+  "refs": [
+   {
+    "kind": "paper",
+    "title": "High-Level Development of Multiserver Online Games",
+    "by": "Frank Glinka et al.",
+    "year": 2008,
+    "where": "Section 7 · Seamless Game World and Zone Migration",
+    "why": "Explains how overlapping regions can prepare a destination before the crossing.",
+    "doi": "10.1155/2008/327387",
+    "first": true
+   },
+   {
+    "kind": "talk",
+    "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
+    "by": "Justin Truman",
+    "year": 2015,
+    "where": "GDC 2015 · Public bubbles and physics hosts",
+    "why": "Bungie separates mission continuity from the machines simulating a local encounter.",
+    "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 10, Dedicated Servers & Sharding",
+    "why": "Covers server authority handoffs, session state and cross-zone persistence."
+   },
+   {
+    "kind": "slides",
+    "title": "Shared World Shooter: Destiny's Networked Mission Architecture (slides)",
+    "by": "Justin Truman (Bungie)",
+    "year": "GDC 2015",
+    "why": "Slides on moving players between activity hosts and the shared world.",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+   }
+  ],
+  "avoid": "Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable.",
+  "verify": "Simulate a crossing at 150 ms latency and 2% loss and measure the pause, from the last tick simulated on A to the first accepted input on B. Report it for a cold transfer and for one prepared early, and assert the prepared one stays under your limit (for example 500 ms). Send a stale write with the old epoch to A after the transfer and assert it is rejected and state is unchanged. Kill B mid-transfer and assert the player resumes with exactly one owner. Run 1,000 random transfers with random drops and assert no duplicated or lost entities and rewards."
+ },
+ "host-migration": {
+  "symptoms": [
+   "host quits and match ends",
+   "progress rolls back after disconnect",
+   "two hosts after reconnect"
+  ],
+  "engines": {
+   "unity": "Photon Fusion’s Unity sample uses HostMigrationToken and HostMigrationResume to restore network objects.",
+   "unreal": "Keep stable player IDs outside transient connections and rebuild replicated actors on the successor.",
+   "godot": "Recreate the multiplayer peer, remap peer IDs and reapply authority consistently on all peers."
+  },
+  "vr": "Preserve local tracking and show a reconnect status. Restore shared anchors before avatars resume.",
+  "refs": [
+   {
+    "kind": "docs",
+    "title": "Disconnect & Reconnect Sample",
+    "by": "Photon",
+    "year": "Fusion 2",
+    "where": "Host migration",
+    "why": "Walk through restoring objects from a previously uploaded snapshot.",
+    "url": "https://doc.photonengine.com/fusion/v2/technical-samples/fusion-disconnect-reconnect",
+    "first": true
+   },
+   {
+    "kind": "slides",
+    "title": "Shared World Shooter: Destiny’s Networked Mission Architecture — slides",
+    "by": "Justin Truman",
+    "year": 2015,
+    "where": "Slides 48–53 and speaker notes",
+    "why": "Follow what happens when a player hosting physics leaves a public area.",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+   },
+   {
+    "book": "mgp",
+    "where": "Chapter 6, Peer-to-Peer & Host Migration",
+    "why": "Explains host election, state snapshots and resuming cleanly after a host disconnects."
+   },
+   {
+    "kind": "talk",
+    "title": "Shared World Shooter: Destiny's Networked Mission Architecture",
+    "by": "Justin Truman (Bungie)",
+    "year": "GDC 2015",
+    "why": "Host migration of mission hosts in a shipped console game.",
+    "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+   }
+  ],
+  "avoid": "Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.",
+  "verify": "In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss."
+ },
+ "state-sync-priority": {
+  "symptoms": [
+   "some networked objects stop updating",
+   "far away objects drift out of sync on clients",
+   "resting props never snap back to where the server has them",
+   "link is saturated but half the objects are stale",
+   "the same actors always win the snapshot"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects' NetworkTransform sends threshold-gated delta updates with interpolation. With Use Unreliable Deltas it gives each instance a rolling tick slot so one full axial sync goes out per second across the tick rate. NGO does not expose a per-object priority bank for custom state, so schedule your own serialized updates per tick and budget their bytes yourself.",
+   "unreal": "Set AActor::NetPriority (APawn defaults to 3.0, AActor to 1.0) and tune NetUpdateFrequency with MinNetUpdateFrequency. AActor::GetNetPriority scales the base priority by distance, view and time since the actor was last replicated, which is the engine's anti-starvation factor. Override GetNetPriority only when you need your own weighting, such as an explicit bank.",
+   "godot": "MultiplayerSynchronizer sets replication_interval (always mode) or delta_interval (on-change mode) and visibility filters, with no built-in per-object priority. Keep a bank per synchronized object in your own script and choose which properties or RPC updates go out on each server tick."
+  },
+  "vr": "Bundle a remote avatar's head and hands under one priority weight so all three poses update together; the local player's hands stay local.",
+  "refs": [
+   {
+    "kind": "article",
+    "title": "State Synchronization",
+    "by": "Glenn Fiedler",
+    "year": 2015,
+    "why": "The technique with worked numbers: state updates that carry velocity, a priority accumulator, a bandwidth limit, skip-if-it-does-not-fit packing and resetting only the objects that were sent.",
+    "url": "https://gafferongames.com/post/state_synchronization/",
+    "first": true
+   },
+   {
+    "kind": "article",
+    "title": "Snapshot Interpolation",
+    "by": "Glenn Fiedler",
+    "year": 2014,
+    "why": "The strategy state synchronization departs from: send every object in every snapshot and let clients interpolate. Read it when deciding between the two.",
+    "url": "https://gafferongames.com/post/snapshot_interpolation/"
+   },
+   {
+    "kind": "docs",
+    "title": "Actor Priority in Unreal Engine",
+    "by": "Epic Games",
+    "year": "UE 5",
+    "venue": "Unreal Engine Documentation",
+    "why": "How Unreal shares a saturated connection: NetPriority is only a ratio, and GetNetPriority folds in distance, view and time since the actor was last replicated.",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine"
+   },
+   {
+    "kind": "docs",
+    "title": "NetworkTransform",
+    "by": "Unity Technologies",
+    "year": 2025,
+    "venue": "Netcode for GameObjects 2.13 documentation",
+    "why": "Unity's built-in transform sync: threshold-gated delta updates, interpolation, and rolling tick slots that spread a full axis sync over one second.",
+    "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html"
+   },
+   {
+    "kind": "docs",
+    "title": "MultiplayerSynchronizer",
+    "by": "Godot Engine contributors",
+    "year": "Godot 4",
+    "venue": "Godot Engine documentation",
+    "why": "The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.",
+    "url": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html"
+   }
+  ],
+  "avoid": "Do not add a priority bank when every relevant object already fits in each packet: send all of them, send on change, or use delta compression. It does not replace interest management (filter to the relevant set first) and it does not fit deterministic lockstep or rollback games, which send inputs rather than state. If your objects rarely change, an on-change or event path costs less than a tick scheduler.",
+  "verify": "Run at least 60 s with more high-priority objects than packet slots and log, per object, the time since its last sent or received update and its extrapolation error against server truth. Assert the oldest age stays bounded: for a background object that is roughly the relevant object count divided by the background share of updates per tick, times the tick period. Compare with a top-priority-only scheduler and confirm no object waits forever. Assert every packet stays within the byte budget and contains at most the k highest banks. Then run with 5% loss and check that a recently rested object keeps elevated priority until an acknowledgement arrives."
+ }
+}
