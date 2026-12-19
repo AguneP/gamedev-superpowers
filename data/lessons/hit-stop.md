@@ -101,6 +101,22 @@ buffer on local time: slash1 at 17 ms, slash2 at 233 ms
 
 With a real-time buffer, the second slash is silently dropped: the player pressed it on time and the game ignored it, which feels like the controls broke. With the buffer on the fighter's clock, it comes out on the first frame the first attack ends. The shotgun freezes for 71 ms instead of more than half a second.
 
+### When hit stop hurts melee — and what sells impact instead
+
+Hit stop is only one lever for impact, and it is the wrong tool for many melee games:
+
+- **Momentum- and physics-driven melee** (directional swings, mounted combat, blade-on-blade physics) relies on continuous spatial tracking; pausing mid-arc breaks spacing reads and feels like lag.
+- **Fast crowd-flow melee** (horde slashers, sweeping AoE builds) triggers contact every few frames; repeated freezes chop up movement rhythm.
+- **Competitive online melee** suffers if hit stop alters parry/dodge timing asymmetrically across latency.
+- **VR melee** cannot freeze a player's physical hand without decoupling the weapon from reality.
+
+Before reaching for a freeze, inspect the four levers that work in *every* melee game without pausing control:
+
+1. **Anticipation, snap, and follow-through** — clear startup weight, fast active swing frames, and committed recovery sell mass before contact even occurs (`attack-phases-and-cancel-windows`, `timing-and-spacing`).
+2. **Target physical reaction** — directional flinch, stagger, ragdoll impulse, or knockback shows force transferring into the body (`physical-hit-reactions`).
+3. **Layered impact audio & mix** — a sharp transient crack plus low-end body thump, slight pitch/layer variation, and brief ducking of background noise (`sound-variation`, `audio-ducking`).
+4. **Directional visual feedback** — sparks, weapon trail flare, brief target flash, or subtle directional camera kick (`juice-and-feedback-layers`).
+
 ### Online games
 
 In a networked game the attacker and the target may be simulated on different machines. If only one side pauses its simulation, the two drift by the length of the freeze on every hit. Either make the freeze part of the deterministic simulation that both sides run (common in rollback fighting games), or freeze only the visuals (animation playback and the tremble) while the simulation keeps moving, and catch up the animation afterwards.

@@ -11,11 +11,11 @@ A grace period after you leave the ledge. Background for people (explanation and
 
 ## Use it when
 
-Add it to any game where the player runs and jumps off edges. It covers presses that come late; input buffering covers presses that come early, and most platformers use both. Shorten it or turn it off in a game about exact positions, where leaving the ground is meant to be final.
+Use it in action platformers where forgiving, responsive jumps match the game's feel (paired with input buffering for early presses). Shorten it or leave it out in realistic simulations, climbing/physics games, or precision platformers where exact edge footing is the point. Before adding coyote time for a bad jump, check gravity curves, jump apex timing, and ground-collision shapes first.
 
 ## Do not use it when
 
-Don't add coyote time to a game where leaving the ground is meant to be final, such as a precision platformer built around exact edge jumps, or to flying and swimming movement. If the player already gets odd jump failures while standing, the ground check is flickering (slopes, CharacterController.isGrounded between Move calls); fix that first because coyote time would hide it. Keep the window short, around 0.1 s, rather than raising it until the complaints stop.
+Don't add coyote time automatically to every jumping game: skip it in realistic simulations, exact-edge precision games, or flying and swimming movement. Before adding a grace timer for a bad jump, inspect jump-arc gravity, air control, and ground-collision shapes first.
 
 ## Build
 

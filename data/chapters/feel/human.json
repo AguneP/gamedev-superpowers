@@ -49,7 +49,7 @@
   "sections": [
    [
     "When to use it",
-    "Use it for the actions players repeat most: shooting, hitting, jumping, collecting, clicking a button. Turn it down in puzzle and strategy games where a calm screen helps thinking, and in long sessions where loud feedback becomes tiring."
+    "Use it selectively for the actions players repeat most when your aesthetic calls for lively arcade responsiveness. Restrained, tactical, horror, puzzle, and simulation games often feel stronger with minimal or diegetic feedback—too much bounce, flash, and shake hides readability and clashes with the tone."
    ],
    [
     "Implementation example",
@@ -89,7 +89,7 @@
   "sections": [
    [
     "When to use it",
-    "Add it to any game where the player runs and jumps off edges. It covers presses that come late; input buffering covers presses that come early, and most platformers use both. Shorten it or turn it off in a game about exact positions, where leaving the ground is meant to be final."
+    "Use it in action platformers where forgiving, responsive jumps match the game's feel (paired with input buffering for early presses). Shorten it or leave it out in realistic simulations, climbing/physics games, or precision platformers where exact edge footing is the point. Before adding coyote time for a bad jump, check gravity curves, jump apex timing, and ground-collision shapes first."
    ],
    [
     "Implementation example",
@@ -137,7 +137,7 @@
   "sections": [
    [
     "When to use it",
-    "Use it for explosions, heavy landings, big enemies walking and damage to the player. Reduce it with distance to the source. Skip it for ordinary shots and footsteps, because constant shake hides the moments that matter. Do not shake the camera in VR; shake the object or the controller."
+    "Use it sparingly for explosions, heavy landings, huge enemies and heavy damage—scaled down with distance. Screen shake is only one feedback layer and should never substitute for weak animation, recoil or audio. Skip it for ordinary shots and footsteps, in precision/tactical games where camera jitter hurts aiming or reading, and in VR; always include an accessibility toggle down to zero."
    ],
    [
     "Implementation example",
@@ -554,7 +554,7 @@
   "sections": [
    [
     "When to use it",
-    "Use it for melee hits, parries, heavy landings and finishing blows. Keep it very short, or leave it out, for rapid-fire weapons and for anything that hits many targets at once. In an online game, freeze only the visuals unless the simulation agrees on the pause."
+    "Use it selectively for deliberate melee blows, parries, heavy landings and finishing hits where a brief pause sells mass. Hit stop is only one way to make hits feel powerful and is unsuitable for many melee games: skip it (or keep it imperceptible) in momentum-driven or physics-simulated melee, fast crowd brawlers where frequent pauses chop up flow, competitive online melee where freezes disrupt timing reads, rapid-fire weapons, and VR. Before adding a freeze, check anticipation and follow-through, target recoil or stagger, knockback, hit flash, and layered impact audio—those sell weight without pausing control."
    ],
    [
     "Implementation example",
@@ -562,10 +562,22 @@
    ],
    [
     "Common mistakes",
-    "Setting the global time scale to zero, then waiting on a timer that is frozen too. Restarting the pause on every frame the blade overlaps, which locks both fighters in place. Giving a light jab and a hammer the same pause, so neither one feels heavy. Dropping the button the player pressed during the freeze, which breaks combos."
+    "Treating hit stop as the default fix for every melee game instead of fixing weak wind-up, follow-through, target recoil or impact sound first. Setting the global time scale to zero, then waiting on a timer that is frozen too. Restarting the pause on every frame the blade overlaps, which locks both fighters in place. Giving a light jab and a hammer the same pause, so neither one feels heavy. Dropping the button the player pressed during the freeze, which breaks combos."
    ]
   ],
   "related": [
+   [
+    "attack-phases-and-cancel-windows",
+    "Attack phases and cancel windows"
+   ],
+   [
+    "physical-hit-reactions",
+    "Physical hit reactions"
+   ],
+   [
+    "juice-and-feedback-layers",
+    "Juice and feedback layers"
+   ],
    [
     "screen-shake",
     "Screen shake"
@@ -577,10 +589,6 @@
    [
     "input-buffering",
     "Input buffering"
-   ],
-   [
-    "animation-blending-ik",
-    "Animation blending and IK"
    ]
   ],
   "brain": {

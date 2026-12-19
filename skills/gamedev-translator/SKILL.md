@@ -13,9 +13,10 @@ Skip it when the request already names the technique or area (open that skill di
 
 1. **Separate the symptom from the guess.** "Add ECS, it's slow" is a symptom (slow) and a guess (ECS). If the guess fits the symptom, build it. If not, say so, fix the symptom and offer the guess as a next step. Trace to the first place state goes wrong; a guard is a fix only when the state it handles is legitimate. Timing tells most guesses apart: one freeze (opening a menu, the first spawn, entering an area) is loading or shader compilation; short freezes that repeat are allocations and garbage collection; slow all the time is a costly loop or too much rendering.
 2. **Let the project answer.** Read the code and settings involved, including the scripts that trigger the symptom, not only the setting the user named. The code shows the engine, 2D or 3D, online or not, the platform and the object counts.
-3. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
-4. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
-5. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
+3. **Separate technical bugs from craft trade-offs.** Engineering bugs (overlap flicker, frame-rate jitter, texture shimmer) usually have one direct root cause. Feel, combat, design and art complaints ("hits feel weak", "the jump sucks", "the art feels off") are multi-lever craft problems where the right fix depends on genre and aesthetic. Translate the vague feeling into concrete craft vocabulary first (such as figure-ground separation, value contrast, anticipation and follow-through, target recoil, or jump-arc gravity), check genre fit, and inspect which lever is actually missing before applying any single trick like hit stop, screen shake, coyote time or bloom.
+4. **Find the phrase below** and use its checks to tell the causes apart. Match the meaning; the request can be in any language.
+5. **Read the one or two lessons that fit**, even for a technique you know: they list starting values, engine traps and when not to use it.
+6. **Ask only if it changes the answer.** If two causes stay likely and the project cannot settle it, ask one question in the user's words, such as "does it freeze once, or is it slow all the time?"
 
 Tell the user the translation in one line ("The jump feels unfair because presses just after the ledge are ignored, so I'll add a short grace period"), then make the change. Reply with the cause, the change, its cost in this project and a check with a pass condition. Say which numbers you measured and which you estimated. Link one source by name for one design decision and say what you took from it.
 
@@ -40,15 +41,20 @@ Tell the user the translation in one line ("The jump feels unfair because presse
 
 ### The controls feel bad, stiff, floaty or slippery
 
-- Starting, stopping or turning feels wrong: `game-feel/acceleration-and-friction`
-- Jumps at ledges are lost: `game-feel/coyote-time`
-- Buttons pressed slightly early are lost: `game-feel/input-buffering`
-- Everything responds late: `game-design/feedback-latency`
-- It changes with the frame rate: `game-loop/delta-time`, `game-loop/fixed-timestep`
+- The jump feels floaty, sluggish or hard to judge mid-air (check gravity, apex timing and fall multiplier before adding forgiveness timers): `game-feel/jump-arcs-from-height-and-time`, `game-feel/acceleration-and-friction`
+- Starting, stopping or turning feels icy or abrupt: `game-feel/acceleration-and-friction`, `game-feel/what-is-game-feel`
+- Presses right after leaving a ledge are ignored (fit for responsive platformers; skip for realistic or exact-edge games): `game-feel/coyote-time`
+- Buttons pressed slightly before landing or recovery are lost: `game-feel/input-buffering`
+- Motion feels rigid or lacks anticipation and snap: `game-art-foundations/timing-and-spacing`, `game-feel/easing`
+- Everything responds late at a steady frame rate: `game-design/feedback-latency`
+- Movement changes with the frame rate: `game-loop/delta-time`, `game-loop/fixed-timestep`
 
 ### Combat feels weak or has no impact
 
-- Hits land but carry no weight: `game-feel/hit-stop`, `game-feel/screen-shake`
+- Swings lack wind-up, snap or follow-through (the attack feels floaty before contact): `game-feel/attack-phases-and-cancel-windows`, `game-art-foundations/timing-and-spacing`
+- Targets do not visibly recoil, flinch, stagger or react to the direction of force: `game-animation/physical-hit-reactions`, `game-feel/juice-and-feedback-layers`
+- Impact sound is thin, buried in the mix or sounds identical on every strike: `game-audio/sound-variation`, `game-audio/audio-ducking`
+- Deliberate heavy blows, parries or finishers need a brief contact pause (skip for fluid, crowd, momentum-based or VR melee): `game-feel/hit-stop`, `game-feel/screen-shake`
 - Hits miss or land when they should not: `game-collision/hitbox-hurtbox`
 - Attacks and landings look rigid: `game-art-foundations/squash-and-stretch`, `game-feel/easing`
 - Sounds vanish or turn to mush in big fights: `game-audio/voice-limiting`
@@ -70,17 +76,17 @@ Tell the user the translation in one line ("The jump feels unfair because presse
 
 ### It is boring
 
-- It was never fun, even as a prototype: `game-ideation/rapid-prototyping`, `game-ideation/playtesting-and-kill-your-darlings`
-- Too easy or too hard: `game-design/flow-and-difficulty`
-- There is one obvious best choice: `game-design/risk-reward`, `game-balance/damage-formulas`
-- Fun at first, then repetitive: `game-design/reward-schedules`, `game-balance/progression-curves`, `game-ideation/emergent-play-systems`
+- The core verb or toy is not fun yet, even in a graybox prototype (fix the core interaction before adding rewards): `game-ideation/toys-and-goals`, `game-design/core-loop-and-verbs`, `game-ideation/rapid-prototyping`, `game-ideation/playtesting-and-kill-your-darlings`
+- The challenge curve feels flat, punishing or repetitive: `game-design/flow-and-difficulty`, `game-design/dynamic-difficulty-adjustment`
+- Players repeat one obvious best choice with no real tension: `game-design/risk-reward`, `game-balance/damage-formulas`, `game-ideation/emergent-play-systems`
+- Fun at first, then runs out of long-term goals or variety: `game-balance/progression-curves`, `game-design/player-motivation-sdt`, `game-design/reward-schedules`
 
 ### Players are lost or confused
 
-- They do not understand a mechanic: `game-design/teaching-through-level-design`
-- They do not see where to go: `game-art-foundations/value-grouping`
-- They freeze in menus or skill wheels: `game-design/hicks-law-choice`
-- They cannot tell characters or actions apart: `game-art-foundations/silhouette-readability`
+- They do not understand a mechanic or verb without text tutorials: `game-design/teaching-through-level-design`, `game-design/core-loop-and-verbs`
+- They do not see where to go or miss the focal point (check value hierarchy, sightlines and framing): `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`, `game-design/teaching-through-level-design`, `game-feel/camera-look-ahead`
+- They freeze in menus, skill wheels or overly dense choices: `game-design/hicks-law-choice`, `game-design/fitts-law`
+- They cannot tell characters, threats or actions apart at a glance: `game-art-foundations/silhouette-readability`, `game-art-foundations/shape-language`, `game-design/telegraphing`
 
 ### The camera is bad
 
@@ -99,6 +105,16 @@ Tell the user the translation in one line ("The jump feels unfair because presse
 - VR hands or held objects: `game-vr/physics-hands`
 - The camera sees through, but nothing passes: `game-performance/frustum-culling`, `game-rendering/bsp-trees`
 - Sound, not objects: `game-audio/sound-occlusion`
+
+### The art feels off, messy or unreadable
+
+- Characters, hazards or pickups blend into the background (weak figure-ground separation or busy value contrast): `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`
+- Characters or props do not read at a glance or fail to signal their role (weak silhouette or shape language): `game-art-foundations/silhouette-readability`, `game-art-foundations/shape-language`
+- Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue): `game-art-2d/palette-ramps`, `game-art-foundations/color-value-hierarchy`, `game-shaders/color-grading`
+- Assets look mismatched in sharpness or scale next to each other (inconsistent texel density or modularity): `game-art-3d/texel-density`, `game-art-3d/modular-kits`
+- Animations feel stiff, floaty or evenly spaced (missing anticipation, ease or follow-through): `game-art-foundations/timing-and-spacing`, `game-art-foundations/squash-and-stretch`, `game-animation/secondary-motion`
+- Character joints pinch, collapse or candy-wrapper when limbs bend: `game-art-3d/topology-for-deformation`, `game-animation/dual-quaternion-skinning`
+- Pixel art shimmers, mixes pixel sizes or smears when moving: `game-art-2d/pixel-scaling`, `game-art-2d/subpixel-animation`
 
 ### It looks ugly, flat or cheap
 
@@ -247,7 +263,7 @@ If the checks above do not settle it, or the first fix did not work, open the pa
 - [Things pop, vanish or are cut off](symptoms/vanish.md)
 - [Things pass through walls or leak](symptoms/pass-through.md)
 - [Wrong brightness, color or lighting](symptoms/lighting.md)
-- [Looks flat, fake or pasted on](symptoms/flat-look.md)
+- [Looks off, flat, fake or unreadable](symptoms/flat-look.md)
 - [Motion feels stiff, floaty or weightless](symptoms/weightless.md)
 - [Hits and damage feel wrong or unfair](symptoms/hits.md)
 - [Results differ between runs, machines or players](symptoms/differs.md)
@@ -266,6 +282,7 @@ If the checks above do not settle it, or the first fix did not work, open the pa
 | "make the enemies smarter" | Could be routes, movement or decisions. The code has a path but picks its target at random, so it is decisions. | `game-ai/behavior-trees` |
 | "the water looks fake" | The water is one flat tint: no absorption that deepens with depth, no refraction of the bed, no Fresnel reflection, no foam at the shore. | `game-environment/water-shading` |
 | "my character skates around" | Code moves the capsule at a fixed speed while the walk clip strides at another, so planted feet slide. Let the clip drive travel, or match the speeds. | `game-animation/root-motion` |
+| "the art feels off" | Vague visual discomfort usually comes from figure-ground separation, value contrast or silhouette—not shaders. Desaturate to grayscale first: if the player blends into the background or shapes fail to read in silhouette, fix value grouping, shape language and hue-shifted palette ramps before tweaking post-processing. | `game-art-foundations/value-grouping`, `game-art-foundations/silhouette-readability`, `game-art-foundations/color-value-hierarchy` |
 
 ## Other requests
 

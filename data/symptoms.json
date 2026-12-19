@@ -73,9 +73,9 @@
   },
   {
     "slug": "flat-look",
-    "name": "Looks flat, fake or pasted on",
-    "question": "Why does my game look flat or fake?",
-    "check": "Switch off textures and look at plain gray shapes. If it still looks wrong, the cause is shape or lighting. If it looks fine, the cause is the material or texture.",
+    "name": "Looks off, flat, fake or unreadable",
+    "question": "Why does my art or scene look off, flat or fake?",
+    "check": "Desaturate the frame to grayscale first to check figure-ground separation, value grouping and silhouettes. Then switch off textures and inspect plain gray shapes: if it still reads poorly, fix shape language or lighting; if it reads cleanly, fix materials, palette ramps or texel density.",
     "match": ["\\bflat", "faceted", "plastic", "pasted", "painted on", "fake", "razor", "angular", "float above", "shadows float", "highlights$", "stair steps", "hard to read", "blends into"],
     "skip": ["draw calls", "blown highlights", "flat walls", "copy-pasted"]
   },
@@ -91,7 +91,7 @@
     "slug": "hits",
     "name": "Hits and damage feel wrong or unfair",
     "question": "Why do hits feel weak or unfair?",
-    "check": "Draw the hitboxes and slow the game down. If the overlap is wrong, fix the shapes, the timing or the network view. If it is right, the player lacked a warning or the numbers are off.",
+    "check": "Draw the hitboxes and slow the game down. If the overlap is wrong, fix shapes, timing or network lag compensation. If hits connect cleanly but feel weak, check swing anticipation and follow-through, target recoil or stagger, layered impact audio, and knockback before reaching for hit stop.",
     "match": ["\\bhits?\\b", "damage", "unfair", "dies instantly", "deaths cluster", "about to attack", "behind the wall", "aim ahead", "attacks?\\b", "shot right at"],
     "skip": ["light tap", "distant enemies", "constant noise"]
   },

@@ -12,11 +12,11 @@ A short freeze that lets a hit land. Background for people (explanation and inte
 
 ## Use it when
 
-Use it for melee hits, parries, heavy landings and finishing blows. Keep it very short, or leave it out, for rapid-fire weapons and for anything that hits many targets at once. In an online game, freeze only the visuals unless the simulation agrees on the pause.
+Use it selectively for deliberate melee blows, parries, heavy landings and finishing hits where a brief pause sells mass. Hit stop is only one way to make hits feel powerful and is unsuitable for many melee games: skip it (or keep it imperceptible) in momentum-driven or physics-simulated melee, fast crowd brawlers where frequent pauses chop up flow, competitive online melee where freezes disrupt timing reads, rapid-fire weapons, and VR. Before adding a freeze, check anticipation and follow-through, target recoil or stagger, knockback, hit flash, and layered impact audio—those sell weight without pausing control.
 
 ## Do not use it when
 
-Don't add hit stop to rapid-fire weapons, to attacks that hit many targets at once, or to ranged shooters where every shot would stutter. In an online game freeze only the visuals unless both sides agree on the pause, or the simulations drift apart. If a hit feels weak, check sound, flash and knockback before adding a freeze. Never freeze anything the player holds in VR.
+Hit stop is not the default answer for melee impact. Skip it for momentum- or physics-driven melee, fast crowd-flow combat where frequent freezes break rhythm, rapid-fire weapons, multi-target sweeps, ranged shooters, and anything held in VR. In online games freeze only the visuals unless both sides agree on the pause, or simulations drift apart. Before adding a freeze, check anticipation and follow-through, target recoil or stagger, knockback, hit flash, and impact audio.
 
 ## Build
 
@@ -30,7 +30,7 @@ When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier att
 
 ## Traps
 
-Setting the global time scale to zero, then waiting on a timer that is frozen too. Restarting the pause on every frame the blade overlaps, which locks both fighters in place. Giving a light jab and a hammer the same pause, so neither one feels heavy. Dropping the button the player pressed during the freeze, which breaks combos.
+Treating hit stop as the default fix for every melee game instead of fixing weak wind-up, follow-through, target recoil or impact sound first. Setting the global time scale to zero, then waiting on a timer that is frozen too. Restarting the pause on every frame the blade overlaps, which locks both fighters in place. Giving a light jab and a hammer the same pause, so neither one feels heavy. Dropping the button the player pressed during the freeze, which breaks combos.
 
 ## Check that it worked
 

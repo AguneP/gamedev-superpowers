@@ -4,8 +4,8 @@ Starting points, not a checklist: open the lessons the request needs now. `game-
 
 | Goal | Lessons |
 | --- | --- |
-| 2D platformer | `game-feel/acceleration-and-friction`, `game-feel/coyote-time`, `game-feel/input-buffering`, `game-feel/camera-deadzone` |
-| Action or fighting combat | `game-collision/hitbox-hurtbox`, `game-design/telegraphing`, `game-feel/hit-stop`, `gameplay-systems/state-machine` |
+| 2D platformer | `game-feel/jump-arcs-from-height-and-time`, `game-feel/acceleration-and-friction`, `game-feel/coyote-time`, `game-feel/input-buffering`, `game-feel/camera-deadzone` |
+| Action or fighting combat | `game-collision/hitbox-hurtbox`, `game-feel/attack-phases-and-cancel-windows`, `game-design/telegraphing`, `game-animation/physical-hit-reactions`, `game-feel/juice-and-feedback-layers` |
 | Shooter | `game-collision/raycasting`, `game-collision/tunneling`, `game-design/fitts-law`, `gameplay-systems/object-pooling` |
 | RPG or looter | `game-balance/stat-modifiers`, `game-balance/damage-formulas`, `game-balance/progression-curves`, `game-balance/loot-tables-and-pity` |
 | Roguelike or generated world | `gameplay-systems/seeded-noise`, `game-procgen/dungeon-generation`, `game-procgen/wave-function-collapse`, `game-architecture/data-driven-design` |
@@ -17,7 +17,7 @@ Starting points, not a checklist: open the lessons the request needs now. `game-
 | Retro or pixel art game | `game-art-2d/pixel-scaling`, `game-art-2d/sprite-sheet-animation`, `game-history/tiles-and-sprites`, `game-retro/palette-tricks`, `game-retro/ordered-dithering` |
 | Game jam or a new idea | `game-ideation/creative-constraints`, `game-ideation/rapid-prototyping`, `game-ideation/combinatorial-ideation` |
 | 3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D) | `game-retro/prerendered-views`, `game-retro/tile-reuse`, `game-retro/ordered-dithering`, `game-retro/palette-tricks`, `game-ideation/creative-constraints` |
-| Stylized, anime or painterly look | `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading`, `game-shaders/tone-mapping` |
+| Stylized, anime or painterly look | `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`, `game-art-foundations/shape-language`, `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading` |
 | Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
 | Huge crowds, swarms or particle counts | `game-performance/draw-calls`, `game-collision/spatial-partitioning`, `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders` |
 | Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |

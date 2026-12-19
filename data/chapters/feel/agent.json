@@ -37,7 +37,7 @@
    "godot": "Put each layer on a child node (GPUParticles2D, AudioStreamPlayer, an AnimationPlayer for flash) and trigger them from one signal on hit."
   },
   "vr": "Replace screen shake and full-screen flashes with controller haptics, spatial audio and effects on the object itself; moving the player's view without head motion causes discomfort.",
-  "avoid": "Do not use juice to cover slow, imprecise controls; fix control first. Do not add layers that hide gameplay information such as projectiles or telegraphs.",
+  "avoid": "Do not use juice to cover slow, imprecise controls or weak animation; fix control and pose readability first. Skip heavy arcade juice in restrained, tactical, horror, or simulation games where extra bounce and flash clash with tone or hide gameplay telegraphs.",
   "verify": "Record the same 10-second action clip with each layer off and on. Confirm all layers trigger in the same frame as the hit (frame step the capture). With every layer on, check that a new player can still spot every enemy projectile. Provide and test a reduced-motion setting.",
   "terms": [
    "juice",
@@ -62,7 +62,7 @@
    "godot": "In _physics_process: if is_on_floor() reset the timer; allow jump while timer > 0."
   },
   "vr": "Only applies to artificial-locomotion jumping. Jumping in VR is a comfort risk on its own; if you have it, coyote time reduces surprise falls.",
-  "avoid": "Don't add coyote time to a game where leaving the ground is meant to be final, such as a precision platformer built around exact edge jumps, or to flying and swimming movement. If the player already gets odd jump failures while standing, the ground check is flickering (slopes, CharacterController.isGrounded between Move calls); fix that first because coyote time would hide it. Keep the window short, around 0.1 s, rather than raising it until the complaints stop.",
+  "avoid": "Don't add coyote time automatically to every jumping game: skip it in realistic simulations, exact-edge precision games, or flying and swimming movement. Before adding a grace timer for a bad jump, inspect jump-arc gravity, air control, and ground-collision shapes first.",
   "verify": "Log the time between leaving the ground and the jump press for every accepted and rejected jump; presses up to the grace window (for example 100 ms) must be accepted and later ones rejected. Write a test that steps the controller at 30, 60 and 144 fps and asserts the window is the same in milliseconds. Check that a coyote jump cannot fire twice and that jumping resets the timer.",
   "terms": [
    "coyote jump",
@@ -92,7 +92,7 @@
    "godot": "No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma²."
   },
   "vr": "Do NOT move the player's camera in VR: it is one of the most reliable ways to cause sickness. Shake the world object that was hit, the held weapon's visual, use controller haptics (plus headset haptics on devices that have them, such as PSVR2), audio, and at most a brief vignette pulse.",
-  "avoid": "Don't shake the camera in VR; shake the object or use haptics instead. Don't shake for ordinary shots or footsteps, since constant shake hides the moments that matter, and don't ship it without a setting that goes to zero. If the shake makes shots miss, the game is aiming with the shaken camera; separate the aim camera from the view first.",
+  "avoid": "Don't shake the camera in VR; shake the object or use haptics instead. Don't use screen shake as a crutch for weak animation, target recoil or impact audio, and skip it for ordinary shots, footsteps, or precision-aim scenes where camera jitter breaks readability. Never ship it without a setting that scales down to zero.",
   "verify": "Write tests: at trauma 0 the offset is exactly 0; at trauma 1 it never exceeds the maximum offset; trauma 0.3 gives 0.09 of the full effect (trauma squared); trauma drains to 0 within about 1 s of the last hit. After the shake ends the camera must be back within 0.001 units of its true position. Sample noise by time, not by frame, and check the offset curve over time matches at 30 and 144 fps. Set the accessibility slider to 0 and assert zero offset.",
   "terms": [
    "camera shake",
@@ -359,7 +359,7 @@
    "godot": "AnimationPlayer.speed_scale = 0 on both fighters. Engine.time_scale is global, so time the stop with a SceneTreeTimer created with ignore_time_scale = true."
   },
   "vr": "Never freeze anything the player is holding or the head: tracked hands can't stop, and a frozen weapon slips out of the hand. Slow or freeze the VICTIM (and its ragdoll), add a short controller haptic pulse and an audio transient.",
-  "avoid": "Don't add hit stop to rapid-fire weapons, to attacks that hit many targets at once, or to ranged shooters where every shot would stutter. In an online game freeze only the visuals unless both sides agree on the pause, or the simulations drift apart. If a hit feels weak, check sound, flash and knockback before adding a freeze. Never freeze anything the player holds in VR.",
+  "avoid": "Hit stop is not the default answer for melee impact. Skip it for momentum- or physics-driven melee, fast crowd-flow combat where frequent freezes break rhythm, rapid-fire weapons, multi-target sweeps, ranged shooters, and anything held in VR. In online games freeze only the visuals unless both sides agree on the pause, or simulations drift apart. Before adding a freeze, check anticipation and follow-through, target recoil or stagger, knockback, hit flash, and impact audio.",
   "verify": "Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms even when hits overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.",
   "terms": [
    "hitstop",

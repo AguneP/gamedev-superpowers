@@ -47,9 +47,11 @@ Then ask for what you need: "the jump feels unfair", "bullets pass through walls
 
 A clear request opens the skill for its area. A vague one, or one that pairs a problem with a guessed fix, opens `gamedev-translator` first:
 
-| You say | The agent checks | Lesson |
+| You say | The agent checks | Lessons |
 | --- | --- | --- |
-| "the jump sucks" | Are presses near ledges and landings lost? | Coyote time, input buffering |
+| "the jump sucks" | Is the arc/gravity floaty, acceleration sluggish, or are edge presses dropped? | Jump arcs, acceleration, coyote time, input buffering |
+| "combat feels weak" | Weak wind-up/follow-through, missing target recoil/sound, or a style that fits a contact pause? | Attack phases, physical hit reactions, sound variation, hit stop |
+| "the art feels off" | Check grayscale figure-ground separation, value contrast, and silhouettes before shaders | Value grouping, silhouette readability, color hierarchy |
 | "it lags when the boss spawns" | One freeze, or slow all the time? | Shader compilation hitches, async loading |
 | "it's slow, convert it to ECS" | Does the project need ECS, or is one loop expensive? | ECS, profiling |
 

@@ -12,11 +12,11 @@ A camera jolt that grows with the hit. Background for people (explanation and in
 
 ## Use it when
 
-Use it for explosions, heavy landings, big enemies walking and damage to the player. Reduce it with distance to the source. Skip it for ordinary shots and footsteps, because constant shake hides the moments that matter. Do not shake the camera in VR; shake the object or the controller.
+Use it sparingly for explosions, heavy landings, huge enemies and heavy damage—scaled down with distance. Screen shake is only one feedback layer and should never substitute for weak animation, recoil or audio. Skip it for ordinary shots and footsteps, in precision/tactical games where camera jitter hurts aiming or reading, and in VR; always include an accessibility toggle down to zero.
 
 ## Do not use it when
 
-Don't shake the camera in VR; shake the object or use haptics instead. Don't shake for ordinary shots or footsteps, since constant shake hides the moments that matter, and don't ship it without a setting that goes to zero. If the shake makes shots miss, the game is aiming with the shaken camera; separate the aim camera from the view first.
+Don't shake the camera in VR; shake the object or use haptics instead. Don't use screen shake as a crutch for weak animation, target recoil or impact audio, and skip it for ordinary shots, footsteps, or precision-aim scenes where camera jitter breaks readability. Never ship it without a setting that scales down to zero.
 
 ## Build
 
