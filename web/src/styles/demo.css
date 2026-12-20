@@ -475,6 +475,8 @@ body.noscroll {
 }
 
 .demo input[type='range'] {
+  --fill: attr(data-fill type(<percentage>), 0%);
+
   min-width: 0;
   height: var(--size-control-small);
   background: none;

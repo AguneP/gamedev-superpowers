@@ -84,8 +84,8 @@
     const speed = host.querySelector('.demo-more select');
     const pause = host.querySelector('[data-a="pause"]');
     const paramsEl = host.querySelector('.demo-params');
-    // Chromium has no styleable filled track, so the stylesheet paints the fill from --fill.
-    const fill = (el) => el.style.setProperty('--fill', (((el.valueAsNumber - +el.min) / ((+el.max - +el.min) || 1)) * 100).toFixed(1) + '%');
+    // Chromium has no styleable filled track, so the stylesheet reads the fill from data-fill.
+    const fill = (el) => { el.dataset.fill = (((el.valueAsNumber - +el.min) / ((+el.max - +el.min) || 1)) * 100).toFixed(1) + '%'; };
     function renderParams() {
       host.querySelector('.demo-hint').textContent = def.help?.(P) || def.hint || '';
       paramsEl.innerHTML = def.params.filter(p=>!def.visible || def.visible(p,P)).map((p) => {

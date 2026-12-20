@@ -191,7 +191,7 @@ const schema = {
           </p>
           <button type="button" class="stepper-mode" data-flow-toggle aria-pressed="false">One page</button>
         </div>
-        <ol class="stepper-dots" style={`--steps: ${slides.length}`}>
+        <ol class="stepper-dots">
           {slides.map((slide, index) => (
             <li>
               <a href={'#' + slide.id} data-step-dot={slide.id} title={slide.title}>
@@ -996,7 +996,8 @@ const schema = {
 
   .stepper-dots {
     display: grid;
-    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     gap: var(--space-1);
   }
 
