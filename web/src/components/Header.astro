@@ -1,37 +1,44 @@
 ---
-import { repositoryUrl, url } from '../lib/site';
-import Button from './Button.astro';
 import Logo from './Logo.astro';
+import { repositoryUrl, url } from '../lib/site';
 
 const links = [
-  { label: 'Learn', href: url('learn/'), match: [url('learn/'), url('lessons/')] },
-  { label: 'People', href: url('people/'), match: [url('people/')] },
+  { label: 'Lessons', href: url('learn/'), match: [url('learn/'), url('lessons/')] },
+  { label: 'Build', href: url('build/') },
+  { label: 'Case Studies', href: url('case-studies/') },
+  { label: 'People', href: url('people/') },
   { label: 'Sources', href: url('sources/'), match: [url('sources/'), url('books/')] },
-  { label: 'Case studies', href: url('case-studies/'), match: [url('case-studies/')] },
-  { label: 'Symptoms', href: url('symptoms/'), match: [url('symptoms/')] },
-  { label: 'Demos', href: url('demos/'), match: [url('demos/')] },
-  { label: 'Build it', href: url('build/'), match: [url('build/')] },
+  { label: 'Daily', href: url('daily/') },
 ];
-
+const more = [
+  { label: 'Demos', href: url('demos/') },
+  { label: 'Symptoms', href: url('symptoms/') },
+  { label: 'Plugin', href: url('#install') },
+  { label: 'GitHub', href: repositoryUrl },
+];
 const pathname = Astro.url.pathname;
 const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.startsWith(m)));
 ---
 
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="retro">
   <div class="container bar">
-    <a class="brand" href={url()}><Logo />GameDev Superpowers</a>
+    <a class="brand" href={url()}><Logo animated /><span class="visually-hidden">GameDev Superpowers</span></a>
     <nav class="desktop-nav" aria-label="Main">
       {links.map(({ label, href, match }) => (
-        <a href={href} aria-current={isCurrent(match) ? 'page' : undefined}>{label}</a>
+        <a href={href} aria-current={isCurrent(match ?? [href]) ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
     <div class="actions">
+      <a class="github" href={repositoryUrl}>GitHub <span aria-hidden="true">↗</span></a>
       <button type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"></path></svg>
       </button>
-      <a class="github" href={repositoryUrl}>GitHub</a>
-      <span class="install-cta"><Button href={url('#install')} size="small" variant="secondary">Plugin</Button></span>
+      <a class="search" href={url('learn/?view=all#dir-filter')} aria-label="Search lessons">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </a>
       <button
         type="button"
         class="menu-toggle"
@@ -48,10 +55,9 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
     <div class="container mobile-links">
       {links.map(({ label, href, match }) => (
-        <a href={href} aria-current={isCurrent(match) ? 'page' : undefined}>{label}</a>
+        <a href={href} aria-current={isCurrent(match ?? [href]) ? 'page' : undefined}>{label}</a>
       ))}
-      <a class="mobile-only" href={url('#install')}>Install</a>
-      <a class="mobile-only" href={repositoryUrl}>GitHub</a>
+      {more.map(({label,href}) => <a href={href}>{label}</a>)}
     </div>
   </nav>
 </header>
@@ -64,34 +70,28 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   const themeToggle = header.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   const isMenuOpen = () => Boolean(mobileNav && !mobileNav.hidden);
-  const syncHeader = () =>
-    header.toggleAttribute('data-over-hero', !isMenuOpen() && scrollY < header.offsetHeight && Boolean(document.querySelector('[data-hero]')));
-
   const setMenuOpen = (open: boolean, restoreFocus = false) => {
     if (!menuToggle || !mobileNav) return;
     mobileNav.hidden = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    syncHeader();
     if (!open && restoreFocus) menuToggle.focus();
   };
 
   const syncThemeLabel = () => {
     if (!themeToggle) return;
     const { theme } = root.dataset;
-    const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const isDark = theme !== 'light';
     const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
     themeToggle.setAttribute('aria-label', label);
     themeToggle.title = label;
   };
 
-  syncHeader();
   syncThemeLabel();
-  addEventListener('scroll', syncHeader, { passive: true });
 
   themeToggle?.addEventListener('click', () => {
     const { theme } = root.dataset;
-    const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const isDark = theme !== 'light';
     root.dataset.theme = isDark ? 'light' : 'dark';
     try {
       localStorage.setItem('gfg.theme', root.dataset.theme);
@@ -99,6 +99,18 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
       // Storage blocked: the theme still applies for this page view.
     }
     syncThemeLabel();
+  });
+
+  // Search from anywhere: Ctrl/Cmd+K always, and "/" on pages without a search field of their own.
+  document.addEventListener('keydown', (event) => {
+    const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '') || (document.activeElement as HTMLElement | null)?.isContentEditable;
+    const palette = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
+    const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !typing && !document.querySelector('input[type="search"]');
+    if (!palette && !slash) return;
+    event.preventDefault();
+    const field = document.querySelector<HTMLInputElement>('[data-dir-search]');
+    if (field) field.focus();
+    else location.assign(header.querySelector<HTMLAnchorElement>('.search')!.href);
   });
 
   menuToggle?.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
@@ -111,26 +123,89 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isMenuOpen()) setMenuOpen(false, true);
   });
-  matchMedia('(min-width: 60.01rem)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 68.01rem)').addEventListener('change', (event) => {
     if (event.matches && isMenuOpen()) setMenuOpen(false);
   });
 </script>
 
 <style>
+  .retro {
+    position: relative;
+    font-family: var(--font-serif);
+    text-shadow: var(--bloom);
+  }
+  .retro .bar {
+    width: min(94%, var(--studio-width));
+    height: var(--mast);
+  }
+  .retro .brand {
+    color: var(--color-text);
+  }
+  .brand :global(.logo) { height: var(--size-logo); }
+  @media (width < 40rem) { .brand :global(.logo) { height: var(--size-logo-small); } }
+  .retro .desktop-nav { margin-left: auto; gap: min(2.15vw, var(--space-6)); }
+  .retro .desktop-nav a, .github, .search {
+    font: var(--weight-medium) var(--mast-link) var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+    text-decoration: none;
+    color: var(--color-text-muted);
+  }
+  .retro .desktop-nav a[aria-current] {
+    color: var(--cream);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: var(--size-indicator);
+    text-underline-offset: .6em;
+  }
+  .github { white-space: nowrap; padding: var(--space-2); }
+  .github span { opacity: .6; }
+  @media (width <= 68rem) { .github { display: none; } }
+  @media (68rem < width < 76rem) { .retro .desktop-nav { gap: var(--space-3); } }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    border: var(--size-hairline) solid var(--glass-edge);
+    padding: 0 var(--space-4);
+    box-shadow: var(--glass-depth);
+  }
+  .search kbd {
+    margin-left: var(--space-2);
+    padding: 0 var(--space-1);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-mark);
+    font: var(--text-tiny) var(--font-code);
+    color: var(--color-text-muted);
+  }
+  .retro [data-theme-toggle] {
+    width: var(--size-control);
+    height: var(--size-control);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+  }
+  .retro [data-theme-toggle]:hover { border-color: var(--color-accent-line); background: var(--glass); }
+  .search svg { width: var(--mast-link); height: var(--mast-link); }
+  .retro a:hover { color: var(--cream); }
+  .retro .search:hover { border-color: var(--color-accent-line); }
+  @media (width < 40rem) {
+    .search :is(span, kbd) { display: none; }
+    .retro .actions { gap: var(--space-1); }
+    .retro .bar { gap: 0; }
+    .search { padding: var(--space-2); }
+  }
   header {
-    position: sticky;
-    top: 0;
     z-index: var(--layer-header);
-    background: var(--color-bg);
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    backdrop-filter: var(--glass-blur);
     border-bottom: var(--size-hairline) solid var(--color-line);
     color: var(--color-text);
-    transition: background-color var(--duration-slow), border-color var(--duration-slow);
   }
 
-  header[data-over-hero] {
-    border-color: transparent;
-    background: transparent;
-  }
 
   .bar {
     display: flex;
@@ -161,8 +236,7 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
     margin-left: auto;
   }
 
-  .desktop-nav a,
-  .github {
+  .desktop-nav a {
     color: var(--color-text-muted);
     text-decoration: none;
     white-space: nowrap;
@@ -170,16 +244,8 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   }
 
   .desktop-nav a:hover,
-  .desktop-nav a[aria-current='page'],
-  .github:hover {
-    color: var(--color-text);
-  }
-
   .desktop-nav a[aria-current='page'] {
-    font-weight: var(--weight-medium);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: var(--size-indicator);
+    color: var(--color-text);
   }
 
   button {
@@ -250,6 +316,7 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   }
 
   .mobile-links a {
+    font: var(--weight-medium) var(--text-body) var(--font-sans);
     display: flex;
     align-items: center;
     min-height: var(--size-control-small);
@@ -270,12 +337,11 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
     font-weight: var(--weight-medium);
   }
 
-  .mobile-only {
-    display: none;
-  }
 
   .skip {
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: var(--layer-skip-link);
     padding: var(--space-2) var(--space-4);
     background: var(--color-action);
@@ -283,6 +349,7 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
     transform: translateY(-110%);
   }
 
+  .skip:not(:focus) { clip-path: inset(100%); }
   .skip:focus {
     transform: none;
   }
@@ -305,14 +372,4 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
     }
   }
 
-  @media (max-width: 30rem) {
-    .github,
-    .install-cta {
-      display: none;
-    }
-
-    .mobile-only {
-      display: flex;
-    }
-  }
 </style>

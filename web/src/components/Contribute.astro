@@ -16,7 +16,7 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
     </p>
     <div class="actions">
       <div class="anchor">
-        <button type="button" class="primary" data-join={prompt} aria-expanded="false" aria-controls="join-card">
+        <button type="button" class="btn btn-primary" data-join={prompt} aria-expanded="false" aria-controls="join-card">
           Help with your agent
         </button>
         <div class="card" id="join-card" role="status" hidden>
@@ -141,6 +141,12 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
     text-align: center;
   }
 
+  h2 {
+    font: var(--weight-strong) var(--section-title) / var(--leading-heading) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
   .lead {
     max-width: var(--size-prose);
     color: var(--color-text);
@@ -156,25 +162,6 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
     margin-top: var(--space-2);
   }
 
-  .primary {
-    min-height: var(--size-control);
-    padding-inline: var(--space-4);
-    border: 0;
-    border-radius: var(--radius-control);
-    background: var(--color-action);
-    color: var(--color-on-action);
-    font-weight: var(--weight-medium);
-    white-space: nowrap;
-    transition: background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
-  }
-
-  .primary:hover {
-    background: var(--color-action-hover);
-  }
-
-  .primary:active {
-    transform: scale(0.97);
-  }
 
   .card {
     position: absolute;
@@ -191,7 +178,7 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
     box-shadow: var(--shadow-panel);
     text-align: left;
     translate: -50% 0;
-    animation: rise var(--duration-slow) var(--ease-out);
+    animation: join-card-rise var(--duration-slow) var(--ease-out);
   }
 
   .card[hidden] {
@@ -269,7 +256,7 @@ const prompt = `Help build GameDev Superpowers: read ${Astro.site ? new URL('joi
     background: var(--color-surface-raised);
   }
 
-  @keyframes rise {
+  @keyframes join-card-rise {
     from {
       opacity: 0;
       translate: -50% var(--space-2);

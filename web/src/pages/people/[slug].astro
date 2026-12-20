@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { caseSlug, chapterOf, lessonWords, readingMinutes } from '../../lib/handbook';
+import { caseSlug, chapterOf, lessonMinutes } from '../../lib/handbook';
 import { getPerson, peopleProfiles } from '../../lib/people';
 import { bookMetaParts, formatKind, sourceMetaParts } from '../../lib/resources';
 import { renderInline } from '../../lib/markdown';
@@ -25,6 +25,7 @@ const person = getPerson(Astro.params.slug!);
     </nav>
 
     <header class="profile-head">
+      <span class="monogram" aria-hidden="true">{person.name.split(/\s+/).map((word) => word[0]).filter(Boolean).slice(0, 2).join('')}</span>
       <p class="kicker">{person.disciplineLabel}</p>
       <h1 class="page-title">{person.name}</h1>
       <p class="role">{person.role} · Known for <strong>{person.knownFor}</strong></p>
@@ -104,14 +105,14 @@ const person = getPerson(Astro.params.slug!);
               <li class="work-card">
                 <div class="work-meta">
                   {source.kind && <span class="badge">{formatKind(source.kind)}</span>}
-                  <span>{sourceMetaParts(source).join(' · ')}</span>
+                  <span>{sourceMetaParts(source).filter((part) => part !== person.name && part.toLowerCase() !== String(source.kind ?? '').toLowerCase() && part !== formatKind(source.kind ?? '')).join(' · ')}</span>
                 </div>
                 <h3>
                   <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
                 </h3>
                 {source.why && (
                   <p class="work-desc">
-                    {source.why}
+                    <span set:html={renderInline(source.why)} />
                     {source.where && <span class="where"> See {source.where}.</span>}
                   </p>
                 )}
@@ -139,7 +140,7 @@ const person = getPerson(Astro.params.slug!);
         {
           person.lessons.map((lesson) => {
             const chapter = chapterOf(lesson);
-            const mins = readingMinutes(lessonWords(lesson));
+            const mins = lessonMinutes(lesson);
             return (
               <li class="lesson-card">
                 <a href={lessonPageUrl(lesson.slug)}>
@@ -288,10 +289,10 @@ const person = getPerson(Astro.params.slug!);
 
   .badge {
     padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-full);
-    background: var(--stage-soft, var(--color-surface-raised));
-    color: var(--stage, var(--color-accent));
+    background: none;
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
     text-transform: uppercase;
@@ -306,11 +307,11 @@ const person = getPerson(Astro.params.slug!);
 
   .work-card h3 a {
     color: var(--color-text);
-    text-decoration-color: var(--color-control-line);
+    text-decoration: none;
   }
 
-  .work-card h3 a:hover {
-    text-decoration-color: currentColor;
+  .work-card h3 a:is(:hover, :focus-visible) {
+    color: var(--signal);
   }
 
   .work-desc {
@@ -330,7 +331,39 @@ const person = getPerson(Astro.params.slug!);
 
   .work-links a {
     color: var(--color-text);
-    text-decoration-color: var(--color-control-line);
+    text-decoration: none;
+  }
+
+  .work-links a:hover {
+    color: var(--signal);
+  }
+
+  .work-desc :global(code) {
+    padding: var(--space-code-inline);
+    border-radius: var(--radius-mark);
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+    font-family: var(--font-code);
+    font-size: var(--text-code);
+  }
+
+  /* The header already ends in a rule; the first block does not need a second one. */
+  .profile-head + .block {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: var(--size-monogram);
+    aspect-ratio: 1;
+    margin-bottom: var(--space-2);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    color: var(--cream);
+    font: italic var(--weight-strong) var(--text-feature) var(--font-serif);
   }
 
   .lesson-grid {

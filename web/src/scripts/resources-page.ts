@@ -8,11 +8,16 @@ import type {
 } from '../lib/resources';
 import { esc } from './html';
 
+// Escape, then show `code` spans the way the server-rendered list does.
+const inlineCode = (text: string) => esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+
 const PAGE_SIZE = 24;
+// Same labels as formatKind in lib/resources.ts, so the list reads the same before and after a filter.
 const KIND_LABEL: Record<string, string> = {
-  'book-chapter': 'chapter',
-  'course-notes': 'course notes',
+  'book-chapter': 'Chapter',
+  'course-notes': 'Course notes',
 };
+const kindLabel = (kind?: string) => (kind ? KIND_LABEL[kind] || kind.charAt(0).toUpperCase() + kind.slice(1).replace(/-/g, ' ') : '');
 
 function hydrateRows(payload: ResourcesPayload<CompactSourceRow | CompactBookRow>, isBooks: boolean): (SourceRow | BookRow)[] {
   const { lessons } = payload;
@@ -97,18 +102,18 @@ function renderSourceArticle(
   matches: (text: string) => boolean,
 ): string {
   const picked = pickCitation(row, chapter, recommended, matches);
-  const meta = [KIND_LABEL[row.kind ?? ''] || row.kind, row.by, row.year, row.venue, row.check === 'doi' && 'DOI verified']
+  const meta = [kindLabel(row.kind), row.by, row.year, row.venue, row.check === 'doi' && 'DOI verified']
     .filter(Boolean)
     .map(esc)
     .join(' · ');
   const isSaved = saved.has(row.key);
-  return `<article><a class="ref-title" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a><p class="meta">${meta}</p><p>${esc(picked.why ?? '')}${picked.where ? ` <span class="meta">See ${esc(picked.where)}.</span>` : ''}</p>${lessonLinksHtml(row.lessons, lessonBase)}<button type="button" class="quiet" data-save="${esc(row.key)}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button></article>`;
+  return `<article><a class="ref-title" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a><p class="meta">${meta}</p><p>${inlineCode(picked.why ?? '')}${picked.where ? ` <span class="meta">See ${esc(picked.where)}.</span>` : ''}</p>${lessonLinksHtml(row.lessons, lessonBase)}<button type="button" class="quiet" data-save="${esc(row.key)}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button></article>`;
 }
 
 function renderBookArticle(row: BookRow, saved: Set<string>, lessonBase: string): string {
   const meta = [row.by, row.year, row.publisher, row.free && 'Free online'].filter(Boolean).map(esc).join(' · ');
   const isSaved = saved.has(row.key);
-  return `<article><h2><a target="_blank" rel="noopener noreferrer" href="${esc(row.url)}">${esc(row.title)}</a></h2><p class="meta">${meta}</p><p>${esc(row.blurb ?? '')}</p>${lessonLinksHtml(row.lessons, lessonBase)}<button type="button" class="quiet" data-save="${esc(row.key)}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button></article>`;
+  return `<article><h2><a target="_blank" rel="noopener noreferrer" href="${esc(row.url)}">${esc(row.title)}</a></h2><p class="meta">${meta}</p><p>${inlineCode(row.blurb ?? '')}</p>${lessonLinksHtml(row.lessons, lessonBase)}<button type="button" class="quiet" data-save="${esc(row.key)}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button></article>`;
 }
 
 export function mountResourcesPage(root: HTMLElement) {
@@ -171,6 +176,9 @@ export function mountResourcesPage(root: HTMLElement) {
     results.insertAdjacentHTML('beforeend', html);
     shown += batch.length;
     more.hidden = shown >= filtered.length;
+    const remaining = filtered.length - shown;
+    more.textContent = `Show ${Math.min(PAGE_SIZE, remaining).toLocaleString('en')} more`;
+    status.textContent = `Showing ${shown.toLocaleString('en')} of ${filtered.length.toLocaleString('en')}`;
   }
 
   async function applyFilters() {
@@ -233,9 +241,13 @@ export function mountResourcesPage(root: HTMLElement) {
 
     shown = 0;
     results.replaceChildren();
-    status.textContent = `${filtered.length} of ${rows.length}`;
+    status.textContent = `Showing 0 of ${rows.length.toLocaleString('en')}`;
     if (!filtered.length) {
-      results.innerHTML = '<p>No matches. Try a shorter search or reset the filters.</p>';
+      // Saved with nothing saved is a different situation from a search with no hits.
+      results.innerHTML =
+        savedCheckbox.checked && saved.size === 0
+          ? '<div class="empty-state"><strong>Nothing saved yet</strong><p>Press Save on any source to keep it here. Saves stay in this browser.</p></div>'
+          : '<div class="empty-state"><strong>No sources match</strong><p>Try a shorter search, or clear the format and chapter filters.</p></div>';
       more.hidden = true;
       return;
     }

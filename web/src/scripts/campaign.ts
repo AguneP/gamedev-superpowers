@@ -1,7 +1,7 @@
 // Unified Learn Hub controller (/learn/):
 // Progressive disclosure:
 //   1. "areas"     — clean 6-area world selection (zero wall of lessons)
-//   2. "trail"     — focused area view with winding curved game map + sticky demo briefing
+//   2. "trail"     — chapter outline with a live lesson preview
 //   3. "directory" — fast searchable index of all lessons
 import { esc } from './html';
 import { mountLessonDemo } from './lesson-demo';
@@ -86,7 +86,6 @@ const CUSTOM_PATH_KEY = 'gfg.customPath';
 
 const CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
 const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z"/></svg>';
-const WAVE_SLOTS = ['0', '1', '2', '1'];
 const LEVEL_LABELS: Record<string, string> = { intro: 'Intro', core: 'Core', deep: 'Deep' };
 
 function pxIcon(path: string) {
@@ -173,7 +172,6 @@ export async function mountCampaign(root: HTMLElement) {
   const boardTitle = root.querySelector<HTMLElement>('[data-board-title]')!;
   const boardDesc = root.querySelector<HTMLElement>('[data-board-desc]')!;
   const boardStat = root.querySelector<HTMLElement>('[data-board-stat]')!;
-  const trailWireSvg = root.querySelector<SVGSVGElement>('[data-trail-wire]')!;
   const questList = root.querySelector<HTMLElement>('[data-quest-list]')!;
   const emptyReview = root.querySelector<HTMLElement>('[data-empty-review]')!;
   const emptyBackBtn = root.querySelector<HTMLButtonElement>('[data-empty-back]')!;
@@ -341,9 +339,14 @@ export async function mountCampaign(root: HTMLElement) {
     hudDaily.textContent = `${todayDone}/${snap.streak.goal}`;
     hudDailyPill.dataset.complete = String(todayDone >= snap.streak.goal);
     hudStreak.textContent = snap.streak.days === 1 ? '1d' : `${snap.streak.days}d`;
-    hudReview.textContent = snap.review.size ? `${snap.review.size} review` : '0 review';
+    hudReview.textContent = `Review ${snap.review.size}`;
     hudReviewBtn.dataset.hasReview = String(snap.review.size > 0);
-    hudReset.hidden = snap.done.size === 0 && snap.review.size === 0 && snap.xp === 0;
+    // Nothing to review means nothing to open; hide it instead of offering an empty queue.
+    hudReviewBtn.hidden = snap.review.size === 0;
+    const fresh = snap.done.size === 0 && snap.review.size === 0 && snap.xp === 0;
+    hudReset.hidden = fresh;
+    // A first visit shows no row of zero counters; the stats appear once there is progress to show.
+    hudRank.closest<HTMLElement>('.hud-strip')!.hidden = fresh;
 
     modeBtns.forEach((btn) => {
       const m = btn.dataset.hubMode!;
@@ -366,6 +369,9 @@ export async function mountCampaign(root: HTMLElement) {
     } else if (snap.done.size > 0) {
       resumeTarget = data.lessonOrder.find((s) => !snap.passed.has(s));
       label = 'Up next on your path';
+    } else {
+      resumeTarget = data.lessonOrder[0];
+      label = 'New here? Start with the first lesson';
     }
 
     if (resumeTarget) {
@@ -376,6 +382,7 @@ export async function mountCampaign(root: HTMLElement) {
       resumeName.textContent = les.name;
       resumeMeta.textContent = `${ch.stageName} · ${ch.title} · ${les.minutes} min`;
       resumeLink.href = `${data.lessonBaseUrl}${les.slug}/`;
+      resumeLink.querySelector('[data-resume-action]')!.textContent = snap.done.size === 0 && !lastSlug ? 'Start lesson' : 'Continue lesson';
     } else {
       resumeStrip.hidden = true;
     }
@@ -400,31 +407,6 @@ export async function mountCampaign(root: HTMLElement) {
         meter.value = done;
       }
     });
-  }
-
-  function drawCurvedWire() {
-    const rows = [...questList.querySelectorAll<HTMLElement>('.q-row')];
-    if (rows.length < 2) {
-      trailWireSvg.innerHTML = '';
-      return;
-    }
-    const stageRect = questList.parentElement!.getBoundingClientRect();
-    if (!stageRect.width || !stageRect.height) return;
-
-    trailWireSvg.setAttribute('viewBox', `0 0 ${Math.round(stageRect.width)} ${Math.round(stageRect.height)}`);
-    const segments: string[] = [];
-    for (let i = 0; i < rows.length - 1; i++) {
-      const pinA = rows[i].querySelector<HTMLElement>('.q-pin')!.getBoundingClientRect();
-      const pinB = rows[i + 1].querySelector<HTMLElement>('.q-pin')!.getBoundingClientRect();
-      const x1 = Math.round(pinA.left - stageRect.left + pinA.width / 2);
-      const y1 = Math.round(pinA.top - stageRect.top + pinA.height / 2);
-      const x2 = Math.round(pinB.left - stageRect.left + pinB.width / 2);
-      const y2 = Math.round(pinB.top - stageRect.top + pinB.height / 2);
-      const my = Math.round((y1 + y2) / 2);
-      const cleared = rows[i].dataset.status === 'mastered';
-      segments.push(`<path class="wire-seg" data-cleared="${String(cleared)}" d="M${x1} ${y1} C${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" />`);
-    }
-    trailWireSvg.innerHTML = segments.join('');
   }
 
   function renderTrailView() {
@@ -467,7 +449,7 @@ export async function mountCampaign(root: HTMLElement) {
     }
 
     const masteredCount = listSlugs.filter((s) => snap.passed.has(s)).length;
-    boardKicker.textContent = reviewing ? 'Spaced review' : `Area 0${ch.stageIndex + 1} · ${stage.name}`;
+    boardKicker.textContent = reviewing ? 'Spaced review' : `Chapter ${String(data.chapterOrder.indexOf(ch.id)+1).padStart(2, "0")}`;
     boardTitle.textContent = reviewing ? 'Review missed scenarios' : ch.title;
     boardDesc.textContent = reviewing
       ? 'Open any missed lesson to review or answer its check question to clear it from your queue.'
@@ -476,7 +458,6 @@ export async function mountCampaign(root: HTMLElement) {
 
     if (listSlugs.length === 0) {
       questList.innerHTML = '';
-      trailWireSvg.innerHTML = '';
       emptyReview.hidden = false;
       bossHost.innerHTML = '';
       boardFoot.innerHTML = '';
@@ -514,8 +495,7 @@ export async function mountCampaign(root: HTMLElement) {
               : status === 'next'
                 ? 'Up next'
                 : `+${XP_MASTERED} XP`;
-        const wave = WAVE_SLOTS[idx % WAVE_SLOTS.length];
-        return `<li class="q-row" data-status="${status}" data-wave="${wave}">
+        return `<li class="q-row" data-status="${status}">
           <button type="button" class="q-node" data-pick-lesson="${esc(slug)}" aria-pressed="${String(slug === selectedSlug)}">
             <span class="q-pin" aria-hidden="true">${pin}</span>
             <span class="q-info">
@@ -540,6 +520,9 @@ export async function mountCampaign(root: HTMLElement) {
           b.setAttribute('aria-pressed', String(b.dataset.pickLesson === selectedSlug));
         });
         renderBriefing();
+        if (matchMedia('(width <= 56rem)').matches) {
+          briefingTitle.closest('aside')?.scrollIntoView({block: 'nearest'});
+        }
       });
     });
 
@@ -547,7 +530,7 @@ export async function mountCampaign(root: HTMLElement) {
       const cap = ch.capstone;
       bossHost.innerHTML = `<a class="boss-node" href="${esc(cap.url)}">
         <div class="boss-copy">
-          <span class="boss-kicker">Chapter boss project · Build it from scratch</span>
+          <span class="boss-kicker">Chapter project</span>
           <strong>${esc(cap.name)}</strong>
           <span>${esc(cap.level)} · ${esc(cap.time)} · ${cap.steps} guided steps</span>
         </div>
@@ -560,13 +543,12 @@ export async function mountCampaign(root: HTMLElement) {
     const idx = data.chapterOrder.indexOf(ch.id);
     const nextChId = !reviewing && idx >= 0 ? data.chapterOrder[idx + 1] : undefined;
     boardFoot.innerHTML = nextChId
-      ? `<span class="muted">Next chapter: <strong>${esc(data.chapters[nextChId].title)}</strong></span><button type="button" class="cta-secondary" data-go-next-ch="${esc(nextChId)}">Open ${esc(data.chapters[nextChId].title)} →</button>`
+      ? `<button type="button" class="cta-secondary" data-go-next-ch="${esc(nextChId)}">Next chapter · ${esc(data.chapters[nextChId].title)} →</button>`
       : `<span class="muted">Final chapter of the curriculum</span>`;
     boardFoot.querySelector<HTMLButtonElement>('[data-go-next-ch]')?.addEventListener('click', (ev) => {
       openChapter((ev.currentTarget as HTMLButtonElement).dataset.goNextCh!);
     });
 
-    requestAnimationFrame(drawCurvedWire);
     renderBriefing();
   }
 
@@ -757,37 +739,42 @@ export async function mountCampaign(root: HTMLElement) {
       .join('');
   }
 
+  let selectedPath = data.paths?.[0]?.id;
+
   function renderPathsView() {
     const snap = snapshot();
-    const readyPaths = data.paths ?? [];
-
-    readyPathsHost.innerHTML = readyPaths
-      .map((path) => {
-        const total = path.lessons.length;
-        const done = path.lessons.filter((slug) => snap.passed.has(slug)).length;
-        const totalMins = path.lessons.reduce((sum, slug) => sum + (data.lessons[slug]?.minutes ?? 0), 0);
-        const nextSlug = path.lessons.find((slug) => !snap.passed.has(slug)) ?? path.lessons[0];
-        const preview = path.lessons
-          .slice(0, 4)
-          .map((slug) => `<a href="${data.lessonBaseUrl}${esc(slug)}/">${esc(data.lessons[slug]?.name ?? slug)}</a>`)
-          .join(' → ');
-        return `<article class="ready-path-card" data-ready-path="${esc(path.id)}" data-stage="${esc(path.tone)}">
-          <div class="ready-path-top">
-            <span class="ready-path-audience">${esc(path.audience)}</span>
-            <span class="ready-path-stats">${done}/${total} done · ~${totalMins} min</span>
-          </div>
-          <h3>${esc(path.name)}</h3>
-          <p class="ready-path-desc">${esc(path.description)}</p>
-          <progress class="meter ready-path-meter" max="${total || 1}" value="${done}">${done} of ${total}</progress>
-          <p class="ready-path-preview">${preview}${total > 4 ? ` <span class="ready-path-more">+${total - 4} more</span>` : ''}</p>
-          <div class="ready-path-actions">
-            <a class="cta-primary" href="${data.lessonBaseUrl}${esc(nextSlug)}/">${done > 0 && done < total ? 'Continue path →' : 'Start path →'}</a>
-            <button type="button" class="builder-btn" data-customize-path="${esc(path.id)}">Customize</button>
-          </div>
-        </article>`;
-      })
-      .join('');
-
+    const paths = data.paths ?? [];
+    const menu = paths.map((path, i) => {
+      const minutes = path.lessons.reduce((sum, slug) => sum + data.lessons[slug].minutes, 0);
+      return `<button type="button" data-ready-path="${esc(path.id)}" aria-pressed="${selectedPath === path.id}" aria-controls="path-${esc(path.id)}">
+        <small>0${i + 1}</small>
+        <span>${esc(path.name)}<small>${path.lessons.length} lessons · ${minutes} min</small></span>
+        <span aria-hidden="true">›</span>
+      </button>`;
+    });
+    const outlines = paths.map(path => {
+      const done = path.lessons.filter(slug => snap.passed.has(slug)).length;
+      const next = path.lessons.find(slug => !snap.passed.has(slug));
+      const rows = path.lessons.map((slug, i) => {
+        const lesson = data.lessons[slug];
+        return `<li><a href="${data.lessonBaseUrl}${esc(slug)}/" ${next === slug ? 'aria-current="step"' : ''}>
+          <small>${snap.passed.has(slug) ? '✓' : String(i+1).padStart(2,'0')}</small>
+          ${esc(lesson.name)}<small>${lesson.minutes}m</small>
+        </a></li>`;
+      });
+      return `<article class="ready-path-card" id="path-${esc(path.id)}" ${selectedPath === path.id ? '' : 'hidden'}>
+        <p class="kicker">${esc(path.audience)}</p>
+        <h2>${esc(path.name)}</h2>
+        <p class="ready-path-desc">${esc(path.description)}</p>
+        <div class="ready-path-actions">
+          <a class="cta-primary" href="${data.lessonBaseUrl}${esc(next ?? path.lessons[0])}/">${!next ? 'Revisit' : done ? 'Continue' : 'Start'} path →</a>
+          <button type="button" class="builder-btn" data-customize-path="${esc(path.id)}">Customize</button>
+          <small>${done} / ${path.lessons.length} mastered</small>
+        </div>
+        <ol class="syllabus">${rows.join('')}</ol>
+      </article>`;
+    });
+    readyPathsHost.innerHTML = `<div class="path-menu">${menu.join('')}</div>${outlines.join('')}`;
     renderBuilderPlan();
     renderBuilderSearch();
   }
@@ -815,7 +802,19 @@ export async function mountCampaign(root: HTMLElement) {
   });
 
   // Ready paths & Custom Path Builder events
+  const builder = root.querySelector<HTMLElement>('[data-path-builder]')!;
+  root.querySelector('[data-new-path]')?.addEventListener('click', () => builderNameInput.focus());
   readyPathsHost.addEventListener('click', (event) => {
+    const pick = (event.target as Element).closest<HTMLButtonElement>('[data-ready-path]');
+    if (pick) {
+      selectedPath = pick.dataset.readyPath;
+      readyPathsHost.querySelectorAll('[data-ready-path]').forEach(b => b.setAttribute('aria-pressed', String(b === pick)));
+      readyPathsHost.querySelectorAll<HTMLElement>('.ready-path-card').forEach(card => {
+        card.hidden = card.id !== 'path-' + selectedPath;
+        if (!card.hidden && matchMedia('(width <= 56rem)').matches) card.scrollIntoView({ block: 'start' });
+      });
+      return;
+    }
     const btn = (event.target as Element).closest<HTMLButtonElement>('[data-customize-path]');
     if (!btn) return;
     const found = (data.paths ?? []).find((p) => p.id === btn.dataset.customizePath);
@@ -825,7 +824,7 @@ export async function mountCampaign(root: HTMLElement) {
     renderBuilderPlan();
     renderBuilderSearch();
     builderStatus.textContent = `Loaded "${found.name}" into builder`;
-    root.querySelector<HTMLElement>('[data-path-builder]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    builder.scrollIntoView({block: 'start'});
   });
 
   builderNameInput.addEventListener('input', () => {
@@ -980,10 +979,6 @@ export async function mountCampaign(root: HTMLElement) {
     dirSearch.focus();
   });
 
-  addEventListener('resize', () => {
-    if (currentView === 'trail') drawCurvedWire();
-  });
-
   addEventListener('hashchange', () => {
     if (redirectLegacyStudy()) return;
     currentView = parseInitialRoute();
@@ -1000,4 +995,6 @@ export async function mountCampaign(root: HTMLElement) {
     selectedSlug = pickDefaultLesson(slugs);
   }
   renderAll();
+  // Arriving from the header's Search link: put the cursor in the field.
+  if (location.hash === '#dir-filter') requestAnimationFrame(() => dirSearch.focus());
 }

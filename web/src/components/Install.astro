@@ -1,6 +1,6 @@
 ---
 import { totals } from '../lib/handbook';
-import { repository } from '../lib/site';
+import { repository, url } from '../lib/site';
 import Command from './Command.astro';
 import SkillRack from './SkillRack.astro';
 import Tabs from './Tabs.astro';
@@ -27,16 +27,11 @@ const targets = [
 <section class="container section" id="install">
   <div class="layout">
     <div class="copy">
-      <p class="kicker">Optional plugin</p>
-      <h2>Give your coding agent the same engineering instincts</h2>
+      <p class="kicker">Editor plugin</p>
+      <h2>The handbook <em>in your editor.</em></h2>
       <p class="lead">
-        Install all {totals.chapters} skill packs and the symptom router so Claude Code, Codex, or Cursor checks real trade-offs, engine pitfalls, and verification steps automatically.
+        Give your coding agent {totals.chapters} skill packs. Describe a bug and it can find a technique, apply it in your engine and check the result.
       </p>
-      <ul class="agent-perks">
-        <li>Matches vague bug reports to the exact game-dev technique</li>
-        <li>Includes Unity, Unreal, and Godot notes plus failure traps</li>
-        <li>Keeps implementation specs concise—loaded only when relevant</li>
-      </ul>
       <div class="commands">
         <Tabs id="install" label="Choose your agent" tabs={targets.map(({ name }) => name)} />
         <div class="panels">
@@ -48,6 +43,7 @@ const targets = [
           ))}
         </div>
       </div>
+      <a class="roadmap link-quiet" href={url('roadmap/')}>See the roadmap →</a>
     </div>
     <SkillRack />
   </div>
@@ -58,7 +54,7 @@ const targets = [
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: var(--space-7);
-    align-items: start;
+    align-items: center;
   }
 
   .copy,
@@ -67,39 +63,23 @@ const targets = [
     gap: var(--space-3);
   }
 
-  .agent-perks {
-    display: grid;
-    gap: var(--space-2);
-    padding-top: var(--space-1);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .agent-perks li {
-    position: relative;
-    padding-left: var(--space-4);
-  }
-
-  .agent-perks li::before {
-    content: '';
-    position: absolute;
-    top: var(--space-2);
-    left: 0;
-    width: var(--size-caption-dot);
-    height: var(--size-caption-dot);
-    border-radius: var(--radius-full);
-    background: var(--color-accent);
-  }
+  .roadmap { font-size: var(--text-small); width: fit-content; }
 
   .commands {
     min-width: 0;
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
+    padding: var(--space-4);
+    background: var(--glass);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-panel);
   }
 
   .panel {
     align-content: start;
     padding-top: var(--space-4);
   }
+
+  .panel:not([data-active]) { display: none; }
 
   .panel p {
     color: var(--color-text-muted);

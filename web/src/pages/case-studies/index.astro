@@ -1,4 +1,5 @@
 ---
+import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
 import {
   caseSlug,
@@ -9,7 +10,7 @@ import {
   stageTone,
   stages,
 } from '../../lib/handbook';
-import { casePageUrl } from '../../lib/site';
+import { casePageUrl, url } from '../../lib/site';
 
 const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
 
@@ -67,19 +68,22 @@ const stageFilters = stages
     .join(', ')}, each summarized and linked to the techniques it teaches.`}
 >
   <section class="container page" data-cases-page>
-    <header class="cases-hero">
-      <p class="kicker">Case studies</p>
-      <h1 class="page-title">How shipped games solved it</h1>
-      <p class="lead">
-        {cases.length} developer talks, postmortems, and source code breakdowns from shipped games—each distilled to its engineering takeaway and
-        linked straight to the interactive lessons behind it.
-      </p>
+    <StudioCover art="cases" label="Case studies">
+      <h1>How they <em>shipped it.</em></h1>
+      <p class="lead">Look inside a shipped game. See the problem its team faced, the solution they chose and what it cost.</p>
       <ul class="hero-stats" aria-label="Case studies overview">
         <li><strong>{cases.length}</strong><span>talks &amp; postmortems</span></li>
         <li><strong>{uniqueGames}</strong><span>shipped games</span></li>
         <li><strong>{uniqueTechniques}</strong><span>techniques linked</span></li>
       </ul>
-    </header>
+    </StudioCover>
+
+    <nav class="segments" aria-label="Research sections">
+      <a href={url('sources/')}>Papers and talks</a>
+      <a href={url('books/')}>Books</a>
+      <a href={url('case-studies/')} aria-current="page">Case studies</a>
+      <a href={url('people/')}>People</a>
+    </nav>
 
     <div class="cases-controls" role="region" aria-label="Filter case studies">
       <div class="controls-top">
@@ -99,7 +103,6 @@ const stageFilters = stages
         {
           stageFilters.map((stage) => (
             <button type="button" data-case-stage={String(stage.number)} data-stage={stage.tone} aria-pressed="false">
-              <i class="stage-dot" aria-hidden="true" />
               <span>{stage.name}</span>
               <small>{stage.count}</small>
             </button>
@@ -220,11 +223,6 @@ const stageFilters = stages
     padding-bottom: var(--space-8);
   }
 
-  .cases-hero {
-    display: grid;
-    gap: var(--space-4);
-    max-width: var(--size-measure);
-  }
 
   .hero-stats {
     display: flex;
@@ -520,8 +518,8 @@ const stageFilters = stages
   }
 
   .case-chips li {
-    border-color: var(--stage-line, var(--color-line));
-    background: var(--stage-soft, transparent);
-    color: var(--stage, var(--color-text-muted));
+    border-color: var(--color-line-strong);
+    background: none;
+    color: var(--color-text-muted);
   }
 </style>

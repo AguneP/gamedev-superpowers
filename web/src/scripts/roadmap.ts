@@ -10,6 +10,7 @@ export function mountPlanFilters(root: HTMLElement) {
   const empty = root.querySelector<HTMLElement>('[data-plan-empty]')!;
   const toggleBtn = root.querySelector<HTMLButtonElement>('[data-toggle-tracks]');
 
+  const reset = root.querySelector<HTMLButtonElement>('[data-reset-plan]')!;
   const params = new URLSearchParams(location.search);
   for (const name of ['status', 'chapter', 'kind']) {
     const value = params.get(name);
@@ -51,6 +52,8 @@ export function mountPlanFilters(root: HTMLElement) {
 
     count.textContent = `${visible} of ${items.length} items`;
     empty.hidden = visible > 0;
+    reset.hidden = !isFiltered;
+    if (toggleBtn) toggleBtn.disabled = visible === 0;
     syncToggleLabel();
 
     const query = new URLSearchParams();
@@ -70,6 +73,21 @@ export function mountPlanFilters(root: HTMLElement) {
 
   tracks.forEach((t) => t.addEventListener('toggle', syncToggleLabel));
   form.addEventListener('change', apply);
+  const clearFilters = () => {
+    form.reset();
+    tracks.forEach((track, i) => track.open = i < 3);
+    apply();
+  };
+  reset.addEventListener('click', clearFilters);
+  root.querySelectorAll<HTMLAnchorElement>('.spine-grid a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const track = tracks.find(t => '#' + t.id === link.hash);
+      if (!track) return;
+      if (track.hidden) clearFilters();
+      track.open = true;
+    });
+  });
   form.addEventListener('submit', (event) => event.preventDefault());
   apply();
 }

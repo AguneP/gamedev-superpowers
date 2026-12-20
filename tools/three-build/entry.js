@@ -1,5 +1,5 @@
 // Tree-shaken Three.js bundle: exports only the primitives, materials, math,
-// and renderer pieces actually used by web/public/handbook/demos/*.js.
+// and renderer pieces used by the demos and interactive studio models.
 // Rebuild with: cd tools/three-build && npm run build
 export {
   ACESFilmicToneMapping,
@@ -53,7 +53,7 @@ export {
   Object3D,
   OctahedronGeometry,
   OrthographicCamera,
-  PCFSoftShadowMap,
+  PCFShadowMap,
   PMREMGenerator,
   PerspectiveCamera,
   PlaneGeometry,
@@ -77,4 +77,5 @@ export {
   WireframeGeometry,
 } from 'three';
 
+export { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 export { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';

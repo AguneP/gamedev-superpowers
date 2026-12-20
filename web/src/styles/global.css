@@ -102,6 +102,12 @@ canvas {
   outline-offset: var(--size-focus);
 }
 
+/* Text links get a soft rounded ring instead of a hard box; :where keeps pills on their own radius. */
+:where(a):focus-visible {
+  border-radius: var(--radius-mark);
+  outline-offset: var(--size-focus);
+}
+
 main:focus {
   outline: none;
 }

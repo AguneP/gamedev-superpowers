@@ -1,4 +1,5 @@
 ---
+import StudioCover from '../components/StudioCover.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 import '../styles/daily.css';
@@ -9,22 +10,22 @@ import '../styles/daily.css';
   description="Compare two live scenes, sort a timeline, solve a lesson question, tune a number and find the bug. Five fresh rounds at midnight UTC, 500 points a day, and every past day to replay."
 >
   <section class="container daily" data-daily data-pool={url('daily.json')} data-lesson-url={url('lessons/')} data-learn-url={url('learn/')}>
-    <header class="daily-head">
-      <div class="daily-row">
+    <StudioCover art="daily" label="Daily challenge">
+      <div class="daily-head">
         <h1>GameDev Daily <span data-number></span></h1>
-        <button class="daily-secondary" type="button" data-sound aria-pressed="false">Sound off</button>
+        <div class="daily-row">
+          <p data-intro>Five rounds · New at midnight UTC</p>
+          <button class="daily-secondary" type="button" data-sound aria-pressed="false">Sound off</button>
+          <details class="daily-archive" data-archive hidden>
+            <summary>Past days</summary>
+            <div class="daily-archive-panel">
+              <p class="daily-note">Play any day you missed. Archive runs count toward your stats, not your streak.</p>
+              <ol data-days></ol>
+            </div>
+          </details>
+        </div>
       </div>
-      <div class="daily-row">
-        <p data-intro>Five rounds · New at midnight UTC</p>
-        <details class="daily-archive" data-archive hidden>
-          <summary>Past days</summary>
-          <div class="daily-archive-panel">
-            <p class="daily-note">Play any day you missed. Archive runs count toward your stats, not your streak.</p>
-            <ol data-days></ol>
-          </div>
-        </details>
-      </div>
-    </header>
+    </StudioCover>
     <ol class="daily-track" data-track aria-label="Rounds">
       <li><span class="skeleton skeleton-line"></span></li>
       <li><span class="skeleton skeleton-line"></span></li>

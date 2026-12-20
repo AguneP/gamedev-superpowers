@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import learn from '../assets/studio-learn.png';
+import cases from '../assets/studio-cases.png';
+import people from '../assets/studio-people.png';
+import sources from '../assets/studio-sources.png';
+import daily from '../assets/studio-daily.png';
+import { url } from '../lib/site';
+
+const posters = {learn, cases, people, sources, daily};
+const names = {learn:'controller', cases:'floppy disks', people:'microphone', sources:'manuals', daily:'counter'};
+interface Props { art: keyof typeof posters; eager?: boolean }
+const { art, eager } = Astro.props;
+---
+<div class="studio-object" data-object={art} data-model={url('models/' + art + '.glb')}>
+  <Image src={posters[art]} alt="" loading={eager ? 'eager' : 'lazy'} quality={86} width={480} />
+  <button type="button" hidden aria-label={'Rotate ' + names[art]} title="Drag to turn or tap to spin">
+    <canvas width="640" height="480" aria-hidden="true"></canvas>
+  </button>
+</div>
+
+<script>
+  import { observeModels } from '../scripts/studio-objects.js';
+  observeModels();
+</script>
+
+<style>
+  .studio-object { position: relative; aspect-ratio: 4 / 3; filter: drop-shadow(0 12px 10px var(--shadow)); }
+  img, canvas, button { width: 100%; height: 100%; display: block; }
+  button { position: absolute; inset: 0; padding: 0; border: none; background: none; touch-action: pan-y; cursor: grab; border-radius: var(--radius-panel); }
+  button:active { cursor: grabbing; }
+  .studio-object:has(button:not([hidden])) img { visibility: hidden; }
+</style>

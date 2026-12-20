@@ -12,8 +12,7 @@ import {
   isDeepDive,
   lessonLevel,
   lessonSection,
-  lessonWords,
-  readingMinutes,
+  lessonMinutes,
   stageTheme,
   stageTone,
   stages,
@@ -49,7 +48,7 @@ const techniques = study.concepts.map((slug) => {
     tone: stageTone(chapter?.stage ?? 1),
     level: lessonLevel(lesson),
     deep: isDeepDive(lesson.slug),
-    minutes: readingMinutes(lessonWords(lesson)),
+    minutes: lessonMinutes(lesson),
     scripts: findDemoScripts(lesson.slug),
     whenToUse: whenToUse ? firstSentences(whenToUse, 1) : '',
   };
@@ -83,6 +82,18 @@ const schema = {
   citation: { '@type': 'CreativeWork', name: study.title, author: study.by, url: study.url },
   inLanguage: 'en',
 };
+// Each fact once: a speaker who is also the studio, or a venue that already names the year, is not repeated.
+const bylinePills = [
+  ...new Set(
+    [
+      study.by,
+      study.studio,
+      study.engine ? engineLabels[study.engine] : undefined,
+      study.venue,
+      study.year && !String(study.venue ?? '').includes(String(study.year)) ? String(study.year) : undefined,
+    ].filter(Boolean) as string[],
+  ),
+];
 ---
 
 <Base title={`${study.game}: ${study.title} | GameDev Superpowers`} description={study.takeaway} type="article" schema={schema}>
@@ -99,11 +110,7 @@ const schema = {
         <canvas class="scene" data-world-canvas data-world-theme={primaryTheme} data-world-seed={String(primaryStage + 1)} data-world-hero="center"></canvas>
         <div class="study-banner-scrim"></div>
         <div class="study-banner-meta">
-          <span class="banner-pill">
-            <i class="stage-dot" />
-            <span>Stage {primaryStage} · {primaryStageName}</span>
-          </span>
-          <span class="banner-pill">{[study.venue, study.year].filter(Boolean).join(' · ')}</span>
+          <span class="banner-pill">{primaryStageName}</span>
         </div>
       </div>
 
@@ -111,15 +118,10 @@ const schema = {
         <p class="kicker">How {study.game} did it</p>
         <h1 class="page-title">{study.title}</h1>
         <ul class="byline-pills" aria-label="Source details">
-          {study.by && <li>{study.by}</li>}
-          {study.studio && <li>{study.studio}</li>}
-          {study.engine && engineLabels[study.engine] && <li class="engine-pill">{engineLabels[study.engine]}</li>}
-          {study.venue && <li>{study.venue}</li>}
-          {study.year && <li>{study.year}</li>}
+          {bylinePills.map((pill) => <li>{pill}</li>)}
         </ul>
         <div class="hero-actions">
           <Button href={study.url} target="_blank">Watch or read the original ↗</Button>
-          <Button href={url('case-studies/')} variant="secondary">All case studies</Button>
         </div>
       </div>
     </header>
@@ -202,7 +204,7 @@ const schema = {
                     <span class="tech-time">{minutes} min</span>
                     <div class="tech-links">
                       <a class="tech-go" href={lessonPageUrl(lesson.slug)}>Read lesson →</a>
-                      <a class="tech-study" href={url(`learn/#/study/${lesson.slug}`)}>Practice</a>
+                      <a class="tech-study" href={url(`learn/#/study/${lesson.slug}`)}>Quiz yourself</a>
                     </div>
                   </div>
                 </div>
@@ -302,7 +304,7 @@ const schema = {
   /* Illustrated hero card (uniform hairline border) */
   .study-hero {
     overflow: hidden;
-    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
     box-shadow: var(--shadow-subtle);
@@ -312,7 +314,7 @@ const schema = {
     position: relative;
     height: var(--size-trail-banner);
     overflow: hidden;
-    border-bottom: var(--size-hairline) solid var(--stage-line, var(--color-line));
+    border-bottom: var(--size-hairline) solid var(--color-line);
     background: var(--color-stage);
   }
 
@@ -381,12 +383,6 @@ const schema = {
     font-size: var(--text-tiny);
   }
 
-  .byline-pills .engine-pill {
-    border-color: var(--stage-line, var(--color-accent-line));
-    background: var(--stage-soft, var(--color-accent-soft));
-    color: var(--stage, var(--color-accent));
-  }
-
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -413,8 +409,9 @@ const schema = {
   }
 
   .breakdown-highlight {
-    border-color: var(--stage-line, var(--color-accent-line));
-    background: var(--stage-soft, var(--color-accent-soft));
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-raised);
+    box-shadow: inset var(--size-indicator) 0 0 var(--signal);
   }
 
   .breakdown-highlight .kicker {
@@ -767,6 +764,16 @@ const schema = {
     .study-hero-body,
     .symptoms-strip {
       padding: var(--space-4);
+    }
+
+    .symptom-list a {
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: var(--space-1);
+    }
+
+    .symptom-link {
+      grid-column: 2;
+      white-space: normal;
     }
 
     .pager {

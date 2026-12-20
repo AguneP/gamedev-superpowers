@@ -6,8 +6,8 @@
 (() => {
   const W = 640;
   const C = {
-    bg: '#0d1413', bg2: '#17211f', grid: '#1f2c29', line: '#3b4b46', ink: '#f3efe0', mute: '#94a69e',
-    accent: '#ffb454', good: '#b5d96b', bad: '#ff7d66', info: '#6fd3cf', blue: '#8fc1e8', violet: '#c3aef0', yellow: '#f6d365', pink: '#f3a9c4', teal: '#4fc3a8',
+    bg: '#101112', bg2: '#191b1d', grid: '#25282a', line: '#424649', ink: '#f6f4ec', mute: '#a3a7a9',
+    accent: '#ff5a4e', good: '#74d6a0', bad: '#ff86b2', info: '#6fd3cf', blue: '#8fc1e8', violet: '#c3aef0', yellow: '#f2e3a6', pink: '#f3a9c4', teal: '#4fc3a8',
     rule: '#ffffff12', // hairline under header strips (hex so palette-to-shader code can parse it)
   };
   const SANS = '"Host Grotesk Variable", system-ui, sans-serif';

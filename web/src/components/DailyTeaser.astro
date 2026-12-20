@@ -1,16 +1,17 @@
 ---
 import { url } from '../lib/site';
-import Button from './Button.astro';
+import StudioObject from './StudioObject.astro';
 ---
 
 <section class="container section">
   <div class="teaser">
+    <StudioObject art="daily" />
     <div>
       <p class="kicker">GameDev Daily <span data-daily-number></span></p>
-      <h2>Five questions about how games work, every day</h2>
-      <p class="lead">Spot the effect, estimate the numbers, put the steps in order and tune a throw. Share your score and keep a streak.</p>
+      <h2>Ready for <em>five rounds?</em></h2>
+      <p class="lead">Spot an effect, tune a throw and find a bug. A fresh set arrives every day.</p>
     </div>
-    <Button href={url('daily/')}>Play today's set</Button>
+    <a href={url('daily/')}>Play today’s set →</a>
   </div>
 </section>
 
@@ -22,26 +23,20 @@ import Button from './Button.astro';
 
 <style>
   .teaser {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5) var(--space-7);
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-6);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-  }
-
-  .teaser > div {
     display: grid;
-    gap: var(--space-3);
-    max-width: var(--size-prose);
+    grid-template-columns: 24% 1fr auto;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-block: var(--size-hairline) solid var(--glass-edge);
+    background: radial-gradient(ellipse 25% 70% at 14% 50%, var(--mist), transparent);
   }
-
-  .kicker {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
+  .teaser .lead { color: var(--color-text-muted); }
+  .teaser h2 { font-size: var(--card-title); margin-block: var(--space-2); text-shadow: none; }
+  .teaser :global(.studio-object) { width: 100%; height: auto; }
+  a { font-weight: var(--weight-strong); text-decoration: none; color: var(--signal); }
+  @media (width < 50rem) {
+    .teaser { grid-template-columns: 100%; padding: var(--space-5); gap: var(--space-3); }
+    .teaser :global(.studio-object) { width: 42%; }
   }
 </style>

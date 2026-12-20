@@ -1,7 +1,7 @@
 ---
 // One lesson in a list: unobstructed live demo preview canvas, lesson number & done check,
 // name, tagline with key terms, and color-coded level / deep-dive footer.
-import { findDemoScripts, isDeepDive, lessonLevel, lessonWords, readingMinutes, type Lesson } from '../lib/handbook';
+import { findDemoScripts, isDeepDive, lessonLevel, lessonMinutes, type Lesson } from '../lib/handbook';
 import { renderInline } from '../lib/markdown';
 import { lessonPageUrl } from '../lib/site';
 import LevelBadge from './LevelBadge.astro';
@@ -18,7 +18,7 @@ const { lesson, number, search, headingLevel = 'h3', showPreview = true } = Astr
 const Heading = headingLevel;
 const level = lessonLevel(lesson);
 const deep = isDeepDive(lesson.slug);
-const minutes = readingMinutes(lessonWords(lesson));
+const minutes = lessonMinutes(lesson);
 const scripts = showPreview ? findDemoScripts(lesson.slug) : undefined;
 ---
 

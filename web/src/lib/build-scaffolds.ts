@@ -1,8 +1,20 @@
+export interface PlainCodeStep {
+  lead: string;
+  detail: string;
+}
+
+export interface PlainCodeWalkthrough {
+  summary: string;
+  steps: PlainCodeStep[];
+  tunables?: string;
+}
+
 export interface BuildScaffold {
   filename: string;
   lang: string;
   runNote: string;
   code: string;
+  plain?: PlainCodeWalkthrough;
 }
 
 export const buildScaffolds: Record<string, BuildScaffold> = {
@@ -31,10 +43,42 @@ function frame(now) {
   if (n >= MAX_STEPS) acc = 0;
   const rx = prev.x + (curr.x - prev.x) * (acc / FIXED_DT);
   ctx.fillStyle = '#0f1312'; ctx.fillRect(0, 0, 640, 360);
-  ctx.fillStyle = '#ff8a57'; ctx.fillRect(rx, 320, 80, 14);
+  ctx.fillStyle = '#ff5a4e'; ctx.fillRect(rx, 320, 80, 14);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);`,
+    plain: {
+      summary:
+        'A browser arcade loop that moves a paddle at a locked 60 ticks per second on any monitor refresh rate, then blends smoothly between ticks when drawing.',
+      steps: [
+        {
+          lead: 'Locks the simulation clock and safety caps:',
+          detail:
+            'Sets each physics tick to `1/60` of a second (~16.7 ms), caps incoming frame gaps at `0.25` s (so tab-switching does not cause a giant teleport), and allows at most `5` catch-up steps per frame to avoid a spiral of death.',
+        },
+        {
+          lead: 'Separates held keys from one-shot presses:',
+          detail:
+            'Tracks currently held keys in `held` for continuous steering, and newly pressed non-repeating keys in `pressed` so quick taps are latched until the next simulation tick consumes them.',
+        },
+        {
+          lead: 'Keeps two paddle states for smooth rendering:',
+          detail:
+            'Stores both the previous tick position (`prev.x`) and current tick position (`curr.x`), starting at `x = 280`, alongside `acc` for leftover unspent time.',
+        },
+        {
+          lead: 'Runs deterministic movement in `step(dt)`:',
+          detail:
+            'Reads Left and Right arrow keys into a direction (`-1`, `0`, or `+1`), moves `curr.x` at `360` pixels per second clamped inside the `0` to `560` playfield range, and clears the latched `pressed` keys.',
+        },
+        {
+          lead: 'Steps fixed ticks and interpolates the frame:',
+          detail:
+            'Each animation frame banks elapsed time into `acc`, saves `prev.x` before stepping `curr.x` in `1/60` s increments (dropping leftover debt if the 5-step cap triggers), blends between `prev.x` and `curr.x` by `acc / FIXED_DT`, clears the `640×360` canvas, and draws the `80×14` paddle.',
+        },
+      ],
+      tunables: 'Key values: `FIXED_DT` (60 Hz tick rate), `MAX_STEPS` (5 catch-up cap), `360` px/s paddle speed, `640×360` playfield, and `80×14` paddle size.',
+    },
   },
   'platformer-that-feels-great': {
     filename: 'jump-controller.js',
@@ -59,6 +103,38 @@ function stepPlayer(dt, input) {
   p.y += p.vy * dt;
   if (p.y >= 260) { p.y = 260; p.vy = 0; p.grounded = true; p.jumped = false; }
 }`,
+    plain: {
+      summary:
+        'A platformer jump controller that derives gravity and launch speed from a chosen jump height and rise time, while adding coyote time, jump buffering, and variable jump height.',
+      steps: [
+        {
+          lead: 'Computes physics directly from designer numbers:',
+          detail:
+            'Given a target peak height `H = 96` px and time to apex `T = 0.36` s, solves `GRAVITY = 2H / T²` and upward launch speed `JUMP_VY = -2H / T` so the jump always hits its exact arc.',
+        },
+        {
+          lead: 'Maintains two forgiveness timers:',
+          detail:
+            'Refreshes `coyote` (`0.11` s) whenever the player is grounded and has not just launched, and refreshes `buffer` (`0.10` s) whenever a fresh jump press arrives; otherwise both count down by `dt`.',
+        },
+        {
+          lead: 'Launches when both windows overlap:',
+          detail:
+            'If `buffer > 0` and `coyote > 0`, applies `JUMP_VY`, zeros both timers so a single press cannot double-jump, marks the player airborne, and sets `jumped = true`.',
+        },
+        {
+          lead: 'Cuts the jump short on early button release:',
+          detail:
+            'If the player releases the jump button while still rising (`vy < 0`), halves the upward speed immediately for a crisp short hop.',
+        },
+        {
+          lead: 'Integrates motion and resolves the floor:',
+          detail:
+            'Adds gravity to `vy`, advances `y`, and clamps at the `y = 260` floor while restoring `grounded = true` and resetting `jumped`.',
+        },
+      ],
+      tunables: 'Key values: `H` (`96` px peak), `T` (`0.36` s to peak), `COYOTE` (`0.11` s ledge grace), `BUFFER` (`0.10` s early-press memory), and `0.5` short-hop cut.',
+    },
   },
   'wolfenstein-raycaster': {
     filename: 'dda-raycaster.js',
@@ -86,6 +162,38 @@ function castRay(px, py, dx, dy) {
   // Perpendicular distance to camera plane (prevents fish-eye bowing)
   return { dist: side === 0 ? sideX - ddx : sideY - ddy, side, cell: MAP[my]?.[mx] ?? 1 };
 }`,
+    plain: {
+      summary:
+        'A 2D grid Digital Differential Analyzer (DDA) raycaster that steps cleanly from cell edge to cell edge until hitting a wall and returns distortion-free wall distance.',
+      steps: [
+        {
+          lead: 'Starts in the player’s current map tile:',
+          detail:
+            'Floors the player position `(px, py)` into integer tile coordinates `(mx, my)` on the `MAP` grid where `0` is open floor and `1` is a solid wall.',
+        },
+        {
+          lead: 'Precomputes grid-line crossing intervals:',
+          detail:
+            'Calculates how far along the ray you travel to cross one full X grid line (`ddx`) or one full Y grid line (`ddy`), and picks step directions (`-1` or `+1`) from the ray’s sign.',
+        },
+        {
+          lead: 'Measures distance to the first X and Y edges:',
+          detail:
+            'Computes `sideX` and `sideY` from the player’s fractional offset inside the starting tile to the very next vertical and horizontal cell boundaries.',
+        },
+        {
+          lead: 'Advances one grid crossing at a time:',
+          detail:
+            'While the current tile is empty (`0`), always steps across whichever boundary is nearer (`sideX < sideY`), advancing `mx` or `my` and recording which face (`side = 0` or `1`) was entered.',
+        },
+        {
+          lead: 'Returns perpendicular distance to prevent fish-eye bowing:',
+          detail:
+            'Subtracts the last single step (`sideX - ddx` or `sideY - ddy`) to yield exact distance to the camera plane alongside the wall orientation and tile value.',
+        },
+      ],
+      tunables: 'Outputs: `dist` (wall column height input), `side` (`0` vs `1` for simple East/West vs North/South shading), and `cell` (wall material ID).',
+    },
   },
   'software-rasterizer': {
     filename: 'rasterizer.cpp',
@@ -125,6 +233,33 @@ void drawTriangle(int W, int H, std::vector<uint8_t>& rgb, std::vector<float>& z
         }
     }
 }`,
+    plain: {
+      summary:
+        'A CPU triangle rasterizer that finds every pixel center inside a triangle using signed edge functions and writes color only where the triangle is closer than the stored depth.',
+      steps: [
+        {
+          lead: 'Defines a signed 2D edge test (`edge`):',
+          detail:
+            'Computes the 2D cross product of edge `a → b` with point `(px, py)`; its sign tells which side of the edge the point lies on, and its magnitude equals twice the sub-triangle area.',
+        },
+        {
+          lead: 'Rejects degenerate triangles and clamps a bounding box:',
+          detail:
+            'Computes total signed `area` (returning early if near zero), then clamps the triangle’s min/max screen bounds to `[0..W-1]` and `[0..H-1]` so work stays strictly inside the screen.',
+        },
+        {
+          lead: 'Computes barycentric weights at each pixel center:',
+          detail:
+            'For every pixel `(x + 0.5, y + 0.5)` in the bounding box, divides the three edge tests by `area` to get `(w0, w1, w2)`. If any weight is negative, the pixel lies outside the triangle and is skipped.',
+        },
+        {
+          lead: 'Interpolates depth and updates the Z-buffer:',
+          detail:
+            'Blends vertex depths `z = w0*v0.z + w1*v1.z + w2*v2.z`. If `z` is smaller than `zbuf[idx]`, overwrites the depth entry and writes the `(r, g, b)` color into the framebuffer.',
+        },
+      ],
+      tunables: 'Inputs: framebuffer `(W, H, rgb)`, depth buffer `zbuf` initialized to far depth, three projected vertices `v0..v2`, and flat color `(r, g, b)`.',
+    },
   },
   'ray-tracer': {
     filename: 'tracer.cpp',
@@ -150,6 +285,33 @@ bool hitSphere(const Sphere& s, Vec3 ro, Vec3 rd, float tMax, float& tHit) {
     tHit = t;
     return true;
 }`,
+    plain: {
+      summary:
+        'Tests whether a 3D ray intersects a sphere within a valid distance range by solving the quadratic sphere-intersection equation.',
+      steps: [
+        {
+          lead: 'Defines lightweight 3D vector math and a `Sphere`:',
+          detail:
+            'Provides vector addition, subtraction, scalar multiply, and dot product, plus a sphere carrying center `c`, radius `r`, surface `albedo`, and `emit` color.',
+        },
+        {
+          lead: 'Sets up the quadratic equation along the ray:',
+          detail:
+            'Shifts the ray origin relative to the sphere center (`oc = ro - s.c`) and computes coefficients `b = dot(oc, rd)` and `c = dot(oc, oc) - r²` (assuming unit ray direction `rd`).',
+        },
+        {
+          lead: 'Checks the discriminant for a miss:',
+          detail:
+            'Computes `disc = b² - c`. A negative discriminant means the ray passes completely outside the sphere and returns `false`.',
+        },
+        {
+          lead: 'Picks the nearest valid root inside `(1e-4, tMax)`:',
+          detail:
+            'Tests the closer entry root `-b - sqrt(disc)` first; if it is behind the ray or past `tMax`, tries the exit root `-b + sqrt(disc)` (for rays starting inside the sphere) before writing `tHit`.',
+        },
+      ],
+      tunables: 'Minimum distance `1e-4` prevents self-intersection shadow acne when spawning bounce rays from a surface.',
+    },
   },
   'sdf-raymarcher': {
     filename: 'raymarch.glsl',
@@ -184,6 +346,28 @@ float march(vec3 ro, vec3 rd) {
     }
     return -1.0;
 }`,
+    plain: {
+      summary:
+        'A GLSL sphere-tracing fragment shader that smoothly blends two spheres above a floor plane, marches rays in safe distance steps, and estimates surface normals via finite differences.',
+      steps: [
+        {
+          lead: 'Describes geometry as signed distances (`sdSphere`, `smin`, `map`):',
+          detail:
+            'A sphere’s distance is `length(p) - r`. `map(p)` places two `0.7`-radius spheres at `x = -0.6` and `+0.6`, merges them with polynomial smooth minimum `smin` (`k = 0.35`), and takes the sharp `min` with a floor at `y = -0.8`.',
+        },
+        {
+          lead: 'Computes shading normals from the distance gradient (`calcNormal`):',
+          detail:
+            'Samples `map` at `±0.001` along X, Y, and Z around hit point `p` and normalizes the differences to get the outward surface normal.',
+        },
+        {
+          lead: 'Advances the ray in guaranteed-safe jumps (`march`):',
+          detail:
+            'Starts at `t = 0` and loops up to `96` steps: queries `d = map(ro + rd * t)`, reports a hit when `d < 0.001`, otherwise jumps forward by `d`, and gives up (`-1.0`) if `t` passes `40.0`.',
+        },
+      ],
+      tunables: 'Key values: smooth blend radius `0.35`, max step budget `96`, hit epsilon `1e-3`, and far cutoff `40.0`.',
+    },
   },
   'procedural-world': {
     filename: 'fbm-terrain.js',
@@ -209,6 +393,28 @@ function fbm(x, y, seed, octaves = 5) {
   }
   return sum / norm;
 }`,
+    plain: {
+      summary:
+        'A deterministic 2D terrain height generator that hashes grid corners into repeatable numbers, smooths between them into value noise, and stacks 5 octaves into fractal Brownian motion (fBm).',
+      steps: [
+        {
+          lead: 'Hashes integer coordinates deterministically (`hash2`):',
+          detail:
+            'Mixes `(x, y, seed)` with large primes and bit-shifts, then divides by `2³²` so the same tile coordinate and seed always yield the exact same value in `[0, 1)`.',
+        },
+        {
+          lead: 'Smooths grid values into continuous 2D noise (`noise2`):',
+          detail:
+            'Finds the 4 surrounding integer grid corners, curves the fractional offsets `(xf, yf)` with smoothstep `3t² - 2t³` to avoid sharp creases, and bilinearly blends the 4 corner hashes.',
+        },
+        {
+          lead: 'Stacks detail octaves (`fbm`):',
+          detail:
+            'Runs `5` layers (default), halving amplitude (`* 0.5`) and slightly more than doubling frequency (`* 2.02`) each octave with a shifted seed (`seed + i * 97`), then divides by `norm` to keep heights normalized.',
+        },
+      ],
+      tunables: 'Key values: `seed` (`1337`), `octaves` (`5`), persistence (`0.5` amplitude decay), and lacunarity (`2.02` frequency growth).',
+    },
   },
   '2d-physics-engine': {
     filename: 'impulse-solver.cpp',
@@ -234,6 +440,28 @@ void resolveContact(const Contact& c) {
     c.a->x -= corr * c.nx * c.a->invMass; c.a->y -= corr * c.ny * c.a->invMass;
     c.b->x += corr * c.nx * c.b->invMass; c.b->y += corr * c.ny * c.b->invMass;
 }`,
+    plain: {
+      summary:
+        'Resolves a 2D rigid-body collision by applying an inverse-mass-weighted bounce impulse along the contact normal, followed by a damped positional separation pass.',
+      steps: [
+        {
+          lead: 'Skips immovable pairs and already-separating contacts:',
+          detail:
+            'Adds both inverse masses (`invSum`, returning if both bodies are static), then projects relative velocity onto the contact normal `(nx, ny)`. If `velAlongN > 0`, the bodies are already moving apart.',
+        },
+        {
+          lead: 'Computes and applies the normal impulse `j`:',
+          detail:
+            'Picks the lower restitution `e` of the two bodies, solves `j = -(1 + e) * velAlongN / invSum`, and pushes body A backward and body B forward in proportion to each body’s `invMass`.',
+        },
+        {
+          lead: 'Gently pushes overlapping bodies apart (Baumgarte correction):',
+          detail:
+            'Ignores tiny overlap below `0.01` slop (to prevent resting jitter) and corrects `40%` (`0.4f`) of the remaining penetration along the normal, split by inverse mass.',
+        },
+      ],
+      tunables: 'Key values: penetration slop `0.01` and positional recovery factor `0.4` (higher is stiffer; lower is softer).',
+    },
   },
   'networked-multiplayer': {
     filename: 'net-sim.js',
@@ -254,6 +482,28 @@ void resolveContact(const Contact& c) {
     }
   }
 }`,
+    plain: {
+      summary:
+        'An in-memory fake network link that simulates round-trip latency, random jitter, and UDP packet drops so you can test client prediction and reconciliation deterministically on one machine.',
+      steps: [
+        {
+          lead: 'Configures link characteristics:',
+          detail:
+            'Stores one-way transit time (`rttMs / 2`, defaulting to `60` ms), random timing jitter (`±20` ms), packet drop rate (`5%`), and an in-flight packet `queue`.',
+        },
+        {
+          lead: 'Enqueues or drops outgoing packets (`send`):',
+          detail:
+            'Rolls against `this.loss` to drop packets like real UDP; surviving packets get a delivery timestamp `nowMs + oneWay ± jitter` (at least `1` ms) and a deep `structuredClone` so later sender edits cannot mutate in-flight data.',
+        },
+        {
+          lead: 'Delivers ready packets (`poll`):',
+          detail:
+            'Walks the queue backwards, fires `onPacket(data)` for every packet whose `deliverAt <= nowMs`, and splices delivered items out of the queue.',
+        },
+      ],
+      tunables: 'Defaults: `rttMs = 120`, `jitterMs = 20`, `loss = 0.05` (5% drop rate).',
+    },
   },
   'gpu-particles-webgpu': {
     filename: 'particles.wgsl',
@@ -275,6 +525,28 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
     if (p.pos.y < -0.95) { p.pos.y = -0.95; p.vel.y = abs(p.vel.y) * 0.72; }
     particles[i] = p;
 }`,
+    plain: {
+      summary:
+        'A WebGPU compute shader that updates tens of thousands of 2D particles in parallel directly inside a GPU storage buffer, applying gravity and floor bounce without any CPU readback.',
+      steps: [
+        {
+          lead: 'Binds the shared particle buffer and frame uniforms:',
+          detail:
+            'Reads and writes an array of `Particle { pos, vel }` structs at binding `0`, and reads frame delta time `u.dt` and total particle `u.count` from uniform binding `1`.',
+        },
+        {
+          lead: 'Maps one GPU thread to one particle with a tail guard:',
+          detail:
+            'Runs in workgroups of `64` threads using `gid.x` as the particle index `i`, returning early when `i >= u.count` (safe here because there is no `workgroupBarrier()` below).',
+        },
+        {
+          lead: 'Integrates gravity and bounces off the floor:',
+          detail:
+            'Pulls vertical velocity down by `1.8 * u.dt`, advances position by `vel * u.dt`, and if `pos.y` drops below `-0.95`, clamps it to the floor and flips vertical speed while keeping `72%` energy (`* 0.72`).',
+        },
+      ],
+      tunables: 'Key values: `@workgroup_size(64)`, gravity `1.8`, floor line `-0.95`, and bounce damping `0.72`.',
+    },
   },
   '3d-where-it-shouldnt-run': {
     filename: 'fixed16.c',
@@ -297,5 +569,32 @@ static inline fx16 fx_div(fx16 a, fx16 b) {
 static inline int project_x(fx16 x, fx16 z, int cx, fx16 focal) {
     return cx + (int)(fx_mul(x, fx_div(focal, z)) >> FX_SHIFT);
 }`,
+    plain: {
+      summary:
+        'Fixed-point 16.16 integer arithmetic and perspective projection for CPUs without floating-point hardware, using 64-bit intermediates to avoid overflow.',
+      steps: [
+        {
+          lead: 'Packs fractional numbers into 32-bit integers (`fx16`):',
+          detail:
+            'Dedicates the top 16 bits to the whole part (`±32767`) and the bottom 16 bits to fractions (`FX_ONE = 65536`), converting floats via `TO_FX(x)`.',
+        },
+        {
+          lead: 'Multiplies without 32-bit overflow (`fx_mul`):',
+          detail:
+            'Promotes both operands to `int64_t`, multiplies them, and shifts right by `16` bits to restore the fixed-point scale.',
+        },
+        {
+          lead: 'Divides with preserved fractional precision (`fx_div`):',
+          detail:
+            'Shifts the numerator left by `16` bits in `int64_t` before integer division by `b`.',
+        },
+        {
+          lead: 'Projects 3D X to a screen column (`project_x`):',
+          detail:
+            'Divides `focal` by depth `z`, multiplies by world `x`, strips the 16 fractional bits, and offsets from screen center `cx`.',
+        },
+      ],
+      tunables: '`FX_SHIFT = 16` gives 1/65536 (~0.000015) fractional precision with a range of roughly `±32767.9999`.',
+    },
   },
 };

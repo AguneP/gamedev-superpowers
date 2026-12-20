@@ -49,8 +49,8 @@ const curriculumSpine = [
         <h1 class="page-title">What is next for the library</h1>
         {roadmap.mission && <p class="lead" set:html={renderInline(roadmap.mission)} />}
         <div class="plan-cta-row">
-          <a class="plan-cta-link" href={url('learn/?view=paths')}>Explore ready paths or build your own →</a>
-          <a class="plan-cta-secondary" href={url('people/')}>Browse practitioners</a>
+          <a class="btn btn-secondary btn-sm" href={url('learn/?view=paths')}>Explore ready paths or build your own →</a>
+          <a class="link-quiet" href={url('people/')}>Browse practitioners</a>
         </div>
       </div>
 
@@ -79,8 +79,8 @@ const curriculumSpine = [
 
     <section class="spine" aria-labelledby="spine-title">
       <div class="spine-head">
-        <p class="kicker">Curriculum order</p>
-        <h2 id="spine-title">Built from the base up</h2>
+        <p class="kicker">Project tracks</p>
+        <h2 id="spine-title">What we’re working on</h2>
       </div>
       <ol class="spine-grid">
         {
@@ -131,6 +131,7 @@ const curriculumSpine = [
         )
       }
       <p class="muted small filter-count" role="status" data-plan-count>{roadmapItems.length} items</p>
+      <button type="button" class="toggle-tracks" data-reset-plan hidden>Clear filters</button>
       <button type="button" class="toggle-tracks" data-toggle-tracks>Expand all</button>
     </form>
 
@@ -253,35 +254,6 @@ const curriculumSpine = [
     padding-top: var(--space-2);
   }
 
-  .plan-cta-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-control-small);
-    padding: var(--space-1) var(--space-4);
-    border: var(--size-hairline) solid var(--color-accent-line);
-    border-radius: var(--radius-control);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .plan-cta-link:hover {
-    border-color: var(--color-accent);
-  }
-
-  .plan-cta-secondary {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .plan-cta-secondary:hover {
-    color: var(--color-text);
-    text-decoration: underline;
-  }
-
   .spine {
     display: grid;
     gap: var(--space-4);
@@ -357,7 +329,7 @@ const curriculumSpine = [
   }
 
   .summary-pct {
-    color: var(--color-positive);
+    color: var(--cream);
     font-family: var(--font-mono);
     font-size: var(--text-heading);
     font-weight: var(--weight-strong);
@@ -391,23 +363,38 @@ const curriculumSpine = [
   }
 
   .kpi-done {
-    color: var(--color-positive);
+    color: var(--cream);
   }
 
   /* Sticky filter toolbar */
   .filters {
     position: sticky;
-    top: var(--header-height);
+    top: 0;
     z-index: var(--layer-popover);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-3);
-    padding-block: var(--space-3);
-    border-top: var(--size-hairline) solid var(--color-line);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-top-bg);
-    backdrop-filter: blur(var(--size-blur));
+    padding: var(--space-3);
+    border-radius: var(--radius-panel);
+    border: var(--size-hairline) solid var(--glass-edge);
+    background: var(--glass);
+    background-color: var(--panel);
+    box-shadow: var(--glass-depth);
+  }
+
+  .segmented { min-width: 0; }
+  .segmented label:focus-within { outline: var(--size-focus) solid var(--signal); }
+  @media (width < 62rem) {
+    .filters { position: static; }
+    .select { min-width: 0; flex: 1 1 40%; }
+    .select select { width: 100%; }
+    .filter-count { margin-left: 0; }
+  }
+  @media (width < 40rem) {
+    .segmented { width: 100%; }
+    .filters .segmented label { flex: 1; justify-content: center; gap: var(--space-1); padding-inline: 0; }
+    .filters .filter-count { width: 100%; }
   }
 
   .segmented {
@@ -493,7 +480,7 @@ const curriculumSpine = [
     border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
-    scroll-margin-top: calc(var(--header-height) + var(--space-8));
+    scroll-margin-top: var(--space-section);
   }
 
   .track[open] {
@@ -501,7 +488,7 @@ const curriculumSpine = [
   }
 
   .track[data-complete='true'] {
-    border-color: var(--color-positive-line);
+    border-color: var(--color-line-strong);
   }
 
   .track-summary {
@@ -610,7 +597,7 @@ const curriculumSpine = [
   }
 
   .item[data-status='done'] {
-    border-color: var(--color-positive-line);
+    border-color: var(--color-line-strong);
   }
 
   .item-top {
@@ -734,6 +721,8 @@ const curriculumSpine = [
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
     background: var(--color-action);
+    border-radius: var(--radius-full);
+    box-shadow: var(--lens-shadow);
     color: var(--color-on-action);
     font-weight: var(--weight-strong);
     text-decoration: none;

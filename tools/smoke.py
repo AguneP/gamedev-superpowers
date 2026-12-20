@@ -54,7 +54,8 @@ def main():
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         page.set_default_timeout(10000)
         page.on("pageerror", lambda e: errors.append(f"pageerror {page.url}: {e}"))
-        page.on("console", lambda m: errors.append(f"console {page.url} ({m.location.get('url')}): {m.text}") if m.type == "error" else None)
+        # The contributor list calls the GitHub API, which rate-limits with a 403; the page falls back quietly.
+        page.on("console", lambda m: errors.append(f"console {page.url} ({m.location.get('url')}): {m.text}") if m.type == "error" and not str(m.location.get("url", "")).startswith("https://api.github.com/") else None)
 
         def on_request(req):
             if "handbook/data.js" in req.url and any(p in page.url for p in ("/learn/", "/roadmap/", "/sources/", "/books/")):
@@ -63,8 +64,61 @@ def main():
         page.on("request", on_request)
 
         # 1. Homepage: hero study lab tabs, theme toggle, responsive overflow, flagship deep dives
+        # Playback and the user-triggered zoom also work with reduced OS animations.
+        page.emulate_media(reduced_motion="reduce")
         page.goto(f"{base}/", wait_until="networkidle")
         assert page.title().startswith("GameDev Superpowers")
+        assert page.locator("header .github").get_attribute("href").startswith("https://github.com/")
+        assert page.locator(".agent-shortcut").get_attribute("href") == "#install"
+        assert page.locator(".entry-doors").get_by_role("link", name="All lessons", exact=True).get_attribute("href") == "/learn/?view=all"
+        assert page.locator("#install .roadmap").get_attribute("href") == "/roadmap/"
+        crt = page.locator(".machine canvas")
+
+        def check_cartridge(slug):
+            page.locator(f'.machine canvas[data-demo="{slug}"][data-ready]').wait_for()
+            assert crt.evaluate("c => getComputedStyle(c).opacity === '1' && !!window.Demo.defs[c.dataset.demo]")
+            assert page.locator(".play").get_attribute("href") == f"/lessons/{slug}/#simulation"
+
+        check_cartridge("procedural-animation")
+        assert crt.evaluate("""c => {
+            const ctx = c.getContext('2d');
+            const colors = y => new Set(new Uint32Array(ctx.getImageData(430, y, 100, 8).data.buffer)).size;
+            return colors(138) > 1 && colors(374) > 1;
+        }"""), "The walking demo should fill the CRT without top or bottom bars"
+        still = crt.evaluate("node => node.toDataURL()")
+        page.wait_for_function("still => document.querySelector('.machine canvas').toDataURL() !== still", arg=still)
+        page.locator(".playback").click()
+        still = crt.evaluate("node => node.toDataURL()")
+        page.wait_for_function("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+        assert crt.evaluate("node => node.toDataURL()") == still
+        page.keyboard.press("Space")  # Resume via the focused playback button
+        page.wait_for_function("still => document.querySelector('.machine canvas').toDataURL() !== still", arg=still)
+        for slug in ("screen-shake", "particle-system", "procedural-animation"):
+            page.locator('[data-step="1"]').click()
+            check_cartridge(slug)
+        page.locator(".machine .next").click()
+        check_cartridge("screen-shake")
+        assert page.locator(".info strong").inner_text() == "Screen Shake"
+        page.locator(".machine .fire").click()
+        stick = page.locator(".machine .stick").bounding_box()
+        x, y = stick["x"] + stick["width"]/2, stick["y"] + stick["height"]/2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x-40, y)
+        assert page.locator('[data-pose="left"]').is_visible(), "Joystick should tilt during drag"
+        page.mouse.up()
+        assert page.locator(".info strong").inner_text() == "Procedural Walk"
+        page.locator(".power").click()
+        check_cartridge("parallax-layers")
+        assert page.locator(".info strong").inner_text() == "Parallax"
+        page.locator(".power").click()
+        page.locator(".start").click(no_wait_after=True)
+        page.locator(".crt-flight").wait_for(state="visible")
+        page.wait_for_url("**/learn/")
+        page.emulate_media(reduced_motion="no-preference")
+        page.wait_for_selector("[data-area-card]")
+        page.go_back(wait_until="networkidle")
+        assert page.locator(".studio").evaluate("node => getComputedStyle(node).transform") == "none"
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
         page.locator("[data-theme-toggle]").click()
         assert page.evaluate("document.documentElement.dataset.theme") == "light"
@@ -72,9 +126,9 @@ def main():
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
 
         assert page.locator(".entry-doors .door").count() == 2, "Homepage missing junior/senior entry doors"
-        assert page.locator("#deep-dives .deep-grid li").count() >= 6
-        # Switch study lab tabs lazily and verify each demo canvas mounts
-        for tab_id in ("bsp", "lighting", "cache", "input"):
+        assert page.locator("[data-lab-tab][data-explore]").count() >= 6, "Workbench missing the Explore lesson demos"
+        # Switch workbench tabs lazily and verify each demo canvas mounts
+        for tab_id in ("bsp", "lighting", "cache", "cloth-simulation", "input"):
             page.locator(f'[data-lab-tab="{tab_id}"]').click()
             panel = page.locator(f'[data-lab-panel="{tab_id}"]')
             panel.locator("canvas").first.wait_for(state="visible", timeout=10000)
@@ -111,6 +165,14 @@ def main():
             assert page.locator(".demo-fidelity").count() == 1, f"Missing fidelity badge on {slug}"
             assert page.locator(".code-block pre").count() >= 1, f"Missing code block on {slug}"
 
+            if slug == "shadow-maps":
+                assert page.locator(".geometry svg").count() == 2
+                assert page.locator('[data-k="bias"]').input_value() == "0.0015"
+                scene = page.locator(".demo-stage canvas")
+                scene.scroll_into_view_if_needed()
+                scene.click(position={"x": 60, "y": 40})
+                assert int(page.locator('[data-k="elev"]').input_value()) > 45
+
         # Interactive check on bsp-trees: pause, step, no inline quiz on reading page, handoff to /check/, agent panel
         page.goto(f"{base}/lessons/bsp-trees/", wait_until="networkidle")
         page.wait_for_selector(".demo canvas")
@@ -123,6 +185,19 @@ def main():
         assert page.locator(".agent-panel").count() == 1, "Missing agent panel on bsp-trees"
         assert page.locator(".agent-panel [data-brief]").count() == 0, "Human lesson page should not inline full agent brief"
         assert page.locator(".agent-panel [data-agent-copy]").count() == 1, "Agent panel missing on-demand copy button"
+        # Lessons read as a deck: walk it with the pager to reach the finish slide
+        assert page.locator("[data-slide]:visible").count() == 1, "Lesson should show one step at a time"
+        steps = page.locator("[data-slide]").count()
+        for _ in range(steps - 1):
+            page.locator("[data-next]").click()
+        assert page.locator("#finish").is_visible(), "Pager should end on the finish slide"
+        assert not page.locator("[data-next]").is_visible(), "Finish slide should not offer a next step"
+        page.go_back()
+        assert page.locator("#sources").is_visible(), "Back should return to the previous step"
+        page.locator("[data-flow-toggle]").click()
+        assert page.locator("[data-slide]:visible").count() == steps, "One-page mode should stack every step"
+        page.locator("[data-flow-toggle]").click()
+        page.goto(f"{base}/lessons/bsp-trees/#finish", wait_until="networkidle")
         page.locator("[data-answer-cta]").click()
         page.wait_for_url("**/lessons/bsp-trees/check/")
         assert page.locator("[data-lesson-check]").count() == 1, "Dedicated check page missing scenario question"
@@ -149,7 +224,14 @@ def main():
         page.goto(f"{base}/roadmap/", wait_until="networkidle")
         assert page.locator(".spine-grid li").count() == 7, "Roadmap missing 7-step curriculum spine"
         assert page.locator("[data-plan-track]").count() > 0, "Roadmap shows no tracks"
-        assert page.locator("[data-plan-item]").count() > 0, "Roadmap shows no items"
+        total = page.locator("[data-plan-item]").count()
+        assert total > 0, "Roadmap shows no items"
+        page.locator('label:has(input[value="done"])').click()
+        assert page.locator('[data-plan-item][data-status="done"]:visible').count() > 0
+        assert page.locator('[data-plan-item][data-status="open"]:visible').count() == 0
+        page.locator("[data-reset-plan]").click()
+        page.locator("[data-reset-plan]").wait_for(state="hidden")
+        assert page.locator("[data-plan-item]:not([hidden])").count() == total
 
         page.goto(f"{base}/learn/", wait_until="networkidle")
         # Progressive disclosure: lands on clean 6-Area Select first (not full lesson dump)
@@ -213,9 +295,19 @@ def main():
 
         assert not heavy_data_fetches, f"Pages unexpectedly loaded 2MB data.js: {heavy_data_fetches}"
 
-        # 5. Build It guides: starter scaffold code block present
+        # 5. Build guides open one slide at a time and keep checks on reload.
         page.goto(f"{base}/build/game-loop-arcade/", wait_until="networkidle")
         assert page.locator(".scaffold .code-block pre").count() == 1
+        assert page.locator("[data-slide]:visible").count() == 1
+        page.locator(".pager [data-next]").click()
+        page.locator("#starter").wait_for()
+        page.locator(".pager [data-next]").click()
+        page.locator("#step-1 [data-step-toggle]").click()
+        page.reload(wait_until="networkidle")
+        assert page.locator("#step-1").is_visible()
+        assert page.locator("#step-1 [data-step-toggle]").get_attribute("aria-pressed") == "true"
+        page.locator(".pager [data-back]").click()
+        page.locator("#starter").wait_for()
 
         # 6. GameDev Daily: Spot canvases on R1, live demo viewport on R2, click-to-review on R1
         page.goto(f"{base}/daily/", wait_until="networkidle")

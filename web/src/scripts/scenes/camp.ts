@@ -3,7 +3,7 @@ import { mountPixelCanvas } from './pixel-canvas';
 const FIREFLIES = 16;
 const SCENERY_TILE = 1400;
 const ROBOT_HEIGHT = 30;
-const COLORS = ['accent', 'info', 'violet', 'good', 'pink', 'blue', 'bad', 'yellow'];
+const COLORS = ['accent', 'info', 'violet', 'good', 'blue', 'bad'];
 const SPACING = 40;
 const FIRST_SEAT = 60;
 const GROUP_SECONDS = 8;

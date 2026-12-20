@@ -4,38 +4,66 @@ import Contribute from './Contribute.astro';
 import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 
-const links = [
-  { label: 'Learn', href: url('learn/') },
-  { label: 'All lessons', href: url('learn/?view=all') },
-  { label: 'Build it', href: url('build/') },
-  { label: 'Roadmap', href: url('roadmap/') },
-  { label: 'Demos', href: url('demos/') },
-  { label: 'Symptoms', href: url('symptoms/') },
-  { label: 'Case studies', href: url('case-studies/') },
-  { label: 'Sources', href: url('sources/') },
-  { label: 'Books', href: url('books/') },
-  { label: 'People', href: url('people/') },
-  { label: 'All lessons as Markdown', href: url('gamedev-superpowers.md') },
-  { label: 'Newsletter', href: url('newsletter/') },
-  { label: 'GitHub', href: repositoryUrl },
+const groups = [
+  {
+    title: 'Learn',
+    links: [
+      { label: 'Lessons', href: url('learn/') },
+      { label: 'All lessons', href: url('learn/?view=all') },
+      { label: 'Build guides', href: url('build/') },
+      { label: 'Daily', href: url('daily/') },
+      { label: 'Demos', href: url('demos/') },
+    ],
+  },
+  {
+    title: 'Library',
+    links: [
+      { label: 'Case studies', href: url('case-studies/') },
+      { label: 'Symptoms', href: url('symptoms/') },
+      { label: 'Sources', href: url('sources/') },
+      { label: 'Books', href: url('books/') },
+      { label: 'People', href: url('people/') },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'Editor plugin', href: url('#install') },
+      { label: 'Roadmap', href: url('roadmap/') },
+      { label: 'All lessons as Markdown', href: url('gamedev-superpowers.md') },
+      { label: 'GitHub', href: repositoryUrl },
+    ],
+  },
 ];
 const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
 ---
 
 <footer>
   <Contribute />
-  {
-    signup && (
-      <div class="container signup">
-        <Newsletter id="newsletter-footer" label="Get an email when new lessons ship" />
-      </div>
-    )
-  }
   <div class="container links">
-    <a class="brand" href={url()}><Logo />GameDev Superpowers</a>
-    <nav aria-label="Footer">
-      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
-    </nav>
+    <div class="about">
+      <a class="brand" href={url()}><Logo /><span class="visually-hidden">GameDev Superpowers</span></a>
+      <p>How games actually work, from first principles. Open source and free.</p>
+      {signup && <Newsletter id="newsletter-footer" label="Get an email when new lessons ship" />}
+    </div>
+    {
+      groups.map(({ title, links }) => (
+        <nav aria-label={title}>
+          <h2>{title}</h2>
+          <ul>
+            {links.map(({ label, href }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="container fine">
+    <span>© {new Date().getFullYear()} GameDev Superpowers</span>
+    <a href={repositoryUrl}>Open source on GitHub</a>
   </div>
 </footer>
 
@@ -55,40 +83,102 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
     }
   }
 
-  .signup {
-    padding-top: var(--space-6);
-  }
-
   .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-6);
-    align-items: center;
-    justify-content: space-between;
-    padding-block: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-6);
     font-size: var(--text-small);
   }
 
+  .about {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    max-width: var(--size-prose);
+  }
+
+  .about > p {
+    color: var(--color-text-muted);
+  }
+
+  .about :global(.newsletter) {
+    margin-top: var(--space-3);
+  }
+
   .brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-weight: var(--weight-strong);
+    display: inline-flex;
+    justify-self: start;
+    color: var(--color-text);
     text-decoration: none;
   }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+  .brand :global(.logo) {
+    height: var(--size-logo-footer);
   }
 
-  nav a {
+  nav h2 {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font: var(--weight-strong) var(--text-tiny) var(--font-code);
+    letter-spacing: var(--spaced);
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  nav a,
+  .fine a {
     color: var(--color-text-muted);
     text-decoration: none;
+    transition: color var(--duration-fast);
   }
 
-  nav a:hover {
+  nav a:hover,
+  .fine a:hover {
     color: var(--color-text);
+  }
+
+  .fine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-4) var(--space-6);
+    border-top: var(--size-hairline) solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  @media (width < 56rem) {
+    .links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width < 34rem) {
+    .links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Taller rows give each link a thumb-sized target without spreading the text. */
+    nav ul {
+      gap: 0;
+    }
+
+    nav a,
+    .fine a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--size-control-small);
+    }
   }
 </style>

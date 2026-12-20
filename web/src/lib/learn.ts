@@ -7,10 +7,9 @@ import {
   findDemoScripts,
   isDeepDive,
   lessonLevel,
-  lessonWords,
+  lessonMinutes,
   lessons,
   questions,
-  readingMinutes,
   stageTone,
   stages,
 } from './handbook';
@@ -106,7 +105,7 @@ export function buildLearnPayload() {
           name: lesson.name,
           chapterId: lesson.category_id,
           level: lessonLevel(lesson) ?? '',
-          minutes: readingMinutes(lessonWords(lesson)),
+          minutes: lessonMinutes(lesson),
           taglineHtml: renderInline(lesson.tagline),
           searchText: [
             lesson.name,

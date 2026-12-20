@@ -82,6 +82,34 @@ body.noscroll {
   font-family: var(--font-sans);
 }
 
+.sim-stage .demo:not(.expanded) {
+  background: var(--glass);
+  border: var(--size-hairline) solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+}
+.sim-stage .demo-stage { border-radius: var(--radius-control); }
+.sim-stage .demo-bar { flex-wrap: wrap; }
+.sim-stage .demo-bar .icon-button { border-color: var(--glass-edge); border-radius: var(--radius-full); }
+.demo[data-slug="shadow-maps"] canvas { touch-action: none; cursor: ns-resize; }
+.demo[data-slug="shadow-maps"] .demo-params {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3);
+  background: var(--paper);
+  border: var(--size-hairline) solid var(--rule);
+  border-radius: var(--radius-control);
+}
+.demo[data-slug="shadow-maps"] .dp { gap: var(--space-1); min-width: 0; }
+.demo[data-slug="shadow-maps"] .dp:has([data-k="elev"]) { grid-column: span 2; }
+.demo[data-slug="shadow-maps"] .dp:has([type="checkbox"]) { order: 1; gap: var(--space-3); }
+.demo[data-slug="shadow-maps"] .dp b { color: var(--signal); font-family: var(--font-code); }
+.demo[data-slug="shadow-maps"] .dp .field { width: 100%; }
+@media (width < 44rem) {
+  .demo[data-slug="shadow-maps"] .demo-params { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .demo[data-slug="shadow-maps"] .dp:has([type="range"]) { grid-column: 1 / -1; }
+  .demo[data-slug="shadow-maps"] .dp:has(select) { order: -1; }
+}
+
 .demo:empty {
   min-height: var(--results-height);
   background: var(--color-skeleton);
@@ -160,8 +188,9 @@ body.noscroll {
   min-height: var(--size-control);
   padding-inline: var(--space-3) var(--space-4);
   border: var(--size-hairline) solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-full);
   background: var(--color-action);
+  box-shadow: var(--lens-shadow);
   color: var(--color-on-action);
   font-weight: var(--weight-medium);
   white-space: nowrap;
@@ -196,7 +225,7 @@ body.noscroll {
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
   border: var(--size-hairline) solid var(--color-line-strong);
-  border-radius: var(--radius-mark);
+  border-radius: var(--radius-full);
   background: var(--color-surface-raised);
   color: var(--color-text-muted);
   font-size: var(--text-tiny);
@@ -213,16 +242,19 @@ body.noscroll {
   background: currentColor;
 }
 
-.demo-fidelity:is([data-fidelity='live-gpu'], [data-fidelity='live-sim']) {
-  border-color: var(--color-positive-line);
-  background: var(--color-positive-soft);
-  color: var(--color-positive);
+/* One neutral badge; only the dot says what kind of demo it is. */
+.demo-fidelity[data-fidelity] {
+  border-color: var(--color-line-strong);
+  background: none;
+  color: var(--color-text-muted);
 }
 
-.demo-fidelity[data-fidelity='playable'] {
-  border-color: var(--color-accent-line);
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+.demo-fidelity:is([data-fidelity='live-gpu'], [data-fidelity='live-sim'])::before {
+  background: var(--color-positive);
+}
+
+.demo-fidelity[data-fidelity='playable']::before {
+  background: var(--signal);
 }
 
 .demo-note {
@@ -276,6 +308,25 @@ body.noscroll {
   list-style: none;
   transition: background-color var(--duration-fast), color var(--duration-fast);
 }
+
+.demo-more summary {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding-inline: var(--space-3);
+  border: var(--size-hairline) solid var(--glass-edge);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.demo-more summary::-webkit-details-marker { display: none; }
+
+.demo-more summary::after {
+  content: '▾';
+  font-size: var(--text-tiny);
+  transition: rotate var(--duration-fast);
+}
+
+.demo-more[open] summary::after { rotate: 180deg; }
 
 :is(.demo-more, .options) summary:hover {
   background: var(--color-surface-raised);
@@ -381,8 +432,46 @@ body.noscroll {
 
 .dp:has([type='checkbox']) {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+/* Boolean params are switches, like the workbench toggles. */
+.demo input[type='checkbox'] {
+  position: relative;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-line-strong);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--duration-fast);
+}
+
+.demo input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  top: var(--switch-gap);
+  left: var(--switch-gap);
+  width: calc(var(--switch-height) - 2 * var(--switch-gap));
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  transition: translate var(--duration-fast) var(--ease-out);
+}
+
+.demo input[type='checkbox']:checked {
+  background: var(--signal);
+}
+
+.demo input[type='checkbox']:checked::before {
+  background: var(--lens-ink);
+  translate: calc(var(--switch-width) - var(--switch-height)) 0;
 }
 
 .demo input[type='range'] {
@@ -400,13 +489,25 @@ body.noscroll {
 .demo input[type='range']::-webkit-slider-runnable-track {
   height: var(--size-track);
   border-radius: var(--radius-full);
-  background: var(--color-line-strong);
+  background: linear-gradient(to right, var(--signal) var(--fill, 0%), var(--color-line-strong) 0);
+}
+
+.demo input[type='range']:focus-visible {
+  outline: none;
+}
+
+.demo input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 var(--space-1) var(--color-accent-soft), 0 0 0 var(--size-hairline) var(--signal);
+}
+
+.demo input[type='range']:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 var(--space-1) var(--color-accent-soft), 0 0 0 var(--size-hairline) var(--signal);
 }
 
 .demo input[type='range']::-moz-range-progress {
   height: var(--size-track);
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--signal);
 }
 
 .demo input[type='range']::-moz-range-track {

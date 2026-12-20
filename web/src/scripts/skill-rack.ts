@@ -9,7 +9,10 @@ export function mountSkillRack(root: HTMLElement) {
 
   const show = (index: number) => {
     active = index;
-    buttons.forEach((button, position) => button.toggleAttribute('data-active', position === index));
+    buttons.forEach((button, position) => {
+      button.toggleAttribute('data-active', position === index);
+      button.setAttribute('aria-pressed', String(position === index));
+    });
     examples.forEach((example, position) => {
       example.toggleAttribute('data-active', position === index);
       example.toggleAttribute('data-shown', position === index);

@@ -1,0 +1,90 @@
+---
+const cascades = [
+  { range: '0–12 m', size: '0.6 cm', points: '50,86 117,66 117,114 50,94', x: 87 },
+  { range: '12–40 m', size: '2.0 cm', points: '117,66 205,40 205,140 117,114', x: 161 },
+  { range: '40–130 m', size: '6.5 cm', points: '205,40 318,7 318,173 205,140', x: 261 },
+  { range: '130–400 m', size: '20 cm', points: '318,7 458,-34 458,214 318,173', x: 388 },
+];
+---
+<figure class="geometry" aria-label="Shadow map geometry">
+  <figcaption>01 / View from above</figcaption>
+  <h3>Four maps, one camera</h3>
+  <svg role="img" aria-label="The camera view widens from left to right. Four cascades cover successively larger areas." viewBox="0 -40 466 260">
+    <defs>
+      <pattern id="texels" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 12V0H12" fill="none" stroke="currentColor" opacity=".4"/>
+      </pattern>
+    </defs>
+    <path d="M4 76h22v28H4zM27 85l14-8v26l-14-8z" fill="currentColor"/>
+    {cascades.map(({points, x}, i) => (
+      <g class="slice">
+        <polygon points={points} stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".17"/>
+        <polygon points={points} fill="url(#texels)"/>
+        <text x={x} y="97" text-anchor="middle">C{i}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="ranges">
+    {cascades.map(({range,size}, i) => (
+      <div class="slice"><b>C{i}</b><span>{range}</span><small>≈ {size}</small></div>
+    ))}
+  </div>
+  <p>Each map has 2,048 pixels per side. One texel covers about 6 mm near the camera and 20 cm in the distance. Distances are schematic.</p>
+  <figcaption>02 / Side view</figcaption>
+  <h3>Why the slope shadows itself</h3>
+  <svg role="img" aria-label="A vertical light ray samples the middle of a sloped surface. Points below the stored depth appear in shadow. A normal offset moves the test point out of the surface." viewBox="0 0 460 240">
+    <defs>
+      <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="context-stroke" d="M0 0L6 3L0 6Z"/></marker>
+    </defs>
+    <path d="M22 219L429 54V226H22Z" fill="currentColor" opacity=".08"/>
+    <path d="M22 219L429 54" stroke="currentColor" stroke-width="2"/>
+    <path d="M104 140H217L104 186Z" fill="var(--signal)" opacity=".3"/>
+    <g fill="none" stroke="currentColor" stroke-dasharray="5 4">
+      <path d="M104 64V200M330 64V200M104 140H330"/>
+    </g>
+    <g class="light">
+      <path d="M217 35V131" marker-end="url(#tip)" stroke="currentColor" stroke-width="2"/>
+      <circle cx="217" cy="140" r="5" fill="currentColor"/>
+      <text x="217" y="23" text-anchor="middle">Light</text>
+      <text x="237" y="161">Stored depth</text>
+    </g>
+    <g class="offset">
+      <circle cx="148" cy="168" r="5" fill="currentColor"/>
+      <path d="M148 168L114 84" marker-end="url(#tip)" stroke="currentColor" stroke-width="2.5"/>
+      <text x="9" y="48">Normal</text>
+      <text x="9" y="69">offset</text>
+    </g>
+    <path d="M104 204V211H330V204" stroke="currentColor" fill="none"/>
+    <text x="217" y="231" text-anchor="middle">One texel</text>
+  </svg>
+  <p>The red wedge falls behind the depth measured at the center. Moving the test point along the surface normal lifts it out of that wedge. Too much offset leaves a gap under the object.</p>
+</figure>
+
+<style>
+  .geometry {
+    background: var(--glass);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--glass-depth);
+    padding: var(--panel-pad);
+    font: var(--text-body)/var(--leading-body) var(--font-sans);
+  }
+  figcaption { color: var(--signal); text-transform: uppercase; font: var(--text-small) var(--font-code); }
+  .geometry h3 { font-size: var(--text-feature); margin-top: var(--space-2); }
+  svg { width: 100%; max-height: 34svh; display: block; margin-block: var(--space-4); }
+  text { font: var(--weight-medium) 18px var(--font-sans); fill: currentColor; }
+  .ranges { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+  .ranges div { display: grid; border-top: var(--size-focus) solid; padding-top: var(--space-2); }
+  .ranges span { color: var(--cream); font-size: var(--text-small); }
+  .geometry p, small { color: var(--color-text-muted); }
+  .geometry p { margin-top: var(--space-4); }
+  p + figcaption { margin-top: var(--space-6); }
+  .slice:nth-of-type(1), .light { color: var(--signal); }
+  .slice:nth-of-type(2) { color: var(--color-hint); }
+  .slice:nth-of-type(3), .offset { color: var(--color-positive); }
+  .slice:nth-of-type(4) { color: var(--cream); }
+  @media (width < 35rem) {
+    .ranges { grid-template-columns: 1fr 1fr; }
+    text { font: var(--weight-medium) 20px var(--font-sans); }
+  }
+</style>

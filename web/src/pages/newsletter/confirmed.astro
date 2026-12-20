@@ -1,16 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/site';
+
+const next = [
+  { kicker: 'Today', title: 'Play GameDev Daily', href: url('daily/') },
+  { kicker: 'Library', title: 'Browse every lesson', href: url('learn/?view=all') },
+  { kicker: 'Stuck?', title: 'Find the fix for a bug', href: url('symptoms/') },
+];
 ---
 
-<Base title="You're subscribed | GameDev Superpowers" description="Your GameDev Superpowers newsletter subscription is confirmed." noindex>
+<Base title="You’re subscribed | GameDev Superpowers" description="Your GameDev Superpowers newsletter subscription is confirmed." noindex>
   <section class="container page">
-    <h1>You're subscribed</h1>
+    <p class="kicker">Newsletter</p>
+    <h1>You’re <em>subscribed.</em></h1>
     <p class="lead">You will get an email when new lessons, case studies and plugin skills ship. Until then:</p>
     <ul class="next">
-      <li><a href={url('daily/')}>Play today's GameDev Daily</a></li>
-      <li><a href={url('lessons/')}>Browse all the lessons</a></li>
-      <li><a href={url('symptoms/')}>Find the lesson for a problem you have now</a></li>
+      {
+        next.map(({ kicker, title, href }) => (
+          <li>
+            <a href={href}>
+              <span>{kicker}</span>
+              <strong>{title} →</strong>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </section>
 </Base>
@@ -18,18 +32,63 @@ import { url } from '../../lib/site';
 <style>
   .page {
     display: grid;
-    gap: var(--space-5);
-    max-width: var(--size-lesson);
+    gap: var(--space-4);
+    max-width: var(--size-summary);
     padding-block: var(--space-7) 0;
+  }
+
+  .kicker {
+    color: var(--signal);
+    font: var(--weight-strong) var(--text-small) var(--font-code);
+    letter-spacing: var(--spaced);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: var(--section-title);
+    line-height: var(--leading-display);
+  }
+
+  h1 em {
+    font-weight: var(--weight-medium);
+  }
+
+  .lead {
+    color: var(--color-text-muted);
   }
 
   .next {
     display: grid;
-    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-rail)), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
   }
 
-  .next li::before {
-    content: '→ ';
-    color: var(--color-accent);
+  .next a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-panel);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .next a:hover {
+    border-color: var(--color-accent-line);
+    transform: translateY(calc(-1 * var(--size-indicator)));
+  }
+
+  .next span {
+    color: var(--color-text-muted);
+    font: var(--text-tiny) var(--font-code);
+    letter-spacing: var(--spaced);
+    text-transform: uppercase;
+  }
+
+  .next strong {
+    font: var(--weight-strong) var(--text-feature) var(--font-serif);
   }
 </style>

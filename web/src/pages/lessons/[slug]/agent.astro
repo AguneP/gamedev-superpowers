@@ -31,7 +31,7 @@ const engines = [
 >
   <article class="container agent-page" data-brief-page>
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={url('lessons/')}>Course</a>
+      <a href={url('learn/')}>Learn</a>
       <span aria-hidden="true">/</span>
       <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>
       <span aria-hidden="true">/</span>
@@ -246,6 +246,8 @@ const engines = [
     border: 0;
     border-radius: var(--radius-control);
     background: var(--color-action);
+    border-radius: var(--radius-full);
+    box-shadow: var(--lens-shadow);
     color: var(--color-on-action);
     font-weight: var(--weight-medium);
   }

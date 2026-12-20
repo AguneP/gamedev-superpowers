@@ -1,4 +1,5 @@
 ---
+import { renderInline } from '../../lib/markdown';
 import Base from '../../layouts/Base.astro';
 import { chapterIds, chapterTitle } from '../../lib/handbook';
 import { INITIAL_PAGE_SIZE, bookMetaParts, bookRows } from '../../lib/resources';
@@ -57,7 +58,7 @@ const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
         <label><input type="checkbox" name="recommended" />Free online</label>
         <label><input type="checkbox" name="saved" />Saved</label>
         <button type="button" class="quiet" data-clear>Clear</button>
-        <span role="status">{bookRows.length} of {bookRows.length}</span>
+        <span role="status">Showing {initialRows.length.toLocaleString('en')} of {bookRows.length.toLocaleString('en')}</span>
       </div>
 
       <div class="results">
@@ -75,7 +76,7 @@ const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
                   </a>
                 </h2>
                 {meta && <p class="meta">{meta}</p>}
-                <p>{row.blurb ?? ''}</p>
+                <p set:html={renderInline(row.blurb ?? '')} />
                 {citedPeople.length > 0 && (
                   <p class="resource-links">
                     People:{' '}

@@ -52,7 +52,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
           {variants[0].question}
         </h2>
         <p class="check-hint" data-check-hint>
-          Pick one answer for <strong>{lessonName}</strong> · Press <kbd>A</kbd>–<kbd>C</kbd> or <kbd>1</kbd>–<kbd>3</kbd>
+          Pick one answer for <strong>{lessonName}</strong><span class="key-hint"> · Press <kbd>A</kbd>–<kbd>C</kbd> or <kbd>1</kbd>–<kbd>3</kbd></span>
         </p>
 
         <div class="check-choices" data-check-choices role="group" aria-label={`Answer choices for ${lessonName}`}>
@@ -446,6 +446,11 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     font-size: var(--text-small);
   }
 
+  /* Touch screens have no keys to press. */
+  @media (hover: none) {
+    .key-hint { display: none; }
+  }
+
   .check-hint strong {
     color: var(--color-text);
     font-weight: var(--weight-medium);
@@ -520,13 +525,13 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
   .check-choices :global(.check-choice[data-result='right'] .choice-key) {
     border-color: var(--color-positive);
     background: var(--color-positive);
-    color: var(--color-on-action);
+    color: var(--color-on-fill);
   }
 
   .check-choices :global(.check-choice[data-result='miss'] .choice-key) {
     border-color: var(--color-negative);
     background: var(--color-negative);
-    color: var(--color-on-action);
+    color: var(--color-on-fill);
   }
 
   .check-choices :global(.choice-marker) {
@@ -584,7 +589,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     width: var(--size-check);
     height: var(--size-check);
     border-radius: var(--radius-full);
-    color: var(--color-on-action);
+    color: var(--color-on-fill);
   }
 
   .check-feedback[data-outcome='right'] .feedback-icon {
@@ -668,9 +673,10 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     gap: var(--space-2);
     min-height: var(--size-control);
     padding: 0 var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
     color: var(--color-text);
     font-size: var(--text-small);
     font-weight: var(--weight-medium);
@@ -686,6 +692,8 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
   .check-btn-primary {
     border-color: transparent;
     background: var(--color-action);
+    border-radius: var(--radius-full);
+    box-shadow: var(--lens-shadow);
     color: var(--color-on-action);
     font-weight: var(--weight-strong);
   }
@@ -694,6 +702,24 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     border-color: transparent;
     background: var(--color-action-hover);
     transform: translateY(calc(-1 * var(--size-hairline)));
+  }
+
+  /* After a wrong answer the next step is to try again, so retry takes the primary style and comes first. */
+  .check-feedback[data-outcome='miss'] [data-check-another] {
+    order: -1;
+    border-color: transparent;
+    background: var(--color-action);
+    box-shadow: var(--lens-shadow);
+    color: var(--color-on-action);
+    font-weight: var(--weight-strong);
+  }
+
+  .check-feedback[data-outcome='miss'] [data-check-next] {
+    border-color: var(--glass-edge);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
   }
 
   .btn-arrow {

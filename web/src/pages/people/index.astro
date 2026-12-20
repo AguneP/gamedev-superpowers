@@ -1,4 +1,5 @@
 ---
+import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
 import { DISCIPLINE_META, peopleProfiles } from '../../lib/people';
 import type { PersonDiscipline } from '../../lib/handbook';
@@ -22,19 +23,15 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
   description={`Explore ${peopleProfiles.length} game designers, engine programmers, graphics researchers and animators—with their talks, books, papers, shipped case studies and linked lessons.`}
 >
   <section class="container page" data-people-page>
-    <header class="people-head">
-      <p class="kicker">Research library</p>
-      <h1 class="page-title">People &amp; their work</h1>
-      <p class="lead">
-        Game designers, engineers, graphics researchers and animators whose talks, books, papers and shipped-game breakdowns anchor the library.
-        Pick a practitioner to trace their ideas back to the lessons they illuminate.
-      </p>
+    <StudioCover art="people" label="People">
+      <h1>Meet the <em>makers.</em></h1>
+      <p class="lead">Follow a designer, engineer or artist from their first-hand accounts to the techniques they used.</p>
       <ul class="hero-stats" aria-label="People overview">
         <li><strong>{peopleProfiles.length}</strong><span>practitioners</span></li>
         <li><strong>{totalWorks}</strong><span>cited works &amp; case studies</span></li>
         <li><strong>{totalLessons}</strong><span>lessons connected</span></li>
       </ul>
-    </header>
+    </StudioCover>
 
     <nav class="segments" aria-label="Research sections">
       <a href={url('sources/')}>Papers and talks</a>
@@ -83,9 +80,14 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
                     {person.lessons.length === 1 ? 'lesson' : 'lessons'}
                   </span>
                 </span>
-                <strong class="card-name">{person.name}</strong>
-                <span class="card-role">{person.role}</span>
-                <p class="card-known">Known for: {person.knownFor}</p>
+                <span class="card-id">
+                  <span class="monogram" aria-hidden="true">{person.name.split(/\s+/).map((word) => word[0]).filter(Boolean).slice(0, 2).join('')}</span>
+                  <span>
+                    <strong class="card-name">{person.name}</strong>
+                    <span class="card-role">{person.role}</span>
+                  </span>
+                </span>
+                <p class="card-known">{person.knownFor}</p>
                 <p class="card-bio">{person.bio}</p>
               </a>
             </li>
@@ -151,26 +153,8 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
     padding-bottom: var(--space-8);
   }
 
-  .people-head {
-    display: grid;
-    gap: var(--space-3);
-    max-width: var(--size-measure);
-  }
 
-  .kicker {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
 
-  .page-title {
-    font-size: var(--text-heading);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
-  }
 
   .lead {
     color: var(--color-text-muted);
@@ -199,29 +183,6 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
   .hero-stats span {
     color: var(--color-text-muted);
     font-size: var(--text-small);
-  }
-
-  .segments {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-  }
-
-  .segments > a {
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-control);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .segments > a:hover {
-    color: var(--color-text);
-  }
-
-  .segments > a[aria-current='page'] {
-    background: var(--color-surface-raised);
-    color: var(--color-text);
   }
 
   .controls {
@@ -309,12 +270,42 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
     border-radius: var(--radius-panel);
     background: var(--color-surface);
     text-decoration: none;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
   }
 
   .person-card > a:hover {
-    border-color: var(--stage-line, var(--color-control-line));
+    border-color: var(--color-accent-line);
+    transform: translateY(calc(-1 * var(--size-indicator)));
+  }
+
+  .person-card > a:hover .card-name {
+    color: var(--signal);
+  }
+
+  .card-id {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block: var(--space-2);
+  }
+
+  .card-id > span:last-child {
+    display: grid;
+    gap: var(--space-half);
+    min-width: 0;
+  }
+
+  .monogram {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--size-monogram-small);
+    aspect-ratio: 1;
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
     background: var(--color-surface-raised);
+    color: var(--cream);
+    font: italic var(--weight-strong) var(--text-body) var(--font-serif);
   }
 
   .card-top {
@@ -328,7 +319,7 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
   }
 
   .card-discipline {
-    color: var(--stage, var(--color-accent));
+    color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
   }
@@ -356,8 +347,13 @@ const totalLessons = new Set(peopleProfiles.flatMap((p) => p.lessons.map((l) => 
   }
 
   .card-bio {
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--color-text-muted);
     font-size: var(--text-small);
     line-height: var(--leading-snug);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 </style>

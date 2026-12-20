@@ -9,7 +9,7 @@ import {
 import { button, element, labels, lessonLink, marks, squareRow } from './ui';
 
 const shortDate = (day: number) =>
-  new Date(dayDate(day) + 'T12:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  new Date(dayDate(day) + 'T12:00:00Z').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));

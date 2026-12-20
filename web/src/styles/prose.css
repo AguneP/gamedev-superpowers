@@ -1,11 +1,12 @@
 /* Long-form reading: lesson text, deep dives, build guides and case studies.
-   Serif body at 17-19 px, about 68 characters a line, headings in the interface face
-   with space above them so a long lesson reads as parts, not as one wall. */
+   Interface face for the body at 17-19 px, about 68 characters a line, and the serif
+   display face for headings, as on every other page, with space above them so a long
+   lesson reads as parts, not as one wall. */
 
 .prose {
   max-width: var(--size-measure);
   color: var(--color-text);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--text-prose);
   font-optical-sizing: auto;
   line-height: var(--leading-prose);
@@ -18,7 +19,7 @@
 
 .prose :is(h2, h3, h4) {
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-weight: var(--weight-strong);
   text-wrap: balance;
   scroll-margin-top: calc(var(--header-height) + var(--space-5));
@@ -81,11 +82,10 @@
 
 .prose :not(pre) > code {
   padding: var(--space-code-inline);
-  border: var(--size-hairline) solid var(--color-line);
   border-radius: var(--radius-mark);
-  background: var(--color-surface-raised);
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
   font-size: var(--text-code);
-  white-space: break-spaces;
+  box-decoration-break: clone;
 }
 
 .prose blockquote {
@@ -268,6 +268,16 @@
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* Row headers name the thing being compared, so they read as text, not as column labels. */
+.table-wrap tbody th {
+  background: none;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+  white-space: normal;
 }
 
 .table-wrap tr:last-child td {

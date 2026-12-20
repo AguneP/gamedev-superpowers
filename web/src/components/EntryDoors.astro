@@ -1,116 +1,44 @@
 ---
+import StudioObject from './StudioObject.astro';
 import { totals } from '../lib/handbook';
 import { peopleProfiles } from '../lib/people';
 import { READY_PATHS } from '../lib/paths';
 import { url } from '../lib/site';
 ---
 
-<section class="container entry-doors" aria-label="Choose how to use the library">
-  <div class="door" data-stage="1">
-    <p class="door-kicker">Learning from the base</p>
-    <h2>Build real repertory step by step</h2>
-    <p class="door-desc">
-      New to game dev or picking up a new discipline? Follow one of {READY_PATHS.length} curated paths—or assemble your own custom sequence across {totals.lessons} lessons with live demos and scenario checks.
-    </p>
-    <div class="door-links">
-      <a class="door-primary" href={url('learn/?view=paths')}>Choose or build a path →</a>
-      <a class="door-secondary" href={url('learn/')}>Browse all 6 areas</a>
-      <a class="door-secondary" href={url('roadmap/')}>See curriculum order</a>
-    </div>
+<section class="container section entry-doors" aria-label="Explore the library">
+  <div class="door">
+    <StudioObject art="learn" />
+    <p class="kicker">Lessons</p>
+    <h2>Pick a <em>path.</em></h2>
+    <p>Follow one of {READY_PATHS.length} paths or make your own from {totals.lessons} lessons.</p>
+    <a class="link-primary" href={url('learn/?view=paths')}>Choose a path →</a>
+    <a class="link-quiet" href={url('learn/?view=all')}>All lessons</a>
   </div>
-
-  <div class="door" data-stage="5">
-    <p class="door-kicker">Researching a real problem</p>
-    <h2>Jump straight to causes, talks &amp; people</h2>
-    <p class="door-desc">
-      Already shipping games? Diagnose a bug by symptom, trace {totals.sources} primary talks and papers, study {totals.cases} shipped-game breakdowns, or follow {peopleProfiles.length} practitioners.
-    </p>
-    <div class="door-links">
-      <a class="door-primary" href={url('symptoms/')}>Diagnose a symptom →</a>
-      <a class="door-secondary" href={url('sources/')}>Browse sources</a>
-      <a class="door-secondary" href={url('people/')}>Explore people</a>
-    </div>
+  <div class="door">
+    <StudioObject art="sources" />
+    <p class="kicker">Research</p>
+    <h2>Trace an <em>idea.</em></h2>
+    <p>Find talks, books and papers from {peopleProfiles.length} people who make games.</p>
+    <a class="link-primary" href={url('sources/')}>Browse sources →</a>
+    <a class="link-quiet" href={url('people/')}>People</a>
   </div>
 </section>
 
 <style>
-  .entry-doors {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    padding-top: var(--space-6);
-  }
-
+  .entry-doors { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-5); }
   .door {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line-strong);
+    position: relative;
+    padding: var(--space-6);
+    background: var(--desk), var(--glass);
+    border: var(--size-hairline) solid var(--glass-edge);
     border-radius: var(--radius-panel);
-    background: var(--color-surface);
+    box-shadow: var(--glass-depth);
   }
-
-  .door-kicker {
-    color: var(--stage, var(--color-accent));
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  h2 {
-    font-size: var(--text-title);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-tight);
-  }
-
-  .door-desc {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
-  }
-
-  .door-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding-top: var(--space-2);
-  }
-
-  .door-primary {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-control-small);
-    padding: var(--space-1) var(--space-4);
-    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
-    border-radius: var(--radius-control);
-    background: var(--stage-soft, var(--color-accent-soft));
-    color: var(--stage, var(--color-accent));
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .door-primary:hover {
-    border-color: var(--stage, var(--color-accent));
-  }
-
-  .door-secondary {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .door-secondary:hover {
-    color: var(--color-text);
-    text-decoration: underline;
-  }
-
-  @media (max-width: 48rem) {
-    .entry-doors {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
+  .door :global(.studio-object) { position: absolute; width: 39%; height: auto; right: 0; top: 14%;  }
+  .door h2 { font-size: var(--card-title); margin-block: var(--space-3); }
+  .door p:not(.kicker) { max-width: 62%; color: var(--color-text-muted); }
+  .door a { display: inline-block; margin: var(--space-5) var(--space-4) 0 0; }
+  @media (width < 63rem) { .entry-doors { grid-template-columns: 100%; } .door :global(.studio-object) { max-width: var(--size-card-min); top: 5%; } }
+  @media (width < 34rem) { .door { padding: var(--space-4); } .door :global(.studio-object) { top: 36%; } }
 </style>

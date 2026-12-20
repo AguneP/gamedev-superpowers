@@ -69,6 +69,11 @@
       <ul class="demo-captions" aria-label="What each view shows"></ul>
       <div class="demo-params"></div>
       <details class="demo-help"><summary>What you are looking at</summary><p class="demo-hint">${def.hint || ''}</p></details>`;
+    if (def.dragY) {
+      const help = host.querySelector('.demo-help');
+      const note = host.querySelector('.demo-note');
+      if (note) help.append(note);
+    }
     const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d');
     let sc = 1; // the canvas keeps the demo's aspect ratio through its width and height attributes
     // render at the size the canvas is shown at (times the screen's pixel ratio), so text and lines stay sharp when it is stretched
@@ -79,6 +84,8 @@
     const speed = host.querySelector('.demo-more select');
     const pause = host.querySelector('[data-a="pause"]');
     const paramsEl = host.querySelector('.demo-params');
+    // Chromium has no styleable filled track, so the stylesheet paints the fill from --fill.
+    const fill = (el) => el.style.setProperty('--fill', (((el.valueAsNumber - +el.min) / ((+el.max - +el.min) || 1)) * 100).toFixed(1) + '%');
     function renderParams() {
       host.querySelector('.demo-hint').textContent = def.help?.(P) || def.hint || '';
       paramsEl.innerHTML = def.params.filter(p=>!def.visible || def.visible(p,P)).map((p) => {
@@ -88,6 +95,7 @@
         const changed = v !== p.v;
         return `<label class="dp ${changed ? 'changed' : ''}"><span>${p.label} <b>${fmt(p, v)}</b></span><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}"></label>`;
       }).join('');
+      paramsEl.querySelectorAll('input[type="range"]').forEach(fill);
     }
     renderParams();
     const st = { S: def.init(P), visible: false, paused: false, last: 0 };
@@ -104,11 +112,13 @@
     scrub?.addEventListener('input', () => {
       setPaused(true);
       st.S.t = scrub.valueAsNumber;
+      fill(scrub);
       dirty = true;
     });
     function syncTime() {
       if (!scrub) return;
       scrub.value = st.S.t;
+      fill(scrub);
       scrub.nextElementSibling.value = st.S.t.toFixed(2) + ' / ' + def.duration.toFixed(1) + ' s';
     }
     syncTime();
@@ -117,7 +127,7 @@
       const k = e.target.dataset.k; if (!k) return; const p = def.params.find((x) => x.k === k);
       dirty = true;
       P[k] = p.type === 'bool' ? e.target.checked : p.type === 'select' ? e.target.value : +e.target.value;
-      const lab = e.target.closest('.dp'); if (p.type !== 'bool' && p.type !== 'select') { lab.querySelector('b').textContent = fmt(p, P[k]); lab.classList.toggle('changed', P[k] !== p.v); }
+      const lab = e.target.closest('.dp'); if (p.type !== 'bool' && p.type !== 'select') { fill(e.target); lab.querySelector('b').textContent = fmt(p, P[k]); lab.classList.toggle('changed', P[k] !== p.v); }
       def.prepare?.(P);
       if (p.reset) restart();
       if (def.visible && p.type === 'select') {
@@ -165,6 +175,23 @@
       held = def.play.tap !== 'steer' ? def.play.tap : Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx < 0 ? 'ArrowLeft' : 'ArrowRight') : dy < 0 ? 'ArrowUp' : 'ArrowDown';
       I.keys.add(held); I.pressed.add(held);
     }
+    // A vertical drag uses the same range control as the keyboard.
+    if (def.dragY) {
+      const drag = (event) => {
+        const field = paramsEl.querySelector('input[data-k="' + def.dragY + '"]');
+        const rect = canvas.getBoundingClientRect();
+        const fraction = U.clamp((event.clientY - rect.top) / rect.height, 0, 1);
+        field.valueAsNumber = Number(field.max) - fraction * (field.max - field.min);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      canvas.addEventListener('pointerdown', event => {
+        canvas.setPointerCapture(event.pointerId);
+        drag(event);
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (canvas.hasPointerCapture(event.pointerId)) drag(event);
+      });
+    }
     const pos = (e) => { const r = canvas.getBoundingClientRect(); I.mouse.x = ((e.clientX - r.left) / r.width) * U.W; I.mouse.y = ((e.clientY - r.top) / r.height) * H; };
     canvas.addEventListener('pointermove', (e) => { pos(e); I.mouse.inside = true; dirty = true; });
     canvas.addEventListener('pointerleave', () => { I.mouse.inside = false; release(); dirty = true; });
@@ -199,9 +226,10 @@
       for (let k = lines.length; k < captionItems.length; k++) captionItems[k].hidden = true;
     }
     const demo = { visible: false };
-    host._demo = demo; io.observe(host);
+    // watch the canvas, not the host: a page may lay the host out with display: contents, which has no box to intersect
+    host._demo = canvas._demo = demo; io.observe(canvas);
     function frame(t) {
-      if (!host.isConnected) { resize.disconnect(); def.dispose?.(st.S); io.unobserve(host); return; }
+      if (!host.isConnected) { resize.disconnect(); def.dispose?.(st.S); io.unobserve(canvas); return; }
       requestAnimationFrame(frame);
       const dt = Math.min(0.05, (t - (st.last || t)) / 1000); st.last = t;
       if (!demo.visible) return;

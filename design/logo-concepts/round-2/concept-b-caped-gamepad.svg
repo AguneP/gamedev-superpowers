@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="GameDev Superpowers — Hero Gamepad">
+  <defs>
+    <linearGradient id="cape-red" x1="6" y1="12" x2="22" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0463a" />
+      <stop offset="100%" stop-color="#c92a21" />
+    </linearGradient>
+    <style>
+      .pad { fill: #f6f4ec; }
+      .cut { fill: #101112; }
+      .btn { fill: #ff5a4e; }
+      .streak { stroke: #a3a7a9; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+      .fold { fill: #c92a21; opacity: 0.72; }
+      @media (prefers-color-scheme: light) {
+        .pad { fill: #191b1d; }
+        .cut { fill: #f4f3ee; }
+        .btn { fill: #ff5a4e; }
+        .streak { stroke: #565654; }
+      }
+    </style>
+  </defs>
+  <!-- Flight speed streaks -->
+  <path class="streak" d="M2.5 7 L8.5 5.6" />
+  <path class="streak" d="M1.8 12.2 L6.8 11" />
+  <!-- Billowing superhero cape streaming behind the flying gamepad -->
+  <path fill="url(#cape-red)" d="M13 10.5 C8.5 13.5 4.8 17.2 1.8 23.6 Q6.6 24 9.6 22.2 Q8.4 26.2 6.2 29.4 C13.8 28 19.2 24.4 23 16.4 Z" />
+  <path class="fold" d="M9.6 22.2 Q14.8 20.8 20 15.8 L23 16.4 C19.2 24.4 13.8 28 6.2 29.4 Q8.4 26.2 9.6 22.2 Z" />
+  <!-- Hero gamepad soaring upward-right -->
+  <g transform="rotate(-11 20 11.5)">
+    <path class="pad" d="M12.2 5.4 H27.2 Q30.4 5.4 31 9.2 L31.6 13.8 Q31.8 17.6 28.4 17.6 Q25.6 17.6 23.8 14.2 H15.6 Q13.8 17.6 11 17.6 Q7.6 17.6 7.8 13.8 L8.4 9.2 Q9 5.4 12.2 5.4 Z" />
+    <!-- Bold left analog stick cutout -->
+    <circle class="cut" cx="13.6" cy="10.6" r="2.6" />
+    <!-- Bold right action buttons -->
+    <circle class="cut" cx="22.4" cy="11.8" r="1.9" />
+    <circle class="btn" cx="26.6" cy="9.4" r="2.0" />
+  </g>
+</svg>

@@ -13,7 +13,7 @@ export const keyFrame: Record<LookScene, number> = {
   easing: 0.93, filtering: 0, bounce: 0.7, pointing: 0.84,
   deadzone: 0.65, parallax: 1.2, culling: 0.75, dithering: 0,
 };
-const BACKING = '#0d1413';
+const BACKING = '#101112';
 
 let kit: Promise<PixelKit> | undefined;
 export const loadKit = () => (kit ??= loadEngine().then(({ U }) => U));

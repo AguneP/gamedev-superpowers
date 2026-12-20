@@ -399,7 +399,7 @@ export function levelMix(list: Lesson[]) {
 export const stageTone = (stage: number) => String(((Math.max(stage, 1) - 1) % 6) + 1);
 
 /** Pixel-art world theme for each stage. */
-export const STAGE_THEMES = ['city', 'dusk', 'desert', 'dawn', 'snow', 'space'] as const;
+export const STAGE_THEMES = ['night', 'dusk', 'snow', 'cavern', 'lab', 'space'] as const;
 export const stageTheme = (stage: number) => STAGE_THEMES[(Math.max(stage, 1) - 1) % STAGE_THEMES.length];
 
 const skillMeta = JSON.parse(readFileSync(resolve('../data/skills.json'), 'utf8')) as Record<string, { name: string }>;
@@ -418,7 +418,22 @@ export function chapterIconPath(chapterId: string): string {
 
 export const readingMinutes = (words: number) => Math.max(1, Math.round(words / 220));
 
-export function lessonWords(lesson: Lesson, deepDiveMarkdown = '') {
+const deepMarkdownCache = new Map<string, string>();
+function deepMarkdown(slug: string) {
+  if (!deepMarkdownCache.has(slug)) {
+    const path = resolve('../data/lessons', `${slug}.md`);
+    deepMarkdownCache.set(slug, existsSync(path) ? readFileSync(path, 'utf8') : '');
+  }
+  return deepMarkdownCache.get(slug)!;
+}
+
+/** Words a reader meets in the lesson, including its deep-dive article when it has one. */
+export function lessonWords(lesson: Lesson, deepDiveMarkdown = deepMarkdown(lesson.slug)) {
   const body = [lesson.text, ...lesson.sections.map(([, text]) => text), deepDiveMarkdown].join(' ');
   return body.split(/\s+/).filter(Boolean).length;
+}
+
+/** Time a lesson takes: reading, plus a couple of minutes with the demo and one for the check question. */
+export function lessonMinutes(lesson: Lesson) {
+  return readingMinutes(lessonWords(lesson)) + (findDemoScripts(lesson.slug) ? 2 : 0) + (questions[lesson.slug] ? 1 : 0);
 }

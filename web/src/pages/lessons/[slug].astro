@@ -1,8 +1,9 @@
 ---
-// Reworked human lesson page: focused interactive reading experience, prominent Sources
-// showcase, playful per-step reading points in the sidebar, compact Related & Agent bars,
-// and a clean handoff to the dedicated /lessons/<slug>/check/ recall question (which
-// automatically marks the lesson complete and awards mastery XP).
+// Human lesson page, read as a deck: the demo first, then one section per step with a
+// pager and segmented progress (or every step stacked in "one page" mode), reading points
+// in the sidebar, and a finish step that hands off to the /lessons/<slug>/check/ question
+// (which marks the lesson complete and awards mastery XP).
+import ShadowGeometry from '../../components/ShadowGeometry.astro';
 import AgentPanel from '../../components/AgentPanel.astro';
 import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
@@ -15,18 +16,16 @@ import {
   firstSentences,
   lessonLevel,
   lessonSection,
-  lessonWords,
+  lessonMinutes,
   lessons,
   questions,
-  readingMinutes,
   relatedLessons,
   stageTone,
   type Reference,
 } from '../../lib/handbook';
-import { deepDivePath, loadDeepDive, renderInline, renderMarkdown, splitIntoBullets, stripMarks } from '../../lib/markdown';
+import { loadDeepDive, renderCodeBlock, renderInline, renderMarkdown, splitIntoBullets, stripMarks } from '../../lib/markdown';
 import { peopleForSlugs } from '../../lib/people';
 import { casePageUrl, lessonPageUrl, personPageUrl, url } from '../../lib/site';
-import { existsSync, readFileSync } from 'node:fs';
 import '../../styles/demo.css';
 
 export function getStaticPaths() {
@@ -36,7 +35,8 @@ export function getStaticPaths() {
 function sourceKind(ref: Reference): string {
   const hay = `${ref.title} ${ref.where ?? ''} ${ref.url}`.toLowerCase();
   if (hay.includes('gdc') || hay.includes('youtube') || hay.includes('talk') || hay.includes('conference')) return 'Talk';
-  if (hay.includes('github.com') || hay.includes('.c') || hay.includes('.cpp') || hay.includes('.asm') || hay.includes('source code')) return 'Source code';
+  // Match file extensions only at the end of the URL, so .com addresses don't count as C source.
+  if (/github\.com|gitlab\.com|source code/.test(hay) || /\.(c|cc|cpp|h|hpp|asm)([?#]|$)/i.test(ref.url)) return 'Source code';
   if (hay.includes('siggraph') || hay.includes('arxiv') || hay.includes('ieee') || hay.includes('acm') || hay.includes('paper') || hay.includes('.pdf')) return 'Paper';
   if (hay.includes('book') || hay.includes('press') || hay.includes('edition') || hay.includes('gems')) return 'Book';
   if (hay.includes('docs.') || hay.includes('manual') || hay.includes('reference') || hay.includes('unreal') || hay.includes('unity') || hay.includes('godot')) return 'Docs';
@@ -44,8 +44,12 @@ function sourceKind(ref: Reference): string {
 }
 
 const lesson = lessons.find(({ slug }) => slug === Astro.params.slug)!;
-const deepDive = loadDeepDive(lesson.slug);
-const deepSource = deepDive && existsSync(deepDivePath(lesson.slug)) ? readFileSync(deepDivePath(lesson.slug), 'utf8') : '';
+const geometryMarker = '<!--shadow-geometry-->';
+const deepDive = loadDeepDive(lesson.slug, (code, lang) =>
+  lesson.slug === 'shadow-maps' && lang === 'text' && code.includes('C0')
+    ? geometryMarker
+    : renderCodeBlock(code, lang),
+);
 const chapter = chapterOf(lesson)!;
 const tone = stageTone(chapter.stage);
 const position = chapter.lessons.indexOf(lesson);
@@ -57,11 +61,14 @@ const related = relatedLessons(lesson);
 const demo = findDemoScripts(lesson.slug);
 const question = questions[lesson.slug];
 const level = lessonLevel(lesson);
-const minutes = readingMinutes(lessonWords(lesson, deepSource));
+const minutes = lessonMinutes(lesson);
 const chapterSlugs = chapter.lessons.map(({ slug }) => slug).join(' ');
 
+const reservedIds = new Set(['simulation', 'overview', 'variants', 'shipped-games', 'timeline', 'science', 'sources', 'finish']);
+// Lesson-authored headings (a "Sources" h3, say) must not reuse the ids of the page's own slides.
+const safeIds = (html: string) => html.replace(/\sid="([^"]+)"/g, (match, id) => (reservedIds.has(id) ? ` id="notes-${id}"` : match));
 const implementationRaw = lessonSection(lesson, 'Implementation example');
-const implementationHtml = implementationRaw ? renderMarkdown(implementationRaw).html : '';
+const implementationHtml = implementationRaw ? safeIds(renderMarkdown(implementationRaw).html) : '';
 const whenToUse = lessonSection(lesson, 'When to use it');
 const whyToday = lessonSection(lesson, 'Why it matters today');
 const mistakesRaw = lessonSection(lesson, 'Common mistakes') || lessonSection(lesson, 'Common myths');
@@ -71,7 +78,7 @@ const mistakes = mistakesRaw ? splitIntoBullets(mistakesRaw) : [];
 const knownSections = new Set(['When to use it', 'Implementation example', 'Common mistakes', 'Common myths', 'Why it matters today', 'Timeline']);
 const extraSections = lesson.sections
   .filter(([title]) => !knownSections.has(title))
-  .map(([title, body]) => ({ title, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), html: renderMarkdown(body).html }));
+  .map(([title, body]) => ({ title, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), html: safeIds(renderMarkdown(body).html) }));
 
 const timeline = lessonSection(lesson, 'Timeline')
   .split('\n')
@@ -93,22 +100,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const campaignChapterUrl = `${url('learn/')}#${chapter.id}`;
 const checkUrl = `${lessonPageUrl(lesson.slug)}check/`;
 
-// Steps for the playful sidebar progress tracker (each step grants +5 reading points)
-const outline = [
-  demo && { id: 'simulation', text: 'Interactive simulation', pts: 5 },
+// The lesson reads as a deck of slides, one idea at a time, like the Build pages.
+// Without JavaScript (or in "one page" mode) every slide simply stacks.
+type Slide = { id: string; title: string; kind: string; html?: string; pts: number };
+const deepChunks = deepDive ? safeIds(deepDive.html).split(/(?=<h2[\s>])/) : [];
+const deepIntro = deepChunks.length && !deepChunks[0].startsWith('<h2') ? deepChunks.shift()! : '';
+const deepTitle = (chunk: string) => {
+  // Ids arrive already renamed by safeIds (a "Sources" heading becomes notes-sources).
+  const id = chunk.match(/<h2[^>]*\bid="([^"]+)"/)?.[1] ?? '';
+  const heading = deepDive?.headings.find((h) => h.level === 2 && (h.id === id || `notes-${h.id}` === id));
+  return { id, title: heading ? stripMarks(heading.text) : id };
+};
+const practiceId = studies.length ? 'shipped-games' : timeline.length ? 'timeline' : brain ? 'science' : '';
+const practiceTitle = studies.length ? 'Shipped games' : timeline.length ? 'Timeline' : 'The science behind it';
+const slides: Slide[] = [
+  { id: demo ? 'simulation' : 'overview', title: demo ? 'Try it' : 'Overview', kind: 'play', pts: 5 },
   ...(deepDive
-    ? deepDive.headings.filter((heading) => heading.level === 2).map((heading) => ({ id: heading.id, text: stripMarks(heading.text), pts: 5 }))
+    ? deepChunks.map((chunk) => ({ ...deepTitle(chunk), kind: 'deep', html: chunk.replace(/(<h2[^>]*?)\s+id="[^"]*"/, '$1'), pts: 5 }))
     : [
-        whyToday && { id: 'why-it-matters', text: 'Why it matters today', pts: 5 },
-        whenToUse && { id: 'when-to-use-it', text: 'When to use it', pts: 5 },
-        implementationHtml && { id: 'implementation', text: 'Implementation', pts: 5 },
-        mistakes.length > 0 && { id: 'mistakes', text: mistakesTitle, pts: 5 },
-        ...extraSections.map(({ id, title }) => ({ id, text: title, pts: 5 })),
+        (whyToday || whenToUse) && {
+          id: whyToday ? 'why-it-matters' : 'when-to-use-it',
+          title: whyToday && whenToUse ? 'Why and when' : whyToday ? 'Why it matters today' : 'When to use it',
+          kind: 'why',
+          pts: 5,
+        },
+        implementationHtml && { id: 'implementation', title: 'Implementation', kind: 'implementation', pts: 5 },
+        mistakes.length > 0 && { id: 'mistakes', title: mistakesTitle, kind: 'mistakes', pts: 5 },
+        ...extraSections.map(({ id, title, html }) => ({ id: reservedIds.has(id) ? `notes-${id}` : id, title, kind: 'extra', html, pts: 5 })),
       ]),
-  lesson.family && { id: 'variants', text: 'Trade-offs across variants', pts: 5 },
-  studies.length > 0 && { id: 'shipped-games', text: 'Shipped games', pts: 5 },
-  sources.length > 0 && { id: 'sources', text: `Sources (${sources.length})`, pts: 5 },
-].filter((item): item is { id: string; text: string; pts: number } => Boolean(item));
+  lesson.family && { id: 'variants', title: 'Trade-offs across variants', kind: 'variants', pts: 5 },
+  practiceId && { id: practiceId, title: practiceTitle, kind: 'practice', pts: 5 },
+  sources.length > 0 && { id: 'sources', title: `Sources (${sources.length})`, kind: 'sources', pts: 5 },
+  { id: 'finish', title: question ? 'Check yourself' : next ? 'Up next' : 'Finish', kind: 'finish', pts: 0 },
+].filter((item): item is Slide => Boolean(item));
+const withGeometry = (html: string) => html.split(geometryMarker);
+const outline = slides.filter((slide) => slide.pts > 0).map(({ id, title, pts }) => ({ id, text: title, pts }));
 
 const totalReadPts = outline.reduce((sum, item) => sum + item.pts, 0);
 
@@ -154,75 +180,102 @@ const schema = {
           {deepDive && <span class="tag tag-deep">Deep dive</span>}
           <span class="meta-item">{minutes} min read</span>
           {sources.length > 0 && <a class="meta-anchor" href="#sources">{sources.length} sources ↓</a>}
-          {question && <a class="meta-check-link" href={checkUrl}>Answer question →</a>}
         </div>
       </header>
 
-      {
-        demo && (
-          <section id="simulation" class="sim-stage" data-step-section="simulation" aria-label="Interactive simulation">
-            <div class="demo" data-slug={lesson.slug} data-scripts={demo} />
-          </section>
-        )
-      }
+      <nav class="lesson-stepper" aria-label="Lesson steps" data-stepper hidden>
+        <div class="stepper-row">
+          <p class="stepper-now">
+            <span class="stepper-count" data-step-count>01 / {String(slides.length).padStart(2, '0')}</span>
+            <strong data-step-title>{slides[0].title}</strong>
+          </p>
+          <button type="button" class="stepper-mode" data-flow-toggle aria-pressed="false">One page</button>
+        </div>
+        <ol class="stepper-dots" style={`--steps: ${slides.length}`}>
+          {slides.map((slide, index) => (
+            <li>
+              <a href={'#' + slide.id} data-step-dot={slide.id} title={slide.title}>
+                <span class="visually-hidden">Step {index + 1}: {slide.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-      <div class="lesson-body prose">
-        <p class="overview" set:html={renderInline(lesson.text)} />
-
-        {
-          deepDive ? (
-            <Fragment set:html={deepDive.html} />
-          ) : (
-            <>
-              {(whyToday || whenToUse) && (
+      <div class="lesson-deck" data-deck>
+        {slides.map((slide) => (
+          <section id={slide.id} class:list={['lesson-slide', `slide-${slide.kind}`]} data-slide data-slide-title={slide.title} data-step-section={slide.id} tabindex="-1">
+            {slide.kind === 'play' && (
+              <>
+                {demo && (
+                  <section class="sim-stage" aria-label="Interactive simulation">
+                    <div class="demo" data-slug={lesson.slug} data-scripts={demo} />
+                  </section>
+                )}
+                <div class="lesson-body prose">
+                  <p class="overview" set:html={renderInline(lesson.text)} />
+                  {deepIntro && withGeometry(deepIntro).map((part, index) => (
+                    <>
+                      {index > 0 && <ShadowGeometry />}
+                      <Fragment set:html={part} />
+                    </>
+                  ))}
+                </div>
+              </>
+            )}
+            {slide.kind === 'deep' && (
+              <div class="lesson-body prose">
+                {withGeometry(slide.html!).map((part, index) => (
+                  <>
+                    {index > 0 && <ShadowGeometry />}
+                    <Fragment set:html={part} />
+                  </>
+                ))}
+              </div>
+            )}
+            {slide.kind === 'why' && (
+              <div class="lesson-body prose">
                 <div class="insight-pair" data-two={whyToday && whenToUse ? 'true' : undefined}>
                   {whyToday && (
-                    <section id="why-it-matters" class="insight-card" data-step-section="why-it-matters">
+                    <div class="insight-card">
                       <h2>Why it matters today</h2>
                       <p set:html={renderInline(whyToday)} />
-                    </section>
+                    </div>
                   )}
                   {whenToUse && (
-                    <section id="when-to-use-it" class="insight-card" data-step-section="when-to-use-it">
+                    <div class="insight-card" id={whyToday ? 'when-to-use-it' : undefined}>
                       <h2>When to use it</h2>
                       <p set:html={renderInline(whenToUse)} />
-                    </section>
+                    </div>
                   )}
                 </div>
-              )}
-
-              {implementationHtml && (
-                <section id="implementation" class="lesson-block" data-step-section="implementation">
-                  <h2>Implementation</h2>
-                  <Fragment set:html={implementationHtml} />
-                </section>
-              )}
-
-              {mistakes.length > 0 && (
-                <section id="mistakes" class="lesson-block" data-step-section="mistakes">
-                  <h2>{mistakesTitle}</h2>
-                  <ul class="mistakes-grid">
-                    {mistakes.map((item) => (
-                      <li set:html={renderInline(item)} />
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {extraSections.map((section) => (
-                <section id={section.id} class="lesson-block" data-step-section={section.id}>
-                  <h2>{section.title}</h2>
-                  <Fragment set:html={section.html} />
-                </section>
-              ))}
-            </>
-          )
-        }
-
-        {
-          lesson.family && (
-            <section id="variants" class="lesson-block" data-step-section="variants">
-              <h2>Trade-offs across variants</h2>
+              </div>
+            )}
+            {slide.kind === 'implementation' && (
+              <div class="lesson-body prose">
+                <h2>Implementation</h2>
+                <Fragment set:html={implementationHtml} />
+              </div>
+            )}
+            {slide.kind === 'mistakes' && (
+              <div class="lesson-body prose">
+                <h2>{mistakesTitle}</h2>
+                <ul class="mistakes-grid">
+                  {mistakes.map((item) => (
+                    <li set:html={renderInline(item)} />
+                  ))}
+                </ul>
+              </div>
+            )}
+            {slide.kind === 'extra' && (
+              <div class="lesson-body prose">
+                <h2>{slide.title}</h2>
+                <Fragment set:html={slide.html} />
+              </div>
+            )}
+            {slide.kind === 'variants' && lesson.family && (
+              <div class="lesson-body prose">
+                <h2>Trade-offs across variants</h2>
               <p set:html={renderInline(lesson.family.intro)} />
               <div class="table-wrap">
                 <table>
@@ -248,159 +301,164 @@ const schema = {
                   </tbody>
                 </table>
               </div>
-            </section>
-          )
-        }
-
-        {
-          brain && (
-            <aside class="callout callout-tip">
-              <p class="callout-title">The science behind it</p>
-              <p>
-                {brain.fact}
-                {brain.caveat ? ` ${brain.caveat}` : ''}
-              </p>
-              <p class="source-line">
-                <a href={brain.source.url} target="_blank" rel="noopener noreferrer">{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
-              </p>
-            </aside>
-          )
-        }
-
-        {
-          timeline.length > 0 && (
-            <section id="timeline" class="lesson-block">
-              <h2>Timeline</h2>
-              <ol class="timeline">
-                {timeline.map(({ year, text }) => (
-                  <li>
-                    <b>{year}</b>
-                    <span set:html={renderInline(text)} />
+              </div>
+            )}
+            {slide.kind === 'practice' && (
+              <div class="lesson-body prose">
+                {studies.length > 0 && (
+                  <div class="lesson-block">
+                    <h2>Shipped games</h2>
+                  <ul class="studies">
+                    {studies.map((study) => (
+                      <li>
+                        <span class="kicker">{study.game}</span>
+                        <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
+                        <p set:html={renderInline(study.takeaway)} />
+                      </li>
+                    ))}
+                  </ul>
+                  </div>
+                )}
+                {timeline.length > 0 && (
+                <div class="lesson-block" id={practiceId === 'timeline' ? undefined : 'timeline'}>
+                  <h2>Timeline</h2>
+                  <ol class="timeline">
+                    {timeline.map(({ year, text }) => (
+                      <li>
+                        <b>{year}</b>
+                        <span set:html={renderInline(text)} />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                )}
+                {brain && (
+                <aside class="callout callout-tip">
+                  <p class="callout-title">The science behind it</p>
+                  <p>
+                    {brain.fact}
+                    {brain.caveat ? ` ${brain.caveat}` : ''}
+                  </p>
+                  <p class="source-line">
+                    <a href={brain.source.url} target="_blank" rel="noopener noreferrer">{brain.source.title}</a>, {[brain.source.by, brain.source.year].filter(Boolean).join(', ')}
+                  </p>
+                </aside>
+                )}
+              </div>
+            )}
+            {slide.kind === 'sources' && (
+              <div class="sources-showcase" aria-labelledby="sources-heading">
+              <header class="sources-head">
+                <div>
+                  <p class="kicker">Primary references</p>
+                  <h2 id="sources-heading">Papers, talks, books &amp; source code</h2>
+                </div>
+                <span class="sources-count">{sources.length} {sources.length === 1 ? 'source' : 'sources'}</span>
+              </header>
+              <ol class="sources-grid">
+                {sources.map((ref, idx) => (
+                  <li class="source-card" data-primary={idx === 0 ? 'true' : undefined}>
+                    <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                      <span class="source-card-top">
+                        <span class="source-kind">{sourceKind(ref)}</span>
+                        <span class="source-ext" aria-hidden="true">↗</span>
+                      </span>
+                      <strong class="source-title">{ref.title}</strong>
+                      {[ref.by, ref.year, ref.where].filter(Boolean).length > 0 && (
+                        <span class="source-byline">{[ref.by, ref.year, ref.where].filter(Boolean).join(' · ')}</span>
+                      )}
+                      {ref.why && <p class="source-why" set:html={renderInline(ref.why)} />}
+                    </a>
                   </li>
                 ))}
               </ol>
-            </section>
-          )
-        }
-
-        {
-          studies.length > 0 && (
-            <section id="shipped-games" class="lesson-block" data-step-section="shipped-games">
-              <h2>Shipped games</h2>
-              <ul class="studies">
-                {studies.map((study) => (
-                  <li>
-                    <span class="kicker">{study.game}</span>
-                    <a href={casePageUrl(caseSlug(study))}>{study.title}</a>
-                    <p set:html={renderInline(study.takeaway)} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-      </div>
-
-      {
-        sources.length > 0 && (
-          <section id="sources" class="sources-showcase" data-step-section="sources" aria-labelledby="sources-heading">
-            <header class="sources-head">
-              <div>
-                <p class="kicker">Primary references</p>
-                <h2 id="sources-heading">Papers, talks, books &amp; source code</h2>
+              {lessonPeople.length > 0 && (
+                <p class="sources-people">
+                  <span>People cited here:</span>{' '}
+                  {lessonPeople.map((person, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={personPageUrl(person.slug)}>{person.name}</a>
+                    </>
+                  ))}
+                </p>
+              )}
               </div>
-              <span class="sources-count">{sources.length} {sources.length === 1 ? 'source' : 'sources'}</span>
-            </header>
-            <ol class="sources-grid">
-              {sources.map((ref, idx) => (
-                <li class="source-card" data-primary={idx === 0 ? 'true' : undefined}>
-                  <a href={ref.url} target="_blank" rel="noopener noreferrer">
-                    <span class="source-card-top">
-                      <span class="source-kind">{sourceKind(ref)}</span>
-                      <span class="source-ext" aria-hidden="true">↗</span>
-                    </span>
-                    <strong class="source-title">{ref.title}</strong>
-                    {[ref.by, ref.year, ref.where].filter(Boolean).length > 0 && (
-                      <span class="source-byline">{[ref.by, ref.year, ref.where].filter(Boolean).join(' · ')}</span>
-                    )}
-                    {ref.why && <p class="source-why" set:html={renderInline(ref.why)} />}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            {lessonPeople.length > 0 && (
-              <p class="sources-people">
-                <span>People cited here:</span>{' '}
-                {lessonPeople.map((person, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    <a href={personPageUrl(person.slug)}>{person.name}</a>
-                  </>
-                ))}
-              </p>
+            )}
+            {slide.kind === 'finish' && (
+              <>
+              <section class="finish-handoff" aria-label="Finish this lesson">
+                {
+                  question ? (
+                    <a class="answer-cta" href={checkUrl} data-answer-cta>
+                      <div class="answer-cta-copy">
+                        <span class="kicker" data-answer-kicker>Finish lesson · auto-marks complete</span>
+                        <strong>Answer the check question</strong>
+                        <span class="muted">Test recall on a real scenario without peeking to earn +25 XP and advance.</span>
+                      </div>
+                      <span class="answer-cta-btn">
+                        <span>Answer question</span>
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </a>
+                  ) : next ? (
+                    <a class="answer-cta" href={lessonPageUrl(next.slug)} rel="next">
+                      <div class="answer-cta-copy">
+                        <span class="kicker">{nextInChapter ? 'Up next' : `Next chapter: ${nextChapter?.title}`}</span>
+                        <strong>{next.name}</strong>
+                        <span class="muted" set:html={renderInline(next.tagline)} />
+                      </div>
+                      <span class="answer-cta-btn">
+                        <span>Continue</span>
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </a>
+                  ) : null
+                }
+
+                <nav class="finish-nav" aria-label="Lesson navigation">
+                  {previous ? <a href={lessonPageUrl(previous.slug)} rel="prev">← {previous.name}</a> : <a href={campaignChapterUrl}>← {chapter.title} trail</a>}
+                  {previous && <a href={campaignChapterUrl}>{chapter.title} trail</a>}
+                  {next && <a href={lessonPageUrl(next.slug)} rel="next">Skip to {next.name} →</a>}
+                </nav>
+              </section>
+
+              <details class="lesson-extras">
+                <summary>
+                  <span>More on this lesson</span>
+                  <small>{[related.length > 0 && 'related lessons', lesson.terms?.length && 'other names', 'agent brief'].filter(Boolean).join(' · ')}</small>
+                </summary>
+                <div class="lesson-extras-body">
+                  {related.length > 0 && (
+                    <section class="related-strip" aria-labelledby="related">
+                      <h2 id="related">Related</h2>
+                      <ul>
+                        {related.map((item) => (
+                          <li>
+                            <a href={lessonPageUrl(item.slug)} title={stripMarks(item.tagline)}>
+                              <span>{item.name}</span>
+                              <span aria-hidden="true">→</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                  {lesson.terms?.length ? <p class="terms-foot">Also called: {lesson.terms.join(', ')}</p> : null}
+                  <AgentPanel lesson={lesson} />
+                </div>
+              </details>
+              </>
             )}
           </section>
-        )
-      }
+        ))}
 
-      <!-- Primary Completion Handoff: Answer Question on dedicated recall page -->
-      <section class="finish-handoff" aria-label="Finish this lesson">
-        {
-          question ? (
-            <a class="answer-cta" href={checkUrl} data-answer-cta>
-              <div class="answer-cta-copy">
-                <span class="kicker" data-answer-kicker>Finish lesson · auto-marks complete</span>
-                <strong>Answer the check question</strong>
-                <span class="muted">Test recall on a real scenario without peeking to earn +25 XP and advance.</span>
-              </div>
-              <span class="answer-cta-btn">
-                <span>Answer question</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          ) : next ? (
-            <a class="answer-cta" href={lessonPageUrl(next.slug)} rel="next">
-              <div class="answer-cta-copy">
-                <span class="kicker">{nextInChapter ? 'Up next' : `Next chapter: ${nextChapter?.title}`}</span>
-                <strong>{next.name}</strong>
-                <span class="muted" set:html={renderInline(next.tagline)} />
-              </div>
-              <span class="answer-cta-btn">
-                <span>Continue</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          ) : null
-        }
-
-        <nav class="finish-nav" aria-label="Lesson navigation">
-          {previous ? <a href={lessonPageUrl(previous.slug)} rel="prev">← {previous.name}</a> : <a href={campaignChapterUrl}>← {chapter.title} trail</a>}
-          {previous && <a href={campaignChapterUrl}>{chapter.title} trail</a>}
-          {next && <a href={lessonPageUrl(next.slug)} rel="next">Skip to {next.name} →</a>}
+        <nav class="slide-pager" aria-label="Previous and next step" data-pager hidden>
+          <a href="#" class="pager-back" data-back>← <span data-back-label>Back</span></a>
+          <a href="#" class="pager-next" data-next><span data-next-label>Next</span> →</a>
         </nav>
-      </section>
+      </div>
 
-      {
-        related.length > 0 && (
-          <section class="related-strip" aria-labelledby="related">
-            <h2 id="related">Related</h2>
-            <ul>
-              {related.map((item) => (
-                <li>
-                  <a href={lessonPageUrl(item.slug)} title={stripMarks(item.tagline)}>
-                    <span>{item.name}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {lesson.terms?.length ? <p class="terms-foot">Also called: {lesson.terms.join(', ')}</p> : null}
-
-      <AgentPanel lesson={lesson} />
     </article>
 
     <aside class="rail" aria-label="Lesson progress and chapter">
@@ -515,20 +573,6 @@ const schema = {
   onProgress(syncStatus);
   syncStatus();
 
-  // Top scroll progress hairline
-  const readFill = document.querySelector<HTMLProgressElement>('[data-read-fill]');
-  const articleEl = document.querySelector<HTMLElement>('.lesson');
-  if (readFill && articleEl) {
-    const updateScroll = () => {
-      const rect = articleEl.getBoundingClientRect();
-      const total = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.75);
-      const passed = Math.min(Math.max(0, -rect.top), total);
-      readFill.value = Math.round((passed / total) * 1000);
-    };
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
-  }
-
   // Copy buttons on code blocks
   document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((button) => {
     button.addEventListener('click', async () => {
@@ -543,45 +587,168 @@ const schema = {
     });
   });
 
-  // Playful sidebar section step points (+5 pts earned as you explore each step)
+  // Step-by-step flow: one slide at a time with a pager, like the Build pages.
+  // "One page" stacks every slide again; the choice is remembered per visitor.
+  const FLOW_KEY = 'gds.lessonFlow';
+  const deck = document.querySelector<HTMLElement>('[data-deck]')!;
+  const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+  const stepper = document.querySelector<HTMLElement>('[data-stepper]')!;
+  const dots = [...stepper.querySelectorAll<HTMLAnchorElement>('[data-step-dot]')];
+  const countEl = stepper.querySelector<HTMLElement>('[data-step-count]')!;
+  const titleEl = stepper.querySelector<HTMLElement>('[data-step-title]')!;
+  const flowToggle = stepper.querySelector<HTMLButtonElement>('[data-flow-toggle]')!;
+  const pager = deck.querySelector<HTMLElement>('[data-pager]')!;
+  const back = pager.querySelector<HTMLAnchorElement>('[data-back]')!;
+  const next = pager.querySelector<HTMLAnchorElement>('[data-next]')!;
+  const readFill = document.querySelector<HTMLProgressElement>('[data-read-fill]');
+  const articleEl = document.querySelector<HTMLElement>('.lesson')!;
+
   const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
   const linkMap = new Map(tocLinks.map((link) => [link.dataset.tocLink!, link]));
   const readPtsEl = document.querySelector<HTMLElement>('[data-read-pts]');
   const readPtsBar = document.querySelector<HTMLProgressElement>('[data-read-pts-bar]');
   const earnedSteps = new Set<string>();
   const totalPts = tocLinks.reduce((sum, link) => sum + Number(link.dataset.stepPts || 5), 0);
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   const paintStepPts = () => {
     let earned = 0;
     for (const link of tocLinks) {
-      const id = link.dataset.tocLink!;
-      const done = earnedSteps.has(id);
+      const done = earnedSteps.has(link.dataset.tocLink!);
       link.toggleAttribute('data-earned', done);
       if (done) earned += Number(link.dataset.stepPts || 5);
     }
+    dots.forEach((dot) => dot.toggleAttribute('data-seen', earnedSteps.has(dot.dataset.stepDot!)));
     if (readPtsEl) readPtsEl.textContent = `${earned} / ${totalPts} pts`;
     if (readPtsBar) readPtsBar.value = earned;
   };
 
-  if (linkMap.size && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const id = entry.target.id;
-          earnedSteps.add(id);
-          linkMap.forEach((link) => link.removeAttribute('aria-current'));
-          linkMap.get(id)?.setAttribute('aria-current', 'location');
-          paintStepPts();
-        }
-      },
-      { rootMargin: '0px 0px -55% 0px' },
-    );
-    linkMap.forEach((_link, id) => {
-      const target = document.getElementById(id);
-      if (target) observer.observe(target);
-    });
+  const markCurrent = (id: string) => {
+    earnedSteps.add(id);
+    linkMap.forEach((link) => link.removeAttribute('aria-current'));
+    linkMap.get(id)?.setAttribute('aria-current', 'location');
+    paintStepPts();
+  };
+
+  let mode: 'steps' | 'all' = 'steps';
+  try {
+    if (localStorage.getItem(FLOW_KEY) === 'all') mode = 'all';
+  } catch {
+    // Storage blocked: default to steps.
   }
+  let current = 0;
+
+  // The slide holding the hash target: the slide itself or any anchor inside it.
+  const slideIndexFor = (hash: string) => {
+    if (hash.length < 2) return { index: -1, target: null as HTMLElement | null };
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    return { index: target ? slides.findIndex((slide) => slide.contains(target)) : -1, target };
+  };
+
+  const scrollToDeck = () => {
+    const top = stepper.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) stepper.scrollIntoView({ block: 'start' });
+  };
+
+  const show = (index: number, target: HTMLElement | null, move: boolean) => {
+    current = Math.min(Math.max(index, 0), slides.length - 1);
+    const active = slides[current];
+    slides.forEach((slide, i) => (slide.hidden = i !== current));
+    dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'step') : dot.removeAttribute('aria-current')));
+    countEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+    titleEl.textContent = active.dataset.slideTitle ?? '';
+    const prev = slides[current - 1];
+    const after = slides[current + 1];
+    back.hidden = !prev;
+    if (prev) {
+      back.href = '#' + prev.id;
+      back.title = prev.dataset.slideTitle ?? '';
+    }
+    next.hidden = !after;
+    if (after) {
+      next.href = '#' + after.id;
+      next.querySelector('[data-next-label]')!.textContent = after.id === 'finish' ? 'Finish' : 'Next: ' + after.dataset.slideTitle;
+    }
+    if (linkMap.has(active.id)) markCurrent(active.id);
+    if (readFill) readFill.value = Math.round(((current + 1) / slides.length) * 1000);
+    if (!move) return;
+    if (target && target !== active) target.scrollIntoView({ block: 'start' });
+    else scrollToDeck();
+    active.focus({ preventScroll: true });
+  };
+
+  // One-page mode keeps the original scroll behaviour: points as sections enter view.
+  let observer: IntersectionObserver | null = null;
+  const updateScroll = () => {
+    if (mode !== 'all' || !readFill) return;
+    const rect = articleEl.getBoundingClientRect();
+    const total = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.75);
+    readFill.value = Math.round((Math.min(Math.max(0, -rect.top), total) / total) * 1000);
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+
+  const applyMode = (move: boolean) => {
+    root.dataset.flow = mode;
+    flowToggle.setAttribute('aria-pressed', String(mode === 'all'));
+    flowToggle.textContent = mode === 'all' ? 'Step by step' : 'One page';
+    observer?.disconnect();
+    observer = null;
+    if (mode === 'steps') {
+      pager.hidden = false;
+      const { index, target } = slideIndexFor(location.hash);
+      show(index >= 0 ? index : current, target, move);
+      return;
+    }
+    slides.forEach((slide) => (slide.hidden = false));
+    pager.hidden = true;
+    countEl.textContent = `${pad(slides.length)} steps`;
+    titleEl.textContent = 'All on one page';
+    dots.forEach((dot) => dot.removeAttribute('aria-current'));
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => entries.forEach((entry) => entry.isIntersecting && linkMap.has(entry.target.id) && markCurrent(entry.target.id)),
+        { rootMargin: '0px 0px -55% 0px' },
+      );
+      slides.forEach((slide) => observer!.observe(slide));
+    }
+    if (move) slides[current].scrollIntoView({ block: 'start' });
+    updateScroll();
+  };
+
+  flowToggle.addEventListener('click', () => {
+    mode = mode === 'all' ? 'steps' : 'all';
+    try {
+      localStorage.setItem(FLOW_KEY, mode);
+    } catch {
+      // Keep the choice for this page view only.
+    }
+    applyMode(true);
+  });
+
+  // Step links switch slides at once and record the step in history, so Back walks
+  // the lesson in reverse; hashchange and popstate handle Back, Forward and typed hashes.
+  document.addEventListener('click', (event) => {
+    if (mode !== 'steps' || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href')!;
+    const { index, target } = slideIndexFor(hash);
+    if (index < 0) return;
+    event.preventDefault();
+    if (hash !== location.hash) history.pushState(null, '', hash);
+    show(index, target, true);
+  });
+  const followHash = () => {
+    if (mode !== 'steps') return;
+    const { index, target } = slideIndexFor(location.hash);
+    const wanted = index >= 0 ? index : 0;
+    if (wanted !== current) show(wanted, target, true);
+  };
+  window.addEventListener('hashchange', followHash);
+  window.addEventListener('popstate', followHash);
+
+  stepper.hidden = false;
+  applyMode(location.hash.length > 1);
 </script>
 
 <style>
@@ -615,6 +782,7 @@ const schema = {
   .lesson-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-7);
     padding-top: var(--space-6);
   }
@@ -622,6 +790,7 @@ const schema = {
   .lesson {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     gap: var(--space-6);
     min-width: 0;
     max-width: var(--size-lesson-wide);
@@ -757,21 +926,232 @@ const schema = {
     text-decoration: underline;
   }
 
-  .meta-check-link {
-    margin-left: auto;
+  /* Step-by-step flow */
+  .lesson-stepper {
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--layer-content);
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) var(--space-2);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-panel);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .lesson-stepper[hidden],
+  .slide-pager[hidden],
+  .lesson-slide[hidden],
+  .slide-pager a[hidden] {
+    display: none;
+  }
+
+  .stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .stepper-now {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .stepper-count {
     color: var(--stage, var(--color-accent));
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .stepper-now strong {
+    overflow: hidden;
     font-weight: var(--weight-strong);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stepper-mode {
+    flex: none;
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  .stepper-mode:hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .stepper-dots {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  .stepper-dots a {
+    display: block;
+    padding-block: var(--space-2);
+  }
+
+  .stepper-dots a::before {
+    content: '';
+    display: block;
+    height: var(--size-indicator);
+    border-radius: var(--radius-full);
+    background: var(--color-line-strong);
+    transition: background-color var(--duration-fast), transform var(--duration-fast);
+  }
+
+  .stepper-dots a[data-seen]::before {
+    background: color-mix(in srgb, var(--stage, var(--color-accent)) 45%, transparent);
+  }
+
+  .stepper-dots a[aria-current]::before {
+    background: var(--stage, var(--color-accent));
+    transform: scaleY(1.8);
+  }
+
+  .stepper-dots a:hover::before {
+    background: var(--color-text-muted);
+  }
+
+  .lesson-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .lesson-layout[data-flow='steps'] .lesson-deck {
+    gap: var(--space-5);
+  }
+
+  .lesson-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    min-height: 0;
+    outline: none;
+    scroll-margin-top: calc(var(--header-height) + var(--space-7) * 2);
+  }
+
+  .lesson-slide > * {
+    min-width: 0;
+  }
+
+  .lesson-slide .insight-pair {
+    margin-top: 0;
+  }
+
+  /* Deep-dive chunks can end in a rule; the pager draws its own, so drop the extra one. */
+  .lesson-slide :global(.prose > hr:last-child) {
+    display: none;
+  }
+
+  .slide-pager {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--size-hairline) solid var(--glass-edge);
+  }
+
+  .slide-pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
     text-decoration: none;
   }
 
-  .meta-check-link:hover {
-    text-decoration: underline;
+  .slide-pager a {
+    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
   }
 
-  .sim-stage {
-    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  .slide-pager a:hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .slide-pager .pager-next {
+    min-width: 0;
+    margin-left: auto;
+    border-color: transparent;
+    background: var(--color-action);
+    box-shadow: var(--lens-shadow);
+    color: var(--color-on-action);
+    font-weight: var(--weight-strong);
+  }
+
+  /* Long slide titles end in an ellipsis instead of wrapping the button onto two lines. */
+  .slide-pager .pager-next span {
+    max-width: 30ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .slide-pager .pager-next:hover {
+    border-color: transparent;
+    background: var(--color-action-hover);
+    color: var(--color-on-action);
+    transform: translateY(-1px);
+  }
+
+  @media (width >= 56rem) {
+    .lesson-stepper {
+      grid-template-columns: minmax(0, max-content) minmax(var(--size-rail), 1fr) auto;
+      align-items: center;
+      column-gap: var(--space-5);
+      padding-block: var(--space-2);
+    }
+
+    .stepper-row {
+      display: contents;
+    }
+
+    .stepper-now {
+      max-width: var(--size-rail-wide);
+    }
+
+    .stepper-dots {
+      order: 2;
+    }
+
+    .stepper-mode {
+      order: 3;
+    }
+  }
+
+  @media (width < 40rem) {
+    .lesson-stepper {
+      padding-inline: var(--space-3);
+    }
+
+    .slide-pager .pager-back span {
+      display: none;
+    }
+
+    .slide-pager .pager-next span {
+      max-width: 18ch;
+    }
   }
 
   /* Body & Structured Sections */
@@ -781,44 +1161,62 @@ const schema = {
     line-height: var(--leading-snug);
   }
 
+  /* "Why and when": two statements read like a slide, label on the left, claim on the right. */
   .insight-pair {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-  }
-
-  @media (min-width: 44rem) {
-    .insight-pair[data-two='true'] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    counter-reset: insight;
+    border-bottom: var(--size-hairline) solid var(--glass-edge);
   }
 
   .insight-card {
     display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    scroll-margin-top: calc(var(--header-height) + var(--space-5));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-6);
+    border-top: var(--size-hairline) solid var(--glass-edge);
+    counter-increment: insight;
+    scroll-margin-top: calc(var(--header-height) + var(--space-7) * 2);
   }
 
   .prose .insight-card h2 {
+    display: grid;
+    gap: var(--space-2);
     margin-top: 0;
-    color: var(--stage, var(--color-accent));
+    color: var(--color-text-muted);
     font-family: var(--font-pixel);
     font-size: var(--text-tiny);
+    font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-label);
+    line-height: var(--leading-snug);
     text-transform: uppercase;
   }
 
+  .prose .insight-card h2::before {
+    content: counter(insight, decimal-leading-zero);
+    color: var(--stage, var(--color-accent));
+    font-size: var(--text-small);
+  }
+
   .prose .insight-card p {
+    max-width: var(--size-measure);
     margin-top: 0;
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
+    font-family: var(--font-serif);
+    font-size: var(--text-lead-prose);
+    line-height: var(--leading-snug);
+    text-wrap: pretty;
+  }
+
+  @media (width < 44rem) {
+    .insight-card {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: var(--space-5);
+    }
+
+    .prose .insight-card h2 {
+      display: flex;
+      gap: var(--space-3);
+    }
   }
 
   .lesson-block {
@@ -993,10 +1391,10 @@ const schema = {
 
   .source-kind {
     padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--stage-line, var(--color-line-strong));
+    border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-mark);
-    background: var(--stage-soft, var(--color-surface));
-    color: var(--stage, var(--color-accent));
+    background: none;
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-tiny);
     font-weight: var(--weight-strong);
@@ -1092,6 +1490,8 @@ const schema = {
     padding: 0 var(--space-5);
     border-radius: var(--radius-control);
     background: var(--color-action);
+    border-radius: var(--radius-full);
+    box-shadow: var(--lens-shadow);
     color: var(--color-on-action);
     font-size: var(--text-small);
     font-weight: var(--weight-strong);
@@ -1118,6 +1518,59 @@ const schema = {
   }
 
   /* Compact Related Lessons Strip */
+  .lesson-extras {
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .lesson-extras summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lesson-extras summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lesson-extras summary::before {
+    content: '+';
+    width: 1ch;
+    color: var(--stage, var(--color-accent));
+    font-family: var(--font-mono);
+  }
+
+  .lesson-extras[open] summary::before {
+    content: '−';
+  }
+
+  .lesson-extras summary:hover span {
+    color: var(--color-text);
+  }
+
+  .lesson-extras summary small {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .lesson-extras-body {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+
+  .lesson-extras .related-strip {
+    padding-top: 0;
+    border-top: 0;
+  }
+
   .related-strip {
     display: flex;
     flex-wrap: wrap;
@@ -1223,6 +1676,7 @@ const schema = {
   }
 
   .toc-rail a:hover {
+    background: var(--color-surface-raised);
     color: var(--color-text);
   }
 
@@ -1256,9 +1710,9 @@ const schema = {
     gap: var(--space-2);
     min-height: var(--size-control);
     padding: 0 var(--space-4);
-    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
-    border-radius: var(--radius-control);
-    background: var(--stage-soft, var(--color-accent-soft));
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: none;
     color: var(--color-text);
     font-size: var(--text-small);
     font-weight: var(--weight-strong);
@@ -1267,7 +1721,8 @@ const schema = {
   }
 
   .rail-check-cta:hover {
-    border-color: var(--stage, var(--color-accent));
+    border-color: var(--color-accent-line);
+    background: var(--color-surface-raised);
   }
 
   .rail-check-cta small {
@@ -1374,7 +1829,7 @@ const schema = {
   [data-mastered] .rail-dot {
     border-color: var(--color-positive);
     background: var(--color-positive);
-    color: var(--color-on-action);
+    color: var(--color-on-fill);
   }
 
   [data-review] .rail-dot {

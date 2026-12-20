@@ -81,11 +81,12 @@ export function mountSymptomSearch(root: HTMLElement) {
     });
   };
 
-  const update = async () => {
-    const query = input.value;
-    syncSuggestions();
+  // `preview` fills the list for a demo query before its typing finishes.
+  const update = async (preview?: string) => {
+    const query = preview ?? input.value;
+    if (preview === undefined) syncSuggestions();
     const results = rankSymptoms(await loadEntries(), query);
-    if (query !== input.value) return;
+    if (preview === undefined ? query !== input.value : userTyped) return;
     rows = new Map(results.map((entry, index) => [entry.slug, resultRow(entry, index)]));
     list.replaceChildren(...rows.values());
     empty.hidden = !query.trim() || results.length > 0;
@@ -114,6 +115,7 @@ export function mountSymptomSearch(root: HTMLElement) {
       return;
     }
     input.value = text.slice(0, length);
+    if (length === 0 && !list.children.length) update(text);
     if (length < text.length) {
       demoTimer = window.setTimeout(typeSuggestion, TYPE_INTERVAL, index, length + 1);
       return;
@@ -122,7 +124,7 @@ export function mountSymptomSearch(root: HTMLElement) {
     demoTimer = window.setTimeout(typeSuggestion, READ_TIME, (index + 1) % suggestions.length);
   };
 
-  input.addEventListener('input', update);
+  input.addEventListener('input', () => update());
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && input.value) {
       event.preventDefault();

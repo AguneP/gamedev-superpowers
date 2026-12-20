@@ -13,13 +13,14 @@ export type { BookLessonLink, BookRow, SourceLessonLink, SourceRow };
 export const INITIAL_PAGE_SIZE = 24;
 
 export const KIND_LABEL: Record<string, string> = {
-  'book-chapter': 'chapter',
-  'course-notes': 'course notes',
+  'book-chapter': 'Chapter',
+  'course-notes': 'Course notes',
 };
 
 export function formatKind(kind?: string): string {
   if (!kind) return '';
-  return KIND_LABEL[kind] || kind;
+  // Sentence case for any kind without its own label: "article" reads as "Article".
+  return KIND_LABEL[kind] || kind.charAt(0).toUpperCase() + kind.slice(1).replace(/-/g, ' ');
 }
 
 export function sourceMetaParts(row: Pick<SourceRow, 'kind' | 'by' | 'year' | 'venue' | 'check'>): string[] {

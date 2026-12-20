@@ -1,15 +1,85 @@
 ---
 import Button from '../components/Button.astro';
+import StudioCover from '../components/StudioCover.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
+
+// A lost visitor gets the same cover as every other page and a way back into each part of the site.
+const routes = [
+  { label: 'Lessons', note: 'Play through a technique', href: url('learn/') },
+  { label: 'Case studies', note: 'How shipped games did it', href: url('case-studies/') },
+  { label: 'Sources', note: 'Talks, papers and books', href: url('sources/') },
+];
 ---
 
 <Base title="Page not found | GameDev Superpowers" description="This page does not exist.">
-  <section class="container section">
-    <div class="section-head">
-      <h2>This page fell through the floor</h2>
-      <p class="lead">The address does not match any page here.</p>
-    </div>
-    <Button href={url()}>Back to the homepage</Button>
+  <section class="container lost">
+    <StudioCover art="cases" label="404 / Lost">
+      <h1>This page fell <em>through the floor.</em></h1>
+      <p class="lead">The address does not match any page here. Search the lessons, or pick a place to start.</p>
+      <div class="actions">
+        <Button href={url('learn/?view=all#dir-filter')}>Search lessons</Button>
+        <Button href={url()} variant="secondary">Homepage</Button>
+      </div>
+    </StudioCover>
+    <ul class="routes">
+      {
+        routes.map(({ label, note, href }) => (
+          <li>
+            <a href={href}>
+              <strong>{label}</strong>
+              <span>{note} →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </Base>
+
+<style>
+  .lost {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-section);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr));
+    gap: var(--space-3);
+  }
+
+  .routes a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-panel);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .routes a:hover {
+    border-color: var(--color-accent-line);
+    transform: translateY(calc(-1 * var(--size-indicator)));
+  }
+
+  .routes strong {
+    font: var(--weight-strong) var(--text-feature) var(--font-serif);
+  }
+
+  .routes span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+</style>

@@ -1,7 +1,12 @@
 ---
 import '../styles/global.css';
+import CodeModeControl from '../components/CodeModeControl.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ScreenTransition from '../components/ScreenTransition.astro';
+import '../styles/retro/tokens.css';
+import '../styles/retro/studio.css';
+import '../styles/code-mode.css';
 import { url } from '../lib/site';
 import grotesk from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
 import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
@@ -26,6 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {[url(), url('learn/')].includes(Astro.url.pathname) && <ScreenTransition />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={grotesk} as="font" type="font/woff2" crossorigin />
@@ -43,9 +49,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('gfg.theme') || 'dark';
+        // The site is dark-first: only an explicit light choice from the toggle sticks. An old
+        // "auto" value would follow a light OS theme, so it is migrated to dark here.
+        const theme = localStorage.getItem('gfg.theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        if (localStorage.getItem('gfg.theme') !== theme) localStorage.setItem('gfg.theme', theme);
+        document.documentElement.dataset.codeMode = localStorage.getItem('gfg.codeMode') === 'plain' ? 'plain' : 'code';
       } catch {
         document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.codeMode = 'code';
       }
     </script>
   </head>
@@ -53,5 +65,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    <CodeModeControl />
   </body>
 </html>

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { getPlainCodeExplanation, isDiagramOrNonCode } from './plain-code';
 
 export interface Heading {
   level: 2 | 3;
@@ -26,7 +27,7 @@ const inline = (text: string) => {
   });
   return escape(withPlaceholders)
     .replace(/==([^=\n]+?)==/g, '<mark class="kw">$1</mark>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
     .replace(/\u0000CODE(\d+)\u0000/g, (_m, i: string) => codeSpans[Number(i)]);
@@ -103,13 +104,35 @@ const LANG_LABELS: Record<string, string> = {
 
 export function renderCodeBlock(code: string, rawLang = ''): string {
   const lang = rawLang.trim().toLowerCase();
-  const label = LANG_LABELS[lang] ?? (lang ? lang.toUpperCase() : 'Code');
   const trimmed = code.replace(/^\n+|\n+$/g, '');
-  const highlighted = lang === 'text' || lang === 'ascii' ? escape(trimmed) : highlightCode(trimmed, lang);
-  return `<div class="code-block"><div class="code-head"><span>${escape(label)}</span><button type="button" class="code-copy" data-copy-code>Copy</button></div><pre><code>${highlighted}</code></pre></div>`;
+
+  if (isDiagramOrNonCode(trimmed, lang)) {
+    const diagramLabel =
+      lang === 'text' || lang === 'ascii' || lang === 'diagram'
+        ? 'Diagram'
+        : lang
+          ? (LANG_LABELS[lang] ?? lang.toUpperCase())
+          : 'Reference';
+    return `<div class="code-block" data-code-kind="diagram"><div class="code-head"><span class="code-lang">${escape(diagramLabel)}</span><button type="button" class="code-copy" data-copy-code>Copy</button></div><pre><code>${escape(trimmed)}</code></pre></div>`;
+  }
+
+  const label = LANG_LABELS[lang] ?? (lang ? lang.toUpperCase() : 'Code');
+  const highlighted = highlightCode(trimmed, lang);
+  const { walkthrough, source } = getPlainCodeExplanation(trimmed, lang);
+  const stepsHtml = walkthrough.steps
+    .map(
+      (step) =>
+        `<li><span class="code-plain-step-body"><strong class="code-plain-lead">${inline(step.lead)}</strong> ${inline(step.detail)}</span></li>`,
+    )
+    .join('');
+  const tunablesHtml = walkthrough.tunables
+    ? `<p class="code-plain-tunables">${inline(walkthrough.tunables)}</p>`
+    : '';
+
+  return `<div class="code-block" data-code-toggleable data-plain-source="${source}"><div class="code-head"><span class="code-lang">${escape(label)}</span><div class="code-head-actions"><div class="code-view-switch" role="group" aria-label="View format for this example"><button type="button" class="code-view-btn" data-block-view="code" aria-pressed="true">Code</button><button type="button" class="code-view-btn" data-block-view="plain" aria-pressed="false">Plain language</button></div><button type="button" class="code-copy" data-copy-code aria-label="Copy source code">Copy</button></div></div><div class="code-plain" data-plain-panel><p class="code-plain-kicker">Plain-language walkthrough</p><p class="code-plain-summary">${inline(walkthrough.summary)}</p><ol class="code-plain-steps">${stepsHtml}</ol>${tunablesHtml}<div class="code-plain-foot"><span class="code-plain-hint" data-plain-hint>Viewing plain language for this example.</span><div class="code-plain-foot-actions"><button type="button" class="code-plain-action" data-code-mode-promote>Use plain language site-wide</button><button type="button" class="code-plain-action" data-block-view="code">Inspect code</button></div></div></div><pre data-code-panel><code>${highlighted}</code></pre></div>`;
 }
 
-export function renderMarkdown(markdown: string): { html: string; headings: Heading[] } {
+export function renderMarkdown(markdown: string, renderFence = renderCodeBlock): { html: string; headings: Heading[] } {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const html: string[] = [];
   const headings: Heading[] = [];
@@ -135,7 +158,7 @@ export function renderMarkdown(markdown: string): { html: string; headings: Head
         i++;
       }
       if (i < lines.length) i++;
-      html.push(renderCodeBlock(buf.join('\n'), lang));
+      html.push(renderFence(buf.join('\n'), lang));
       continue;
     }
 
@@ -257,11 +280,11 @@ export function hasDeepDive(slug: string): boolean {
   return existsSync(deepDivePath(slug));
 }
 
-export function loadDeepDive(slug: string): { html: string; headings: Heading[] } | null {
+export function loadDeepDive(slug: string, renderFence = renderCodeBlock): { html: string; headings: Heading[] } | null {
   const path = deepDivePath(slug);
   if (!existsSync(path)) return null;
   const source = readFileSync(path, 'utf8');
-  return renderMarkdown(source);
+  return renderMarkdown(source, renderFence);
 }
 
 /** Splits a dense paragraph of independent failure modes into scannable sentences/bullets. */
@@ -289,7 +312,10 @@ export function renderInline(text: string): string {
   return inline(text);
 }
 
-/** Remove ==key term== highlight marks, for meta descriptions and other plain-text outputs. */
+/** Remove ==key term== marks, `code` ticks and *emphasis*, for titles, meta descriptions and other plain-text outputs. */
 export function stripMarks(text: string): string {
-  return text.replace(/==([^=\n]+?)==/g, '$1');
+  return text
+    .replace(/==([^=\n]+?)==/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*{1,2}([^*\n]+?)\*{1,2}/g, '$1');
 }

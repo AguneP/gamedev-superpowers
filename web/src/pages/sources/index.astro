@@ -1,4 +1,6 @@
 ---
+import { renderInline } from '../../lib/markdown';
+import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
 import { chapterIds, chapterTitle, totals } from '../../lib/handbook';
 import { INITIAL_PAGE_SIZE, formatKind, sourceFormats, sourceMetaParts, sourceRows } from '../../lib/resources';
@@ -22,10 +24,10 @@ const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
       data-json-url={url('sources.json')}
       data-lesson-base={url('lessons/')}
     >
-      <header class="page-head">
-        <h1>Sources</h1>
-        <p class="lead">The research, talks and guides behind each lesson.</p>
-      </header>
+      <StudioCover art="sources" label="Sources">
+        <h1>The <em>reference</em> shelf.</h1>
+        <p class="lead">Find the original paper, talk or manual behind a technique. Save a source to read later.</p>
+      </StudioCover>
 
       <nav class="segments" aria-label="Source types">
         <a href={url('sources/')} aria-current="page">Papers and talks</a>
@@ -61,7 +63,7 @@ const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
         <label><input type="checkbox" name="recommended" />Best first reads</label>
         <label><input type="checkbox" name="saved" />Saved</label>
         <button type="button" class="quiet" data-clear>Clear</button>
-        <span role="status">{sourceRows.length} of {sourceRows.length}</span>
+        <span role="status">Showing {initialRows.length.toLocaleString('en')} of {sourceRows.length.toLocaleString('en')}</span>
       </div>
 
       <div class="results">
@@ -78,7 +80,7 @@ const chapters = chapterIds.map((id) => ({ id, title: chapterTitle(id) }));
                 </a>
                 {meta && <p class="meta">{meta}</p>}
                 <p>
-                  {row.why ?? ''}
+                  <span set:html={renderInline(row.why ?? '')} />
                   {row.where && (
                     <>
                       {' '}

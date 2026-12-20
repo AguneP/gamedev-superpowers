@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="GameDev Superpowers — CRT Viewport">
+  <defs>
+    <linearGradient id="crt-spark" x1="11" y1="7" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff5a4e" />
+      <stop offset="100%" stop-color="#c92a21" />
+    </linearGradient>
+    <style>
+      .casing { fill: #f6f4ec; }
+      .glass { fill: #101112; }
+      .led { fill: #74d6a0; }
+      @media (prefers-color-scheme: light) {
+        .casing { fill: #25282a; }
+      }
+    </style>
+  </defs>
+  <!-- Retro CRT monitor casing + compact pedestal stand -->
+  <path class="casing" d="M6 2 H26 Q30 2 30 6 V19 Q30 23 26 23 H19.5 V26 H23 Q24.5 26 24.5 27.8 V28.5 Q24.5 30 23 30 H9 Q7.5 30 7.5 28.5 V27.8 Q7.5 26 9 26 H12.5 V23 H6 Q2 23 2 19 V6 Q2 2 6 2 Z" />
+  <!-- Recessed dark CRT glass tube (pillowed edges) -->
+  <path class="glass" d="M7.2 5.4 Q16 4.6 24.8 5.4 Q26 5.6 26 6.8 Q26.6 12.5 26 18.2 Q26 19.4 24.8 19.6 Q16 20.4 7.2 19.6 Q6 19.4 6 18.2 Q5.4 12.5 6 6.8 Q6 5.6 7.2 5.4 Z" />
+  <!-- Glowing joystick-red game spark prism inside screen -->
+  <path fill="url(#crt-spark)" d="M15.5 7 L17.6 10.6 L21.4 12.5 L17.6 14.4 L15.5 18 L13.4 14.4 L9.6 12.5 L13.4 10.6 Z" />
+  <!-- Crisp mint phosphor status pixel on dark glass -->
+  <rect class="led" x="22" y="16" width="2.5" height="2.5" rx="0.6" />
+</svg>

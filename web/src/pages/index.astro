@@ -1,17 +1,15 @@
 ---
 import ContinueStrip from '../components/ContinueStrip.astro';
 import CaseStudies from '../components/CaseStudies.astro';
-import Curriculum from '../components/Curriculum.astro';
 import DailyTeaser from '../components/DailyTeaser.astro';
-import DemoReel from '../components/DemoReel.astro';
 import EntryDoors from '../components/EntryDoors.astro';
-import FlagshipStrip from '../components/FlagshipStrip.astro';
 import Hero from '../components/Hero.astro';
+import Playground from '../components/Playground.astro';
 import Install from '../components/Install.astro';
-import LessonTrail from '../components/LessonTrail.astro';
 import SymptomSearch from '../components/SymptomSearch.astro';
 import Base from '../layouts/Base.astro';
-import { totals } from '../lib/handbook';
+import { deepDiveSlugs, totals } from '../lib/handbook';
+import { url } from '../lib/site';
 ---
 
 <Base
@@ -19,14 +17,51 @@ import { totals } from '../lib/handbook';
   description={`${totals.lessons} game engineering lessons with live simulations, real code, hardware trade-offs and primary sources — plus an optional plugin for coding agents.`}
 >
   <Hero />
-  <EntryDoors />
   <ContinueStrip />
-  <FlagshipStrip />
-  <DemoReel />
-  <LessonTrail />
-  <SymptomSearch />
-  <DailyTeaser />
-  <Curriculum />
-  <CaseStudies />
-  <Install />
+  <div class="library">
+    <section class="container section" aria-labelledby="experiments">
+      <div class="bench-heading">
+        <div>
+          <p class="kicker">The workbench</p>
+          <h2 id="experiments">Under the <em>hood.</em></h2>
+        </div>
+        <div class="bench-aside">
+          <p class="lead">Run two versions of the same game side by side, or open a live demo from a lesson. Flip a switch and watch what changes.</p>
+          <p class="bench-links">
+            <a class="link-primary" href={url('demos/')}>Browse all demos →</a>
+            <a class="link-quiet" href={url('learn/?view=all&level=deep-dive')}>All {deepDiveSlugs.size} deep dives →</a>
+          </p>
+        </div>
+      </div>
+      <Playground />
+    </section>
+    <EntryDoors />
+    <DailyTeaser />
+    <CaseStudies />
+    <SymptomSearch />
+    <Install />
+  </div>
 </Base>
+
+<style>
+  .bench-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-5); }
+  .bench-aside { display: grid; gap: var(--space-2); max-width: 46ch; }
+  .bench-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-small); }
+  .library :global(.kicker + h2) { margin-top: var(--space-2); }
+  .library :global(.kicker) {
+    color: var(--signal);
+    font: var(--weight-strong) var(--text-small) var(--font-code);
+    text-transform: uppercase;
+    letter-spacing: var(--spaced);
+  }
+  .library :global(h2) {
+    font: var(--weight-strong) var(--section-title)/var(--leading-heading) var(--font-serif);
+    letter-spacing: var(--tracking-display);
+    text-shadow: var(--bloom);
+  }
+  .library :global(h2 em) { font-weight: var(--weight-regular); }
+  .library :global(.lead) {
+    font: var(--text-lead)/var(--leading-body) var(--font-sans);
+    max-width: var(--size-measure);
+  }
+</style>

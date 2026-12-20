@@ -1,5 +1,5 @@
 ---
-import { getDemoScripts, getLesson } from '../lib/handbook';
+import { deepDiveSlugs, getDemoScripts, getLesson } from '../lib/handbook';
 import { lessonUrl } from '../lib/site';
 import Switch from './Switch.astro';
 import '../styles/demo.css';
@@ -13,8 +13,8 @@ const techniques = [
 ].map((technique) => ({ ...technique, name: getLesson(technique.slug).name }));
 
 const lanes = [
-  { id: 'plain', label: 'Raw physics check (isGrounded only)' },
-  { id: 'taught', label: 'With enabled techniques' },
+  { id: 'plain', label: 'A   /   Default' },
+  { id: 'taught', label: 'B   /   Your settings' },
 ];
 
 const extraLabs = [
@@ -45,30 +45,59 @@ const extraLabs = [
     title: 'Why contiguous arrays beat scattered objects in RAM',
     note: 'Compare scattered heap objects (25% cache-line utilization) against packed Structure-of-Arrays floats (100% utilization) with live browser timing.',
   },
-];
+].map((lab) => ({ ...lab, link: 'Read the deep dive →' }));
+
+// Single live demos from lessons, opened with their full controls.
+const exploreLabs = [
+  ['cloth-simulation', 'Cloth simulation', 'Three pins hold up this cloth. Turn off the diagonal threads and watch how the wind pulls the weave out of shape.'],
+  ['pathfinding', 'Pathfinding', 'Two searches race to the chest. Count the tiles each one visits before it finds a route.'],
+  ['tunneling', 'Collision detection', 'A projectile can cross a wall between two frames. Trace its whole path to catch the impact.'],
+  ['hydraulic-erosion', 'Terrain erosion', 'Follow thousands of drops as they carry sediment downhill and cut channels into the terrain.'],
+  ['shadow-maps', 'Shadow maps', 'Move the light and see why a small offset can stop a surface from casting a shadow on itself.'],
+  ['sound-occlusion', 'Sound through walls', 'Listen for the change as a wall cuts across the path from a speaker to the player.'],
+].map(([slug, tab, note]) => ({
+  id: slug,
+  tab,
+  slug,
+  scripts: getDemoScripts(slug),
+  kicker: `Lesson · ${getLesson(slug).name}`,
+  title: tab,
+  note,
+  link: deepDiveSlugs.has(slug) ? 'Read the deep dive →' : 'Open the lesson →',
+}));
+const panels = [...extraLabs, ...exploreLabs];
 ---
 
 <section class="study-lab" data-study-lab aria-label="Game-development study lab">
-  <div class="lab-tabs" role="tablist" aria-label="Study lab disciplines">
-    <span class="lab-badge">Study lab</span>
-    <button type="button" role="tab" id="lab-tab-input" aria-controls="lab-panel-input" aria-selected="true" data-lab-tab="input">
-      Input timing
-    </button>
-    {extraLabs.map(({ id, tab }) => (
-      <button type="button" role="tab" id={`lab-tab-${id}`} aria-controls={`lab-panel-${id}`} aria-selected="false" data-lab-tab={id}>
-        {tab}
+  <div class="lab-tabs" role="tablist" aria-label="Workbench demos">
+    <span class="lab-badge">Compare</span>
+    <div class="lab-row">
+      <button type="button" role="tab" id="lab-tab-input" aria-controls="lab-panel-input" aria-selected="true" data-lab-tab="input">
+        Input timing
       </button>
-    ))}
+      {extraLabs.map(({ id, tab }) => (
+        <button type="button" role="tab" id={`lab-tab-${id}`} aria-controls={`lab-panel-${id}`} aria-selected="false" data-lab-tab={id}>
+          {tab}
+        </button>
+      ))}
+    </div>
+    <span class="lab-badge">Explore</span>
+    <div class="lab-row">
+      {exploreLabs.map(({ id, tab }) => (
+        <button type="button" role="tab" id={`lab-tab-${id}`} aria-controls={`lab-panel-${id}`} aria-selected="false" data-lab-tab={id} data-explore>
+          {tab}
+        </button>
+      ))}
+    </div>
   </div>
 
   <div role="tabpanel" id="lab-panel-input" aria-labelledby="lab-tab-input" data-lab-panel="input">
     <div class="playground" data-playground>
       <div class="session">
-        <p class="lab-kicker" data-beat>120 Hz fixed step · identical input on both lanes</p>
-        <p class="lab-title" data-beat>Isolate one technique at a time against a raw baseline</p>
-        <p class="lab-note" data-beat>
-          Both runners receive the exact same input. Toggle each system below to measure how timing windows, feedback, and depth cues change the result.
-        </p>
+        <div class="patch">
+          <p class="lab-title" data-beat>Jump settings</p>
+          <p class="lab-note" data-beat>Switch off coyote time to see what happens when you jump just past the edge.</p>
+        </div>
         <ul>
           {techniques.map(({ id, slug, name, value }) => (
             <li data-beat>
@@ -97,7 +126,7 @@ const extraLabs = [
         </div>
         <div class="controls">
           <button type="button" class="jump" data-jump>Jump <kbd>Space</kbd></button>
-          <p>One button drives both runners.</p>
+          <p>Both runners receive the same input at 120 Hz.</p>
           <button type="button" class="replay" data-replay>Step through</button>
           <button type="button" class="pause" data-pause>Pause</button>
         </div>
@@ -105,7 +134,7 @@ const extraLabs = [
     </div>
   </div>
 
-  {extraLabs.map(({ id, slug, scripts, kicker, title, note }) => (
+  {panels.map(({ id, slug, scripts, kicker, title, note, link }) => (
     <div role="tabpanel" id={`lab-panel-${id}`} aria-labelledby={`lab-tab-${id}`} data-lab-panel={id} hidden>
       <div class="demo-lab">
         <div class="demo-lab-head">
@@ -114,7 +143,7 @@ const extraLabs = [
             <p class="lab-title">{title}</p>
             <p class="lab-note">{note}</p>
           </div>
-          <a class="lab-lesson-link" href={lessonUrl(slug)}>Read the deep dive →</a>
+          <a class="lab-lesson-link" href={lessonUrl(slug)}>{link}</a>
         </div>
         <div class="demo" data-lazy-demo data-slug={slug} data-scripts={scripts} />
       </div>
@@ -154,54 +183,48 @@ const extraLabs = [
 
 <style>
   .study-lab {
-    overflow: hidden;
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-panel);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--console-radius);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    padding: var(--panel-pad);
   }
-
   .lab-tabs {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding-bottom: var(--space-5);
+  }
+  .lab-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-surface-raised);
+    gap: var(--space-1) var(--space-2);
   }
-
   .lab-badge {
-    margin-right: var(--space-2);
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
+    font: var(--text-tiny) var(--font-code);
     text-transform: uppercase;
+    letter-spacing: var(--spaced);
   }
-
-  .lab-tabs button {
-    min-height: var(--size-control-small);
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--color-line);
+  .lab-badge::before { content: '◉'; margin-right: var(--space-2); color: var(--signal); }
+  .lab-tabs button, .controls button {
+    border: var(--size-hairline) solid transparent;
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
-    background: var(--color-surface);
+    background: none;
     color: var(--color-text-muted);
     font-size: var(--text-small);
-    transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast);
-  }
-
-  .lab-tabs button:hover {
-    border-color: var(--color-control-line);
-    color: var(--color-text);
-  }
-
-  .lab-tabs button[aria-selected='true'] {
-    border-color: var(--color-accent-line);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
     font-weight: var(--weight-medium);
   }
-
+  .lab-tabs button[aria-selected='true'], .controls button {
+    background: var(--glass);
+    color: var(--cream);
+    border-color: var(--glass-edge);
+    box-shadow: var(--glass-depth);
+  }
+  button:hover { border-color: var(--glass-edge); color: var(--cream); }
+  .lab-tabs button:not([aria-selected='true']):hover { background: var(--color-surface-raised); }
   .demo-lab {
     display: grid;
     gap: var(--space-4);
@@ -247,219 +270,121 @@ const extraLabs = [
     background: none;
   }
 
-  .playground {
-    display: grid;
-    grid-template-columns: var(--playground-sidebar) minmax(0, 1fr);
-    background: var(--color-surface);
+  /* Homepage-sized demos: stage on the left; heading and controls share a column on the
+     right. Captions, the explainer and the tip stay on the lesson page. */
+  .demo-lab .demo :global(:is(.demo-note, .demo-captions, .demo-help, .demo-tip)) {
+    display: none;
   }
 
-  .session {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    border-right: var(--size-hairline) solid var(--color-line);
+  @media (width >= 56rem) {
+    .demo-lab {
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      /* head, controls, flexible filler beside the stage, then the bar and scrubber */
+      grid-template-rows: min-content min-content 1fr min-content min-content;
+      gap: var(--space-3) var(--space-5);
+      align-content: start;
+      padding: 0;
+    }
+
+    .demo-lab-head {
+      grid-area: 1 / 2;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: var(--space-3);
+    }
+
+    .demo-lab .demo:empty { grid-area: 1 / 1 / 4; }
+    .demo-lab .demo:not(:empty) { display: contents; }
+    .demo-lab .demo :global(.demo-stage) { grid-area: 1 / 1 / 4; }
+    .demo-lab .demo :global(.demo-bar) { grid-area: 4 / 1; flex-wrap: wrap; }
+    .demo-lab .demo :global(.demo-scrub) { grid-area: 5 / 1; }
+
+    .demo-lab .demo :global(.demo-params) {
+      grid-area: 2 / 2;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: var(--space-3);
+      margin: 0;
+      padding: var(--space-4);
+      border: var(--size-hairline) solid var(--glass-edge);
+      border-radius: var(--radius-control);
+      background: var(--paper);
+    }
   }
 
-  .lab-kicker {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .lab-title {
-    font-size: var(--text-title);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-tight);
-  }
-
-  .lab-note {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  [data-live] [data-beat] {
-    opacity: 0;
-  }
-
-  [data-live] [data-shown] {
-    opacity: 1;
-  }
-
-  [data-live] [data-beat][data-shown] {
-    animation: rise var(--duration-slow) var(--ease-out);
-  }
-
-  ul {
-    margin-top: auto;
-  }
-
-  li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-2);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  li a {
-    display: block;
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-tight);
-    text-decoration: none;
-  }
-
-  li a:hover {
-    text-decoration: underline;
-  }
-
-  li span {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .game,
-  [data-stage],
-  [data-lane] {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-  }
-
+  .playground { display: flex; flex-direction: column-reverse; gap: var(--space-4); }
+  .game { display: grid; gap: var(--space-3); }
   [data-stage] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
   }
-
-  .status,
-  .controls {
+  [data-lane] {
+    background: var(--paper);
+    box-shadow: var(--inset);
+    border: var(--size-hairline) solid var(--rule);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+  .status, .controls, .patch {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
-    min-height: var(--playground-bar-height);
-    padding-inline: var(--space-4);
+    gap: var(--space-3);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
-
-  .status b {
-    display: inline-block;
-    min-width: 2ch;
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-weight: var(--weight-regular);
-    text-align: right;
+  .status {
+    padding: var(--space-3) var(--space-4);
+    font: var(--text-tiny) var(--font-code);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: var(--space-1);
   }
-
-  .verdict {
-    flex: 1;
-    overflow: hidden;
-    font-family: var(--font-mono);
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .status span:first-child { color: var(--cream); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+  .verdict { min-height: 1lh; }
+  .verdict[data-ok='true'] { color: var(--color-positive); }
+  .verdict[data-ok='false'] { color: var(--color-negative); }
+  .status b { display: inline-block; min-width: 2ch; color: var(--cream); }
+  canvas { width: 100%; height: auto; aspect-ratio: 2.3; image-rendering: pixelated; }
+  .controls .jump { background: var(--lens); color: var(--lens-ink); font-weight: var(--weight-strong); }
+  .controls kbd { background: transparent; margin-left: var(--space-1); border-color: currentColor; }
+  .controls button:disabled { opacity: .5; }
+  .controls button:not(.jump):hover { border-color: var(--color-accent-line); }
+  .replay { margin-left: auto; }
+  .pause { min-width: var(--size-button-stable); }
+  .session { padding-top: var(--space-4); border-top: var(--size-hairline) solid var(--glass-edge); }
+  .patch { margin-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+  .lab-title { color: var(--cream); font: var(--weight-strong) var(--text-feature) var(--font-serif); }
+  .lab-note { color: var(--color-text-muted); font-size: var(--text-small); }
+  .lab-kicker { color: var(--signal); font: var(--text-tiny) var(--font-code); }
+  [data-live] [data-beat]:not([data-shown]) { opacity: .45; }
+  ul { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: var(--space-2); }
+  li { display: flex; flex-direction: column-reverse; align-items: start; justify-content: start; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-control); background: var(--paper); box-shadow: var(--inset); }
+  li:has(:checked) { background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--size-hairline) var(--glass-edge), var(--glass-depth); }
+  li:not(:has(:checked)) a { color: var(--color-text-muted); }
+  li a { font-weight: var(--weight-medium); text-decoration: none; }
+  li a:hover { color: var(--signal); }
+  li span { display: block; font-size: var(--text-small); color: var(--color-text-muted); }
+  @media (width < 69rem) {
+    .verdict { order: 1; flex-basis: 100%; }
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    canvas { aspect-ratio: 2; }
   }
-
-  .verdict[data-ok='true'] {
-    color: var(--color-positive);
-  }
-
-  .verdict[data-ok='false'] {
-    color: var(--color-negative);
-  }
-
-  canvas {
-    flex: 1 1 var(--playground-lane-height);
-    width: 100%;
-    min-height: 0;
-    image-rendering: pixelated;
-  }
-
-  .controls {
-    padding-block: var(--space-3);
-  }
-
-  .controls button {
-    min-height: var(--size-control-small);
-    padding-inline: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: none;
-    color: var(--color-text);
-    font-weight: var(--weight-medium);
-    touch-action: manipulation;
-  }
-
-  .controls button:disabled {
-    visibility: hidden;
-  }
-
-  .controls button:hover {
-    border-color: var(--color-control-line);
-  }
-
-  .controls button:active {
-    background: var(--color-surface-raised);
-  }
-
-  kbd {
-    margin-left: var(--space-1);
-    color: var(--color-text-muted);
-  }
-
-  .pause {
-    min-width: var(--size-button-stable);
-  }
-
-  .replay {
-    margin-left: auto;
-  }
-
-  @media (max-width: 60rem) {
-    .playground {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .game {
-      order: -1;
-    }
-
-    .session {
-      border-top: var(--size-hairline) solid var(--color-line);
-      border-right: 0;
-    }
-
-    canvas {
-      flex: none;
-      height: calc(var(--playground-lane-height) * 0.8);
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .status {
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0 var(--space-4);
-      padding-block: var(--space-2);
-    }
-
-    .verdict {
-      order: 1;
-      flex-basis: 100%;
-      min-height: 1lh;
-      text-align: left;
-    }
-
-    .controls p,
-    kbd {
-      display: none;
-    }
-
-    .jump {
-      flex: 1;
-    }
+  @media (width < 50rem) {
+    .lab-tabs { grid-template-columns: 100%; gap: var(--space-2); }
+    .lab-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+    .lab-tabs button, .controls button { padding-inline: var(--space-2); }
+    .controls p, kbd { display: none; }
+    [data-stage] { grid-template-columns: 100%; gap: var(--space-2); }
+    .status { padding: var(--space-2) var(--space-3); }
+    canvas { height: var(--playground-lane-height); }
+    ul { grid-template-columns: 100%; }
+    li { flex-direction: row; justify-content: space-between; align-items: center; }
+    .controls { gap: var(--space-1); }
+    .controls .jump { flex: 1; }
+    .demo-lab { padding: 0; }
   }
 </style>

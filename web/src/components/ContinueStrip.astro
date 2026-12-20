@@ -14,7 +14,7 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
     <div class="continue-main">
       <div class="continue-meta">
         <span class="continue-dot" aria-hidden="true"></span>
-        <p class="kicker" id="continue-title" data-continue-label>Continue where you left off</p>
+        <p class="kicker" id="continue-title" data-continue-label>Continue learning</p>
         <span class="continue-rank">
           <strong data-rank-level>Lv. 1</strong>
           <span aria-hidden="true">·</span>
@@ -61,7 +61,7 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
       const from = lastSlug !== undefined ? index.get(lastSlug) : undefined;
       if (from !== undefined && !done.has(order[from][0])) {
         target = order[from];
-        label = 'Continue where you left off';
+        label = 'Continue learning';
       } else {
         const start = from === undefined ? 0 : from + 1;
         target = [...order.slice(start), ...order.slice(0, start)].find(([slug]) => !done.has(slug));
@@ -88,18 +88,15 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
 
 <style>
   .continue {
-    padding-top: var(--space-4);
+    padding-top: var(--space-6);
   }
 
   .continue-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
-    padding: var(--space-5) var(--space-6);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-subtle);
+    padding: var(--space-4) 0;
+    border-block: var(--size-hairline) solid var(--glass-edge);
   }
 
   .continue-main {
@@ -120,7 +117,8 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
     width: var(--size-stage-dot);
     height: var(--size-stage-dot);
     border-radius: var(--radius-full);
-    background: var(--color-accent);
+    background: var(--phosphor);
+    box-shadow: var(--lamp);
   }
 
   .continue-rank {
@@ -144,7 +142,8 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
 
   .continue-name {
     color: var(--color-text);
-    font-size: var(--text-feature);
+    font-family: var(--font-serif);
+    font-size: var(--feature-title);
     font-weight: var(--weight-strong);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-heading);
@@ -203,7 +202,7 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
     justify-content: center;
     min-height: var(--size-control);
     padding: 0 var(--space-4);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-full);
     font-size: var(--text-small);
     font-weight: var(--weight-strong);
     text-decoration: none;
@@ -212,8 +211,10 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
   }
 
   .continue-btn-primary {
-    background: var(--color-action);
-    color: var(--color-on-action);
+    color: var(--cream);
+    background: var(--glass);
+    border: var(--size-hairline) solid var(--glass-edge);
+    box-shadow: var(--glass-depth);
   }
 
   .continue-btn-primary:hover {
@@ -221,8 +222,6 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
   }
 
   .continue-btn-ghost {
-    border: var(--size-hairline) solid var(--color-line-strong);
-    background: var(--color-bg);
     color: var(--color-text-muted);
     font-weight: var(--weight-medium);
   }
@@ -234,7 +233,7 @@ const allSlugs = courseOrder.map(({ slug }) => slug).join(' ');
 
   @media (min-width: 56rem) {
     .continue-card {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
     }
   }

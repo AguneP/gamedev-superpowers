@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { buildScaffolds } from '../../lib/build-scaffolds';
-import { buildLevelTone, buildPreviewSlug, builds, getBuild } from '../../lib/builds';
+import { buildPreviewSlug, builds, getBuild } from '../../lib/builds';
 import { findDemoScripts, getLesson } from '../../lib/handbook';
 import { renderCodeBlock } from '../../lib/markdown';
 import { buildPageUrl, lessonPageUrl, url } from '../../lib/site';
@@ -16,7 +16,12 @@ const scaffoldHtml = scaffold ? renderCodeBlock(scaffold.code, scaffold.lang) : 
 const position = builds.indexOf(build);
 const previous = builds[position - 1];
 const next = builds[position + 1];
-const tone = buildLevelTone(build.level);
+const slides = [
+  { id: 'overview', title: 'Overview', number: '◇' },
+  ...(scaffold ? [{ id: 'starter', title: 'Starter file', number: '↳' }] : []),
+  ...build.steps.map((step, i) => ({ id: 'step-' + (i + 1), title: step.title, number: String(i + 1).padStart(2, '0') })),
+  { id: 'finish', title: 'Review', number: '◎' },
+];
 const previewSlug = buildPreviewSlug(build);
 const previewScripts = previewSlug ? findDemoScripts(previewSlug) : undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -36,183 +41,98 @@ const schema = {
   type="article"
   schema={schema}
 >
-  <article class="container build" data-build-slug={build.slug} data-tone={tone}>
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={url('build/')}>Build it</a>
-      <span aria-hidden="true">/</span>
-      <span>Project {String(position + 1).padStart(2, '0')}</span>
-    </nav>
-
-    <header class="build-hero">
-      <div class="build-hero-copy">
-        <div class="hero-badges">
-          <span class="level" data-level={tone}>
-            <span class="level-steps" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            {build.level}
-          </span>
-          <span class="meta-pill">{build.time}</span>
-          <span class="meta-pill">{build.steps.length} steps</span>
-        </div>
-        <h1 class="page-title">{build.name}</h1>
-        <p class="lead">{build.tagline.charAt(0).toUpperCase() + build.tagline.slice(1)}.</p>
-        <div class="build-progress-box">
-          <div class="build-progress-row">
-            <span class="progress-label" data-step-count>0 of {build.steps.length} steps checked</span>
-            <span class="progress-hint">Saved on this device</span>
-          </div>
-          <progress class="meter build-meter" data-step-meter max={build.steps.length} value="0">Build progress</progress>
-        </div>
-      </div>
-
-      {
-        previewScripts && previewSlug && (
-          <figure class="hero-preview">
-            <canvas data-demo={previewSlug} data-scripts={previewScripts} data-rate="24" width="640" height="400" aria-hidden="true" />
-            <figcaption>
-              <span>Target behavior preview</span>
-              <a href={lessonPageUrl(previewSlug)}>Open interactive lesson →</a>
-            </figcaption>
-          </figure>
-        )
-      }
+  <article class="container build" data-build-slug={build.slug}>
+    <header>
+      <p class="kicker"><a href={url('build/')}>Build it</a> / Project {String(position + 1).padStart(2, '0')} · {build.level} · {build.time}</p>
+      <h1>{build.name}</h1>
     </header>
-
-    <section class="brief-grid" aria-label="Project overview">
-      <div class="brief-card">
-        <p class="kicker">Why build this</p>
-        <p class="brief-body">{build.why}</p>
-      </div>
-      <div class="brief-card brief-result">
-        <p class="kicker">What you end up with</p>
-        <p class="brief-body">{build.result}</p>
-        {
-          build.prereqs && build.prereqs.length > 0 && (
-            <div class="prereq-row">
-              <span class="prereq-label">Build first:</span>
-              <div class="prereq-links">
-                {build.prereqs.map((slug) => (
-                  <a href={buildPageUrl(slug)}>{getBuild(slug)?.name ?? slug}</a>
-                ))}
+    <div class="workshop">
+      <aside>
+        <div class="completion">
+          <span data-step-count>0 of {build.steps.length} steps checked</span>
+          <progress class="meter" data-step-meter max={build.steps.length} value="0">Build progress</progress>
+        </div>
+        <nav aria-label="Project outline">
+          {slides.map(({id, title, number}) => (
+            <a href={'#' + id} data-slide-link={id}><span>{number}</span>{title}</a>
+          ))}
+        </nav>
+        <select aria-label="Jump to a project step" data-jump>
+          {slides.map(({id, title, number}) => <option value={id}>{number} · {title}</option>)}
+        </select>
+      </aside>
+      <div class="deck">
+        <section id="overview" data-slide tabindex="-1">
+          <p class="kicker">Project brief</p>
+          <h2>What you’ll build</h2>
+          <p class="task">{build.result}</p>
+          {previewScripts && previewSlug && (
+            <figure>
+              <canvas data-demo={previewSlug} data-scripts={previewScripts} data-rate="24" width="640" height="400" aria-hidden="true" />
+              <figcaption><a href={lessonPageUrl(previewSlug)}>Explore {getLesson(previewSlug).name} →</a></figcaption>
+            </figure>
+          )}
+          <p>{build.why}</p>
+          {build.prereqs?.length ? <div class="links">Build first {build.prereqs.map(slug => <a href={buildPageUrl(slug)}>{getBuild(slug)?.name ?? slug}</a>)}</div> : null}
+        </section>
+        {scaffold && (
+          <section class="scaffold" id="starter" data-slide tabindex="-1">
+            <p class="kicker">Project files</p>
+            <h2>{scaffold.filename}</h2>
+            <p>{scaffold.runNote}</p>
+            <div set:html={scaffoldHtml} />
+          </section>
+        )}
+        {build.steps.map((step, index) => {
+          const demo = step.lessons?.find(slug => findDemoScripts(slug));
+          const related = step.lessons?.filter(slug => slug !== demo);
+          return (
+            <section id={'step-' + (index + 1)} data-slide data-step-index={index} tabindex="-1">
+              <p class="kicker">Step {index + 1} / {build.steps.length}</p>
+              <h2>{step.title}</h2>
+              <p class="task">{step.do}</p>
+              {demo && (
+                <figure>
+                  <canvas data-demo={demo} data-scripts={findDemoScripts(demo)} data-rate="24" width="640" height="340" aria-hidden="true" />
+                  <figcaption><a href={lessonPageUrl(demo) + '#simulation'}>Try {getLesson(demo).name} →</a></figcaption>
+                </figure>
+              )}
+              <div class="check">
+                <h3>Check your work</h3>
+                <p>{step.check}</p>
+                <button type="button" data-step-toggle={index} aria-pressed="false"><span data-toggle-label>Mark done</span></button>
               </div>
-            </div>
-          )
-        }
-      </div>
-    </section>
-
-    {
-      scaffold && (
-        <section class="scaffold" aria-labelledby="scaffold-title">
-          <div class="scaffold-head">
-            <div>
-              <p class="kicker">Starter code</p>
-              <h2 id="scaffold-title">Starter scaffold ({scaffold.filename})</h2>
-            </div>
-            <p class="scaffold-note">{scaffold.runNote}</p>
+              {related?.length ? <div class="links">{related.map(slug => <a href={lessonPageUrl(slug)}>{getLesson(slug).name} →</a>)}</div> : null}
+              {step.sources?.length ? (
+                <details>
+                  <summary>Further reading ({step.sources.length})</summary>
+                  {step.sources.map(source => <div>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
+                    <span> {[source.by, source.year].filter(Boolean).join(', ')}</span>
+                    {source.why && <p>{source.why}</p>}
+                  </div>)}
+                </details>
+              ) : null}
+            </section>
+          );
+        })}
+        <section id="finish" data-slide tabindex="-1">
+          <p class="kicker">Project review</p>
+          <h2>Test the finished build</h2>
+          <p>{build.result}</p>
+          <a data-unfinished href="#step-1">Review unchecked steps →</a>
+          {build.stretch?.length ? <><h3>Bonus challenges</h3><ul>{build.stretch.map(idea => <li>{idea}</li>)}</ul></> : null}
+          <div class="links">
+            {previous && <a href={buildPageUrl(previous.slug)}>← {previous.name}</a>}
+            {next && <a href={buildPageUrl(next.slug)}>{next.name} →</a>}
           </div>
-          <div set:html={scaffoldHtml} />
         </section>
-      )
-    }
-
-    <section class="steps-section" aria-labelledby="steps-title">
-      <div class="steps-head">
-        <p class="kicker">Step by step</p>
-        <h2 id="steps-title">Follow the build in order</h2>
+        <nav class="pager" aria-label="Change slide" hidden>
+          <a data-back>← Back</a>
+          <a data-next>Next →</a>
+        </nav>
       </div>
-      <ol class="steps">
-        {
-          build.steps.map((step, index) => (
-            <li class="step-item" data-step-index={String(index)}>
-              <div class="step-rail" aria-hidden="true">
-                <span class="step-badge">{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <div class="step-card">
-                <div class="step-card-head">
-                  <h3>{step.title}</h3>
-                  <button type="button" class="step-toggle" data-step-toggle={String(index)} aria-pressed="false">
-                    <span class="toggle-box" aria-hidden="true" />
-                    <span data-toggle-label>Mark done</span>
-                  </button>
-                </div>
-
-                <p class="step-do">{step.do}</p>
-
-                <div class="check-box">
-                  <span class="check-label">Check it works</span>
-                  <p>{step.check}</p>
-                </div>
-
-                {step.lessons && step.lessons.length > 0 && (
-                  <div class="step-lessons">
-                    <span class="sub-label">Related lessons</span>
-                    <div class="lesson-pills">
-                      {step.lessons.map((slug) => (
-                        <a href={lessonPageUrl(slug)}>{getLesson(slug).name} →</a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {step.sources && step.sources.length > 0 && (
-                  <div class="step-sources">
-                    <span class="sub-label">Primary sources</span>
-                    <ul class="sources">
-                      {step.sources.map((source) => (
-                        <li>
-                          <a href={source.url} target="_blank" rel="noopener noreferrer">
-                            {source.title} <span aria-hidden="true">↗</span>
-                          </a>
-                          <span>{[source.by, source.year].filter(Boolean).join(', ')}</span>
-                          {source.why && <p>{source.why}</p>}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    {
-      build.stretch && build.stretch.length > 0 && (
-        <section class="stretch-card" aria-labelledby="stretch-title">
-          <p class="kicker">Bonus challenges</p>
-          <h2 id="stretch-title">Go further</h2>
-          <ul>
-            {build.stretch.map((idea) => (
-              <li>{idea}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <nav class="pager" aria-label="More builds">
-      {
-        previous && (
-          <a class="pager-card" href={buildPageUrl(previous.slug)}>
-            <span class="pager-label">← Previous project</span>
-            <strong>{previous.name}</strong>
-          </a>
-        )
-      }
-      {
-        next && (
-          <a class="pager-card next" href={buildPageUrl(next.slug)}>
-            <span class="pager-label">Next project →</span>
-            <strong>{next.name}</strong>
-          </a>
-        )
-      }
-    </nav>
+    </div>
   </article>
 </Base>
 
@@ -238,6 +158,55 @@ const schema = {
     });
   });
 
+  const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-slide-link]')];
+  const jump = root.querySelector<HTMLSelectElement>('[data-jump]')!;
+  const back = root.querySelector<HTMLAnchorElement>('[data-back]')!;
+  const next = root.querySelector<HTMLAnchorElement>('[data-next]')!;
+  const review = root.querySelector<HTMLAnchorElement>('[data-unfinished]')!;
+  root.dataset.enhanced = '';
+  root.querySelector<HTMLElement>('.pager')!.hidden = false;
+  function showSlide(focus: boolean) {
+    const index = Math.max(0, slides.findIndex(slide => '#' + slide.id === location.hash));
+    const active = slides[index];
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      if (i === index) links[i].setAttribute('aria-current', 'step');
+      else links[i].removeAttribute('aria-current');
+    });
+    jump.value = active.id;
+    back.hidden = !index;
+    back.href = '#' + slides[Math.max(0, index - 1)].id;
+    next.hidden = index === slides.length - 1;
+    if (!next.hidden) {
+      const id = slides[index + 1].id;
+      next.href = '#' + id;
+      next.textContent = id === 'starter' ? 'Get started →' : id === 'finish' ? 'Review project →' : 'Step ' + id.slice(5) + ' →';
+    }
+    if (focus) {
+      active.focus({preventScroll: true});
+      root.querySelector('.workshop')!.scrollIntoView({behavior: 'instant'});
+    }
+  }
+  // Slide links switch at once and record the step in history, so quick clicks never
+  // race the async hashchange; hashchange and popstate handle Back, Forward and typed hashes.
+  const goTo = (hash: string) => {
+    if (hash !== location.hash) history.pushState(null, '', hash);
+    showSlide(true);
+  };
+  root.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    const hash = link?.getAttribute('href');
+    if (!hash || !slides.some((slide) => '#' + slide.id === hash)) return;
+    event.preventDefault();
+    goTo(hash);
+  });
+  jump.onchange = () => goTo('#' + jump.value);
+  window.addEventListener('hashchange', () => showSlide(true));
+  window.addEventListener('popstate', () => showSlide(true));
+  showSlide(false);
+
   const stepItems = [...root.querySelectorAll<HTMLElement>('[data-step-index]')];
   const toggles = [...root.querySelectorAll<HTMLButtonElement>('[data-step-toggle]')];
   const countEl = root.querySelector<HTMLElement>('[data-step-count]');
@@ -246,7 +215,7 @@ const schema = {
   const readDone = (): Set<number> => {
     try {
       const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      return new Set(Array.isArray(raw) ? raw.filter((n) => typeof n === 'number') : []);
+      return new Set(Array.isArray(raw) ? raw.filter((n) => Number.isInteger(n) && n >= 0 && n < stepItems.length) : []);
     } catch {
       return new Set();
     }
@@ -257,7 +226,9 @@ const schema = {
   const paintSteps = () => {
     stepItems.forEach((item, index) => {
       const isDone = done.has(index);
-      item.toggleAttribute('data-done', isDone);
+      const link = links.find(a => a.dataset.slideLink === item.id)!;
+      link.toggleAttribute('data-complete', isDone);
+      link.querySelector('span')!.textContent = isDone ? '✓' : String(index + 1).padStart(2, '0');
     });
     toggles.forEach((btn) => {
       const idx = Number(btn.dataset.stepToggle);
@@ -266,6 +237,9 @@ const schema = {
       const label = btn.querySelector('[data-toggle-label]');
       if (label) label.textContent = isDone ? 'Done' : 'Mark done';
     });
+    const first = stepItems.find(item => !done.has(Number(item.dataset.stepIndex)));
+    review.href = first ? '#' + first.id : '#overview';
+    review.textContent = first ? 'Review unchecked steps →' : 'All steps checked ✓ · Back to overview';
     if (countEl) countEl.textContent = `${done.size} of ${stepItems.length} steps checked`;
     if (meterEl) meterEl.value = done.size;
   };
@@ -288,630 +262,59 @@ const schema = {
 </script>
 
 <style>
-  .build {
-    --tone: var(--color-accent);
-    --tone-soft: var(--color-accent-soft);
-    --tone-line: var(--color-accent-line);
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-7);
-    max-width: var(--size-summary);
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
-  }
-
-  .build[data-tone='intro'] {
-    --tone: var(--color-level-intro);
-    --tone-soft: var(--color-level-intro-soft);
-    --tone-line: var(--color-level-intro-line);
-  }
-
-  .build[data-tone='core'] {
-    --tone: var(--color-level-core);
-    --tone-soft: var(--color-level-core-soft);
-    --tone-line: var(--color-level-core-line);
-  }
-
-  .build[data-tone='deep'] {
-    --tone: var(--color-level-deep);
-    --tone-soft: var(--color-level-deep-soft);
-    --tone-line: var(--color-level-deep-line);
-  }
-
-  .crumbs {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-  }
-
-  /* Hero */
-  .build-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-6);
-  }
-
-  .build-hero-copy {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .meta-pill {
-    padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-mark);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    line-height: var(--leading-tight);
-  }
-
-  .build-progress-box {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-  }
-
-  .build-progress-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    font-size: var(--text-small);
-  }
-
-  .progress-label {
-    color: var(--color-text);
-    font-weight: var(--weight-medium);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .progress-hint {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  progress.build-meter::-webkit-progress-value {
-    background: var(--tone);
-  }
-
-  progress.build-meter::-moz-progress-bar {
-    background: var(--tone);
-  }
-
-  .hero-preview {
-    display: grid;
-    overflow: hidden;
-    border: var(--size-hairline) solid var(--tone-line);
+  .build { padding-block: var(--space-6); }
+  .kicker { color: var(--signal); font: var(--text-small) var(--font-code); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  h1 { font-size: var(--section-title); line-height: var(--leading-display); margin-block: var(--space-3) var(--space-6); }
+  h2 { font-size: var(--text-heading); line-height: var(--leading-tight); overflow-wrap: anywhere; }
+  h3 { font-size: var(--text-feature); }
+  .workshop { scroll-margin-top: var(--space-1); display: grid; grid-template-columns: var(--size-toc) minmax(0, 1fr); align-items: start; gap: var(--space-5); }
+  .deck, aside {
+    border: var(--size-hairline) solid var(--glass-edge);
     border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-subtle);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
   }
-
-  .hero-preview canvas {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    background: var(--color-stage);
-    object-fit: contain;
-  }
-
-  .hero-preview figcaption {
+  aside { min-width: 0; padding: var(--space-2); font-size: var(--text-small); }
+  .completion { padding: var(--space-3); display: grid; gap: var(--space-2); }
+  .meter { width: 100%; }
+  aside nav a, select {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    border-top: var(--size-hairline) solid var(--color-line);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .hero-preview figcaption a {
-    color: var(--tone);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .hero-preview figcaption a:hover {
-    text-decoration: underline;
-  }
-
-  /* Overview brief */
-  .brief-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .brief-card {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-  }
-
-  .brief-result {
-    border-color: var(--tone-line);
-    background: var(--tone-soft);
-  }
-
-  .brief-body {
-    color: var(--color-text);
-    font-family: var(--font-serif);
-    font-size: var(--text-prose-small);
-    line-height: var(--leading-prose);
-  }
-
-  .prereq-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
-    padding-top: var(--space-3);
-    border-top: var(--size-hairline) solid var(--tone-line);
-  }
-
-  .prereq-label {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    text-transform: uppercase;
-  }
-
-  .prereq-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .prereq-links a {
-    padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--tone-line);
-    border-radius: var(--radius-mark);
-    background: var(--color-surface);
-    color: var(--tone);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .prereq-links a:hover {
-    border-color: var(--tone);
-  }
-
-  /* Starter scaffold */
-  .scaffold {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    min-width: 0;
-  }
-
-  .scaffold > div {
-    min-width: 0;
-  }
-
-  .scaffold-head {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .scaffold-head h2,
-  .steps-head h2,
-  .stretch-card h2 {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
-  }
-
-  .scaffold-note {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  .build :global(.code-block) {
-    overflow: hidden;
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-panel);
-    background: var(--color-code-bg);
-  }
-
-  .build :global(.code-head) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) var(--space-4);
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .build :global(.code-copy) {
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .build :global(.code-block pre) {
-    overflow-x: auto;
-    max-height: var(--size-code-max);
-    padding: var(--space-4);
-    font-family: var(--font-code);
-    font-size: var(--text-small);
-    line-height: var(--leading-code);
-  }
-
-  .build :global(.tok-kw) { color: var(--color-code-kw); }
-  .build :global(.tok-fn) { color: var(--color-code-fn); }
-  .build :global(.tok-str) { color: var(--color-code-str); }
-  .build :global(.tok-num) { color: var(--color-code-num); }
-  .build :global(.tok-cmt) { color: var(--color-code-cmt); }
-  .build :global(.tok-type) { color: var(--color-code-type); }
-
-  /* Connected build steps */
-  .steps-section {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .steps-head {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .steps {
-    display: grid;
-  }
-
-  .step-item {
-    display: grid;
-    grid-template-columns: var(--size-step-node-lg) minmax(0, 1fr);
-    gap: var(--space-4);
-    padding-bottom: var(--space-5);
-  }
-
-  .step-item:last-child {
-    padding-bottom: 0;
-  }
-
-  .step-rail {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    padding-top: var(--space-5);
-  }
-
-  .step-item:not(:last-child) .step-rail::after {
-    content: '';
-    position: absolute;
-    top: calc(var(--space-5) + var(--size-step-node-lg));
-    bottom: calc(-1 * var(--space-6));
-    left: 50%;
-    width: var(--size-trail-track);
-    background: var(--color-line-strong);
-    transform: translateX(-50%);
-  }
-
-  .step-item[data-done]:not(:last-child) .step-rail::after {
-    background: var(--color-positive);
-  }
-
-  .step-badge {
-    position: relative;
-    z-index: var(--layer-content);
-    display: grid;
-    place-items: center;
-    width: var(--size-step-node-lg);
-    height: var(--size-step-node-lg);
-    border: var(--size-focus) solid var(--tone-line);
-    border-radius: var(--radius-full);
-    background: var(--tone-soft);
-    color: var(--tone);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-strong);
-  }
-
-  .step-item[data-done] .step-badge {
-    border-color: var(--color-positive);
-    background: var(--color-positive);
-    color: var(--color-on-action);
-  }
-
-  .step-card {
-    display: grid;
-    gap: var(--space-4);
-    min-width: 0;
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    transition: border-color var(--duration-fast);
-  }
-
-  .step-item[data-done] .step-card {
-    border-color: var(--color-positive-line);
-  }
-
-  .step-card-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     gap: var(--space-3);
-  }
-
-  .step-card-head h3 {
-    font-size: var(--text-feature);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-tight);
-  }
-
-  .step-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--size-control-small);
-    padding: 0 var(--space-3);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-full);
-    background: var(--color-bg);
+    padding: var(--space-3);
     color: var(--color-text-muted);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
-  }
-
-  .step-toggle:hover {
-    border-color: var(--color-control-line);
-    color: var(--color-text);
-  }
-
-  .step-toggle[aria-pressed='true'] {
-    border-color: var(--color-positive-line);
-    background: var(--color-positive-soft);
-    color: var(--color-positive);
-  }
-
-  .toggle-box {
-    display: inline-grid;
-    place-items: center;
-    width: var(--size-thumb);
-    height: var(--size-thumb);
-    border: var(--size-hairline) solid currentColor;
-    border-radius: var(--radius-full);
-  }
-
-  .step-toggle[aria-pressed='true'] .toggle-box {
-    background: var(--color-positive);
-    border-color: var(--color-positive);
-  }
-
-  .step-do {
-    font-family: var(--font-serif);
-    font-size: var(--text-prose-small);
-    line-height: var(--leading-prose);
-  }
-
-  .check-box {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-    border: var(--size-hairline) solid var(--color-positive-line);
+    text-decoration: none;
     border-radius: var(--radius-control);
-    background: var(--color-positive-soft);
   }
-
-  .check-label {
-    color: var(--color-positive);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-strong);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .check-box p {
-    color: var(--color-text);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
-  }
-
-  .step-lessons,
-  .step-sources {
-    display: grid;
-    gap: var(--space-2);
-    padding-top: var(--space-3);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  .sub-label {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .lesson-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .lesson-pills a {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--tone-line);
-    border-radius: var(--radius-full);
-    background: var(--tone-soft);
-    color: var(--tone);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-    transition: border-color var(--duration-fast);
-  }
-
-  .lesson-pills a:hover {
-    border-color: var(--tone);
-  }
-
-  .sources {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .sources li {
-    display: grid;
-    gap: var(--space-half);
-  }
-
-  .sources a {
-    color: var(--color-text);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    text-decoration-color: var(--color-control-line);
-  }
-
-  .sources a:hover {
-    color: var(--color-accent);
-  }
-
-  .sources span,
-  .sources p {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
-  }
-
-  /* Go further */
-  .stretch-card {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-5) var(--space-6);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-  }
-
-  .stretch-card ul {
-    display: grid;
-    gap: var(--space-2);
-    padding-left: var(--space-5);
-    list-style: disc;
-    font-family: var(--font-serif);
-    font-size: var(--text-prose-small);
-    line-height: var(--leading-prose);
-  }
-
-  /* Pager */
-  .pager {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    padding-top: var(--space-5);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  .pager-card {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    text-decoration: none;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast);
-  }
-
-  .pager-card:hover {
-    border-color: var(--tone-line);
-    background: var(--color-surface-raised);
-  }
-
-  .pager-card.next {
-    grid-column: 2;
-    text-align: right;
-  }
-
-  .pager-label {
-    color: var(--tone);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .pager-card strong {
-    font-size: var(--text-title);
-    font-weight: var(--weight-medium);
-  }
-
-  @media (max-width: 56rem) {
-    .build-hero,
-    .brief-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 38rem) {
-    .step-item {
-      grid-template-columns: var(--size-step-node) minmax(0, 1fr);
-      gap: var(--space-3);
-    }
-
-    .step-badge {
-      width: var(--size-step-node);
-      height: var(--size-step-node);
-    }
-
-    .step-item:not(:last-child) .step-rail::after {
-      top: calc(var(--space-5) + var(--size-step-node));
-    }
-
-    .step-card,
-    .stretch-card {
-      padding: var(--space-4);
-    }
-
-    .pager {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .pager-card.next {
-      grid-column: 1;
-      text-align: left;
-    }
+  aside nav span { font-family: var(--font-code); }
+  aside nav a:hover { background: var(--color-surface-raised); color: var(--cream); }
+  aside [aria-current] { background: var(--color-surface-raised); color: var(--cream); box-shadow: inset var(--size-indicator) 0 0 var(--signal); }
+  aside [data-complete] span { color: var(--color-positive); }
+  select { display: none; background: var(--panel); width: 100%; border: var(--size-hairline) solid var(--rule); }
+  .deck { padding: var(--panel-pad); overflow-wrap: anywhere; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); outline: none; }
+  .task { font-size: var(--text-lead); }
+  figure { display: grid; justify-items: center; gap: var(--space-2); margin: var(--space-2) 0; }
+  canvas { display: block; width: 100%; height: auto; background: var(--demo-bg); border-radius: var(--radius-control); }
+  .check { padding: var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-raised); box-shadow: inset var(--size-indicator) 0 0 var(--signal); display: grid; gap: var(--space-2); justify-items: start; }
+  .links, .pager { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+  .pager { margin-top: var(--space-5); border-top: var(--size-hairline) solid var(--rule); padding-top: var(--space-4); }
+  .links, figcaption, details { font-size: var(--text-small); }
+  details div, li { margin-top: var(--space-2); }
+  li { list-style: disc inside; }
+  details span, details p { color: var(--color-text-muted); }
+  summary { cursor: pointer; }
+  button, .pager a { padding: var(--space-2) var(--space-4); background: var(--panel); color: var(--cream); border: var(--size-hairline) solid var(--glass-edge); border-radius: var(--radius-full); text-decoration: none; }
+  button, .pager a { transition: background-color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out); }
+  button:hover, .pager a:hover { border-color: var(--color-line-strong); background: var(--color-surface-raised); }
+  .pager [data-next] { margin-left: auto; border-color: transparent; background: var(--color-action); box-shadow: var(--lens-shadow); color: var(--color-on-action); font-weight: var(--weight-strong); }
+  .pager [data-next]:hover { background: var(--color-action-hover); color: var(--color-on-action); transform: translateY(-1px); }
+  button[aria-pressed="true"] { color: var(--color-positive); }
+  .deck a:not(.pager a):hover { color: var(--signal); }
+  @media (width < 54rem) {
+    .workshop { grid-template-columns: minmax(0,1fr); gap: var(--space-3); }
+    .build[data-enhanced] aside nav { display: none; }
+    .build[data-enhanced] select { display: block; }
+    h1 { font-size: var(--text-heading); margin-bottom: var(--space-4); }
+    .build { padding-block: var(--space-4); }
   }
 </style>

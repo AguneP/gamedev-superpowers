@@ -1,5 +1,5 @@
 ---
-import { skills, stageTone } from '../lib/handbook';
+import { skills } from '../lib/handbook';
 import { skillIcons } from '../lib/skill-icons';
 import PixelIcon from './PixelIcon.astro';
 import Stream from './Stream.astro';
@@ -19,9 +19,8 @@ const cleanLabel = (name: string) =>
     .replace('art-foundations', 'art basics')
     .replace(/-/g, ' ');
 
-const packs = skills.map(({ name, stage, lessons }) => ({
+const packs = skills.map(({ name, lessons }) => ({
   name,
-  stage,
   label: cleanLabel(name),
   active: name === firstShown || undefined,
   count: lessons.length,
@@ -32,16 +31,16 @@ const packs = skills.map(({ name, stage, lessons }) => ({
 <div class="rack" data-rack>
   <div class="screen">
     <div class="screen-top">
-      <span class="kicker">Symptom router</span>
+      <span class="kicker">Skill selector</span>
       <span class="screen-count">{packs.length} skill packs</span>
     </div>
     <div class="panels">
-      {packs.map(({ name, lesson, count, stage, active }) => (
-        <div class="example" data-example={name} data-stage={stageTone(stage)} data-active={active} data-shown={active}>
+      {packs.map(({ name, lesson, count, label, active }) => (
+        <div class="example" data-example={name} data-active={active} data-shown={active}>
           <p class="symptom"><Stream text={lesson.symptoms[0]} /></p>
           <div class="route-bar">
-            <span class="route-tag">Loads</span>
-            <code>{name}/{lesson.slug}.md</code>
+            <span class="route-tag">{label}</span>
+            <code>{lesson.slug}.md</code>
             <small>{count} lessons</small>
           </div>
         </div>
@@ -50,13 +49,13 @@ const packs = skills.map(({ name, stage, lessons }) => ({
   </div>
 
   <div class="pack-wrap">
-    <p class="pack-hint">Hover or click any skill pack to see what symptom triggers it:</p>
+    <p class="pack-hint">Press a key to preview a skill pack.</p>
     <ul class="pack-list">
-      {packs.map(({ name, stage, count, label, active }) => (
+      {packs.map(({ name, count, label, active }) => (
         <li>
-          <button type="button" class="pack-chip" data-skill={name} data-active={active} data-stage={stageTone(stage)}>
+          <button type="button" class="pack-chip" data-skill={name} title={label} aria-pressed={!!active} data-active={active}>
             <span class="pack-icon" aria-hidden="true"><PixelIcon rows={skillIcons[name]} /></span>
-            <span class="pack-name">{label}</span>
+            <span class="visually-hidden">{label}</span>
             <span class="visually-hidden"> ({count} lessons)</span>
           </button>
         </li>
@@ -74,134 +73,55 @@ const packs = skills.map(({ name, stage, lessons }) => ({
 <style>
   .rack {
     display: grid;
+    min-width: 0;
     gap: var(--space-4);
-    padding: var(--space-5);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
+    padding: var(--panel-pad);
+    border-radius: var(--console-radius);
+    border: var(--size-hairline) solid var(--glass-edge);
+    background: var(--hardware);
+    box-shadow: var(--glass-depth);
   }
-
   .screen {
     display: grid;
     gap: var(--space-3);
-    padding: var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
+    min-width: 0;
     border-radius: var(--radius-control);
-    background: var(--color-bg);
+    padding: var(--space-4);
+    background: var(--terminal);
+    color: var(--terminal-text);
+    box-shadow: var(--inset);
+    font-family: var(--font-code);
+    overflow-wrap: anywhere;
   }
-
-  .screen-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .screen-count {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .symptom {
-    min-height: calc(2 * 1lh);
-    font-size: var(--text-feature);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-heading);
-    text-wrap: balance;
-  }
-
-  .symptom::first-letter {
-    text-transform: uppercase;
-  }
-
-  .route-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: var(--size-hairline) solid var(--color-line);
-    font-size: var(--text-tiny);
-  }
-
-  .route-tag {
-    padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--stage-line, var(--color-accent-line));
-    border-radius: var(--radius-mark);
-    background: var(--stage-soft, var(--color-accent-soft));
-    color: var(--stage, var(--color-accent));
-    font-family: var(--font-mono);
-    font-weight: var(--weight-strong);
-    text-transform: uppercase;
-  }
-
-  .route-bar code {
-    color: var(--color-text);
-    font-size: var(--text-tiny);
-  }
-
-  .route-bar small {
-    margin-left: auto;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .pack-wrap {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .pack-hint {
-    color: var(--color-text-muted);
-    font-size: var(--text-tiny);
-  }
-
-  .pack-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
+  .rack .screen .kicker { color: inherit; font-size: var(--text-tiny); }
+  .screen-top, .route-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-tiny); }
+  .symptom { font-size: var(--text-lead); line-height: var(--leading-snug); }
+  .symptom::before { content: '> '; }
+  .route-bar { justify-content: start; margin-top: var(--space-4); }
+  .route-tag { background: var(--signal); color: var(--lens-ink); border-radius: var(--radius-mark); padding: var(--space-half) var(--space-2); text-transform: uppercase; }
+  small { margin-left: auto; font-size: inherit; opacity: .7; }
+  .pack-hint { font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: var(--space-3); }
+  .pack-list { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: var(--space-2); }
   .pack-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--size-control-small);
-    padding: 0 var(--space-3);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-control);
-    background: var(--color-bg);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    white-space: nowrap;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
-  }
-
-  .pack-chip:hover {
-    border-color: var(--stage-line);
-    color: var(--color-text);
-  }
-
-  .pack-chip[data-active] {
-    border-color: var(--stage);
-    background: var(--stage-soft);
-    color: var(--color-text);
-    font-weight: var(--weight-strong);
-  }
-
-  .pack-icon {
+    position: relative;
     display: grid;
     place-items: center;
-    color: var(--stage);
+    width: 100%;
+    padding: 0;
+    aspect-ratio: 1;
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-control);
+    color: var(--cream);
+    background: var(--keycap);
+    box-shadow: var(--key-shadow);
+    transition: transform var(--duration-fast);
   }
-
-  .pack-icon :global(svg) {
-    width: var(--size-icon);
-    height: var(--size-icon);
+  .pack-chip:is(:hover,[data-active]) { background: var(--lens); color: var(--lens-ink); box-shadow: var(--lens-shadow); transform: translateY(7%); }
+  .pack-icon { display: grid; place-items: center; }
+  .pack-icon :global(svg) { width: var(--text-lead); height: var(--text-lead); }
+  @media (width < 34rem) {
+    .pack-list { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .rack { padding: var(--space-3); }
+    .symptom { font-size: var(--text-body); }
   }
 </style>

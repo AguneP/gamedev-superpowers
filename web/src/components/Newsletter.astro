@@ -77,7 +77,7 @@ const { id, label = 'Email address' } = Astro.props;
     min-height: var(--size-control);
     padding-inline: var(--space-3);
     border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-full);
     background: var(--color-bg);
   }
 
@@ -89,15 +89,17 @@ const { id, label = 'Email address' } = Astro.props;
   button {
     min-height: var(--size-control);
     padding-inline: var(--space-4);
-    border: 0;
-    border-radius: var(--radius-control);
-    background: var(--color-action);
-    color: var(--color-on-action);
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    color: var(--color-text);
     font-weight: var(--weight-medium);
   }
 
+  /* A secondary action: the page's red is kept for its main step. */
   button:hover {
-    background: var(--color-action-hover);
+    border-color: var(--color-accent-line);
   }
 
   button:disabled {

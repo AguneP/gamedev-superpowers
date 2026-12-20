@@ -85,17 +85,17 @@ const { id, label, tabs, autoplay = false } = Astro.props;
 <style>
   .tabs {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-1);
     overflow-x: auto;
     scrollbar-width: none;
-    border-bottom: var(--size-hairline) solid var(--color-line);
   }
 
   button {
     position: relative;
-    min-height: var(--size-control);
-    padding: 0;
-    border: 0;
+    min-height: var(--size-control-small);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid transparent;
+    border-radius: var(--radius-full);
     background: none;
     color: var(--color-text-muted);
     font-weight: var(--weight-medium);
@@ -108,11 +108,21 @@ const { id, label, tabs, autoplay = false } = Astro.props;
     color: var(--color-text);
   }
 
+  button:hover { background: var(--color-surface-raised); }
+
+  button[aria-selected='true'] {
+    border-color: var(--glass-edge);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+  }
+
+  /* The progress line sits inside the pill, so autoplay still shows time left. */
   button[aria-selected='true']::after {
     content: '';
     position: absolute;
-    inset: auto 0 0;
-    height: var(--size-focus);
+    inset: auto var(--space-4) var(--space-1);
+    height: var(--size-hairline);
+    border-radius: var(--radius-full);
     background: var(--color-accent);
     transform-origin: left;
     animation: fill-across var(--duration-slow) var(--ease-out);

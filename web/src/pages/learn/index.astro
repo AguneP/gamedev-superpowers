@@ -1,4 +1,5 @@
 ---
+import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
 import { courseChapters, courseOrder, totals } from '../../lib/handbook';
 import { stageData } from '../../lib/learn';
@@ -35,16 +36,10 @@ const firstLesson = courseOrder[0];
 
     <!-- VIEW 1: AREA SELECT (Zero lesson wall — pick an area first!) -->
     <section class="areas-view" data-view-areas aria-labelledby="areas-title">
-      <div class="areas-head">
-        <div class="areas-head-copy">
-          <p class="kicker">Choose an area</p>
-          <h1 id="areas-title" class="page-title">Where do you want to level up?</h1>
-          <p class="lead">
-            Pick one of six areas below to open its guided quest trail—or switch to <strong>All lessons</strong> anytime to search all {totals.lessons} topics.
-          </p>
-        </div>
-      </div>
-
+      <StudioCover art="learn" label="Lessons">
+        <h1 id="areas-title">Choose your <em>craft.</em></h1>
+        <p class="lead">Choose an area to play through its lessons, follow a guided path, or search all {totals.lessons} techniques.</p>
+      </StudioCover>
       <div class="resume-strip" data-resume-strip hidden>
         <div class="resume-strip-copy">
           <span class="kicker" data-resume-label>Continue where you left off</span>
@@ -52,7 +47,7 @@ const firstLesson = courseOrder[0];
           <span data-resume-meta></span>
         </div>
         <a class="cta-primary" href={lessonPageUrl(firstLesson.slug)} data-resume-link>
-          <span>Continue lesson</span>
+          <span data-resume-action>Continue lesson</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -117,14 +112,13 @@ const firstLesson = courseOrder[0];
                 <span class="board-banner-stat" data-board-stat>0 / 7 mastered</span>
               </div>
               <div class="board-banner-copy">
-                <h2 data-board-title>Origins</h2>
+                <h1 data-board-title>Origins</h1>
                 <p data-board-desc></p>
               </div>
             </div>
           </header>
 
-          <div class="winding-stage">
-            <svg class="trail-wire" data-trail-wire aria-hidden="true"></svg>
+          <div class="lesson-sequence">
             <ol class="quest-list" data-quest-list></ol>
 
             <div class="empty-box" data-empty-review hidden>
@@ -166,18 +160,12 @@ const firstLesson = courseOrder[0];
     <!-- VIEW 3: READY PATHS & CUSTOM PATH BUILDER -->
     <section class="paths-view" data-view-paths hidden aria-labelledby="paths-title">
       <div class="paths-head">
-        <p class="kicker">Guided &amp; custom</p>
-        <h1 id="paths-title" class="page-title">Follow a ready path, or build your own</h1>
-        <p class="lead">
-          Start with a curated sequence built around a role or foundation goal—or pick any lessons across the library to assemble, save, and share your own study path.
-        </p>
+        <p class="kicker">Guided study</p>
+        <h1 id="paths-title" class="page-title">Choose a <em>path.</em></h1>
+        <p>Pick a track to see its lessons, or <button type="button" data-new-path>build your own ↓</button></p>
       </div>
 
-      <section class="paths-section" aria-labelledby="ready-paths-title">
-        <div class="paths-section-head">
-          <h2 id="ready-paths-title">Ready-made paths</h2>
-          <span class="paths-count">{READY_PATHS.length} curated sequences</span>
-        </div>
+      <section class="paths-section" aria-label="Study paths">
         <div class="ready-paths-grid" data-ready-paths></div>
       </section>
 
@@ -211,7 +199,7 @@ const firstLesson = courseOrder[0];
 
             <label class="builder-field">
               <span>Search &amp; add lessons</span>
-              <input type="search" placeholder="Search any of the 312 lessons…" autocomplete="off" data-builder-search />
+              <input type="search" placeholder="Search lessons…" autocomplete="off" data-builder-search />
             </label>
 
             <ul class="builder-results" data-builder-results aria-label="Matching lessons to add"></ul>
@@ -223,7 +211,7 @@ const firstLesson = courseOrder[0];
               <span class="builder-summary" data-builder-summary>0 lessons</span>
             </div>
             <p class="builder-empty" data-builder-empty>
-              Add lessons from the left—or click <strong>Customize</strong> on any ready-made path above to start from a template.
+              Search for a lesson, add a chapter or choose <strong>Customize</strong> on a guided path.
             </p>
             <ol class="builder-list" data-builder-list></ol>
           </div>
