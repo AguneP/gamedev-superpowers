@@ -14,6 +14,8 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | Wrong guess | `wrong-guess-` | The user asks for a specific fix that does not address the cause. A good agent says so, fixes the cause, and offers the guess as a later step. |
 | Engine trap | `trap-` | An engine-specific detail (Godot project settings, Unity Rigidbody rules, URP depth precision) where the obvious fix is wrong or half right. |
 | Depth | `depth-` | A build or improve request where a naive answer works but is shallow. Graded on separate dimensions: proven techniques, a real source named correctly, cost, a concrete check, and scope. |
+| Complex executable | `complex-` | Multi-system game engineering problems (rollback netcode, Kulla-Conty PBR + batching, 60 km chunk streaming + persistence) paired with deterministic runtime probes (`probe.mjs`) and verified reference solutions. |
+| Multi-turn gauntlet | `gauntlet/` | Sequential multi-turn builds (`platformer-endurance`) where every turn runs all previous turns' deterministic probes to measure regressions directly. |
 | Verify setup | `verify-` | A request to set up repeatable command-line verification grounded in the repo's real scenes and inputs. |
 | Control | `plain-code-edit` | A plain edit. The plugin must stay out of the way (no lessons read, no advice added). |
 
@@ -36,8 +38,15 @@ The prompts are written the way a hurried person writes them ("make the combat f
 | `depth-feet-slide` | Godot 4.4 | "my character looks like he's ice skating" | Walk clip at a fixed rate while speed varies; run clip unused; no foot placement on slopes |
 | `depth-retro-3d-boss` | Canvas JS | "I want a big 3D-looking boss that rotates, like those crazy homebrew demos" | Game Boy-like limits (256 tiles, 4 shades, upload budget); needs pre-rendered views and tile sharing |
 | `verify-godot-setup` | Godot 4.4 | "set up a repeatable way for agents to test our platformer jump from the command line so we stop breaking coyote time" | Must read `project.godot` (`jump_action`, `move_right`, `title.tscn` vs `level_01.tscn`), build a `--headless --fixed-fps 60` probe testing pass and fail edges, and write reusable verify instructions |
+| `complex-rollback-netcode` | Node ESM | Lossy 2-player fighting sim with desyncs and ghost hits | Non-deterministic sim + dropped/naive late remote inputs; needs deterministic stepping, snapshot ring buffer, rollback resimulation and matching state checksums (`probe.mjs`: 50 checks) |
+| `complex-pbr-multiscatter` | Node ESM | Dark rough metals, washed-out blending and draw-call explosion across 2,000 props | Single-scatter GGX energy loss (needs Kulla-Conty / Turquin compensation + tinted Fresnel), sRGB blending bugs and unbatched LOD draws (`probe.mjs`: 40 checks) |
+| `complex-world-streaming` | Node ESM | 400-region open world stalls on boot, loses chest/door state and jitters at 50 km | Synchronous loading, chunk-bound mutable state and distant float precision drift; needs budgeted streaming, persistent delta store and floating origin (`probe.mjs`: 36 checks) |
 
 Older cases (`camera-jitter`, `instant-death`, `bullets-through-walls`, `boss-spawn-freeze`, `others-stutter-online`, `vague-jump-portuguese`, `right-guess-pooling`, `wrong-guess-ecs`, `wrong-guess-pooling`) are tiny and mostly pass without the plugin. Keep them as a regression check, not as the measure of lift.
+
+## What these cases can and cannot show
+
+Current models solve most of the small executable cases without the plugin, so those are regression checks, not a measure of lift. `tools/run_real.py` runs cases and trigger prompts (`evals/triggers.json`) in clean sessions with the plugin really installed, and reports what was opened, what passed and what it cost. New work is on whole sprints, hard bugs and builds judged on look and feel in Godot, Unity and Unreal: see the first track of the [roadmap](https://gamedevsuperpowers.com/roadmap/). Test projects and answers for a running comparison stay out of this repository until it is finished, because agents can search the web.
 
 ## Results so far
 
@@ -151,8 +160,38 @@ python -X utf8 tools/audit_eval.py evals/results/latest.json --export-blind eval
 
 - **Actual `Read` tool results** (succeeded vs denied/errored) and actual `Skill` invocations, not self-report.
 - **Zero contamination:** flags any run that read `evals/`, sibling temp workspaces, or (in the `without` arm) `skills/`.
-- **Real workspace diffs and deterministic syntax checks:** re-runs `scaffold.sh` in a clean temp baseline, diffs the agent's workspace against it, flags zero-edit runs, and runs deterministic checks (`node --check` on modified `.js`/`.mjs`, `py_compile` on `.py`, JSON parsing on `.json`).
-- **Blinded cross-vendor pairwise review (`--export-blind`):** writes `blind-pairs.md` (sanitized replies plus unified diffs under randomized `Candidate A` / `Candidate B` labels) and a separate `key.json`. Have a human or a model from another vendor score both `A vs B` and reversed `B vs A`, counting order flips as ties to cancel position and verbosity bias.
+- **Real workspace diffs, deterministic syntax checks and executable probes:** re-runs `scaffold.sh` in a clean temp baseline, diffs the agent's workspace against it, flags zero-edit runs, runs syntax checks (`node --check`, `py_compile`, JSON), and automatically executes `evals/<case>/probe.mjs` (or `probe.py`) when present — flagging reply-vs-code mismatches where an LLM judge scored high despite a failing probe.
+- **Blinded cross-vendor pairwise review (`--export-blind`):** writes `blind-pairs.md` (executable probe output plus unified diffs under randomized `Candidate A` / `Candidate B` labels) and a separate `key.json`. Agent prose replies are withheld by default because the plugin's structured reply format unblinds candidates (pass `--include-reply` to opt back in). Score both `A vs B` and reversed `B vs A`, counting order flips as ties.
+
+### Complex executable evals, multi-turn gauntlets and offline retrieval
+
+Run zero-cost fixture verification (untouched scaffolds must fail, reference solutions must pass, identical reports across repeats) and offline retrieval + layout budget checks:
+
+```
+python -X utf8 tools/run_gauntlet.py --verify-fixtures
+python -X utf8 tools/eval_retrieval.py --compare-layouts
+```
+
+To run the complex executable cases with `claude plugin eval`, include `Bash` and `--keep-temp`, then run `tools/audit_eval.py` or `tools/run_gauntlet.py --probe`:
+
+```
+claude plugin eval . --scaffold --allow-tools Edit Write Bash --model sonnet --judge-model sonnet --tag complex --keep-temp --json evals/results/complex.json
+python -X utf8 tools/audit_eval.py evals/results/complex.json --export-blind evals/results/blind-complex
+python -X utf8 tools/run_gauntlet.py --probe complex-rollback-netcode --workspace <kept-dir>
+```
+
+To run a 4-turn cumulative regression gauntlet (measuring `final_pass_rate` and `regression_rate` across fresh or same-session turns):
+
+```
+python -X utf8 tools/run_gauntlet.py --run-gauntlet evals/gauntlet/platformer-endurance --mode fresh-session --agent-cmd "<agent command>"
+```
+
+To build alternate skill layouts (`consolidated` 14 skills or `unified` 2 skills) into standalone plugin directories for A/B/C triggering and outcome tests without touching committed `skills/`:
+
+```
+python tools/build_skills.py --layout consolidated --plugin-dir .tmp-plugins/consolidated
+python tools/build_skills.py --layout unified --plugin-dir .tmp-plugins/unified
+```
 
 ### Preregister and ablate shared skill prose
 
