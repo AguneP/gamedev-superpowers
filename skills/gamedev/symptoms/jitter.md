@@ -1,0 +1,65 @@
+# Stutter, jitter or choppy motion
+
+Open this page when the symptom could come from several areas and the checks in translator.md did not settle it.
+
+**Check first:** Does the frame rate drop when it happens? If it does, see `slow.md` or `hitch.md`. If it does not, find what moves at a different rate from the thing it is compared with: physics steps, frames or network updates.
+
+Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
+
+## Game feel
+
+- camera jitters with every small movement: [Camera deadzone](../lessons/camera-deadzone.md)
+
+## Game loop & time
+
+- objects teleport after a hitch: [Delta time](../lessons/delta-time.md)
+- objects jitter relative to the camera: [Fixed timestep](../lessons/fixed-timestep.md)
+- The camera judders at physics frequency even at 144 fps: [Rendering between physics ticks](../lessons/physics-interpolation.md)
+
+## Physics engines
+
+- stacked boxes jitter or slowly sink: [Constraints and solvers](../lessons/constraint-solvers.md)
+
+## Animation
+
+- ponytail whips around after a teleport or camera cut: [Secondary motion: spring bones, cloth and hair](../lessons/secondary-motion.md)
+- ragdoll jitters or stretches at the joints: [Ragdolls and physical animation](../lessons/ragdolls.md)
+- A wrist track meets its local angle tolerance but a long tool visibly jitters: [Animation compression](../lessons/animation-compression.md)
+
+## Gameplay systems
+
+- objects teleport or wrap around when they go far from the origin; jittery rotation from a coarse sine table: [Fixed-point math](../lessons/fixed-point-math.md)
+
+## AI & navigation
+
+- units jitter at junctions between path segments: [Flow fields](../lessons/flow-fields.md)
+- crowd agents jitter when passing: [Reciprocal collision avoidance (RVO/ORCA)](../lessons/rvo-crowd-avoidance.md)
+
+## Architecture
+
+- the camera jitters when following the player: [Untangling the update loop](../lessons/untangling-the-update-loop.md)
+- camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; physics objects stutter against a smoothly moving camera: [Update order and tick groups](../lessons/update-order-and-tick-groups.md)
+
+## Textures & materials
+
+- virtual texture cache thrashes after a teleport: [Virtual texturing](../lessons/virtual-texturing.md)
+
+## Performance
+
+- a few frames of the old scene show after a camera cut or teleport: [Temporal reprojection and motion vectors](../lessons/temporal-reprojection.md)
+
+## Multiplayer
+
+- cheaters teleport or grant items: [Authority models](../lessons/authority-models.md)
+- other players jitter or teleport; characters slide past corners and snap back; movement is choppy at 20 Hz send rate: [Interpolation and extrapolation (netcode)](../lessons/network-interpolation.md)
+- you snap back or rubber-band when the server corrects you: [Client-side prediction and reconciliation](../lessons/client-prediction.md)
+- resting props never snap back to where the server has them: [State sync with a priority accumulator](../lessons/state-sync-priority.md)
+- objects jitter by a millimeter: [Snapshot compression and delta encoding](../lessons/snapshot-delta-compression.md)
+- the whole game stutters when one player's connection hiccups: [Deterministic lockstep and input replays](../lessons/deterministic-lockstep.md)
+- opponent teleports during online matches: [Rollback netcode](../lessons/rollback-netcode.md)
+
+## VR
+
+- hand jitters or explodes when pressed into geometry: [Physics hands](../lessons/physics-hands.md)
+- the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine: [Reprojection and missed frames](../lessons/reprojection.md)
+- judder in VR: [VR frame budgets](../lessons/vr-frame-budget.md)

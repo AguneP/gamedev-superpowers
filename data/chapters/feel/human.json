@@ -482,7 +482,7 @@
    ],
    [
     "Common mistakes",
-    "Running phase timers on animation events that can be skipped at low frame rates. Letting the hitbox stay on for the whole swing animation. Making every attack cancel into dodge from frame one, which removes all risk. Dropping inputs pressed during recovery instead of buffering them for the cancel window."
+    "Running phase timers on animation events that can be skipped at low frame rates. Letting the hitbox stay on for the whole swing animation. Making every attack cancel into dodge from frame one, which removes all risk. Dropping inputs pressed during recovery instead of buffering them for the cancel window. Adding effects at contact while the attack still hits on the frame of the press, so there is no wind-up for them to pay off. Adding a phase without deciding what dash, jump or taking damage do during it, which breaks cancels that worked before."
    ]
   ],
   "related": [
@@ -522,7 +522,7 @@
    ],
    [
     "Common mistakes",
-    "Tuning gravity and jump speed separately, so changing one breaks the height. Integrating with explicit Euler at a variable frame rate, which changes the apex with the frame rate. Applying the short-hop cut every frame the button is up instead of once. Using the same gravity for rising and falling, which looks floaty at heights a player wants to feel snappy."
+    "Tuning gravity and jump speed separately, so changing one breaks the height. Integrating with explicit Euler at a variable frame rate, which changes the apex with the frame rate. Applying the short-hop cut every frame the button is up instead of once. Using the same gravity for rising and falling, which looks floaty at heights a player wants to feel snappy. Changing only the fall gravity when the whole arc should be quicker or slower: the rise stays as it was. Changing the arc without checking the gaps in the level, since air time sets how far the character travels."
    ]
   ],
   "related": [

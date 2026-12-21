@@ -21,7 +21,11 @@
    "by": "Glenn Fiedler",
    "year": 2004,
    "url": "https://gafferongames.com/post/fix_your_timestep/",
-   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering."
+   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
+   "facts": [
+    "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
+    "Step simulation strictly by fixed dt while accumulator >= dt, then render interpolated state: prev * (1 - alpha) + curr * alpha where alpha = accumulator / dt."
+   ]
   }
  ],
  "delta-time": [
@@ -33,7 +37,11 @@
    "year": 2024,
    "venue": "Guadalindie 2024",
    "url": "https://www.youtube.com/watch?v=LSNQuFEDOyQ",
-   "why": "Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`."
+   "why": "Shows why `lerp(a, b, k)` per frame depends on frame rate and derives the exact fix: `lerp(a, b, 1 - exp(-decay * dt))`.",
+   "facts": [
+    "Frame-rate-independent exponential smoothing: next = target + (current - target) * exp(-decay * dt), equivalently lerp(current, target, 1 - exp(-decay * dt)).",
+    "Naive lerp(a, b, k * dt) diverges across frame rates and overshoots when k * dt > 1."
+   ]
   },
   {
    "kind": "article",
@@ -144,7 +152,11 @@
    "by": "Glenn Fiedler",
    "year": 2004,
    "url": "https://gafferongames.com/post/fix_your_timestep/",
-   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering."
+   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
+   "facts": [
+    "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
+    "Step simulation strictly by fixed dt while accumulator >= dt, then render interpolated state: prev * (1 - alpha) + curr * alpha where alpha = accumulator / dt."
+   ]
   },
   {
    "book": "gpp",
@@ -202,6 +214,26 @@
    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
    "kind": "doc",
    "url": "https://box2d.org/posts/2024/08/determinism/"
+  },
+  {
+   "kind": "docs",
+   "title": "Input.GetButtonDown",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/ScriptReference/Input.GetButtonDown.html",
+   "why": "Why a button-down query belongs in Update and not in the fixed step.",
+   "facts": [
+    "The reference says to call it from Update, since the state gets reset each frame."
+   ]
+  },
+  {
+   "kind": "docs",
+   "title": "Input",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_input.html",
+   "why": "How Godot defines a just-pressed query for both the frame and the physics tick.",
+   "facts": [
+    "is_action_just_pressed returns true when the action started being pressed in the current frame or physics tick, and only on that frame or tick."
+   ]
   }
  ],
  "physics-interpolation": [
@@ -219,7 +251,11 @@
    "by": "Glenn Fiedler",
    "year": 2004,
    "url": "https://gafferongames.com/post/fix_your_timestep/",
-   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering."
+   "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
+   "facts": [
+    "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
+    "Step simulation strictly by fixed dt while accumulator >= dt, then render interpolated state: prev * (1 - alpha) + curr * alpha where alpha = accumulator / dt."
+   ]
   },
   {
    "title": "Apply interpolation to a Rigidbody",

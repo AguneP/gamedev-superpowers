@@ -402,6 +402,21 @@
    "average Fresnel",
    "microfacet",
    "GGX"
-  ]
+  ],
+  "levers": [
+   "The tables E(mu, roughness) and Eavg(roughness): baked with the same D and visibility terms as the shader, or the lobe returns the wrong amount.",
+   "The Fresnel factor on the added lobe: it decides the colour and brightness of tinted metals.",
+   "Full added lobe (two lookups, correct angle dependence) or a per-channel scale of the existing lobe (one lookup, shared with image-based lighting).",
+   "Where it applies: analytic lights, image-based lighting or both. Applied to one only, the two disagree on rough metals."
+  ],
+  "bar": {
+   "shipped": "Imageworks adds a compensation lobe built from a 32 by 32 table of directional albedo and a 32-entry average, and multiplies it by a factor made from the average Fresnel, so a tinted metal keeps its colour across the roughness range with slightly more saturation.",
+   "tells": [
+    "A rough white metal reads far below 1 in a white furnace: the talk puts the missing energy close to 60% at roughness 1",
+    "Rough gold looks dull next to polished gold"
+   ],
+   "cost": "The 32 by 32 table is about 4 KB as floats, plus the 32-entry average, and the lookups for each light or probe sample.",
+   "source": "Revisiting Physically Based Shading at Imageworks"
+  }
  }
 }

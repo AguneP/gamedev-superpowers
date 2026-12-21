@@ -2,7 +2,7 @@
 
 "The jump feels floaty" is not something you can test. "The jump peaks at 2.1 m after 0.45 s and the player is airborne for 0.9 s" is. Log the thing, turn it into a few numbers, and compare them to a target and to the run before your change.
 
-How to log from each engine: [Godot](../game-verify-godot/SKILL.md), [Unity](../game-verify-unity/SKILL.md), [Unreal](../game-verify-unreal/SKILL.md), [web](../game-verify-web/SKILL.md). Run with a fixed time step ([determinism.md](determinism.md)) so a number means the same thing every run. Examples below use Python with `numpy` and `matplotlib`.
+How to log from each engine: [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [web](engines/web.md). Run with a fixed time step ([determinism.md](determinism.md)) so a number means the same thing every run. Examples below use Python with `numpy` and `matplotlib`.
 
 ## The jump arc
 
@@ -114,7 +114,7 @@ sign_flips = int(np.sum(np.diff(np.sign(vel[np.abs(vel) > 1e-6])) != 0))
 print(f"max |jerk| {np.abs(jerk).max():.1f}  velocity sign flips {sign_flips}  step std {np.std(np.diff(cam)):.4f}")
 ```
 
-A smooth follow has low, steady jerk. Jitter shows up as a high max jerk, velocity that flips sign while the target moves one way, and a large spread in per-frame steps. Cameras that step on a different clock from their target (render frames against physics steps) show a repeating pattern of one-frame stalls and double steps. Compare before and after, with the same target path. The game-feel skill has a camera-deadzone lesson for fixes.
+A smooth follow has low, steady jerk. Jitter shows up as a high max jerk, velocity that flips sign while the target moves one way, and a large spread in per-frame steps. Cameras that step on a different clock from their target (render frames against physics steps) show a repeating pattern of one-frame stalls and double steps. Compare before and after, with the same target path. The camera-deadzone lesson in the gamedev skill covers the fixes.
 
 ## Hit stop
 
@@ -135,7 +135,7 @@ for s in still:
 print(best, "frames frozen =", best * 1000 / 60, "ms at 60 fps")
 ```
 
-Typical values: there is no standard. One sourced reference is Smash Bros. hitlag, which grows with damage. The SmashWiki page for 15% damage lists 10 frames in Smash 64, 8 in Melee, 10 in Brawl and Smash 4, and 15 in Ultimate, with a cap of 30 frames from Brawl on. Treat a few frames for light hits and several more for heavy ones as the range to tune inside, and see the hit-stop lesson in the game-feel skill for starting values. A freeze that depends on frame rate (counted in frames instead of seconds) is the usual bug, so measure at 30 and 144 fps too.
+Typical values: there is no standard. One sourced reference is Smash Bros. hitlag, which grows with damage. The SmashWiki page for 15% damage lists 10 frames in Smash 64, 8 in Melee, 10 in Brawl and Smash 4, and 15 in Ultimate, with a cap of 30 frames from Brawl on. Treat a few frames for light hits and several more for heavy ones as the range to tune inside, and see the hit-stop lesson in the gamedev skill for starting values. A freeze that depends on frame rate (counted in frames instead of seconds) is the usual bug, so measure at 30 and 144 fps too.
 
 ## Sources
 

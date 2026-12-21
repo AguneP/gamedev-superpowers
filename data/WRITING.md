@@ -10,7 +10,7 @@ Every lesson serves a person learning on the website and a coding agent working 
 | --- | --- | --- |
 | Person on the website | `tagline`, `text`, the sections `Implementation example`, `Why it matters today`, `Timeline` and `Common myths`, `data/lessons/<slug>.md`, `data/questions.json` | A teacher next to you: show the problem, then the idea, then the cost. Second person, concrete, short sentences. |
 | Both | the sections `When to use it` and `Common mistakes`, `data/cases.json` | Plain and concrete; the agent skills show these too. |
-| Coding agent | `prompt` (implementation spec), refs `avoid`, `verify`, `engines`, `symptoms`, any other section, `data/translator.json`, `data/symptoms.json`, `data/verify/*.md`, `data/skills.json` | Imperative and checkable: what to build, what to measure, when not to. No storytelling. |
+| Coding agent | `prompt` (implementation spec), refs `avoid`, `verify`, `engines`, `symptoms`, `levers`, `bar`, any other section, `data/gamedev/*.md`, `data/translator.json`, `data/symptoms.json`, `data/verify/*.md` | Imperative and checkable: what to build, what to measure, when not to. No storytelling. |
 
 `text` must not read like a spec ("Integrate the ball every step…"), and `prompt` must not read like a lesson ("Imagine you are…").
 

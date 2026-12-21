@@ -81,17 +81,19 @@
   ]
  },
  "fixed-timestep": {
-  "prompt": "Accumulate elapsed time and advance simulation in fixed steps. Preserve button edges across zero-step frames and consume each once. Save previous and current poses, then interpolate only for rendering with the remaining fraction. Bound catch-up work. If local slowdown is acceptable, discard excess whole steps and retain the fraction. Preserve every numbered command in network or replay simulations.",
+  "prompt": "Accumulate elapsed time and advance simulation in fixed steps. Latch input where it arrives, in the render frame or the input event: record each press and release as an edge (a flag or a counter) and let the next fixed step consume it exactly once. Do not poll a 'just pressed' query inside the step unless the engine defines it per physics tick, because a frame with no step loses the press and a frame with two steps sees it twice. Sample held buttons and axes per step. Save previous and current poses, then interpolate only for rendering with the remaining fraction. Bound catch-up work. If local slowdown is acceptable, discard excess whole steps and retain the fraction. Preserve every numbered command in network or replay simulations.",
   "symptoms": [
    "pushing a physics body makes it vibrate or overlap a wall",
    "physics behaves differently at different frame rates",
    "jumps reach different heights",
-   "objects jitter relative to the camera"
+   "objects jitter relative to the camera",
+   "some button presses are ignored, more often at high frame rates",
+   "one press triggers an action twice on a slow frame"
   ],
   "engines": {
-   "unity": "Read input in Update and cache it for FixedUpdate. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.",
+   "unity": "Read button-down events in Update (or an Input System callback) and set a flag that FixedUpdate consumes and clears: the down state is reset every frame, so FixedUpdate can miss it or see it twice. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.",
    "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
-   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+)."
+   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+). Input.is_action_just_pressed is defined per frame or per physics tick, so it is safe to call inside _physics_process."
   },
   "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings.",
   "avoid": "Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.",
@@ -109,7 +111,22 @@
    "Time.fixedDeltaTime",
    "physics ticks per second",
    "game loop"
-  ]
+  ],
+  "levers": [
+   "Step rate: accuracy and cost, and how often the simulation can react to input.",
+   "Steps allowed per frame, and whether the excess slows the game down or is dropped: behaviour after a slow frame.",
+   "Render interpolation between the last two states: smooth motion on any display rate, showing a state up to one step old.",
+   "Where input is latched: whether presses are lost or doubled.",
+   "Order of systems inside the step: one-step lags and whether two runs agree."
+  ],
+  "bar": {
+   "shipped": "The render state is a blend of the previous and current simulation states, weighted by the time left in the accumulator divided by the step. The frame time added to the accumulator is clamped (0.25 s in the article's loop), so one long frame cannot ask for an unbounded number of steps.",
+   "tells": [
+    "Motion stutters when the display rate is not a multiple of the step rate (the article's case is a 60 fps display over 50 Hz physics)",
+    "After one slow frame the simulation falls further and further behind instead of recovering"
+   ],
+   "source": "Fix Your Timestep!"
+  }
  },
  "physics-interpolation": {
   "prompt": "Store previous and current poses per fixed tick. Render their blend using accumulator divided by step. Reset both on spawn and teleport.",

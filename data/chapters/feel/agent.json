@@ -77,7 +77,16 @@
    "Wile E. Coyote",
    "jump leniency",
    "coyote"
-  ]
+  ],
+  "bar": {
+   "shipped": "Celeste widens every timing and position window a little in the player's favour: a jump still works for a short time after leaving a ledge, a jump pressed and held shortly before landing fires on the landing frame, and a wall jump works from 2 pixels away from the wall on a 320x180 screen.",
+   "tells": [
+    "A jump pressed just after walking off a ledge does nothing",
+    "A jump pressed just before landing is dropped",
+    "A wall jump needs the character to touch the wall exactly"
+   ],
+   "source": "Celeste & Forgiveness"
+  }
  },
  "screen-shake": {
   "prompt": "Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for explosions, and drain about 1 per second. Each frame, offset the camera by trauma squared times a maximum offset times smooth noise, with a separate noise channel for x, y and roll. Apply the offset after the camera has found its normal position, and scale it with a player setting that goes down to zero.",
@@ -287,7 +296,7 @@
   ]
  },
  "attack-phases-and-cancel-windows": {
-  "prompt": "Model each attack as data: startup, active and recovery durations in seconds (or frames at a fixed rate), hitbox shape per active frame, and a list of cancel windows (time range plus allowed follow-ups such as dodge, next combo hit or block). Run attacks as a state machine on the fixed simulation step. Enable the hitbox only during active frames. Buffer inputs pressed in recovery and execute them at the first frame a cancel window allows. Log each attack's phases for tuning.",
+  "prompt": "Model each attack as data: startup, active and recovery durations in seconds (or frames at a fixed rate), hitbox shape per active frame, and a list of cancel windows (time range plus allowed follow-ups such as dodge, next combo hit or block). Give every attack a startup the animation can show, even a short one, and enable the hitbox only during active frames. Size and time the hitbox for the simulation rate: a fast swing with a weapon-sized hitbox misses targets between steps. For every other action the character has (move, jump, dodge, dash, block, being hit), decide whether it can interrupt each phase, record that in the attack data, and keep every cancel that worked before the change. Run attacks as a state machine on the fixed simulation step. Buffer inputs pressed in recovery and execute them at the first frame a cancel window allows. Log each attack's phases for tuning.",
   "symptoms": [
    "attacks feel sluggish or unresponsive",
    "players can spam an attack with no risk",
@@ -301,7 +310,7 @@
   },
   "vr": "Physical VR melee has no startup set by the game: the player's arm is the wind-up. Use these phases for enemy attacks (telegraph and recovery windows) and for abilities, not for the player's own swing.",
   "avoid": "Do not add cancel windows that let every attack chain into every other; that removes commitment. Do not use frame counts at a variable frame rate.",
-  "verify": "Log phase start and end times for each attack and compare them with the tuning data at 30, 60 and 144 fps. Test that a dodge pressed during recovery fires exactly when the cancel window opens, and that the hitbox is off outside the active frames (debug-draw it).",
+  "verify": "Log phase start and end times for each attack and compare them with the tuning data at 30, 60 and 144 fps. Measure the time from the press to the first active frame and from the last active frame to regained control. Test that a dodge pressed during recovery fires exactly when the cancel window opens, and that the hitbox is off outside the active frames (debug-draw it). For every action that could interrupt an attack before the change, press it in each phase and assert the result matches the cancel table.",
   "terms": [
    "startup frames",
    "active frames",
@@ -314,10 +323,28 @@
    "commitment",
    "combo window",
    "Anim Notify State"
-  ]
+  ],
+  "levers": [
+   "Startup (wind-up): time from the press to the first active frame. It makes the hit readable and gives it weight; at zero the hit lands on the press.",
+   "Active window and hitbox size: how long and how wide the attack can connect.",
+   "Recovery: how long the attacker is committed and open afterwards.",
+   "Cancel rules: which actions can interrupt which phase (dodge, dash, jump, next hit, being hit).",
+   "Input buffer: presses made during recovery that fire when a window opens.",
+   "Contact response: target recoil or stagger, knockback, hit flash, impact sound, camera, and a contact pause on heavy hits.",
+   "Enemy telegraph: the pose and time before an enemy's active frames, which decides whether the player can react."
+  ],
+  "bar": {
+   "shipped": "Dark Souls 3 enemy attacks open with a pose that telegraphs the attack and an attack signal, both before the hitbox turns on. In fast attacks the hitbox is active for only 2 to 4 frames and is several times the size of the weapon model, so a hit is not missed between frames.",
+   "tells": [
+    "The hit lands on the frame the attack starts, with nothing to read beforehand",
+    "The hitbox stays on for the whole animation",
+    "Fast swings pass through targets between frames because the hitbox is the size of the weapon"
+   ],
+   "source": "Anatomy of an Enemy Attack in Dark Souls 3"
+  }
  },
  "jump-arcs-from-height-and-time": {
-  "prompt": "Expose jump height (world units or tiles) and time to apex (seconds) as the tuning values. Derive gravity = 2*h/t^2 and launch speed = 2*h/t at load and whenever they change. Apply a separate fall gravity multiplier (1.5-3x) while velocity points down, and a cut (multiply upward velocity by 0.3-0.5) when the button is released during the rise. Step physics with a fixed timestep and assert in a test that the measured apex is within 1% of h.",
+  "prompt": "Expose the arc as targets, not as gravity: apex height h (world units or tiles), time to apex t_up and time from apex back to the ground t_down (seconds). Derive at load and whenever a target changes: launch speed v0 = 2*h/t_up, rising gravity g_up = 2*h/t_up^2 and falling gravity g_down = 2*h/t_down^2. Changing how long the jump takes at the same height means changing t_up or t_down and recomputing v0 and both gravities together; a fall multiplier alone changes only the second half of the arc. Then shape the rest: a cap on fall speed, a cut when the button is released during the rise (multiply upward speed by 0.3-0.5 once, or end a hold window), and optionally lower gravity around the apex while the button is held. Air time is t_up + t_down and horizontal reach is run speed times air time, so check the level's gaps after any change. Step physics with a fixed timestep and assert in a test that the measured apex is within 1% of h.",
   "symptoms": [
    "the jump feels floaty",
    "changing gravity breaks every jump in the level",
@@ -331,7 +358,7 @@
   },
   "vr": "Artificial jumping is a strong comfort risk in VR. If you must have it, keep it short and symmetric, never add a fall multiplier, and offer a teleport alternative.",
   "avoid": "Do not use this for jumps that must follow a hand-made animation curve; drive those by the animation. Do not add a fall multiplier to a game about precise, readable arcs such as artillery or golf.",
-  "verify": "Write a test that runs the jump at a fixed timestep and asserts the measured apex height and time are within 1% of the tuning values. Repeat at 30, 60 and 144 Hz render rates with fixed physics and confirm the apex does not change. Draw the predicted arc in a debug view and compare it with the trajectory.",
+  "verify": "Write a test that runs the jump at a fixed timestep and asserts the measured apex height, time to apex and time from apex to landing against the targets (height within 1%, times within one step). Repeat at 30, 60 and 144 Hz render rates with fixed physics and confirm none of them change. Measure the shortest hop from a one-step press, and the horizontal reach at run speed against the widest gap in the level. Draw the predicted arc in a debug view and compare it with the trajectory.",
   "terms": [
    "jump arc",
    "jump height",
@@ -344,7 +371,26 @@
    "jump velocity",
    "JumpZVelocity",
    "GravityScale"
-  ]
+  ],
+  "levers": [
+   "Time to apex: how quickly the rise ends. Launch speed and rising gravity both follow from it.",
+   "Fall time (or falling gravity): how long the descent takes, usually shorter than the rise.",
+   "Apex height: reach. The level's geometry depends on it.",
+   "Apex shaping: lower gravity around the apex while the button is held gives time to steer; too much reads as hanging.",
+   "Release cut or hold window: the shortest hop and how much of the height the button controls.",
+   "Maximum fall speed: how long drops read and how hard a landing is to judge.",
+   "Air control (horizontal acceleration in the air): often reported as a problem with the jump itself.",
+   "Forgiveness windows (coyote time, input buffering): missed jumps, which players also describe as a bad jump."
+  ],
+  "bar": {
+   "shipped": "Celeste shapes the top of the arc and forgives near misses: gravity is halved at the peak of the jump while the button is held, a head bump on a corner nudges the character sideways around it, and jumping off a fast platform adds the platform's momentum, kept for a few frames after the platform stops.",
+   "tells": [
+    "The same gravity at the peak as everywhere else, so the top of the jump gives no time to adjust the landing",
+    "A jump that clips a ceiling corner stops dead",
+    "Jumping from a moving platform ignores the platform's speed"
+   ],
+   "source": "Celeste & Forgiveness"
+  }
  },
  "hit-stop": {
   "prompt": "When a hit connects, hold both fighters for 50 to 120 ms, longer for heavier attacks. Store the remaining pause on each character and count it down with real time. Keep reading input and buffering it during the pause. Leave particles, audio, camera and UI running, and let the target tremble by a pixel or two.",
@@ -374,6 +420,14 @@
    "game feel",
    "CustomTimeDilation",
    "weighty hits"
+  ],
+  "levers": [
+   "Wind-up and follow-through of the attack itself: a hit with no startup has no weight to release (see attack phases).",
+   "Target reaction: recoil, stagger, and knockback distance and direction.",
+   "Flash, particles and decals at the contact point.",
+   "Impact sound: weight, variation and room in the mix.",
+   "Camera: a shake or short push scaled with the hit.",
+   "Contact pause: its length per attack weight, and whether the attacker, the target or both hold."
   ]
  }
 }

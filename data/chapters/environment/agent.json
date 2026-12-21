@@ -276,7 +276,15 @@
    "wave cascades",
    "NVIDIA WaveWorks",
    "ocean shader"
-  ]
+  ],
+  "bar": {
+   "shipped": "Sea of Thieves simulates the surface with the FFT method from Tessendorf. It blends a deep-water colour with a sub-surface colour by view angle, sun direction and a wave-peak mask taken from the FFT choppiness offsets. Foam forms at wave peaks and around objects that cut the surface (found by depth comparison), and the foam buffer is blurred with feedback so the foam disperses.",
+   "tells": [
+    "One water colour across the whole wave, with no lighter sub-surface colour at the peaks",
+    "Foam that is a fixed texture or sits only at the shore, instead of forming at wave peaks and fading"
+   ],
+   "source": "The Technical Art of Sea of Thieves"
+  }
  },
  "volumetric-clouds": {
   "prompt": "Build a cloud pass between 1,500 m and 4,000 m. Textures: 128³ base noise (Perlin-Worley in R, Worley octaves in GBA), 32³ Worley detail, 512² weather map (R coverage, G rain, B type). Per sample: density = base × height gradient(type, h) × coverage, minus detail erosion. Step 3 m + 60 m × distance / 16,384, twice as long until the first hit, stop at transmittance 0.02. Light with 6 samples toward the sun: dual Beer exp(-d) and 0.7·exp(-0.25 d), two Henyey-Greenstein lobes (g 0.6, and 0.89 weighted 0.5), powder 1 - exp(-2d). Trace at half resolution, 1 pixel per 4×4 block per frame in Bayer order, reproject, clamp history to the 3×3 neighborhood. Debug views: coverage, density, steps per pixel, light only, history off.",
@@ -306,7 +314,16 @@
    "cloud map",
    "beer-powder",
    "sky clouds"
-  ]
+  ],
+  "bar": {
+   "shipped": "Horizon: Zero Dawn marches with cheap samples until the ray may be inside a cloud and only then takes full samples (64 potential steps overhead, up to 128 toward the horizon), with 6 light samples in a cone toward the sun. Its noise textures are small (128^3, 32^3 and 128^2). Each frame it updates 1 of every 16 pixels in a quarter-resolution buffer and reprojects the previous frame for the rest.",
+   "tells": [
+    "Full-detail samples along the whole ray, including empty sky",
+    "Every pixel marched every frame, with nothing reused from the previous frame"
+   ],
+   "cost": "About 20 ms before the reprojection scheme and about 2 ms with it, in 20 MB of memory, for the build shown in the talk.",
+   "source": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn"
+  }
  },
  "terrain-clipmaps": {
   "prompt": "Render heightmap terrain with geometry clipmaps: L levels (6-10) of an n x n vertex grid (n = 2^k - 1, e.g. 255), spacing doubling per level. Center each level on the camera, snapped to twice its own spacing so its outline lies on the next coarser level's vertices; draw the finest level whole and each coarser level as a ring that skips the area covered by the level inside (build from a few reusable blocks: m x m footprints, fix-up strips and the L-shaped interior trim, drawn instanced). Sample height in the vertex shader from a per-level toroidal heightmap texture updated incrementally as the level moves. Blend heights and normals toward the coarse level over a transition width of n/10 at each ring's outer edge: alpha = clamp((max(|dx|,|dz|) - (n/2 - w - 1)) / w, 0, 1). Frustum cull the blocks. Expose a debug view that tints each level.",

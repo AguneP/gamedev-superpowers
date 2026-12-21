@@ -87,7 +87,16 @@
    "thin wall",
    "continuous_cd",
    "falling through the floor"
-  ]
+  ],
+  "bar": {
+   "shipped": "Diablo 3's physics uses a time-of-impact solver with sub-stepping, and because that is expensive it runs only between dynamic and static objects, where thrown ragdolls and debris would otherwise fall out of the world or stick in walls.",
+   "tells": [
+    "Thicker geometry catches the object at one speed and misses it again at a higher one",
+    "Speculative contacts stop an object against an invisible wall (a ghost collision)",
+    "A body stopped at the time of impact loses the rest of its step, which shows as a hitch"
+   ],
+   "source": "Continuous Collision"
+  }
  },
  "spatial-partitioning": {
   "prompt": "Divide the world into square cells at least as wide as the largest object or search radius. Each step, put every object into its cell, then test each one against that cell and its eight neighbors. Skip pairs you have already tested. The grid only suggests pairs; run the real collision test on them.",
@@ -160,24 +169,48 @@
   ]
  },
  "kinematic-controller": {
-  "prompt": "Sweep a capsule along the desired displacement. Advance to contact minus skin, clip the remainder against blocking normals and bound retries. Resolve initial overlap separately.",
+  "prompt": "Sweep a capsule along the desired displacement. Advance to contact minus skin, clip the remainder against blocking normals and bound retries. Resolve initial overlap separately. For moving platforms, move the platform first and handle its two effects on a character separately. Carry: a character standing on the platform (collect the riders before the platform moves) is moved by the platform's displacement through the same swept move, so a wall or ceiling stops it instead of the carry placing it inside geometry. Push: a character the platform now overlaps is moved out along the platform's motion by the overlap distance, also through the swept move, and push wins when both apply. Decide what happens when other geometry blocks a push (crush, stop or reverse the platform, or let the character through the platform) and implement it, so a character is never left inside a collider. Ignore the platform's own collider while it moves its characters, and apply the character's own motion after the platform's.",
   "symptoms": [
    "A character speeds up parallel to walls after a late collision",
-   "The player sticks to a flat wall while moving diagonally"
+   "The player sticks to a flat wall while moving diagonally",
+   "A character riding a moving platform is pushed into a wall or left behind",
+   "A moving platform squeezes the player against geometry and they get stuck inside it"
   ],
   "engines": {
    "unity": "Pass a displacement to CharacterController.Move.",
    "unreal": "Compare SafeMoveUpdatedComponent and SlideAlongSurface.",
-   "godot": "Inspect slide collisions after move_and_slide."
+   "godot": "Inspect slide collisions after move_and_slide. CharacterBody2D already follows floor bodies on platform_floor_layers and platform_on_leave sets what happens to the platform's velocity when the character leaves it, so build platforms as AnimatableBody2D and test the wall and crush cases before writing your own carry."
   },
   "vr": "Resolve the locomotion base without forcibly snapping tracked head rotation.",
   "avoid": "Use a dynamic body when free tumbling and impulse exchange are essential.",
-  "verify": "Drive diagonally into a wall and then a corner. Assert no penetration, preserved tangential distance and finite iterations.",
+  "verify": "Drive diagonally into a wall and then a corner. Assert no penetration, preserved tangential distance and finite iterations. Ride a platform whose path carries the character into a wall and under a low ceiling: assert zero penetration on every step and that the wall stops the character while the platform continues. Stand between a wall and a platform moving toward it: assert the result is the chosen crush rule and never an overlap. Repeat while the character runs and jumps on the platform, and with a platform faster than the character.",
   "terms": [
    "collide and slide",
    "kinematic controller",
-   "skin width"
-  ]
+   "skin width",
+   "moving platform",
+   "platform carry",
+   "crush",
+   "squish"
+  ],
+  "levers": [
+   "Skin width (stand-off): stability at contact against visible gaps.",
+   "Slide iterations and how the remainder is clipped: behaviour in corners and creases.",
+   "Step height and maximum slope: what counts as walkable.",
+   "Ground probe distance and snap: staying attached on slopes and steps.",
+   "Platform carry: riders moved by the platform's displacement through the swept move.",
+   "Platform push and the crush rule: what happens to a character the platform runs into, and when geometry blocks the push.",
+   "Order within the step: platform motion, then carry and push, then the character's own motion."
+  ],
+  "bar": {
+   "shipped": "Celeste and TowerFall move platforms with two separate rules. A rider is carried by the platform's movement through its own collision-checked move, so a wall simply stops it. An actor the platform runs into is pushed by the overlap distance, push takes priority over carry, and a push that other geometry blocks calls a squish handler (destroy by default, or wiggle the actor out, depending on the game). Riders are collected before the platform moves, and the platform is non-collidable while it moves them.",
+   "tells": [
+    "A rider ends up inside a wall the platform passes, or is left behind by a fast platform",
+    "A character squeezed between a platform and a wall stays stuck inside one of them, because no rule was chosen",
+    "A character moved by a platform snags on the platform that is moving it"
+   ],
+   "source": "Celeste & TowerFall Physics"
+  }
  },
  "conservative-advancement": {
   "prompt": "Advance by separation over a conservative relative speed bound. Recompute distance each iteration. Handle overlap, zero speed, remaining time and iteration exhaustion separately.",
