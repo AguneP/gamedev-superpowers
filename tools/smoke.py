@@ -222,7 +222,7 @@ def main():
         assert page.locator(".dir-card").count() > 0
 
         page.goto(f"{base}/roadmap/", wait_until="networkidle")
-        assert page.locator(".spine-grid li").count() == 7, "Roadmap missing 7-step curriculum spine"
+        assert page.locator(".spine-grid li").count() == 8, "Roadmap missing its 8 track tiles"
         assert page.locator("[data-plan-track]").count() > 0, "Roadmap shows no tracks"
         total = page.locator("[data-plan-item]").count()
         assert total > 0, "Roadmap shows no items"
