@@ -139,6 +139,7 @@ const RAW_PATHS: CuratedPath[] = [
       'shape-language',
       'silhouette-readability',
       'value-grouping',
+      'color-harmony-and-saturation-budgets',
       'color-value-hierarchy',
       'squash-and-stretch',
       'timing-and-spacing',

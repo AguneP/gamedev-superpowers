@@ -107,7 +107,7 @@
       "checks": [
         ["Characters, hazards or pickups blend into the background (weak figure-ground separation or busy value contrast)", ["value-grouping", "color-value-hierarchy"]],
         ["Characters or props do not read at a glance or fail to signal their role (weak silhouette or shape language)", ["silhouette-readability", "shape-language"]],
-        ["Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue)", ["palette-ramps", "color-value-hierarchy", "color-grading"]],
+        ["Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue)", ["palette-ramps", "color-value-hierarchy", "color-harmony-and-saturation-budgets", "color-grading"]],
         ["Assets look mismatched in sharpness or scale next to each other (inconsistent texel density or modularity)", ["texel-density", "modular-kits"]],
         ["Animations feel stiff, floaty or evenly spaced (missing anticipation, ease or follow-through)", ["timing-and-spacing", "squash-and-stretch", "secondary-motion"]],
         ["Character joints pinch, collapse or candy-wrapper when limbs bend", ["topology-for-deformation", "dual-quaternion-skinning"]],
@@ -291,7 +291,7 @@
     ["Retro or pixel art game", ["pixel-scaling", "sprite-sheet-animation", "tiles-and-sprites", "palette-tricks", "ordered-dithering"]],
     ["Game jam or a new idea", ["creative-constraints", "rapid-prototyping", "combinatorial-ideation"]],
     ["3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D)", ["prerendered-views", "tile-reuse", "ordered-dithering", "palette-tricks", "creative-constraints"]],
-    ["Stylized, anime or painterly look", ["value-grouping", "color-value-hierarchy", "shape-language", "toon-shading", "outline-rendering", "color-grading"]],
+    ["Stylized, anime or painterly look", ["value-grouping", "color-value-hierarchy", "color-harmony-and-saturation-budgets", "shape-language", "toon-shading", "outline-rendering", "color-grading"]],
     ["Physics toys, ragdolls, ropes or vehicles", ["integrators", "constraint-solvers", "ragdolls", "fixed-timestep", "tunneling"]],
     ["Huge crowds, swarms or particle counts", ["draw-calls", "spatial-partitioning", "gpu-driven-rendering", "compute-shaders"]],
     ["Browser game with 3D or heavy effects", ["webgpu", "compute-shaders", "frame-budget", "async-asset-loading"]],

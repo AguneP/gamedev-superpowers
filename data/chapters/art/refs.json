@@ -145,6 +145,68 @@
    "why": "Explains why human vision reads depth, motion and figure-ground primarily from luminance contrast rather than hue."
   }
  ],
+ "color-harmony-and-saturation-budgets": [
+  {
+   "kind": "docs",
+   "title": "Dota 2 Workshop — Character Art Guide",
+   "by": "Valve",
+   "year": "",
+   "venue": "Steam Support",
+   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "where": "Color and saturation: less is more; Color schemes",
+   "why": "A shipped game's own rules: choose a primary color, keep the highest saturation in small areas and check the result in grayscale.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Color Wheel Masking, Part 1",
+   "by": "James Gurney",
+   "year": 2008,
+   "venue": "Gurney Journey",
+   "url": "https://gurneyjourney.blogspot.com/2008/01/color-wheel-masking-part-1.html",
+   "why": "Shows how to describe or plan a color scheme by covering part of the color wheel."
+  },
+  {
+   "book": "colorandlight",
+   "where": "Color relationships and gamut masking",
+   "why": "The longer treatment of limited palettes and warm and cool light, from a working painter."
+  },
+  {
+   "kind": "paper",
+   "title": "Color harmonization",
+   "by": "Daniel Cohen-Or, Olga Sorkine, Ran Gal, Tommer Leyvand, Ying-Qing Xu",
+   "year": 2006,
+   "venue": "SIGGRAPH 2006",
+   "doi": "10.1145/1179352.1141933",
+   "why": "Turns harmony into an algorithm: fit a hue template to an image, then shift its hues to match."
+  },
+  {
+   "kind": "paper",
+   "title": "A non-photorealistic lighting model for automatic technical illustration",
+   "by": "Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen",
+   "year": 1998,
+   "venue": "SIGGRAPH 1998",
+   "doi": "10.1145/280814.280950",
+   "why": "Uses a warm-to-cool shift to show which way a surface faces, leaving the lightness extremes for edges and highlights."
+  },
+  {
+   "kind": "paper",
+   "title": "Illustrative rendering in Team Fortress 2",
+   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+   "year": 2007,
+   "venue": "NPAR / SIGGRAPH 2007",
+   "doi": "10.1145/1281500.1281666",
+   "why": "How one shipped style ties its palette and warm-to-cool shading to gameplay readability."
+  },
+  {
+   "kind": "article",
+   "title": "A perceptual color space for image processing",
+   "by": "Björn Ottosson",
+   "year": 2020,
+   "url": "https://bottosson.github.io/posts/oklab/",
+   "why": "Defines OKLab lightness, chroma and hue, with the conversion code the demo and example use."
+  }
+ ],
  "timing-and-spacing": [
   {
    "kind": "paper",

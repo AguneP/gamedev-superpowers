@@ -110,7 +110,7 @@ Tell the user the translation in one line ("The jump feels unfair because presse
 
 - Characters, hazards or pickups blend into the background (weak figure-ground separation or busy value contrast): `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`
 - Characters or props do not read at a glance or fail to signal their role (weak silhouette or shape language): `game-art-foundations/silhouette-readability`, `game-art-foundations/shape-language`
-- Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue): `game-art-2d/palette-ramps`, `game-art-foundations/color-value-hierarchy`, `game-shaders/color-grading`
+- Colors look muddy, garish or shadows turn dirty gray (darkening values straight to black instead of shifting hue): `game-art-2d/palette-ramps`, `game-art-foundations/color-value-hierarchy`, `game-art-foundations/color-harmony-and-saturation-budgets`, `game-shaders/color-grading`
 - Assets look mismatched in sharpness or scale next to each other (inconsistent texel density or modularity): `game-art-3d/texel-density`, `game-art-3d/modular-kits`
 - Animations feel stiff, floaty or evenly spaced (missing anticipation, ease or follow-through): `game-art-foundations/timing-and-spacing`, `game-art-foundations/squash-and-stretch`, `game-animation/secondary-motion`
 - Character joints pinch, collapse or candy-wrapper when limbs bend: `game-art-3d/topology-for-deformation`, `game-animation/dual-quaternion-skinning`
