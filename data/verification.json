@@ -11697,5 +11697,13 @@
   "found_title": "Color harmonization",
   "found_year": 2006,
   "score": 1.0
+ },
+ "https://github.com/Raikiri/RadianceCascadesPaper": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/Raikiri/RadianceCascadesPaper",
+  "blocked": false,
+  "page_title": "GitHub - Raikiri/RadianceCascadesPaper · GitHub"
  }
 }

@@ -1015,5 +1015,16 @@
    "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html",
    "why": "Compares Godot's clustered Forward+ renderer against Mobile and Compatibility paths."
   }
+ ],
+ "radiance-cascades": [
+  {
+   "kind": "paper",
+   "title": "Radiance Cascades: A Novel Approach to Calculating Global Illumination (work in progress)",
+   "by": "Raikiri (GitHub handle of the paper's author)",
+   "year": 2024,
+   "url": "https://github.com/Raikiri/RadianceCascadesPaper",
+   "why": "The source for this lesson: the penumbra condition, cascade spacing and intervals, merging, the per-cascade cost and the Radiant 2D and Path of Exile 2 notes. The author says the paper was never submitted to a journal. The PDF is in the out_latexmk2 folder.",
+   "first": true
+  }
  ]
 }

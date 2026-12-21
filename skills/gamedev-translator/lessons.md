@@ -230,6 +230,7 @@ Search this file for a word from the symptom or the technique instead of reading
 - [Contact-hardening shadows](../game-lighting/lessons/soft-shadows.md): shadows look equally blurry at every height; contact shadows are too soft
 - [Light probes and spherical harmonics](../game-lighting/lessons/light-probes.md): moving characters receive flat ambient light; probe lighting rotates with the camera
 - [Dynamic bounce light with DDGI and Lumen](../game-lighting/lessons/dynamic-gi.md): indirect light leaks through a wall; bounce light changes too slowly
+- [Radiance cascades](../game-lighting/lessons/radiance-cascades.md): small or distant lights show spokes or streaks; dynamic 2D lighting needs too many rays per pixel; global illumination cost grows with the number of lights
 - [Building a BVH with surface area costs](../game-lighting/lessons/bvh-construction.md): rays visit both children too often; BVH misses long thin triangles
 - [Path tracing](../game-lighting/lessons/path-tracing.md): image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; small bright lights are lost in noise; frame time is fine but the denoised image is blurry or smeared; scenes with many lights are much noisier than scenes with one
 - [ReSTIR for many lights](../game-lighting/lessons/restir.md): too many shadow rays for thousands of lights; reservoir reuse changes brightness

@@ -1382,7 +1382,7 @@
         },
         {
           "slug": "radiance-cascades",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Radiance cascades",
           "chapter": "light",
