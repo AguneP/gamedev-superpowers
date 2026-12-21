@@ -292,5 +292,34 @@
     "why": "Linear spacing divides 999.9 m evenly into 41.66 m slices, lumping the foreground into slice 0 while distant empty space eats most slices. Exponential slicing keeps the depth ratio constant."
    }
   ]
+ },
+ "radiance-cascades": {
+  "question": "A small lamp far across the scene casts a sharp shadow edge. Which probes resolve that edge with the fewest rays?",
+  "answers": [
+   "Probes spread far apart, each looking in many directions",
+   "Probes packed close together, each looking in many directions",
+   "Probes spread far apart, each looking in only a few directions"
+  ],
+  "why": "The penumbra condition ties probe spacing to the distance and the angular step to its inverse. Far light needs fine angles but only coarse spacing, so packing probes close spends rays on detail nobody can see, and a few directions blur the edge.",
+  "practice": [
+   {
+    "question": "Cascade 0 casts 4 rays from each of 3,584 probes. Cascade 2 has probes 4 pixels apart and 64 directions each. How many rays does cascade 2 cast?",
+    "answers": [
+     "14,336, the same as cascade 0",
+     "57,344, four times as many",
+     "3,584, a quarter as many"
+    ],
+    "why": "Probes four times further apart in each direction leave a sixteenth as many, 224. Each casts 64 rays, which is 14,336. Probes divide by four per cascade and directions multiply by four, so the product stays put."
+   },
+   {
+    "question": "A ray in cascade 1 reaches the end of its band without hitting anything. What does it return?",
+    "answers": [
+     "Whatever cascade 2 sees in that direction, read from nearby probes",
+     "Zero, because nothing was hit in its band",
+     "The colour of the nearest lamp, since it must see something"
+    ],
+    "why": "A miss means the band lets everything through, so the light over the longer stretch is the rest of the stretch, which the next cascade stores. Zero would drop everything beyond the band."
+   }
+  ]
  }
 }

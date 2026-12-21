@@ -76,6 +76,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - frame time jumps when a few more point lights are added; high GPU bandwidth even with simple materials: [Forward, deferred and clustered shading](../lessons/lighting-models.md)
 - GPU frame time spikes when many skinned characters appear; frame time scales with how many rough reflective surfaces are on screen; foliage makes ray tracing much slower: [Real-time ray tracing](../lessons/ray-tracing.md)
+- global illumination cost grows with the number of lights: [Radiance cascades](../lessons/radiance-cascades.md)
 
 ## Shaders & post-processing
 

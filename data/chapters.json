@@ -402,6 +402,7 @@
      "soft-shadows",
      "light-probes",
      "dynamic-gi",
+     "radiance-cascades",
      "bvh-construction",
      "path-tracing",
      "restir",

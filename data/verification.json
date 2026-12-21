@@ -11737,5 +11737,13 @@
   "final": "https://docs.godotengine.org/en/stable/classes/class_input.html",
   "blocked": false,
   "page_title": "Input &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://github.com/Raikiri/RadianceCascadesPaper": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/Raikiri/RadianceCascadesPaper",
+  "blocked": false,
+  "page_title": "GitHub - Raikiri/RadianceCascadesPaper · GitHub"
  }
 }

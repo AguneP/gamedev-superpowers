@@ -1230,6 +1230,42 @@
   ]
  },
  {
+  "slug": "radiance-cascades",
+  "num": "",
+  "name": "Radiance cascades",
+  "level": "deep",
+  "tagline": "light every pixel from many small lamps with a few rays, by letting each ray look at only one band of distance",
+  "text": "Stand in a dark room with three lamps and ask every pixel how much light it can see. The brute-force answer is to shoot rays in all directions and count the ones that reach a lamp. A lamp of width w at distance D covers an angle of about w / D, so neighbouring rays must be closer together than that or they slip past it. Far and small lamps need many rays, and every pixel needs them. The left image in the demo shows the failure: 16 rays per pixel hit a lamp in a few directions and miss it in the next, so the picture breaks into spokes.\n\nThe paper behind ==radiance cascades== asks where the detail is actually needed. Take the soft edge of a shadow, the penumbra. To resolve it at distance D from whatever casts it, a probe must sit closer to its neighbours than about D, and its directions must be finer than about 1 / D. The paper calls this the ==penumbra condition==. Light from nearby therefore needs probes packed close together that each look in few directions, and light from far away needs probes spread out that each look in many. A cascade is a grid of probes that store a ==radiance interval==: the light arriving from one band of distances rather than from infinity. Cascade 0 covers the first band at the finest spacing. In the variant the demo uses, each next cascade has probes twice as far apart, four times as many directions and a band four times longer, and the paper notes that this gives every cascade the same storage. The band lengths are my choice: they keep the gap between neighbouring rays at the start of each band about the same. Probes are a quarter as many and rays four times as many, so every cascade casts the same number of rays.\n\nThe bands stitch together. The light over a long stretch is the light over its first part plus whatever that part lets through times the light over the rest, so the cascades merge from the top down. A ray in a cascade that hits a lamp keeps the lamp's colour, one that hits a wall stops, and one that passes through reads the same direction from the next cascade, blending the four nearest probes and averaging the four narrower directions inside its angle. With four cascades the demo casts 57 thousand rays and each pixel ends up with 256 directions. Casting 256 rays from every pixel would take 918 thousand. Against a 720-ray reference the error falls from about 33 percent to about 12 percent at the same ray count. Make the range of cascade 0 long and the structure fails: four short rays cannot cover it, and at 6 cells the cascades are no better than the plain fan.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when many small or distant lights must light every pixel and you want a cost that does not change with the scene: dynamic 2D lighting, or screen-space global illumination. The paper reports its 2D implementation, Radiant 2D, running in about 30 ms on a GTX 3060 whatever the scene, and names Path of Exile 2 as the most successful practical use, which marches its intervals through screen-space data only. Skip it when a few lights with shadow maps already look right. Skip it too when bounce light must come from geometry that is not on screen: the paper says it is unclear how to compute world-space intervals as cheaply, and hardware ray tracing would cost about ten times more. Expect to tune the spacing, angle count and range of cascade 0, which the paper says takes some fiddling."
+   ],
+   [
+    "Implementation example",
+    "```\n// flatland, G x G pixels, N cascades, L0 = range of cascade 0 in pixels\nfor c in N-1 .. 0:                         // top cascade first\n    spacing = 2^c            dirs = 4^(c+1)\n    start   = L0 * (4^c - 1) / 3\n    end     = (c == N-1) ? scene end : L0 * (4^(c+1) - 1) / 3\n    for each probe p (spacing apart), each direction d in 0 .. dirs-1:\n        hit = march(p, d, start, end)\n        if hit is a lamp:  I[c][p][d] = lamp colour\n        elif hit is a wall: I[c][p][d] = 0\n        elif c == N-1:      I[c][p][d] = 0\n        else: I[c][p][d] = blend over the 4 nearest probes q of cascade c+1\n                           of average(I[c+1][q][4d .. 4d+3])\n\npixel = average(I[0][pixel][0 .. 3])\n```\nThe demo runs exactly this on a 64 by 56 grid, merging with a bilinear blend. Hover the right image to see rings where each cascade hands over to the next, then drag a lamp and watch the error figure settle once the reference is rebuilt."
+   ],
+   [
+    "Common mistakes",
+    "Making cascade 0 reach too far: a few rays cannot cover a long band, and the penumbra condition fails. Letting bands overlap or leave a gap: each band must start where the last one ended, or light is counted twice or lost. Forgetting that the top cascade runs to the end of the scene, so its rays are cut short. Reading the wrong directions when merging: direction d of cascade c covers directions 4d to 4d + 3 of cascade c + 1. Changing the probe spacing without changing the directions, which breaks the equal ray count per cascade. Judging by eye: compare against a brute-force reference, as the demo does."
+   ]
+  ],
+  "related": [
+   [
+    "global-illumination",
+    "Global illumination"
+   ],
+   [
+    "dynamic-gi",
+    "Dynamic bounce light with DDGI and Lumen"
+   ],
+   [
+    "light-probes",
+    "Light probes and spherical harmonics"
+   ]
+  ]
+ },
+ {
   "slug": "bvh-construction",
   "num": "365",
   "name": "Building a BVH with surface area costs",
