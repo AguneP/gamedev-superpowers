@@ -1,5 +1,5 @@
 // The project plan in data/roadmap.json: tracks of items, each open or done.
-// Items carry slug, status, kind and summary; title, chapter, level and sources are optional.
+// Items carry slug, status, kind and summary; title, chapter, level, sources and issue are optional.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { LEVELS, chapterTitle, lessons, type Level } from './handbook';
@@ -13,6 +13,8 @@ interface RawItem {
   chapter?: string;
   level?: string;
   sources?: { title?: string; url?: string }[];
+  /** Number of the GitHub issue where the work is discussed. */
+  issue?: number;
 }
 
 interface RawRoadmap {
@@ -34,6 +36,8 @@ const KIND_LABELS: Record<string, string> = {
   platform: 'Platform',
   lesson: 'New lesson',
   chapter: 'New chapter',
+  'agent-skill': 'Agent skill',
+  'agent-test': 'Agent test',
 };
 
 export const kindLabel = (kind: string) => KIND_LABELS[kind] ?? humanize(kind);
@@ -64,6 +68,7 @@ export const roadmap = {
         chapterTitle: chapter ? chapterTitle(chapter) : '',
         level,
         lessonSlug: lesson?.slug,
+        issue: item.issue,
         sources: (item.sources ?? []).filter((source): source is { title: string; url: string } => Boolean(source?.url && source?.title)),
       };
     }),

@@ -1,6 +1,6 @@
 {
   "name": "gamedev-superpowers",
-  "description": "Game development techniques for coding agents: implementation specs, when not to use each one, Unity, Unreal and Godot notes, runnable checks and sources, plus from-scratch build guides.",
+  "description": "A way of working on game requests for coding agents, with a search over game development techniques: outcomes to measure, every lever, what shipped games do, Unity, Unreal and Godot notes, traps, checks and primary sources.",
   "version": "0.6.0",
   "author": { "name": "GameDev Superpowers", "url": "https://github.com/gamedev-superpowers" },
   "homepage": "https://gamedevsuperpowers.com/",

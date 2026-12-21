@@ -1,0 +1,91 @@
+# Things pop, vanish or are cut off
+
+Open this page when the symptom could come from several areas and the checks in translator.md did not settle it.
+
+**Check first:** Does it depend on the camera, on distance or on time? The camera points to culling and screen-space effects, distance to detail levels, relevance or audio range, and time to loading.
+
+Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
+
+## Origins
+
+- Sprites vanish on crowded lines: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+
+## Engines that changed games
+
+- A linked room disappears at a door edge: [Build and the view through a door](../lessons/build-portals.md)
+- Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+
+## Visual foundations
+
+- Arms disappear against the body: [Silhouette readability](../lessons/silhouette-readability.md)
+
+## Retro hardware tricks
+
+- LOD switch pops and needs a cross-fade without blending: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)
+- objects pop when switching from mesh to billboard: [Pre-rendered views and impostors](../lessons/prerendered-views.md)
+
+## Audio
+
+- far sounds are too loud then cut off suddenly: [Audio attenuation](../lessons/audio-attenuation.md)
+- sounds randomly drop out in big fights: [Voice limiting and priority](../lessons/voice-limiting.md)
+- audio crackles or pops: [Audio latency and buffer size](../lessons/audio-latency.md)
+
+## Collisions & queries
+
+- Two touching crates disappear from the broad phase on an axis change: [Sweep and prune](../lessons/sweep-and-prune.md)
+
+## Animation
+
+- character pops to a different pose when it turns into a ragdoll: [Ragdolls and physical animation](../lessons/ragdolls.md)
+- get-up animation pops or faces the wrong way: [Balance and recovery](../lessons/balance-and-recovery.md)
+- The first interrupted transition is smooth but the second pops midway through the fade: [Inertialization](../lessons/inertialization.md)
+- character pops or slides when starting, stopping and turning: [Motion matching](../lessons/motion-matching.md)
+
+## Gameplay systems
+
+- an asset pops in late or appears untextured after being requested: [Soft references and async loading](../lessons/async-asset-loading.md)
+- loading a save shows the default state for a frame before the saved state pops in: [Save games](../lessons/save-games.md)
+
+## 3D graphics
+
+- triangles pop at the edge of the viewport: [From triangle to pixel](../lessons/triangle-to-pixel.md)
+
+## Materials & surfaces
+
+- the highlight on a very smooth surface is a single hot pixel or vanishes: [Microfacet BRDF: GGX, Fresnel and energy](../lessons/microfacet-brdf.md)
+
+## Lighting & ray tracing
+
+- corner darkening appears and disappears as the camera turns: [Ambient occlusion](../lessons/ambient-occlusion.md)
+- reflections in puddles disappear when looking down; reflections cut off at the edge of the screen: [Reflections](../lessons/reflections.md)
+- lights pop on and off as objects move between them: [Forward, deferred and clustered shading](../lessons/lighting-models.md)
+- bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../lessons/clustered-shading.md)
+
+## Shaders & post-processing
+
+- bloom looks like a hard-edged halo or pops on and off: [HDR rendering and bloom](../lessons/hdr-bloom.md)
+- reflections disappear when looking down; reflections cut off at the screen edge: [Screen-space reflections](../lessons/screen-space-reflections.md)
+
+## Environment rendering
+
+- grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../lessons/grass-rendering.md)
+- visible popping ring where trees switch LOD: [Vegetation impostors](../lessons/vegetation-impostors.md)
+- god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../lessons/volumetric-fog.md)
+- terrain pops when the camera moves: [Terrain clipmaps](../lessons/terrain-clipmaps.md)
+
+## Performance
+
+- skinned or procedural objects pop out at screen edges: [Frustum culling](../lessons/frustum-culling.md)
+- visible popping between LODs: [Level of detail](../lessons/level-of-detail.md)
+- objects pop in when a door opens: [Occlusion culling](../lessons/occlusion-culling.md)
+- objects pop in at doorways or around corners; everything vanishes when the camera leaves the playable area: [Potentially visible sets (PVS)](../lessons/potentially-visible-sets.md)
+- objects pop in a frame late after a fast camera turn: [Hi-Z occlusion culling](../lessons/hi-z-occlusion-culling.md)
+- LOD switches pop visibly: [Virtualized geometry (Nanite)](../lessons/virtualized-geometry.md)
+
+## Multiplayer
+
+- players pop in near a boundary: [Interest management](../lessons/interest-management.md)
+
+## VR
+
+- a custom shader only shows in one eye; post effect is offset or missing in the right eye: [Single-pass stereo](../lessons/single-pass-stereo.md)

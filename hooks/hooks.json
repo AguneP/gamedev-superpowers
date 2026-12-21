@@ -1,0 +1,17 @@
+{
+  "description": "At session start, adds one line of context when the working folder is a game project. Reads file names and a few manifest files, writes nothing, uses no network, prints nothing elsewhere.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/game-project.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

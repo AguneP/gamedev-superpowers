@@ -19,7 +19,7 @@
     "slug": "slow",
     "name": "Low frame rate",
     "question": "Why is my frame rate low?",
-    "check": "Measure before you change anything. Lower the resolution: if the frame rate rises, the GPU is the limit, otherwise the CPU is. Then find what the cost grows with.",
+    "check": "Measure before you change anything. Lower the resolution: if the frame rate rises, the GPU is the limit, otherwise the CPU is. Then find what the cost grows with. Once the limit is known, try the cheapest cut first and stop when the budget is met: do not do the work, do not do it twice, do less of it (algorithm, LOD, instancing), do it later, spread it across frames, run it on another thread, and micro-optimise last.",
     "match": ["frame rate drops", "frame drops", "frame time", "frame cost", "dropping frames", "bound\\b", "draw calls?", "profiler", "scales? (as|with)", "expensive", "is slow", "slow to", "slower", "CPU", "GPU", "too many triangles", "SetPass", "cost (itself|grows)"],
     "skip": ["frame time is fine", "compilers or CPUs", "not with load on", "CollectGarbage"]
   },

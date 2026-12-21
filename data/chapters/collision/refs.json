@@ -140,7 +140,11 @@
    "year": 2013,
    "venue": "GDC 2013 Physics Tutorial",
    "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf",
-   "why": "The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3)."
+   "why": "The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).",
+   "facts": [
+    "Discrete overlap checks tunnel whenever displacement per step v * dt exceeds object thickness + barrier thickness; raising solver iterations does not fix missing contacts.",
+    "Swept AABB / raycast or time-of-impact (TOI) conservative advancement tests the full segment [p_prev, p_next] and resolves at earliest t in [0, 1]."
+   ]
   },
   {
    "book": "rtcd",
@@ -321,6 +325,18 @@
    "first": true
   },
   {
+   "kind": "article",
+   "title": "Celeste & TowerFall Physics",
+   "by": "Maddy Thorson",
+   "url": "https://maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html",
+   "why": "Moving platforms in two shipped games, with code: carrying riders, pushing actors, and what to do when a push squeezes an actor against geometry.",
+   "facts": [
+    "A moving solid lists its riders before it moves. After it moves, an actor it overlaps is pushed by the distance between the solid's leading edge and the actor's near edge, and otherwise an actor on the rider list is carried by the solid's movement. Both use the actor's own collision-checked move.",
+    "Pushing takes priority over carrying. A push passes a squish callback for the case where another solid blocks the actor (the default destroys it); a carried actor that meets a wall just stops.",
+    "The solid is made non-collidable while it moves its actors, so they do not get stuck on it."
+   ]
+  },
+  {
    "title": "Character Controllers",
    "by": "NVIDIA PhysX",
    "why": "Check sliding, contact offset, slopes and step handling.",
@@ -333,6 +349,16 @@
    "why": "Compare individual motion queries with the built-in sliding loop.",
    "kind": "doc",
    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html"
+  },
+  {
+   "kind": "docs",
+   "title": "CharacterBody2D",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+   "why": "What Godot's controller already does about moving platforms, before you write your own.",
+   "facts": [
+    "platform_floor_layers selects the floor bodies that act as moving platforms and propagate their velocity (all by default); platform_on_leave chooses between adding the platform's velocity on leaving, adding it without downward motion, or doing nothing."
+   ]
   }
  ],
  "conservative-advancement": [
@@ -344,6 +370,10 @@
    "venue": "GDC 2013 Physics Tutorial",
    "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf",
    "why": "The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).",
+   "facts": [
+    "Discrete overlap checks tunnel whenever displacement per step v * dt exceeds object thickness + barrier thickness; raising solver iterations does not fix missing contacts.",
+    "Swept AABB / raycast or time-of-impact (TOI) conservative advancement tests the full segment [p_prev, p_next] and resolves at earliest t in [0, 1]."
+   ],
    "first": true
   },
   {

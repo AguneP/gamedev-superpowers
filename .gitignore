@@ -10,7 +10,7 @@ evals/results/
 # These folders are source, not build output. Keep them even when a global
 # gitignore has a [Bb]uild/ rule.
 !web/src/pages/build/
-!skills/game-builds/builds/
+!skills/gamedev/builds/
 
 # Built by tools/build.py on every publish. Committed copies made any two lesson pull requests conflict.
 web/src/generated/handbook.json

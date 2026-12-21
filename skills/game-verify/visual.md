@@ -4,7 +4,7 @@
 
 You cannot look at a screenshot the way a person does, but you can compare two of them and count what changed. Keep the camera, the scene and the time fixed. Change one thing. Take a picture before and after.
 
-How to get the pictures: [Godot](../game-verify-godot/SKILL.md), [Unity](../game-verify-unity/SKILL.md), [Unreal](../game-verify-unreal/SKILL.md), [web](../game-verify-web/SKILL.md). The scripts below only need Python with `pillow` and `numpy`.
+How to get the pictures: [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [web](engines/web.md). The scripts below only need Python with `pillow` and `numpy`.
 
 ## Before and after, with a tolerance
 
@@ -35,7 +35,7 @@ Read the numbers, then open `diff.png` if you can. Three things to learn from it
 - **Where.** A box around the object you edited is expected. Changes far from it are side effects.
 - **How big per pixel.** Raise the tolerance until noise disappears (anti-aliasing, dithering, GPU differences). Start near 8 out of 255.
 
-In JavaScript, `pixelmatch` does the same job and counts pixels over a colour threshold. See [game-verify-web](../game-verify-web/recipes.md).
+In JavaScript, `pixelmatch` does the same job and counts pixels over a colour threshold. See [web recipes](engines/web-recipes.md).
 
 ## Golden images
 

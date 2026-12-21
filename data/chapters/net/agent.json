@@ -83,7 +83,23 @@
    "NetworkTransform",
    "smoothing remote players",
    "choppy remote players"
-  ]
+  ],
+  "levers": [
+   "Send rate: bandwidth against delay. A higher rate allows a shorter buffer for the same protection.",
+   "Interpolation delay: how many lost packets in a row it hides before motion hitches.",
+   "Jitter allowance on top of the delay.",
+   "Interpolation type: linear, or Hermite using the velocity sent with each snapshot.",
+   "Extrapolation when the buffer runs dry, and its time limit."
+  ],
+  "bar": {
+   "shipped": "Snapshots wait in an interpolation buffer long enough to lose two packets in a row and still have a later one to interpolate toward: about three send intervals plus a frame or two for jitter, which the article gives as 350 ms at 10 packets per second, 150 ms at 30 and 85 ms at 60. Sending velocity and interpolating with a Hermite spline removes the jitter that linear interpolation shows at low send rates.",
+   "tells": [
+    "Motion hitches for one send interval every time a packet is lost",
+    "Position jitters at the sample points with linear interpolation at a low send rate",
+    "Extrapolated objects sink through the floor and spring back"
+   ],
+   "source": "Snapshot Interpolation"
+  }
  },
  "client-prediction": {
   "prompt": "Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).",
@@ -315,7 +331,16 @@
    "resimulation",
    "prediction",
    "fighting game netcode"
-  ]
+  ],
+  "bar": {
+   "shipped": "GGPO hides latency with input delay and rollback together: delay local input by as many frames as the game tolerates and roll back only for the latency beyond that. Its guide says most intermediate fighting game players notice more than 1 frame of delay, while board and puzzle games can take 4 or 5. The game has to save, load and advance one frame without rendering it, and advance from the inputs the library returns, not from the controller.",
+   "tells": [
+    "An effect or sound that lasts a few frames never reaches the remote player, because the rollback replays past it",
+    "Long rollbacks on every remote input, because input delay is zero",
+    "The game advances from the local controller's values instead of the synchronised inputs"
+   ],
+   "source": "GGPO: Good Game, Peace Out Rollback Network SDK"
+  }
  },
  "server-transfer": {
   "prompt": "Stage a snapshot at B while A owns the player. Freeze at an agreed tick, apply the final delta and atomically change the owner and epoch. Reject stale writes and resume from the next input.",

@@ -51,7 +51,7 @@ Rules
 - Every source must be real and openable. Open each URL (web fetch) before you cite it. Prefer the original talk, paper or source code over a summary. 5-10 sources per lesson, at least one marked `"first": true` (the one to read first).
 - `book` refs must use an id that exists in `data/library.json`. To cite a book that is not there, use a normal ref with `kind: "book-chapter"` and a URL to the publisher or author page.
 - Plain language, short sentences, for a developer who has not seen the technique. Numbers as starting values, not laws.
-- `related` slugs must exist (see `skills/gamedev-translator/lessons.md` for every current slug) or be another lesson in the incoming set.
+- `related` slugs must exist (see `skills/gamedev/map.md` for every current slug) or be another lesson in the incoming set.
 - Engine notes must be current (Unity 6, Unreal Engine 5.x, Godot 4.x). If unsure of an exact setting name, check the official docs.
 - Valid JSON, UTF-8. Check with `python -c "import json;json.load(open('data/incoming/<file>.json',encoding='utf-8'))"`.
 

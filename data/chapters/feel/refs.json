@@ -85,6 +85,16 @@
    "why": "A shipped game's list of forgiveness mechanics (coyote time, jump buffering, corner correction, halved gravity at the apex) with the reasoning behind each."
   },
   {
+   "kind": "code",
+   "title": "Celeste Player.cs",
+   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "why": "The shipped value: the grace timer and the jump check that reads it.",
+   "facts": [
+    "JumpGraceTime = 0.1 s: the timer is reset to it while on the ground, counts down in the air, and a jump press works while it is above zero."
+   ]
+  },
+  {
    "kind": "talk",
    "title": "Math for Game Programmers: Building a Better Jump",
    "by": "Kyle Pittman (Minor Key Games)",
@@ -357,7 +367,11 @@
    "venue": "GDC 2016",
    "url": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
    "first": true,
-   "why": "Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here."
+   "why": "Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here.",
+   "facts": [
+    "Given target apex height h and time to apex t_h: initial vertical velocity v0 = 2 * h / t_h and rising gravity g = 2 * h / (t_h^2).",
+    "For horizontal-distance parameterization (apex at horizontal distance x_h at run speed v_x): v0 = 2 * h * v_x / x_h and g = 2 * h * (v_x^2) / (x_h^2)."
+   ]
   },
   {
    "kind": "article",
@@ -366,6 +380,17 @@
    "year": 2020,
    "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
    "why": "Celeste's jump details: variable height, halved gravity near the apex while the button is held, and other forgiveness rules around the jump."
+  },
+  {
+   "kind": "code",
+   "title": "Celeste Player.cs",
+   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "why": "The shipped numbers behind the article: gravity, launch speed, fall cap, the half-gravity rule at the peak and the hold window for variable height.",
+   "facts": [
+    "Gravity is multiplied by 0.5 while the absolute vertical speed is under 40 (HalfGravThreshold) and jump is held. The constants are Gravity = 900, JumpSpeed = -105 and MaxFall = 160, in pixels and seconds.",
+    "Variable height uses a hold window, not a cut: for VarJumpTime = 0.2 s after launch, holding jump keeps the upward speed at the launch speed, and releasing ends the window at once."
+   ]
   },
   {
    "kind": "interactive",

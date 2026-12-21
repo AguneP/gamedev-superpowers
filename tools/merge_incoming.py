@@ -20,44 +20,26 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 INCOMING = D / "incoming"
 
-# chapter key -> (stage, insert after chapter key, title, description, skill name, skill description)
+# chapter key -> (stage, insert after chapter key, title, description)
 CHAPTERS = {
     "retro": ("Art & audio", "art2d", "Retro hardware tricks",
-              "Palettes, dithering, tiles and pre-rendered views: tricks born from tight hardware limits that still make small games look rich.",
-              "game-retro",
-              "Use when making a retro-style or demake game, or when a game must fit tight limits: indexed palettes, palette swaps and cycling, dithering, 8x8 tiles and tile budgets, pre-rendered views and impostors. Also when gradients band or 3D must run on weak hardware."),
+              "Palettes, dithering, tiles and pre-rendered views: tricks born from tight hardware limits that still make small games look rich."),
     "physics": ("Programming", "collision", "Physics engines",
-                "How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch.",
-                "game-physics",
-                "Use when writing or debugging a physics simulation: integrators, springs, ropes, chains, cloth, joints, stacking and constraint solvers. Also when objects explode, jitter, gain energy, sink or stretch."),
+                "How a physics step works inside: integrators, constraints and solvers, and why simulations explode, jitter or stretch."),
     "procgen": ("Programming", "systems", "Procedural generation",
-                "Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable.",
-                "game-procgen",
-                "Use when generating levels, dungeons, caves, worlds, plants or tile layouts: wave function collapse, L-systems, BSP rooms, cellular automata, graph grammars. Also when generated levels are unplayable, disconnected or repetitive."),
+                "Levels, dungeons, plants and tile worlds made by rules: wave function collapse, L-systems and dungeon generators that stay playable."),
     "tools": ("Programming", "arch", "Tools & pipeline",
-              "Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible.",
-              "game-tools",
-              "Use when building asset pipelines and bake steps, hot reload or live tuning, debug drawing, in-game consoles or editor tools. Also when iteration is slow, builds take too long or a bug is hard to see."),
+              "Asset baking, hot reload and debug drawing: the tools that make iteration fast and hidden bugs visible."),
     "post": ("Rendering", "light", "Shaders & post-processing",
-             "The look of the image: raymarched shapes, bloom, tone mapping, color grading, toon shading, outlines, fog and skies.",
-             "game-shaders",
-             "Use when writing shaders or post effects: raymarching and SDFs, HDR and bloom, tone mapping, color grading LUTs, toon shading, outlines, volumetric fog, sky and atmosphere. Also when the image looks flat, washed out, banded, too dark or too bright."),
+             "The look of the image: raymarched shapes, bloom, tone mapping, color grading, toon shading, outlines, fog and skies."),
     "environment": ("Rendering", "post", "Environment rendering",
-                    "Water, clouds, wind, grass and weather: the big outdoor systems that make a world feel alive, and how games fake them at 60 fps.",
-                    "game-environment",
-                    "Use when rendering outdoor worlds: ocean waves (Gerstner, FFT), water shading, refraction, foam and caustics, flow maps, volumetric clouds, foliage wind, grass, rain, snow and wet surfaces. Also when water looks flat, clouds look like cards, foliage is stiff or grass costs too much."),
+                    "Water, clouds, wind, grass and weather: the big outdoor systems that make a world feel alive, and how games fake them at 60 fps."),
     "animation": ("Programming", "physics", "Animation",
-                  "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting.",
-                  "game-animation",
-                  "Use when working on character animation: skeletal skinning, root motion and motion warping, motion matching, procedural legs and foot placement, ragdolls and physical animation, spring bones, cloth and hair, blend shapes and facial animation, retargeting. Also when feet slide, characters skate, poses pop or skinning collapses."),
+                  "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting."),
     "materials": ("Rendering", "textures", "Materials & surfaces",
-                  "How surfaces respond to light and how they are layered and aged: microfacet BRDFs, clear coat and sheen, subsurface scattering, triplanar mapping, blending, anti-tiling, decals and weathering.",
-                  "game-materials",
-                  "Use when writing or tuning material shaders: GGX and Fresnel, metal and roughness response, clear coat, sheen, anisotropy, subsurface scattering, triplanar mapping, height-based blending, texture tiling, decals, wear, dirt, wetness and snow. Also when surfaces look plastic, flat, repetitive, too shiny or sparkly in the distance."),
+                  "How surfaces respond to light and how they are layered and aged: microfacet BRDFs, clear coat and sheen, subsurface scattering, triplanar mapping, blending, anti-tiling, decals and weathering."),
     "gpu": ("Rendering", "post", "GPU programming",
-            "Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off.",
-            "game-gpu",
-            "Use when writing compute shaders, moving simulation or culling to the GPU, using indirect or GPU-driven rendering, or targeting WebGPU. Also when the CPU is the bottleneck because of draw submission or per-object work."),
+            "Compute shaders, GPU-driven rendering and WebGPU: moving work from the CPU to the GPU, and when it pays off."),
 }
 
 CONCEPT_KEYS = ("slug", "name", "tagline", "text", "prompt", "sections", "related")
@@ -70,11 +52,6 @@ def load(path, default=None):
 
 def save(path, data, newline=True):
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + ("\n" if newline else ""), encoding="utf-8")
-
-
-def save_skills(path, skills):
-    rows = [f'  {json.dumps(key)}: {{ "name": {json.dumps(v["name"])}, "use": {json.dumps(v["use"], ensure_ascii=False)} }}' for key, v in skills.items()]
-    path.write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
 
 
 def all_humans():
@@ -189,7 +166,7 @@ def merge(name):
     if current:
         current["lessons"] += [slug for slug in slugs if slug not in current["lessons"]]
     else:
-        stage, after, title, description, skill, use = CHAPTERS[chapter]
+        stage, after, title, description = CHAPTERS[chapter]
         target = next(item for item in curriculum if item["name"] == stage)
         entry = {"title": title, "description": description, "lessons": slugs}
         keys = list(target["chapters"])
@@ -199,10 +176,6 @@ def merge(name):
         target["chapters"] = dict(items)
     save(D / "chapters.json", curriculum)
 
-    if chapter in CHAPTERS:
-        skills = load(D / "skills.json")
-        skills[chapter] = {"name": CHAPTERS[chapter][4], "use": CHAPTERS[chapter][5]}
-        save_skills(D / "skills.json", skills)
     print(f"{name}: {len(slugs)} lessons -> {title}")
 
 

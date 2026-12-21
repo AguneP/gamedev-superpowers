@@ -11698,6 +11698,46 @@
   "found_year": 2006,
   "score": 1.0
  },
+ "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+  "blocked": false,
+  "page_title": "Celeste/Source/Player/Player.cs at master · NoelFB/Celeste · GitHub"
+ },
+ "https://maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html",
+  "blocked": false,
+  "page_title": "Celeste & TowerFall Physics"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+  "blocked": false,
+  "page_title": "CharacterBody2D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/ScriptReference/Input.GetButtonDown.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/input/getbuttondown",
+  "blocked": false,
+  "page_title": "GetButtonDown(string) • Input • 6000.7 • Unity Editor"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_input.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_input.html",
+  "blocked": false,
+  "page_title": "Input &mdash; Godot Engine (stable) documentation in English"
+ },
  "https://github.com/Raikiri/RadianceCascadesPaper": {
   "ok": true,
   "how": "http",

@@ -34,17 +34,20 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/src/generated/
 | --- | --- |
 | `data/chapters.json` | The chapter order, descriptions, and lesson membership |
 | `data/chapters/<chapter>/human.json` | Human-facing lesson content: `slug`, `name`, `level`, `tagline`, `text`, `sections`, `related`, optional `brain` and `family` |
-| `data/chapters/<chapter>/agent.json` | Agent-facing spec per lesson: `prompt`, `symptoms`, `engines` (Unity, Unreal, Godot), `vr`, `avoid`, `verify`, `terms` |
+| `data/chapters/<chapter>/agent.json` | Agent-facing spec per lesson: `prompt`, `symptoms`, `engines` (Unity, Unreal, Godot), `vr`, `avoid`, `verify`, `terms`, and the optional `levers` and `bar` (see [`AGENTS.md`](AGENTS.md)) |
 | `data/chapters/<chapter>/refs.json` | Primary sources cited by each lesson in the chapter |
 | `data/chapters/<chapter>/questions.json` | Mastery & practice scenario questions per lesson (three answers and a `why`) |
 | `data/lessons/<slug>.md` | First-principles deep-dive human essays |
 | `data/people.json` | Curated practitioner profiles linked across lessons, sources, books, and case studies |
-| `data/translator.json` | The phrases, goals and examples that `gamedev-translator` uses to pick a lesson |
-| `data/symptoms.json` | The symptom pages of `gamedev-translator`. `match` and `skip` are patterns that pick lesson symptoms, and `check` says what to look at first |
+| `data/gamedev/` | The hand-written pages of the `gamedev` skill: `SKILL.md` (the method), `research.md` and the search script `find.py` |
+| `data/translator.json` | The phrases, goals and examples behind `translator.md` and `goals.md` in the `gamedev` skill |
+| `data/symptoms.json` | The symptom pages of the `gamedev` skill and the website. `match` and `skip` are patterns that pick lesson symptoms, and `check` says what to look at first |
+| `data/skills.json` | Which `data/verify` recipe pages check the lessons of each chapter |
 | `data/cases.json` | Case studies from shipped games, linked to lessons |
 | `data/library.json` | Curated books that lessons cite |
-| `data/builds.json` | The from-scratch projects on `/build/` and in the `game-builds` skill: steps, each with a check, lessons and sources |
-| `data/verify/` | `game-verify` measurement recipes (`*.md`) and the per-engine verification skills under `data/verify/engines/<engine>/` |
+| `data/builds.json` | The from-scratch projects on `/build/` and in the `gamedev` skill: steps, each with a check, lessons and sources |
+| `data/verify/` | The `game-verify` skill as it ships: measurement recipes (`*.md`) and the per-engine pages under `data/verify/engines/` |
+| `hooks/` | The session hook shipped with the plugin (`hooks.json` and `game-project.sh`) |
 | `data/incoming/` | Staging area for a new chapter or lesson batch. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <batch>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 
@@ -78,7 +81,7 @@ cd .. && python tools/check_no_inline_style.py
 python tools/smoke.py                  # needs Edge, Chrome or Chromium
 ```
 
-If you change `data/translator.json`, `data/symptoms.json`, `data/skills.json` or the skill templates, you can also run the plugin evals (they spawn multiple Claude Code eval subagents against your local plan/quota, comparing each case with and without the plugin):
+If you change `data/gamedev/`, `data/verify/`, `data/translator.json`, `data/symptoms.json`, `hooks/` or `tools/build_skills.py`, you can also run the plugin evals (they spawn multiple Claude Code eval subagents against your local plan/quota, comparing each case with and without the plugin):
 
 ```
 claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet

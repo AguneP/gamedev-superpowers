@@ -436,7 +436,11 @@
    "by": "Alan Wolfe",
    "year": 2017,
    "url": "https://blog.demofox.org/2017/09/30/half-tile-offset-streaming-world-grids/",
-   "why": "A neat trick that reduces how many tiles you must keep loaded around the player."
+   "why": "A neat trick that reduces how many tiles you must keep loaded around the player.",
+   "facts": [
+    "Centering a 2x2 loaded window on the nearest tile corner (half-tile offset) covers at least 0.5 tile radius in every direction with 4 tiles instead of a 3x3 (9-tile) grid.",
+    "Store mutable world state (chests, doors, cleared camps) in a persistent delta store keyed by stable world/chunk IDs rather than on live chunk instances, and apply deltas on reload."
+   ]
   },
   {
    "kind": "article",

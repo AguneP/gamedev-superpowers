@@ -275,7 +275,30 @@ def short_lesson(path):
     return m.group(1) if m else Path(norm).name
 
 
-def audit(report_path, case_filter=None, export_blind=None, seed=42):
+def run_case_probe(case_name, work_dir):
+    """Run evals/<case>/probe.mjs (or probe.py) against a kept workspace if present."""
+    case_dir = EVALS_DIR / case_name
+    probe_js = case_dir / "probe.mjs"
+    probe_py = case_dir / "probe.py"
+    if probe_js.exists():
+        node = shutil.which("node")
+        if not node:
+            return {"status": "skip", "summary": "node not on PATH"}
+        proc = subprocess.run([node, str(probe_js), str(work_dir)], capture_output=True, text=True, timeout=30)
+    elif probe_py.exists():
+        proc = subprocess.run(["python", str(probe_py), str(work_dir)], capture_output=True, text=True, timeout=30)
+    else:
+        return None
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    return {
+        "status": "pass" if proc.returncode == 0 else "fail",
+        "exit_code": proc.returncode,
+        "output": (out + ("\n" + err if err else "")).strip()[:4000],
+    }
+
+
+def audit(report_path, case_filter=None, export_blind=None, seed=42, include_reply=False):
     data = json.loads(report_path.read_bytes())
     baselines = {}
     records = []
@@ -302,6 +325,7 @@ def audit(report_path, case_filter=None, export_blind=None, seed=42):
                     ws = diff_workspace(base_dir, work_dir) if (base_dir and work_dir) else None
                     touched = (ws["added"] + ws["modified"]) if ws else []
                     syntax = check_workspace_syntax(work_dir, touched) if (work_dir and touched) else []
+                    probe = run_case_probe(name, work_dir) if work_dir else None
                     reply = extract_reply(run)
                     rec = {
                         "case": name,
@@ -313,14 +337,15 @@ def audit(report_path, case_filter=None, export_blind=None, seed=42):
                         "trace": trace,
                         "ws": ws,
                         "syntax": syntax,
+                        "probe": probe,
                         "base_err": base_err,
                     }
                     records.append(rec)
                     case_runs[arm].append(rec)
 
         print(f"Audit of `{report_path.name}` ({len(records)} runs)\n")
-        print("| Case | Arm | Run | Score | Reply chars | Trace | Skills | Skill reads ok / failed | Touched files | Syntax | Leaks |")
-        print("| --- | --- | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |")
+        print("| Case | Arm | Run | Score | Reply chars | Trace | Skills | Skill reads ok / failed | Touched files | Syntax | Probe | Leaks |")
+        print("| --- | --- | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |")
         for rec in records:
             t = rec["trace"]
             skill_reads_ok = [short_lesson(p) for p in t["reads_ok"] if "/skills/" in p.replace("\\", "/")]
@@ -334,10 +359,11 @@ def audit(report_path, case_filter=None, export_blind=None, seed=42):
                 touched = rec["ws"]["added"] + rec["ws"]["modified"] + rec["ws"]["deleted"]
                 ws_col = f"{len(touched)} ({', '.join(touched[:3])}{'…' if len(touched) > 3 else ''})" if touched else "0 (no edits!)"
             syn_col = "ok" if (rec["ws"] and not rec["syntax"]) else (f"{len(rec['syntax'])} err" if rec["syntax"] else "—")
+            probe_col = rec["probe"]["status"] if rec["probe"] else "—"
             leak_col = "none" if not t["leaks"] else f"{len(t['leaks'])}!"
             print(
                 f"| `{rec['case']}` | {rec['arm']} | {rec['run']} | {rec['score']:.2f} | {rec['reply_len']} "
-                f"| {trace_col} | {skills_col} | {reads_col} | {ws_col} | {syn_col} | {leak_col} |"
+                f"| {trace_col} | {skills_col} | {reads_col} | {ws_col} | {syn_col} | {probe_col} | {leak_col} |"
             )
 
         issues = []
@@ -351,6 +377,9 @@ def audit(report_path, case_filter=None, export_blind=None, seed=42):
                 issues.append(f"- **Blinding/contamination leak** in `{tag}`: {leak}")
             for err in rec["syntax"]:
                 issues.append(f"- **Syntax/file check failed** in `{tag}`: {err}")
+            if rec["probe"] and rec["probe"]["status"] == "fail":
+                mismatch = " **(reply-vs-code mismatch: high LLM score despite failing probe!)**" if (rec["score"] or 0) >= 0.8 else ""
+                issues.append(f"- **Executable probe failed** in `{tag}`{mismatch}")
             if rec["ws"] is not None and not (rec["ws"]["added"] or rec["ws"]["modified"] or rec["ws"]["deleted"]):
                 issues.append(f"- **Zero workspace edits** in `{tag}` (verify whether the prompt expected a code change)")
         if issues:
@@ -359,18 +388,18 @@ def audit(report_path, case_filter=None, export_blind=None, seed=42):
         else:
             missing_traces = sum(1 for r in records if not r["trace"]["exists"])
             if missing_traces == len(records):
-                print("\nNote: no temp trace or workspace directories exist on disk. Re-run `claude plugin eval` with `--keep-temp --json <path>` to enable diff, syntax, and trace audits.")
+                print("\nNote: no temp trace or workspace directories exist on disk. Re-run `claude plugin eval` with `--keep-temp --json <path>` to enable diff, syntax, probe, and trace audits.")
             else:
-                print("\nNo trace leaks, failed skill reads, or syntax errors found.")
+                print("\nNo trace leaks, failed skill reads, probe failures, or syntax errors found.")
 
         if export_blind:
-            write_blind_packet(data, records, export_blind, seed, case_filter)
+            write_blind_packet(data, records, export_blind, seed, case_filter, include_reply=include_reply)
     finally:
         for tmp in baselines.values():
             shutil.rmtree(tmp, ignore_errors=True)
 
 
-def write_blind_packet(data, records, out_dir, seed, case_filter):
+def write_blind_packet(data, records, out_dir, seed, case_filter, include_reply=False):
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed)
     by_case = {}
@@ -383,7 +412,8 @@ def write_blind_packet(data, records, out_dir, seed, case_filter):
         "# Blinded pairwise eval packet",
         "",
         "Score each pair twice: once as `A vs B`, and once in reverse (`B vs A`) in a separate pass.",
-        "Count any order flip as a tie. Judge technical accuracy, root-cause diagnosis, scope discipline, and code diff quality—not reply length.",
+        "Count any order flip as a tie. Judge technical accuracy, root-cause fix quality, scope discipline, and executable probe outcomes.",
+        "Agent prose replies are withheld by default because plugin reply formatting unblinds candidates.",
         "",
     ]
     pair_id = 0
@@ -399,8 +429,8 @@ def write_blind_packet(data, records, out_dir, seed, case_filter):
             key.append({
                 "pair": pair_id,
                 "case": case_name,
-                "A": {"arm": a_rec["arm"], "run": a_rec["run"], "reply_len": a_rec["reply_len"]},
-                "B": {"arm": b_rec["arm"], "run": b_rec["run"], "reply_len": b_rec["reply_len"]},
+                "A": {"arm": a_rec["arm"], "run": a_rec["run"], "reply_len": a_rec["reply_len"], "probe": a_rec["probe"]["status"] if a_rec["probe"] else None},
+                "B": {"arm": b_rec["arm"], "run": b_rec["run"], "reply_len": b_rec["reply_len"], "probe": b_rec["probe"]["status"] if b_rec["probe"] else None},
             })
             md.append(f"## Pair {pair_id}: `{case_name}`")
             md.append("")
@@ -409,12 +439,23 @@ def write_blind_packet(data, records, out_dir, seed, case_filter):
             for label, rec in (("Candidate A", a_rec), ("Candidate B", b_rec)):
                 md.append(f"### {label}")
                 md.append("")
-                md.append(sanitize_text(rec["reply"]) or "_(no reply recorded)_")
-                md.append("")
+                if include_reply:
+                    md.append(sanitize_text(rec["reply"]) or "_(no reply recorded)_")
+                    md.append("")
+                if rec["probe"]:
+                    md.append(f"**Executable probe:** `{rec['probe']['status']}`")
+                    if rec["probe"]["output"]:
+                        md.append("```text")
+                        md.append(sanitize_text(rec["probe"]["output"]))
+                        md.append("```")
+                    md.append("")
                 if rec["ws"] and rec["ws"]["diff"].strip():
                     md.append("```diff")
                     md.append(sanitize_text(rec["ws"]["diff"].strip())[:12000])
                     md.append("```")
+                    md.append("")
+                elif not include_reply:
+                    md.append("_(no workspace diff recorded)_")
                     md.append("")
 
     packet_path = out_dir / "blind-pairs.md"
@@ -429,6 +470,7 @@ if __name__ == "__main__":
     parser.add_argument("report", type=Path, help="Eval JSON report written by `claude plugin eval --json`")
     parser.add_argument("--case", action="append", help="Only audit this case (repeatable)")
     parser.add_argument("--export-blind", type=Path, help="Directory to write blind-pairs.md and key.json")
+    parser.add_argument("--include-reply", action="store_true", help="Include agent prose replies in blind packets (withheld by default to prevent format unblinding)")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for A/B blinding order")
     args = parser.parse_args()
-    audit(args.report, args.case, args.export_blind, args.seed)
+    audit(args.report, args.case, args.export_blind, args.seed, include_reply=args.include_reply)

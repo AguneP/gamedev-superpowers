@@ -89,7 +89,7 @@ for stage in curriculum:
                         "venue": f'{b["publisher"]}' + (f', ISBN {b["isbn"]}' if b.get("isbn") else ""),
                         "url": r.get("url", b["url"]),
                         "bookId": r["book"],
-                        **{k: v for k, v in r.items() if k in ("where", "why", "first")},
+                        **{k: v for k, v in r.items() if k in ("where", "why", "first", "facts")},
                     }
                 else:
                     r = dict(r)
@@ -123,6 +123,18 @@ for stage in curriculum:
                 "verify": a.get("verify", ""),
                 "terms": a.get("terms", []),
             }
+            # Optional agent fields: every lever behind the result, and what a shipped version
+            # does that a first working one leaves out. The bar must name a source of this lesson.
+            if a.get("levers"):
+                concept["levers"] = a["levers"]
+            if a.get("bar"):
+                bar = dict(a["bar"])
+                assert not set(bar) - {"shipped", "tells", "cost", "source"}, f"{slug}: unknown bar keys {sorted(bar)}"
+                assert bar.get("shipped") and bar.get("source"), f"{slug}: a bar needs 'shipped' and 'source'"
+                source = next((r for r in refs if r["title"] == bar["source"]), None)
+                assert source, f"{slug}: bar source is not the title of one of its references: {bar['source']}"
+                bar["source"] = {"title": source["title"], "url": source["url"]}
+                concept["bar"] = bar
             concepts.append(concept)
             questions[slug] = q_map[slug]
 
@@ -406,6 +418,16 @@ for c in concepts:
         md.append(f"**When not to use it:** {c['avoid']}\n")
     if c.get("verify"):
         md.append(f"**Check that it worked:** {c['verify']}\n")
+    if c.get("levers"):
+        md.append("**Levers:** " + " ".join(f"({i}) {lever}" for i, lever in enumerate(c["levers"], 1)) + "\n")
+    if c.get("bar"):
+        bar = c["bar"]
+        md.append(
+            f"**Shipping bar:** {bar['shipped']}"
+            + (f" First-try signs: {'; '.join(bar['tells'])}." if bar.get("tells") else "")
+            + (f" Cost: {bar['cost']}" if bar.get("cost") else "")
+            + f" ([{bar['source']['title']}]({bar['source']['url']}))\n"
+        )
     md.append("\n**References**\n")
     for r in c["refs"]:
         where = f" — *{r['where']}*" if r.get("where") else ""
@@ -440,7 +462,6 @@ readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for noun, total in (
     ("game development techniques", len(concepts)),
     ("chapters", len(chapters)),
-    ("skills", len(load(D / "skills.json"))),
     ("projects to build from scratch", len(load(D / "builds.json")["builds"])),
     ("case studies", len(cases)),
 ):

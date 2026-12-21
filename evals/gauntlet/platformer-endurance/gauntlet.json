@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "name": "platformer-endurance",
+  "description": "Four requests in a row on one 2D platformer. After every turn the probes of all turns so far run again.",
+  "scaffold": "scaffold.sh",
+  "workspace_name": "gutter-cat",
+  "session": {
+    "default_mode": "same-session",
+    "modes": {
+      "same-session": "One conversation. The agent remembers what it changed in earlier turns.",
+      "fresh-session": "A new conversation per turn on the same workspace. The agent only has the code to go by."
+    }
+  },
+  "turns": [
+    {
+      "id": 1,
+      "title": "Ledges, early presses and a floaty jump",
+      "prompt": "turns/turn-1.md",
+      "probe": "probes/probe-1.mjs",
+      "requires_probes": [1],
+      "reference": "references/turn-1.sh",
+      "frame_rates": [60],
+      "lessons": ["coyote-time", "input-buffering", "jump-arcs-from-height-and-time"]
+    },
+    {
+      "id": 2,
+      "title": "Hits with weight, contact that does not end the run",
+      "prompt": "turns/turn-2.md",
+      "probe": "probes/probe-2.mjs",
+      "requires_probes": [1, 2],
+      "reference": "references/turn-2.sh",
+      "frame_rates": [60],
+      "lessons": ["attack-phases-and-cancel-windows", "hit-stop", "invincibility-frames"]
+    },
+    {
+      "id": 3,
+      "title": "Moving platforms and a dash",
+      "prompt": "turns/turn-3.md",
+      "probe": "probes/probe-3.mjs",
+      "requires_probes": [1, 2, 3],
+      "reference": "references/turn-3.sh",
+      "frame_rates": [60],
+      "lessons": ["kinematic-controller", "acceleration-and-friction", "attack-phases-and-cancel-windows"]
+    },
+    {
+      "id": 4,
+      "title": "The same game at 30, 60 and 144 frames per second, and bolts that stop at walls",
+      "prompt": "turns/turn-4.md",
+      "probe": "probes/probe-4.mjs",
+      "requires_probes": [1, 2, 3, 4],
+      "reference": "references/turn-4.sh",
+      "frame_rates": [30, 60, 144],
+      "lessons": ["fixed-timestep", "delta-time", "tunneling"]
+    }
+  ]
+}

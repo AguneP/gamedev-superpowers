@@ -270,7 +270,7 @@
    ],
    [
     "Common mistakes",
-    "A tiny stand-off helps avoid repeated zero-distance hits. It cannot rescue a character spawned inside solid geometry."
+    "A tiny stand-off helps avoid repeated zero-distance hits. It cannot rescue a character spawned inside solid geometry. Moving a rider by a platform's displacement without a sweep, which puts the rider inside a wall the platform passes. Having no rule for a character squeezed between a platform and a wall, so it ends up stuck inside one of them."
    ]
   ],
   "related": [

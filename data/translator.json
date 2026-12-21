@@ -1,6 +1,4 @@
 {
-  "name": "gamedev-translator",
-  "use": "Turns game requests that describe a feeling, a symptom or a guessed fix into a cause to check and the lesson for it, in any engine or language. Use when a game request is vague (\"feels off\", \"lags\", \"looks flat\", \"make the combat better\"), when a symptom could come from several areas, when a fix such as ECS, threads, pooling or a bigger buffer is proposed for a problem, or when the game plays differently on another device. Not for requests that already name the technique or area (open that skill) or for plain code edits such as renames.",
   "phrases": [
     {
       "says": "It lags, stutters or is not smooth",
@@ -22,7 +20,7 @@
     {
       "says": "The controls feel bad, stiff, floaty or slippery",
       "checks": [
-        ["The jump feels floaty, sluggish or hard to judge mid-air (check gravity, apex timing and fall multiplier before adding forgiveness timers)", ["jump-arcs-from-height-and-time", "acceleration-and-friction"]],
+        ["The jump feels floaty, sluggish or hard to judge mid-air (measure height, time to apex and fall time, and set all three from targets before adding forgiveness timers)", ["jump-arcs-from-height-and-time", "acceleration-and-friction"]],
         ["Starting, stopping or turning feels icy or abrupt", ["acceleration-and-friction", "what-is-game-feel"]],
         ["Presses right after leaving a ledge are ignored (fit for responsive platformers; skip for realistic or exact-edge games)", ["coyote-time"]],
         ["Buttons pressed slightly before landing or recovery are lost", ["input-buffering"]],
@@ -34,7 +32,7 @@
     {
       "says": "Combat feels weak or has no impact",
       "checks": [
-        ["Swings lack wind-up, snap or follow-through (the attack feels floaty before contact)", ["attack-phases-and-cancel-windows", "timing-and-spacing"]],
+        ["The hit lands on the frame of the press, or the swing has no wind-up, snap or follow-through (measure the time from press to hit; effects at contact cannot replace it)", ["attack-phases-and-cancel-windows", "timing-and-spacing"]],
         ["Targets do not visibly recoil, flinch, stagger or react to the direction of force", ["physical-hit-reactions", "juice-and-feedback-layers"]],
         ["Impact sound is thin, buried in the mix or sounds identical on every strike", ["sound-variation", "audio-ducking"]],
         ["Deliberate heavy blows, parries or finishers need a brief contact pause (skip for fluid, crowd, momentum-based or VR melee)", ["hit-stop", "screen-shake"]],

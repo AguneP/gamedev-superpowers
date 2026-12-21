@@ -2,7 +2,7 @@
 
 "It lags" becomes a table of numbers: how long each frame took, how often a frame was far worse than usual, and what the CPU, the GPU and the garbage collector did. Take the same measurement before and after a change, on the same machine, with the same scene.
 
-Recipes for each engine's counters: [Godot](../game-verify-godot/SKILL.md), [Unity](../game-verify-unity/SKILL.md), [Unreal](../game-verify-unreal/SKILL.md), [web](../game-verify-web/SKILL.md).
+Recipes for each engine's counters: [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [web](engines/web.md).
 
 ## Use frame time, not FPS
 
@@ -26,9 +26,9 @@ Android's game-loop docs use the same figure: a 16.7 ms refresh period at 60 fps
 Frame sources:
 
 - Godot: `var t := Time.get_ticks_usec()`; each `_process`, `frame_ms = (t - last) / 1000.0`.
-- Unity: `Time.unscaledDeltaTime * 1000`. Or the Performance Testing package ([game-verify-unity](../game-verify-unity/recipes.md)).
-- Unreal: the CSV Profiler's per-frame rows ([game-verify-unreal](../game-verify-unreal/recipes.md)).
-- Web: differences between `requestAnimationFrame` timestamps ([game-verify-web](../game-verify-web/recipes.md)).
+- Unity: `Time.unscaledDeltaTime * 1000`. Or the Performance Testing package ([Unity recipes](engines/unity-recipes.md)).
+- Unreal: the CSV Profiler's per-frame rows ([Unreal recipes](engines/unreal-recipes.md)).
+- Web: differences between `requestAnimationFrame` timestamps ([web recipes](engines/web-recipes.md)).
 
 ```python
 # frame_stats.py  usage: python frame_stats.py frames.csv   (one column or a column named frame_ms; ms per frame)

@@ -1,0 +1,58 @@
+# The post-processing stack
+
+Also called: post-processing, post stack, post-process volume, uber pass, full-screen pass, Volume override, WorldEnvironment.
+
+The image after the image: what happens to a frame between the renderer and your screen. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/post-stack/
+
+## Symptoms
+
+- the game looks flat and gray compared with screenshots from the engine
+- lights clip to flat white blobs
+- the UI glows or has grain on it
+- post effects cost several milliseconds
+- bloom does nothing after tone mapping
+
+## Use it when
+
+Use a stack in any 3D game that renders lighting in HDR: tone mapping alone is mandatory there, and bloom, grading and lens effects are the cheapest way to set a mood. Keep it small on mobile and standalone VR, where every full-screen pass costs bandwidth: tone map and grade in one pass, and drop the rest. A flat 2D game with hand-picked colors may need nothing but a final color grade.
+
+## Not when
+
+Do not add effects to fix lighting or materials that are wrong: a grade cannot repair flat lighting. Do not ship every effect at default strength; each one should earn its cost in milliseconds. Skip the stack for pixel art and flat 2D styles that depend on exact palette colors, except perhaps a final grade.
+
+## Targets and checks
+
+Toggle each pass and capture before and after: with a pass disabled the output must match the previous pass exactly. Check in a frame capture (RenderDoc, PIX) that passes run in the order listed and that the UI is drawn after the last post pass. Read GPU timestamps around the whole stack and per pass; at 1080p the stack should fit in 1-2 ms on console-class hardware. Confirm the scene target is a float format (RGBA16F or R11G11B10F) by inspecting it in the capture. Runnable recipes: [visual](../../game-verify/visual.md).
+
+## Reference design
+
+One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
+
+Build the post stack as an ordered list of full-screen passes on an RGBA16F scene target. Fixed order: (1) temporal anti-aliasing, (2) depth of field and motion blur, (3) bloom on HDR values, (4) exposure, (5) tone mapping, (6) color grade (LUT), (7) vignette, chromatic aberration and film grain, (8) UI composited after the stack. Each pass reads the previous output and writes a new target; ping-pong two targets instead of allocating per pass. Give every pass an enable flag and a debug toggle that shows the frame after that pass. Time each pass with a GPU timestamp query and log the total; keep the stack under 2 ms at 1080p on the target hardware. Do not apply bloom or exposure after tone mapping, and do not draw UI before the stack.
+
+- **Unity:** URP: tick Post Processing on the camera and add a Global Volume with a profile; each override (Bloom, Tonemapping, Color Adjustments, Vignette, Film Grain) is one layer. URP runs most of them in a single uber pass after bloom. HDRP has the same Volume system with more overrides and a fixed order you cannot change, plus Custom Post Process injection points (Before TAA, Before Post Process, After Post Process).
+- **Unreal:** Post Process Volume (set Infinite Extent for a global one) holds every layer: Bloom, Exposure, Chromatic Aberration, Film (tone mapper), Color Grading, Vignette, Film Grain. Order is fixed by the renderer. Custom passes are post-process materials with a Blendable Location (Before Tonemapping, After Tonemapping, Before Translucency). Use `ShowFlag.PostProcessing 0` to see the raw frame.
+- **Godot:** WorldEnvironment > Environment: Glow, Tonemap, Adjustments (with a color correction texture) in that order; Camera Attributes hold exposure and depth of field. Custom passes are CompositorEffect resources (Godot 4.3+) at a callback point such as post-transparent.
+
+## Traps
+
+Running bloom or exposure after the tone mapper, where bright values are already gone. Drawing the UI first, so it gets bloomed, graded and grained. One pass per effect with a new full-resolution target each time, when several (exposure, tone map, grade, vignette, grain) fit in a single uber pass. Leaving every effect at full strength because each one looked good alone.
+
+## In VR
+
+Every full-screen pass runs once per eye at a resolution higher than the panel, and on standalone headsets each pass is a round trip to main memory. Merge tone mapping, grading and vignette into one pass, skip motion blur and depth of field entirely (they cause discomfort in a headset), and keep bloom to a few low-resolution mips.
+
+## Sources
+
+This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
+
+- [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). A complete shipped post pipeline from one AAA game: bloom, depth of field, motion blur and their order, with timings on console.
+- [Filmic Tonemapping Operators](http://filmicworlds.com/blog/filmic-tonemapping-operators/) (John Hable, 2010). Side-by-side images of the same HDR frame with no tone mapping, Reinhard and the Uncharted 2 filmic curve: the clearest demonstration of why the raw frame looks wrong.
+- [Add post-processing in URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/integration-with-post-processing.html) (Unity Technologies, 2025). How URP runs its Volume overrides as one stack on the camera, and which effects run in the single uber pass.
+- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine, 2025). Godot's fixed post order in the Environment resource: glow (bloom) before tonemap, then adjustments and the color correction LUT.
+- [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/) (Adrian Courrèges, 2016). A frame of a shipped game taken apart pass by pass, ending with TAA, motion blur, bloom, tone mapping and the UI, so you can see what each pass adds.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 12 Image-Space Effects). The textbook overview of image-space passes and why they run in this order.
+
+Shipped games:
+
+- **Call of Duty: Advanced Warfare**: Each effect got its own small slice of the frame. On Xbox One, bloom cost 0.35 ms, motion blur 0.52 ms while running, and depth of field 1.27 ms in a portrait shot. Bloom used a 13-tap downsample and a 9-tap upsample, one mip level at a time, so it stopped pulsing. [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare)

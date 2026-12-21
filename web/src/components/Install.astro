@@ -18,7 +18,7 @@ const targets = [
   },
   {
     name: 'Other agents',
-    note: 'Installs SKILL.md packs into Cursor, Gemini CLI, Copilot, and other compatible agents.',
+    note: 'Installs the two skills into Cursor, Gemini CLI, Copilot, and other compatible agents.',
     commands: [`npx skills add ${repository}`],
   },
 ];
@@ -30,7 +30,7 @@ const targets = [
       <p class="kicker">Editor plugin</p>
       <h2>The handbook <em>in your editor.</em></h2>
       <p class="lead">
-        Give your coding agent {totals.chapters} skill packs. Describe a bug and it can find a technique, apply it in your engine and check the result.
+        Give your coding agent a way of working on games and {totals.lessons} lessons across {totals.chapters} areas. Describe a bug and it can find the causes, apply a proven technique in your engine and check the result.
       </p>
       <div class="commands">
         <Tabs id="install" label="Choose your agent" tabs={targets.map(({ name }) => name)} />

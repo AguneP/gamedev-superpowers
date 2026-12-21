@@ -1,38 +1,34 @@
 ---
-import { skills } from '../lib/handbook';
-import { skillIcons } from '../lib/skill-icons';
+import { courseChapters } from '../lib/handbook';
+import { chapterIcons } from '../lib/chapter-icons';
 import PixelIcon from './PixelIcon.astro';
 import Stream from './Stream.astro';
 
-const firstShown = 'game-feel';
+// The plugin has one skill for all of game development. This rack shows how a symptom
+// leads to a lesson, one area (chapter) at a time.
+const firstShown = 'feel';
 
 const examples: Record<string, string> = {
-  'game-history': 'racing-the-beam',
-  'game-rendering': 'z-fighting',
-  'game-design': 'telegraphing',
-  'game-feel': 'hit-stop',
+  history: 'racing-the-beam',
+  '3d': 'z-fighting',
+  design: 'telegraphing',
+  feel: 'hit-stop',
 };
 
-const cleanLabel = (name: string) =>
-  name
-    .replace(/^game(play)?-/, '')
-    .replace('art-foundations', 'art basics')
-    .replace(/-/g, ' ');
-
-const packs = skills.map(({ name, lessons }) => ({
-  name,
-  label: cleanLabel(name),
-  active: name === firstShown || undefined,
+const packs = courseChapters.map(({ id, title, lessons }) => ({
+  name: id,
+  label: title,
+  active: id === firstShown || undefined,
   count: lessons.length,
-  lesson: lessons.find(({ slug }) => slug === examples[name]) ?? lessons[0],
+  lesson: lessons.find(({ slug }) => slug === examples[id]) ?? lessons[0],
 }));
 ---
 
 <div class="rack" data-rack>
   <div class="screen">
     <div class="screen-top">
-      <span class="kicker">Skill selector</span>
-      <span class="screen-count">{packs.length} skill packs</span>
+      <span class="kicker">Lesson finder</span>
+      <span class="screen-count">{packs.length} areas</span>
     </div>
     <div class="panels">
       {packs.map(({ name, lesson, count, label, active }) => (
@@ -49,12 +45,12 @@ const packs = skills.map(({ name, lessons }) => ({
   </div>
 
   <div class="pack-wrap">
-    <p class="pack-hint">Press a key to preview a skill pack.</p>
+    <p class="pack-hint">Press a key to preview an area.</p>
     <ul class="pack-list">
       {packs.map(({ name, count, label, active }) => (
         <li>
           <button type="button" class="pack-chip" data-skill={name} title={label} aria-pressed={!!active} data-active={active}>
-            <span class="pack-icon" aria-hidden="true"><PixelIcon rows={skillIcons[name]} /></span>
+            <span class="pack-icon" aria-hidden="true"><PixelIcon rows={chapterIcons[name]} /></span>
             <span class="visually-hidden">{label}</span>
             <span class="visually-hidden"> ({count} lessons)</span>
           </button>

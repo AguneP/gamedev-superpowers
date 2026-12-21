@@ -1,0 +1,53 @@
+# Frustum culling
+
+Also called: view frustum culling, camera frustum, culling, bounding box test, bounding sphere, AABB, objects disappearing at edge, custom_aabb, updateWhenOffscreen, extra_cull_margin, culling bounds, off-screen culling.
+
+Do not draw what the camera cannot see. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/frustum-culling/
+
+## Symptoms
+
+- skinned or procedural objects pop out at screen edges
+- lots of off-screen objects still rendered
+- culling cost itself is high
+
+## Use it when
+
+It is on by default in the main engines, so your work is to give it good data. Write your own for custom renderers, instanced crowds or GPU particles. It does not help with objects hidden behind a wall; that is occlusion culling.
+
+## Not when
+
+Do not write your own frustum culling in Unity, Unreal or Godot for normal meshes: it is on by default, and a second pass only adds cost. Write one only for something the engine cannot see into: instanced crowds, GPU particles or a custom renderer. Never turn culling off to fix an object that vanishes at the screen edge; the bounds are too small (animation, vertex shader or particles move it outside). This is not occlusion culling: objects hidden behind a wall are still inside the frustum.
+
+## Targets and checks
+
+Unit test the box or sphere against the six planes: fully inside, fully outside, straddling one plane, a huge object whose centre is outside but whose edge crosses the view. Straddling must count as visible. For 10,000 random objects compare your result with a brute-force reference and assert zero false negatives (nothing culled that is actually visible). Turn the camera away and assert the drawn count falls to near zero. For animated or shader-displaced meshes, place them one pixel inside the screen edge and assert they are drawn, with the bounds gizmo on. Runnable recipes: [performance](../../game-verify/performance.md).
+
+## Reference design
+
+One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
+
+Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.
+
+- **Unity:** Automatic. Fix bounds: Renderer.localBounds, SkinnedMeshRenderer.updateWhenOffscreen, Mesh.RecalculateBounds after procedural edits. Occlusion Culling window for baked occlusion.
+- **Unreal:** Automatic (plus HZB occlusion). Fix with Bounds Scale or custom bounds on the component; 'show Bounds' to inspect.
+- **Godot:** Automatic. GeometryInstance3D.custom_aabb or extra_cull_margin for shader-displaced meshes.
+
+## Traps
+
+Fixing a character that disappears at the edge of the screen by turning culling off, when its bounds are too small. Testing only the center point, which removes large objects that are half visible. Stopping AI or timers for objects that are not drawn. Merging props across the whole level into one mesh whose bounds are always in view.
+
+## In VR
+
+Cull against the union of both eye frusta (engines do this in single-pass stereo). Vertex-animated foliage and shader-displaced meshes need enlarged bounds or they pop at the edge of one eye only.
+
+## Sources
+
+This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
+
+- [View frustum culling](https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/) (Fabian Giesen, 2010). Short and precise: plane tests for spheres and boxes, the 'p-vertex' trick, and what to optimize.
+- [Hierarchical Geometric Models for Visible Surface Algorithms](https://doi.org/10.1145/360349.360354) (James H. Clark, 1976). Introduced bounding-volume hierarchies for culling and the idea of level of detail.
+- [Optimized View Frustum Culling Algorithms for Bounding Boxes](https://doi.org/10.1080/10867651.2000.10487517) (Ulf Assarsson, Tomas Möller, 2000). Faster box tests, plane coherency and octant tests.
+- [Fast Extraction of Viewing Frustum Planes from the World-View-Projection Matrix](https://www.gamedevs.org/uploads/fast-extraction-viewing-frustum-planes-from-world-view-projection-matrix.pdf) (Gil Gribb, Klaus Hartmann, 2001). The standard way to get the six planes straight from the matrix.
+- [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 19 Acceleration Algorithms (§19.4 View Frustum Culling, occlusion culling)). Culling in context with occlusion, portals and GPU-driven approaches.
+- [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, §9.3 Bounding Volumes; §9.4 Frustum Culling). Sphere and box visibility tests against the view frustum.
+- [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 65 3-D Clipping and Other Thoughts). Clipping polygons to the view frustum planes.
