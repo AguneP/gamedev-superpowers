@@ -17,7 +17,7 @@ Starting points, not a checklist: open the lessons the request needs now. `game-
 | Retro or pixel art game | `game-art-2d/pixel-scaling`, `game-art-2d/sprite-sheet-animation`, `game-history/tiles-and-sprites`, `game-retro/palette-tricks`, `game-retro/ordered-dithering` |
 | Game jam or a new idea | `game-ideation/creative-constraints`, `game-ideation/rapid-prototyping`, `game-ideation/combinatorial-ideation` |
 | 3D on hardware that should not run it (NES, Game Boy, a tiny budget, like BX3D) | `game-retro/prerendered-views`, `game-retro/tile-reuse`, `game-retro/ordered-dithering`, `game-retro/palette-tricks`, `game-ideation/creative-constraints` |
-| Stylized, anime or painterly look | `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`, `game-art-foundations/shape-language`, `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading` |
+| Stylized, anime or painterly look | `game-art-foundations/value-grouping`, `game-art-foundations/color-value-hierarchy`, `game-art-foundations/color-harmony-and-saturation-budgets`, `game-art-foundations/shape-language`, `game-shaders/toon-shading`, `game-shaders/outline-rendering`, `game-shaders/color-grading` |
 | Physics toys, ragdolls, ropes or vehicles | `game-physics/integrators`, `game-physics/constraint-solvers`, `game-animation/ragdolls`, `game-loop/fixed-timestep`, `game-collision/tunneling` |
 | Huge crowds, swarms or particle counts | `game-performance/draw-calls`, `game-collision/spatial-partitioning`, `game-gpu/gpu-driven-rendering`, `game-gpu/compute-shaders` |
 | Browser game with 3D or heavy effects | `game-gpu/webgpu`, `game-gpu/compute-shaders`, `game-loop/frame-budget`, `gameplay-systems/async-asset-loading` |

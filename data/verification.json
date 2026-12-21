@@ -11674,5 +11674,28 @@
   "final": "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html",
   "blocked": false,
   "page_title": "CompositorEffect &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://bottosson.github.io/posts/oklab/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bottosson.github.io/posts/oklab/",
+  "blocked": false,
+  "page_title": "A perceptual color space for image processing"
+ },
+ "https://gurneyjourney.blogspot.com/2008/01/color-wheel-masking-part-1.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gurneyjourney.blogspot.com/2008/01/color-wheel-masking-part-1.html",
+  "blocked": false,
+  "page_title": "Gurney Journey: Color Wheel Masking, Part 1"
+ },
+ "10.1145/1179352.1141933": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Color harmonization",
+  "found_year": 2006,
+  "score": 1.0
  }
 }

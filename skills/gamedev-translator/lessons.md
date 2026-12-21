@@ -78,6 +78,7 @@ Search this file for a word from the symptom or the technique instead of reading
 - [Silhouette readability](../game-art-foundations/lessons/silhouette-readability.md): Character pose is hard to read; Arms disappear against the body
 - [Squash and stretch](../game-art-foundations/lessons/squash-and-stretch.md): landings feel stiff; fast objects look static; characters feel rigid
 - [Value grouping](../game-art-foundations/lessons/value-grouping.md): Exit blends into scenery; Players miss the objective
+- [Color harmony, temperature and saturation budgets](../game-art-foundations/lessons/color-harmony-and-saturation-budgets.md): the game looks garish; colors clash; assets from different packs do not match; everything on screen is competing for attention; I cannot find a color palette for my game
 - [Timing and spacing](../game-art-foundations/lessons/timing-and-spacing.md): animation looks robotic; movement feels floaty; attacks feel sluggish; UI tween looks cheap
 - [Color and value hierarchy](../game-art-foundations/lessons/color-value-hierarchy.md): players cannot find pickups; character gets lost in busy scenes; level looks noisy; color-blind players miss enemies
 

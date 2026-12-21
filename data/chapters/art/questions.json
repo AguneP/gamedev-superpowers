@@ -68,6 +68,26 @@
    }
   ]
  },
+ "color-harmony-and-saturation-budgets": {
+  "question": "Your forest uses vivid greens, purples and oranges, and testers walk past the orange pickups. In grayscale the pickups already stand out clearly from the ground. What should you try first?",
+  "answers": [
+   "Mute the forest's colors and keep vivid orange for pickups only",
+   "Raise the saturation of the pickups and the forest by the same amount",
+   "Lower the saturation of the whole frame with a post-processing effect"
+  ],
+  "why": "Lightness is already doing its job, so the pickups are losing a contest for vivid color. Quieting the forest and reserving orange ends it. Changing everything by the same amount keeps the competition.",
+  "practice": [
+   {
+    "question": "You pick a complementary palette of blue and orange, use half of each at full saturation, and the scene looks harsh. What keeps the scheme but calms it?",
+    "answers": [
+     "Let a muted blue dominate and keep vivid orange to small accents",
+     "Add two more vivid hues so that no single pair can dominate",
+     "Match the lightness of the blue and orange so they blend together"
+    ],
+    "why": "A harmony names which hues to use, not how much of each. One quiet dominant hue with a small vivid accent keeps the contrast and gives the eye somewhere to land."
+   }
+  ]
+ },
  "timing-and-spacing": {
   "question": "A sword swing has 12 frames and looks floaty. An animator proposes 24 frames. The positions are evenly spaced from wind-up to follow-through. What actually fixes the floatiness without making the attack slower?",
   "answers": [
