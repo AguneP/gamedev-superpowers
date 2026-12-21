@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse, resolve } from 'node:path';
 import { stripMarks } from './markdown';
-import { skillIcons } from './skill-icons';
+import { chapterIcons } from './chapter-icons';
 
 export interface Reference {
   kind?: string;
@@ -294,18 +294,6 @@ export function getDemoScripts(slug: string): string {
   return scripts;
 }
 
-const stageOf = (chapter: string) => data.stages.findIndex(({ ids }) => ids.includes(chapter)) + 1;
-const skillsDirectory = resolve('../skills');
-
-export const skills = readdirSync(skillsDirectory)
-  .filter((name) => existsSync(resolve(skillsDirectory, name, 'lessons')))
-  .map((name) => {
-    const slugs = new Set(readdirSync(resolve(skillsDirectory, name, 'lessons')).map((file) => parse(file).name));
-    const skillLessons = lessons.filter(({ slug }) => slugs.has(slug));
-    return { name, lessons: skillLessons, stage: stageOf(skillLessons[0].category_id) };
-  })
-  .sort((a, b) => a.stage - b.stage);
-
 export const lessonSection = (lesson: Lesson, title: string) => lesson.sections.find(([name]) => name === title)?.[1] ?? '';
 
 const deepLessonsDirectory = resolve('../data/lessons');
@@ -402,12 +390,9 @@ export const stageTone = (stage: number) => String(((Math.max(stage, 1) - 1) % 6
 export const STAGE_THEMES = ['night', 'dusk', 'snow', 'cavern', 'lab', 'space'] as const;
 export const stageTheme = (stage: number) => STAGE_THEMES[(Math.max(stage, 1) - 1) % STAGE_THEMES.length];
 
-const skillMeta = JSON.parse(readFileSync(resolve('../data/skills.json'), 'utf8')) as Record<string, { name: string }>;
-
 /** Pixel-art 9x8 icon rows for a chapter, falling back to a default icon if unmapped. */
 export function chapterIconRows(chapterId: string): string[] {
-  const skillName = skillMeta[chapterId]?.name;
-  return (skillName && skillIcons[skillName]) || skillIcons['game-history'];
+  return chapterIcons[chapterId] ?? chapterIcons.history;
 }
 
 /** SVG path data for a chapter's pixel-art icon (viewBox 0 0 9 8). */

@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updated": "2026-12-19",
+  "version": 5,
+  "updated": "2026-12-21",
   "mission": "Build an open learning and research library for the whole craft of making games—ordered from the base up: deeper history of games & play, base game logic, game design & systems, game feel, narrative & diegesis, art & audio, and deep engineering & tech—with practitioner profiles, primary sources, ready-made and custom learning paths, and agent specs kept apart from human lessons.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
@@ -18,6 +18,123 @@
     ]
   },
   "tracks": [
+    {
+      "id": "next-agent-skills",
+      "title": "Next: agent skills that hold up on hard problems",
+      "description": "Today's models pass small tasks without help, so the plugin has to prove itself on whole sprints, hard bugs and results that look and feel shipped. We publish what we measure, including when the plugin does not help.",
+      "items": [
+        {
+          "slug": "agent-sprint-tests",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "Sprint tests: give an agent a whole game sprint, not one task",
+          "summary": "One real project, 8 to 12 tickets in a row, each in a new session: features, bugs, polish, performance and a change of mind. Measures what works, what broke along the way and what the game is like at the end.",
+          "issue": 107
+        },
+        {
+          "slug": "engine-build-tests",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "Build tests in Godot, Unity and Unreal, judged on look, feel and frame cost",
+          "summary": "Vague requests from a designer, a real project, and a recording of the result: does the first delivery look and feel like something you would ship, and does it run fast enough?",
+          "issue": 108
+        },
+        {
+          "slug": "engine-bug-tests",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "Hard bug tests: misleading logs, wrong guesses and causes far from the symptom",
+          "summary": "Bugs where the logs, the stack trace and the user all point somewhere else, inside mid-sized Godot, Unity and Unreal projects. Hiding the error does not count as a fix.",
+          "issue": 109
+        },
+        {
+          "slug": "agents-research-first",
+          "status": "open",
+          "kind": "agent-skill",
+          "title": "Make agents research a subject the skill has no lesson on",
+          "summary": "The skill tells agents to look up how shipped games solved a problem, and in our runs they skip it. Make it happen when quality matters, without slowing down small fixes.",
+          "issue": 110
+        },
+        {
+          "slug": "agents-inspect-visuals",
+          "status": "open",
+          "kind": "agent-skill",
+          "title": "Teach agents to find flaws in their own frames",
+          "summary": "Agents approve their work from thumbnails and miss cut-off sprites, hard light edges and dither patterns. Give them a short check that finds these, and measure how many it catches.",
+          "issue": 111
+        },
+        {
+          "slug": "skill-opens-when-needed",
+          "status": "open",
+          "kind": "agent-skill",
+          "title": "Make the skill open when a request already names a fix or adds a feature",
+          "summary": "The new skill opened by itself on 28 of 34 game requests, against 11 of 34 for our earlier draft. It still misses requests that already name a fix or ask to add a feature.",
+          "issue": 112
+        },
+        {
+          "slug": "blind-voting-page",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "A page where people vote blind on agent results",
+          "summary": "Two results side by side, in random order, with slow motion and close crops. People vote on which is better before they see which one used the plugin.",
+          "issue": 113
+        },
+        {
+          "slug": "shipped-quality-references",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "Reference scenes that really look like a shipped game",
+          "summary": "Small scenes made by effects artists, technical artists and animators, so we have an honest standard to compare agent results with.",
+          "issue": 114
+        },
+        {
+          "slug": "lesson-quality-bars",
+          "status": "open",
+          "kind": "agent-skill",
+          "title": "Add a shipped-quality bar to more lessons",
+          "summary": "A bar says what a shipped version does that a first try leaves out, with the signs to look for and a measured cost. Only 12 of 319 lessons have one.",
+          "issue": 115
+        },
+        {
+          "slug": "explosions-fire-and-smoke",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Explosions, fire and smoke",
+          "chapter": "environment",
+          "level": "core",
+          "summary": "Flash, fireball, shock wave, debris, smoke and embers: the timing of each layer, lit smoke with volume, and a blast that still lets the player see where they are going.",
+          "issue": 116,
+          "sources": [
+            {
+              "title": "Riot Games, Visual Effects (artedu)",
+              "url": "https://www.riotgames.com/en/artedu/visual-effects"
+            }
+          ]
+        },
+        {
+          "slug": "evals-on-more-models",
+          "status": "open",
+          "kind": "agent-test",
+          "title": "Run the agent tests on more models and tools",
+          "summary": "Our results come from one model in one tool. Run the same tests on others and publish what happens, including no gain or a loss.",
+          "issue": 117
+        },
+        {
+          "slug": "two-skill-plugin",
+          "status": "done",
+          "kind": "agent-skill",
+          "title": "One method, two skills",
+          "summary": "The plugin's 37 topic skills became two: `gamedev`, a way of working with a search over every lesson, and `game-verify`, checks for Godot, Unity, Unreal and browser games."
+        },
+        {
+          "slug": "real-session-tests",
+          "status": "done",
+          "kind": "agent-test",
+          "title": "Tests in real installed sessions",
+          "summary": "`tools/run_real.py` installs the plugin in a clean session and measures whether the skill opens by itself, what it reads, and what the finished project does."
+        }
+      ]
+    },
     {
       "id": "next-history-play",
       "title": "Next: deeper history of games & play",

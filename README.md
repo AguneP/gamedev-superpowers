@@ -9,7 +9,7 @@ AI is making implementation cheap, fast. Without real repertory — knowing what
 ## What you can use today
 
 - **Build repertory & research.** The [website](https://gamedevsuperpowers.com/) covers 319 game development techniques across 30 chapters, with live demos, [11 projects to build from scratch](https://gamedevsuperpowers.com/build/), a symptom finder, 81 case studies from shipped games, [GameDev Daily](https://gamedevsuperpowers.com/daily/), and a cross-linked research hub of [sources](https://gamedevsuperpowers.com/sources/), [books](https://gamedevsuperpowers.com/books/) and [practitioner profiles](https://gamedevsuperpowers.com/people/).
-- **Steer coding agents.** The plugin ships 30 skills, a translator that maps vague symptoms ("the jump feels unfair", "bullets pass through walls") to concrete causes, engine notes, build guides, and verification skills (`game-verify` plus Godot, Unity, Unreal and Web).
+- **Steer coding agents.** The plugin ships two skills. `gamedev` gives the agent a way of working on a game request (state the outcome in numbers, list every cause, find what already exists, build, then measure) and a search over every lesson, with a translator from vague symptoms ("the jump feels unfair", "bullets pass through walls") to causes, engine notes and build guides. `game-verify` has measurement recipes and headless commands for Godot, Unity, Unreal and the browser.
 
 ## Where we're going
 
@@ -43,9 +43,21 @@ npx skills add gamedev-superpowers/gamedev-superpowers
 
 Then ask for what you need: "the jump feels unfair", "bullets pass through walls", "reduce draw calls in this scene".
 
-## How the agent finds a lesson
+## The session hook
 
-A clear request opens the skill for its area. A vague one, or one that pairs a problem with a guessed fix, opens `gamedev-translator` first:
+Agents skip a skill when a request looks simple, and "make the jump less floaty" looks simple. So the plugin includes one hook, [`hooks/game-project.sh`](hooks/game-project.sh), that runs when a session starts. It looks for the files of a game project (`project.godot`, a Unity `ProjectSettings` folder, a `.uproject`, a game library in `package.json`, `Cargo.toml` or `requirements.txt`, a canvas draw loop) and, when it finds one, adds a short note to the session saying the skills exist and when to use them. In any other folder it prints nothing. It reads file names and a few manifest files, writes nothing and uses no network. It is a POSIX shell script, so on Windows it needs Git Bash, which Claude Code uses when it is installed.
+
+Codex asks you to review a plugin's hooks before they run, and `npx skills add` installs the skills without the hook. If you would rather not run a hook, or your agent has none, put the same note in the project's `AGENTS.md` or `CLAUDE.md`:
+
+```
+This is a game project. For a request that changes how the game plays, feels, looks, sounds,
+performs or syncs, read the code it touches, then use the gamedev skill before choosing a fix
+and game-verify to prove the result. Plain edits do not need either.
+```
+
+## How the agent works on a request
+
+The `gamedev` skill does not start from a lesson. It asks the agent to read the code, write down what done looks like as numbers, list every cause of the complaint and what must not change, and look for what already exists before writing anything. The lessons are then a cross-check. `python scripts/find.py "<symptom>"` searches all of them, and the translator lists every cause to check for a complaint:
 
 | You say | The agent checks | Lessons |
 | --- | --- | --- |
@@ -55,16 +67,19 @@ A clear request opens the skill for its area. A vague one, or one that pairs a p
 | "it lags when the boss spawns" | One freeze, or slow all the time? | Shader compilation hitches, async loading |
 | "it's slow, convert it to ECS" | Does the project need ECS, or is one loop expensive? | ECS, profiling |
 
-When a symptom can come from several areas, the translator has a page for it. "Jitter", for example, can start in the camera, the physics step, the network or the VR headset. The page lists each one with its lesson and says what to check first.
+When a symptom can come from several areas, the skill has a page for it. "Jitter", for example, can start in the camera, the physics step, the network or the VR headset. The page lists each one with its lesson and says what to check first.
 
-The translator is a map, not a process. It works in any language and leaves plain code edits alone.
+A lesson page gives the levers behind a result and, where a production source was read for it, a shipping bar: what a shipped version does that a first working version leaves out, and the signs of the first-try version. For anything the lessons do not cover, `research.md` in the skill is the method for finding prior art with web tools, with only a shell or offline.
+
+The lessons are a map, not a process. The skill works in any language and leaves plain code edits alone.
 
 ## Repository
 
 | Path | Contents |
 | --- | --- |
-| `data/` | Lesson content, references, case studies, questions and skill descriptions |
-| `skills/` | Generated agent skills |
+| `data/` | Lesson content, references, case studies, questions and the hand-written skill pages (`data/gamedev/`, `data/verify/`) |
+| `skills/` | Generated agent skills: `gamedev` and `game-verify` |
+| `hooks/` | The session hook that tells the agent when it is in a game project |
 | `web/src/` | Astro pages, layouts and browser scripts |
 | `web/public/handbook/` | Demo scripts, shared styles and generated handbook data |
 | `evals/` | Test requests that compare an agent with and without the plugin |

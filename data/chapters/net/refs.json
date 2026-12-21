@@ -82,7 +82,10 @@
    "venue": "Gaffer On Games",
    "url": "https://gafferongames.com/post/snapshot_interpolation/",
    "why": "Buffering snapshots and rendering in the past: how much delay you need for a given send rate and packet loss.",
-   "first": true
+   "first": true,
+   "facts": [
+    "Rule of thumb from the article: hold enough delay to lose two packets in a row. Three times the send interval worked best at 2 to 5% loss, plus one or two 60 fps frames for jitter: 350 ms at 10 packets per second, 150 ms at 30 and 85 ms at 60."
+   ]
   },
   {
    "kind": "article",
@@ -144,6 +147,10 @@
    "venue": "Fast-Paced Multiplayer (series)",
    "url": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
    "why": "The clearest walk-through with a live demo: predict locally, number your inputs, and replay unacknowledged ones when the server state arrives.",
+   "facts": [
+    "Tag every client input with a monotonic sequence number and keep a ring buffer of unacknowledged inputs.",
+    "On authoritative snapshot ack N: reset local state to server state at N, discard inputs <= N, and replay buffered inputs > N using the exact same deterministic movement step."
+   ],
    "first": true
   },
   {
@@ -230,7 +237,11 @@
    "year": 2018,
    "venue": "GDC 2018",
    "url": "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback",
-   "why": "Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame."
+   "why": "Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.",
+   "facts": [
+    "Decouple simulation state from rendering/audio so resimulating N rollback frames skips draw/audio submission until the final confirmed frame.",
+    "Keep a fixed-size ring buffer of full serializable simulation snapshots (at least max_rollback_frames + 1) and deterministic integer/fixed-point or identical-order stepping with per-frame state checksums."
+   ]
   }
  ],
  "tick-rate-bandwidth": [
@@ -521,6 +532,10 @@
    "year": "GitHub",
    "why": "The rollback library many fighting games adopted, with its API for save, load and advance.",
    "url": "https://github.com/pond3r/ggpo",
+   "facts": [
+    "Core rollback contract: deterministic save_game_state(frame), load_game_state(frame), and advance_frame(inputs) with identical step order and checksums per frame.",
+    "On mispredicted remote input at frame T < current_frame: load snapshot at T, overwrite remote input at T, and resimulate T..current_frame without emitting audio/render side effects until caught up."
+   ],
    "first": true
   },
   {

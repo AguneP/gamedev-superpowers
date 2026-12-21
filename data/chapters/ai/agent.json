@@ -231,7 +231,16 @@
    "swarm pathfinding",
    "tower defense pathfinding",
    "vector field"
-  ]
+  ],
+  "bar": {
+   "shipped": "Supreme Commander 2 splits the map into sectors of 10 by 10 grid squares joined by portals, runs A* over the portal graph and builds fields only for the sectors on the route: an 8-bit cost field (clear sectors share one), an integration field and an 8-bit flow field. A line-of-sight pass flags squares that can see the goal, where agents steer straight at it. Requests toward the same goal merge their portal routes so they share fields, and finished fields go into a cache.",
+   "tells": [
+    "Agents approach the goal along diamond-shaped paths instead of straight lines, because there is no line-of-sight pass",
+    "One field covering the whole map is rebuilt for every order",
+    "Each unit in a group order builds its own fields instead of sharing them"
+   ],
+   "source": "Crowd Pathfinding and Steering Using Flow Field Tiles"
+  }
  },
  "ai-director": {
   "prompt": "Implement a director: per player intensity in [0,1]; += damageTaken * k1, += 0.1 per nearby kill, += 0.5 on incapacitation; decays at rate r only when no damage for 2 s. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (no new spawns until intensity < 0.3 and active enemies == 0), Relax (30-45 s, scaled by skill). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.",

@@ -17,7 +17,7 @@ Engine switches for the second one:
 | Unreal | `-deterministic` (shortcut for `-UseFixedTimeStep -FixedSeed`), `-fps=60` sets the fixed tick rate |
 | Web | Call your own `step(dt)` from the test. Do not wait on `requestAnimationFrame` |
 
-Details are in the per-engine verification skills: [game-verify-godot](../game-verify-godot/SKILL.md), [game-verify-unity](../game-verify-unity/SKILL.md), [game-verify-unreal](../game-verify-unreal/SKILL.md), [game-verify-web](../game-verify-web/SKILL.md).
+Details are in the engine pages: [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [web](engines/web.md).
 
 ## Record input, replay input
 

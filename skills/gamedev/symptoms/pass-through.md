@@ -1,0 +1,54 @@
+# Things pass through walls or leak
+
+Open this page when the symptom could come from several areas and the checks in translator.md did not settle it.
+
+**Check first:** What gets through: an object, light, sound, the view or a neighboring texture? Each belongs to a different system, so fixing colliders only helps with the first.
+
+Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
+
+## Engines that changed games
+
+- Ceiling leaks through a doorway: [Inside the DOOM renderer](../lessons/doom-renderer.md)
+
+## 2D game art
+
+- frames bleed into each other: [Sprite sheet animation](../lessons/sprite-sheet-animation.md)
+
+## 3D modeling
+
+- lightmap artifacts or bleeding: [UV mapping](../lessons/uv-mapping.md)
+- mip bleeding between strips: [Trim sheets](../lessons/trim-sheets.md)
+
+## Audio
+
+- sounds behind walls sound like they are in the room: [Audio attenuation](../lessons/audio-attenuation.md)
+- you hear enemies clearly through solid walls; a sound behind a pillar is as loud as one in plain view; sounds in another room seem to come through the wall instead of the doorway: [Sound occlusion and obstruction](../lessons/sound-occlusion.md)
+
+## Collisions & queries
+
+- raycasts miss thin or fast targets: [Raycasting](../lessons/raycasting.md)
+- bullets or fast objects pass through walls; thin colliders are ignored at high speed: [Tunneling](../lessons/tunneling.md)
+
+## AI & navigation
+
+- enemies see me through walls: [Sense, think, act](../lessons/sense-think-act.md)
+- enemies see me through walls; guards hear me through walls: [Perception and stealth](../lessons/perception-and-stealth.md)
+
+## 3D graphics
+
+- the camera sees through walls at certain angles (leaks): [BSP trees](../lessons/bsp-trees.md)
+
+## Textures & materials
+
+- edges bleed neighboring sprites: [Texture atlas](../lessons/texture-atlas.md)
+- neighboring glyphs leak into each other as faint lines: [Signed distance fields](../lessons/signed-distance-fields.md)
+
+## Lighting & ray tracing
+
+- light leaks through walls into a dark room: [Global illumination](../lessons/global-illumination.md)
+- dark lines or light leaks along mesh seams and corners: [Lightmaps (baked lighting)](../lessons/lightmaps.md)
+- indirect light leaks through a wall: [Dynamic bounce light with DDGI and Lumen](../lessons/dynamic-gi.md)
+
+## VR
+
+- hands go through walls and tables; held weapons pass through shields and enemies: [Physics hands](../lessons/physics-hands.md)

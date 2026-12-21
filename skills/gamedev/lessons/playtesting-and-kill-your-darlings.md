@@ -1,0 +1,54 @@
+# Playtesting & killing your darlings
+
+Also called: playtest, kill your darlings, think aloud, usability testing, user testing, designer blindness, friction heatmap, telemetry, silent observation, cut features, player observation, playtest notes.
+
+Watch players silently, fix the problem not their solution. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/playtesting-and-kill-your-darlings/
+
+## Symptoms
+
+- Designer has to explain controls during tests
+- Testers get stuck in a room that seemed obvious
+- Beloved side feature slows down the whole game
+
+## Use it when
+
+Continuously from the first graybox through beta — especially whenever a team argues in circles about whether a puzzle, UI flow or difficulty spike is "obvious".
+
+## Not when
+
+Don't playtest with teammates or anyone who has seen the build, and don't playtest a build that crashes or has no core loop yet; smoke-test it first. With only 1-2 testers use the session to find confusion, not to judge difficulty numbers. Telemetry heatmaps from fewer than about 5 sessions are noise, and a tester's suggested fix is not a diagnosis.
+
+## Targets and checks
+
+Run 5 fresh players and record time to first success and every confusion event (a hesitation over 5 seconds, or the same wrong input 3 or more times) with a timestamp. Flag any spot where 3 or more of the 5 hit the same problem. With telemetry, log deaths per checkpoint and flag any above 3x the median. After the fix, run 5 new players and compare the same numbers; cut a feature that still fails after two targeted revisions.
+
+## Reference design
+
+One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
+
+Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.
+
+- **Unity:** Log timestamped player positions and deaths to a CSV or JSON file during playtests so you can draw friction heatmaps in the Scene view.
+- **Unreal:** Use Gameplay Debugger, Visual Logger or lightweight telemetry actors to record where playtesters stall and die.
+- **Godot:** Write a tiny autoload that appends player position every 0.5 s during test sessions and plots stuck clusters on an overlay.
+
+## Traps
+
+Hovering over testers and saying "oh, you're supposed to press Q there" — which destroys the only fresh-eyes data you will ever get from that person. Implementing a tester's literal redesign instead of diagnosing the underlying confusion. Keeping a beloved side mechanic out of pride after repeated tests show players ignore or resent it.
+
+## In VR
+
+Record the mirrored desktop feed plus microphone audio so you capture exactly where testers look and hesitate without tapping them on the shoulder.
+
+## Sources
+
+This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
+
+- [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 9, Playtesting). The definitive guide to recruiting testers, observing silently and turning raw notes into fixes.
+- [The Design of Everyday Things, Revised ed.](https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things) (Don Norman, 2013, Chapters 1 & 2, Affordances, Signifiers & Conceptual Models). Explains why players misread rooms and buttons when the designer's mental model isn't visible in the world.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 27, Playtesting (The Lens of Playtesting)). Why you never defend your game during a test and how to diagnose the root cause behind player feedback.
+- [The Curse of Knowledge in Economic Settings: An Experimental Analysis](https://doi.org/10.1086/261651) (Colin Camerer, George Loewenstein, Martin Weber, 1989, Main findings). Empirical demonstration of why creators cannot accurately simulate a first-time player's confusion.
+
+Shipped games:
+
+- **The Legend of Zelda: Breath of the Wild**: Nintendo tested core systemic ideas in a 2D NES-style prototype first, then built a compact Chemistry Engine where fire, water, metal and wind obey uniform rules across the entire world. [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend)

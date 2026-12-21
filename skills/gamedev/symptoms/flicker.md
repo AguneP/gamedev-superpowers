@@ -1,0 +1,90 @@
+# Flicker, shimmer and noise
+
+Open this page when the symptom could come from several areas and the checks in translator.md did not settle it.
+
+**Check first:** Stop the camera. If it goes away, the cause is sampling: edges, textures or shadows. If it stays, look for overlapping surfaces or noisy lighting.
+
+Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
+
+## Origins
+
+- Sprites flicker when many share a row: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+- Road shimmers at the horizon: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
+
+## Engines that changed games
+
+- Vertices crawl during a slow pan: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+
+## Visual foundations
+
+- level looks noisy: [Color and value hierarchy](../lessons/color-value-hierarchy.md)
+
+## 2D game art
+
+- Pixel art shimmers: [Integer pixel scaling](../lessons/pixel-scaling.md)
+- pixel art shimmers while camera moves: [Sub-pixel animation](../lessons/subpixel-animation.md)
+
+## Retro hardware tricks
+
+- dither pattern swims or shimmers when the camera moves: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)
+
+## Game loop & time
+
+- A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS: [From click to photon](../lessons/input-latency.md)
+
+## AI & navigation
+
+- the ai flickers between two actions: [Sense, think, act](../lessons/sense-think-act.md)
+
+## 3D graphics
+
+- stripes or moiré on lit surfaces (shadow acne); shadow edges shimmer when the camera turns: [Shadow maps](../lessons/shadow-maps.md)
+- jagged, crawling edges when the camera moves; thin wires and fences flicker; foliage shimmers: [Anti-aliasing](../lessons/anti-aliasing.md)
+- two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera: [Z-fighting](../lessons/z-fighting.md)
+
+## Textures & materials
+
+- distant textures sparkle or shimmer; moire patterns on fences or tiles: [Mipmaps](../lessons/mipmaps.md)
+- shimmering text edges on world-space UI as it moves: [Signed distance fields](../lessons/signed-distance-fields.md)
+- terrain pages flash old data: [Virtual texturing](../lessons/virtual-texturing.md)
+
+## Materials & surfaces
+
+- my decal flickers or z-fights with the wall: [Decals](../lessons/decals.md)
+- specular highlights sparkle or crawl on glossy normal-mapped surfaces: [Microfacet BRDF: GGX, Fresnel and energy](../lessons/microfacet-brdf.md)
+
+## Lighting & ray tracing
+
+- bright sparkles in rough reflections when the sky has a sun: [Image-based lighting](../lessons/image-based-lighting.md)
+- bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../lessons/clustered-shading.md)
+- ray-traced shadows look noisy or speckled; acne or dark speckles on surfaces with RT shadows: [Real-time ray tracing](../lessons/ray-tracing.md)
+- image is grainy and only clears up when the camera stops; bright single-pixel fireflies sparkle; scenes with many lights are much noisier than scenes with one: [Path tracing](../lessons/path-tracing.md)
+- noisy halos appear around objects as they move (disocclusion); blotchy, crawling patterns on flat walls: [Ray tracing denoisers](../lessons/denoising.md)
+
+## Shaders & post-processing
+
+- bright pixels flicker or sparkle with bloom on: [HDR rendering and bloom](../lessons/hdr-bloom.md)
+- turning up sharpness makes noise and shimmer worse: [Sharpening after TAA](../lessons/contrast-adaptive-sharpening.md)
+- toon shadow edges are jagged or noisy on a character's face; toon bands shimmer when the light moves: [Toon and cel shading](../lessons/toon-shading.md)
+- focus pumps or flickers when the camera moves: [Depth of field and bokeh](../lessons/depth-of-field.md)
+- raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../lessons/raymarching-sdf.md)
+
+## Environment rendering
+
+- volumetric fog shows visible slices or flickers: [Volumetric fog and light shafts](../lessons/volumetric-fog.md)
+- clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../lessons/volumetric-clouds.md)
+
+## Performance
+
+- LODs flicker at a threshold distance: [Level of detail](../lessons/level-of-detail.md)
+- a flash or black frame when walking through a portal; distant geometry seen through a portal flickers: [Portal rendering](../lessons/portal-rendering.md)
+- thin lines and wires flicker or crawl with temporal AA on: [Temporal reprojection and motion vectors](../lessons/temporal-reprojection.md)
+
+## GPU programming
+
+- GPU particle count flickers or stalls the frame: [GPU particles](../lessons/gpu-particles.md)
+- compute queue work flickers or corrupts on one vendor: [Async compute](../lessons/async-compute.md)
+
+## VR
+
+- blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../lessons/foveated-rendering.md)
