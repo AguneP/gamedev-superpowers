@@ -68,7 +68,7 @@
           "status": "open",
           "kind": "agent-skill",
           "title": "Make the skill open when a request already names a fix or adds a feature",
-          "summary": "The new skill opened on 28 of 34 game requests, against 11 of 34 before. It still misses requests that already name a fix or ask to add a feature.",
+          "summary": "The new skill opened by itself on 28 of 34 game requests, against 11 of 34 for our earlier draft. It still misses requests that already name a fix or ask to add a feature.",
           "issue": 112
         },
         {
