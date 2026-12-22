@@ -8,6 +8,6 @@ interface Props {
 const { photo } = Astro.props;
 ---
 
-Photo: <a href={photo.page}>{photo.author}</a>{' · '}
+{photo.caption && `${photo.caption} `}Photo: <a href={photo.page}>{photo.author}</a>{' · '}
 {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
 {' · '}cut out and resized

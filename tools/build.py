@@ -194,18 +194,26 @@ def photo_credit(key, where):
     photo = photos.get(key, {})
     assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
     assert (ROOT / f"web/src/assets/consoles/{key}.webp").exists(), f"{where}: run tools/consoles.py"
-    return {k: photo[k] for k in ("author", "license", "licenseUrl", "page") if k in photo}
+    return {k: photo[k] for k in ("caption", "author", "license", "licenseUrl", "page") if k in photo}
 
 
 model_photos = set()
 case_titles = {k["title"] for k in cases}
 console_sources = []
-hosts = {c["slug"] for c in consoles if c.get("kind") != "addon"}
+# Boards and computers share the pages with consoles and belong to no generation
+CONSOLE_KINDS = ("home", "handheld", "hybrid")
+hosts = {c["slug"] for c in consoles if c.get("kind") in CONSOLE_KINDS}
 for c in consoles:
     where = f"data/consoles.json: {c['slug']}"
     for field in ("name", "maker", "tagline", "text", "released", "specs", "lessons", "refs"):
         assert c.get(field), f"{where} missing {field}"
-    assert c["kind"] in ("home", "handheld", "hybrid", "addon"), f"{where}: unknown kind {c['kind']}"
+    assert c["kind"] in (*CONSOLE_KINDS, "addon", "arcade", "computer"), f"{where}: unknown kind {c['kind']}"
+    if c["kind"] in ("arcade", "computer"):
+        assert "generation" not in c, f"{where}: only a console or an add-on has a generation"
+    else:
+        assert c.get("generation"), f"{where} missing generation"
+    if c["kind"] == "arcade":
+        assert "price" not in c, f"{where}: an arcade board has no launch price"
     if c["kind"] == "addon":
         assert c.get("plugsInto") in hosts, f"{where}: plugsInto has to name the console the add-on plugs into"
     else:
@@ -542,5 +550,5 @@ bad += [(k["game"], k["title"]) for k in cases if k["check"] in ("broken", "unch
 bad += [(name, r["title"]) for name, r in console_sources if r["check"] in ("broken", "unchecked")]
 print(
     f"{len(concepts)} concepts, {n} references ({len(canonical_sources)} unique sources), "
-    f"{len(library)} books, {len(canonical_people)} people, {len(consoles)} consoles. Unverified: {bad or 'none'}"
+    f"{len(library)} books, {len(canonical_people)} people, {len(consoles)} machines. Unverified: {bad or 'none'}"
 )

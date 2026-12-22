@@ -6192,5 +6192,1262 @@
     "by": "International Business Times"
    }
   ]
+ },
+ {
+  "slug": "space-invaders-board",
+  "name": "Space Invaders board",
+  "maker": "Taito",
+  "kind": "arcade",
+  "tagline": "One bit for each pixel, and the processor draws them all.",
+  "text": "The board has no tiles and no sprites. The picture is a bitmap of 256 × 224 one-bit pixels that the 8080 writes itself, on a monitor turned on its side, with a small shift register chip to help it move shapes by a few bits. The program moves one alien at a time, so ==the fewer aliens are left, the faster they go==. Sound is a fixed set of circuits the program switches on. The color came from film over a black and white picture.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1978"
+   }
+  ],
+  "specs": {
+   "cpu": "Intel 8080 at about 2 MHz",
+   "graphics": "A 1-bit bitmap drawn by the processor, with no sprites",
+   "memory": "8 KB of program ROM and 8 KB of RAM",
+   "video": "7 KB of that RAM is the picture",
+   "display": "256 × 224 on a raster monitor turned on its side",
+   "sound": "Fixed effect circuits switched by the program"
+  },
+  "ramBytes": 8192,
+  "lessons": [
+   "arcade-hardware",
+   "arcade-grammar-and-constraints",
+   "hardware-limits-as-creative-catalysts"
+  ],
+  "refs": [
+   {
+    "title": "Space Invaders hardware",
+    "url": "https://computerarcheology.com/Arcade/SpaceInvaders/Hardware.html",
+    "by": "Computer Archeology"
+   },
+   {
+    "title": "Space Invaders code, commented",
+    "url": "https://computerarcheology.com/Arcade/SpaceInvaders/Code.html",
+    "by": "Computer Archeology"
+   },
+   {
+    "title": "8080 black and white arcade driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Its board clocks, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.h",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The color overlay, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/layout/invaders.lay",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Tomohiro Nishikado, 2000 developer interview",
+    "url": "https://shmuplations.com/nishikado/",
+    "by": "shmuplations"
+   },
+   {
+    "title": "The universal platform, part 1",
+    "url": "https://aarongiles.com/old/?p=211",
+    "by": "Aaron Giles"
+   }
+  ],
+  "games": [
+   {
+    "game": "Space Invaders",
+    "year": 1978,
+    "text": "Tomohiro Nishikado spent about six months building a way to develop for the board, then three or four months writing what he calls the first game made in Japan with a microprocessor. The processor is what let him speed the invaders up and shoot them one by one.",
+    "source": {
+     "title": "Tomohiro Nishikado, 2000 developer interview",
+     "url": "https://shmuplations.com/nishikado/",
+     "by": "shmuplations"
+    },
+    "lesson": "arcade-hardware"
+   },
+   {
+    "game": "Balloon Bomber",
+    "year": 1980,
+    "text": "When Galaxian arrived in full color, Taito still had a stock of these black and white boards, and Nishikado was asked to make another game for them.",
+    "source": {
+     "title": "Tomohiro Nishikado, 2000 developer interview",
+     "url": "https://shmuplations.com/nishikado/",
+     "by": "shmuplations"
+    },
+    "lesson": "hardware-limits-as-creative-catalysts"
+   }
+  ]
+ },
+ {
+  "slug": "galaxian-board",
+  "name": "Namco Galaxian board",
+  "maker": "Namco",
+  "kind": "arcade",
+  "tagline": "Tiles, sprites and column scrolling, so color could move.",
+  "text": "Instead of painting pixels, this board builds the picture from parts. The background is a grid of 8 × 8 tiles whose columns scroll on their own, ==sprites== move when the program writes a new position, and a separate circuit draws the stars. The processor is free for the game, and swooping aliens in color become cheap. The limits move to the scanline: there is time to draw only seven and a half of the eight sprites, and one shell and one missile.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1979"
+   }
+  ],
+  "specs": {
+   "cpu": "Zilog Z80 at 3.072 MHz",
+   "graphics": "8 × 8 tiles with a scroll for each column, 8 sprites and a star generator",
+   "memory": "1 KB of work RAM",
+   "video": "1 KB of tile RAM and 256 bytes for objects",
+   "display": "256 × 224 on a monitor turned on its side",
+   "sound": "Discrete circuits with a programmable counter and 555 timers"
+  },
+  "ramBytes": 1024,
+  "lessons": [
+   "tiles-and-sprites",
+   "line-and-column-scroll",
+   "arcade-hardware"
+  ],
+  "refs": [
+   {
+    "title": "Galaxian hardware driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Galaxian video, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian_v.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The universal platform, part 1",
+    "url": "https://aarongiles.com/old/?p=211",
+    "by": "Aaron Giles"
+   },
+   {
+    "title": "Frogger hardware",
+    "url": "https://computerarcheology.com/Arcade/Frogger/Hardware.html",
+    "by": "Computer Archeology"
+   },
+   {
+    "title": "Insert coin to start: arcade video games in the 1970s",
+    "url": "https://artsandculture.google.com/story/RgURNd2cWGbNPQ",
+    "by": "The Strong National Museum of Play"
+   }
+  ],
+  "games": [
+   {
+    "game": "Galaxian",
+    "year": 1979,
+    "text": "Aliens in color leave their formation to dive at the player, the step past Space Invaders that sprites made cheap.",
+    "source": {
+     "title": "The universal platform, part 1",
+     "url": "https://aarongiles.com/old/?p=211",
+     "by": "Aaron Giles"
+    },
+    "lesson": "tiles-and-sprites"
+   },
+   {
+    "game": "Frogger",
+    "year": 1981,
+    "text": "Konami's game on a board of this family moves the river and road lanes by writing each column's scroll value, without redrawing them.",
+    "source": {
+     "title": "Frogger hardware",
+     "url": "https://computerarcheology.com/Arcade/Frogger/Hardware.html",
+     "by": "Computer Archeology"
+    },
+    "lesson": "line-and-column-scroll"
+   }
+  ]
+ },
+ {
+  "slug": "cps-1",
+  "name": "Capcom CP System",
+  "maker": "Capcom",
+  "kind": "arcade",
+  "tagline": "Big fighters, built from tiles the artists had to ration.",
+  "text": "CP System draws large sprites out of 16 × 16 tiles in any shape, over tile layers that can be put in any order. It flips sprites but cannot scale or rotate them, so every pose is its own drawing, and ==graphics ROM is the budget==: artists reuse tiles between poses and between fighters. One layer can scroll line by line, which gives a floor its depth. These figures are for the first system.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1988"
+   }
+  ],
+  "specs": {
+   "cpu": "Motorola 68000 at 10 MHz",
+   "graphics": "Three tile layers, a sprite layer and two star layers, 16 colors per tile",
+   "memory": "64 KB of work RAM",
+   "video": "192 KB of graphics RAM and 3,072 colors in the palette",
+   "display": "384 × 224, with pixels that are not square",
+   "sound": "Z80 with a Yamaha 2151 for music and an OKI MSM6295 for samples"
+  },
+  "ramBytes": 65536,
+  "models": [
+   {
+    "name": "CP System II",
+    "year": 1993,
+    "note": "A 68000 at 16 MHz and QSound stereo over the same graphics chips. Games are encrypted with a key held by a battery, and a board whose battery dies stops working."
+   }
+  ],
+  "lessons": [
+   "tile-reuse",
+   "sprite-sheet-animation",
+   "line-and-column-scroll",
+   "parallax-layers"
+  ],
+  "refs": [
+   {
+    "title": "Capcom CPS-1 graphics system study",
+    "url": "https://fabiensanglard.net/cps1_gfx/index.html",
+    "by": "Fabien Sanglard"
+   },
+   {
+    "title": "Street Fighter II, paper trails",
+    "url": "https://fabiensanglard.net/sf2_sheets/",
+    "by": "Fabien Sanglard"
+   },
+   {
+    "title": "Street Fighter II, sound system internals",
+    "url": "https://fabiensanglard.net/sf2_sound_system/",
+    "by": "Fabien Sanglard"
+   },
+   {
+    "title": "CP System driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps1.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "CP System II driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps2.cpp",
+    "by": "MAMEdev"
+   }
+  ],
+  "games": [
+   {
+    "game": "Strider",
+    "year": 1989,
+    "text": "Sometimes the sprite tiles that would have drawn several small enemies are spent on a single enormous one.",
+    "source": {
+     "title": "Capcom CPS-1 graphics system study",
+     "url": "https://fabiensanglard.net/cps1_gfx/index.html",
+     "by": "Fabien Sanglard"
+    },
+    "lesson": "sprite-sheet-animation"
+   },
+   {
+    "game": "Street Fighter II",
+    "year": 1991,
+    "text": "The graphics were planned on 144 paper sheets, with tiles cut out by scissors to fit the ROM. Ken reuses Ryu's tiles, with a patch of his own on top.",
+    "source": {
+     "title": "Street Fighter II, paper trails",
+     "url": "https://fabiensanglard.net/sf2_sheets/",
+     "by": "Fabien Sanglard"
+    },
+    "lesson": "tile-reuse"
+   },
+   {
+    "game": "Darkstalkers",
+    "year": 1994,
+    "text": "On the CP System II successor, the planners still had to cut some of Talbain's animations to fit the storage.",
+    "source": {
+     "title": "Darkstalkers developer interview, from Gamest",
+     "url": "https://itsfantastic.moe/darkstalkers-developer-interview/",
+     "by": "It's Fantastic!"
+    },
+    "lesson": "sprite-sheet-animation"
+   }
+  ]
+ },
+ {
+  "slug": "sega-super-scaler",
+  "name": "Sega Super Scaler boards",
+  "maker": "Sega",
+  "kind": "arcade",
+  "tagline": "Depth made from flat pictures, scaled as they come closer.",
+  "text": "These boards have no polygons. They ==scale sprites== up as objects approach, over tile layers and a road drawn by its own hardware, and use two 68000s. Every new angle of an object is another picture in memory, so designers chose shapes that look right from anywhere. Each scanline also holds a fixed number of sprites, and a crowded row starts losing them. The figures are for the Hang-On and Space Harrier boards.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1985"
+   }
+  ],
+  "specs": {
+   "cpu": "Two Motorola 68000s",
+   "graphics": "Scaled sprites, tile layers and road hardware",
+   "display": "320 × 224",
+   "sound": "Z80 with Yamaha FM and a Sega sample chip"
+  },
+  "models": [
+   {
+    "name": "Out Run board",
+    "year": 1986,
+    "note": "Two 68000s at 10 MHz, for a driving game with a road that forks.",
+    "photo": "sega-outrun-board"
+   },
+   {
+    "name": "X Board",
+    "year": 1987,
+    "note": "The board of After Burner."
+   },
+   {
+    "name": "Y Board",
+    "year": 1988,
+    "note": "The board of Power Drift and Galaxy Force 2."
+   }
+  ],
+  "lessons": [
+   "billboarding",
+   "camera-projection",
+   "hardware-limits-as-creative-catalysts"
+  ],
+  "refs": [
+   {
+    "title": "Hang-On and Space Harrier driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segahang.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Out Run driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaorun.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "X Board driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaxbd.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Y Board driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaybd.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Space Harrier developer interviews",
+    "url": "https://shmuplations.com/spaceharrier/",
+    "by": "shmuplations"
+   },
+   {
+    "title": "Yu Suzuki interview on Sega's arcade history",
+    "url": "https://itsfantastic.moe/?p=576",
+    "by": "It's Fantastic!"
+   }
+  ],
+  "games": [
+   {
+    "game": "Hang-On",
+    "year": 1985,
+    "text": "Suzuki's team started before the board existed and simulated it on a PC to settle its specifications. Where trees would have vanished past the sprite limit, they used an optical trick.",
+    "source": {
+     "title": "Yu Suzuki interview on Sega's arcade history",
+     "url": "https://itsfantastic.moe/?p=576",
+     "by": "It's Fantastic!"
+    },
+    "lesson": "billboarding"
+   },
+   {
+    "game": "Space Harrier",
+    "year": 1985,
+    "text": "A fighter jet would have needed dozens of frames, so the hero became a flying man with a handful. The pillars look the same from every side, and hits are judged by distance instead of full collision tests.",
+    "source": {
+     "title": "Space Harrier developer interviews",
+     "url": "https://shmuplations.com/spaceharrier/",
+     "by": "shmuplations"
+    },
+    "lesson": "billboarding"
+   }
+  ]
+ },
+ {
+  "slug": "sega-model-1",
+  "name": "Sega Model 1",
+  "maker": "Sega",
+  "kind": "arcade",
+  "tagline": "Flat-shaded polygons, few enough that each one had to count.",
+  "text": "Model 1 draws 3D from flat-colored polygons with no textures, with a Fujitsu coprocessor doing the geometry. With so few polygons, shape and color carry the whole picture, down to ==tires with six sides==. What the polygons gave in return was a camera that could change its angle, and Virtua Racing let the player choose between four views.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1992"
+   }
+  ],
+  "specs": {
+   "cpu": "NEC V60 at 16 MHz",
+   "graphics": "Untextured polygons, with a Fujitsu TGP for the geometry",
+   "memory": "256 KB of RAM and 64 KB kept by a battery",
+   "display": "496 × 384",
+   "sound": "68000 with a Yamaha YM3438 and two Sega MultiPCM chips"
+  },
+  "ramBytes": 262144,
+  "lessons": [
+   "flat-smooth-shading",
+   "rasterization",
+   "camera-system"
+  ],
+  "refs": [
+   {
+    "title": "Model 1 driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model1.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The history of Virtua Racing",
+    "url": "https://www.nintendolife.com/news/2019/05/feature_the_history_of_virtua_racing_one_of_the_most_influential_coin-ops_of_all_time",
+    "by": "Nintendo Life, from Ken Horowitz's book"
+   },
+   {
+    "title": "Sega Model 1",
+    "url": "https://segaretro.org/Model_1",
+    "by": "Sega Retro"
+   }
+  ],
+  "games": [
+   {
+    "game": "Virtua Racing",
+    "year": 1992,
+    "text": "The game was written while the board was still being designed, against a simulation on a PC. Its tires have six sides because the polygon budget allowed no more.",
+    "source": {
+     "title": "The history of Virtua Racing",
+     "url": "https://www.nintendolife.com/news/2019/05/feature_the_history_of_virtua_racing_one_of_the_most_influential_coin-ops_of_all_time",
+     "by": "Nintendo Life, from Ken Horowitz's book"
+    },
+    "lesson": "flat-smooth-shading"
+   }
+  ]
+ },
+ {
+  "slug": "sega-model-2",
+  "name": "Sega Model 2",
+  "maker": "Sega",
+  "kind": "arcade",
+  "tagline": "Textures on polygons, borrowed from military simulators.",
+  "text": "Sega worked with the simulator division of GE Aerospace, later part of Martin Marietta, to get ==texture mapping and filtering== into an arcade board. Surfaces could now carry detail that would have cost polygons on Model 1. Color textures were not simple at first: one team gave each face a color and laid a grayscale texture over it.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1993"
+   }
+  ],
+  "specs": {
+   "cpu": "Intel i960KB at 25 MHz",
+   "graphics": "Textured, filtered polygons, with coprocessors and a rasterizer from Sega and Lockheed Martin",
+   "memory": "1 MB of work RAM",
+   "display": "496 × 384",
+   "sound": "68000 with a YM3438 and two MultiPCM chips; a Yamaha SCSP from Model 2A"
+  },
+  "ramBytes": 1048576,
+  "lessons": [
+   "texture-filtering",
+   "uv-mapping",
+   "mipmaps"
+  ],
+  "refs": [
+   {
+    "title": "Model 2 driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model2.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The racing game that changed everything was built on Lockheed Martin technology",
+    "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+    "by": "Jalopnik"
+   },
+   {
+    "title": "Sega Model 2",
+    "url": "https://segaretro.org/Model_2",
+    "by": "Sega Retro"
+   }
+  ],
+  "games": [
+   {
+    "game": "Daytona USA",
+    "year": 1994,
+    "text": "The first game on the board, location tested in Japan late in the summer of 1993, put filtered textures on a stock car race.",
+    "source": {
+     "title": "The racing game that changed everything was built on Lockheed Martin technology",
+     "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+     "by": "Jalopnik"
+    },
+    "lesson": "texture-filtering"
+   },
+   {
+    "game": "Desert Tank",
+    "year": 1994,
+    "text": "Built partly by the simulator engineers, who drew most models on graph paper and typed the vertices into a text editor. Each surface is a flat color modulated by a grayscale texture.",
+    "source": {
+     "title": "The racing game that changed everything was built on Lockheed Martin technology",
+     "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+     "by": "Jalopnik"
+    },
+    "lesson": "uv-mapping"
+   }
+  ]
+ },
+ {
+  "slug": "sega-model-3",
+  "name": "Sega Model 3",
+  "maker": "Sega",
+  "kind": "arcade",
+  "tagline": "Enough polygons for stages with ground that is not flat.",
+  "text": "Model 3 moves to a PowerPC processor and Real3D graphics, with many times the polygons of Model 1, about two million a second by one account, and adds ==transparency and reflections==. Sega could spend the difference on the places a fight happens: a rooftop, the Great Wall, uneven ground under the fighters' feet, and snow, sand or leaves kicked into the air.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1996"
+   }
+  ],
+  "specs": {
+   "cpu": "PowerPC 603e at 66 to 166 MHz, by revision",
+   "graphics": "Real3D 1000 for polygons, with tile layers",
+   "memory": "8 MB of work RAM",
+   "display": "496 × 384",
+   "sound": "68000 with two Yamaha SCSP chips"
+  },
+  "ramBytes": 8388608,
+  "lessons": [
+   "reflections",
+   "overdraw",
+   "particle-system",
+   "hitbox-hurtbox"
+  ],
+  "refs": [
+   {
+    "title": "Model 3 driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model3.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The racing game that changed everything was built on Lockheed Martin technology",
+    "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+    "by": "Jalopnik"
+   },
+   {
+    "title": "Virtua Fighter 3",
+    "url": "https://www.hardcoregaming101.net/virtua-fighter-3/",
+    "by": "Hardcore Gaming 101"
+   }
+  ],
+  "games": [
+   {
+    "game": "Virtua Fighter 3",
+    "year": 1996,
+    "text": "The arenas stop being flat squares. Uneven ground changes the range and height of attacks, which players found hard to judge in the middle of a fight.",
+    "source": {
+     "title": "Virtua Fighter 3",
+     "url": "https://www.hardcoregaming101.net/virtua-fighter-3/",
+     "by": "Hardcore Gaming 101"
+    },
+    "lesson": "hitbox-hurtbox"
+   },
+   {
+    "game": "Scud Race",
+    "year": 1996,
+    "text": "The team behind Daytona USA moved from stock cars to European sports cars on the new board.",
+    "source": {
+     "title": "The racing game that changed everything was built on Lockheed Martin technology",
+     "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+     "by": "Jalopnik"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "namco-system-22",
+  "name": "Namco System 22",
+  "maker": "Namco",
+  "kind": "arcade",
+  "tagline": "Smoothly shaded textures, with two signal processors behind them.",
+  "text": "System 22 puts ==textures and smooth shading== on polygons, with technology from the simulator maker Evans & Sutherland. One signal processor walks the list of things to draw and a second does the lighting, while a fog table fades what is far away.",
+  "released": [
+   {
+    "region": "In arcades",
+    "date": "1993"
+   }
+  ],
+  "specs": {
+   "cpu": "Motorola 68020 at 24.6 MHz, with two Texas Instruments TMS320C25 signal processors",
+   "graphics": "Textured, Gouraud-shaded polygons with depth fog",
+   "memory": "128 KB of main RAM",
+   "display": "640 × 480",
+   "sound": "A Mitsubishi M37702 driving Namco's 32-channel C352 sample chip"
+  },
+  "ramBytes": 131072,
+  "lessons": [
+   "lighting-models",
+   "flat-smooth-shading",
+   "uv-mapping",
+   "volumetric-fog"
+  ],
+  "refs": [
+   {
+    "title": "System 22 driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/namco/namcos22.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "The racing game that changed everything was built on Lockheed Martin technology",
+    "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+    "by": "Jalopnik"
+   },
+   {
+    "title": "Namco System 22",
+    "url": "https://en.wikipedia.org/wiki/Namco_System_22",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Ridge Racer",
+    "year": 1993,
+    "text": "A texture-mapped racing game released around the world in the fall of 1993, the same year Sega was testing Daytona USA.",
+    "source": {
+     "title": "The racing game that changed everything was built on Lockheed Martin technology",
+     "url": "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936",
+     "by": "Jalopnik"
+    },
+    "lesson": "uv-mapping"
+   }
+  ]
+ },
+ {
+  "slug": "apple-ii",
+  "name": "Apple II",
+  "maker": "Apple",
+  "kind": "computer",
+  "tagline": "Color at no cost in speed; everything else is the program's job.",
+  "text": "Wozniak's design lets the video circuit read memory in the half of each clock cycle the processor leaves unused, so drawing the screen costs the program no speed and ==color comes almost free==. There are no sprites and no sound chip. A game draws every shape itself, and makes a tone by clicking the speaker over and over, so every sound costs processor time. These figures are for the first Apple II.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "1977"
+   }
+  ],
+  "specs": {
+   "cpu": "MOS 6502",
+   "graphics": "40 × 48 blocks in 15 colors, or 280 × 192 dots in black, white, violet and green",
+   "memory": "4 KB to 48 KB",
+   "video": "Part of main memory: 1 KB for text and blocks, 8 KB for high resolution",
+   "sound": "A speaker the program toggles",
+   "controls": "Keyboard and two paddles"
+  },
+  "ramBytes": 4096,
+  "models": [
+   {
+    "name": "Apple IIe",
+    "year": 1983,
+    "note": "64 KB as standard."
+   },
+   {
+    "name": "Apple IIGS",
+    "year": 1986,
+    "note": "A 16-bit processor, colors from a palette of 4,096 and a 32-channel Ensoniq sound chip, while still running Apple II games."
+   }
+  ],
+  "lessons": [
+   "racing-the-beam",
+   "pixel-aspect-ratio",
+   "sprite-sheet-animation"
+  ],
+  "refs": [
+   {
+    "title": "The Apple-II, by its designer (BYTE, 1977)",
+    "url": "https://downloads.reactivemicro.com/Users/Grant_Stockley/Apple2WozSystemDescription.pdf",
+    "by": "Steve Wozniak"
+   },
+   {
+    "title": "How Prince of Persia defeated Apple II's memory limitations",
+    "url": "https://www.youtube.com/watch?v=sw0VfmXKq54",
+    "by": "Jordan Mechner, for Ars Technica"
+   },
+   {
+    "title": "Apple IIe",
+    "url": "https://en.wikipedia.org/wiki/Apple_IIe",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Apple IIGS",
+    "url": "https://en.wikipedia.org/wiki/Apple_IIGS",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Karateka",
+    "year": 1984,
+    "text": "Jordan Mechner filmed the moves on Super 8, traced the frames on paper and turned the tracings into pixels, for movement with weight that drawing by hand had not given him.",
+    "source": {
+     "title": "How Prince of Persia defeated Apple II's memory limitations",
+     "url": "https://www.youtube.com/watch?v=sw0VfmXKq54",
+     "by": "Jordan Mechner, for Ars Technica"
+    },
+    "lesson": "sprite-sheet-animation"
+   },
+   {
+    "game": "Prince of Persia",
+    "year": 1989,
+    "text": "The hero's animation had filled the memory, so there was no room for an enemy. Drawing the hero's own frames combined with a shifted copy of themselves gave a shimmering double, Shadow Man, for almost no memory.",
+    "source": {
+     "title": "How Prince of Persia defeated Apple II's memory limitations",
+     "url": "https://www.youtube.com/watch?v=sw0VfmXKq54",
+     "by": "Jordan Mechner, for Ars Technica"
+    },
+    "lesson": "sprite-sheet-animation"
+   }
+  ]
+ },
+ {
+  "slug": "zx-spectrum",
+  "name": "ZX Spectrum",
+  "maker": "Sinclair",
+  "kind": "computer",
+  "tagline": "Eight colors, and only two of them in any square of the screen.",
+  "text": "The Spectrum keeps one ink and one paper color for each 8 × 8 square, apart from the dots. That saves memory, and two objects of different colors that touch ==take each other's color==. One answer was to use a single color for a whole screen. Sound is one bit the processor flips itself, and memory shared with the video chip slows the program that uses it.",
+  "released": [
+   {
+    "region": "United Kingdom",
+    "date": "1982"
+   }
+  ],
+  "price": "£125 (16 KB), £175 (48 KB)",
+  "specs": {
+   "cpu": "Zilog Z80 at 3.5 MHz",
+   "graphics": "256 × 192, 8 colors in two brightness levels, one ink and one paper per 8 × 8 square",
+   "memory": "16 or 48 KB",
+   "video": "6,912 bytes of main memory",
+   "sound": "One bit to a small speaker",
+   "media": "Cassette",
+   "controls": "Built-in keyboard"
+  },
+  "ramBytes": 16384,
+  "models": [
+   {
+    "name": "ZX Spectrum+",
+    "year": 1984,
+    "note": "A new case and keyboard, and a reset button."
+   },
+   {
+    "name": "ZX Spectrum 128",
+    "year": 1985,
+    "note": "128 KB and a three-voice sound chip."
+   },
+   {
+    "name": "ZX Spectrum +3",
+    "year": 1987,
+    "note": "A built-in 3-inch disk drive in place of the cassette."
+   }
+  ],
+  "lessons": [
+   "palette-tricks",
+   "tiles-and-sprites",
+   "creative-constraints"
+  ],
+  "refs": [
+   {
+    "title": "48K ZX Spectrum technical information",
+    "url": "https://worldofspectrum.org/faq/reference/48kreference.htm",
+    "by": "World of Spectrum"
+   },
+   {
+    "title": "ZX Spectrum BASIC programming, chapter 16: colors",
+    "url": "https://worldofspectrum.org/ZXBasicManual/zxmanchap16.html",
+    "by": "Steven Vickers, World of Spectrum"
+   },
+   {
+    "title": "Sinclair ZX Spectrum 48K",
+    "url": "https://www.computinghistory.org.uk/det/424/sinclair-zx-spectrum-48k",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "ZX Spectrum",
+    "url": "https://en.wikipedia.org/wiki/ZX_Spectrum",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Knight Lore",
+    "year": 1984,
+    "text": "Each room is drawn in a single color, so no colors can clash, and masked shapes let the hero walk in front of and behind blocks in an isometric view without flicker.",
+    "source": {
+     "title": "Knight Lore, reviews from the time",
+     "url": "https://spectrumcomputing.co.uk/zxsr.php?id=9366",
+     "by": "Crash, through Spectrum Computing"
+    },
+    "lesson": "palette-tricks"
+   }
+  ]
+ },
+ {
+  "slug": "commodore-64",
+  "name": "Commodore 64",
+  "maker": "Commodore",
+  "kind": "computer",
+  "tagline": "A games chipset that became a home computer.",
+  "text": "Commodore started the video and sound chips to be the best in any game machine, then put them in a computer with 64 KB. The video chip moves eight sprites and notices when they collide, scrolls a dot at a time, and can interrupt the processor partway down the screen, so code can ==reuse the eight sprites lower down==. The SID chip is a small synthesizer with three voices.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "1982-08"
+   }
+  ],
+  "price": "$595",
+  "specs": {
+   "cpu": "MOS 6510",
+   "graphics": "320 × 200, 16 colors, 8 hardware sprites of 24 × 21 dots, smooth scrolling",
+   "memory": "64 KB",
+   "sound": "SID, three voices",
+   "controls": "Keyboard and joystick ports"
+  },
+  "ramBytes": 65536,
+  "lessons": [
+   "tiles-and-sprites",
+   "line-and-column-scroll",
+   "racing-the-beam",
+   "sound-variation"
+  ],
+  "refs": [
+   {
+    "title": "Design case history: the Commodore 64 (1985)",
+    "url": "https://spectrum.ieee.org/commodore-64",
+    "by": "IEEE Spectrum"
+   },
+   {
+    "title": "Commodore 64 Programmer's Reference Guide",
+    "url": "https://csclub.uwaterloo.ca/~pbarfuss/C64_Programmers_Reference_Guide.pdf",
+    "by": "Commodore"
+   },
+   {
+    "title": "Birth of a Paradroid, a development diary from Zzap!64",
+    "url": "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-1",
+    "by": "Andrew Braybrook"
+   }
+  ],
+  "games": [
+   {
+    "game": "Paradroid",
+    "year": 1985,
+    "text": "Andrew Braybrook's diary shows the budget at work: one large robot picture uses all eight sprites, and he had to decide what happens when a new robot walks on screen and none is free.",
+    "source": {
+     "title": "Birth of a Paradroid, part 2",
+     "url": "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-2",
+     "by": "Andrew Braybrook, Zzap!64"
+    },
+    "lesson": "tiles-and-sprites"
+   }
+  ]
+ },
+ {
+  "slug": "msx",
+  "name": "MSX",
+  "maker": "Microsoft and ASCII, with many makers",
+  "kind": "computer",
+  "tagline": "One standard, many makers, and four sprites to a line.",
+  "text": "MSX is a specification that many companies built to, so one cartridge runs on all of them. The first generation gives a Z80, 16 KB of video memory and a video chip that shows ==only four sprites on a line==, so a fifth one there is not drawn. MSX2 raised that to eight and added far more video memory and color.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1983-10"
+   }
+  ],
+  "specs": {
+   "cpu": "Zilog Z80A at 3.58 MHz",
+   "graphics": "256 × 192, 16 colors, 32 sprites with 4 on a line",
+   "memory": "8 KB or more",
+   "video": "16 KB",
+   "sound": "AY-3-8910 compatible, three voices",
+   "media": "Cartridge and cassette"
+  },
+  "ramBytes": 8192,
+  "models": [
+   {
+    "name": "MSX2",
+    "year": 1985,
+    "note": "A new video chip with 64 KB or more of video memory, 256 × 212 pictures and eight sprites on a line."
+   },
+   {
+    "name": "MSX2+",
+    "year": 1988,
+    "note": "An upgraded video chip, sold only in Japan."
+   },
+   {
+    "name": "MSX turbo R",
+    "year": 1990,
+    "note": "A faster 16-bit processor, the R800."
+   }
+  ],
+  "lessons": [
+   "tiles-and-sprites",
+   "hardware-limits-as-creative-catalysts",
+   "perception-and-stealth"
+  ],
+  "refs": [
+   {
+    "title": "MSX2 Technical Handbook, chapter 1",
+    "url": "https://raw.githubusercontent.com/Konamiman/MSX2-Technical-Handbook/master/md/Chapter1.md",
+    "by": "ASCII, transcribed by Konamiman"
+   },
+   {
+    "title": "TMS9918 video chip emulation, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/video/tms9928a.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "How Kojima defied the impossible throughout Metal Gear's history",
+    "url": "https://www.gamedeveloper.com/game-platforms/gdc-how-kojima-defied-the-impossible-throughout-i-metal-gear-i-s-history",
+    "by": "Game Developer"
+   },
+   {
+    "title": "MSX",
+    "url": "https://en.wikipedia.org/wiki/MSX",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Metal Gear",
+    "year": 1987,
+    "text": "On MSX2 a ninth sprite on a line is not drawn, so a firefight with several enemies and bullets could not be shown. Hideo Kojima turned the combat game he was asked for into one about not being seen.",
+    "source": {
+     "title": "How Kojima defied the impossible throughout Metal Gear's history",
+     "url": "https://www.gamedeveloper.com/game-platforms/gdc-how-kojima-defied-the-impossible-throughout-i-metal-gear-i-s-history",
+     "by": "Game Developer"
+    },
+    "lesson": "perception-and-stealth"
+   }
+  ]
+ },
+ {
+  "slug": "amiga",
+  "name": "Amiga",
+  "maker": "Commodore",
+  "kind": "computer",
+  "tagline": "Custom chips that draw beside the processor.",
+  "text": "The Amiga's own chips share the memory with the 68000. A blitter moves blocks and fills shapes, and a second small processor, the ==copper, changes colors and scroll positions as the picture is drawn==, so one screen can hold more colors and layers than its modes allow. Four channels play recorded sound in stereo. The figures are for the first model, the Amiga 1000.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "1985-07"
+   }
+  ],
+  "price": "$1,295",
+  "specs": {
+   "cpu": "Motorola 68000 at about 7 MHz",
+   "graphics": "Usually 320 × 200 in 32 colors of 4,096, up to 4,096 at once in one mode, 8 sprites, a blitter and the copper",
+   "memory": "256 KB; most Amigas had 512 KB by the late 1980s",
+   "sound": "Four sample channels, two to each side",
+   "media": "3.5-inch floppy disk",
+   "controls": "Keyboard, mouse and joystick"
+  },
+  "ramBytes": 262144,
+  "models": [
+   {
+    "name": "Amiga 500",
+    "year": 1987,
+    "note": "The model in a single keyboard case, with 512 KB."
+   },
+   {
+    "name": "Amiga 1200",
+    "year": 1992,
+    "note": "2 MB and the AGA chips, with many more colors; the sound hardware stayed the same."
+   }
+  ],
+  "lessons": [
+   "line-and-column-scroll",
+   "parallax-layers",
+   "palette-tricks",
+   "script-vm"
+  ],
+  "refs": [
+   {
+    "title": "Amiga Hardware Reference Manual",
+    "url": "https://archive.org/download/Amiga_Hardware_Reference_Manual_1985_Commodore/Amiga_Hardware_Reference_Manual_1985_Commodore_djvu.txt",
+    "by": "Commodore-Amiga"
+   },
+   {
+    "title": "Amiga 1000 CPU",
+    "url": "https://www.computerhistory.org/revolution/artifact/298/1177",
+    "by": "Computer History Museum"
+   },
+   {
+    "title": "The making of Dungeon Master",
+    "url": "https://www.filfre.net/2015/12/dungeon-master-part-1-the-making-of/",
+    "by": "The Digital Antiquarian"
+   },
+   {
+    "title": "Amiga 1000",
+    "url": "https://en.wikipedia.org/wiki/Amiga_1000",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Amiga 500",
+    "url": "https://en.wikipedia.org/wiki/Amiga_500",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Amiga 1200",
+    "url": "https://en.wikipedia.org/wiki/Amiga_1200",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Shadow of the Beast",
+    "year": 1989,
+    "text": "The copper splits the screen into bands that scroll at different speeds, and the eight sprites are reused down the screen as extra layers.",
+    "source": {
+     "title": "Shadow of the Beast, sprite tricks",
+     "url": "https://codetapper.com/amiga/sprite-tricks/shadow-of-the-beast",
+     "by": "Codetapper"
+    },
+    "lesson": "parallax-layers"
+   },
+   {
+    "game": "Lemmings",
+    "year": 1991,
+    "text": "A hundred small figures had to fit and be drawn fast, so each is about 8 × 8 dots in four colors. A level is a bitmap about five screens wide that the players can dig into.",
+    "source": {
+     "title": "Classic game postmortem: Lemmings (GDC 2019)",
+     "url": "https://www.youtube.com/watch?v=ybs5FR-uUNI",
+     "by": "Mike Dailly, GDC"
+    },
+    "lesson": "sprite-sheet-animation"
+   },
+   {
+    "game": "Another World",
+    "year": 1991,
+    "text": "Éric Chahi drew with flat polygons, which take little memory and can cover much of the screen, and wrote his own small language to drive the scenes.",
+    "source": {
+     "title": "Classic game postmortem: Another World (GDC 2011)",
+     "url": "https://www.youtube.com/watch?v=JFaOYYSxSEA",
+     "by": "Éric Chahi, GDC"
+    },
+    "lesson": "script-vm"
+   }
+  ]
+ },
+ {
+  "slug": "atari-st",
+  "name": "Atari ST",
+  "maker": "Atari",
+  "kind": "computer",
+  "tagline": "A fast 68000 with no sprites and no hardware scroll.",
+  "text": "The ST has the same processor family as the Amiga, at a slightly higher clock, and little help around it: ==no sprites and, at first, no hardware scrolling==. Games moved every object and every scroll by copying memory, and some kept copies ready in advance so that the processor had less to do each frame.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "1985"
+   }
+  ],
+  "price": "$799 with a monochrome monitor",
+  "specs": {
+   "cpu": "Motorola 68000 at 8 MHz",
+   "graphics": "320 × 200 in 16 colors of 512, or 640 × 200 in 4; no sprites",
+   "memory": "512 KB",
+   "display": "Also 640 × 400 on its monochrome monitor",
+   "sound": "Yamaha YM2149, three voices",
+   "media": "3.5-inch floppy disk",
+   "controls": "Keyboard, mouse and joystick"
+  },
+  "ramBytes": 524288,
+  "models": [
+   {
+    "name": "Atari STE",
+    "year": 1989,
+    "note": "Hardware scrolling, a palette of 4,096 colors and two channels of sampled sound."
+   }
+  ],
+  "lessons": [
+   "memory-bandwidth",
+   "ega-smooth-scrolling",
+   "billboarding"
+  ],
+  "refs": [
+   {
+    "title": "The new Atari 520ST (1985)",
+    "url": "https://atarimagazines.com/compute/issue65/520st.php",
+    "by": "Compute!"
+   },
+   {
+    "title": "Atari ST driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/atari/atarist.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "Atari STE",
+    "url": "https://en.wikipedia.org/wiki/Atari_STE",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Dungeon Master",
+    "year": 1987,
+    "text": "Each view of the dungeon is assembled from pieces, walls first and then objects from far to near, which gave real-time first-person play on the machine. Its data was compressed to fit one single-sided disk.",
+    "source": {
+     "title": "The making of Dungeon Master",
+     "url": "https://www.filfre.net/2015/12/dungeon-master-part-1-the-making-of/",
+     "by": "The Digital Antiquarian"
+    },
+    "lesson": "billboarding"
+   },
+   {
+    "game": "Turrican II",
+    "year": 1991,
+    "text": "To scroll without hardware help, the ST version keeps four copies of the background, each shifted by 4 pixels, and only draws the new column into the one in turn.",
+    "source": {
+     "title": "Turrican 2 on the Atari ST",
+     "url": "https://codetapper.com/atari-st/st-games/st-turrican-2",
+     "by": "Codetapper"
+    },
+    "lesson": "ega-smooth-scrolling"
+   }
+  ]
+ },
+ {
+  "slug": "pc-98",
+  "name": "NEC PC-98",
+  "maker": "NEC",
+  "kind": "computer",
+  "tagline": "A Japanese office computer that became a home for games.",
+  "text": "The PC-9801 was built for business, with sharp 640 × 400 text and graphics for Japanese characters. One display controller handles the text and another a bitmap, and there are no hardware sprites, so a game ==paints every moving thing into the picture itself==, and scrolling that picture was hard work. The figures are for the first PC-9801; later models added colors from a palette of 4,096.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1982-10"
+   }
+  ],
+  "price": "¥298,000",
+  "specs": {
+   "cpu": "NEC µPD8086 at 5 MHz",
+   "graphics": "640 × 400 in 8 colors, on two NEC µPD7220 display controllers",
+   "memory": "128 KB, up to 640 KB",
+   "media": "Floppy disk drives, at first external"
+  },
+  "ramBytes": 131072,
+  "models": [
+   {
+    "name": "PC-9801VM",
+    "year": 1985,
+    "note": "A NEC V30 at 10 MHz and hardware that writes several color planes at once, with 16 of 4,096 colors as an option."
+   },
+   {
+    "name": "PC-9801VX",
+    "year": 1986,
+    "note": "An 80286 and a blitter for graphics, with 16 colors of 4,096."
+   }
+  ],
+  "lessons": [
+   "ordered-dithering",
+   "pixel-scaling",
+   "ega-smooth-scrolling"
+  ],
+  "refs": [
+   {
+    "title": "PC-9801",
+    "url": "https://museum.ipsj.or.jp/en/computer/personal/0011.html",
+    "by": "IPSJ Computer Museum"
+   },
+   {
+    "title": "PC-9800 series",
+    "url": "https://en.wikipedia.org/wiki/PC-9800_series",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Touhou Reiiden: Highly Responsive to Prayers",
+    "year": 1996,
+    "text": "ZUN's first Touhou game. He recalls writing much in assembly, and that he could not get vertical scrolling to work, because scrolling the PC-98 screen was so difficult.",
+    "source": {
+     "title": "Interview with ZUN and Hiroyuki, part 2",
+     "url": "https://en.touhougarakuta.com/article/specialtaidan_zun_hiroyuki_2-en",
+     "by": "Touhou Garakuta"
+    },
+    "lesson": "ega-smooth-scrolling"
+   }
+  ]
+ },
+ {
+  "slug": "x68000",
+  "name": "Sharp X68000",
+  "maker": "Sharp",
+  "kind": "computer",
+  "tagline": "Arcade-style hardware on a desk.",
+  "text": "Sharp gave a computer what an arcade board had: a 68000, ==sprites and tile layers==, up to 65,536 colors and FM sound with samples. It came with a version of the arcade game Gradius, and with the means for owners to make their own games. Its limits were an arcade board's limits, too: 128 sprites, and 32 of them on a line.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1987-03"
+   }
+  ],
+  "specs": {
+   "cpu": "Motorola 68000 at 10 MHz",
+   "graphics": "128 sprites of 16 × 16 dots, 32 on a line, tile layers and up to 65,536 colors",
+   "memory": "1 MB, up to 12 MB",
+   "video": "512 KB for text, 512 KB for graphics and 32 KB for sprites",
+   "display": "From 256 × 256 to 768 × 512",
+   "sound": "8-voice FM stereo and ADPCM samples",
+   "media": "Two 5-inch floppy drives",
+   "controls": "Keyboard, mouse and joystick"
+  },
+  "ramBytes": 1048576,
+  "models": [
+   {
+    "name": "X68000 XVI",
+    "year": 1991,
+    "note": "The 68000 at 16 MHz, with 2 MB."
+   },
+   {
+    "name": "X68030",
+    "year": 1993,
+    "note": "A 68030 at 25 MHz, with 4 MB."
+   }
+  ],
+  "lessons": [
+   "tiles-and-sprites",
+   "parallax-layers",
+   "object-pooling"
+  ],
+  "refs": [
+   {
+    "title": "X68000",
+    "url": "https://museum.ipsj.or.jp/en/computer/personal/0038.html",
+    "by": "IPSJ Computer Museum"
+   },
+   {
+    "title": "X68000 driver, MAME source",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sharp/x68k.cpp",
+    "by": "MAMEdev"
+   },
+   {
+    "title": "XSP, a sprite driver for the X68000 (Japanese)",
+    "url": "https://github.com/yosshin4004/x68k_xsp",
+    "by": "yosshin4004"
+   }
+  ],
+  "games": [
+   {
+    "game": "Gradius",
+    "year": 1987,
+    "text": "The arcade shooter came with the computer, which Sharp built to get the most a personal computer could give.",
+    "source": {
+     "title": "X68000",
+     "url": "https://museum.ipsj.or.jp/en/computer/personal/0038.html",
+     "by": "IPSJ Computer Museum"
+    },
+    "lesson": "parallax-layers"
+   },
+   {
+    "game": "Cho Ren Sha 68k",
+    "year": 1995,
+    "text": "A doujin shooter by the author of the XSP driver, which moves sprites partway down the screen to show up to 512, four times what the hardware holds.",
+    "source": {
+     "title": "XSP, a sprite driver for the X68000 (Japanese)",
+     "url": "https://github.com/yosshin4004/x68k_xsp",
+     "by": "yosshin4004"
+    },
+    "lesson": "object-pooling"
+   }
+  ]
  }
 ]

@@ -46,7 +46,7 @@ export interface PersonRecord {
   totalWorks: number;
 }
 
-export type ConsoleKind = 'home' | 'handheld' | 'hybrid' | 'addon';
+export type ConsoleKind = 'home' | 'handheld' | 'hybrid' | 'addon' | 'arcade' | 'computer';
 
 export interface ConsoleSource {
   title: string;
@@ -62,7 +62,8 @@ export interface ConsoleRecord {
   kind: ConsoleKind;
   /** Only for an add-on: the slug of the console it plugs into. */
   plugsInto?: string;
-  generation: number;
+  /** Arcade boards and computers have none. */
+  generation?: number;
   tagline: string;
   text: string;
   /** Dates are YYYY, YYYY-MM or YYYY-MM-DD, as exact as the source. */
@@ -90,6 +91,8 @@ export interface ConsoleRecord {
 }
 
 export interface PhotoCredit {
+  /** What the picture shows, when that is not the machine as first sold. */
+  caption?: string;
   author: string;
   license: string;
   licenseUrl?: string;
