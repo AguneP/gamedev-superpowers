@@ -1,0 +1,205 @@
+{
+ "roles-on-a-game-team": {
+  "question": "You ask for a door that locks behind the player. It works in code by lunch. What is the most useful next step?",
+  "answers": [
+   "List who else must act on it: sound, animation, enemy behavior, saving and testing",
+   "Polish the trigger code first, so that the rest of the team builds on solid ground",
+   "Write a long design document about every door before anyone else touches this one"
+  ],
+  "why": "A door that opens in code is one job of many. Listing the rest finds the missing sound, animation and save state while they are cheap to plan.",
+  "practice": [
+   {
+    "question": "Enemies stop dead at your new sliding doors. What most likely went wrong when the feature was planned?",
+    "answers": [
+     "Nobody owned how enemies treat doors, so the AI was never told about these",
+     "The environment artist made the doorway a little narrower than the old one",
+     "The sound designer's trigger volume is now overlapping the enemies' patrol path"
+    ],
+    "why": "Any of these could be the bug, but only the first is a planning gap: a design question and a programming job that no one had on a list."
+   },
+   {
+    "question": "You are making a game alone. What is a list of team roles good for?",
+    "answers": [
+     "Seeing which jobs you are skipping, then doing, reusing, buying or cutting each",
+     "Choosing the one role that is yours, then hiring freelancers for all the others",
+     "Giving every week to one role, so that all the code is done before any art starts"
+    ],
+    "why": "The jobs exist whatever the team size. Seeing them all lets you decide about each one instead of meeting it by surprise."
+   }
+  ]
+ },
+ "scope-and-cutting": {
+  "question": "Your plan needs sixteen weeks and you have ten. What do you do first?",
+  "answers": [
+   "Remove whole features the game works without, before anyone builds them",
+   "Keep every feature and give each one less polish, so that nothing is lost",
+   "Work longer weeks for now and look at the plan again nearer to the end"
+  ],
+  "why": "A feature removed early costs almost nothing. Thin polish everywhere gives a weak game, and longer weeks do not close a gap this size.",
+  "practice": [
+   {
+    "question": "A fishing minigame has had three weeks of work and is not fun yet. The ship date is close. What do you weigh?",
+    "answers": [
+     "What finishing it still costs, and whether the game suffers without it",
+     "The three weeks already spent, which are wasted if you cut it at this point",
+     "How good it could become if more of the team worked on it until the date"
+    ],
+    "why": "The weeks already spent are gone either way. The choice is about the time still to be paid and what the game loses."
+   },
+   {
+    "question": "Your heist game is about sneaking through buildings. Which part can most safely stay plain?",
+    "answers": [
+     "The city map where you choose the next job, so long as it works well",
+     "The guards' reaction to noise, since players will learn it sooner or later",
+     "The first building, since players only learn to sneak later in the game"
+    ],
+    "why": "Ask whether the game is ruined if this part is bland. A plain job map is fine; plain guards or a dull first building are not."
+   }
+  ]
+ },
+ "one-page-design-docs": {
+  "question": "Your combat design runs to twenty pages and the programmers keep asking what happens when. What do you do?",
+  "answers": [
+   "Draw the states and their links on one sheet, with a note beside each arrow",
+   "Add a table of contents and links, so that the answers are easier to find",
+   "Book a weekly meeting where you read through the questions that are still open"
+  ],
+  "why": "The questions are about how things connect, which a drawing shows at a glance. Better navigation still asks them to read.",
+  "practice": [
+   {
+    "question": "Your one-page diagram of the economy is a knot of crossing arrows. What does that suggest?",
+    "answers": [
+     "The system may be too complex, so look at simplifying the design itself",
+     "The sheet is too small, so move to a poster and keep every one of the arrows",
+     "The tool is wrong, so redraw it in software that lays out arrows for you"
+    ],
+    "why": "If the people who make it cannot draw it clearly, players will struggle to learn it. A bigger sheet helps with detail, not with a knot."
+   },
+   {
+    "question": "A level designer hands back your page covered in pencil notes. How do you take it?",
+    "answers": [
+     "As the page doing its job: collect the notes and print a new version",
+     "As a sign that it failed, since a finished design should not need changes",
+     "As a reason to share it only as a locked file from this point on"
+    ],
+    "why": "Librande asks readers to draw on the page and give it back. The marks are the conversation the page was made to start."
+   }
+  ]
+ },
+ "preproduction-first-playable": {
+  "question": "Your first playable is one polished level that everyone likes. Why not start production?",
+  "answers": [
+   "One level cannot show that the game has enough variety to fill many",
+   "One level is too little to cut a trailer and a store page from just yet",
+   "A polished level means that the art was finished too early to be changed"
+  ],
+  "why": "A second level is where you find out whether the rules make new situations or only the same one again.",
+  "practice": [
+   {
+    "question": "The agreed preproduction time is over and the core is still not fun. What now?",
+    "answers": [
+     "Decide in the open whether to stop, or change the idea with a new limit",
+     "Start production anyway, since new levels often bring the fun along with them",
+     "Keep polishing the current level until it becomes fun, however long it takes"
+    ],
+    "why": "The limit exists to force this decision. More content built on a weak core does not repair it."
+   },
+   {
+    "question": "You need to know whether gliding between towers is fun. What do you build?",
+    "answers": [
+     "Grey towers with the real controls and camera, and nothing else yet",
+     "One finished tower with final textures, so that players can judge the mood",
+     "The whole flight upgrade tree, so that gliding is tested the way it will ship"
+    ],
+    "why": "The question is about feel. Controls and camera decide it; textures and upgrades only delay the answer."
+   }
+  ]
+ },
+ "vertical-slice": {
+  "question": "Your slice is one beautiful corridor that runs well on a fast computer. What has it most clearly not shown?",
+  "answers": [
+   "Whether the game holds its frame rate on the target machine where it is heaviest",
+   "Whether the textures in the corridor are sharp enough to show to a publisher now",
+   "Whether players will prefer the colors of this corridor over those of another one"
+  ],
+  "why": "A quiet corner on a strong computer avoids the risk a slice is meant to meet: the worst case on the real hardware.",
+  "practice": [
+   {
+    "question": "A publisher wants a slice in two months and your combat is not fun yet. What do you propose?",
+    "answers": [
+     "Prove the combat with rough art first, then agree what the slice must answer",
+     "Build the slice with full art now, since good art will help the combat feel better",
+     "Slice a level without combat, so that the schedule holds and the problem can wait"
+    ],
+    "why": "A slice shows systems working together at quality. With the core unproven, finished art is likely to be thrown away."
+   },
+   {
+    "question": "In your slice one door is animated by hand. The game has forty doors. What goes in your report?",
+    "answers": [
+     "That it is faked, and what doing all forty properly is likely to cost",
+     "Nothing, as a slice is meant to show the best that the game can look",
+     "That the door works, since the other thirty-nine will reuse the same idea"
+    ],
+    "why": "A slice is also a measure of cost. Hidden hand work makes the estimate for the whole game wrong."
+   }
+  ]
+ },
+ "small-mixed-teams": {
+  "question": "A designer's new boss fight comes back from the programmers as impossible. What would a Cabal have changed?",
+  "answers": [
+   "The people who build it would have shaped the fight from the start",
+   "The designer would have written a much more detailed design document",
+   "A producer would have approved the fight before the programmers saw it"
+  ],
+  "why": "The limit was in another head. Detail and approval do not bring it into the design; the person who knows it does.",
+  "practice": [
+   {
+    "question": "Your team of twelve holds every design meeting with everybody, and little gets decided. What next?",
+    "answers": [
+     "Form small groups around features, each with the crafts it needs",
+     "Keep everyone in the room and let the lead designer make each final call",
+     "Split into a design, an art and a code group that pass documents along"
+    ],
+    "why": "Small mixed groups can decide and build. A single caller leaves the meeting as large, and craft groups bring back the hand-offs."
+   },
+   {
+    "question": "Three small teams each built a chapter, and doors work differently in each. What was missing?",
+    "answers": [
+     "Someone looking across the teams, with shared rules for what they all use",
+     "More meetings inside each team, so that each one documents its own doors",
+     "One large team, since small teams are unable to keep a game consistent"
+    ],
+    "why": "Independent teams need a named place for shared things. Valve used strike teams that crossed its design teams."
+   }
+  ]
+ },
+ "fixed-time-variable-scope": {
+  "question": "A two-week feature is half done on day ten. The date matters. What do you do?",
+  "answers": [
+   "Drop the lower priority parts and finish one version that works end to end",
+   "Add a few days this once, since so much of the full version already exists",
+   "Skip testing for this round, so that each planned part makes it into the build"
+  ],
+  "why": "With the time fixed, the size has to move. A small complete feature can ship; a large untested or unfinished one cannot.",
+  "practice": [
+   {
+    "question": "Your list of must-haves takes all of the time available. What is wrong with that?",
+    "answers": [
+     "Nothing is left to give up when something takes longer than planned",
+     "A full schedule is what a good plan looks like, so nothing at all is wrong",
+     "Must-haves should be built last, after the team has warmed up on easier work"
+    ],
+    "why": "Estimates are usually hopeful. Lower priority work is the slack that lets the date hold."
+   },
+   {
+    "question": "You do not know whether your new rope physics can work at all. How do you plan it?",
+    "answers": [
+     "A short experiment with its own time limit, before betting a cycle on it",
+     "A normal cycle with the full feature, cutting whatever does not fit at the end",
+     "No time limit, since research that has a deadline on it is bound to fail"
+    ],
+    "why": "Cutting scope works when you know how to build the thing. An open question first needs a cheap, bounded test."
+   }
+  ]
+ }
+}

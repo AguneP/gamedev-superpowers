@@ -1659,9 +1659,10 @@
       "items": [
         {
           "slug": "roles-on-a-game-team",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Who does what on a game team",
+          "chapter": "production",
           "level": "intro",
           "summary": "One door needs a designer, an artist, a programmer, a sound designer and more. Follow one feature through the whole team.",
           "sources": [
@@ -1673,9 +1674,10 @@
         },
         {
           "slug": "scope-and-cutting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Scope: what to cut and when",
+          "chapter": "production",
           "level": "intro",
           "summary": "Spot a plan that does not fit the time left, and cut whole features early instead of polish late.",
           "sources": [
@@ -1691,9 +1693,10 @@
         },
         {
           "slug": "one-page-design-docs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "One-page designs",
+          "chapter": "production",
           "level": "intro",
           "summary": "Put a system on a single page that the team will really read.",
           "sources": [
@@ -1709,9 +1712,10 @@
         },
         {
           "slug": "preproduction-first-playable",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Preproduction and the first playable",
+          "chapter": "production",
           "level": "core",
           "summary": "Find the fun before building the whole game, and know when you are ready for full production.",
           "sources": [
@@ -1727,9 +1731,10 @@
         },
         {
           "slug": "vertical-slice",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Vertical slices: what they prove",
+          "chapter": "production",
           "level": "core",
           "summary": "One small part at final quality. What it proves, what it costs, and when it misleads you.",
           "sources": [
@@ -1745,9 +1750,10 @@
         },
         {
           "slug": "small-mixed-teams",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Small mixed teams: the Cabal",
+          "chapter": "production",
           "level": "core",
           "summary": "How Valve designed Half-Life with small groups drawn from several disciplines, and how that changed for a bigger sequel.",
           "sources": [
@@ -1763,9 +1769,10 @@
         },
         {
           "slug": "fixed-time-variable-scope",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Fixed time, variable scope",
+          "chapter": "production",
           "level": "core",
           "summary": "Give work a deadline and let its size change, instead of guessing how long a fixed list will take.",
           "sources": [

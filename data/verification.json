@@ -15000,5 +15000,237 @@
   "status": 403,
   "final": "https://www.timeextension.com/features/tomohiro-nishikado-on-making-space-invaders-and-what-makes-games-fun",
   "blocked": true
+ },
+ "https://lizengland.com/blog/2014/04/the-door-problem/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lizengland.com/blog/the-door-problem/",
+  "blocked": false,
+  "page_title": "&#8220;The Door Problem&#8221; &#8211; Liz England"
+ },
+ "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/programming/the-code-art-divide-how-technical-artists-bridge-the-gap": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/the-code-art-divide-how-technical-artists-bridge-the-gap",
+  "blocked": false,
+  "page_title": "The Code/Art Divide: How Technical Artists Bridge The Gap"
+ },
+ "https://www.youtube.com/watch?v=r4-O_7wSyAQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=r4-O_7wSyAQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://makegames.tumblr.com/post/1136623767/finishing-a-game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+  "blocked": false,
+  "page_title": "Make Games - Finishing a Game"
+ },
+ "https://basecamp.com/shapeup/3.5-chapter-14": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/3.5-chapter-14",
+  "blocked": false,
+  "page_title": "Decide When to Stop | Shape Up"
+ },
+ "https://www.gdcvault.com/play/1027880/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1027880/",
+  "blocked": false,
+  "page_title": "GDC Vault - Fear of Scope: The #1 Reason We Make Ludicrous Production Decisions"
+ },
+ "https://arxiv.org/abs/2009.02440": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/2009.02440",
+  "blocked": false,
+  "page_title": "[2009.02440] Game Industry Problems: an Extensive Analysis of the Gray Literature"
+ },
+ "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem",
+  "blocked": false,
+  "page_title": "République: Episode 1 Postmortem"
+ },
+ "https://www.stonetronix.com/gdc-2010/OnePageDesigns.ppt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.stonetronix.com/gdc-2010/OnePageDesigns.ppt",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://basecamp.com/shapeup/1.3-chapter-04": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/1.3-chapter-04",
+  "blocked": false,
+  "page_title": "Find the Elements | Shape Up"
+ },
+ "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=s2u4jhpZkTQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=s2u4jhpZkTQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://basecamp.com/shapeup/2.3-chapter-09": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/2.3-chapter-09",
+  "blocked": false,
+  "page_title": "Place Your Bets | Shape Up"
+ },
+ "https://www.gamedeveloper.com/design/forging-i-zelda-i-s-future-by-revisiting-its-past": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/forging-i-zelda-i-s-future-by-revisiting-its-past",
+  "blocked": false,
+  "page_title": "Forging Zelda's future by revisiting its past"
+ },
+ "https://www.youtube.com/watch?v=QOAW9ioWAvE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=QOAW9ioWAvE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=1h4M7zDPg1Y": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=1h4M7zDPg1Y",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://grumpygamer.com/vertical_slice": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grumpygamer.com/vertical_slice/",
+  "blocked": false,
+  "page_title": "The Vertical Slice | Grumpy Gamer"
+ },
+ "https://basecamp.com/shapeup/3.2-chapter-11": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/3.2-chapter-11",
+  "blocked": false,
+  "page_title": "Get One Piece Done | Shape Up"
+ },
+ "https://www.gdcvault.com/play/1013450/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1013450/",
+  "blocked": false,
+  "page_title": "GDC Vault - Valve's Design Process for Creating Half-Life 2"
+ },
+ "https://supercell.com/en/news/10-learnings-10-years/7436/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://supercell.com/en/news/10-learnings-10-years/7436/",
+  "blocked": false,
+  "page_title": "10 Learning from 10 Years × Supercell"
+ },
+ "https://www.gamedeveloper.com/business/quality-is-worth-killing-for-supercell-s-ruthless-approach-to-production": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/quality-is-worth-killing-for-supercell-s-ruthless-approach-to-production",
+  "blocked": false,
+  "page_title": "Quality is worth killing for: Supercell's ruthless approach to production"
+ },
+ "https://blog.acolyer.org/2019/12/13/how-do-committees-invent/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.acolyer.org/2019/12/13/how-do-committees-invent/",
+  "blocked": false,
+  "page_title": "How do committees invent? &#8211; the morning paper"
+ },
+ "https://basecamp.com/shapeup/1.2-chapter-03": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/1.2-chapter-03",
+  "blocked": false,
+  "page_title": "Set Boundaries | Shape Up"
+ },
+ "https://basecamp.com/shapeup/2.2-chapter-08": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://basecamp.com/shapeup/2.2-chapter-08",
+  "blocked": false,
+  "page_title": "The Betting Table | Shape Up"
+ },
+ "https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/",
+  "blocked": false,
+  "page_title": "What is MoSCoW Prioritization? - Agile Business Consortium"
+ },
+ "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
