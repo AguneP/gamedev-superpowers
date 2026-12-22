@@ -409,9 +409,8 @@
    "Canvas scale: text rendered to a small texture stays blurry whatever the font does."
   ],
   "bar": {
-   "shipped": "Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.",
+   "shipped": "Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, such as a 64x64 field from a 4096x4096 drawing, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.",
    "tells": "Edges turn blurry or stair-stepped up close; outlines are baked into a second texture; thin strokes break up at distance; sharp corners come out rounded where only one channel is stored.",
-   "cost": "In Team Fortress 2 a 64x64 distance field was generated from a 4096x4096 source and fit the existing 8-bit formats.",
    "source": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects"
   }
  },
