@@ -13286,5 +13286,100 @@
   "found_title": "FusionRender: Harnessing WebGPU's Power for Enhanced Graphics Performance on Web Browsers",
   "found_year": 2024,
   "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1020349/Avoiding-Catastrophic-Performance-Loss-Detecting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020349/Avoiding-Catastrophic-Performance-Loss-Detecting",
+  "blocked": false,
+  "page_title": "GDC Vault - Avoiding Catastrophic Performance Loss: Detecting CPU-GPU Sync Points"
+ },
+ "https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=8d0wzyiikXM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=8d0wzyiikXM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/604131.604155": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A real-time garbage collector with low overhead and consistent utilization",
+  "found_year": 2003,
+  "score": 1.0
+ },
+ "https://www.lua.org/wshop18/Ierusalimschy.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.lua.org/wshop18/Ierusalimschy.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.khronos.org/developers/linkto/improving-hitching-with-vk-ext-graphics-pipeline-library": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.khronos.org/assets/uploads/developers/presentations/VK_EXT_graphics_pipeline_library_webinar_2022-05-18.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Optimizing-Game-Performance-with-the-Radeon-Developer-Tool-Suite.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/GDC-2023-Optimizing-Game-Performance-with-the-Radeon-Developer-Tool-Suite.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://sites.cs.ucsb.edu/~lingqi/publications/paper_extranet.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sites.cs.ucsb.edu/~lingqi/publications/paper_extranet.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Temporal-Upscaling.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/GDC-2023-Temporal-Upscaling.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war",
+  "blocked": false,
+  "page_title": "Software-based Variable Rate Shading in Call of Duty: Modern Warfare"
+ },
+ "https://jcgt.org/published/0012/02/01/paper-lowres.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jcgt.org/published/0012/02/01/paper-lowres.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
