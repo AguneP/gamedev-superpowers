@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "mission": "Build an open learning and research library for the whole craft of making games—ordered from the base up: deeper history of games & play, base game logic, game design & systems, game feel, narrative & diegesis, art & audio, and deep engineering & tech—with practitioner profiles, primary sources, ready-made and custom learning paths, and agent specs kept apart from human lessons.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/test.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
@@ -649,10 +649,10 @@
       "items": [
         {
           "slug": "diegetic-and-non-diegetic",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Diegetic vs. non-diegetic UI, audio, and world cues",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "intro",
           "summary": "The four-quadrant model (diegetic, non-diegetic, spatial, meta): when Dead Space's spine health bar or dynamic music beats a HUD overlay, and when clarity wins over immersion.",
           "sources": [
@@ -668,10 +668,10 @@
         },
         {
           "slug": "environmental-storytelling",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Environmental storytelling & spatial narrative",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "intro",
           "summary": "Telling stories through prop placement, architecture, wear, and sightlines so players deduce what happened instead of reading lore logs.",
           "sources": [
@@ -683,25 +683,25 @@
         },
         {
           "slug": "ludonarrative-alignment",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Ludonarrative harmony and dissonance",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "core",
           "summary": "Aligning what the mechanics reward with what the story claims—so gameplay verbs reinforce theme instead of contradicting cutscenes.",
           "sources": [
             {
               "title": "Clint Hocking, Ludonarrative Dissonance in Bioshock",
-              "url": "https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html"
+              "url": "http://web.archive.org/web/20201215090936/https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html"
             }
           ]
         },
         {
           "slug": "narrative-pacing-and-framing",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Narrative pacing, tension, and interactive arcs",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "core",
           "summary": "Balancing player-controlled pacing with dramatic structure, beats, quiet valleys, and payoffs across open and linear games.",
           "sources": [
@@ -713,9 +713,10 @@
         },
         {
           "slug": "branching-structures",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Shapes of branching stories",
+          "chapter": "story",
           "level": "intro",
           "summary": "Time cave, gauntlet, branch and bottleneck: what each shape costs to write and how it feels.",
           "sources": [
@@ -727,9 +728,10 @@
         },
         {
           "slug": "storylets",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Storylets",
+          "chapter": "story",
           "level": "core",
           "summary": "Small pieces of story that appear when their conditions are met, instead of one fixed tree.",
           "sources": [
@@ -745,9 +747,10 @@
         },
         {
           "slug": "dynamic-dialogue-rules",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Dialogue that reacts to the world",
+          "chapter": "story",
           "level": "deep",
           "summary": "Match facts about the game against thousands of lines and pick the most specific one.",
           "sources": [
@@ -759,9 +762,10 @@
         },
         {
           "slug": "dialogue-scripting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Writing dialogue in a script language",
+          "chapter": "story",
           "level": "core",
           "summary": "Let writers work in text files with choices and variables, and keep the game code separate.",
           "sources": [
