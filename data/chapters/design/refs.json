@@ -679,5 +679,50 @@
    "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
    "why": "The same principle for interfaces, with worked examples."
   }
+ ],
+ "planning-accessibility": [
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Matthew Gallant, Naughty Dog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "first": true,
+   "why": "More than 60 settings in a shipped game, and three presets so that players can find the ones they need."
+  },
+  {
+   "kind": "article",
+   "title": "Full list",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/full-list/",
+   "why": "A checklist sorted by motor, cognitive, vision, hearing and speech needs, from easy and wide reaching to complex."
+  },
+  {
+   "kind": "article",
+   "title": "Why and how",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/why-and-how/",
+   "why": "Why costs grow over the project, and how to rank the work by reach, impact and cost."
+  },
+  {
+   "kind": "article",
+   "title": "Accessible Player Experiences (APX)",
+   "by": "Accessible Games",
+   "url": "https://accessible.games/accessible-player-experiences/",
+   "why": "Design patterns that start from the barrier instead of the disability, and put access first when time is short."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guidelines",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines",
+   "why": "The full set of guidelines, each with questions that show whether it applies to your game."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103",
+   "why": "How a cue that is only heard or only seen shuts players out, and what to add beside it."
+  }
  ]
 }

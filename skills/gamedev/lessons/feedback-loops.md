@@ -55,8 +55,8 @@ Same as flat games; physical fatigue can act as a hidden negative loop in long V
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [How Games Use Feedback Loops](https://www.youtube.com/watch?v=H4kbJObhcHw) (Mark Brown (Game Maker's Toolkit), 2018). Both kinds of loop, shown in games you may have played, and how Pyre keeps its losers interesting.
 - [Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)](https://eprints.illc.uva.nl/id/document/11998) (Joris Dormans, 2012). Dormans' thesis formalizes feedback in game economies, with Machinations diagrams for positive and negative loops and their effects on play.
+- [How Games Use Feedback Loops](https://www.youtube.com/watch?v=H4kbJObhcHw) (Mark Brown (Game Maker's Toolkit), 2018). Both kinds of loop, shown in games you may have played, and how Pyre keeps its losers interesting.
 - [Rules of Play: Game Design Fundamentals](https://mitpress.mit.edu/9780262240451/rules-of-play/) (Katie Salen, Eric Zimmerman, 2003, Ch. 18 Games as Cybernetic Systems). Positive and negative feedback loops in games, including LeBlanc's examples.
 - [Machinations documentation](https://docs.machinations.io/) (Machinations, 2024). Tool documentation for modelling feedback loops in a running diagram.
 - [Formal Design Tools: Feedback Systems and the Dramatic Structure of Competition](http://algorithmancy.8kindsoffun.com/cgdc99.ppt) (Marc LeBlanc, 1999). The talk the lesson names. Its short rules still hold: negative feedback stabilizes a game and can prolong it, positive feedback can end it.

@@ -55,8 +55,8 @@ A tree you walk up to is seen close and in stereo, so tubes need real thickness 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/#abop) (Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990). The authors' free copy. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
 - [Mathematical models for cellular interactions in development I. Filaments with one-sided inputs](https://doi.org/10.1016/0022-5193(68)90079-9) (Aristid Lindenmayer, 1968). The original paper that introduced the rewriting system, for filaments of cells and not yet for drawing plants.
+- [The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/#abop) (Przemyslaw Prusinkiewicz, Aristid Lindenmayer, 1990). The authors' free copy. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each.
 - [Graphical applications of L-systems](https://graphicsinterface.org/proceedings/gi1986/gi1986-44/) (Przemyslaw Prusinkiewicz, 1986). Where the turtle interpretation comes in: how a string becomes lines and branches on the screen.
 - [Modeling Trees with a Space Colonization Algorithm](https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb) (Adam Runions, Brendan Lane, Przemyslaw Prusinkiewicz, 2007). The attractor-point method for trees that fill a shape, with parameters that map to what landscape designers care about.
 - [Self-organizing tree models for image synthesis](https://doi.org/10.1145/1531326.1531364) (Wojciech Palubicki et al., 2009). Trees that grow from buds competing for light and space, with controls for pruning and bending. The step beyond pure rewriting.

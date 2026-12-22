@@ -208,10 +208,10 @@
           : fast ? 'fast, but small on the screen: this passes the limit, and a smaller or slower effect is still kinder' : flashes ? 'three flashes a second or fewer: this passes the limit, though no game can promise to be safe for everyone' : 'the change is too small to count as a flash',
       };
       U.lanes(ctx, H, [lane], (c, w) => {
-        const x = 24, y = 62, wide = 360, tall = 132, Y = (v) => y + tall - v * tall, X = (t) => x + ((t % SWEEP) / SWEEP) * wide;
+        const x = 24, y = 62, wide = 360, tall = 132, pad = 6, Y = (v) => y + tall - pad - v * (tall - 2 * pad), X = (t) => x + ((t % SWEEP) / SWEEP) * wide;
         U.text(c, 'brightness of the effect', x, y - 12, C.mute, 11);
         U.shape(c, x, y, wide, tall, C.bg2, C.line);
-        c.globalAlpha = 0.6; c.strokeStyle = P.red ? C.accent : C.blue; c.lineWidth = 2; c.beginPath();
+        c.globalAlpha = 0.6; c.strokeStyle = P.red ? C.accent : C.blue; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
         S.trace.forEach(([t, v], k) => { const px = X(t); if (!k || px < X(S.trace[k - 1][0])) c.moveTo(px, Y(v)); else c.lineTo(px, Y(v)); });
         c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
         U.text(c, `one second = ${Math.round(wide / SWEEP)} px`, x, y + tall + 18, C.mute, 11);

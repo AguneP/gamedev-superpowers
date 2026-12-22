@@ -418,5 +418,43 @@
    "FixedMath",
    "deterministic floats"
   ]
+ },
+ "remappable-controls": {
+  "prompt": "Read input through named actions only, with bindings stored as data and saved with the settings. Let the player bind every action to any key or button inside the game, including menus and vehicles, and detect conflicts. Add a hold or toggle setting for each held action and a tap or hold setting for repeated presses. Build every on-screen prompt from the current binding. Reset toggled states on death, pause, cutscenes and loss of focus.",
+  "symptoms": [
+   "players ask to change the keys",
+   "a player with one hand cannot reach the buttons",
+   "holding the button to sprint or aim hurts",
+   "nobody with tired hands gets past the button mashing part",
+   "the prompt shows the wrong key after remapping",
+   "WASD is in the wrong place on a French keyboard"
+  ],
+  "engines": {
+   "unity": "Use Input System actions and apply binding overrides at runtime, which leave the original binding intact. Overrides are not saved with the actions asset, so save and load them yourself. Take prompt text from the binding's display string.",
+   "unreal": "Use Enhanced Input, which supports remapping at runtime. Keep key choices in the player's settings and the hold or toggle rule in one place next to the action. Do not read raw keys in gameplay Blueprints.",
+   "godot": "Change bindings through InputMap with action_erase_event and action_add_event, and write the result to your own settings file. Gameplay should test actions, never key codes."
+  },
+  "vr": "Allow every action to move to the other hand, and offer a toggle for gripping, because carrying an object can mean holding a button for minutes.",
+  "avoid": "Do not count a set of fixed presets as remapping, and do not treat remapping as a fix for fast taps or long holds.",
+  "verify": "Rebind every action to a different key, restart, and play the first level: each action works and each prompt shows the new key. Search gameplay code for raw key names and expect none. Log presses per minute and the longest hold for one level, first with default settings and then with the toggle and hold alternatives on. With an alternative chosen for each action, no required step should need repeated fast presses or a long hold.",
+  "terms": [
+   "remapping",
+   "rebinding",
+   "key bindings",
+   "hold or toggle",
+   "button mashing",
+   "quick time event",
+   "motor accessibility",
+   "one-handed play",
+   "control scheme"
+  ],
+  "levers": [
+   "Which key: whether the hand can reach it",
+   "Tap, hold or toggle: what the finger has to do",
+   "Number of actions and of buttons pressed together: how much there is to reach and remember",
+   "Taps or seconds needed: how much strength and speed the moment asks for",
+   "Automatic help, such as auto sprint: whether the press is needed at all",
+   "Prompts that follow the binding: whether the player still knows what to press"
+  ]
  }
 }

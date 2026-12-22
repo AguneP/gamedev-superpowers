@@ -636,5 +636,57 @@
    "kind": "docs",
    "url": "https://box2d.org/posts/2024/08/determinism/"
   }
+ ],
+ "remappable-controls": [
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 107: Input",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107",
+   "first": true,
+   "why": "Asks for full remapping inside the game and for alternatives to fast presses and long holds, with Gears 5, Minecraft and The Long Dark as examples."
+  },
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Matthew Gallant, Naughty Dog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "why": "A shipped list: every command can be remapped, every hold can be a toggle and every rapid press can be a hold."
+  },
+  {
+   "kind": "article",
+   "title": "Allow controls to be remapped / reconfigured",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
+   "why": "Who needs it, and why the console's own remapping does not replace the game's."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid / provide alternatives to requiring buttons to be held down",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/",
+   "why": "Why holding is harder than pressing, and what toggles and automatic actions each give up."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid repeated inputs (button-mashing/quick time events)",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashingquick-time-events/",
+   "why": "Players describe being stopped by fast presses, and the advice is to simplify them, skip them or turn them off."
+  },
+  {
+   "kind": "docs",
+   "title": "Input Bindings",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.8/manual/ActionBindings.html",
+   "why": "How to override a binding while the game runs, and how to save what the player chose."
+  },
+  {
+   "kind": "docs",
+   "title": "KeyboardEvent: code property",
+   "by": "MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
+   "why": "The difference between a key's position and its letter, which decides where WASD lands on an AZERTY keyboard."
+  }
  ]
 }

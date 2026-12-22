@@ -580,6 +580,46 @@
   }
  },
  {
+  "slug": "planning-accessibility",
+  "num": "",
+  "name": "Accessibility from the start",
+  "level": "intro",
+  "tagline": "Find what stops people from playing, while it is still cheap to change",
+  "text": "Your level has a rock that falls after a rumble. You stop in time, every time. A friend plays with the sound off and dies again and again, with no idea why. The level was meant to test reactions. It also tests hearing, and nobody chose that.\n\nA ==barrier== is a spot where the game asks for an ability that is not part of the challenge you wanted. It can be hearing, telling red from green, tapping fast or reading small letters. An ==option== opens a second way through: a caption for the rumble, a symbol on the bottle, a hold in place of the taps. The person does not have to change. The game does.\n\nThe demo is one short level with three barriers and five pretend players. One of them hears well and has quick hands, but today holds a sleeping baby. Turn on the options one by one and watch the count of players who can finish.\n\nStarting late is what makes this expensive. A second cue costs little while the rock is a sketch. Near release it means new art, new code and new tests. You will not remove every barrier, so begin with those that stop people completely.",
+  "sections": [
+   [
+    "When to use it",
+    "While the idea is still a page of text, and again with each new mechanic. For each action, write down what the player must see, hear, press, read and remember. Then ask what happens to someone who cannot do one of those. Keep the difficulty you chose on purpose, and remove the difficulty that got in by accident."
+   ],
+   [
+    "Implementation example",
+    "```\n// One row for each moment of the game\nmoment        asks for         second way            blocks?\nfalling rock  hearing          caption + shadow      yes\npotions       telling colors   symbol on the bottle  yes\ngate          fast taps        hold, or skip         yes\nlore notes    small text       text size setting     no\n\n// Fix first: rows that block, reach many people, and cost\n// more the later they are done\n```"
+   ],
+   [
+    "Common mistakes",
+    "Waiting for the last month, when the only fixes left are small ones. Hiding the options deep in a menu that itself cannot be read. Calling the options an easy mode, which mixes up challenge and access. Offering a long list of settings with no presets, so nobody finds theirs. Guessing for people with disabilities when you could invite some of them to playtest."
+   ]
+  ],
+  "related": [
+   [
+    "remappable-controls",
+    "Controls people can change"
+   ],
+   [
+    "readable-text",
+    "Text people can read"
+   ],
+   [
+    "subtitles-and-captions",
+    "Subtitles and captions"
+   ],
+   [
+    "more-than-one-cue",
+    "More than color, more than sound"
+   ]
+  ]
+ },
+ {
   "slug": "readable-text",
   "num": "",
   "name": "Text people can read",

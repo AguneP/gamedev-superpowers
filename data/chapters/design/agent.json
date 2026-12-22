@@ -431,5 +431,41 @@
    "Sound and haptics: reach the player who is looking elsewhere",
    "Fewer color-coded things: less to tell apart"
   ]
+ },
+ "planning-accessibility": {
+  "prompt": "Before building a mechanic, list what it requires the player to see, hear, press, read, remember and time. For each requirement that is not the intended challenge, add a second way through: another cue, another input or a skip. Order the work by whether the barrier blocks progress, how many players it reaches and how much more it would cost later. Store the options in one settings object, save it, make it reachable before the first scene, and offer presets for vision, hearing and motor needs.",
+  "symptoms": [
+   "accessibility was left for the end of the project",
+   "players with disabilities say they cannot finish the game",
+   "we do not know which accessibility options to add first",
+   "someone playing with the sound off keeps dying",
+   "there are many options and nobody finds them"
+  ],
+  "engines": {
+   "unity": "Keep the options in one saved settings object that systems subscribe to, and show the menu before the first scene. Test each option from a build, because it has to survive a restart.",
+   "unreal": "Keep the options in your GameUserSettings subclass, and have UI, audio and input read them from there. Show the menu before the first map with gameplay.",
+   "godot": "Keep the options in one autoload that saves to a ConfigFile and emits a signal when a value changes, so scenes can react without a restart."
+  },
+  "vr": "Add reach, height, standing, turning and the use of both hands to the list of things a moment can ask for.",
+  "avoid": "Do not lower the intended challenge as a substitute for removing a barrier, and do not lock rewards or endings behind having the options off.",
+  "verify": "List every required moment of one level with the ability it asks for and its second way through, and expect no blocking row without one. Then play the level four times: with the sound off, in grayscale, without rapid presses, and with one hand. Record where each run stops. Include people with disabilities in the playtest, because these runs only find the obvious barriers.",
+  "terms": [
+   "accessibility",
+   "barrier",
+   "inclusive design",
+   "accessibility options",
+   "assist mode",
+   "accessibility presets",
+   "situational impairment",
+   "disability"
+  ],
+  "levers": [
+   "What each moment asks for: which players it can stop",
+   "A second cue or input: whether there is another way through",
+   "When it is planned: how much it costs",
+   "Defaults, presets and placement: whether players find the option",
+   "Skips: whether one moment can end the whole game",
+   "Playtests with disabled players: whether the real barriers are known"
+  ]
  }
 }

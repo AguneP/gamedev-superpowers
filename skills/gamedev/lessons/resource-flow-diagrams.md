@@ -45,8 +45,8 @@ Same as flat games.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Designer's Notebook: Machinations, A New Way to Design Game Mechanics](https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics) (Ernest Adams, 2012). Introduces the diagrams with pictures, one node at a time: pools, connections, sources and drains, until a small economy runs.
 - [Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)](https://eprints.illc.uva.nl/id/document/11998) (Joris Dormans, 2012). Dormans' thesis defines the Machinations notation (pools, sources, drains, converters, gates, feedback) and analyzes real game economies with it.
+- [The Designer's Notebook: Machinations, A New Way to Design Game Mechanics](https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics) (Ernest Adams, 2012). Introduces the diagrams with pictures, one node at a time: pools, connections, sources and drains, until a small economy runs.
 - [Machinations documentation](https://docs.machinations.io/) (Machinations, 2024). Documentation of the current Machinations tool, with the node types and how to run diagrams.
 - [Value chains: A method for creating and balancing faucet-and-drain game economies](https://lostgarden.com/2021/12/12/value-chains/) (Daniel Cook, 2021). Value chains: a practical method for mapping and balancing faucet-and-drain economies step by step.
 - [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 6, Economic Systems). The kinds of resources and flows that a diagram like this has to hold.

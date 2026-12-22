@@ -44,7 +44,7 @@ Keep local hand feedback immediate while waiting for confirmation. Let the share
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
+- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication (RPCs as Serialized Objects)). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
 - [RPC vs NetworkVariable](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/learn/rpcvnetvar.html) (Unity, NGO 2.13, Choosing between NetworkVariables or RPCs). Explains why a connected audience and a future observer need different information.
 - [Replicated Object Execution Order](https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine) (Epic Games, UE 5, RPCs and replicated properties). Check the actual ordering guarantees before coupling messages.
-- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication (RPCs as Serialized Objects)). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
 - [High-level multiplayer](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html) (Godot Engine, stable). RPC modes, authority and MultiplayerSynchronizer for replicated state.

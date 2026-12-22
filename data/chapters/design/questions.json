@@ -212,5 +212,14 @@
    "Make both outlines thicker and brighter, so that they are easier to notice"
   ],
   "why": "The shape works with any color vision, and choosing colors helps when there is no time to read it. A filter also changes everything that was fine, and thicker outlines are noticed sooner but confused just as often."
+ },
+ "planning-accessibility": {
+  "question": "You have a week for accessibility in a game that is half built. Which of these do you take first?",
+  "answers": [
+   "The door code that is only spoken aloud and is needed to go on",
+   "The menu animation that some playtesters found slow and annoying",
+   "The optional note in small text that adds a detail to the story"
+  ],
+  "why": "The spoken code stops deaf players and anyone with the sound off, and the game ends there for them. The note deserves larger text too, but missing it does not block progress. The animation is a matter of taste."
  }
 }

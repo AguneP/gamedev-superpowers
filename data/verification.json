@@ -13193,30 +13193,6 @@
   "blocked": false,
   "page_title": "2. Hardware-Overview"
  },
- "https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-",
-  "blocked": false,
-  "page_title": "Building an AI Sensory System: Examining The Design of Thief: The Dark Project"
- },
- "https://pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations",
-  "blocked": false,
-  "page_title": "Applying Transformations"
- },
- "https://docs.unity.com/en-us/engine/6000.0/manual/animation-section/animation-mecanim/animation-clips/animation-editor-guide/animeditor-animation-curves": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/animation-section/animation-mecanim/animation-clips/animation-editor-guide/animeditor-animation-curves",
-  "blocked": false,
-  "page_title": "Use Animation curves • Animation window • 6000.0 • Unity Editor"
- },
  "https://www.gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices": {
   "ok": true,
   "how": "http",
@@ -13225,30 +13201,6 @@
   "blocked": false,
   "page_title": "How to do subtitles well – basics and good practices"
  },
- "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
-  "blocked": false,
-  "page_title": "Vector math &mdash; Godot Engine (stable) documentation in English"
- },
- "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage-depth-bias": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage-depth-bias",
-  "blocked": false,
-  "page_title": "Depth Bias - Win32 apps | Microsoft Learn"
- },
- "http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/",
-  "blocked": false,
-  "page_title": "Billboards"
- },
  "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104": {
   "ok": true,
   "how": "http",
@@ -13256,29 +13208,6 @@
   "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104",
   "blocked": false,
   "page_title": "XBOX Accessibility Guideline 104 - Microsoft Game Dev | Microsoft Learn"
- },
- "https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days",
-  "blocked": false,
-  "page_title": "How to Prototype a Game in Under 7 Days"
- },
- "https://www.gamedeveloper.com/design/exploring-pico-8-and-what-makes-a-design-space-cozy-": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gamedeveloper.com/design/exploring-pico-8-and-what-makes-a-design-space-cozy-",
-  "blocked": false,
-  "page_title": "Exploring PICO-8 and what makes a design space 'cozy'"
- },
- "https://news.stanford.edu/stories/2014/04/walking-vs-sitting-042414": {
-  "ok": false,
-  "how": "http",
-  "status": 403,
-  "final": "https://news.stanford.edu/stories/2014/04/walking-vs-sitting-042414",
-  "blocked": true
  },
  "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101": {
   "ok": true,
@@ -13320,13 +13249,6 @@
   "blocked": false,
   "page_title": "Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C"
  },
- "10.1109/ICHR.2006.321385": {
-  "ok": true,
-  "how": "crossref",
-  "found_title": "Capture Point: A Step toward Humanoid Push Recovery",
-  "found_year": 2006,
-  "score": 1.0
- },
  "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103": {
   "ok": true,
   "how": "http",
@@ -13334,30 +13256,6 @@
   "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103",
   "blocked": false,
   "page_title": "XBOX Accessibility Guideline 103 - Microsoft Game Dev | Microsoft Learn"
- },
- "https://www.youtube.com/watch?v=0m60QbT85Tc": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=0m60QbT85Tc",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.youtube.com/watch?v=QyMsF31NdNc": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=QyMsF31NdNc",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
-  "blocked": false,
-  "page_title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold | WAI | W3C"
  },
  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html": {
   "ok": true,
@@ -13367,14 +13265,6 @@
   "blocked": false,
   "page_title": "Understanding Success Criterion 1.4.1: Use of Color | WAI | W3C"
  },
- "https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine",
-  "blocked": false,
-  "page_title": "Spatialization Overview in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
- },
  "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html": {
   "ok": true,
   "how": "http",
@@ -13382,102 +13272,6 @@
   "final": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
   "blocked": false,
   "page_title": "A Physiologically-based Model for Simulation of Color Vision\r\n      Deficiency"
- },
- "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
-  "blocked": false,
-  "page_title": "CUDA Programming Guide &#8212; CUDA Programming Guide"
- },
- "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/2d-urp/2d-pixelperfect/ref",
-  "blocked": false,
-  "page_title": "Pixel Perfect Camera component reference for URP • Scale and rotate pixel art precisely in URP • 6000.7 • Unity Editor"
- },
- "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
-  "blocked": false,
-  "page_title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
- },
- "https://www.youtube.com/watch?v=8M2V5Pv6_1A": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=8M2V5Pv6_1A",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.youtube.com/watch?v=7Co_8dC2zb8": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=7Co_8dC2zb8",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.youtube.com/watch?v=3FVN_Ze7bzw": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=3FVN_Ze7bzw",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/",
-  "blocked": false,
-  "page_title": "Overwatch's high bandwidth update is live, here's a rundown of what it means | PC Gamer"
- },
- "https://www.youtube.com/watch?v=sJFnWZH5FXc": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=sJFnWZH5FXc",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.youtube.com/watch?v=x8TO-nrUtSI": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=x8TO-nrUtSI",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
-  "blocked": false,
-  "page_title": "Compare Current and Previous GeForce Series of Graphics Cards | NVIDIA"
- },
- "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-optimization_and_best_practices/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-optimization_and_best_practices/",
-  "blocked": false,
-  "page_title": "Optimization and best practices - AMD GPUOpen"
- },
- "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html",
-  "blocked": false,
-  "page_title": "Debugger panel &mdash; Godot Engine (stable) documentation in English"
  },
  "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/": {
   "ok": true,
@@ -13495,86 +13289,6 @@
   "blocked": false,
   "page_title": "If any subtitles / captions are used, present them in a clear, easy to read way &#8211; Game Accessibility Guidelines"
  },
- "https://unity.com/how-to/best-practices-for-profiling-game-performance": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://unity.com/how-to/best-practices-for-profiling-game-performance",
-  "blocked": false,
-  "page_title": "Best practices for profiling game performance | Unity"
- },
- "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.html",
-  "blocked": false,
-  "page_title": "Cloth Simulation"
- },
- "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/learn/rpcvnetvar.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/learn/rpcvnetvar.html",
-  "blocked": false,
-  "page_title": "RPC vs NetworkVariable | Netcode for GameObjects | 2.13.3"
- },
- "https://lettier.github.io/3d-game-shaders-for-beginners/film-grain.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://lettier.github.io/3d-game-shaders-for-beginners/film-grain.html",
-  "blocked": false,
-  "page_title": "Film Grain | 3D Game Shaders For Beginners"
- },
- "https://lettier.github.io/3d-game-shaders-for-beginners/lookup-table.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://lettier.github.io/3d-game-shaders-for-beginners/lookup-table.html",
-  "blocked": false,
-  "page_title": "Lookup Table | 3D Game Shaders For Beginners"
- },
- "https://tinywarriorgames.com/2019/01/04/game-development-pixel-art-sub-pixel-animation/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://tinywarriorgames.com/2019/01/04/game-development-pixel-art-sub-pixel-animation/",
-  "blocked": false,
-  "page_title": "Game Development: Pixel Art Sub-Pixel Animation | Tiny Warrior Games!"
- },
- "https://ameye.dev/notes/rendering-outlines/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://ameye.dev/notes/rendering-outlines/",
-  "blocked": false,
-  "page_title": "5 ways to draw an outline"
- },
- "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine",
-  "blocked": false,
-  "page_title": "Post Process Effects in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
- },
- "https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html",
-  "blocked": false,
-  "page_title": "Screen Space Reflection | 3D Game Shaders For Beginners"
- },
- "https://gafferongames.com/post/physics_in_3d/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://gafferongames.com/post/physics_in_3d/",
-  "blocked": false,
-  "page_title": "Physics in 3D | Gaffer On Games"
- },
  "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118": {
   "ok": true,
   "how": "http",
@@ -13582,22 +13296,6 @@
   "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118",
   "blocked": false,
   "page_title": "XBOX Accessibility Guideline 118 - Microsoft Game Dev | Microsoft Learn"
- },
- "https://cdn.akamai.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://cdn.akamai.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics",
-  "blocked": false,
-  "page_title": "The Designer's Notebook: Machinations, A New Way to Design Game Mechanics"
  },
  "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/": {
   "ok": true,
@@ -13615,30 +13313,6 @@
   "blocked": false,
   "page_title": "GitHub - electronicarts/IRIS: EA’s photosensitivity analysis tool · GitHub"
  },
- "https://tung.github.io/posts/simplest-non-problematic-damage-formula/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://tung.github.io/posts/simplest-non-problematic-damage-formula/",
-  "blocked": false,
-  "page_title": "The Simplest Non-Problematic Damage Formula | Tung&#x27;s Word Box"
- },
- "http://john-chapman-graphics.blogspot.com/2013/01/per-object-motion-blur.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "http://john-chapman-graphics.blogspot.com/2013/01/per-object-motion-blur.html",
-  "blocked": false,
-  "page_title": "john-chapman-graphics: Per-Object Motion Blur"
- },
- "https://www.youtube.com/watch?v=H4kbJObhcHw": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=H4kbJObhcHw",
-  "blocked": false,
-  "page_title": null
- },
  "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/": {
   "ok": true,
   "how": "http",
@@ -13655,14 +13329,6 @@
   "blocked": false,
   "page_title": "Ensure no essential information is conveyed by a fixed colour alone &#8211; Game Accessibility Guidelines"
  },
- "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html",
-  "blocked": false,
-  "page_title": "Cinemachine Brain component | Cinemachine | 3.1.8"
- },
  "https://trace.umd.edu/peat/": {
   "ok": true,
   "how": "http",
@@ -13670,101 +13336,6 @@
   "final": "https://trace.umd.edu/peat/",
   "blocked": false,
   "page_title": "Photosensitive Epilepsy Analysis Tool (PEAT) - TRACE RERC"
- },
- "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/texture-loading/texture-streaming",
-  "blocked": false,
-  "page_title": "Optimizing GPU texture memory with mipmap streaming • Texture optimization • 6000.0 • Unity Editor"
- },
- "https://github.com/lz4/lz4": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://github.com/lz4/lz4",
-  "blocked": false,
-  "page_title": "GitHub - lz4/lz4: Extremely Fast Compression algorithm · GitHub"
- },
- "https://steamdeck.com/en/tech/deck": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.steamdeck.com/en/tech/deck",
-  "blocked": false,
-  "page_title": "Steam Deck :: Tech Specs"
- },
- "https://catlikecoding.com/unity/tutorials/advanced-rendering/depth-of-field/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://catlikecoding.com/unity/tutorials/advanced-rendering/depth-of-field/",
-  "blocked": false,
-  "page_title": "Depth of Field"
- },
- "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
-  "blocked": false,
-  "page_title": "Skinning with Dual Quaternions"
- },
- "https://docs.godotengine.org/en/stable/tutorials/rendering/texture_streaming.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.godotengine.org/en/stable/tutorials/rendering/texture_streaming.html",
-  "blocked": false,
-  "page_title": "Texture streaming &mdash; Godot Engine (stable) documentation in English"
- },
- "https://medium.com/@alen.ladavac/the-elusive-frame-timing-168f899aec92": {
-  "ok": false,
-  "how": "http",
-  "status": 403,
-  "final": "https://medium.com/@alen.ladavac/the-elusive-frame-timing-168f899aec92",
-  "blocked": true
- },
- "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-mipmaps-introduction.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/textures-getting-started/texture-mipmaps-introduction",
-  "blocked": false,
-  "page_title": "Mipmaps • Get started with textures • 6000.0 • Unity Editor"
- },
- "http://algorithmancy.8kindsoffun.com/cgdc99.ppt": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "http://algorithmancy.8kindsoffun.com/cgdc99.ppt",
-  "blocked": false,
-  "page_title": null
- },
- "https://www.riotgames.com/en/news/determinism-league-legends-implementation": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.riotgames.com/en/news/determinism-league-legends-implementation",
-  "blocked": false,
-  "page_title": "Determinism in League of Legends: Implementation | Riot Games"
- },
- "https://www.engadget.com/2007/11/09/bungie-net-and-halo-3-stats-get-a-hot-upgrade/": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.engadget.com/2007-11-09-bungie-net-and-halo-3-stats-get-a-hot-upgrade.html",
-  "blocked": false,
-  "page_title": "Bungie.net and Halo 3 stats get a hot upgrade [update]"
- },
- "https://www.youtube.com/watch?v=RDCCyrC1sto": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://www.youtube.com/watch?v=RDCCyrC1sto",
-  "blocked": false,
-  "page_title": null
  },
  "https://unicode-org.github.io/icu/userguide/format_parse/messages/": {
   "ok": true,
@@ -13789,30 +13360,6 @@
   "final": "https://www.w3.org/International/articles/article-text-size",
   "blocked": false,
   "page_title": "Text size in translation"
- },
- "https://learnopengl.com/Getting-started/Textures": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://learnopengl.com/Getting-started/Textures",
-  "blocked": false,
-  "page_title": "LearnOpenGL - Textures"
- },
- "https://docs.unity3d.com/6000.7/Documentation/Manual/configurable-enter-play-mode.html": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/code-reload-serialization/code-reload/code-reloading-editor/configurable-enter-play-mode",
-  "blocked": false,
-  "page_title": "Configuring how Unity enters Play mode • Code and scene reload on entering Play mode • 6000.7 • Unity Editor"
- },
- "https://gdcvault.com/play/1025331/Inertialization-High-Performance-Animation-Transitions": {
-  "ok": true,
-  "how": "http",
-  "status": 200,
-  "final": "https://gdcvault.com/play/1025331/Inertialization-High-Performance-Animation-Transitions",
-  "blocked": false,
-  "page_title": "GDC Vault - Inertialization: High-Performance Animation Transitions in 'Gears of War'"
  },
  "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming": {
   "ok": true,
@@ -13870,43 +13417,92 @@
   "blocked": false,
   "page_title": "Pseudolocalization - Globalization | Microsoft Learn"
  },
- "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-signed-distance-field-text-rendering-in-unreal-engine": {
+ "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code": {
   "ok": true,
   "how": "http",
   "status": 200,
-  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-signed-distance-field-text-rendering-in-unreal-engine",
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
   "blocked": false,
-  "page_title": "Using Signed Distance Field Text Rendering in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+  "page_title": "KeyboardEvent: code property - Web APIs | MDN"
  },
- "https://learnopengl.com/Advanced-Lighting/Normal-Mapping": {
+ "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed": {
   "ok": true,
   "how": "http",
   "status": 200,
-  "final": "https://learnopengl.com/Advanced-Lighting/Normal-Mapping",
+  "final": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
   "blocked": false,
-  "page_title": "LearnOpenGL - Normal Mapping"
+  "page_title": "The Last of Us Part II: Accessibility features detailed &#8211; PlayStation.Blog"
  },
- "https://discussions.unity.com/t/tutorial-character-stats-aka-attributes-system/682458": {
+ "https://accessible.games/accessible-player-experiences/": {
   "ok": true,
   "how": "http",
   "status": 200,
-  "final": "https://discussions.unity.com/t/tutorial-character-stats-aka-attributes-system/682458",
+  "final": "https://accessible.games/accessible-player-experiences/",
   "blocked": false,
-  "page_title": "[Tutorial] Character Stats (aka Attributes) System - Unity Learn - Unity Discussions"
+  "page_title": "Accessible Player Experiences (APX) - Accessible Games"
  },
- "https://algorithmicbotany.org/papers/#abop": {
+ "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107": {
   "ok": true,
   "how": "http",
   "status": 200,
-  "final": "https://algorithmicbotany.org/papers/#abop",
+  "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107",
   "blocked": false,
-  "page_title": "Algorithmic Botany: Publications"
+  "page_title": "XBOX Accessibility Guideline 107 - Microsoft Game Dev | Microsoft Learn"
  },
- "https://developers.meta.com/horizon/documentation/unity/os-app-spacewarp/": {
-  "ok": false,
+ "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines": {
+  "ok": true,
   "how": "http",
-  "status": 400,
-  "final": "https://developers.meta.com/horizon/documentation/unity/os-app-spacewarp/",
-  "blocked": true
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guidelines - Microsoft Game Dev | Microsoft Learn"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.8/manual/ActionBindings.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.8/manual/ActionBindings.html",
+  "blocked": false,
+  "page_title": "Input Bindings | Input System | 1.8.2"
+ },
+ "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/",
+  "blocked": false,
+  "page_title": "Avoid / provide alternatives to requiring buttons to be held down &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/why-and-how/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/why-and-how/",
+  "blocked": false,
+  "page_title": "Why and how &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashingquick-time-events/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashing-quick-time-events/",
+  "blocked": false,
+  "page_title": "Avoid repeated inputs (button-mashing/quick time events) &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
+  "blocked": false,
+  "page_title": "Allow controls to be remapped / reconfigured &#8211; Game Accessibility Guidelines"
+ },
+ "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "blocked": false,
+  "page_title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold | WAI | W3C"
  }
 }

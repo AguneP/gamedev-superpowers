@@ -59,8 +59,8 @@ SSR is risky in VR: each eye sees a different screen, so rays that hit in one ey
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Screen Space Reflection, 3D Game Shaders For Beginners](https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html) (David Lettier, 2019). The ray march explained in small steps with pictures, from the reflected ray to the refinement and the fade at the edges.
 - [Efficient GPU Screen-Space Ray Tracing](https://jcgt.org/published/0003/04/04/) (Morgan McGuire, Michael Mara, 2014). Perspective-correct DDA marching in screen space so every step moves one pixel, with complete shader code and the thickness test.
+- [Screen Space Reflection, 3D Game Shaders For Beginners](https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html) (David Lettier, 2019). The ray march explained in small steps with pictures, from the reflected ray to the refinement and the fade at the edges.
 - [Stochastic Screen-Space Reflections](https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx) (Tomasz Stachowiak (Frostbite, EA), 2015). Glossy SSR for Mirror's Edge Catalyst: importance-sampled rays, hit reuse between neighbors, Hi-Z tracing and temporal resolve.
 - [Reflections and Volumetrics of Killzone Shadow Fall](https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx) (Michal Valient (Guerrilla Games), 2014). A shipped PS4 reflection system that layers SSR over local cube maps, with the fallback rules between them.
 - [FidelityFX Stochastic Screen Space Reflections (SSSR)](https://gpuopen.com/fidelityfx-sssr/) (AMD GPUOpen, 2020). Open-source, production-quality Hi-Z SSR with denoising, ready to drop into an engine.

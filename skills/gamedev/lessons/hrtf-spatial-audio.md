@@ -45,8 +45,8 @@ Required: the listener must follow the tracked head every frame, and sources mus
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Spatialization Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine) (Epic Games, 2026). Explains in plain words how two ears find a sound (level, delay and the shape of the ear) and how panning, soundfields and binaural audio use that.
 - [The CIPIC HRTF Database](https://doi.org/10.1109/ASPAA.2001.969552) (Algazi, Duda, Thompson, Avendano, 2001). Measured HRTFs of 45 subjects, showing how much ears differ.
+- [Spatialization Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine) (Epic Games, 2026). Explains in plain words how two ears find a sound (level, delay and the shape of the ear) and how panning, soundfields and binaural audio use that.
 - [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html) (Gardner, Martin (MIT Media Lab), 1994). A widely used public HRTF set measured on a dummy head.
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, SDK). HRTF binaural rendering, occlusion and propagation for games.
 - [Overwatch: The Elusive Goal: Play by Sound](https://www.gdcvault.com/play/1023010/) (Blizzard Entertainment, GDC 2016). Mixing and spatial cues designed so players can locate threats by ear.

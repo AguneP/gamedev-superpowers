@@ -618,5 +618,45 @@
     "Audio attenuation"
    ]
   ]
+ },
+ {
+  "slug": "remappable-controls",
+  "num": "",
+  "name": "Controls people can change",
+  "level": "core",
+  "tagline": "Let players choose the key, and how it has to be pressed",
+  "text": "Your game opens a gate by hammering E. One player has a broken arm and plays with the other hand. Another has hands that hurt when they tap fast. To you the gate is a small moment. For them it is the end of the game.\n\nTwo separate things need to change. The first is where the control sits. ==Remapping== lets the player put each action on any key or button they can reach. The second is what the finger has to do there. A ==hold== can replace fast taps, and a ==toggle== can replace a hold: one press starts the action and the next one stops it. Remapping alone does not help someone who cannot tap fast, because the new key asks for the same tapping.\n\nThe demo counts this. A pretend player taps too slowly, so the gate keeps falling, and moving the action to another key changes nothing. Switch to hold and it takes few presses, but the hand has to last. Switch to toggle and one short press opens the gate.\n\nThe cost depends on when you start. If your code asks for the action and never for the key, all of this is a few settings. If the letter E is written all over the code, it is a rewrite.",
+  "sections": [
+   [
+    "When to use it",
+    "In every game with buttons, from the first prototype. Name the actions first and bind keys to them after. Offer hold or toggle for anything held for long, such as aiming, sprinting and crouching, and a hold or a skip for anything tapped fast. The console's own remapping is a safety net: only the game can show the right button in its prompts, or keep separate bindings for walking and driving."
+   ],
+   [
+    "Implementation example",
+    "```\n// Gameplay asks about the action, never about the key\nkey = bindings[action]            // saved with the settings\n\nswitch pressMode[action]:\n  hold:    active = isDown(key)\n  toggle:  if wentDown(key): active = !active\n\n// a prompt that wants fast taps\nif repeatMode == TAP and wentDown(key): progress += perTap\nif repeatMode == HOLD and isDown(key):  progress += rate * dt\n\nprompt.text = displayName(key)    // follows the player's choice\n```"
+   ],
+   [
+    "Common mistakes",
+    "Remapping the key while the prompts and the tutorial still show the old one. Leaving a few actions fixed, often the menu, the Esc key or the vehicle controls. Only swapping two buttons, so an action cannot go to a free one. Letting a new binding take a key without telling the player which action lost it. Leaving a toggle switched on after a death or a cutscene, so the character sprints alone."
+   ]
+  ],
+  "related": [
+   [
+    "input-actions",
+    "Input actions and bindings"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "more-than-one-cue",
+    "More than color, more than sound"
+   ],
+   [
+    "readable-text",
+    "Text people can read"
+   ]
+  ]
  }
 ]

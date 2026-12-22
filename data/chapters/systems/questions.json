@@ -234,5 +234,14 @@
     "why": "Fixed-point precision is uniform with a hard floor at 2^(-F). A step of 0.00001 is only about two thirds of a unit, so cutting it to a whole number gives zero, every tick. (Rounding would not help much: it would move one whole unit, half again too fast.) Carry the remainder in an accumulator or choose a finer scale."
    }
   ]
+ },
+ "remappable-controls": {
+  "question": "Players can move every action to any key. One still writes that they cannot get past the boss, where E must be tapped quickly to break free. What do you add?",
+  "answers": [
+   "A setting that lets them hold the button instead of tapping it",
+   "A second key for the same action, so they can choose either one",
+   "A larger prompt on screen that shows which key has to be tapped"
+  ],
+  "why": "The barrier is the speed of the presses, and every key asks for the same speed. Holding changes what the finger has to do. Some players cannot hold for long either, so a skip helps even more people."
  }
 }

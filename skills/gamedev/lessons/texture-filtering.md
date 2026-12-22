@@ -56,8 +56,8 @@ Floors and walls are seen at grazing angles all the time in VR; use anisotropic 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Textures](https://learnopengl.com/Getting-started/Textures) (Joey de Vries). Nearest, linear and mipmapped sampling side by side, with pictures and the code that switches between them.
 - [Fundamentals of Texture Mapping and Image Warping](https://www.cs.cmu.edu/~ph/texfund/texfund.pdf) (Paul S. Heckbert, 1989). Why texture sampling is a resampling problem, and how point, bilinear and elliptical filters (the basis of anisotropic filtering) relate.
+- [Textures](https://learnopengl.com/Getting-started/Textures) (Joey de Vries). Nearest, linear and mipmapped sampling side by side, with pictures and the code that switches between them.
 - [Survey of Texture Mapping](https://doi.org/10.1109/MCG.1986.276672) (Paul S. Heckbert, 1986). Short overview of the mapping and filtering choices.
 - [Physically Based Rendering, 4th ed.](https://pbr-book.org/) (Pharr, Jakob, Humphreys, 2023, Texture sampling and antialiasing (Ch. 10 Textures and Materials)). Rigorous treatment of filter footprints and ray differentials.
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.

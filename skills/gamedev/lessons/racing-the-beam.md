@@ -51,8 +51,8 @@ Headset compositors time frames to the panel's scan-out. Late frames are reproje
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Racing the Beam Explained - Atari 2600 CPU vs. CRT Television](https://www.youtube.com/watch?v=sJFnWZH5FXc) (Retro Game Mechanics Explained, 2021). Shows the beam and the program side by side, one line at a time, with real game screens.
 - [Stella Programmer's Guide](https://www.atariage.com/2600/programming/2600_101/docs/stella.html) (Steve Wright, 1979, Sections 3.1 and 3.2 on horizontal timing and synchronization). Relates 228 color clocks to 76 CPU cycles and explains how the program waits for a new line.
+- [Racing the Beam Explained - Atari 2600 CPU vs. CRT Television](https://www.youtube.com/watch?v=sJFnWZH5FXc) (Retro Game Mechanics Explained, 2021). Shows the beam and the program side by side, one line at a time, with real game screens.
 - [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapter 2, Combat). How the machine's hardware shaped Combat, the first of six games the book follows.
 - [Atari 2600 Programming for Newbies - Sessions 3 and 6: The TIA and the 6502](https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-03.html) (Andrew Davie, The TIA and the 6502). Works through the three color clocks per CPU cycle and synchronization with WSYNC.
 - [Atari Video Computer System 2600](https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html) (Marko Mäkelä, Internal memory). Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip.

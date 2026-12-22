@@ -40,6 +40,7 @@
      "teaching-through-level-design",
      "telegraphing",
      "readable-text",
+     "planning-accessibility",
      "feedback-latency",
      "flow-and-difficulty",
      "risk-reward",
@@ -270,6 +271,7 @@
      "async-asset-loading",
      "chunk-streaming",
      "save-games",
+     "remappable-controls",
      "save-migrations",
      "script-vm",
      "fixed-point-math"
