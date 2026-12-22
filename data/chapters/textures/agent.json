@@ -114,7 +114,12 @@
    "Alpha coverage: cut-out leaves thin out with distance without it.",
    "Normal and roughness maps: sparkling highlights need wider roughness in small levels.",
    "Edge aliasing: shimmer on outlines is a job for anti-aliasing."
-  ]
+  ],
+  "bar": {
+   "shipped": "Cut-out textures keep their coverage down the mip chain: for each level the alpha is rescaled so the same share of texels passes the alpha test as in the base level, and the same is done where alpha-to-coverage is used.",
+   "tells": "Tree crowns, fences and grass cards thin out and turn see-through as they get farther away; the far forest looks sparser than the near one.",
+   "source": "Computing Alpha Mipmaps"
+  }
  },
  "gamma-linear": {
   "prompt": "Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.",
@@ -194,7 +199,12 @@
    "Normal map convention: a flipped green channel turns bumps into dents.",
    "Exposure and tone mapping: make correct materials look flat or burnt.",
    "Smoothness or roughness: an inverted map swaps shiny and dull."
-  ]
+  ],
+  "bar": {
+   "shipped": "Every material fills the same few attributes, base color, smoothness, metal mask, reflectance and normal, chosen so decals can blend them, fine crevices come from a baked micro-occlusion applied to direct and indirect light, and debug views flag texture values outside their valid range for artists.",
+   "tells": "Materials that look right in one lighting and wrong in another; base color maps with shadows or near-black and near-white values; nobody can tell which texture is out of range without opening it; crevices lit as brightly as the surface.",
+   "source": "Moving Frostbite to Physically Based Rendering 3.0"
+  }
  },
  "normal-map": {
   "prompt": "Match the tangent basis used for baking. Decode normal channels as linear data and reconstruct missing Z if needed. Apply the tangent handedness when building the bitangent. Normalize after transforming. Start at a strength of 1, the baked value. Test a mirrored seam under a rotating light before changing the green-channel convention.",
@@ -277,7 +287,13 @@
    "Parallax step count and depth: too few steps or too much depth makes layers and swimming.",
    "Import filter: a color flag or 8-bit conversion on import destroys a good 16-bit file.",
    "Collision resolution: a coarser collider makes feet float or sink."
-  ]
+  ],
+  "bar": {
+   "shipped": "One heightfield drives a mesh generated at run time, ground clamping of vegetation and objects, and composited ground textures; it is streamed as quadtree tiles with overlapping borders in priority order, and newly composited texture tiles fade in over the coarser ones.",
+   "tells": "Trees and rocks float or sink where the drawn ground differs from the placement data; cracks between tiles; ground snaps to sharp as tiles arrive; terraced steps from too little height precision.",
+   "cost": "Battlefield 3 on PS3: about 2.5 to 3 ms to render the full screen from the composited virtual texture.",
+   "source": "Terrain in Battlefield 3: A modern, complete and scalable system"
+  }
  },
  "texture-compression": {
   "prompt": "Choose a format per texture and platform. Desktop and consoles: BC7 for color, BC1 for opaque color where memory is tight, BC5 for normal maps, BC4 for one channel, BC6H for HDR. Mobile: ASTC 4x4 for normal maps and small text, 6x6 for most color, 8x8 for soft or distant textures, with ETC2 as the fallback for old devices. Leave pixel art and data tables uncompressed. Compare each important texture with its source at the same mip, and log the bytes of every level.",
@@ -345,7 +361,13 @@
    "UV scale and bounds: a wrong texel density or bounding box asks for the wrong level.",
    "Level of detail bias and quality settings: can cap the resolution below what streaming delivers.",
    "Disk and decompression: the real limit on slow drives."
-  ]
+  ],
+  "bar": {
+   "shipped": "Small mips stay resident, larger ones are added and dropped one at a time and ranked by how many screen pixels each would actually cover, not just by visibility, using coverage precomputed offline for static geometry, with a memory budget, a cap on uploads per frame and debug views that show wanted against loaded mips.",
+   "tells": "A surface behind a doorway loads sharp while the wall around it stays blurry; textures pop or stay soft after a fast turn or spawn; memory keeps growing with content; no view shows which mip is missing.",
+   "cost": "Titanfall 2: under a millisecond of CPU time in a typical busy scene, about half of it gathering coverage.",
+   "source": "Efficient Texture Streaming in Titanfall 2"
+  }
  },
  "signed-distance-fields": {
   "prompt": "Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = max(range * (screen pixels per atlas texel), 1), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.",
@@ -385,7 +407,13 @@
    "Padding: must be at least the range, or glyphs leak into each other.",
    "Compression and color flag: errors at 0.5 move the edge. Store the field uncompressed and linear.",
    "Canvas scale: text rendered to a small texture stays blurry whatever the font does."
-  ]
+  ],
+  "bar": {
+   "shipped": "Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.",
+   "tells": "Edges turn blurry or stair-stepped up close; outlines are baked into a second texture; thin strokes break up at distance; sharp corners come out rounded where only one channel is stored.",
+   "cost": "In Team Fortress 2 a 64x64 distance field was generated from a 4096x4096 source and fit the existing 8-bit formats.",
+   "source": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects"
+  }
  },
  "virtual-texturing": {
   "prompt": "Build a tiled mip pyramid with pages of 128 x 128 texels, a border of 4 texels (enough for 4x anisotropic filtering) and a root page that never leaves memory. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.",
@@ -417,6 +445,11 @@
    "Upload limit per frame: detail against hitches.",
    "Texel density: more detail than the screen can show fills the cache for nothing.",
    "Repeating textures: detail maps on a plain texture often replace unique texels."
-  ]
+  ],
+  "bar": {
+   "shipped": "Pages carry borders wide enough for filtering, anisotropy included, a missing page is filled at once by upsampling a coarser one and the finer data is blended in when it arrives, and the feedback level bias is raised until the working set fits the physical cache.",
+   "tells": "Seams or bleeding lines at page borders; surfaces snap from blurry to sharp; holes or flat colors while pages load; the same pages load and drop over and over when the view is complex.",
+   "source": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization"
+  }
  }
 }
