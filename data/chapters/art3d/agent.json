@@ -128,7 +128,17 @@
    "Normals at the joint: edges that do not match give a line in the shading.",
    "Texture density and phase: bricks that jump at the joint; use world-aligned or tiling textures.",
    "Walls without thickness: light and shadow leak through although nothing is open."
-  ]
+  ],
+  "bar": {
+   "shipped": "Each kit starts as untextured proof pieces that fix the footprint, pivots and names, moves to graybox of the most used pieces before any final art, and is stress-tested in the editor the whole way by looping halls back on themselves and stacking pieces; sub-kits use footprints that are multiples of each other, and variants and lightweight unique props delay the eye noticing reuse.",
+   "tells": [
+    "A hallway looped back to its start misses by a gap or overlaps",
+    "Walls of adjacent pieces are coplanar and flicker",
+    "Stacked floors intersect",
+    "The same piece and clutter arrangement recurs in one view"
+   ],
+   "source": "Skyrim's Modular Approach to Level Design"
+  }
  },
  "texel-density": {
   "prompt": "Choose a target texel density per asset class (for example 512 px/m for props near the player, 256 px/m for large or distant surfaces) based on camera distance and screen resolution. Scale UV islands to the target and choose each texture's size as the power of two that the UV area needs at that density. Validate with a checker material in the game camera and with a script that reports px/m per mesh and flags outliers beyond ±25%.",

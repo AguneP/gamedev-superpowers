@@ -177,7 +177,25 @@
    "async tax",
    "concurrent execution",
    "overlap compute and graphics"
-  ]
+  ],
+  "levers": [
+   "which passes pair: whether they fight for the same hardware",
+   "what has to wait for the result: sync points and their gaps",
+   "pass length: overlap against switching overhead",
+   "queue priority and occupancy: which side slows down",
+   "platform differences: a gain on one GPU and a loss on another",
+   "a path with it off: the measurement"
+  ],
+  "bar": {
+   "shipped": "Work that later passes need early stays on the graphics queue, self-contained work such as strand rasterization and shading overlaps the opaque lighting passes on the compute queue, and the frame is measured with it on and off.",
+   "tells": [
+    "No measurement with async disabled",
+    "Per-pass timings grow and the frame does not shrink",
+    "The graphics queue waits on a fence for the compute result"
+   ],
+   "cost": "In Indiana Jones and the Great Circle, async compute hid about 0.5 ms of the hair passes on average.",
+   "source": "Strand-based hair and fur in Indiana Jones and the Great Circle"
+  }
  },
  "gpu-radix-sort": {
   "prompt": "Implement an LSD radix sort in compute for 32-bit keys (with an optional 32-bit payload, such as a particle index). Use 8-bit digits for large arrays or 4-bit for small (AMD FidelityFX Parallel Sort uses 4). Per pass: (1) histogram kernel: each workgroup counts digit occurrences in its tile into shared memory with atomics, writes counts to a digit-major global table; (2) exclusive scan of the table (see parallel prefix sum); (3) scatter kernel: each workgroup ranks its keys within the tile stably (local scan of digit flags, or wave match/ballot), adds the global offset and writes keys and payloads to the output buffer; ping-pong buffers between passes. For depth sorting, convert floats to sortable uints (flip all bits if negative, else flip the sign bit) and sort as many bits as needed. The result is ascending: for back-to-front blending, where larger depth means farther, invert the key (~key) or read the list from the end. Validate against std::stable_sort on random, sorted, reversed and all-equal inputs; report keys per second.",
@@ -237,7 +255,25 @@
    "GPU culling",
    "cluster culling",
    "two-phase occlusion"
-  ]
+  ],
+  "levers": [
+   "culling granularity, object, cluster or triangle: rejected work against the cost of testing",
+   "occlusion depth source: how much hides behind what and how late disocclusion shows",
+   "draw merging and material binding: how many state changes survive",
+   "CPU work left per object: what still scales with scene size",
+   "cluster size: culling precision against overhead",
+   "shadow and other views: whether they are culled too"
+  ],
+  "bar": {
+   "shipped": "Objects and then triangle clusters are culled on the GPU and drawn with a few indirect calls, occlusion is tested first against last frame's depth pyramid and what was rejected is tested again against this frame's, and shadow views are culled as well, so the CPU no longer scales with the object count.",
+   "tells": [
+    "CPU frame time still climbs with the number of objects",
+    "Objects appear a frame late when the camera swings or something moves out of the way",
+    "Shadow passes submit geometry the main view culled"
+   ],
+   "cost": "In Assassin's Creed Unity the CPU cost was about 75 percent of the previous game's with about 10 times the objects.",
+   "source": "GPU-Driven Rendering Pipelines"
+  }
  },
  "work-graphs": {
   "prompt": "Decide first whether ExecuteIndirect or DispatchIndirect already does the job: fixed stages with boundable sizes do not need a work graph. If it does need one (D3D12, shader model 6.8), check feature support at startup, draw the graph with each node's launch type (thread, coalescing, broadcasting) and its largest record output, keep a non-work-graph path for unsupported GPUs, query the backing memory requirements, allocate it and initialize it once, and dispatch entry records with DispatchGraph. Allocate only the output records actually needed and complete them. Count records per node in a debug UAV, and capture the graph in PIX.",

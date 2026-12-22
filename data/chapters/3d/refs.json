@@ -427,6 +427,15 @@
    "venue": "YouTube (@tom.looman)",
    "url": "https://www.youtube.com/watch?v=JSub3PQz76M",
    "why": "Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article."
+  },
+  {
+   "kind": "talk",
+   "title": "Temporal Reprojection Anti-Aliasing in INSIDE",
+   "by": "Lasse Jon Fuglsang Pedersen",
+   "year": 2016,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+   "why": "A shipped temporal anti-aliasing pass explained step by step, with its artifacts and what was done about each."
   }
  ],
  "rasterization": [
@@ -599,6 +608,15 @@
    "venue": "NVIDIA Technical Blog",
    "url": "https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/",
    "why": "How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees."
+  },
+  {
+   "kind": "article",
+   "title": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": 1997,
+   "venue": "Graphics Programming Black Book",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "why": "How Quake went from BSP order and beam trees to a precomputed visible set, told while the engine was being built."
   }
  ]
 }

@@ -33,7 +33,17 @@
    "Effect strength: several mild layers beat one strong one.",
    "Pass merging: per-pixel steps in one shader save bandwidth.",
    "Resolution: bloom and blur at half size, the final pass at full size."
-  ]
+  ],
+  "bar": {
+   "shipped": "One frame runs temporal anti-aliasing and motion blur from a velocity buffer, builds bloom from a downscaled chain, measures average luminance, then adds bloom and lens effects to the HDR image and applies exposure, filmic tone mapping and grading in one final pass, with the interface drawn to its own premultiplied buffer and blended on last.",
+   "tells": [
+    "The interface blooms, grades or blurs with the scene",
+    "Bloom is added after tone mapping",
+    "Several full-screen passes each read and write the whole image for one small effect",
+    "Grain or vignette is smeared by the temporal pass"
+   ],
+   "source": "DOOM (2016) - Graphics Study"
+  }
  },
  "hdr-bloom": {
   "prompt": "Add an HDR bloom pass before tone mapping. Render the scene to an RGBA16F or R11G11B10F target. Downsample it through 6 mips with the 13-tap filter (weights 0.125 center, 0.0625 and 0.03125 rings), weighting the first level by 1 / (1 + luma) to suppress fireflies. Upsample from the smallest mip with a 3x3 tent filter, adding each level into the next with a radius of 1 texel, and divide the final sum by the number of levels. Composite: color = mix(scene, bloom, 0.15), useful range 0.05 to 0.3. Expose intensity, a soft threshold (0 by default) and a tint. Add a debug view that shows the bloom texture alone and a log of the maximum scene luminance and the pass time.",
@@ -75,7 +85,17 @@
    "Threshold and knee: which pixels glow, at the price of popping.",
    "First-level weighting and anti-aliasing: flicker from single hot pixels.",
    "Tone curve: how white the core of the lamp looks."
-  ]
+  ],
+  "bar": {
+   "shipped": "Call of Duty: Advanced Warfare feeds bloom the unthresholded HDR color, downsamples with a 13-fetch filter (36 texels) instead of a single bilinear fetch, weights bright samples down by luma only on the first downsample and in separate blocks of four (a partial Karis average), then upsamples one level at a time with a 3x3 tent filter, summing as it goes, over 6 R11G11B10 mips.",
+   "tells": [
+    "A small bright object that moves makes the glow pulse or flicker from frame to frame: compare consecutive frames of a slow pan",
+    "Only pixels above a hard cutoff glow, so a surface that crosses the cutoff switches its halo on and off",
+    "The wide glow is blocky or shows the grid of a low level, the sign of upsampling a small mip straight to full size"
+   ],
+   "cost": "0.35 ms for bloom on Xbox One, as reported in the 2014 talk.",
+   "source": "Next Generation Post Processing in Call of Duty: Advanced Warfare"
+  }
  },
  "tone-mapping": {
   "prompt": "Add a tone mapping pass as the last step of lighting, before color grading and the sRGB encode. Inputs: the linear HDR buffer, a scalar exposure and a mode switch. Implement five curves in one shader and clamp the result: clamp, Reinhard, Hable (A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, white 11.2) the ACES fit (a=2.51, b=0.03, c=2.43, d=0.59, e=0.14) and Khronos PBR Neutral (copy the GLSL sample from its repository). Compute exposure as 0.18 / average luminance, with the average taken from a log-luminance histogram of 64 bins that ignores the darkest and brightest 5 percent, clamped to a sane range, and smooth it with adapted += (target - adapted) * (1 - exp(-dt * 1.5)). Add a split-screen debug view that compares two curves and prints the exposure value.",
@@ -117,7 +137,17 @@
    "Color space: a missing or a double sRGB encode looks like a bad curve.",
    "Grading: contrast and saturation on top of the curve.",
    "Local exposure: dark rooms with bright windows."
-  ]
+  ],
+  "bar": {
+   "shipped": "Exposure comes mainly from the light arriving at surfaces, falling back to on-screen luminance only for very bright sources so dark materials are not brightened, and large ranges such as interior against sky are compressed locally with an edge-preserving filter before the tone curve, which is tuned so skies keep their color.",
+   "tells": [
+    "Exposure jumps when a dark or white object fills the view",
+    "Interiors are black while the window is correct, or the sky burns out",
+    "Skies turn gray or pale after tone mapping",
+    "Artists darken albedo to fight the exposure"
+   ],
+   "source": "Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima"
+  }
  },
  "color-grading": {
   "prompt": "Add a LUT grading step. Load a 32x32x32 LUT stored as a 1024x32 strip (neutral version exported from the engine; linear filtering, clamp, no mipmaps, no compression, sRGB off). In the shader clamp the color to 0 to 1, pick the blue slice, read the two neighboring slices at the red and green position (offset by half a texel so you sample texel centers), and mix them by the fractional slice. Apply it after tone mapping and after the sRGB encode, because the LUT is painted on an sRGB screenshot; if the render target encodes on write, decode again after the lookup. Expose an intensity that mixes ungraded and graded color. Add a debug that outputs the neutral LUT as an input and shows the maximum difference from the input, and a split screen with and without grading.",
@@ -158,7 +188,17 @@
    "Import settings: compression, sRGB flag and mipmaps bend every color.",
    "Blend weight between areas: how sudden the mood change is.",
    "Sliders: saturation or contrast alone need no texture."
-  ]
+  ],
+  "bar": {
+   "shipped": "Grades are authored in a standard grading tool on the HDR image and stored as a 33-point 3D lookup table in a perceptual HDR encoding with 10 bits, sampled before the display mapping, so one grade serves SDR and HDR screens.",
+   "tells": [
+    "Banding or hue shifts in gradients after grading",
+    "Highlights clip at white because the table only takes values up to one",
+    "SDR and HDR outputs need separate grades",
+    "Effects change hue when the tone mapper changes"
+   ],
+   "source": "High Dynamic Range Color Grading and Display in Frostbite"
+  }
  },
  "lens-effects": {
   "prompt": "Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; start with 1 px per channel at the corners at 1080p, a 2 px fringe, and scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2 with k = 0.3, which is 0.76 stops at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. After the sRGB encode add triangular noise of +-1/255 to remove the banding that grain leaves. Expose each as a separate player option with an off switch. Do not apply any of them to UI.",
@@ -235,7 +275,16 @@
    "Texture detail: busy textures fight the bands.",
    "Tone curve and bloom: they change the flat colors you picked.",
    "Light direction: a light per character often fixes a face at once."
-  ]
+  ],
+  "bar": {
+   "shipped": "Guilty Gear Xrd steps N dot L at a threshold that artists offset per vertex, lights each character with its own light vector (animated in cutscenes), hand-edits vertex normals on every major feature, and gets the shadow color from a second tint texture multiplied over the base color, so skin shades toward red. Its characters average about 40,000 triangles with detail modeled in geometry.",
+   "tells": [
+    "Blotchy or jagged shadow shapes on a face, coming from automatically computed normals",
+    "Every shadow is the base color times the same gray",
+    "Shadow or line detail painted in textures turns into pixel stairs in a close-up"
+   ],
+   "source": "GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D"
+  }
  },
  "outline-rendering": {
   "prompt": "Implement an outline system with two modes. Mode A, inverted hull: a second pass with front faces culled, vertices pushed along a smoothed outline normal (stored in a UV or vertex color) by width * view depth * tan(fov / 2), with width 0.005 (2.7 px at 1080p) scaled by twice the vertex-color alpha (default 0.5, 0 means no line), flat line color. Mode B, screen space: render linear depth and view normals, run a 2x2 Roberts cross on each, threshold depth at 3 * pixelAngle * depth / max(dot(N, V), 0.01) with pixelAngle = 2 * tan(fov / 2) / screen height, and normals at 0.4. Debug views: edge mask only, depth edge only, normal edge only, and pixel width at three distances.",
@@ -277,7 +326,16 @@
    "Per-vertex width: thin lines on faces, none where two parts meet.",
    "Contrast with the background: rim light or a brighter backdrop can replace the line.",
    "Normal maps in the buffer: noise on flat surfaces."
-  ]
+  ],
+  "bar": {
+   "shipped": "Arc System Works draws its Guilty Gear outlines as an inverted hull whose width follows camera distance and field of view, is scaled per vertex from a vertex color channel, can be pushed back in depth to hide lines, and is extruded along a second set of smooth normals (stored in the unused tangent) so lighting normals stay free to be hard or hand-edited.",
+   "tells": [
+    "Gaps in the outline at hard edges or where normals were edited for lighting",
+    "Lines heavy in close-ups and lost in long shots, or changing weight when the camera zooms its field of view",
+    "One width everywhere, with no places thinned or switched off"
+   ],
+   "source": "Guilty Gear Toon Line Control Techniques [ENG ver.]"
+  }
  },
  "depth-of-field": {
   "prompt": "Implement depth of field as a post pass on linear HDR color plus linear view depth. Compute a signed circle of confusion per pixel with the thin lens: CoC = A * f * (z - zf) / (z * (zf - f)), A = f / N, converted to pixels with sensor width (36 mm) and render width. That is a diameter: halve it, then clamp to a max radius (16 px at 1080p). Start with 50 mm, f/2.8 and focus at 2 m, which gives a 12 px radius far away. Downsample color and CoC to half resolution. Gather with a golden-angle disc of 32-64 taps; for each tap weight by smoothstep(r - 0.5, r + 0.5, tapCoC) so only taps whose own circle reaches this pixel contribute, and clamp a background tap's CoC to the center pixel's CoC so background cannot bleed over a sharper foreground. Always include the center pixel. Gather near and far fields separately: weight near taps by max radius squared over CoC squared, use their sum divided by the tap count as the opacity of the near layer, and lay it over the far one. In half-resolution pixels every radius halves. Upsample, blend the far layer over the full-resolution sharp image by the CoC of the pixel, then the near layer by its opacity. Drive focus from a depth probe at a screen point, smoothed over 0.1-0.3 s. Expose f-stop, focal length, focus distance and max radius. Run it before bloom and tone mapping.",
@@ -316,7 +374,17 @@
    "Tap count and resolution: noise and visible dots against cost.",
    "Transparent objects: they write no depth and take the blur of what is behind them.",
    "Composition: more distance between subject and background blurs it without any setting."
-  ]
+  ],
+  "bar": {
+   "shipped": "Call of Duty: Advanced Warfare gathers a circular 49-tap bokeh at half resolution over split foreground and background layers, sized by the largest circle of confusion in the tile and its neighbors, after a 9-tap bilateral prefilter that damps fireflies and before a 3x3 median; a small full-resolution filter is blended back so sharp areas stay sharp.",
+   "tells": [
+    "An out-of-focus object in front of a sharp one has a hard cut-out edge instead of bleeding over it",
+    "Bright points sparkle or leave single dots inside the bokeh disc",
+    "In-focus surfaces look soft because the whole frame comes from the half-resolution buffer"
+   ],
+   "cost": "1.27 ms on Xbox One for a portrait shot, as reported in the 2014 talk.",
+   "source": "Next Generation Post Processing in Call of Duty: Advanced Warfare"
+  }
  },
  "motion-blur": {
   "prompt": "Write per-pixel screen velocity (current minus previous projected position, in pixels) for all opaque geometry, using last frame's view-projection and last frame's object transforms; skinned and animated objects need their previous positions too. Scale velocity by shutter angle / 360 (start at 180) and halve it, because the taps run from -v to +v. TileMax pass: max-magnitude velocity per K x K tile (K = max blur radius, 16-20 px at 1080p). NeighborMax pass: max over the 3 x 3 tile neighborhood. Reconstruction: if NeighborMax is under 0.5 px output the color unchanged; otherwise take 15-25 jittered samples along NeighborMax, weighting each with McGuire's cone/cylinder terms and a soft depth comparison (foreground over background). Clamp blur length to K. Run before bloom and tone mapping, after TAA. Exclude first-person weapons and the UI. Expose shutter angle, max length and an off switch.",
@@ -355,7 +423,17 @@
    "Tap count and jitter: ghost copies against noise.",
    "Camera and objects apart: many players dislike only the camera part.",
    "Order: before bloom and the curve, so bright lights streak brightly."
-  ]
+  ],
+  "bar": {
+   "shipped": "Call of Duty: Advanced Warfare takes the largest velocity in 20x20 pixel tiles and in each tile's 3x3 neighborhood, blurs along it, weights every sample by depth order and by whether its blur reaches the pixel, rebuilds the background revealed inside a moving silhouette from mirrored samples, and runs a plain color average in tiles whose velocities barely differ.",
+   "tells": [
+    "A moving object keeps a sharp edge at its silhouette because the blur length comes from the pixel's own velocity",
+    "A visible step between the blur outside the silhouette and the blur inside it",
+    "Detailed background behind a moving object breaks into patches or ghost copies"
+   ],
+   "cost": "0.52 ms on Xbox One for a running scene, as reported in the 2014 talk.",
+   "source": "Next Generation Post Processing in Call of Duty: Advanced Warfare"
+  }
  },
  "screen-space-reflections": {
   "prompt": "Implement screen-space reflections as a pass after the opaque lighting, reading HDR color, linear depth and normals (plus roughness). For each pixel with reflectance above a threshold, reflect the view vector, then march in screen space with a perspective-correct DDA (McGuire and Mara 2014) or a Hi-Z traversal: max 32-64 steps at half resolution, stride growing with distance, and a thickness test (hit when ray depth is behind the stored depth by less than thickness). For a view-space march start with 48 steps, stride 0.2 m growing by 1.2 percent per step and thickness 0.4 m; keep the thickness larger than the longest step. Refine the hit with 4-6 binary search steps. Fade the result by distance to the screen edges, by ray length, and where the reflected ray faces the camera. Blend over the reflection probe or sky with the Fresnel term; never return black on a miss. For rough surfaces jitter the ray by the GGX lobe and resolve with a spatial and temporal filter. Expose max steps, thickness, max distance and edge fade.",
@@ -392,7 +470,17 @@
    "Edge fade: how sudden the loss at the border looks.",
    "Resolution and denoising: flicker against cost.",
    "Planar reflection or ray tracing: the fix for one flat mirror or for things off screen."
-  ]
+  ],
+  "bar": {
+   "shipped": "Killzone Shadow Fall traces at half resolution and falls back from the screen ray to placed, parallax-corrected cubemaps and then to a background cubemap. It picks blur from surface roughness and ray length through a filtered mip chain, reprojects the previous reflection to remove jitter, takes reflected color from the previous frame so particles and earlier bounces appear, and fades hits near the screen edges.",
+   "tells": [
+    "Black or missing patches where the reflected ray leaves the screen",
+    "Reflections equally sharp on rough and smooth floors, or as sharp far from the contact point as at it",
+    "Reflections that crawl or sparkle while the camera is still"
+   ],
+   "cost": "About 2.8 ms on PS4 at 1080p in the 2014 talk, a figure that includes the full-resolution pass that also applies cubemaps, ambient occlusion and volumetrics.",
+   "source": "Reflections and Volumetrics of Killzone Shadow Fall"
+  }
  },
  "raymarching-sdf": {
   "prompt": "Write a full-screen fragment shader raymarcher. Build the camera ray from uv, field of view and a camera matrix. map(p) returns the minimum of 3-5 SDF primitives (sphere, box, rounded box, plane), with a smooth minimum (k = 0.3) between two of them. March at most 96 steps: t += map(ro + rd * t); stop when d < 0.001 * t or t > 60. If the steps run out while d < 0.02 * t, count it as a hit, or distant floors get holes. Normal: tetrahedron method, four samples, epsilon 0.0005. Shade with Lambert, a soft shadow (32 steps toward the light, res = min(res, 8 * h / t)) and AO (five samples along the normal from 0.02 to 0.12). Add debug views: step count as a heat map, normals, and distance. Read the step counts back from a small buffer and log the maximum per frame.",
