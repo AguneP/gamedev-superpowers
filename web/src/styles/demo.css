@@ -112,6 +112,8 @@ body.noscroll {
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]).is-your-turn canvas { touch-action: none; }
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="readable-text"] .demo-turn { max-width: 45%; }
+.demo[data-slug="tangents-and-depth-clarity"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="tangents-and-depth-clarity"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="areas-of-rest-and-detail-density"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="composition-and-focal-point"] .demo-turn { bottom: calc(13% + var(--space-2)); }
 .demo[data-slug="subtitles-and-captions"] .demo-turn,
