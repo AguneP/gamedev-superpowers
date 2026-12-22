@@ -2,7 +2,7 @@
 import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
-import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear, sceneConsoles } from '../../lib/consoles';
 import { caseSlug, cases, consoles, getCase, getLesson, type ConsoleRecord } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { casePageUrl, consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
@@ -73,6 +73,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
           }
         </dl>
         <p class="compare-link"><a href={url(`consoles/compare/?c=${item.slug}`)}>Compare it with another console →</a></p>
+        {sceneConsoles.includes(item) && <p class="compare-link"><a href={url(`consoles/one-scene/#${item.slug}`)}>Play a scene drawn within its limits →</a></p>}
       </div>
     </header>
 

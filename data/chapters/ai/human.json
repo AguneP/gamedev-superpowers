@@ -668,5 +668,45 @@
     "Hierarchical state machines"
    ]
   ]
+ },
+ {
+  "slug": "mcts",
+  "num": "522",
+  "name": "Monte Carlo tree search",
+  "level": "deep",
+  "tagline": "try moves by playing the game out, and search harder where it pays",
+  "text": "You want a computer partner for a trick-taking card game. Judging a half-played hand with a formula is hard: every rule you add has an exception, and the player sees each silly card. ==Monte Carlo tree search== (MCTS) needs no formula. From the current position it plays the game out many times and counts which first moves tended to end well.\n\nEach pass has four steps. ==Selection== walks down the tree it has built so far. Expansion adds one new move. A ==playout== finishes the game from there, often with random moves. Backpropagation writes the result into every move on the path. Selection usually follows ==UCB1==: a move's average result plus a bonus that is large while the move has had few visits. So good moves get most of the time and bad-looking ones still get another chance. You can stop after any pass and have an answer.\n\nHidden cards need one more idea. ==Information set== MCTS deals the unseen cards a fresh, plausible way on every pass and keeps one tree across all those deals. AI Factory used it for the top two difficulty levels of its Android card game Spades: 2,500 passes for the strongest, in under a quarter of a second on a Samsung Galaxy S II. Creative Assembly used MCTS in the campaign AI of Total War: Rome II.\n\nStrength is not the same as looking sensible. Testers of Spades reported a partner that led a king while the ace was still out, or let the human lose a promise of zero tricks. The tree near the start of a round was only four or five moves deep, and random playouts rarely protect such a promise. The team's fix was to lean the early search toward moves its old rules considered plausible, and to let that lean fade as visits grew.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for turn-based games with many moves and no reliable way to score a position: board and card games, tactics turns, campaign planning. It fits when you have a fast copy of the rules that can be run thousands of times without touching the real game, and when a player will wait a few hundred milliseconds or more. It is also a way to set difficulty, by changing the number of passes. Skip it when a short scoring function already plays well, when one quick blunder loses the game a few moves later (chess-like traps, where a deeper exhaustive search does better), or when the game is continuous and real time and you cannot reduce it to a few discrete choices."
+   ],
+   [
+    "Implementation example",
+    "```\nsearch(rootState, budgetMs):\n    root = Node()\n    while time left and passes < maxPasses:\n        state = rootState.cloneWithHiddenCardsRedealt()\n        node = root; path = [root]\n        // selection: walk down while every legal move already has a child\n        while not state.over():\n            untried = [m for m in state.legalMoves() if m not in node.children]\n            for m in node.children that are legal in state: m.available += 1\n            if untried is empty:\n                node = legal child maximizing\n                       node.total/node.visits + C * sqrt(ln(node.available) / node.visits)\n                state.apply(node.move); path.add(node)\n            else:                                   // expansion: one new child\n                node = node.addChild(random(untried), mover = state.playerToMove())\n                state.apply(node.move); path.add(node); break\n        while not state.over(): state.apply(playoutPolicy(state))\n        for n in path:\n            n.visits += 1\n            if n != root: n.total += state.reward(n.mover)   // 0..1, for who chose n\n    return child of root with the most visits\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding every reward from the searcher's point of view, so the tree expects the opponent to help: credit each node to the player who chose that move. Returning the child with the best average, which can be a move seen twice and lucky both times; the most visited one is steadier. Rewards far outside 0 to 1 with the textbook exploration constant, so the search never explores or only explores. Letting the search read the real hidden cards, which players notice as cheating. Playouts that run the real game code, with its animations, events and allocations, so only a few hundred fit in a turn. Playouts that may never end. Comparing win rates on different random deals, so noise hides the change you made. Shipping on win rate alone without watching what the moves look like."
+   ]
+  ],
+  "related": [
+   [
+    "goap-planning",
+    "Goal-oriented action planning"
+   ],
+   [
+    "htn-planning",
+    "HTN planning"
+   ],
+   [
+    "utility-ai",
+    "Utility AI"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing by simulation"
+   ]
+  ]
  }
 ]

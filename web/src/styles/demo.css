@@ -90,8 +90,30 @@ body.noscroll {
 .sim-stage .demo-stage { border-radius: var(--radius-control); }
 .sim-stage .demo-bar { flex-wrap: wrap; }
 .sim-stage .demo-bar .icon-button { border-color: var(--glass-edge); border-radius: var(--radius-full); }
+.demo[data-slug="dialogue-scripting"] .demo-turn { top: 0; bottom: auto; }
 .demo[data-slug="shadow-maps"] canvas { touch-action: none; cursor: ns-resize; }
 .demo[data-slug="weather-effects"] canvas { touch-action: pan-y; cursor: ew-resize; }
+.demo[data-slug="showing-enemy-intent"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-blockout"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="level-blockout"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="guiding-with-shape-and-light"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="guiding-with-shape-and-light"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-flow"] canvas { touch-action: pan-y; cursor: pointer; }
+.demo[data-slug="level-flow"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="puzzle-design"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }
+.demo[data-slug="optimizing-the-fun-out"] .demo-turn { bottom: 29.5%; }
+.demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="diegetic-and-non-diegetic"] .demo-turn { right: var(--space-2); bottom: calc(25% + var(--space-2)); left: auto; max-width: 58%; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) canvas { touch-action: pan-y; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="readable-text"] .demo-turn { max-width: 45%; }
+.demo[data-slug="subtitles-and-captions"] .demo-turn,
+.demo[data-slug="more-than-one-cue"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);

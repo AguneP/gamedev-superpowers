@@ -128,6 +128,50 @@
   ]
  },
  {
+  "slug": "value-chains",
+  "num": "503",
+  "name": "Value chains in game economies",
+  "level": "core",
+  "tagline": "A stick is worth what it lets the player do next",
+  "text": "You chop a tree, get a stick and put the controller down. Nothing is broken. The stick just leads nowhere yet. Daniel Cook hit this while building Cozy Grove: players began to care about picking up sticks only after crafting, decorating and daily pacing existed around it.\n\nA ==value chain== writes that down. You get a stick, which lets you make a lamp, which decorates your home, which satisfies a wish to express yourself. Each step is an action with inputs and outputs, and the chain ends in an ==anchor==, the thing the player actually wants. An action is worth doing while something further down pulls on what it makes.\n\nThat turns vague complaints into places to look. If players say a resource is pointless, follow its chain: there may be no next step, or an anchor nobody cares about, or so much in storage that the sink no longer pulls. Cook also warns about two activities that pay the same currency. Players find the better one and ignore the other, unless each gives something different or each is capped.\n\nThe cost is that a chain is a simplification. It deliberately leaves out loops and trading, and it says nothing about whether an action is pleasant to repeat.",
+  "sections": [
+   [
+    "When to use it",
+    "Games with crafting, currencies or unlocks, above all progression and live games. Write the chains before the numbers. To run the numbers over time, use a flow diagram; to keep the money supply in check, use the sources and sinks lesson."
+   ],
+   [
+    "Implementation example",
+    "```\n# text is enough: action (inputs) -> outputs\nChop    (-tree health, -time)          -> +stick\nCraft   (recipe, -stick, -rag)         -> +lamp\nDecorate(-lamp)                        -> nicer home\nnicer home                             -> self-expression (anchor)\n```"
+   ],
+   [
+    "Common mistakes",
+    "A resource with no next step. Anchors such as \"numbers go up\" that the audience does not want. A one-time sink fed by an endless source. Two activities paying the same currency, so one is never played. Hiding the far end of a chain from new players."
+   ]
+  ],
+  "related": [
+   [
+    "economy-sinks-and-faucets",
+    "Economy sinks and faucets"
+   ],
+   [
+    "resource-flow-diagrams",
+    "Resource flow diagrams"
+   ],
+   [
+    "player-motivation-sdt",
+    "Player motivation"
+   ],
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ],
+   [
+    "progression-curves",
+    "Progression curves"
+   ]
+  ]
+ },
+ {
   "slug": "resource-flow-diagrams",
   "num": "240",
   "name": "Resource flow diagrams (Machinations)",
@@ -353,6 +397,50 @@
    [
     "deterministic-lockstep",
     "Deterministic lockstep"
+   ]
+  ]
+ },
+ {
+  "slug": "systemic-feedback",
+  "num": "504",
+  "name": "Feedback across a competitive match",
+  "level": "deep",
+  "tagline": "Keep the lead earned, the comeback earned and the result readable",
+  "text": "You lose a long match and cannot say why. Was it the first fight, the random drop, or a catch-up bonus that handed the other side the game? If the result teaches nothing, the next match is a coin flip to you.\n\nFabian Fischer calls this ==systemic feedback==: what the outcome of a match tells you about your choices. It works when you can trace cause to effect, when the result usually reflects skill, when matchmaking keeps the contest open and when matches are short enough to remember.\n\nLoops inside the match change that. A snowball, which David Sirlin calls ==slippery slope==, makes falling behind push you further behind, so the match can be decided long before it ends. Catch-up does the reverse, and too much of it makes early play pointless. Sirlin's fighting game example sits between: a knockdown puts you at a disadvantage that expires and cannot stack. Riot says League of Legends comebacks should be earned by the losing side or given away by the winning side's mistakes, never handed out. Its bounties pay for defeating a player who is ahead.\n\nThe cost is that you cannot tune this by opinion. You need match logs that say how often the side ahead at each minute goes on to win, split by skill, and the answer moves every time you change an item.",
+  "sections": [
+   [
+    "When to use it",
+    "Versus and team games with matches, especially where kills, territory or income make a side stronger. The intro lesson on feedback loops finds the loops; this one judges what they do to a match and to what players learn from it."
+   ],
+   [
+    "Implementation example",
+    "```\n# from match logs: how decided is the game at each minute?\nfor minute in (5, 10, 15, 20):\n    for skill in brackets:\n        games = [g for g in logs if g.skill == skill and g.lasts(minute)]\n        ahead = [g for g in games if g.leader(minute)]\n        print(skill, minute, win_rate_of_leader(ahead, minute))\n```"
+   ],
+   [
+    "Common mistakes",
+    "Catch-up that triggers on the score and ignores how the gap arose. Comeback bonuses large enough that leading on purpose late is better. Randomness large enough to hide why a side lost. Making players sit through minutes of a decided match. Judging from the whole player base when skill levels differ."
+   ]
+  ],
+  "related": [
+   [
+    "feedback-loops",
+    "Positive and negative feedback loops"
+   ],
+   [
+    "skill-based-matchmaking",
+    "Skill-based matchmaking"
+   ],
+   [
+    "information-uncertainty-and-randomness",
+    "Information, uncertainty and randomness"
+   ],
+   [
+    "metrics-driven-balance",
+    "Metrics-driven balance"
+   ],
+   [
+    "multiplayer-maps",
+    "Multiplayer maps"
    ]
   ]
  }

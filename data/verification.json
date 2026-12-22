@@ -18420,5 +18420,951 @@
   "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
   "blocked": false,
   "page_title": "Game Design Deep Dive: Creating the striking pixel art of Crawl"
+ },
+ "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://box2d.org/posts/2024/08/releasing-box2d-3.0/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/",
+  "blocked": false,
+  "page_title": "Releasing Box2D 3.0 :: Box2D"
+ },
+ "https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/erincatto/solver2d": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/solver2d",
+  "blocked": false,
+  "page_title": "GitHub - erincatto/solver2d: A project for testing rigid body solver algorithms · GitHub"
+ },
+ "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html",
+  "blocked": false,
+  "page_title": "Rigid Body Dynamics &mdash; physx 5.4.1 documentation"
+ },
+ "https://github.com/sebastianstarke/AI4Animation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/sebastianstarke/AI4Animation",
+  "blocked": false,
+  "page_title": "GitHub - sebastianstarke/AI4Animation: Bringing Characters to Life with Computer Brains in Unity · GitHub"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/IslandBuilder.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/IslandBuilder.cpp",
+  "blocked": false,
+  "page_title": "JoltPhysics/Jolt/Physics/IslandBuilder.cpp at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://box2d.org/posts/2024/08/simd-matters/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/posts/2024/08/simd-matters/",
+  "blocked": false,
+  "page_title": "SIMD Matters :: Box2D"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md",
+  "blocked": false,
+  "page_title": "JoltPhysics/Docs/Architecture.md at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/LargeIslandSplitter.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/LargeIslandSplitter.h",
+  "blocked": false,
+  "page_title": "JoltPhysics/Jolt/Physics/LargeIslandSplitter.h at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://www.youtube.com/watch?v=o-QLSjSSyVk": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=o-QLSjSSyVk",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c",
+  "blocked": false,
+  "page_title": "box2d/src/contact_solver.c at main · erincatto/box2d · GitHub"
+ },
+ "https://github.com/erincatto/box2d/blob/main/src/constraint_graph.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/src/constraint_graph.c",
+  "blocked": false,
+  "page_title": "box2d/src/constraint_graph.c at main · erincatto/box2d · GitHub"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html",
+  "blocked": false,
+  "page_title": "Inference Engine overview | Inference Engine | 2.2.2"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Neural Network Engine in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://github.com/erincatto/box2d/blob/main/include/box2d/constants.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/include/box2d/constants.h",
+  "blocked": false,
+  "page_title": "box2d/include/box2d/constants.h at main · erincatto/box2d · GitHub"
+ },
+ "https://github.com/bepu/bepuphysics2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/bepu/bepuphysics2",
+  "blocked": false,
+  "page_title": "GitHub - bepu/bepuphysics2: Pure C# 3D real time physics simulation library, now with a higher version number. · GitHub"
+ },
+ "https://github.com/savant117/avbd-demo2d": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/savant117/avbd-demo2d",
+  "blocked": false,
+  "page_title": "GitHub - savant117/avbd-demo2d: Augmented Vertex Block Descent (AVBD) reference implementation · GitHub"
+ },
+ "https://graphics.cs.utah.edu/research/projects/vbd/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/vbd/",
+  "blocked": false,
+  "page_title": "Utah Graphics Lab"
+ },
+ "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control",
+  "blocked": false,
+  "page_title": "Phase-Functioned Neural Networks for Character Control"
+ },
+ "https://theorangeduck.com/page/learned-motion-matching": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/page/learned-motion-matching",
+  "blocked": false,
+  "page_title": "Learned Motion Matching"
+ },
+ "https://graphics.cs.utah.edu/research/projects/vbd/vbd-siggraph2024.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/vbd/vbd-siggraph2024.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://jrouwe.nl/architectingjolt/ArchitectingJoltPhysics_Rouwe_Jorrit_Notes.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jrouwe.nl/architectingjolt/ArchitectingJoltPhysics_Rouwe_Jorrit_Notes.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Manual/class-PhysicsManager.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-physics-manager",
+  "blocked": false,
+  "page_title": "Physics project settings reference • Project Settings reference • 6000.7 • Unity Editor"
+ },
+ "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-",
+  "blocked": false,
+  "page_title": "Revolutionary Warfare | The AI of Total War (Part 3)"
+ },
+ "https://www.youtube.com/watch?v=WumyfLEa6bU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://potassco.org/clingo/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://potassco.org/clingo/",
+  "blocked": false,
+  "page_title": "clingo"
+ },
+ "10.1007/978-3-319-27036-4_14": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Tracery: An Author-Focused Generative Text Tool",
+  "found_year": 2015,
+  "score": 1.0
+ },
+ "https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/",
+  "blocked": false,
+  "page_title": "Bowls of Oatmeal and Text Generation &#8211; Emily Short&#039;s Interactive Storytelling"
+ },
+ "https://github.com/galaxykate/tracery": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/galaxykate/tracery",
+  "blocked": false,
+  "page_title": "GitHub - galaxykate/tracery: Tracery: a story-grammar generation library for javascript · GitHub"
+ },
+ "https://ianparberry.com/pubs/pcg2011.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ianparberry.com/pubs/pcg2011.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1028925/AI-Summit-Beyond-WaveFunctionCollapse-Constraint": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1028925/AI-Summit-Beyond-WaveFunctionCollapse-Constraint",
+  "blocked": false,
+  "page_title": "GDC Vault - AI Summit: Beyond WaveFunctionCollapse: Constraint-Based Tile Map Generation and Editing"
+ },
+ "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte",
+  "blocked": false,
+  "page_title": "GDC Vault - Rolling the Dice: Leveraging Monte-Carlo Tree Search in Game AI"
+ },
+ "https://sub-q.com/making-interactive-fiction-using-generative-prose/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sub-q.com/making-interactive-fiction-using-generative-prose/",
+  "blocked": false,
+  "page_title": "Making Interactive Fiction: Using Generative Prose - sub-Q Magazine"
+ },
+ "https://www.pcgbook.com/chapter08.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgbook.com/chapter08.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://adamsmith.as/papers/tciaig-asp4pcg.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://adamsmith.as/papers/tciaig-asp4pcg.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://grail.cs.washington.edu/wp-content/uploads/2015/08/smith2013qop.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grail.cs.washington.edu/wp-content/uploads/2015/08/smith2013qop.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_animation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_animation.html",
+  "blocked": false,
+  "page_title": "Animation &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html",
+  "blocked": false,
+  "page_title": "Appropriate use of render pass attachments :: Vulkan Documentation Project"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-08.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-08.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 13"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro12/12-04.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro12/12-04.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 12"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-01.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-01.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 13"
+ },
+ "https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html",
+  "blocked": false,
+  "page_title": "MSAA (Multisample anti-aliasing) :: Vulkan Documentation Project"
+ },
+ "https://cdn.cloudflare.steamstatic.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.cloudflare.steamstatic.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cdn.cloudflare.steamstatic.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.cloudflare.steamstatic.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/",
+  "blocked": true
+ },
+ "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The",
+  "blocked": false,
+  "page_title": "GDC Vault - GuiltyGearXrd's Art Style : The X Factor Between 2D and 3D"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_openxrvisibilitymask.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_openxrvisibilitymask.html",
+  "blocked": false,
+  "page_title": "OpenXRVisibilityMask &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://plutiedev.com/vdp-setup": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://plutiedev.com/vdp-setup",
+  "blocked": false,
+  "page_title": "Setting up the VDP - Plutiedev"
+ },
+ "https://docs.unrealengine.com/5.0/en-US/xr-performance-features-in-unreal-engine/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://docs.unrealengine.com/5.0/en-US/xr-performance-features-in-unreal-engine/",
+  "blocked": true
+ },
+ "https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glInvalidateFramebuffer.xhtml": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glInvalidateFramebuffer.xhtml",
+  "blocked": false,
+  "page_title": "glInvalidateFramebuffer - OpenGL ES 3 Reference Pages"
+ },
+ "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh",
+  "blocked": false,
+  "page_title": "IVRSystem::GetHiddenAreaMesh · ValveSoftware/openvr Wiki · GitHub"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/render-graph-introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/render-graph/introduction",
+  "blocked": false,
+  "page_title": "Introduction to the render graph system in URP • Render graph system in URP • 6000.0 • Unity Editor"
+ },
+ "https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://antime.kapsi.fi/sega/files/ST-058-R2-060194.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://antime.kapsi.fi/sega/files/ST-058-R2-060194.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/ScriptReference/AnimationUtility.TangentMode.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityeditor/animationutility/tangentmode",
+  "blocked": false,
+  "page_title": "AnimationUtility.TangentMode • AnimationUtility • 6000.7 • Unity Editor"
+ },
+ "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/",
+  "blocked": false,
+  "page_title": "Line Scrolling &#8211; Raster Scroll Books"
+ },
+ "https://n64squid.com/homebrew/n64-sdk/textures/image-formats/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://n64squid.com/homebrew/n64-sdk/textures/image-formats/",
+  "blocked": false,
+  "page_title": "Colour and image format types for the N64 - N64 Squid"
+ },
+ "https://docs.unity3d.com/ScriptReference/XR.XRSettings-useOcclusionMesh.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/xr/xrsettings/useocclusionmesh",
+  "blocked": false,
+  "page_title": "useOcclusionMesh • XRSettings • 6000.7 • Unity Editor"
+ },
+ "https://md.railgun.works/index.php?title=VDP": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://md.railgun.works/index.php?title=VDP",
+  "blocked": false,
+  "page_title": "VDP - MegaDrive Wiki"
+ },
+ "https://devblogs.microsoft.com/directx/d3d12-work-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/d3d12-work-graphs/",
+  "blocked": false,
+  "page_title": "D3D12 Work Graphs - DirectX Developer Blog"
+ },
+ "https://devblogs.microsoft.com/directx/d3d12-mesh-nodes-in-work-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/d3d12-mesh-nodes-in-work-graphs/",
+  "blocked": false,
+  "page_title": "D3D12 Preview: Mesh Nodes in Work Graphs - DirectX Developer Blog"
+ },
+ "https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html",
+  "blocked": false,
+  "page_title": "Realtime realistic snow deformation | Niels’ Posts"
+ },
+ "https://gpuopen.com/download/Real-Time_Procedural_Generation_with_GPU_Work_Graphs-GPUOpen_preprint.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/Real-Time_Procedural_Generation_with_GPU_Work_Graphs-GPUOpen_preprint.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=87rg95XBalE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=87rg95XBalE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_subviewport.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_subviewport.html",
+  "blocked": false,
+  "page_title": "SubViewport &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-tips_tricks_best_practices/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-tips_tricks_best_practices/",
+  "blocked": false,
+  "page_title": "Tips, tricks, and best practices - AMD GPUOpen"
+ },
+ "https://www.slideshare.net/EidosMontreal/labs-siggraph15trxno-videos": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/labs-siggraph15trxno-videos/130489149",
+  "blocked": false,
+  "page_title": "Rendering Techniques in Rise of the Tomb Raider | PDF"
+ },
+ "https://www.slideshare.net/colinbb/gdc2014-deformable-snow-rendering-in-batman-arkham-origins": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/gdc2014-deformable-snow-rendering-in-batman-arkham-origins/32839706",
+  "blocked": false,
+  "page_title": "GDC 2014 - Deformable Snow Rendering in Batman: Arkham Origins | PPTX"
+ },
+ "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html",
+  "blocked": false,
+  "page_title": "DirectX-Specs | Engineering specs for DirectX features."
+ },
+ "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus",
+  "blocked": false,
+  "page_title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs | Research"
+ },
+ "10.1145/3694906.3743326": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Decoupled Fallback: A Portable Single-Pass GPU Scan",
+  "found_year": 2025,
+  "score": 1.0
+ },
+ "https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot",
+  "blocked": false,
+  "page_title": "How To Create Snow Deformation System In Godot"
+ },
+ "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFReproject.ps.slang": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFReproject.ps.slang",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/b0nes164/GPUPrefixSums": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/b0nes164/GPUPrefixSums",
+  "blocked": false,
+  "page_title": "GitHub - b0nes164/GPUPrefixSums: A nearly complete collection of prefix sum algorithms implemented in CUDA, D3D12, Unity"
+ },
+ "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFAtrous.ps.slang": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFAtrous.ps.slang",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/NVIDIA-RTX/NRD/master/README.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIA-RTX/NRD/master/README.md",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.guerrilla-games.com/read/nubis-cubed": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.guerrilla-games.com/read/nubis-cubed",
+  "blocked": false,
+  "page_title": "Nubis&#xB3;"
+ },
+ "https://www.kodeco.com/5760-creating-snow-trails-in-unreal-engine-4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.kodeco.com/5760-creating-snow-trails-in-unreal-engine-4",
+  "blocked": false,
+  "page_title": "Creating Snow Trails in Unreal Engine 4 | Kodeco"
+ },
+ "https://www.gdcvault.com/play/1035577/Advanced-Graphics-Summit-GPU-Work": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1035577/Advanced-Graphics-Summit-GPU-Work",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced Graphics Summit: GPU Work Graphs: Towards GPU-Driven Games"
+ },
+ "https://www.gdcvault.com/play/1028023/The-Real-Time-Volumetric-Superstorms": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1028023/The-Real-Time-Volumetric-Superstorms",
+  "blocked": false,
+  "page_title": "GDC Vault - The Real-Time Volumetric Superstorms of 'Horizon Forbidden West'"
+ },
+ "https://docs.unity3d.com/Manual/class-CustomRenderTexture.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/materials-and-shaders/textures/textures-reference/class-custom-render-texture",
+  "blocked": false,
+  "page_title": "Custom Render Texture Inspector window reference • Textures reference • 6000.7 • Unity Editor"
+ },
+ "https://cg.ivd.kit.edu/publications/2017/svgf/svgf_preprint.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cg.ivd.kit.edu/publications/2017/svgf/svgf_preprint.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced Graphics Summit: GPU Work Graphs: Welcome to the Future of GPU Programming"
+ },
+ "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-",
+  "blocked": false,
+  "page_title": "How Naughty Dog defined melee attacks and behaviors in The Last of Us Part II"
+ },
+ "https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i-",
+  "blocked": false,
+  "page_title": "Game Design Deep Dive: One-hit kills in Titan Souls"
+ },
+ "https://www.youtube.com/watch?v=2KQNpQD8Ayo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=2KQNpQD8Ayo",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=fbzhHSexzpY": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=fbzhHSexzpY",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=dKS2kaI3aXE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=dKS2kaI3aXE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data",
+  "blocked": false,
+  "page_title": "Theory:  Aiding Asymmetrical Balance with Frame Data"
+ },
+ "https://www.thumbsticks.com/how-obsidian-fixed-combat-in-the-outer-worlds-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.thumbsticks.com/how-obsidian-fixed-combat-in-the-outer-worlds-2/",
+  "blocked": false,
+  "page_title": "How Obsidian fixed combat in The Outer Worlds 2 - Thumbsticks"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+  "blocked": false,
+  "page_title": "AnimationPlayer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://doi.org/10.7551/mitpress/9525.001.0001": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://doi.org/10.7551/mitpress/9525.001.0001",
+  "blocked": true
+ },
+ "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for",
+  "blocked": false,
+  "page_title": "GDC Vault - Teaching by Design: Tips for Effective Tutorials from 'Mushroom 11'"
+ },
+ "https://gamedeveloper.com/design/rubber-banding-as-a-design-requirement": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/rubber-banding-as-a-design-requirement",
+  "blocked": false,
+  "page_title": "Rubber-Banding as a Design Requirement"
+ },
+ "https://www.streetfighter.com/6/en-us/character/ryu/frame": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.streetfighter.com/6/en-us/character/ryu/frame",
+  "blocked": false,
+  "page_title": "RYU FRAME DATA | STREET FIGHTER 6 | CAPCOM"
+ },
+ "https://www.leagueoflegends.com/en-us/news/dev/quick-gameplay-thoughts-2-25-comeback-mechanics/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.leagueoflegends.com/en-us/news/dev/quick-gameplay-thoughts-2-25-comeback-mechanics/",
+  "blocked": false,
+  "page_title": "Quick Gameplay Thoughts 2/25: Comeback Mechanics"
+ },
+ "https://www.gdcvault.com/play/1034254/Teaching-Complex-Games-Onboarding-Redesign": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1034254/Teaching-Complex-Games-Onboarding-Redesign",
+  "blocked": false,
+  "page_title": "GDC Vault - Teaching Complex Games: Onboarding Redesign for 'Rainbow Six Siege'"
+ },
+ "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+  "blocked": false,
+  "page_title": "Third-person camera with spring arm &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.youtube.com/watch?v=C7307qRmlMI": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=C7307qRmlMI",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1020512/Prime-Teach-Observe-Tutorializing-Innovative": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020512/Prime-Teach-Observe-Tutorializing-Innovative",
+  "blocked": false,
+  "page_title": "GDC Vault - Prime, Teach, Observe: Tutorializing Innovative Mechanics"
+ },
+ "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Using Spring Arm Components in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gdcvault.com/play/1012211": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1012211",
+  "blocked": false,
+  "page_title": "GDC Vault - Design in Detail: Changing the Time Between Shots for the Sniper Rifle from 0.5 to 0.7 Seconds for Halo 3"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html",
+  "blocked": false,
+  "page_title": "Cinemachine Deoccluder | Cinemachine | 3.1.8"
+ },
+ "https://docs.unity3d.com/ScriptReference/Physics2D.CapsuleCast.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/physics2d/capsulecast",
+  "blocked": false,
+  "page_title": "CapsuleCast • Physics2D • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/ai/navmeshagent",
+  "blocked": false,
+  "page_title": "NavMeshAgent • UnityEngine.AI • 6000.7 • Unity Editor"
+ },
+ "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.sirlin.net/articles/slippery-slope-and-perpetual-comeback",
+  "blocked": false,
+  "page_title": "Slippery Slope and Perpetual Comeback &mdash; Sirlin.Net &mdash; Game Design"
  }
 }

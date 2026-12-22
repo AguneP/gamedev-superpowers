@@ -9,6 +9,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Game design
 
 - controls feel floaty or heavy: [Feedback latency](../lessons/feedback-latency.md)
+- my attacks feel weak and weightless: [Lethality and hits to kill](../lessons/combat-lethality.md)
 
 ## Game feel
 
@@ -32,6 +33,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - the simulation explodes when i make a spring stiffer: [Numerical integration](../lessons/integrators.md)
 - stiffness changes when i change the frame rate: [Constraints and solvers](../lessons/constraint-solvers.md)
+- stacks jitter after I raised the solver stiffness: [Rigid-body solvers compared](../lessons/solver-comparison.md)
 - my rope gets stiffer when I raise the solver iterations; An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles: [Position-based dynamics and XPBD](../lessons/position-based-dynamics.md)
 
 ## Cars and driving

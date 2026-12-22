@@ -708,5 +708,42 @@
    "probe grid",
    "interval merging"
   ]
+ },
+ "svgf-denoising": {
+  "prompt": "Write an SVGF denoiser for one noisy signal (start with diffuse GI or soft shadows) from a noise-free G-buffer. Divide out albedo. Reproject with motion vectors and test depth, normal and mesh id per bilinear tap, retry in 3 x 3, else reset. Accumulate color and the first two luminance moments with alpha = max(0.2, 1/historyLength). Variance = m2 - m1^2; with fewer than 4 frames of history use a 7 x 7 spatial estimate weighted by depth and normal. Run 5 a-trous passes with a 5 x 5 kernel and step 1, 2, 4, 8, 16, with edge stops on depth (scaled by the screen-space depth gradient, sigma_z 1), normal (sigma_n 128) and luminance (sigma_l 4 times the square root of the 3 x 3 Gaussian-blurred variance). Filter variance with squared weights. Store the first pass output as color history. Add debug views for history length, variance and each pass.",
+  "symptoms": [
+   "denoised shadows are blurred into a soft smear",
+   "the denoiser over-blurs or leaves noise depending on the area",
+   "noise boils right after the camera reveals new surfaces",
+   "shadows detach from moving objects",
+   "denoising costs too many milliseconds"
+  ],
+  "engines": {
+   "unity": "HDRP ray-traced effects expose their own denoise options; a custom SVGF is a compute pass chain in a Custom Pass with history textures you allocate per camera.",
+   "unreal": "Lumen and the ray-traced passes ship with their own temporal and spatial filtering. Write SVGF only for a custom signal, as global shaders added through the render dependency graph, or use NVIDIA's NRD plugin.",
+   "godot": "No ray-traced pipeline ships with a denoiser for your own signals; write the passes in compute through RenderingDevice or a CompositorEffect, keeping your own history textures."
+  },
+  "vr": "Each eye needs its own history and the two results can differ, which the viewer sees as shimmer that does not fuse. Head motion reveals new surfaces constantly, so the low-history path matters more. Test in the headset, and prefer baked or probe light where it serves.",
+  "avoid": "Do not write it when NRD or an engine denoiser covers the signal and platform. Do not use it for stochastic camera effects, which leave the G-buffer noisy. Do not tune the three sigmas per scene first: the paper used one setting for all its scenes, so look for wrong inputs before changing them.",
+  "verify": "Compare with a converged reference of the same frame. With a still camera and light, the error should fall over the first frames and history length should reach its cap. Move a light and count the frames until a pixel is within 10% of the reference. Pan past a thin foreground object and look at the revealed strip: history length there must read 1. Print the GPU time of temporal, variance and each a-trous pass at the target resolution.",
+  "terms": [
+   "SVGF",
+   "spatiotemporal variance-guided filtering",
+   "a-trous wavelet",
+   "edge-stopping function",
+   "luminance moments",
+   "temporal accumulation",
+   "A-SVGF",
+   "denoising"
+  ],
+  "levers": [
+   "Temporal alpha: stability against lag",
+   "History rejection tests: ghosting against noise on revealed surfaces",
+   "Luminance sigma: how much noise is smoothed against how much lighting detail survives",
+   "Number of a-trous passes: how wide the cleanup reaches and what it costs",
+   "Which pass feeds the history: stability against accumulated blur",
+   "Sample quality (blue noise, light sampling, ReSTIR): less noise to remove in the first place",
+   "Splitting signals: each gets a filter that suits its noise"
+  ]
  }
 }

@@ -25,6 +25,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Physics engines
 
 - A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../lessons/simulation-islands.md)
+- frame spikes when a level streams in; raycasts stall waiting for the physics thread: [Multicore physics](../lessons/multicore-physics.md)
 
 ## Animation
 

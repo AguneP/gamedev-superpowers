@@ -1503,6 +1503,46 @@
   }
  },
  {
+  "slug": "svgf-denoising",
+  "num": "536",
+  "name": "Temporal denoising with SVGF",
+  "level": "deep",
+  "tagline": "blur hard where the light is noisy, and leave it alone where it is settled",
+  "text": "Trace one path per pixel and the picture is static. A blur wide enough to remove it also removes the soft edge of a shadow, the contact under a chair and the shape of a reflection. One blur radius cannot fit both a calm wall and a noisy corner.\n\n==SVGF== (spatiotemporal variance-guided filtering), published by Schied and colleagues in 2017, lets every pixel choose. It first adds up samples over time, following motion vectors back to where the surface was. It does the same with the square of the brightness, and from the two running averages gets the ==variance==: how much this pixel has been jumping around. High variance means noise, so the filter may borrow widely from neighbors. Low variance means the value is trustworthy, so it keeps its own.\n\nThe borrowing is an ==à-trous filter==: the same small 5 × 5 pattern applied five times, with the taps twice as far apart each time, which covers 65 × 65 pixels for the price of 125 reads. Depth, normal and brightness tests stop it at edges. The variance is filtered alongside the color, so later passes know the noise is already smaller and blur less.\n\nThe authors reported about 4.4 ms at 1280 × 720 and 10.2 ms at 1920 × 1080 on an NVIDIA Titan X (Pascal). The price in quality is named in the paper too: shadows can detach or smear when lights and objects move, noisy reflections get blurred away, and very dark areas with almost no samples stay unstable.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it, or a library built on the same idea, for signals traced at about one ray per pixel: diffuse bounce light, soft shadows, ambient occlusion, rough reflections. Keep a G-buffer that is free of noise, since every edge test reads it. Look elsewhere when the camera rays themselves are random, as with stochastic depth of field or transparency, or when a vendor denoiser already covers your platform."
+   ],
+   [
+    "Implementation example",
+    "```\n// per signal, with albedo divided out\nh      = reprojectWithTests(motion, depth, normal, meshId)   // 2x2 taps, 3x3 retry\nlen    = h.valid ? min(h.len + 1, 32) : 1\na      = h.valid ? max(0.2, 1.0 / len) : 1\ncolor  = lerp(h.color,  noisy, a)\nm1,m2  = lerp(h.moments, (lum(noisy), lum(noisy)^2), a)\nvar    = len < 4 ? spatialVariance7x7() : max(0, m2 - m1*m1)\nfor i in 0..4:                       // step = 1 << i\n    sigmaL = 4 * sqrt(gauss3x3(var)) + 1e-4\n    w      = wDepth * wNormal(pow(dot(n, nq), 128)) * exp(-abs(l - lq) / sigmaL)\n    color  = sum(h*w*colorQ) / sum(h*w)\n    var    = sum((h*w)^2 * varQ) / sum(h*w)^2\n    if i == 0: history = color       // fed back to the next frame\n// multiply albedo back, then TAA\n```"
+   ],
+   [
+    "Common mistakes",
+    "Filtering light already multiplied by albedo, which blurs textures. Keeping the history from the last filter level, which piles blur on blur. Reusing the color weights unsquared to filter the variance. Using one reprojection test for depth with a fixed tolerance, which rejects slopes and accepts gaps. Trusting the temporal variance in the first frames after a surface appears. Sharing one history for direct and indirect light, whose noise differs."
+   ]
+  ],
+  "related": [
+   [
+    "denoising",
+    "Ray tracing denoisers"
+   ],
+   [
+    "path-tracing",
+    "Path tracing"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "restir",
+    "ReSTIR for many lights"
+   ]
+  ]
+ },
+ {
   "slug": "clustered-shading",
   "num": "402",
   "name": "Clustered shading",

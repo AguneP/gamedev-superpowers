@@ -272,5 +272,34 @@
    "Evaluate only the opening transitions of each held-out motion-capture clip"
   ],
   "why": "Independent reference inputs hide feedback drift. A rollout exposes the states the controller actually visits."
+ },
+ "phase-functioned-nn": {
+  "question": "Your own network gets the phase as one extra input and the character still floats. What does the phase function change?",
+  "answers": [
+   "Phase sets every weight, so training cannot learn to ignore the value",
+   "Phase sets the input scale, so training gives the value a larger share",
+   "Phase sets the learning rate, so training visits each footfall more often"
+  ],
+  "why": "An input can be drowned by the others, especially with dropout. Generating the weights from phase keeps different points of the cycle from being averaged.",
+  "practice": [
+   {
+    "question": "Twenty villagers need locomotion on flat streets, with animators who want to adjust single steps. What do you propose?",
+    "answers": [
+     "Motion matching or blend trees, keeping the clips editable by hand",
+     "A phase-functioned network with precomputed weights to save the time",
+     "A phase-functioned network per villager, each trained on fewer steps"
+    ],
+    "why": "The network's strengths are variation and terrain from small memory. Neither is asked for, and direct control is."
+   },
+   {
+    "question": "The model looks right in training and drifts into strange poses in the engine. What do you check before collecting more data?",
+    "answers": [
+     "That the engine's inputs match the training order and normalization",
+     "That the hidden layers in the engine are wider than the trained ones",
+     "That the spline has more control points at run time than in training"
+    ],
+    "why": "The network feeds its own output back in, so a small mismatch in units, order or statistics compounds every frame."
+   }
+  ]
  }
 }

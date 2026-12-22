@@ -463,5 +463,101 @@
    "where": "Polish metrics chapter (effects that sell impacts)",
    "why": "Frames hit stop as 'polish' that changes perceived physicality without changing the simulation."
   }
+ ],
+ "forgiveness-mechanics": [
+  {
+   "kind": "article",
+   "title": "Celeste & Forgiveness",
+   "by": "Maddy Thorson",
+   "year": 2020,
+   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "why": "Ten forgiveness rules from a shipped precision platformer, in a few lines each.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "Celeste Player.cs",
+   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "why": "The shipped constants and the collision code that applies the corrections.",
+   "facts": [
+    "UpwardCornerCorrection = 4 and DashCornerCorrection = 4 pixels; JumpGraceTime = 0.1 s.",
+    "Gravity is multiplied by 0.5 while jump is held and the absolute vertical speed is under HalfGravThreshold = 40."
+   ]
+  },
+  {
+   "kind": "talk",
+   "title": "Forgiveness Mechanics: Reading Minds for Responsive Gameplay",
+   "by": "Seth Coster (Butterscotch Shenanigans)",
+   "year": 2020,
+   "venue": "GDC 2020",
+   "url": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+   "why": "Late, early and accidental inputs, pinched collision shapes, generous pickups and a benefit-of-the-doubt order for contacts.",
+   "where": "Minutes 8 to 11 on buffering and resets, 14 to 16 on a hold to restart, 16 to 27 on shapes"
+  },
+  {
+   "kind": "docs",
+   "title": "CharacterBody2D",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+   "why": "move_and_slide, floor snapping and the safe margin that a custom correction has to work with."
+  },
+  {
+   "kind": "docs",
+   "title": "Physics2D.CapsuleCast",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/ScriptReference/Physics2D.CapsuleCast.html",
+   "why": "Drag a character-shaped capsule along a path to test an offset before moving there."
+  }
+ ],
+ "frame-data-balance": [
+  {
+   "kind": "article",
+   "title": "Theory: Aiding Asymmetrical Balance with Frame Data",
+   "by": "Matthew DeLucas",
+   "url": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data",
+   "why": "A small worked table for an indie fighter, what it can catch early and what no table can see.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Street Fighter 6: Ryu frame data",
+   "by": "Capcom",
+   "url": "https://www.streetfighter.com/6/en-us/character/ryu/frame",
+   "why": "The shipped numbers: every move with startup, active, recovery and advantage on hit and block."
+  },
+  {
+   "kind": "article",
+   "title": "Slippery Slope and Perpetual Comeback",
+   "by": "David Sirlin",
+   "url": "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback",
+   "why": "Why a few frames of advantage after a good block or knockdown is a useful, temporary lead."
+  },
+  {
+   "kind": "paper",
+   "title": "Understanding Game Balance with Quantitative Methods",
+   "by": "Alexander Jaffe",
+   "year": 2013,
+   "venue": "PhD thesis, University of Washington",
+   "url": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download",
+   "why": "Restricted play: forbid an action or a starting choice to an agent and measure what it was worth."
+  },
+  {
+   "kind": "talk",
+   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+   "by": "Chris Zimmerman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "why": "Human reaction time against attack speed, which limits what a startup number means.",
+   "where": "Minutes 4 to 6"
+  },
+  {
+   "kind": "docs",
+   "title": "AnimationPlayer",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+   "why": "Playing and advancing animation from code, to keep it in step with a move's frame counter."
+  }
  ]
 }

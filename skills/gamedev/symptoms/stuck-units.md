@@ -22,6 +22,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - players attack the friendly NPC: [Shape language](../lessons/shape-language.md)
 
+## Procedural generation
+
+- NPCs keep saying the same lines: [Text and quest grammars](../lessons/text-grammars.md)
+
 ## AI & navigation
 
 - units overshoot and orbit their target; groups clump into one point: [Steering behaviors](../lessons/steering-behaviors.md)

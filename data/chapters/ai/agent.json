@@ -461,5 +461,58 @@
    "domain",
    "world state"
   ]
+ },
+ "mcts": {
+  "prompt": "Put the rules behind a headless state with clone(), legalMoves(), playerToMove(), apply(move), over() and reward(player) in 0..1, with no rendering, events or shared random source. Implement UCT: each pass selects with mean + C * sqrt(ln(parent visits) / visits) (C near 1.4 for rewards in 0..1, then tune), expands one untried move, plays out to the end or to a fixed horizon scored by a normalized evaluation, and backs the reward up from the point of view of whoever made each move. Return the most visited root move. For hidden information, redeal the unseen facts on every pass from what the AI is allowed to know, keep one tree, and count how often each child was legal in place of the parent's visits. Budget by time with a pass cap, run it off the main thread on its own copy of the state, and take a seed so a decision can be replayed. Add game knowledge as a bias on early rewards that fades as visits grow, or as a playout rule.",
+  "symptoms": [
+   "the AI makes moves that look random or stupid",
+   "the AI ignores an obvious winning move",
+   "the AI partner wastes strong cards",
+   "the AI takes several seconds per turn",
+   "the AI seems to know my hidden cards",
+   "the AI gets no stronger with more thinking time"
+  ],
+  "engines": {
+   "unity": "No built-in MCTS. Keep the game state in plain C# or in structs, away from GameObjects, so a job (IJob or IJobParallelFor with NativeContainers) or a background thread can clone and play it. Use a seeded Unity.Mathematics.Random or System.Random per search.",
+   "unreal": "No built-in MCTS. Keep the state in plain C++ types rather than Actors, launch the search with UE::Tasks and apply the chosen move back on the game thread. Use an FRandomStream per search.",
+   "godot": "No built-in MCTS. Keep the state outside the scene tree and search on a WorkerThreadPool task with its own seeded RandomNumberGenerator. GDScript runs far fewer playouts than C# or C++, so measure passes per second before choosing the language."
+  },
+  "vr": "Never search on the game thread: a missed frame is uncomfortable in a headset. Run the search over the turn's animation and give the character something to do while it thinks.",
+  "levers": [
+   "Passes or time per decision: strength, delay and battery",
+   "Playout policy (random or rule-based): whether simulated games resemble real ones",
+   "Playout horizon and evaluation: how much noise each pass carries",
+   "Exploration constant: wide and shallow or narrow and deep",
+   "Knowledge bias on early visits: how plausible the chosen moves look",
+   "Sampling of hidden information: what the AI assumes the others hold",
+   "Speed of clone, move generation and apply: how many passes fit in the budget",
+   "Move abstraction (group or prune actions): branching factor and how deep the tree reaches"
+  ],
+  "avoid": "Do not use it when a scoring function or a few rules already play well, since they are cheaper and easier to explain to a designer. Do not expect it to see long traps or long-term card economy at small budgets. Do not let the search touch live game state, and do not raise the pass count as the first answer to a bad move: check the playouts, the reward's point of view and the hidden-information sampling first.",
+  "verify": "On a small game you can solve (tic-tac-toe), assert the search takes every immediate win, blocks every immediate loss and never loses from the empty board at a stated pass count. Assert the root's child visits sum to the number of passes and that the same seed and pass cap give the same move. Change only what the AI cannot see and assert the decision is identical with the same seed. Play at least 1,000 games against the previous AI on the same seeds, swapping seats, and report win rate with a confidence interval. On the slowest target device log passes per second, decision time and tree memory. For each move a tester calls bad, rerun the position 1,000 times and log how often it is chosen.",
+  "bar": {
+   "shipped": "AI Factory Spades searches only the card play and keeps rule-based bidding, redeals the unseen cards on each pass using its inference about who holds what, stops playouts at the end of the round with a normalized score, caps the strongest level at 2,500 passes, scales the count down on slow phones, and leans early search toward plausible moves with a bias that fades.",
+   "tells": [
+    "The partner throws away a high card or breaks a promise the human made",
+    "When the outcome is already settled, the AI plays a card no person would",
+    "Decision time grows on slow devices because the pass count is fixed",
+    "Difficulty levels differ only by random noise added to the choice"
+   ],
+   "cost": "2,500 passes in under 0.25 s on a Samsung Galaxy S II, about 140 KB of tree (2,500 nodes of 56 bytes), written in C++.",
+   "source": "Integrating Monte Carlo Tree Search with Knowledge-Based Methods to Create Engaging Play in a Commercial Mobile Game"
+  },
+  "terms": [
+   "MCTS",
+   "Monte Carlo tree search",
+   "UCT",
+   "UCB1",
+   "playout",
+   "rollout",
+   "ISMCTS",
+   "determinization",
+   "card game AI",
+   "board game AI",
+   "exploration exploitation"
+  ]
  }
 }

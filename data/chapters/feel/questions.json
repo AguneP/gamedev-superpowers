@@ -203,5 +203,63 @@
     "why": "Additive stacking turns multi-hit attacks and AoE blasts into nauseating half-second stalls. Taking the maximum freeze duration (with a hard upper cap) scales weight to the heaviest hit without bogging down tempo."
    }
   ]
+ },
+ "forgiveness-mechanics": {
+  "question": "Testers in a platformer often hit their head on the edge of a platform they are trying to jump around, lose all upward speed and fall. Coyote time and buffering are in. What fixes the cause?",
+  "answers": [
+   "When rising into a corner, shift sideways a few pixels if the path is clear and keep the speed",
+   "Raise the jump by one tile so the arc carries the character well above the platform edge",
+   "Widen the coyote window so players can jump later and start further from the platform"
+  ],
+  "why": "The failure is position, not timing or height. Corner correction forgives exactly that near miss without changing any other jump.",
+  "practice": [
+   {
+    "question": "A team copies a 4 pixel corner correction from a 320×180 game into their game, whose character is 128 pixels tall. Testers notice no difference. Why?",
+    "answers": [
+     "The distance is tiny at this scale and should be set relative to the character's size",
+     "Corner correction only works with tile collision and their game uses free polygons",
+     "Their higher frame rate shrinks the correction, so it must be multiplied by delta time"
+    ],
+    "why": "A forgiveness distance is a fraction of the body and level scale. It is a one-time position offset, so frame time does not enter it."
+   },
+   {
+    "question": "A third of testers keep restarting a level by accident with a shoulder button during tense moments. What is the lightest fix?",
+    "answers": [
+     "Require the button to be held for a fraction of a second before the restart happens",
+     "Ask for confirmation in a dialog every time the restart button is pressed in a level",
+     "Remove the restart button and offer restarting only from inside the pause menu"
+    ],
+    "why": "A short hold filters a panic squeeze and costs a deliberate restart almost nothing. A dialog or menu slows everyone who retries often."
+   }
+  ]
+ },
+ "frame-data-balance": {
+  "question": "A heavy attack leaves the attacker 12 frames behind on block, yet testers never punish it, because the blow pushes the blocker far away. What does this say about the frame data?",
+  "answers": [
+   "The punish exists only if something fast enough can reach, so check range with advantage",
+   "The move needs more recovery frames, since 12 are too few for a defender to react to it",
+   "The testers need training, since a move this far behind on block is always punishable"
+  ],
+  "why": "Frame advantage is half of a punish. Pushback and reach are the other half, and a table without them calls safe moves unsafe.",
+  "practice": [
+   {
+    "question": "A light attack leaves the attacker 7 frames ahead on hit, and it becomes active on frame 5. Testers have found an endless combo. Which change removes it without slowing the move?",
+    "answers": [
+     "Lower its hit stun, or make repeated hits stun less, until it no longer links into itself",
+     "Lower its damage sharply so that repeating it forever is no longer worth attempting",
+     "Add more active frames so the later hits connect from farther away than the first"
+    ],
+    "why": "The loop exists because the advantage is at least the startup. Less or decaying stun breaks it; damage changes only how long the loop takes to win."
+   },
+   {
+    "question": "Two characters have identical frame data on every move, but one wins far more. Where should the team look first?",
+    "answers": [
+     "At reach, hitbox shapes, movement and how readable each character's attacks are",
+     "At the simulation rate, since one character's moves must be running a frame early",
+     "At player skill, since identical frame data means the characters are balanced"
+    ],
+    "why": "The table says when, not where or how visible. Shape, range, movement and readability decide which timings can be used."
+   }
+  ]
  }
 }

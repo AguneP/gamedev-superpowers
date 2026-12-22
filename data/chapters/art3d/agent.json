@@ -235,5 +235,52 @@
    "MikkTSpace",
    "OpenGL vs DirectX normal map"
   ]
+ },
+ "xrd-2d-look-3d": {
+  "prompt": "Read the project's camera, cast and animation source first. For each hero character: 1) animation: set keys to constant (stepped) interpolation, author poses on the frames that must read, hold the others, and keep gameplay movement, the camera and effects updating every frame; 2) deformation: allow per-bone non-uniform scale in the rig and the importer, and confirm it survives export and compression; add alternate meshes to swap for shapes bones cannot make; 3) shading: a two-tone step shader with its own light direction per character, a vertex-color channel that offsets the threshold, edited face normals, and a tint texture multiplied into the base for the shaded color; 4) lines: inverted hull with width from vertex color, using a separate set of normals from the shading ones; inner lines through UVs laid along axis-aligned strips. Give artists the shader in their modeling tool or a fast preview in the engine.",
+  "symptoms": [
+   "My cel-shaded 3D character still looks 3D",
+   "Make 3D look like anime or hand-drawn 2D",
+   "Stepped animation looks choppy instead of drawn",
+   "Shadows on the face flicker or look blotchy"
+  ],
+  "engines": {
+   "unity": "Set curve tangents to Constant (AnimationUtility.TangentMode) or key stepped curves, check the importer's resampling and compression do not add in-betweens, and keep bone scale curves.",
+   "unreal": "Set the Animation Sequence's Interpolation to Step, and check that compression keeps bone scale.",
+   "godot": "Set tracks to nearest interpolation (Animation.INTERPOLATION_NEAREST) or discrete updates for value tracks, including scale tracks."
+  },
+  "vr": "Held poses and broken perspective are visible as such in stereo and at close range. Test one character in the headset before committing, and never step the head or hand tracking.",
+  "avoid": "Do not step an already smooth clip and call it done: dropping frames without reposing reads as a low frame rate. Do not step anything the player steers if it delays the response. Do not promise the look for dynamic world lighting or a free camera.",
+  "verify": "Freeze any frame of a move and check that the silhouette reads as a drawing from the game camera. Play it: no in-between pose should appear between keys, while the camera and root movement stay smooth. Sweep the character's light and look for blotches on the face. Zoom to the closest cutscene distance and check line edges.",
+  "terms": [
+   "limited animation",
+   "stepped keys",
+   "held frames",
+   "normal editing",
+   "inverted hull",
+   "vertex color threshold",
+   "cel shading",
+   "Guilty Gear Xrd"
+  ],
+  "levers": [
+   "Key spacing and holds: how drawn or how smooth it feels",
+   "Per-key scale and deformation: whether parts read as rigid 3D",
+   "Normals and threshold paint: the shape of each shadow",
+   "Light per character: consistency of that shape across stages",
+   "Line width and inner lines: where the drawing has ink",
+   "Camera and background rate: smoothness around the stepped figure"
+  ],
+  "bar": {
+   "shipped": "Every shown pose is authored, limbs and faces are reshaped for the camera, shadows and lines are controlled by artists, and the camera stays smooth.",
+   "tells": [
+    "In-between poses that rotate rigidly through space",
+    "Limbs that keep exact perspective in a punch toward the viewer",
+    "Face shadows that follow raw normals",
+    "Lines of one width everywhere",
+    "A stepped camera or a stuttering background"
+   ],
+   "cost": "Motomura gave about 40,000 triangles and 500 bones per character, 60 fps on PS4 with two characters on screen, and about two months of modeling plus an estimated two of animation per character.",
+   "source": "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)"
+  }
  }
 }

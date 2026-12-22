@@ -278,5 +278,53 @@
     "UV mapping"
    ]
   ]
+ },
+ {
+  "slug": "xrd-2d-look-3d",
+  "num": "497",
+  "name": "A 2D look from 3D: Guilty Gear Xrd",
+  "level": "deep",
+  "tagline": "Cel shading is the start. The drawing feel comes from posing each frame and breaking the 3D on purpose.",
+  "text": "You put a cel shader and an outline on a character, press play, and it still looks like a plastic model. It turns too smoothly, its limbs keep perfect perspective and its shadows crawl wherever the math sends them.\n\nArc System Works rebuilt their 2D fighter Guilty Gear Xrd in 3D with one rule, as Junya C. Motomura put it at GDC 2015: kill everything 3D. Each character has a light direction of its own, normals edited by hand so that face shadows land cleanly, and paint on the vertices that moves the shadow line. Lines inside the body come from UVs laid along straight strips in the texture, so they stay crisp in a close-up.\n\nThe bigger change is in time. The team turned ==interpolation off== between keys, so every frame shown is a pose an animator chose, the ==limited animation== of Japanese cartoons. Then they broke the rigidity: around 500 bones per character, scaled and nudged at each key, stretch a fist toward the viewer, hide what should not show and never let a part slide through space unchanged.\n\nNot everything steps. The camera stays smooth, because they tried it at a lower rate and it felt bad. The price of the rest is hand work: about two months to model and rig one character and, Motomura guessed, another two to animate it. A game with free movement and changing light would need a different answer, as they said themselves.",
+  "sections": [
+   [
+    "Implementation example",
+    "Key a punch with four poses and set every curve to constant, so each pose holds until the next. On the striking pose, scale the fist bone up and pull the elbow out of its true place until the silhouette reads from the game camera. Orbit the camera smoothly around the held pose: the character stays a drawing and the shot still moves."
+   ],
+   [
+    "When to use it",
+    "Use it when the camera is mostly fixed or staged, the cast is small and a hand-drawn identity sells the game. Skip it for open cameras, large casts or lighting that must change with the world."
+   ],
+   [
+    "Why it matters today",
+    "The technique needs no special hardware, and Motomura's point was that it could have been done years earlier. What made it work was tools that let artists see the final result while editing."
+   ],
+   [
+    "Common mistakes",
+    "Playing motion capture through a toon shader. Stepping the camera and the world along with the character. Sharing one world light across characters and backgrounds. Leaving normals as the modeling tool computed them on faces."
+   ]
+  ],
+  "related": [
+   [
+    "toon-shading",
+    "Toon shading"
+   ],
+   [
+    "outline-rendering",
+    "Outlines"
+   ],
+   [
+    "timing-and-spacing",
+    "Timing and spacing"
+   ],
+   [
+    "squash-and-stretch",
+    "Squash and stretch"
+   ],
+   [
+    "sprite-sheet-animation",
+    "Sprite sheet animation"
+   ]
+  ]
  }
 ]

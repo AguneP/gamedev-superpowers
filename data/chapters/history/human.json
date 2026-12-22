@@ -306,5 +306,49 @@
     "Mode 7 and the road to the horizon"
    ]
   ]
+ },
+ {
+  "slug": "line-and-column-scroll",
+  "num": "492",
+  "name": "Line and column scroll on the Mega Drive",
+  "level": "core",
+  "tagline": "Give each line its own offset, and two background planes turn into a floor, a tunnel or a lake.",
+  "text": "Two background layers give you two speeds: near hills and far hills. A floor that recedes to the horizon needs a different speed on every line, and the Mega Drive has no third, fourth or fiftieth plane to spend on it.\n\nIts video chip reads the horizontal offset from a table in video memory, and the table can hold one value for the whole plane, one for each row of 8 pixels, or one for every scanline. That last mode is ==line scroll==. The picture in memory never changes. Each line of the screen simply starts reading it from a different place, so a flat checkerboard leans and stretches like a floor as you walk.\n\nThe other direction is coarser. Vertically, you move the whole plane or give each strip 16 pixels wide its own offset, which is ==column scroll==. It bends a picture up and down, but the steps between strips show on anything with a steep slope.\n\nGames got a lot out of a table of numbers. Thunder Force IV scrolls every line of its water at its own rate, and Ranger-X sends a sine wave through the lines around a wading player to make ripples. The price is that a whole line moves together: two objects on the same line of one plane cannot slide separately, so scenery has to be drawn around the trick.",
+  "sections": [
+   [
+    "Implementation example",
+    "Say the horizon sits on line 112 of a 224-line screen and the camera has moved 90 pixels. Give line 112 an offset of 0 and line 223 an offset of 90, with the lines between in proportion: line 168 gets about 45. The floor now appears to have depth, although it is one flat picture. Add a small sine of the line number to the same table and the floor turns into water."
+   ],
+   [
+    "When to use it",
+    "Use per-line offsets when many depths or a wobble share one picture: floors, water, heat haze, a logo that ripples in. Use separate layers when things at different depths overlap on the same line."
+   ],
+   [
+    "Why it matters today",
+    "A pixel shader that shifts its texture coordinate by a value looked up per row is the same table, with no 16-pixel columns and no limit on planes. The habit worth keeping is the cheap one: move the read position and leave the picture alone."
+   ],
+   [
+    "Common mistakes",
+    "Offsetting screen rows by a sine without snapping to whole pixels makes pixel art shimmer. Scrolling a repeating strip whose two edges do not match shows a seam that jumps from line to line."
+   ]
+  ],
+  "related": [
+   [
+    "parallax-layers",
+    "Parallax layers"
+   ],
+   [
+    "mode-7",
+    "Mode 7 and the road to the horizon"
+   ],
+   [
+    "racing-the-beam",
+    "Racing the beam"
+   ],
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites"
+   ]
+  ]
  }
 ]

@@ -342,6 +342,201 @@
    "why": "A shipping engine's loop: b2IntegrateVelocitiesTask applies gravity and damping first, b2IntegratePositionsTask then moves bodies with the new velocity."
   }
  ],
+ "solver-comparison": [
+  {
+   "kind": "article",
+   "title": "Solver2D",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/02/solver2d/",
+   "why": "Eight solvers on the same scenes, with the soft constraint formulas and loop counts. Start here.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Releasing Box2D 3.0",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/",
+   "why": "What Box2D 3.0 shipped, and where the new solver is better and worse than the old one."
+  },
+  {
+   "kind": "code",
+   "title": "Solver2D source",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/solver2d",
+   "why": "The test bed itself: read two solvers side by side and run the samples."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D v3 solver.c: warm start, solve, relax, restitution",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/solver.c",
+   "why": "The stage order of the shipping soft step solver."
+  },
+  {
+   "kind": "talk",
+   "title": "Soft Constraints: Reinventing the Spring",
+   "by": "Erin Catto",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf",
+   "why": "Where the frequency and damping ratio form of a soft constraint comes from."
+  },
+  {
+   "kind": "talk",
+   "title": "Iterative Dynamics with Temporal Coherence",
+   "by": "Erin Catto",
+   "year": 2005,
+   "venue": "GDC 2005",
+   "url": "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf",
+   "why": "Projected Gauss-Seidel with warm starting, written out in full."
+  },
+  {
+   "kind": "doc",
+   "title": "PhysX 5: Rigid Body Dynamics",
+   "by": "NVIDIA",
+   "year": 2024,
+   "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html",
+   "why": "How PhysX's PGS and TGS differ: TGS turns position iterations into substeps."
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin et al.",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "The measurement behind substeps: n steps of one iteration against one step of n."
+  },
+  {
+   "kind": "paper",
+   "title": "Detailed Rigid Body Simulation with Extended Position Based Dynamics",
+   "by": "Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim",
+   "year": 2020,
+   "venue": "SCA 2020",
+   "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf",
+   "why": "The XPBD rigid body solver that Solver2D compares."
+  }
+ ],
+ "multicore-physics": [
+  {
+   "kind": "talk",
+   "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+   "by": "Jorrit Rouwe (Guerrilla)",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://jrouwe.nl/architectingjolt/ArchitectingJoltPhysics_Rouwe_Jorrit_Notes.pdf",
+   "why": "Slides with notes: the lock-free tree, the island builder and what both measured. Start here.",
+   "first": true
+  },
+  {
+   "kind": "doc",
+   "title": "Jolt Physics architecture",
+   "by": "Jorrit Rouwe",
+   "year": 2024,
+   "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md",
+   "why": "The job graph of one step, broadphase layers, large island splitting and the rules for determinism."
+  },
+  {
+   "kind": "code",
+   "title": "Jolt IslandBuilder.cpp",
+   "by": "Jorrit Rouwe",
+   "year": 2024,
+   "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/IslandBuilder.cpp",
+   "why": "The union and the final numbering as shipped."
+  },
+  {
+   "kind": "code",
+   "title": "Jolt LargeIslandSplitter.h",
+   "by": "Jorrit Rouwe",
+   "year": 2024,
+   "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/LargeIslandSplitter.h",
+   "why": "When an island is large enough to split, and how the batches are stored."
+  },
+  {
+   "kind": "article",
+   "title": "Releasing Box2D 3.0",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/",
+   "why": "How Box2D 3.0 removed single-threaded bottlenecks: persistent islands, a threaded broadphase and graph coloring."
+  },
+  {
+   "kind": "doc",
+   "title": "Box2D documentation: Simulation",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://box2d.org/documentation/md_simulation.html",
+   "why": "Worker counts, the task system hooks and what multithreaded determinism depends on."
+  },
+  {
+   "kind": "doc",
+   "title": "Unity Manual: Physics settings",
+   "by": "Unity Technologies",
+   "year": 2024,
+   "url": "https://docs.unity3d.com/Manual/class-PhysicsManager.html",
+   "why": "What Unity's broadphase types and simulation modes do."
+  }
+ ],
+ "simd-contact-solving": [
+  {
+   "kind": "article",
+   "title": "SIMD Matters",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/08/simd-matters/",
+   "why": "Coloring, wide math and measured timings, in one short post. Start here.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "Box2D constraint_graph.c",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/constraint_graph.c",
+   "why": "Color assignment as shipped, including static bodies and the overflow set."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D contact_solver.c",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c",
+   "why": "The scalar overflow path and the wide path, with the width chosen at run time."
+  },
+  {
+   "kind": "code",
+   "title": "Box2D constants.h: graph color count",
+   "by": "Erin Catto",
+   "year": 2024,
+   "url": "https://github.com/erincatto/box2d/blob/main/include/box2d/constants.h",
+   "why": "The current color limit and why some constraints overflow."
+  },
+  {
+   "kind": "article",
+   "title": "Releasing Box2D 3.0",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/",
+   "why": "Why gather and scatter suit 2D: body state fits in one 256-bit register."
+  },
+  {
+   "kind": "code",
+   "title": "BEPUphysics v2",
+   "by": "Ross Nordby",
+   "year": 2024,
+   "url": "https://github.com/bepu/bepuphysics2",
+   "why": "A 3D engine in C# built around wide constraint solving, which Box2D's design credits."
+  }
+ ],
  "position-based-dynamics": [
   {
    "title": "Position Based Dynamics",
@@ -380,6 +575,62 @@
    "kind": "paper",
    "url": "https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf",
    "year": 2017
+  }
+ ],
+ "xpbd-rigid-bodies": [
+  {
+   "kind": "paper",
+   "title": "Detailed Rigid Body Simulation with Extended Position Based Dynamics",
+   "by": "Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim",
+   "year": 2020,
+   "venue": "SCA 2020",
+   "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf",
+   "why": "The full solver: rigid updates, joints, limits, contacts and the velocity pass. Start here, with the sign and unit checks in this lesson.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+   "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+   "year": 2016,
+   "venue": "Motion in Games 2016",
+   "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+   "why": "Compliance and the multiplier update the rigid version builds on."
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin et al.",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "Why one iteration over many substeps."
+  },
+  {
+   "kind": "article",
+   "title": "Solver2D",
+   "by": "Erin Catto",
+   "year": 2024,
+   "venue": "box2d.org",
+   "url": "https://box2d.org/posts/2024/02/solver2d/",
+   "why": "An independent implementation compared with impulse solvers, with its friction and precision problems."
+  },
+  {
+   "kind": "video",
+   "title": "Ten Minute Physics",
+   "by": "Matthias Muller",
+   "year": 2022,
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/index.html",
+   "why": "Short tutorials with runnable code, including a position-based rigid body simulator."
+  },
+  {
+   "kind": "paper",
+   "title": "Position Based Dynamics",
+   "by": "Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+   "year": 2006,
+   "venue": "VRIPHYS 2006",
+   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
+   "why": "The particle method being extended: predict, project, derive velocity."
   }
  ],
  "cloth-simulation": [
@@ -451,6 +702,61 @@
    "kind": "paper",
    "url": "https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf",
    "year": 2017
+  }
+ ],
+ "vertex-block-descent": [
+  {
+   "kind": "paper",
+   "title": "Vertex Block Descent",
+   "by": "Anka He Chen, Ziheng Liu, Yin Yang, Cem Yuksel",
+   "year": 2024,
+   "venue": "ACM Transactions on Graphics 43(4), SIGGRAPH 2024",
+   "url": "https://graphics.cs.utah.edu/research/projects/vbd/vbd-siggraph2024.pdf",
+   "why": "The method with damping, contacts, friction, coloring and pseudocode. Start here.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Vertex Block Descent project page",
+   "by": "University of Utah",
+   "year": 2024,
+   "url": "https://graphics.cs.utah.edu/research/projects/vbd/",
+   "why": "Video of the stress tests and large scenes."
+  },
+  {
+   "kind": "paper",
+   "title": "Augmented Vertex Block Descent",
+   "by": "Chris Giles, Elie Diaz, Cem Yuksel",
+   "year": 2025,
+   "venue": "SIGGRAPH 2025",
+   "url": "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf",
+   "why": "Hard constraints and high stiffness ratios, the two things plain VBD does badly."
+  },
+  {
+   "kind": "code",
+   "title": "AVBD 2D demo",
+   "by": "Chris Giles",
+   "year": 2025,
+   "url": "https://github.com/savant117/avbd-demo2d",
+   "why": "A small runnable implementation to read next to the paper."
+  },
+  {
+   "kind": "paper",
+   "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+   "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+   "year": 2016,
+   "venue": "Motion in Games 2016",
+   "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+   "why": "The method VBD is compared with: constraints and multipliers instead of vertex energies."
+  },
+  {
+   "kind": "paper",
+   "title": "Small Steps in Physics Simulation",
+   "by": "Miles Macklin et al.",
+   "year": 2019,
+   "venue": "SCA 2019",
+   "url": "https://mmacklin.com/smallsteps.pdf",
+   "why": "Why a fixed budget is often better spent on substeps, which VBD also does."
   }
  ]
 }

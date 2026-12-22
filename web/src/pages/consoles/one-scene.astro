@@ -1,0 +1,111 @@
+---
+import '../../styles/demo.css';
+import Base from '../../layouts/Base.astro';
+import { releaseYear, sceneConsoles } from '../../lib/consoles';
+import { getDemoScripts } from '../../lib/handbook';
+import { consolePageUrl, url } from '../../lib/site';
+
+const slug = 'one-scene';
+---
+
+<Base
+  title="One scene on sixteen consoles, from 1972 to today | GameDev Superpowers"
+  description="Fly a dragon through the same small scene as each console could draw it, from the Magnavox Odyssey to the PlayStation 5. Lift a limit on pixels, colors or sprites and see what it was doing."
+>
+  <section class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('consoles/')}>Consoles</a>
+      <span aria-hidden="true">/</span>
+      <span>One scene</span>
+    </nav>
+
+    <header class="head">
+      <h1 class="page-title">One scene, every machine</h1>
+      <p class="lead">The game stays the same. Drag the dial to change the console that draws it, then press a limit to lift it.</p>
+    </header>
+
+    <div class="columns">
+      <div class="demo" data-scene data-slug={slug} data-scripts={getDemoScripts(slug)}></div>
+      <noscript><p>The scene needs JavaScript.</p></noscript>
+
+      <section class="machines" aria-labelledby="machines">
+        <h2 id="machines">Where the limits come from</h2>
+        <p>Each console has a page with its hardware and the sources for it.</p>
+        <ul>
+          {sceneConsoles.map((item) => <li><a href={consolePageUrl(item.slug)}>{item.name}</a> <small>{releaseYear(item)}</small></li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mountDemo } from '../../scripts/demo-player';
+  import { loadEngine } from '../../scripts/pixel-kit';
+
+  // A link from a console's page names the machine to start on.
+  const host = document.querySelector<HTMLElement>('[data-scene]')!;
+  const machine = location.hash.slice(1);
+  const engine = await loadEngine(...host.dataset.scripts!.split(' '), 'demos/runner');
+  if (machine) engine.tuned![host.dataset.slug!] = { machine, px: false, col: false, obj: false, tour: false };
+  await mountDemo(host);
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .crumbs a {
+    color: inherit;
+  }
+
+  .crumbs a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .head,
+  .machines {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, var(--size-lesson));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .machines ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .machines small {
+    color: var(--color-text-muted);
+  }
+
+  @media (width >= 72rem) {
+    .columns {
+      grid-template-columns: minmax(0, var(--size-lesson)) minmax(0, 1fr);
+    }
+
+    .machines ul {
+      display: grid;
+    }
+  }
+</style>

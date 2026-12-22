@@ -54,6 +54,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - shadows look equally blurry at every height: [Contact-hardening shadows](../lessons/soft-shadows.md)
 - frame time is fine but the denoised image is blurry or smeared: [Path tracing](../lessons/path-tracing.md)
 - ghost trails behind moving characters in reflections or GI; textures look smeared on surfaces with ray-traced lighting: [Ray tracing denoisers](../lessons/denoising.md)
+- denoised shadows are blurred into a soft smear; the denoiser over-blurs or leaves noise depending on the area: [Temporal denoising with SVGF](../lessons/svgf-denoising.md)
 
 ## Shaders & post-processing
 
@@ -65,6 +66,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Environment rendering
 
 - foliage smears or ghosts with temporal anti-aliasing: [Foliage wind animation](../lessons/foliage-wind.md)
+- trails slide or jump when the player moves; snow trails look flat or cannot be seen; trails disappear behind the player: [Deformable snow and mud](../lessons/deformable-snow.md)
 - i want the player to leave a trail in the grass: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - texture gets stretched and smeared when i distort it with a flow map: [Flow maps](../lessons/flow-maps.md)
 - clouds shimmer or leave ghost trails when the camera turns: [Volumetric clouds](../lessons/volumetric-clouds.md)
@@ -82,3 +84,4 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - VR text is blurry or hard to read: [UI in VR](../lessons/vr-ui.md)
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../lessons/foveated-rendering.md)
 - black or smeared edges at the side of the view during fast turns: [Reprojection and missed frames](../lessons/reprojection.md)
+- Text gets blurry when dynamic resolution kicks in: [Pixels a headset never shows](../lessons/vr-stereo-tricks.md)

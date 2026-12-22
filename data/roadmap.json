@@ -307,7 +307,7 @@
       "items": [
         {
           "slug": "onboarding-tutorials",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Teaching by design: tutorials",
           "chapter": "design",
@@ -326,7 +326,7 @@
         },
         {
           "slug": "forgiveness-mechanics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Forgiveness beyond coyote time",
           "chapter": "feel",
@@ -341,7 +341,7 @@
         },
         {
           "slug": "combat-lethality",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Lethality and combat balance",
           "chapter": "design",
@@ -356,7 +356,7 @@
         },
         {
           "slug": "melee-enemy-behaviour",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Designing melee enemies",
           "chapter": "design",
@@ -371,7 +371,7 @@
         },
         {
           "slug": "frame-data-balance",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Frame data for asymmetric balance",
           "chapter": "feel",
@@ -386,7 +386,7 @@
         },
         {
           "slug": "value-chains",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Value chains in game economies",
           "chapter": "sysdesign",
@@ -401,7 +401,7 @@
         },
         {
           "slug": "systemic-feedback",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Systemic feedback in competitive games",
           "chapter": "sysdesign",
@@ -907,7 +907,7 @@
       "items": [
         {
           "slug": "xrd-2d-look-3d",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "A 2D look from 3D: Guilty Gear Xrd",
           "chapter": "art3d",
@@ -997,7 +997,7 @@
         },
         {
           "slug": "vr-stereo-tricks",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stereo rendering tricks",
           "chapter": "vr",
@@ -1068,7 +1068,7 @@
         },
         {
           "slug": "line-and-column-scroll",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mega Drive line and column scroll",
           "chapter": "history",
@@ -1083,7 +1083,7 @@
         },
         {
           "slug": "saturn-quads",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Sega Saturn's quad rendering",
           "chapter": "landmark-engines",
@@ -1098,7 +1098,7 @@
         },
         {
           "slug": "n64-rdp",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Nintendo 64 RDP and its texture cache",
           "chapter": "landmark-engines",
@@ -1180,7 +1180,7 @@
       "items": [
         {
           "slug": "solver-comparison",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Rigid-body solvers compared",
           "chapter": "physics",
@@ -1195,7 +1195,7 @@
         },
         {
           "slug": "multicore-physics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multicore physics architecture",
           "chapter": "physics",
@@ -1210,7 +1210,7 @@
         },
         {
           "slug": "simd-contact-solving",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "SIMD contact solving",
           "chapter": "physics",
@@ -1225,7 +1225,7 @@
         },
         {
           "slug": "vertex-block-descent",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Vertex Block Descent",
           "chapter": "physics",
@@ -1240,7 +1240,7 @@
         },
         {
           "slug": "xpbd-rigid-bodies",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "XPBD rigid bodies",
           "chapter": "physics",
@@ -1255,7 +1255,7 @@
         },
         {
           "slug": "phase-functioned-nn",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Phase-functioned neural networks",
           "chapter": "animation",
@@ -1270,7 +1270,7 @@
         },
         {
           "slug": "camera-mistakes",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Camera design pitfalls",
           "chapter": "systems",
@@ -1315,7 +1315,7 @@
         },
         {
           "slug": "mcts",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Monte Carlo tree search",
           "chapter": "ai",
@@ -1330,7 +1330,7 @@
         },
         {
           "slug": "constraint-level-gen",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Constraint-based level generation",
           "chapter": "procgen",
@@ -1345,7 +1345,7 @@
         },
         {
           "slug": "mission-space-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mission and space graph grammars",
           "chapter": "procgen",
@@ -1360,7 +1360,7 @@
         },
         {
           "slug": "text-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text and quest grammars",
           "chapter": "procgen",
@@ -1532,7 +1532,7 @@
         },
         {
           "slug": "deformable-snow",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Deformable snow and mud",
           "chapter": "environment",
@@ -1581,10 +1581,10 @@
         },
         {
           "slug": "svgf-denoising",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Temporal denoising of ray-traced light",
-          "chapter": "perf",
+          "chapter": "light",
           "level": "deep",
           "summary": "Spatiotemporal variance-guided filtering.",
           "sources": [
@@ -1596,7 +1596,7 @@
         },
         {
           "slug": "work-graphs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "GPU work graphs",
           "chapter": "gpu",
@@ -1611,7 +1611,7 @@
         },
         {
           "slug": "decoupled-lookback-scan",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Single-pass decoupled look-back scan",
           "chapter": "gpu",
@@ -1626,7 +1626,7 @@
         },
         {
           "slug": "tile-based-gpus",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Tile-based GPUs and load/store",
           "chapter": "perf",
@@ -1641,7 +1641,7 @@
         },
         {
           "slug": "nubis-cubed",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Voxel clouds: Nubis³",
           "chapter": "environment",

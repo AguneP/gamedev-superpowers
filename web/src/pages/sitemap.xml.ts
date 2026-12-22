@@ -20,6 +20,7 @@ const pages = [
   'people/',
   'consoles/',
   'consoles/compare/',
+  'consoles/one-scene/',
   ...lessons.map(({ slug }) => `lessons/${slug}/`),
   ...builds.map(({ slug }) => `build/${slug}/`),
   ...symptomFamilies.map(({ slug }) => `symptoms/${slug}/`),

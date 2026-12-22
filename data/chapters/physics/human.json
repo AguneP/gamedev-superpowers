@@ -391,6 +391,186 @@
   ]
  },
  {
+  "slug": "solver-comparison",
+  "num": "514",
+  "name": "Rigid-body solvers compared",
+  "level": "deep",
+  "tagline": "soft step, TGS and XPBD on the same stack",
+  "text": "Put a heavy crate on a light one, hang a long chain, and drop two boxes that spawn inside each other. A solver that looks fine on a single crate can fail any of the three in its own way: the light box sinks, the chain stretches, or the overlapping pair flies apart. The names in engine menus, ==PGS== and ==TGS==, say how a solver handles those cases.\n\nAll of the common game solvers walk the constraints one at a time and repeat. They differ in two choices. The first is where the frame's budget goes: more ==iterations== over one long step, or more ==substeps== with one pass each. Smaller steps usually buy more accuracy, and the trick that makes them affordable is to keep the contact points from the start of the frame and only update how far apart they are.\n\nThe second choice is how overlap is pushed out. Adding the push straight into the velocities (==Baumgarte==) is cheap and can add energy, so bodies jitter or pop. A separate position pass avoids that and costs more loops. A ==soft constraint== treats the push as a damped spring with a frequency and a damping ratio, and a second ==relax== pass without the spring removes the speed it added.\n\nErin Catto built Solver2D to run eight of these on the same scenes, and Box2D 3.0 shipped with the one called ==soft step==: substeps, warm starting, soft constraints and relaxation. Catto reports that it handles large mass ratios, long chains and big stacks better than version 2.4, and is a little worse at tall vertical stacks.",
+  "sections": [
+   [
+    "When to use it",
+    "Read this before changing an engine's solver setting or writing a rigid body solver. If the game only needs crates and a few ragdolls, keep the default and leave the solver alone. Compare solvers when the failing scene is a specific one, such as a heavy object on a light one, a long chain or a tall pile, and keep that scene as the test."
+   ],
+   [
+    "Implementation example",
+    "```\n// Soft step, one frame. h is the substep, not the frame.\ncollect contacts once; store each anchor in the body's local frame\nfor each substep:\n    add gravity and forces to velocities\n    apply last substep's accumulated impulses (warm start)\n    solve joints and contacts once, with the soft bias\n    move positions by v * h\n    solve again with bias off (relax)\napply restitution once, after the substeps\n\n// soft parameters from frequency (Hz) and damping ratio zeta\nomega = 2*pi*hertz;  a1 = 2*zeta + h*omega;  a2 = h*omega*a1;  a3 = 1/(1 + a2)\nbiasRate = omega/a1;  massScale = a2*a3;  impulseScale = a3\n// contact: C < 0 when overlapping, vn < 0 when closing, P = accumulated impulse\n// when C > 0 (not touching yet) use: dP = -effMass*(vn + C/h)\ndP = -massScale*effMass*(vn + biasRate*C) - impulseScale*P\nP_new = max(P + dP, 0);  apply (P_new - P);  P = P_new\n```"
+   ],
+   [
+    "Common mistakes",
+    "Comparing two solvers at the same iteration number when one does more loops per iteration, so the slower one wins unfairly. Choosing a soft contact frequency above what the step can carry: Solver2D keeps it to about half the step rate. Leaving the bias on during the relax pass, which keeps the push-out speed in the bodies. Deriving XPBD velocities from large world coordinates in single precision, so slow bodies far from the origin stall or float; accumulate the change in position instead."
+   ]
+  ],
+  "related": [
+   [
+    "constraint-solvers",
+    "Constraints and solvers"
+   ],
+   [
+    "stacking-stability",
+    "Stable stacks and warm starting"
+   ],
+   [
+    "xpbd-rigid-bodies",
+    "XPBD rigid bodies"
+   ],
+   [
+    "simd-contact-solving",
+    "SIMD contact solving"
+   ]
+  ],
+  "family": {
+   "intro": "Five of the solvers in Solver2D. The cost column is its count of constraint loops per step at 4 primary and 2 secondary iterations, from code that is not optimized: a guide to relative work, not a timing.",
+   "rows": [
+    {
+     "name": "PGS with Baumgarte",
+     "when": "2006, Box2D-Lite",
+     "idea": "Impulses with warm starting; overlap is pushed out by a velocity bias.",
+     "cost": "6 constraint loops",
+     "good": "Smallest solver that stacks.",
+     "bad": "The bias adds energy and can jitter.",
+     "src": {
+      "ref": "Solver2D"
+     }
+    },
+    {
+     "name": "PGS with position pass (NGS)",
+     "when": "2007, Box2D 1.0",
+     "idea": "Solve velocities, then push positions apart without changing velocity.",
+     "cost": "8 constraint loops",
+     "good": "Overlapping bodies separate gently.",
+     "bad": "Position pass behavior depends on the time step.",
+     "src": {
+      "ref": "Solver2D"
+     }
+    },
+    {
+     "name": "TGS with position pass",
+     "when": "2024 in Solver2D",
+     "idea": "The same, spent as substeps instead of iterations.",
+     "cost": "10 constraint loops",
+     "good": "Small steps with no spring to tune.",
+     "bad": "Position pass still adds loops.",
+     "src": {
+      "ref": "Solver2D"
+     }
+    },
+    {
+     "name": "Soft step (TGS soft)",
+     "when": "2024, Box2D 3.0",
+     "idea": "Substeps, warm starting, soft constraints, relax pass.",
+     "cost": "10 constraint loops",
+     "good": "Handles mass ratios, chains and large stacks well.",
+     "bad": "Slightly behind a block solver on tall vertical stacks.",
+     "src": {
+      "ref": "Releasing Box2D 3.0"
+     }
+    },
+    {
+     "name": "XPBD",
+     "when": "2020 for rigid bodies",
+     "idea": "Correct positions with compliant constraints, then read velocities back.",
+     "cost": "10 constraint loops",
+     "good": "Uses the current contact geometry and physical stiffness units.",
+     "bad": "Catto had trouble getting friction to behave, and precision needs care.",
+     "src": {
+      "ref": "Detailed Rigid Body Simulation with Extended Position Based Dynamics"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "multicore-physics",
+  "num": "515",
+  "name": "Multicore physics",
+  "level": "deep",
+  "tagline": "islands, a broadphase that never locks, and the one big pile",
+  "text": "A physics step on one core is a queue: find pairs, find contacts, group them, solve, move. Put it on eight cores and two new problems appear. Work that nobody split, such as building the groups, stays as long as before. And the rest of the game keeps asking the physics world questions from other threads, so one ==lock== around it makes everyone wait.\n\nThe usual split is by ==simulation island==: bodies linked by contacts or joints form a group that no other group can affect, so each island is one ==job==. Jolt builds them while contacts are being found. Every active body points at itself or at a lower-numbered body in its group, threads join groups with an atomic compare-and-swap, and a short single-threaded loop numbers the islands at the end.\n\nIts ==broadphase== is a tree with four children per node that other threads can read while bodies move. A moved body only widens the boxes above it, so a query in flight never misses anything. The boxes grow loose, and a new tree is built in the background and swapped in.\n\nFor Horizon Forbidden West, Guerrilla switched to Jolt and went from a 30 Hz simulation to two 60 Hz steps in less time. One big pile still defeats islands, because it is a single island: Jolt splits large ones into batches of constraints that share no body, and Box2D 3.0 colors all its contacts the same way.",
+  "sections": [
+   [
+    "When to use it",
+    "Engines do this already, so the job for most games is to stay out of its way: add and remove bodies in batches, keep static and moving objects in separate broadphase layers, and query from worker threads only through the engine's thread-safe calls. Write your own job system for physics when you own the physics, and profile first: under a few hundred active bodies the scheduling can cost more than the solve."
+   ],
+   [
+    "Implementation example",
+    "```\n// links[i] starts as i. Called from many threads as contacts are found.\nunion(a, b):\n    lo = find(a); hi = find(b)\n    loop:\n        lo = find(lo); hi = find(hi)          // find: follow links until links[x] == x\n        if lo > hi: swap(lo, hi)\n        if lo == hi: break\n        if compare_exchange(links[hi], expected = hi, new = lo): break\n    atomic_min(links[a], lo); atomic_min(links[b], lo)\n\n// after all contact jobs have finished, on one thread\nn = 0\nfor i in 0 .. active-1:                        // links always point downward\n    if links[i] == i: island[i] = n++\n    else:             island[i] = island[links[i]]\n```"
+   ],
+   [
+    "Common mistakes",
+    "Guarding the whole physics world with one mutex, so a raycast from the animation job waits for a body being added. Adding streamed bodies one at a time, which leaves a lopsided tree. Creating one job per tiny island, so scheduling outweighs solving. Expecting more cores to help a single large pile. Reading results in the order threads happened to finish, which changes the game from run to run. Counting threads as speedup: Guerrilla measured the step scaling to about 16 threads, where memory bandwidth ran out."
+   ]
+  ],
+  "related": [
+   [
+    "simulation-islands",
+    "Simulation islands and sleeping"
+   ],
+   [
+    "multithreading",
+    "Multithreading and jobs"
+   ],
+   [
+    "sweep-and-prune",
+    "Sweep and prune"
+   ],
+   [
+    "simd-contact-solving",
+    "SIMD contact solving"
+   ]
+  ]
+ },
+ {
+  "slug": "simd-contact-solving",
+  "num": "516",
+  "name": "SIMD contact solving",
+  "level": "deep",
+  "tagline": "eight contacts in one instruction, if no two share a body",
+  "text": "A pyramid of 5,050 boxes in Box2D has 14,950 touching pairs with two points each, and every point needs a normal and a friction force, several times per step. The processor can do four or eight float operations at once, ==SIMD==, but the solver is Gauss-Seidel: each contact reads the velocities the previous one just wrote. Solve eight at once that share a box and seven of the writes are wrong.\n\n==Graph coloring== sorts contacts into a few colors so that inside one color no moving body appears twice. A greedy rule is enough: give a new contact the first color in which neither body is taken, and keep the coloring from step to step instead of rebuilding it. Static bodies are never written, so they do not count.\n\nEach color is then cut into blocks of four or eight. The solver ==gathers== the velocities of the bodies into wide registers, runs the same arithmetic as the scalar code, and ==scatters== the results back. Colors run one after another, and the blocks inside a color can run on different threads.\n\nOn the large pyramid with four workers on an AMD 7950X, Catto measured 1.91 ms for scalar code, 1.02 ms with SSE2 and 0.90 ms with AVX2. Compiler auto-vectorization of a four-float struct did not come close to the hand-written version. The price is a second copy of the contact math and careful data layout.",
+  "sections": [
+   [
+    "When to use it",
+    "When a profile shows the contact solve on top and there are thousands of contacts. Shipped engines such as Box2D 3 already do it, so check what yours does before writing it. A few hundred contacts, or a game where the cost is in collision detection or script, gains little."
+   ],
+   [
+    "Implementation example",
+    "```\n// persistent coloring: each color keeps a bitset of bodies it already uses\nadd(contact a-b):\n    for c in 0 .. maxColors-2:\n        if (a is dynamic and used[c][a]) or (b is dynamic and used[c][b]): continue\n        mark the dynamic ones in used[c]; put contact in color c; return\n    put contact in the overflow set            // solved one at a time\nremove(contact): clear its bits, take it out of its color\n\n// solve\nsolve overflow serially\nfor c in colors:\n    parallel for each block of W contacts in c:\n        vA, wA, vB, wB = gather(bodies of the block)     // W lanes\n        run the impulse math on the lanes\n        scatter back to dynamic bodies only\n    wait\n```"
+   ],
+   [
+    "Common mistakes",
+    "Recoloring everything every step. Writing velocities back to static or kinematic bodies, which is a race when several lanes hold the same one. Leaving no overflow path, so a body touching hundreds of others needs hundreds of colors. Expecting the same result as the scalar solver: coloring changes the order. Padding a part-filled block with lanes that are not masked. Judging the gain from a math library that wraps a 3D vector in a SIMD register instead of solving many contacts side by side."
+   ]
+  ],
+  "related": [
+   [
+    "multicore-physics",
+    "Multicore physics"
+   ],
+   [
+    "data-oriented-design",
+    "Data-oriented design and ECS"
+   ],
+   [
+    "solver-comparison",
+    "Rigid-body solvers compared"
+   ],
+   [
+    "cpu-vs-gpu-bound",
+    "CPU or GPU bound"
+   ]
+  ]
+ },
+ {
   "slug": "position-based-dynamics",
   "num": "305",
   "name": "Position-based dynamics and XPBD",
@@ -415,6 +595,50 @@
    [
     "cloth-simulation",
     "Cloth as a constraint mesh"
+   ]
+  ]
+ },
+ {
+  "slug": "xpbd-rigid-bodies",
+  "num": "518",
+  "name": "XPBD rigid bodies",
+  "level": "deep",
+  "tagline": "correct positions and rotations, then read the velocity back",
+  "text": "Roll a marble along a curved wire fast enough to turn a quarter circle in one frame. A velocity solver freezes each contact as a flat plane for the whole solve, so the marble leaves the wire and gets caught late. A ==positional solver== recomputes the normal before every correction and follows the curve.\n\nEach substep does four things: predict where every body goes, fix the constraints by moving and ==rotating== the bodies directly, set velocity from how far they actually moved, then make one velocity pass for bounce and sliding friction. Müller and colleagues build contacts and joints from two operations, a positional correction and an angular one.\n\nA push at a point away from the center has to share itself between translation and rotation. The ==generalized inverse mass== does that: one over the mass, plus a term for how easily the body spins about that lever arm. ==Compliance== gives joints a softness in meters per newton, and the multiplier reads back as the force in the joint.\n\nThe method is compact and holds large mass ratios when substepped: the paper drives car wheels from a servo arm 760 times lighter. It asks for many small steps, the authors want double precision for them, and they name jitter in tall stacks as an open problem. Catto found friction hard to get right in the Solver2D version.",
+  "sections": [
+   [
+    "When to use it",
+    "Your own simulation where rigid bodies must couple tightly with ropes, cloth or soft parts that already use position-based dynamics, or where contacts slide over curved shapes at speed. For an ordinary game in Unity, Unreal or Godot, use the built-in engine."
+   ],
+   [
+    "Implementation example",
+    "```\n// per substep h, one pass. q = orientation, I = inertia tensor, w = angular velocity\npredict:  xp = x;  v += h*f/m;  x += h*v\n          qp = q;  w += h*inv(I)*(torque - cross(w, I*w))\n          q += 0.5*h*quat(w, 0)*q;  normalize(q)\ncorrect two points r1, r2 (from the centers, world space) by vector C of length c:\n          n = C/c\n          g1 = 1/m1 + dot(cross(r1,n), inv(I1)*cross(r1,n));  same for g2\n          dl = (-c - alpha/h^2 * lambda) / (g1 + g2 + alpha/h^2);  lambda += dl\n          p = dl*n\n          x1 += p/m1;  x2 -= p/m2\n          q1 += 0.5*quat(inv(I1)*cross(r1,p), 0)*q1\n          q2 -= 0.5*quat(inv(I2)*cross(r2,p), 0)*q2\nvelocity: v = (x - xp)/h;  dq = q*inverse(qp);  w = 2*dq.xyz/h;  if dq.w < 0: w = -w\n```"
+   ],
+   [
+    "Check signs and units",
+    "Two lines of the paper, in the copy on the author's site, do not survive a unit test. The correction above moves body 1 against C, so C must be the error of body 1 relative to body 2, as it is for contacts. The joint section defines the offset as r2 minus r1 and the hinge error as a1 cross a2, which push bodies further out of line: use r1 minus r2 and a2 cross a1. And the dynamic friction change, h times the coefficient times the normal force, is an impulse: multiply it by g1 + g2 before limiting it to the sliding speed, or a 10 kg box stops ten times sooner than a 1 kg box."
+   ],
+   [
+    "Common mistakes",
+    "Gating static friction on the stored tangential multiplier, which is zero on the first pass, so every sliding body stops dead: test the multiplier the correction would produce, comparing magnitudes against the friction coefficient times the normal one. Applying restitution to tiny speeds, so resting bodies buzz: the paper turns it off below twice the speed gravity adds in a substep. Keeping the positional velocity after an impact, which is just the penetration depth over h. Reading velocity from large world positions in single precision."
+   ]
+  ],
+  "related": [
+   [
+    "position-based-dynamics",
+    "Position-based dynamics and XPBD"
+   ],
+   [
+    "solver-comparison",
+    "Rigid-body solvers compared"
+   ],
+   [
+    "physics-joints",
+    "Joints and motors"
+   ],
+   [
+    "friction-restitution",
+    "Friction and restitution"
    ]
   ]
  },
@@ -471,6 +695,50 @@
    [
     "cloth-simulation",
     "Cloth as a constraint mesh"
+   ]
+  ]
+ },
+ {
+  "slug": "vertex-block-descent",
+  "num": "517",
+  "name": "Vertex Block Descent",
+  "level": "deep",
+  "tagline": "move one vertex at a time, downhill in energy",
+  "text": "Drop a soft ball with a quarter of a million vertices and ask for a whole frame in a few milliseconds. No solver will finish converging. What matters is what the unfinished answer looks like, and whether it blows up.\n\n==Implicit Euler== can be written as a search: the positions at the end of the step are the ones that make one number smallest, the cost of straying from where momentum and gravity would take each vertex plus the elastic energy of the mesh. ==Vertex Block Descent== walks downhill one vertex at a time. With its neighbors held still, a vertex has three unknowns, so it solves a 3 by 3 system and moves. That is one Newton step.\n\nVertices with no shared element can move together, so the mesh is ==colored== by vertices. That needs far fewer colors than coloring constraints: one example in the paper uses 8 where the elements need 76, and fewer colors means fewer times the GPU threads must wait for each other.\n\nIn the authors' test, a 230,000 vertex ball took 0.031 s per frame where XPBD with the same settings took 0.32 s, on an RTX 4090. The method copes with a 2000 to 1 mass ratio but converges badly when stiffnesses differ by a factor of 10,000, and its contacts are penalty springs, so some overlap always remains. ==AVBD== was published in 2025 to deal with stiffness and hard constraints.",
+  "sections": [
+   [
+    "When to use it",
+    "Large deformable meshes, cloth or particle systems on the GPU where the step is big, the budget is fixed and staying stable matters more than exact convergence. For a few ropes or a banner, position-based dynamics is less work. For rigid stacks and joints use the engine's solver, or look at AVBD: plain VBD does not guarantee hard constraints."
+   ],
+   [
+    "Implementation example",
+    "```\n// one substep of length h. a = gravity and other external acceleration\ny = x + h*v + h*h*a                        // where each vertex would go alone\nat = dot((v - v_prev)/h, a/|a|)            // how much it really accelerated\ns  = clamp(at/|a|, 0, 1)\nstart = x; x = start + h*v + h*h*s*a       // adaptive first guess\nfor each iteration:\n    for each color, in parallel over its vertices i:\n        f = -m_i/h^2 * (x_i - y_i)\n        H =  m_i/h^2 * I3\n        for each element j using vertex i:\n            f -= dE_j/dx_i;   K = d2E_j/dx_i2;   H += K\n            H += (kd/h)*K;    f -= (kd/h)*K*(x_i - start_i)   // damping\n        if |det H| > eps: x_new_i = x_i + inverse(H)*f\n        else:             x_new_i = x_i\n    copy x_new back, then next color\nv = (x - start)/h\n```"
+   ],
+   [
+    "Common mistakes",
+    "Starting each step from y when bodies rest on each other, which begins them inside one another. Reusing an element coloring from a position-based solver, where the vertex coloring is what is needed. Accelerating colliding vertices with Chebyshev, which overshoots. Calling it unconditionally stable and then skipping the tests: the paper reports stability in its experiments without line search, using a single Newton step that does not by itself guarantee lower energy."
+   ],
+   [
+    "Check the friction sign",
+    "The paper writes the collision force on a vertex with a signed multiplier. Taken literally, the sign flips twice between the two sides of a contact, and one side is pushed along its own sliding direction. Use the magnitude of the normal force, check that friction on each side opposes that side's slip relative to the other, and add to H the negative of the force derivative, which must not have negative eigenvalues."
+   ]
+  ],
+  "related": [
+   [
+    "position-based-dynamics",
+    "Position-based dynamics and XPBD"
+   ],
+   [
+    "soft-bodies",
+    "Soft bodies and volume"
+   ],
+   [
+    "cloth-simulation",
+    "Cloth as a constraint mesh"
+   ],
+   [
+    "xpbd-rigid-bodies",
+    "XPBD rigid bodies"
    ]
   ]
  }

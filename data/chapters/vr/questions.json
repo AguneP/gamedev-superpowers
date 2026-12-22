@@ -165,5 +165,34 @@
    "Move gameplay update logic onto worker threads to free frame time before submission"
   ],
   "why": "The frame is GPU-bound: 12.4 ms against 11.1 ms. Foveation and a lower render scale cut shaded pixels directly; TAA costs extra passes and smears in VR, and reducing CPU time does not help a GPU-bound frame."
+ },
+ "vr-stereo-tricks": {
+  "question": "A VR game holds 90 Hz until the player puts their face against a detailed machine. What handles that best?",
+  "answers": [
+   "Lower resolution and MSAA from measured GPU time, fast",
+   "Lock the resolution at the lowest level for all scenes",
+   "Let reprojection cover the frames that arrive late"
+  ],
+  "why": "The load depends on what the player does. A ladder driven by timing pays with sharpness only while needed.",
+  "practice": [
+   {
+    "question": "Your quality level flips up and down every few frames in a steady scene. Which change addresses it?",
+    "answers": [
+     "Climb only after several frames below a much lower line",
+     "Read the GPU timer twice in each frame and average it",
+     "Raise the upper threshold to the whole frame interval"
+    ],
+    "why": "A gap between the line for dropping and the line for climbing, plus a wait, stops the loop from chasing itself."
+   },
+   {
+    "question": "Radial density masking made a simple unlit scene slower. What is the likely reason?",
+    "answers": [
+     "Rebuilding the pixels costs more than the shading skipped",
+     "The checker pattern doubles the number of draw calls sent",
+     "The mask turns off the hidden-area mesh for both eyes"
+    ],
+    "why": "It only pays when the skipped pixel shading outweighs the filter. Cheap shaders leave little to skip."
+   }
+  ]
  }
 }
