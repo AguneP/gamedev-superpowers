@@ -121,6 +121,7 @@ body.noscroll {
 .demo[data-slug="ludonarrative-alignment"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 62%; }
 .demo[data-slug="narrative-pacing-and-framing"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="narrative-pacing-and-framing"] .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="embedded-qa"] .demo-turn { bottom: calc(32% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
