@@ -56,7 +56,7 @@ def main():
     failures = []
     with sync_playwright() as playwright:
         channel = "msedge" if sys.platform == "win32" else None
-        browser = playwright.chromium.launch(channel=channel, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        browser = playwright.chromium.launch(channel=channel, args=["--enable-gpu", "--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": 1100, "height": 900})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error).splitlines()[0]))

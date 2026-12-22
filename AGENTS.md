@@ -52,6 +52,8 @@ python tools/smoke.py                           # after changing a demo; needs E
 python tools/demo_shot.py <slug> out.png        # render a demo and look at the PNG before calling it done
 ```
 
+Browser tests share the computer with the person using it. Start the browser with `--enable-gpu`, run one browser at a time, and stop when pages time out or draw slowly. Software drawing (`--use-angle=swiftshader`) can take most of the CPU for a single page.
+
 A change to `data/gamedev/`, `data/verify/SKILL.md`, `data/translator.json`, `data/symptoms.json`, `hooks/` or `tools/build_skills.py` changes when and how the plugin fires. `python tools/eval_retrieval.py --budget` is free: it checks the search and prints what each variant puts in context. Run a few eval cases before and after (it spawns multiple Claude Code eval subagents against your local plan/quota, so ask first). `evals/README.md` explains the cases and how to read the lift:
 
 ```

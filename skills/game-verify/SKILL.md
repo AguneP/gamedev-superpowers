@@ -69,7 +69,7 @@ Other people, editors or agents may be using the same computer while you run, pr
 
 - Stop only what you started, by the exact process id you launched. Stopping by name can end someone else's editor or build.
 - Stay out of projects, engine installs, caches and temp folders that are not yours, and give your run its own output and data folder.
-- Avoid work that can hang the GPU or fill its memory: prefer a small window, a short run and a capped frame count, and run heavy jobs one at a time.
+- Avoid work that can hang the GPU or fill its memory: prefer a small window, a short run and a capped frame count, and run heavy jobs one at a time. A headless browser may draw 3D on the CPU and fill it, so [ask for the graphics card](engines/web.md) first.
 - A timing taken while something else uses the machine is not a result. Check the load, alternate runs, and report `inconclusive` when the spread is larger than the difference.
 
 ## Write a project-local verify skill

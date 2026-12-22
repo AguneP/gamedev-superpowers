@@ -49,7 +49,7 @@ def main():
         channel = "msedge" if sys.platform == "win32" else None
         browser = pw.chromium.launch(
             channel=channel,
-            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"],
+            args=["--enable-gpu", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"],
         )
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         page.set_default_timeout(10000)
