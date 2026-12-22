@@ -141,7 +141,7 @@
   }
 
   // ---------------------------------------------------------------- play
-  const TOUR = [[0, {}], [7, { slow: true }], [24, {}], [30, { depth: 2, hold: true }], [35.5, {}], [41, { merge: false, hold: true, windows: true }], [47, {}]], ROUND = 53;
+  const TOUR = [[0, {}], [7, { slow: true }], [24, {}], [30, { depth: 2, hold: true }], [35.5, { merge: false, hold: true, windows: true }], [42, {}]], ROUND = 48;
   function sync(S, P) { const host = S.canvas?.closest?.('.demo'); if (!host) return; for (const k of ['depth', 'merge', 'windows']) { const f = host.querySelector(`[data-k="${k}"]`); if (!f) continue; if (f.type === 'checkbox') f.checked = P[k]; else { f.value = P[k]; f.dataset.fill = `${((P[k] - 1) / (DEEP - 1)) * 100}%`; const b = f.closest('.dp')?.querySelector('b'); if (b) b.textContent = P[k]; } } }
   const area = (w) => (w[2] - w[0]) * (w[3] - w[1]);
   const freeze = (S, on) => { S.slow = on; S.q = 0; S.drag = false; };
@@ -161,7 +161,7 @@
       S.lesson += dt; const at = S.lesson % ROUND; let set = TOUR[0][1]; for (const [when, change] of TOUR) if (at >= when) set = change;
       if (set !== S.set) { // wait for a view that shows the point
         const all = walk(e, DEEP, true), deep = (d) => all.list.reduce((n, x) => n + (x.deep === d ? area(x.window) : 0), 0), first = set.merge === false && walk(e, DEEP, false).entry, ask = 1 - S.wait / 16;
-        const wide = first ? all.list.reduce((n, x) => n + area(x.window) - (first.has(x.block) ? area(first.get(x.block).window) : 0), 0) > 1.3 * ask : set.depth || set.slow ? (ask < 0.2 || BLOCKS[e.block].sides.filter((x) => x.next >= 0).length === 2) && deep(3) > 1.2 * ask && all.list.length >= 9 * ask && (ask < 0.4 || all.list.some((x) => x.deep === 3 && cut(x.window, [-0.15, -0.15, 0.15, 0.15]))) : true;
+        const wide = first ? all.list.reduce((n, x) => n + area(x.window) - (first.has(x.block) ? area(first.get(x.block).window) : 0), 0) > 0.95 * ask : set.depth || set.slow ? (ask < 0.2 || BLOCKS[e.block].sides.filter((x) => x.next >= 0).length === 2) && deep(3) > 1.2 * ask && all.list.length >= 9 * ask && (ask < 0.4 || all.list.some((x) => x.deep === 3 && cut(x.window, [-0.15, -0.15, 0.15, 0.15]))) : true;
         S.wait += dt; if (wide) { S.wait = 0; S.set = set; freeze(S, Boolean(set.slow)); Object.assign(P, { depth: DEEP, merge: true, windows: false }, { ...(set.depth && { depth: set.depth }), ...(set.merge === false && { merge: false }), ...(set.windows && { windows: true }) }); sync(S, P); } else S.lesson -= dt;
       }
       hold = S.slow || S.set.hold;
