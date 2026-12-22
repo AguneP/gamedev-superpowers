@@ -210,7 +210,18 @@
    "Send rate: how fresh the data is, in proportion to bandwidth.",
    "Simulation tick: how finely the server resolves movement and shots, in proportion to CPU.",
    "Entities per client and bytes per entity: bandwidth without touching the rate."
-  ]
+  ],
+  "bar": {
+   "shipped": "Riot chose 128 ticks to limit the advantage of the player who peeks a corner, then had to make a server frame cheap enough to host it, from 50 ms at the start to under 2 ms. It measured cost per subsystem and set a budget for each, replaced polled property replication with events sent only when something changes, and computes server animation every fourth frame, interpolating between saved poses when a shot rewinds.",
+   "tells": [
+    "The tick rate is raised and the server frame takes longer than the tick",
+    "Server cost is one number, with no breakdown by system",
+    "Unchanged values are compared for every client on every tick",
+    "The server animates every character fully each tick though only some shots need it"
+   ],
+   "cost": "Budget of 2.34 ms per server frame for three games per core on 36-core hosts; animating every fourth frame cut server animation cost by 75%.",
+   "source": "VALORANT's 128-Tick Servers"
+  }
  },
  "interest-management": {
   "prompt": "For each connection and each network tick, collect candidates from a spatial grid, filter them by distance and by gameplay rules (own team always, enemies you may see, loud events in a wider radius) and keep the set from the previous tick. Subscribe inside the enter radius and unsubscribe only beyond an exit radius about 10% larger. Send a full baseline when an entity enters the set, changes while it stays, and a despawn when it leaves. Set the enter radius a little beyond what the player can see, so nothing pops in on screen. Measure bytes per client in the most crowded area.",
@@ -240,7 +251,25 @@
    "visibility filter",
    "bandwidth reduction",
    "network LOD"
-  ]
+  ],
+  "levers": [
+   "Relevance rule: distance, visibility, team, ownership",
+   "Data structure: a check per pair, or shared lists by cell and class",
+   "Cell size and relevance radius, against how far a player can see",
+   "Hysteresis, so objects at the edge do not flicker in and out",
+   "Update rate by distance for what stays relevant",
+   "What happens when an object becomes relevant again"
+  ],
+  "bar": {
+   "shipped": "Fortnite Battle Royale serves about a hundred clients in a world of thousands of actors, too many to test each actor for each connection every frame. Epic's Replication Graph keeps persistent lists that connections and frames share: a 2D grid holds what is visible from each cell, so a client looks up its cell, and other nodes hold what is always relevant or tied to particular players, each class of object routed by how it behaves.",
+   "tells": [
+    "Server replication time grows with clients times objects",
+    "Every connection repeats the same distance checks on the same objects",
+    "Static and always-relevant objects are re-evaluated like moving ones",
+    "An object that a player must always know about, such as a teammate, vanishes with distance"
+   ],
+   "source": "Replication Graph Overview and Proper Replication Methods"
+  }
  },
  "lag-compensation": {
   "prompt": "Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND: the highest ping you want to support plus the interpolation delay, e.g. 150 + 100 = 250 ms. Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.",
@@ -365,7 +394,26 @@
    "Age of Empires networking",
    "Photon Quantum",
    "peer-to-peer lockstep"
-  ]
+  ],
+  "levers": [
+   "Input delay: turns ahead and turn length, fixed or adapted",
+   "How fast the delay rises and falls",
+   "What goes over the wire: commands only, plus how they are resent",
+   "Determinism: math, random streams, iteration order, anything local read by the simulation",
+   "Divergence detection: what is hashed and how often",
+   "Local response to a click before the command executes"
+  ],
+  "bar": {
+   "shipped": "Age of Empires sends only commands and schedules each two communication turns ahead, typically 200 ms per turn, so the game keeps simulating while messages travel. The turn length follows the slowest machine and the longest ping, rising quickly on a spike and settling back slowly, because players accepted a steady delay far better than one that jumped: they did not notice 250 ms of command latency in an RTS, found 250 to 500 ms very playable, and a constant 500 ms felt better than one swinging between 80 and 500. Checksums over world, objects, pathfinding and targeting caught divergence, which ends the game.",
+   "tells": [
+    "The game stops and starts while it waits for each turn's messages",
+    "Command delay swings from short to long from one click to the next",
+    "No checksum is compared, so two machines drift apart unnoticed",
+    "A single extra random call for a sound or an effect changes the simulation on one machine",
+    "One slow machine or one lost packet freezes everyone with no adjustment of the turn"
+   ],
+   "source": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
+  }
  },
  "rollback-netcode": {
   "prompt": "Make the gameplay simulation deterministic and separable from rendering, with save and load of the full state in under about 0.5 ms. Each frame: apply local input after a small fixed input delay (1–3 frames); predict missing remote input as the last confirmed input; save state; simulate. When a remote input for frame f arrives and differs from the prediction, load the state for f and re-simulate to the current frame. Cap the rollback window (for example 8 frames) and stall instead of exceeding it. Exchange state checksums for confirmed frames to detect desyncs.",
@@ -437,7 +485,25 @@
    "world server handover",
    "SpatialOS",
    "zone load balancing"
-  ]
+  ],
+  "levers": [
+   "Where the boundary sits: a passage that hides the swap or open ground",
+   "How early loading and the new connection start, against the time the player takes to reach the swap",
+   "What travels with the player, and what stays with the server",
+   "Who must stay together: party, fighters, onlookers",
+   "Overlap: what is visible or hittable across the boundary",
+   "Failure path when the new server is not ready"
+  ],
+  "bar": {
+   "shipped": "Destiny splits its world into areas that each run as their own simulation, and hides the hand-over in a connecting passage: about 15 seconds before the swap it starts loading the next area, at about the 10-second mark it starts matchmaking a new host, and on arrival it drops the old area and creates the new one at once. A fireteam is guaranteed to land in the same instance on the other side; a stranger running beside you may not and simply fades out. Mission state lives on a host in the cloud, so it does not move with the players.",
+   "tells": [
+    "Crossing a boundary shows a loading screen, a freeze or a black frame",
+    "Loading and finding a new host begin only when the player reaches the line",
+    "Party members end up in different copies of the next area",
+    "Objective progress resets or differs after the crossing"
+   ],
+   "source": "Shared World Shooter: Destiny’s Networked Mission Architecture"
+  }
  },
  "host-migration": {
   "prompt": "Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.",
@@ -466,7 +532,26 @@
    "listen server host quits",
    "host quit",
    "new host"
-  ]
+  ],
+  "levers": [
+   "What state must survive, and where its copy lives",
+   "Atomicity: which values must change together",
+   "How the new host is chosen and how soon the loss is detected",
+   "What clients keep predicting while no host answers",
+   "Whether mission scripts and physics can be hosted apart",
+   "How often the path is tested, including an unclean disconnect"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach showed a black screen for a few seconds when the host changed and could come back with inconsistent state. In Destiny's public areas a player goes through a migration about every 160 seconds, so Bungie moved the state a mission depends on (which squads are alive, whether a door was opened) to a host in the cloud that never migrates, updates it atomically at 10 Hz, and has a new physics host rebuild a consistent state from it, while combat stays peer to peer.",
+   "tells": [
+    "The game stops on a black or loading screen when the host leaves",
+    "A switch stays pressed but its door is closed, or a flag exists twice, after the change",
+    "Enemies already killed come back, or the mission stops advancing",
+    "Migration is only ever tried by quitting cleanly, never by pulling the cable"
+   ],
+   "cost": "A cloud mission-state process of about 45 MB (29:57).",
+   "source": "Shared World Shooter: Destiny's Networked Mission Architecture"
+  }
  },
  "state-sync-priority": {
   "prompt": "Give each replicated object a priority weight and a float bank per connection. Each tick add the weight to the bank (for example 1,000,000 for the owned player, 100 for objects being interacted with, 10 for visible moving objects, 1 for idle ones), sort by bank descending, and write state updates while they fit the byte budget: packet rate times allowed bits per second, minus header bytes. Reset the bank to zero only for objects whose update was written; objects that did not fit keep their credit into the next tick. With variable-size updates, skip one that does not fit and try the next. Keep an object's weight raised after a state change such as coming to rest until an update carrying it is acknowledged. Log each object's time since its last sent update and its extrapolation error; the oldest age must stay bounded as the run grows.",

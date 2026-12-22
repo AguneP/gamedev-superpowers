@@ -343,6 +343,14 @@
    "year": "2015",
    "why": "Priority accumulators that decide which objects fit in each packet.",
    "url": "https://gafferongames.com/post/state_synchronization/"
+  },
+  {
+   "kind": "article",
+   "title": "Replication Graph Overview and Proper Replication Methods",
+   "by": "Epic Games",
+   "year": 2018,
+   "url": "https://www.unrealengine.com/tech-blog/replication-graph-overview-and-proper-replication-methods",
+   "why": "How Fortnite Battle Royale stops testing every object against every connection: persistent, shared lists such as a grid of what each cell can see."
   }
  ],
  "lag-compensation": [
