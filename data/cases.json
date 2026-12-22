@@ -2110,12 +2110,12 @@
  },
  {
   "game": "Far Cry 5",
-  "studio": "Ubisoft Montreal",
-  "title": "The Challenges of Rendering an Open World in Far Cry 5: Blending Materials",
+  "studio": "Ubisoft",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5",
   "by": "Stephen McAuley",
   "venue": "SIGGRAPH 2018 Advances in Real-Time Rendering",
   "year": 2018,
-  "url": "https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "url": "https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
   "concepts": [
    "height-blending"
   ],
