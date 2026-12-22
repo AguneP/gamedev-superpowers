@@ -67,6 +67,7 @@ const CHAPTER_PLACES: Record<string, string> = {
   'design-problems': 'castle',
   rules: 'snow',
   production: 'dawn',
+  marketing: 'dusk',
   qa: 'lab',
   access: 'city',
   story: 'night',
