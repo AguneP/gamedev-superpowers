@@ -75,6 +75,7 @@
      "core-loop-and-verbs",
      "mda-framework",
      "teaching-through-level-design",
+     "onboarding-tutorials",
      "telegraphing",
      "feedback-latency",
      "flow-and-difficulty",
@@ -82,6 +83,8 @@
      "reward-schedules",
      "player-motivation-sdt",
      "dynamic-difficulty-adjustment",
+     "combat-lethality",
+     "melee-enemy-behaviour",
      "hicks-law-choice",
      "fitts-law"
     ]
