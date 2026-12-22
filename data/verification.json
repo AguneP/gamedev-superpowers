@@ -13357,6 +13357,14 @@
   "blocked": false,
   "page_title": "Radiator Blog: GDC 2018: How To Light A Level, slides and transcript"
  },
+ "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+  "blocked": false,
+  "page_title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
+ },
  "https://www.3drender.com/light/": {
   "ok": true,
   "how": "http",
@@ -13364,6 +13372,54 @@
   "final": "https://www.3drender.com/light/",
   "blocked": false,
   "page_title": "Digital Lighting & Rendering 3nd Edition"
+ },
+ "https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2017/Presentations/VFXBootcamp_RapidTalks.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2017/Presentations/VFXBootcamp_RapidTalks.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 118 - Microsoft Game Dev | Microsoft Learn"
+ },
+ "https://www.riotgames.com/en/artedu/visual-effects": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/artedu/visual-effects",
+  "blocked": false,
+  "page_title": "Visual Effects | Riot Games"
+ },
+ "http://www.klemenlozar.com/frame-blending-with-motion-vectors/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.klemenlozar.com/frame-blending-with-motion-vectors/",
+  "blocked": false,
+  "page_title": "Klemen Lozar's Online Portfolio"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids",
+  "blocked": false,
+  "page_title": "Chapter 30. Real-Time Simulation and Rendering of 3D Fluids | NVIDIA Developer"
  },
  "https://www.gamesradar.com/why-are-the-doors-so-big-in-video-games-some-developers-explain": {
   "ok": true,
@@ -13380,6 +13436,14 @@
   "final": "https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/asset-types/models/creating-dccassets/preparing",
   "blocked": false,
   "page_title": "Preparing your model files for export • Creating models outside of Unity • 6000.0 • Unity Editor"
+ },
+ "http://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf",
+  "blocked": false,
+  "page_title": null
  },
  "https://designstudiopress.com/products/framed-ink": {
   "ok": false,

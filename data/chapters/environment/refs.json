@@ -793,5 +793,88 @@
    "url": "https://docs.unity3d.com/Manual/terrain-OtherSettings.html",
    "why": "Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD."
   }
+ ],
+ "explosions-fire-and-smoke": [
+  {
+   "kind": "article",
+   "title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made",
+   "by": "Christian Nutt, Chris Remo, on a talk by Steve Scott (Bungie)",
+   "year": 2008,
+   "url": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+   "why": "Bungie's effects lead on Halo 3: fire that erodes, ramped color, layered fireballs, sparks on a budget and cutting smoke for performance.",
+   "first": true
+  },
+  {
+   "kind": "slides",
+   "title": "Visual Effects Bootcamp Rapid Talks: Building A Better Explosion",
+   "by": "Fred Hooper (NVIDIA)",
+   "year": "GDC 2017",
+   "url": "https://media.gdcvault.com/gdc2017/Presentations/VFXBootcamp_RapidTalks.pdf",
+   "why": "A checklist of the parts an explosion needs and the game data to collect before building one."
+  },
+  {
+   "kind": "slides",
+   "title": "VFX as a Game Design Language",
+   "by": "An-Tim Nguyen",
+   "year": "GDC 2022",
+   "url": "https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf",
+   "why": "How much an effect may shout, and why competitive play needs smaller and fainter blasts."
+  },
+  {
+   "kind": "article",
+   "title": "Visual Effects",
+   "by": "Riot Games",
+   "year": "art education site",
+   "url": "https://www.riotgames.com/en/artedu/visual-effects",
+   "why": "What game effects artists do, with restraint and gameplay clarity up front."
+  },
+  {
+   "kind": "paper",
+   "title": "Soft Particles",
+   "by": "Tristan Lorach (NVIDIA)",
+   "year": 2007,
+   "url": "http://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf",
+   "why": "Why sprites show hard edges against geometry and the depth fade that removes them."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Chapter 23. High-Speed, Off-Screen Particles",
+   "by": "Iain Cantlay (NVIDIA)",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "why": "Measures explosion overdraw and what a low-resolution particle buffer saves and breaks."
+  },
+  {
+   "kind": "article",
+   "title": "Frame Blending with Motion Vectors",
+   "by": "Klemen Lozar",
+   "year": "blog post",
+   "url": "http://www.klemenlozar.com/frame-blending-with-motion-vectors/",
+   "why": "Makes a short flipbook play far longer without stutter."
+  },
+  {
+   "kind": "article",
+   "title": "Realistic smoke with 6-way lighting in VFX Graph",
+   "by": "Mathieu Muller, Unity",
+   "year": "engine blog",
+   "url": "https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph",
+   "why": "Lighting sprite smoke so it has volume, what it costs and where it still looks flat."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Chapter 30. Real-Time Simulation and Rendering of 3D Fluids",
+   "by": "Keenan Crane, Ignacio Llamas, Sarah Tariq",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids",
+   "why": "Smoke and fire simulated in volumes and ray marched, with the cost that keeps sprites common."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 118",
+   "by": "Microsoft",
+   "year": "docs",
+   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118",
+   "why": "What counts as a dangerous flash and how to tone one down."
+  }
  ]
 }

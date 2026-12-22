@@ -352,5 +352,58 @@
    "Terrain3D",
    "terrain rendering"
   ]
+ },
+ "explosions-fire-and-smoke": {
+  "prompt": "Build the explosion as separate emitters under one trigger, each with its own delay and lifetime: flash with a short dynamic light, ground shock or dust ring, fireball, sparks, debris, smoke, embers and a scorch decal. Keep the fire short and let the smoke last several times longer. Color fire and smoke through a ramp indexed by age over a gray texture, and erode them (raise the black point or a dissolve threshold with age) as well as fading alpha. Vary size, rotation, speed, start frame and lifetime per particle. Light the smoke so it has a lit and a shadow side. Use irregular chunk meshes or textured streaks for debris, never primitive cubes. Fade sprites by the depth difference to the scene (soft particles) and keep every texture transparent at its border. Spawn many sparks and let only a small share collide. Scale the visible radius to the gameplay radius, then budget overdraw with several explosions on screen.",
+  "symptoms": [
+   "explosion looks like an orange ball",
+   "smoke looks flat and gray",
+   "debris is boxes",
+   "hard line where the effect meets the floor",
+   "square edges on sprites",
+   "explosion has no weight",
+   "frame rate drops in explosions",
+   "players cannot see during a fight"
+  ],
+  "engines": {
+   "unity": "Particle System: Texture Sheet Animation for flipbooks, the Lights module (set Maximum Lights), Collision for a few debris pieces. The URP particle shaders offer Soft Particles (needs the Depth Texture) and Flip-Book Blending. VFX Graph has a Six-Way Smoke Lit output in URP and HDRP.",
+   "unreal": "One Niagara system with an emitter per layer: Sprite Renderer with Sub UV for flipbooks, Mesh Renderer for debris, Light Renderer for the flash. Use the DepthFade material expression where translucent sprites meet opaque geometry.",
+   "godot": "One GPUParticles3D per layer with a ParticleProcessMaterial for spread, damping, turbulence, color ramp and collision. On the draw material use BaseMaterial3D billboard_mode Particle Billboard, the particles_anim frame settings for flipbooks and proximity_fade_enabled for soft edges. Flash with an OmniLight3D animated down."
+  },
+  "vr": "Flat billboards show their flatness in stereo, above all up close, and they turn visibly with the head. Keep near effects built from small pieces and meshes, cut screen-filling flashes, and remember that overdraw is paid for both eyes.",
+  "avoid": "Do not render debris or fine sparks into a low-resolution particle buffer: thin, sharp shapes suffer. Do not use more than three flashes in any second over a large part of the screen, and offer a setting that reduces flashes and camera shake. In player-against-player games, keep blasts smaller, dimmer and more transparent than you would against computer enemies, and draw any area that blocks sight with a clear edge that looks the same on every quality setting.",
+  "verify": "Capture the effect frame by frame: flash, fire, sparks, debris and smoke appear and end at different times. Freeze mid-effect from a low camera beside a wall and look for hard intersections and square edges. Trigger the worst realistic number at once, close to the camera, on the target hardware, and record GPU time and overdraw. Check flash size and rate against the Xbox photosensitivity guideline. Ask a tester to name what else was on screen during the blast.",
+  "terms": [
+   "flipbook",
+   "soft particles",
+   "erosion",
+   "color ramp",
+   "six-way lighting",
+   "overdraw",
+   "motion vectors",
+   "photosensitivity"
+  ],
+  "levers": [
+   "Timing: delay, lifetime and growth curve of each layer. Often the whole difference between a puff and a blast.",
+   "Shape: silhouette of the fire and smoke textures, and erosion over life.",
+   "Color and intensity: a ramp from hot to cold, with HDR values and bloom for the hottest part only.",
+   "Light on the world: a short light, lit smoke, a scorch mark.",
+   "Motion: initial speed, drag, gravity, turbulence and variation per particle.",
+   "Debris and sparks: count, irregular shapes, a few bounces.",
+   "Camera and sound: shake, hit-stop and audio carry much of the weight.",
+   "Cost: screen size, overlap, particle count, off-screen low resolution and how many run at once."
+  ],
+  "bar": {
+   "shipped": "Separate layers that build in order (fireballs, then light beams, billowing smoke, sparks and debris); fire that breaks into shapes as it dies instead of only fading; color from a ramp over a gray texture where one bitmap must give many looks; dynamic lights, sounds and models as parts of the effect; lots of sparks of which only a few collide; and lingering smoke removed where overdraw or gameplay suffers.",
+   "tells": [
+    "One expanding sphere or one emitter, all of it starting and ending together.",
+    "Fire that only turns transparent as it dies.",
+    "Smoke as flat gray circles that ignore the lights around them.",
+    "Cubes for debris, or no debris at all.",
+    "A straight line where a sprite cuts the floor, or a visible square edge.",
+    "No light on the surroundings."
+   ],
+   "source": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
+  }
  }
 }
