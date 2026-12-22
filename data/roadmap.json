@@ -1315,7 +1315,7 @@
         },
         {
           "slug": "mcts",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Monte Carlo tree search",
           "chapter": "ai",
@@ -1330,7 +1330,7 @@
         },
         {
           "slug": "constraint-level-gen",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Constraint-based level generation",
           "chapter": "procgen",
@@ -1345,7 +1345,7 @@
         },
         {
           "slug": "mission-space-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mission and space graph grammars",
           "chapter": "procgen",
@@ -1360,7 +1360,7 @@
         },
         {
           "slug": "text-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text and quest grammars",
           "chapter": "procgen",

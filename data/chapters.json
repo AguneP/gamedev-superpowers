@@ -362,7 +362,7 @@
    },
    "procgen": {
     "title": "Procedural generation",
-    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.",
+    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse, grammars, erosion and constraint solvers, each kept playable.",
     "lessons": [
      "designed-randomness",
      "l-systems",
@@ -374,12 +374,15 @@
      "dungeon-generation",
      "room-templates",
      "wave-function-collapse",
-     "hydraulic-erosion"
+     "text-grammars",
+     "hydraulic-erosion",
+     "mission-space-grammars",
+     "constraint-level-gen"
     ]
    },
    "ai": {
     "title": "AI & navigation",
-    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; navmeshes, flow fields and ORCA to move; a director to pace it all.",
+    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; tree search for turns; navmeshes, flow fields and ORCA to move; a director to pace it all.",
     "lessons": [
      "sense-think-act",
      "steering-behaviors",
@@ -394,6 +397,7 @@
      "navmesh-generation",
      "goap-planning",
      "htn-planning",
+     "mcts",
      "rvo-crowd-avoidance"
     ]
    },

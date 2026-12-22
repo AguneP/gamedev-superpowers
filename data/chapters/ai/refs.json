@@ -565,5 +565,52 @@
    "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
    "why": "The reactive alternative: how a behavior tree ticks and chooses, to compare with deciding a whole plan ahead of time."
   }
+ ],
+ "mcts": [
+  {
+   "kind": "paper",
+   "title": "A Survey of Monte Carlo Tree Search Methods",
+   "by": "Cameron Browne, Edward Powley, Daniel Whitehouse, Simon Lucas, Peter Cowling and others",
+   "year": 2012,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "url": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+   "why": "The algorithm, the UCT formula and its constant, the many variants and where the method is weak.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Integrating Monte Carlo Tree Search with Knowledge-Based Methods to Create Engaging Play in a Commercial Mobile Game",
+   "by": "Daniel Whitehouse, Peter Cowling, Edward Powley, Jeff Rollason",
+   "year": 2013,
+   "venue": "AIIDE 2013",
+   "url": "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf",
+   "why": "A shipped card game: the pass budget on phones, what testers disliked and how game knowledge was mixed in."
+  },
+  {
+   "kind": "paper",
+   "title": "Information Set Monte Carlo Tree Search",
+   "by": "Peter Cowling, Edward Powley, Daniel Whitehouse",
+   "year": 2012,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
+   "why": "How to search with hidden cards and chance, and why solving each guessed deal separately goes wrong."
+  },
+  {
+   "kind": "article",
+   "title": "Revolutionary Warfare | The AI of Total War (Part 3)",
+   "by": "Tommy Thompson",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-",
+   "why": "Where tree search sits in the campaign AI of Total War: Rome II, and the long turn times at launch."
+  },
+  {
+   "kind": "talk",
+   "title": "Rolling the Dice: Leveraging Monte-Carlo Tree Search in Game AI",
+   "by": "Nathan Sturtevant, Jeff Rollason, Peter Cowling, David Churchill",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte",
+   "why": "Developers and researchers on using tree search in commercial mobile games and in a StarCraft bot."
+  }
  ]
 }
