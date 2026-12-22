@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { ImageMetadata } from 'astro';
 import { consoles, type ConsoleKind, type ConsoleRecord } from './handbook';
 
@@ -10,6 +12,14 @@ export function consoleImage(slug: string): ImageMetadata {
   if (!image) throw new Error(`No photo for console: ${slug}`);
   return image.default;
 }
+
+// The consoles on the dial of the one-scene demo, in its order.
+const scene = readFileSync(resolve('public/handbook/demos/one-scene.js'), 'utf8');
+export const sceneConsoles = [...scene.matchAll(/\{ slug: '([a-z0-9-]+)', name:/g)].map(([, slug]) => {
+  const item = consoles.find((entry) => entry.slug === slug);
+  if (!item) throw new Error(`The one-scene demo names an unknown console: ${slug}`);
+  return item;
+});
 
 export const KIND_LABEL: Record<ConsoleKind, string> = {
   home: 'Home',
