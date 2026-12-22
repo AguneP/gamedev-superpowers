@@ -355,7 +355,7 @@
    ],
    [
     "build-portals",
-    "Build engine sectors and portals"
+    "Build and the view through a door"
    ],
    [
     "doom-renderer",
@@ -399,7 +399,7 @@
    ],
    [
     "build-portals",
-    "Build engine sectors and portals"
+    "Build and the view through a door"
    ],
    [
     "quake-pvs-build",
@@ -495,7 +495,7 @@
    ],
    [
     "texture-atlas",
-    "Texture atlases"
+    "Texture atlas"
    ],
    [
     "quake3-shaders-patches",
@@ -539,7 +539,7 @@
    ],
    [
     "splines",
-    "Splines"
+    "Splines: Bezier, Catmull-Rom and arc length"
    ],
    [
     "fragment-shader",
