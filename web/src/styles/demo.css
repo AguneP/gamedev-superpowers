@@ -115,7 +115,9 @@ body.noscroll {
 .demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="roles-on-a-game-team"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
-.demo[data-slug="one-page-design-docs"] .demo-turn { display: none; }
+.demo:is([data-slug="one-page-design-docs"], [data-slug="preproduction-first-playable"]) .demo-turn { display: none; }
+.demo[data-slug="preproduction-first-playable"] canvas { touch-action: pan-y; }
+.demo[data-slug="preproduction-first-playable"].is-your-turn canvas { touch-action: none; }
 .demo:is([data-slug="roles-on-a-game-team"], [data-slug="one-page-design-docs"]) canvas { touch-action: manipulation; }
 .demo[data-slug="rules-state-and-formal-systems"] .demo-turn { bottom: 23.5%; }
 .demo[data-slug="agency-and-meaningful-choices"] .demo-turn { bottom: 21%; }
