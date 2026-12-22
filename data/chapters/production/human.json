@@ -1,0 +1,295 @@
+[
+ {
+  "slug": "roles-on-a-game-team",
+  "num": "411",
+  "name": "Who does what on a game team",
+  "level": "intro",
+  "tagline": "One door, and everyone it takes to make it work",
+  "text": "Ask for a door in your game and it sounds like a minute of work. Then the questions start. Can the player open every door? How can you tell a locked door from a painted one? Can an enemy follow you through it? Liz England uses exactly this in \"The Door Problem\" to explain ==game design==: somebody has to decide those answers, and that somebody is the designer.\n\nThen other people make the answers real. A concept artist and an environment artist give the door its look, an animator makes it move, a sound designer gives it a voice, a gameplay programmer opens it when you walk up, an AI programmer teaches enemies whether they can use it, and a level designer puts it in the level. A tester walks, runs and jumps through it, saves and loads, and throws grenades at it. England's list goes on to the people who translate, publish and support the game, and it ends with a player who did not notice a door.\n\nTitles differ from studio to studio, and one person often holds several. Valve's employee handbook says the company has ==no fixed job descriptions== and looks for \"T-shaped\" people: useful across many skills and very deep in one. The team that made Half-Life had no dedicated designers: the people who designed a piece also built it. What stays the same is the set of ==jobs== that somebody has to do.\n\nA job that nobody names does not vanish. It turns up late, as a silent door, or an enemy standing on the wrong side of it. So list the jobs when you plan a feature, while each one is still cheap to talk about.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when you plan any feature that the player can see or touch, when you work alone and keep finding missing pieces, and when work is stuck between two people who each think the other one has it."
+   ],
+   [
+    "Implementation example",
+    "```\nFeature: a locked door\n\nDesign   who can open it, how the player knows, what happens after\nArt      concept, model, textures, open and close animation\nAudio    try the handle, unlock, swing, shut\nCode     trigger, lock state, save and load, enemy pathing\nLevel    where it sits and what unlocks it\nUI       prompt and objective marker\nQA       walk, run and jump through it; save mid-swing\nText     the prompt, translated\n```"
+   ],
+   [
+    "Why it matters today",
+    "A team of one still does every job on that list. Naming them shows you which ones you are skipping, and which you can reuse, buy or cut."
+   ],
+   [
+    "Common mistakes",
+    "Treating the designer as the only person with ideas, or as the person who builds everything. Planning a feature as one task that belongs to a programmer. Leaving audio, animation, testing and text for later, so that they all arrive at the end. Two people settling the same question differently, or nobody settling it."
+   ]
+  ],
+  "related": [
+   [
+    "small-mixed-teams",
+    "Small mixed teams: the Cabal"
+   ],
+   [
+    "scope-and-cutting",
+    "Scope: what to cut and when"
+   ],
+   [
+    "one-page-design-docs",
+    "One-page designs"
+   ],
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ]
+  ]
+ },
+ {
+  "slug": "scope-and-cutting",
+  "num": "412",
+  "name": "Scope: what to cut and when",
+  "level": "intro",
+  "tagline": "Cut whole things early instead of polishing late",
+  "text": "==Scope== is everything you have promised to make: levels, enemies, modes, menus, languages. Time is what it has to fit in, and it seldom does. Derek Yu agrees with the old saying that the last 10 percent of a game is really 90 percent.\n\nPlans grow for honest reasons. Tom Francis expected to make Gunpoint in under a year and spent three years of weekends on it, and much of what made it good came from leaving the plan. A study of 200 game postmortems found the other side of this: teams set themselves too much, then limits on time or money forced them to cut.\n\nThe cheap cut is ==early and whole==. Remove a level before anyone builds it and it costs one line in a plan. Remove it after the art, sound and testing, and all that work goes with it. Stardock decided to leave multiplayer out of Galactic Civilizations and could put more into the single-player game.\n\nTo choose, ask of each part what Francis asks: ==would it ruin the game if this bit was bland?== His space flight and galaxy map could be plain; the insides of the ships could not. Growth that feeds the core can be worth it. Everything else is a candidate, including things you love.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when you write the first plan, again each time something is added, and as soon as finished work falls behind the calendar. It matters most before a team starts making content, while a cut still costs little."
+   ],
+   [
+    "Implementation example",
+    "```\nTime left: 10 weeks.   Work listed: 16 weeks.\n\nCore       the game is broken without it     6 weeks   keep\nImportant  a rough version is enough         5 weeks   shrink to 3\nExtras     nobody misses what they never saw 5 weeks   cut now\n\nPlan: 9 weeks of work and 1 week in reserve.\nCheck again every two weeks against what is really done.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Taking a little polish from everything instead of removing something. Keeping a feature because of the work already in it. Counting the building and forgetting testing, bug fixing and release. Accepting small requests without taking anything out. Waiting for the last month to cut."
+   ]
+  ],
+  "related": [
+   [
+    "fixed-time-variable-scope",
+    "Fixed time, variable scope"
+   ],
+   [
+    "preproduction-first-playable",
+    "Preproduction and the first playable"
+   ],
+   [
+    "creative-constraints",
+    "Creative constraints"
+   ],
+   [
+    "finishing-a-game",
+    "Finishing a game"
+   ]
+  ]
+ },
+ {
+  "slug": "one-page-design-docs",
+  "num": "413",
+  "name": "One-page designs",
+  "level": "intro",
+  "tagline": "A design on one sheet that people read",
+  "text": "A design document can be complete and still fail, because ==nobody reads it==. Stone Librande wrote long, thorough documents at Blizzard and watched what happened: some teammates skimmed them, and most would rather ask him.\n\nHis answer is the ==one-page design==: one sheet, of any size, with a drawing in the middle and short notes around it. Nothing is stapled behind, scrolled off or hidden behind a link. A level becomes a map with its timing and monsters on it. A set of character classes and their powers becomes a grid.\n\nDrawing it is design work. You have to decide what matters enough to be on the sheet. On SimCity, his chart of trading between cities came out hard to follow. The game shipped with that system, and players had trouble understanding it. His lesson: if you cannot draw it clearly, think about ==changing the design== and not only the diagram.\n\nThe cost is time, and a sheet goes out of date like any other document. Librande set out to do all of SimCity's design this way and reports that he could not. Use a page for what many people need to share and keep in their heads.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for anything several people build together: a core loop, the states of a door, an economy, the plan of a level. A page is also a quick test of your own idea before you ask anyone to build it."
+   ],
+   [
+    "Implementation example",
+    "```\n+---------------------------------------------------+\n| DOORS                       v3, date, owner       |\n|                                                   |\n|  [locked] --key--> [closed] --use--> [open]       |\n|                        ^                |         |\n|                        +-- 5 s, clear --+         |\n|                                                   |\n|  beside each arrow: sound, prompt, what AI does   |\n|  open question: can enemies unlock a door?        |\n+---------------------------------------------------+\n```"
+   ],
+   [
+    "Common mistakes",
+    "Shrinking a long document into tiny type and calling it one page. Filling the sheet with paragraphs instead of a drawing. Leaving off the date, so that people argue from different copies. Saving it in a folder and never printing or showing it. Trying to hold the whole game on one sheet."
+   ]
+  ],
+  "related": [
+   [
+    "roles-on-a-game-team",
+    "Who does what on a game team"
+   ],
+   [
+    "preproduction-first-playable",
+    "Preproduction and the first playable"
+   ],
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ]
+  ]
+ },
+ {
+  "slug": "preproduction-first-playable",
+  "num": "414",
+  "name": "Preproduction and the first playable",
+  "level": "core",
+  "tagline": "Find out what the game is before you build all of it",
+  "text": "Full production is the expensive part: many people making content fast, from rules that had better be right. ==Preproduction== is the cheaper stretch before it, where a small group finds out what the game is. Mark Cerny and Michael John guess that 80 percent of a game's mistakes come from what was done, or not done, there.\n\nTheir test for leaving it is a ==publishable first playable==: at least two levels, good enough to pass for a commercial game, with the player's moves and the enemies defined, the art direction in place, a touch of variety and the scope known. If a team cannot get there, or reaches it and finds a game not worth publishing, they say cancel it. It will not get better by itself in production.\n\nGetting there means building things and throwing them away. Cerny's studio planned five prototype levels and discarded four. Valve's Half-Life 2 team set out design principles, art style guides and prototype maps first. Nintendo tried the physics ideas for Breath of the Wild in a small prototype drawn like an 8-bit game.\n\nThe hard part is that some questions are expensive. Tom Francis found that Heat Signature needed nearly all of itself built before he could tell whether it worked. So ask early: ==how much of this must exist before I know?== Where you can, pick the idea that answers sooner.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it at the start of any project larger than a few weeks, and again before a big new system or a sequel that changes how the game plays. A small, well understood game needs only a short one."
+   ],
+   [
+    "Implementation example",
+    "```\nQuestion                          Cheapest way to answer it\nIs moving and aiming fun?         one grey room, final controls\nDoes the camera work indoors?     three ugly rooms with corners\nCan the target machine draw it?   one corner at final art, profiled\nDo two levels feel different?     a second grey level, a new rule\n\nLeave preproduction when each row has an answer you have played\nand the list of what to build is written down.\n```"
+   ],
+   [
+    "Why it matters today",
+    "Engines and asset stores make it easy to fill a world before anyone knows if walking through it is fun. The faster content can be made, the more of it a late change to the controls throws away."
+   ],
+   [
+    "Common mistakes",
+    "Starting production because the calendar says so, with the core still unplayed. Building many levels while the character, camera or controls still change. Making pitch art and trailers instead of learning something. Giving preproduction no end date. Writing a huge document instead of something to play."
+   ]
+  ],
+  "related": [
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "vertical-slice",
+    "Vertical slices: what they prove"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "scope-and-cutting",
+    "Scope: what to cut and when"
+   ]
+  ]
+ },
+ {
+  "slug": "vertical-slice",
+  "num": "415",
+  "name": "Vertical slices: what they prove",
+  "level": "core",
+  "tagline": "One part at near-final quality, and what it cannot tell you",
+  "text": "A ==vertical slice== is a short piece of the full game with every major system working together, good enough that a player gets the experience you intend. Greg Donovan of Volition describes it as a gate before production: do we know what we are making and how to make it, and can we live with the shortcuts in the code?\n\nIt can settle questions that grey boxes cannot. Campo Santo first blocked out Firewatch to test it, but the appeal of the game lay in its scenery and voice acting, and the blockout did not answer whether it worked. A slice with finished art and near-final dialogue did.\n\nIt can also mislead. The slice of the first Saints Row did not show what happened where three ==streamed== pieces of the city met. Production went ahead, and about three weeks before launch the game ran at 10 to 15 frames per second. Donovan puts it mostly down to technology and budgets that were not settled early.\n\nAnd it is expensive, because finished quality is slow to make and some of it will be made again. Ron Gilbert calls it a waste and would spend the money on careful preproduction and on prototypes of the risky parts, since a game is built up from foundations. So name the ==question== the slice must answer before you start one.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the appeal depends on things working together at finished quality, when you must learn what content costs, or when a publisher or investor asks for it. Skip it when a rough but complete draft would answer the same questions."
+   ],
+   [
+    "Implementation example",
+    "```\nQuestion the slice answers      How you will know\nIs the experience as meant?     strangers play it and describe it\nCan the target machine run it?  profiled there, in the worst spot\nWhat does a level cost?         hours logged per asset and system\nWhat is faked?                  a written list, with the cost to\n                                build each one properly\n```"
+   ],
+   [
+    "Common mistakes",
+    "Calling a set of features or a tech demo a slice, with no experience joining them. Using art that the target machine cannot run. Slicing the easiest corner, so that the risks never appear. Hiding the hacks and forgetting to count them. Starting before the core is fun."
+   ]
+  ],
+  "related": [
+   [
+    "preproduction-first-playable",
+    "Preproduction and the first playable"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "scope-and-cutting",
+    "Scope: what to cut and when"
+   ]
+  ]
+ },
+ {
+  "slug": "small-mixed-teams",
+  "num": "416",
+  "name": "Small mixed teams: the Cabal",
+  "level": "core",
+  "tagline": "Design with the people who will build it in the room",
+  "text": "When design lives in one department, ideas travel on paper, from designer to artist to programmer and back. Each hand-off adds a wait, and the limit nobody mentioned shows up late. Valve's answer on Half-Life was the ==Cabal==: a small group drawn from the people building the game.\n\nThe first one, as Ken Birdwell tells it, had three engineers, a level designer, a writer and an animator. It met four days a week, six hours a day, for five months, and produced a design of more than 200 pages. There were no dedicated designers: each member did the work their design asked for. Playtests came early, with an outside volunteer playing while a Cabal member and a level designer watched and were not allowed to help.\n\nHalf-Life also shows why they needed it. With the planned release close, the game was not fun. A small group put every fun thing the team had into one prototype level, learned from it, and Valve started over.\n\nThe sequel was too big for one group. Half-Life 2 had several design teams, each with its own chapters, an art team, a sound team, a story team, and extra groups for problems that crossed them. Melvin Conway argued in 1968 that designs copy the ==communication structure== of the organisation that makes them. Small teams move fast; somebody still has to make their work one game.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for work that needs several crafts to agree: a new enemy, a weapon, a level, the first hour of the game. For a change that one person can make and show in an hour, just make it."
+   ],
+   [
+    "Implementation example",
+    "```\nGroup for a new enemy (lives until the enemy ships)\n  gameplay programmer   what it can do\n  AI programmer         what it can know\n  animator              how it warns you\n  level designer        where it appears\n  sound and writing     what it says and sounds like\n\nOne person writes it down. Each member builds their part.\nSomeone from outside plays it every week.\n```"
+   ],
+   [
+    "Why it matters today",
+    "Supercell calls its teams cells and builds the company around them. In its account of ten years, it advises forming a tight core of two to four people first and staying as small as you can, because growing early adds complexity."
+   ],
+   [
+    "Common mistakes",
+    "Filling the room with reviewers instead of people who will build the thing. Meeting without anyone playing the result. Deciding things and not writing them down. Forcing everyone into group design when some people do not work well that way. Running several small teams with nobody looking across them."
+   ]
+  ],
+  "related": [
+   [
+    "roles-on-a-game-team",
+    "Who does what on a game team"
+   ],
+   [
+    "one-page-design-docs",
+    "One-page designs"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "vertical-slice",
+    "Vertical slices: what they prove"
+   ]
+  ]
+ },
+ {
+  "slug": "fixed-time-variable-scope",
+  "num": "417",
+  "name": "Fixed time, variable scope",
+  "level": "core",
+  "tagline": "Set the date and let the size of the work move",
+  "text": "Ask how long a feature will take and you are likely to get a hopeful number. In a well-known study, fewer than a third of students finished their theses by the date they had predicted. Games are no kinder: a study of 200 postmortems traced most planning problems to optimistic estimates.\n\nShape Up, the way of working at Basecamp, turns the question round. Instead of asking how long this will take, ask how much time it is ==worth==. That is the ==appetite==: a couple of weeks, or six. Then design something that fits. A project that is not finished in time gets no extension by default.\n\nThat needs a plan that can shrink. The DSDM framework sorts requirements into Must have, Should have, Could have and ==Won't have this time==, and advises keeping the Musts to no more than 60% of the effort, so that there is always something to give up. Its test for a Must is blunt: if this is missing, would you cancel the project?\n\nSome things do not shrink. A save system that loses saves is not a smaller save system. And a date with a list that may not move is only a hope, paid for in overtime. Valve's handbook treats long hours as a sign that planning or communication has failed.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for work you roughly understand but cannot estimate well, and whenever a date cannot move: a jam, a festival, a season, a platform deadline. Where nobody yet knows if the idea works at all, spend a time-limited experiment on it first."
+   ],
+   [
+    "Implementation example",
+    "```\nReplay ghosts.  Appetite: 2 weeks.  No automatic extension.\n\nMust    record one run, play it back beside the player\nShould  keep the best run for each level\nCould   ghost colors, a menu to choose a run\nWon't   online leaderboards this time\n\nDay 3: does record and replay work in a real level?\nIf the time gets short, drop Could, then Should. Not testing.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Fixing both the date and the list. Marking everything a Must. Cutting testing so that features can stay. Extending just this once, every time. Leaving the choice of what to drop to the final week."
+   ]
+  ],
+  "related": [
+   [
+    "scope-and-cutting",
+    "Scope: what to cut and when"
+   ],
+   [
+    "preproduction-first-playable",
+    "Preproduction and the first playable"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ]
+  ],
+  "brain": {
+   "fact": "People tend to predict that they will finish their own work sooner than they do. Psychology students predicted their honors theses would take 34 days on average; they took 56, and under a third finished by the date they gave.",
+   "source": {
+    "kind": "paper",
+    "title": "Exploring the \"Planning Fallacy\": Why People Underestimate Their Task Completion Times",
+    "by": "Roger Buehler, Dale Griffin and Michael Ross",
+    "year": 1994,
+    "venue": "Journal of Personality and Social Psychology 67(3)",
+    "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+    "why": "Measures how far off people are when they predict their own finish dates, and tests why."
+   },
+   "caveat": "These were students and their own coursework, not game teams, and the study measures predictions, not what a fixed deadline does to the result."
+  }
+ }
+]

@@ -542,5 +542,23 @@
     ]
    }
   }
+ },
+ {
+  "name": "Making & shipping",
+  "chapters": {
+   "production": {
+    "title": "Making the game",
+    "description": "Turn an idea into a game that reaches players: who does what, how to plan and cut, how to prove an idea before building it all, how to keep files and builds under control, and how to finish, release and learn from it.",
+    "lessons": [
+     "roles-on-a-game-team",
+     "scope-and-cutting",
+     "one-page-design-docs",
+     "preproduction-first-playable",
+     "vertical-slice",
+     "small-mixed-teams",
+     "fixed-time-variable-scope"
+    ]
+   }
+  }
  }
 ]

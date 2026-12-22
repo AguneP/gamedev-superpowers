@@ -1,0 +1,296 @@
+{
+ "roles-on-a-game-team": {
+  "prompt": "Before building a feature, write the list of jobs it needs: design decisions, art, animation, audio, code (including AI, save and load, and networking), level placement, UI text and testing. For each, name the owner: a person, the agent, an asset already in the project, or nobody. Report every job with no owner and every design question nobody has answered, and ask about those before writing code that assumes an answer.",
+  "symptoms": [
+   "a feature works in code but has no sound, animation or prompt",
+   "the designer and the programmer each assumed the other had decided how it behaves",
+   "enemies or other systems ignore a new object",
+   "bugs in a feature appear only after save and load or with a second player"
+  ],
+  "engines": {
+   "unity": "Build the feature as a Prefab with nested Prefabs for model, audio and effects, so people change separate files. Keep tunable values in serialized fields or a ScriptableObject that a designer can edit in the Inspector.",
+   "unreal": "Expose tunable values as editable properties on a Blueprint so a designer can change them without code, and use One File Per Actor so people placing things in one level do not share a single file.",
+   "godot": "Build the feature as its own scene instanced into levels, and expose tunable values with @export so they can be changed in the Inspector."
+  },
+  "vr": "In VR a door is also hands: grab points, hand poses, haptics and what happens when the controller passes through it. Add those jobs to the list.",
+  "avoid": "Do not turn the list into paperwork for a throwaway prototype; there, note only the decisions that change what the player does. Do not invent an answer to a design question the team has not settled: ask.",
+  "verify": "Walk the list in a build. Start from a clean launch, use the feature while walking, running and jumping, save and load in the middle of it, add a second player if the game has one, and listen for every sound. Each job on the list is done, cut on purpose or reported as missing.",
+  "terms": [
+   "game designer",
+   "technical artist",
+   "QA tester",
+   "producer",
+   "discipline",
+   "feature owner",
+   "cross-functional"
+  ],
+  "levers": [
+   "ownership: whether each decision has one person who settles it",
+   "who joins early: artists, audio and testers shaping the feature before code fixes its form",
+   "tools: whether people who do not program can place and tune the feature alone",
+   "how work moves: one person with several jobs, or several people handing over to each other",
+   "reach of the feature: saving, AI, networking and translation each add jobs"
+  ]
+ },
+ "scope-and-cutting": {
+  "prompt": "When asked to add a feature, or when the listed work is larger than the time left, write the list of features with a rough estimate for each and the date it is all due. Sort them into: the game is broken without it, a rough version is enough, nobody would miss it. Propose whole cuts first, say what each saves and what depends on it, and let the person decide. When something is added, name what comes out.",
+  "symptoms": [
+   "the deadline gets closer and the task list gets longer",
+   "many features are half finished and none is done",
+   "polish and bug fixing are squeezed into the last weeks",
+   "a new idea gets added and nothing is removed"
+  ],
+  "engines": {
+   "unity": "Give a Build Profile its own scene list, so a cut level or mode leaves the build without being deleted, and keep a cut system's entry points behind a custom scripting symbol.",
+   "unreal": "Keep optional features in their own Game Feature plugins, so one can be left out without breaking the base game.",
+   "godot": "Switch a cut mode off with a custom feature tag in the export preset, checked with OS.has_feature()."
+  },
+  "vr": "Comfort options, other ways to move and testing on the headset are part of the scope, not extras. Count them before cutting content to make room.",
+  "avoid": "Do not cut silently or decide for the person what matters: propose, with the cost of keeping. Do not cut saving, settings or accessibility basics only because they are not fun.",
+  "verify": "Each week, count the features that are done (playable, tested, no blocking bug) against the features listed. If finished work grows more slowly than time runs out, cut again. After a cut, run the game from the title screen and confirm that no menu, prompt or save still points at the removed part.",
+  "terms": [
+   "scope creep",
+   "feature creep",
+   "cut list",
+   "descoping",
+   "scope hammering",
+   "nice to have",
+   "production planning"
+  ],
+  "levers": [
+   "features: how many whole things are promised",
+   "depth: how rough each one may stay",
+   "content: the number of levels, enemies and lines",
+   "reuse: fewer parts in more combinations",
+   "order: the most central and riskiest work first, so that cuts happen early",
+   "date and people: often the hardest to change"
+  ],
+  "bar": {
+   "shipped": "Each part is judged by whether the game is ruined if it is bland, growth is allowed only toward the core, requests outside the scope are declined, and the amount that must be built before anything can be learned is kept small.",
+   "tells": [
+    "every item on the list is marked essential",
+    "nothing has been removed since the plan was written",
+    "cut features still appear in menus, tutorials or store text"
+   ],
+   "source": "Dealing with Scope Change in Heat Signature and Gunpoint"
+  }
+ },
+ "one-page-design-docs": {
+  "prompt": "When a design needs to be shared, write one page, not a document: a title with date and version, one central diagram (flow, map, grid or timeline), short notes placed beside what they describe, and the open questions. Say who will read it and leave out what that reader does not need. In a repository, keep it next to the code and take its numbers from the game's data where you can.",
+  "symptoms": [
+   "teammates ask questions the design document already answers",
+   "the document describes a version of the game that no longer exists",
+   "people disagree about how two systems connect",
+   "a system has been built with cases nobody designed"
+  ],
+  "engines": {
+   "unity": "Keep the numbers a page talks about in ScriptableObject assets, and name the asset on the page instead of copying values that go stale.",
+   "unreal": "Keep matrices and progression numbers in Data Tables imported from CSV, so the grid on the page and the game can come from one file.",
+   "godot": "Keep the numbers in custom Resource files and name them on the page, so there is one place to change."
+  },
+  "vr": "Add a top-down sketch to scale with reach and turning marked: a flow chart does not show where the player has to stand and reach.",
+  "avoid": "Do not produce long generated design documents that nobody asked for. Do not show as decided what the team has not decided; list it as an open question.",
+  "verify": "Give the page to someone who has not seen the design. Ask them to explain the system back and to name one case it does not cover. If they need you to explain it, redraw it. Check every number on the page against the game.",
+  "terms": [
+   "one-page design",
+   "one-pager",
+   "design document",
+   "GDD",
+   "flow chart",
+   "design matrix",
+   "design wiki"
+  ],
+  "levers": [
+   "audience: what this reader needs in order to act",
+   "form of the drawing: map, flow, grid or timeline",
+   "what is left off the page",
+   "size of the sheet and where it hangs",
+   "how it stays current: date, owner and numbers taken from data"
+  ],
+  "bar": {
+   "shipped": "One central drawing with notes beside what they explain, the important things drawn bigger, printed or put up where the team works, and marked up by the people who use it.",
+   "tells": [
+    "it is mostly paragraphs",
+    "arrows cross and have to be traced with a finger",
+    "no date or version",
+    "only its author has opened it"
+   ],
+   "source": "One-Page Designs"
+  }
+ },
+ "preproduction-first-playable": {
+  "prompt": "Before building content at scale, list what is still unknown: the core action, the camera and controls, what enemies and obstacles do, the art look, the technical limit and how levels will differ. Build the smallest throwaway test for each and set a time limit for the whole stage. Call the project ready only when a person can play two different levels that answer them, and say which answers are missing.",
+  "symptoms": [
+   "levels are rebuilt because the jump or the camera changed",
+   "there is a lot of content and the team still argues about what the game is",
+   "every milestone is a demo and nothing carries forward",
+   "a feature works in a test scene and fails in real levels"
+  ],
+  "engines": {
+   "unity": "Block out with ProBuilder, expose the numbers still being tuned in the Inspector, and keep prototype scripts in their own folder so they are not promoted by accident.",
+   "unreal": "Block out with Modeling Mode in a separate prototype map, and keep test Blueprints out of the production folders.",
+   "godot": "Block out with CSG nodes, which Godot documents as a prototyping tool, and keep each test as its own scene."
+  },
+  "vr": "Test comfort, scale, reach and movement in the headset first. They cannot be judged on a monitor and they change level measurements.",
+  "avoid": "Do not let prototype code become the shipping code by default, and do not hold up a small, well understood game with a long preproduction.",
+  "verify": "Have someone who did not build it play both levels without help. Check that every item on the unknowns list has a played answer or is written down as a risk, and that the level measurements (jump distance, door size, camera distance) are recorded.",
+  "terms": [
+   "preproduction",
+   "first playable",
+   "publishable first playable",
+   "Cerny method",
+   "greenlight",
+   "macro design",
+   "graybox",
+   "spike"
+  ],
+  "levers": [
+   "what is built first: the riskiest question or the easiest",
+   "size and experience of the group doing it",
+   "time limit and the decision taken at its end",
+   "fidelity of each test: grey for questions of play, finished for questions of look or speed",
+   "whether measurements and budgets are written down before content starts"
+  ],
+  "bar": {
+   "shipped": "Two or more levels of commercial quality with player and enemy behavior defined, the basic technology done, art direction, variety and scope settled, and the levels tested with players.",
+   "tells": [
+    "one level, or two that play the same",
+    "the controls or the camera are still changing",
+    "the art direction exists only as paintings",
+    "nobody can list what remains to be built"
+   ],
+   "source": "Myth vs. Method"
+  }
+ },
+ "vertical-slice": {
+  "prompt": "When asked for a vertical slice, first write the questions it must answer: the intended player experience, the frame budget on the target machine, the cost of making content and the riskiest system. Pick the part of the game that stresses them, take every major system from end to end, and keep a list of what is faked with the cost of doing it properly. Report which questions it did not test.",
+  "symptoms": [
+   "the demo looks great and the full levels do not run",
+   "production estimates are far off",
+   "the art quality of the demo cannot be kept up across the game",
+   "systems that worked alone break when combined"
+  ],
+  "engines": {
+   "unity": "Give the slice its own Build Profile and scene list, and measure with the Profiler connected to a build on the target device, not only in the Editor.",
+   "unreal": "Package the slice and record it with Unreal Insights on the target hardware; timings in the editor do not stand in for it.",
+   "godot": "Export the slice with its own preset and use the debugger's profilers on the game running on the target device."
+  },
+  "vr": "Run the slice on the headset at its required refresh rate from the first week; an art bar that misses it is not a bar.",
+  "avoid": "Do not build a slice for a small game that a complete rough draft would answer better, and do not let a demo made for a deadline stand in for one.",
+  "verify": "Play the slice from start to end in a build on the target machine. Record frame time in the heaviest spot, hours spent per kind of asset and the list of hacks. Multiply the content cost by the amount planned and compare it with the time available.",
+  "terms": [
+   "vertical slice",
+   "horizontal slice",
+   "first playable",
+   "proof of concept",
+   "art bar",
+   "greenlight",
+   "tech debt"
+  ],
+  "levers": [
+   "which part is sliced: typical, hardest or prettiest",
+   "quality bar for each discipline, tied to a performance budget",
+   "how much is faked and whether it is written down",
+   "when it is made: before or after the core is proven",
+   "who judges it: the team, a publisher or players"
+  ],
+  "bar": {
+   "shipped": "The major systems work together and state the intended player experience, the assets are representative and fit the performance budget, the work is done in phases (working, then right, then polished) and the technical debt is counted.",
+   "tells": [
+    "a list of features with no experience joining them",
+    "only ever run in the editor on a fast computer",
+    "art that no budget could repeat",
+    "nobody can say what is faked"
+   ],
+   "source": "The Vertical Slice Challenge"
+  }
+ },
+ "small-mixed-teams": {
+  "prompt": "For a feature that crosses disciplines, collect the limits of each one before designing: what the code can do, what art and animation can afford, what levels need, what sound and writing add. Ask the people who will build each part, name one person to record decisions and plan a playtest with an outsider. With several teams, name who owns what crosses them.",
+  "symptoms": [
+   "a design arrives that cannot be built as written",
+   "work waits in a queue for another discipline",
+   "two parts of the game behave differently for no reason",
+   "only one person knows why a system is the way it is"
+  ],
+  "engines": {
+   "unity": "Let people work side by side with additive multi-scene editing and Prefabs, and merge scene and Prefab files with UnityYAMLMerge.",
+   "unreal": "Use One File Per Actor so people editing the same level do not overwrite one shared map file.",
+   "godot": "Give each system its own scene and instance it into the level, so that people change different files."
+  },
+  "vr": "Put someone who wears the headset every day in the group: comfort problems come from design, code and art together.",
+  "avoid": "Do not set up a group for a change one person can make and show in an hour, and do not split a small team into silos with teams of their own.",
+  "verify": "For each decision, name who builds it and confirm that person was asked. After two weeks, check that the decisions are written in one place and that someone outside the group has played the result.",
+  "terms": [
+   "Cabal",
+   "cross-functional team",
+   "multidisciplinary team",
+   "pod",
+   "cell",
+   "strike team",
+   "Conway's law"
+  ],
+  "levers": [
+   "who is in the room: a builder from every area the work touches",
+   "size of the group",
+   "how often it meets and how long it lives",
+   "who writes and keeps the design",
+   "who looks across several groups",
+   "rotation: how knowledge spreads to the rest of the team"
+  ],
+  "bar": {
+   "shipped": "A builder from every area the design touches, decisions written down by a named person, members building their own parts, and outside players watched without help.",
+   "tells": [
+    "only designers attend",
+    "the decisions live in people's heads",
+    "nobody outside the group has played it",
+    "the finished design is handed to others to build"
+   ],
+   "source": "The Cabal: Valve's Design Process For Creating Half-Life"
+  }
+ },
+ "fixed-time-variable-scope": {
+  "prompt": "When there is a date, or an estimate keeps slipping, ask how much time the work is worth before designing it. State that budget, split the work into must, should, could and not this time, keep the musts well inside the budget, and get one thin piece working from end to end first. When time runs short, drop from the bottom of the list and say what you dropped. Ask before moving the date.",
+  "symptoms": [
+   "a task is almost done for the third week",
+   "every deadline moves",
+   "nothing runs from end to end until the last days",
+   "testing and fixing are pushed past the date"
+  ],
+  "engines": {
+   "unity": "Keep unfinished features behind a custom scripting symbol, so a build can leave them out on the date.",
+   "unreal": "Build optional features as Game Feature plugins, so one that misses the cycle can stay switched off.",
+   "godot": "Gate an unfinished feature on a custom feature tag set in the export preset and checked with OS.has_feature()."
+  },
+  "vr": "Put headset testing and comfort fixes among the musts and give them time inside the budget; they are not polish.",
+  "avoid": "Do not fix the date and the full list together. Do not put a time box around work whose central question is still open as if it were ordinary building: run a short experiment first, with its own limit.",
+  "verify": "At the end of the cycle, start the build from the title screen: every must works and nothing half built is reachable. Report the planned date, what was delivered and what was dropped.",
+  "terms": [
+   "timeboxing",
+   "appetite",
+   "Shape Up",
+   "MoSCoW",
+   "minimum usable subset",
+   "circuit breaker",
+   "planning fallacy"
+  ],
+  "levers": [
+   "appetite: how much time the thing is worth",
+   "share of musts: how much can still give",
+   "order: one complete piece first, then widen",
+   "cycle length",
+   "what happens at the date: ship, stop or rethink",
+   "interruptions: whether the people really get the time"
+  ],
+  "bar": {
+   "shipped": "Must-haves kept apart from marked nice-to-haves, the work compared with what people have today instead of an ideal, cuts made by asking who would notice, and more time given only when what remains is must-have and has no open questions.",
+   "tells": [
+    "the date has been moved more than once with the same list",
+    "every item is a must-have",
+    "no part works from end to end until the final days",
+    "testing was cut so that features could stay"
+   ],
+   "source": "Decide When to Stop"
+  }
+ }
+}
