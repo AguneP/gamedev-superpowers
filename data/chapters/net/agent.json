@@ -385,7 +385,32 @@
    "baseline",
    "bit packing",
    "snapshot compression"
-  ]
+  ],
+  "levers": [
+   "field precision: bits per value against visible jitter",
+   "changed-field granularity: what a small change costs",
+   "baseline and loss handling: what is sent again",
+   "relevance scope: how many objects each client pays for",
+   "priority order: what waits when the packet is full",
+   "send rate and packet size: latency against bandwidth",
+   "client interpolation buffer: how loss looks on screen"
+  ],
+  "bar": {
+   "shipped": [
+    "Each client's copy of an object has its own mask of changed state, and an update carries what that mask marks, not the whole object.",
+    "The sender keeps a record of what went into each packet and is told whether it arrived, so lost state is handled from that record and only the latest value matters.",
+    "Each client has a scope of objects it can care about, updated in order of priority until the packet is full.",
+    "The packet rate and size follow the client's connection, and player input is written into three consecutive packets."
+   ],
+   "tells": [
+    "Bytes per second stay the same when nothing on screen changes.",
+    "After a dropped packet an old value overwrites a newer one, or a changed field never arrives.",
+    "Traffic to one client grows with every object in the world, seen or not.",
+    "Under packet loss each packet grows because it carries everything not yet confirmed."
+   ],
+   "cost": "At 10 packets per second of 200 bytes, about 2 KB per second to a client on a 28.8 kbps modem.",
+   "source": "The TRIBES Engine Networking Model"
+  }
  },
  "deterministic-lockstep": {
   "prompt": "Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 Hz) separate from rendering, one seeded PRNG owned by the simulation, no wall-clock or frame-time reads, stable iteration order (sorted ids, no hash-map order), and integer or fixed-point maths for anything that affects state. Each tick, gather local input, send it scheduled for tick + D (input delay 2-6 ticks, adapted to measured RTT), and step only when all players' inputs for that tick are present. Every N ticks hash the full game state and exchange hashes; on mismatch, stop and dump both states. Record the input log as the replay format.",

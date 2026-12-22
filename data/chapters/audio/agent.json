@@ -214,7 +214,31 @@
    "MetaSounds",
    "AudioStreamInteractive",
    "beat sync"
-  ]
+  ],
+  "levers": [
+   "segment length: how long the music takes to react",
+   "switch points: beat, bar or phrase",
+   "layers or segments: intensity against structure",
+   "hold times: how often the state flips",
+   "segment count and order: how soon repetition is heard",
+   "silence: how much room the player gets",
+   "which game state drives the change"
+  ],
+  "bar": {
+   "shipped": [
+    "The score is cut into segments with markers where the game may switch, on a beat, a bar or a chosen point.",
+    "Progress moves a song on through its own sections, so reaching new content is heard.",
+    "Music that loops under open-ended play has many segments in random order, with room for silence; Spyder has over thirty segments per level.",
+    "A boss track that should sound continuous hides the switches between its three steps of rising drama."
+   ],
+   "tells": [
+    "One loop repeats in the same order for as long as the player stays.",
+    "A change of state cuts the music off mid-bar.",
+    "Puzzle or stealth sections have a full arrangement playing without a break.",
+    "Progress through a level or a fight cannot be heard."
+   ],
+   "source": "Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)"
+  }
  },
  "hrtf-spatial-audio": {
   "prompt": "Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Meta XR Audio, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.",
