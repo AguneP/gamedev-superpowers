@@ -1472,7 +1472,7 @@
         },
         {
           "slug": "stochastic-texture-filtering",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stochastic texture filtering",
           "chapter": "textures",

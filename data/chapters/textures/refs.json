@@ -503,5 +503,60 @@
    "why": "Inspect feedback latency, tile borders and the page table.",
    "kind": "docs"
   }
+ ],
+ "stochastic-texture-filtering": [
+  {
+   "kind": "paper",
+   "title": "Stochastic Texture Filtering",
+   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+   "year": 2023,
+   "venue": "arXiv 2305.05810",
+   "url": "https://arxiv.org/pdf/2305.05810",
+   "why": "Filtering after shading, the sampling estimators, anisotropy and bicubic filters, and the measured costs.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Filtering After Shading with Stochastic Texture Filtering",
+   "by": "Matt Pharr, Bartlomiej Wronski, Marco Salvi, Marcos Fajardo",
+   "year": 2024,
+   "venue": "I3D 2024",
+   "url": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/",
+   "why": "The published version and its summary."
+  },
+  {
+   "kind": "paper",
+   "title": "Improved Stochastic Texture Filtering Through Sample Reuse",
+   "by": "Bartlomiej Wronski, Matt Pharr, Tomas Akenine-Möller",
+   "year": 2025,
+   "venue": "Proc. ACM Comput. Graph. Interact. Tech. 8(1)",
+   "url": "https://arxiv.org/pdf/2504.05562",
+   "why": "Why magnification aliases and how sharing texels between pixels reduces it."
+  },
+  {
+   "kind": "code",
+   "title": "NVIDIA RTX Texture Filtering SDK",
+   "by": "NVIDIA",
+   "year": 2025,
+   "url": "https://github.com/NVIDIA-RTX/RTXTF",
+   "why": "A working implementation with its known issues: alpha test, off-screen targets and the need for a resolve."
+  },
+  {
+   "kind": "paper",
+   "title": "Spatiotemporal Blue Noise Masks",
+   "by": "NVIDIA Research",
+   "year": 2022,
+   "url": "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks",
+   "why": "The noise that makes a one-sample estimate converge well over time."
+  },
+  {
+   "kind": "article",
+   "title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1",
+   "by": "NVIDIA",
+   "year": 2021,
+   "venue": "NVIDIA Technical Blog",
+   "url": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
+   "why": "How to use the textures, and where motion under TAA takes their benefit away."
+  }
  ]
 }

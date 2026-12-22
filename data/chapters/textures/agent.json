@@ -418,5 +418,47 @@
    "Texel density: more detail than the screen can show fills the cache for nothing.",
    "Repeating textures: detail maps on a plain texture often replace unique texels."
   ]
+ },
+ "stochastic-texture-filtering": {
+  "prompt": "Add it as an option beside hardware filtering, never as a blind replacement. In the material shader, pick one texel per lookup with probability equal to the filter weight (bilinear: offset by one when a per pixel, per frame random value is below the fractional coordinate; trilinear: pick the mip with the same rule), use the same choice for all maps that share UVs, and shade once. Drive the random value from a spatiotemporal blue noise texture and keep the camera jitter of TAA or the upscaler on. Order the passes so the temporal resolve runs after it. Keep alpha test, shadow passes, lookup tables, UI and data textures on hardware filtering. First measure what the hardware sampler costs: with ordinary block-compressed textures it is close to free, and stochastic filtering only adds noise.",
+  "symptoms": [
+   "grain or sparkle on textured surfaces that was not there with ordinary sampling",
+   "glints and surface detail disappear on distant normal-mapped surfaces",
+   "material decompression in the shader costs several samples per pixel",
+   "textures look noisy while the camera moves but clean when still",
+   "cutout foliage flickers after a sampling change"
+  ],
+  "engines": {
+   "unity": "No built-in switch is assumed. A Shader Graph Custom Function node can do the texel choice; pair it with TAA or an upscaler.",
+   "unreal": "A Custom material expression can do the texel choice; it relies on TSR, TAA or DLSS to resolve. Check the engine version's own options before writing one.",
+   "godot": "In a spatial shader, texelFetch with your own texel choice does it. It needs TAA or a temporal upscaler enabled, or the noise stays."
+  },
+  "vr": "Each eye gets its own noise, and grain that differs between eyes is hard to fuse. Low-resolution temporal resolves also ghost under head motion. Try it only where texel decode cost forces it, and judge it in the headset with head movement.",
+  "avoid": "Don't use it without a temporal resolve or high sample count. Don't use it for ordinary hardware-filtered textures to save time. Don't apply it to alpha test, shadow maps, cube maps rendered off screen, decals or lookup tables without testing each.",
+  "verify": "Compare against a reference made by averaging many stochastic frames, or supersampling, of the shaded result, not against the hardware-filtered image: they are meant to differ where shading is nonlinear. Check a still view, a slow pan and a fast pan with the real temporal pass at the shipping resolution scale. Zoom into a magnified high contrast texture and look for crawl. Time the material pass before and after.",
+  "terms": [
+   "stochastic texture filtering",
+   "filtering after shading",
+   "filter importance sampling",
+   "spatiotemporal blue noise",
+   "minification",
+   "magnification",
+   "temporal accumulation"
+  ],
+  "levers": [
+   "Noise source: white noise or spatiotemporal blue noise changes how visible the grain is.",
+   "Temporal resolve: TAA, DLAA or an upscaler with a low internal resolution average very differently.",
+   "Filter footprint: bilinear, bicubic or Gaussian changes sharpness and noise at no extra reads.",
+   "Sharing texels between neighboring pixels reduces magnification noise for a little more shader work.",
+   "Which textures take it: the gain is in expensive or nonlinear ones."
+  ],
+  "bar": {
+   "shipped": "NVIDIA's SDK offers linear, cubic and Gaussian stochastic filters resolved by DLSS (ray reconstruction for the noisier ones), leaves it off for alpha testing, warns against off-screen targets such as shadow maps, and recommends sharing samples between pixels to reduce magnification artifacts.",
+   "tells": [
+    "Visible grain because the noise is resolved after nothing, or before the upscaler",
+    "Flickering cutouts and noisy shadow maps"
+   ],
+   "source": "NVIDIA RTX Texture Filtering SDK"
+  }
  }
 }

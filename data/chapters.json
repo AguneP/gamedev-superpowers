@@ -481,7 +481,8 @@
      "texture-compression",
      "texture-streaming",
      "signed-distance-fields",
-     "virtual-texturing"
+     "virtual-texturing",
+     "stochastic-texture-filtering"
     ]
    },
    "materials": {

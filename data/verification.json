@@ -19446,5 +19446,53 @@
   "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/feature-comparison",
   "blocked": false,
   "page_title": "Render pipeline feature comparison • Choosing a render pipeline • 6000.0 • Unity Editor"
+ },
+ "https://arxiv.org/pdf/2305.05810": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.05810",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2504.05562": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2504.05562",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/",
+  "blocked": false,
+  "page_title": "Filtering After Shading with Stochastic Texture Filtering | NVIDIA Real-Time Graphics Research"
+ },
+ "https://github.com/NVIDIA-RTX/RTXTF": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXTF",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXTF: NVIDIA RTX Texture Filtering SDK · GitHub"
+ },
+ "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks",
+  "blocked": false,
+  "page_title": "Spatiotemporal Blue Noise Masks | Research"
+ },
+ "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
+  "blocked": false,
+  "page_title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1 | NVIDIA Technical Blog"
  }
 }

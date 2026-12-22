@@ -539,5 +539,49 @@
     "Mipmaps"
    ]
   ]
+ },
+ {
+  "slug": "stochastic-texture-filtering",
+  "num": "529",
+  "name": "Stochastic texture filtering",
+  "level": "deep",
+  "tagline": "read one texel, shade it, and let the frames average the result",
+  "text": "A normal map on a far wall is averaged by the sampler before the shader ever sees it. Many bumps that each caught the light differently become one flat normal, and the glints they made are gone. Ordinary filtering blends the ==inputs== of shading. What you wanted was the blend of the ==outputs==.\n\n==Stochastic texture filtering== gets closer to that by choosing. A bilinear filter is four texels with four weights that add to one. Instead of blending them, pick one at random with its weight as the probability, and shade with that texel alone. On average you get the filtered answer, and because you choose before shading, what averages over pixels and frames is the lit result. Where the shader uses a texture value linearly, such as a diffuse color, nothing changes. Where it does not, such as normals and roughness, the two differ.\n\nOne texel per lookup also makes expensive things affordable: bicubic and Gaussian filters, or textures the GPU cannot filter itself. In Pharr and coauthors' test with a DCT-compressed set of textures at 4K on an RTX 4090, filtering time fell from 1.66 ms to 0.57 ms.\n\nThe price is ==noise==. Something must average it, usually temporal anti-aliasing or an upscaler, fed with a ==blue noise== sequence. Under strong magnification neighboring pixels show different texels and can alias, and some flicker and ghosting remain on high contrast detail.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when texels are expensive to read, as with neural or other shader-decoded compression, when you want a better filter than bilinear without paying 16 reads, or when filtering after shading fixes a visible error. It needs a temporal resolve or many samples per pixel, so it suits path tracers and renderers that already run TAA or an upscaler. Keep hardware filtering for UI, pixel art, lookup tables and data textures, for passes the resolve never sees, such as shadow maps and cube maps, and for forward renderers that rely on MSAA alone."
+   ],
+   [
+    "Implementation example",
+    "```\n// one-sample bilinear, filtering after shading. u is a per pixel,\n// per frame blue noise value in [0,1)\nvec2  p  = uv * texSize - 0.5;\nivec2 i  = ivec2(floor(p));\nvec2  f  = fract(p);\nif (u.x < f.x) i.x += 1;          // chance f.x of the right texel\nif (u.y < f.y) i.y += 1;          // chance f.y of the upper texel\n\n// every map of the material is read at the same texel, then shaded once\nvec3 albedo = texelFetch(albedoTex, wrap(i), mip).rgb;\nvec3 normal = decode(texelFetch(normalTex, wrap(i), mip).xy);\ncolor = shade(albedo, normal, ...);   // TAA or an upscaler averages this\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging it on a still frame before the temporal pass, or running it after the pass that would have averaged it. Using white noise or a hash where a spatiotemporal blue noise texture gives far less visible grain. Applying it to alpha-tested cutouts, whose coverage then flickers, or to lookup tables. Expecting the same picture as before: results differ wherever shading is not linear in the texture, so existing materials may need an art review. Testing only at rest, when history rejection under motion leaves the noise bare."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ]
+  ]
  }
 ]

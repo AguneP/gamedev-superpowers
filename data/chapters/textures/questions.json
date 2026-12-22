@@ -194,5 +194,34 @@
    "Switch feedback to a coarser mip while retaining the same mappings"
   ],
   "why": "A stale address can point to perfectly valid bytes belonging to a different page. Parent fallback is safe while a new upload runs."
+ },
+ "stochastic-texture-filtering": {
+  "question": "A renderer switches a normal-mapped floor to stochastic filtering. After many frames the glint at a distance looks different from hardware filtering. What does that most likely mean?",
+  "answers": [
+   "It is expected: shading is nonlinear in the normal, so averaging lit results differs from lighting an average normal",
+   "The estimator is biased, so the random choice should be weighted by the value of each normal texel",
+   "The history is too short, since an unbiased one-sample filter must converge to the hardware result"
+  ],
+  "why": "The texel choice is unbiased for the filtered texture value, but shading runs before the average. The two only agree where the texture enters shading linearly.",
+  "practice": [
+   {
+    "question": "A 2D game with pixel art and a UI wants sharper scaling, and someone proposes stochastic bicubic filtering. What do you say?",
+    "answers": [
+     "Keep hardware sampling and fix scaling, since nothing expensive is filtered and noise would show on flat art",
+     "Adopt it, since a bicubic filter for one read is a free improvement on any texture",
+     "Adopt it with white noise, since blue noise textures are only meant for 3D surfaces"
+    ],
+    "why": "The gain comes with a temporal resolve and expensive or nonlinear textures. Flat art has neither and shows grain plainly."
+   },
+   {
+    "question": "After enabling it, foliage edges crawl and shadows from leaves boil. Which change do you make first?",
+    "answers": [
+     "Return alpha test and shadow passes to ordinary sampling",
+     "Raise the noise texture resolution so each leaf gets more distinct values",
+     "Sharpen the upscaler output to bring the edges back into focus"
+    ],
+    "why": "Cutout coverage is a threshold, so a random texel flips it on and off, and a shadow map is not averaged by the temporal pass. The SDK leaves alpha test off for this reason."
+   }
+  ]
  }
 }
