@@ -212,5 +212,52 @@
     "why": "It only pays when the skipped pixel shading outweighs the filter. Cheap shaders leave little to skip."
    }
   ]
+ },
+ "vr-throwing": {
+  "question": "Throws in your VR game are consistent but always far too short. The release code averages the hand's velocity over the last 0.25 s. What is the best first change?",
+  "answers": [
+   "Read fewer, faster samples: look back for the fastest moment and use only the frames around it",
+   "Multiply the release velocity until an average throw reaches the target distance",
+   "Average over a longer time, so that more of the swing counts toward the throw"
+  ],
+  "why": "A swing lasts a few tenths of a second, so 0.25 s includes its slow start. A multiplier fixes the distance for one kind of throw, but the average also points in an older direction. A longer window adds even more of the slow part.",
+  "practice": [
+   {
+    "question": "A player holds a hammer whose center is 40 cm from the controller. The wrist turns at 8 radians per second while the controller itself barely moves. You take the release velocity from the hammer's center. What happens?",
+    "answers": [
+     "It leaves at about 3.2 m/s, although the hand hardly moved",
+     "It drops straight down, because the controller is almost still",
+     "It leaves at about 20 m/s, because the speed grows with the turn rate divided by the distance"
+    ],
+    "why": "A point at distance r from the center of a turn moves at angular velocity times r: 8 x 0.4 = 3.2 m/s. The hand feels the weight of the controller, so the player does not expect that speed."
+   },
+   {
+    "question": "Your code averages the last 5 frames. It was tuned at 72 Hz and now runs at 120 Hz. What changed?",
+    "answers": [
+     "The window shrank from about 69 ms to 42 ms, so it catches a different part of the swing",
+     "Nothing, because five samples carry the same amount of noise at any rate",
+     "The window grew, so throws come out slower than before"
+    ],
+    "why": "5 / 72 is 69 ms and 5 / 120 is 42 ms. The same swing now gives another speed and direction. Store times and define the window in milliseconds."
+   },
+   {
+    "question": "With the fastest-moment method, players complain that a cup they set down quickly shoots off the table. Which change fixes it without weakening real throws?",
+    "answers": [
+     "If the hand is far slower at release than at its fastest moment, use the current velocity",
+     "Lower the maximum speed of every thrown object",
+     "Shorten the line fit from five frames to two"
+    ],
+    "why": "The look back finds the quick move toward the table. At a real release the hand is still fast; at a put-down it has nearly stopped. Comparing the two speeds tells them apart."
+   },
+   {
+    "question": "Throws are fine until the player makes a 90 degree snap turn. After that everything flies off to the side. What is wrong?",
+    "answers": [
+     "The velocity is in tracking space and was never rotated by the rig",
+     "The snap turn cleared the history, so only one sample is left",
+     "The controller loses tracking for a moment during each turn"
+    ],
+    "why": "Tracked velocities are expressed relative to the play space. The rig's turn exists only in the game, so its rotation has to be applied before the velocity goes to a world-space body."
+   }
+  ]
  }
 }
