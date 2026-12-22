@@ -1349,5 +1349,81 @@
   "problem": "Adding more captured movements made the animation tree harder to manage. Actors could not record every possible way of joining those movements.",
   "takeaway": "Choreograph let the team search captured motion for reusable segments and stitch them together. A player could move from a walk to a jog without a separate rule for each possible starting pose.",
   "tradeoff": "Storing more motion increases memory use. Ubisoft discusses learned motion matching as a research direction in this interview and explicitly distinguishes it from the system shipped in Far Cry 6."
+ },
+ {
+  "game": "Mortal Kombat X and Injustice 2",
+  "studio": "NetherRealm Studios",
+  "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+  "by": "Michael Stallone",
+  "venue": "GDC",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+  "concepts": [
+   "rollback-netcode"
+  ],
+  "problem": "With lockstep, input delay followed the connection and in the studio's previous game swung between 5 and 20 frames. Mortal Kombat X had to move to rollback in a patch.",
+  "takeaway": "The games send only pad input, hold input latency at 3 frames and ride out round trips of up to 333 ms. A 7-frame rollback means simulating 8 frames in 16.66 ms, so cosmetic work such as particles and cloth stopped rerunning on resimulated frames. Gameplay systems should drive what is on screen and never depend on it.",
+  "tradeoff": "The first release took four to twelve engineers nine months. CPU time at idle went from 9–10 ms to about 30 ms before optimization, and shipped Injustice 2 ran a 7-frame rollback in about 13 ms. Saving state only for the confirmed frame helped the worst case and made the average worse."
+ },
+ {
+  "game": "VALORANT",
+  "studio": "Riot Games",
+  "title": "VALORANT's 128-Tick Servers",
+  "by": "Brent Randall",
+  "venue": "Riot Games Tech Blog",
+  "year": 2020,
+  "url": "https://technology.riotgames.com/news/valorants-128-tick-servers",
+  "concepts": [
+   "tick-rate-bandwidth"
+  ],
+  "problem": "So that a defender has time to react to someone rounding a corner, the team required 128-tick servers. Hosting them affordably meant a 2.34 ms budget per frame, and early builds took 50 ms.",
+  "takeaway": "Give each subsystem a budget and track it. Sending remote procedure calls when state changes, in place of polling replicated variables, was often 100 to 10,000 times faster. The server animates every fourth frame, interpolates when it rewinds to check a hit, and skips animation during the buy phase.",
+  "tradeoff": "With remote calls, designers and engineers have to think harder about where each one goes and handle cases such as a reconnecting player."
+ },
+ {
+  "game": "Overwatch",
+  "studio": "Blizzard Entertainment",
+  "title": "Overwatch Gameplay Architecture and Netcode",
+  "by": "Timothy Ford",
+  "venue": "GDC",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+  "concepts": [
+   "untangling-the-update-loop"
+  ],
+  "problem": "Some systems kept state of their own and reached one another through global accessors. The coupling grew, and when the killcam added a second game world, code that assumed there was only one of each system broke.",
+  "takeaway": "Components hold state and no behavior, systems hold behavior and no state, and systems run in a set tick order. One-off state moved into singleton components. Large side effects such as impact effects are queued as records and created by one system later in the frame, which can also budget them or spread a burst over several frames.",
+  "tradeoff": "The rules force problems to be solved in particular ways. Ford's case is that the result is consistent, decoupled code that can be maintained."
+ },
+ {
+  "game": "Overwatch",
+  "studio": "Blizzard Entertainment",
+  "title": "Overwatch - The Elusive Goal: Play by Sound",
+  "by": "Scott Lawlor and Tomas Neumann",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+  "concepts": [
+   "hrtf-spatial-audio",
+   "sound-occlusion"
+  ],
+  "problem": "Sound had to tell a player where the danger was. On-or-off occlusion could not: an enemy a few metres above, in another room, was still heard, and players spun around looking for them.",
+  "takeaway": "Using the path data built for flying AI, the game compares the walkable route to a sound with the straight line and muffles by the length of the detour: 6 m counts as 30% and 20 m as fully occluded. For direction on headphones it added Dolby Atmos, so players can pick out an enemy above them.",
+  "tradeoff": "Atmos over headphones took about a year of work with Audiokinetic and Dolby, and at the time of the talk it was PC only and about to enter beta."
+ },
+ {
+  "game": "INSIDE",
+  "studio": "Playdead",
+  "title": "Temporal Reprojection Anti-Aliasing in INSIDE",
+  "by": "Lasse Jon Fuglsang Pedersen",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+  "concepts": [
+   "temporal-reprojection"
+  ],
+  "problem": "Fine geometry, stacked transparent layers and a camera that never quite stops made the image crawl. Reusing past frames calms it, but history can be wrong, and the transparent layers have no motion vectors.",
+  "takeaway": "Reproject with a velocity buffer, taking the velocity of the closest sample in a 3×3 neighborhood so that edges move with the object in front. Clip the history color to the colors around the current pixel, and jitter with 16 samples of a Halton (2,3) sequence.",
+  "tradeoff": "Clipping could drop history for a frame on fast motion at low resolution or frame rate, which they hid with motion blur that fades in from a velocity of 2 to full at 15. The pass cost about 1.7 ms on Xbox One, with room left to optimize."
  }
 ]

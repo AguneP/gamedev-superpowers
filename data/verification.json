@@ -13192,5 +13192,29 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://www.youtube.com/watch?v=7jb0FOcImdg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=2XXS5UyNjjU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=zF_jcrTCMsA": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+  "blocked": false,
+  "page_title": null
  }
 }
