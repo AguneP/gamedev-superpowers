@@ -713,5 +713,56 @@
    "why": "Why a shipped strategy game wrote its own fixed-point library, what the operators have to handle, and how a 32.32 format still overflowed on squared distances across large maps.",
    "where": "Minutes 33 to 37"
   }
+ ],
+ "camera-mistakes": [
+  {
+   "kind": "talk",
+   "title": "50 Game Camera Mistakes",
+   "by": "John Nesky (thatgamecompany)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.youtube.com/watch?v=C7307qRmlMI",
+   "why": "Fifty failures with a fix for each, from Journey and other games.",
+   "where": "Minutes 11 to 23 on occlusion, 24 to 28 on cuts, 29 to 34 on guidance, 43 to 56 on control and comfort",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Cinemachine Deoccluder",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html",
+   "why": "Its strategies and timing settings for keeping the target visible."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Spring Arm Components",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine",
+   "why": "The component that shortens the camera boom when geometry is in the way."
+  },
+  {
+   "kind": "docs",
+   "title": "Third-person camera with spring arm",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+   "why": "SpringArm3D sweeps a shape each physics frame; why a plain ray is not enough."
+  },
+  {
+   "kind": "article",
+   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+   "by": "Itay Keren",
+   "year": 2015,
+   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "why": "The 2D counterpart: what to show and when to move."
+  },
+  {
+   "kind": "book",
+   "title": "Real-Time Cameras",
+   "by": "Mark Haigh-Hutchinson",
+   "year": 2009,
+   "venue": "Morgan Kaufmann",
+   "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+   "why": "The book-length treatment of game cameras, which the talk names."
+  }
  ]
 }
