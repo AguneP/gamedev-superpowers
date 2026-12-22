@@ -178,6 +178,11 @@ body.noscroll {
 .demo[data-slug="quake-pvs-build"] .demo-turn { bottom: calc(22.7% + var(--space-2)); }
 .demo[data-slug="quake2-hardware-lightmaps"] .demo-turn { bottom: calc(26.8% + var(--space-2)); }
 .demo[data-slug="quake3-shaders-patches"] .demo-turn { bottom: calc(33.3% + var(--space-2)); }
+.demo:is([data-slug="unreal-engine-history"], [data-slug="unity-engine-history"], [data-slug="godot-engine-history"], [data-slug="in-house-engines"], [data-slug="choosing-an-engine"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="unreal-engine-history"], [data-slug="unity-engine-history"], [data-slug="godot-engine-history"], [data-slug="in-house-engines"], [data-slug="choosing-an-engine"]) .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="godot-engine-history"] .demo-turn { inset: auto var(--space-2) calc(33% + var(--space-2)) auto; }
+.demo[data-slug="in-house-engines"] .demo-turn { inset: auto var(--space-2) calc(44% + var(--space-2)) auto; }
+.demo[data-slug="unity-engine-history"] .demo-turn { inset: auto auto calc(41% + var(--space-2)) var(--space-2); max-width: 52%; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
