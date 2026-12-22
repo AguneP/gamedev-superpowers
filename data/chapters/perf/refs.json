@@ -56,6 +56,15 @@
    "year": 2025,
    "url": "https://unity.com/how-to/best-practices-for-profiling-game-performance",
    "why": "A flowchart from \"over budget\" to the late stage, with examples for a late main thread, render thread, worker thread and GPU. The reasoning holds in any engine."
+  },
+  {
+   "kind": "talk",
+   "title": "Avoiding Catastrophic Performance Loss: Detecting CPU-GPU Sync Points",
+   "by": "John McDonald (NVIDIA)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020349/Avoiding-Catastrophic-Performance-Loss-Detecting",
+   "why": "A third case besides CPU-bound and GPU-bound: one side stalls waiting for the other. The session shows how to detect and fix such sync points in Direct3D 11 and OpenGL."
   }
  ],
  "draw-calls": [
@@ -210,6 +219,16 @@
    "book": "gpbb",
    "where": "Ch. 66 Quake's Hidden-Surface Removal; Ch. 67 Sorted Spans in Action",
    "why": "Sorted spans let Quake draw each world pixel once, a software answer to overdraw."
+  },
+  {
+   "kind": "talk",
+   "title": "Graphics Gems for Games: Findings from Avalanche Studios",
+   "by": "Emil Persson (Avalanche Studios)",
+   "year": 2012,
+   "venue": "SIGGRAPH 2012 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx",
+   "where": "Particle trimming, the first section",
+   "why": "How particle and cloud quads were trimmed to tight polygons for Just Cause 2: a tool that builds the shape from alpha, the area each extra vertex saves, and where it stops paying."
   }
  ],
  "level-of-detail": [
@@ -333,6 +352,16 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
    "why": "Profiling checklist (packaged build, vsync off, lighting built), finding the bottleneck, Insights trace channels and bookmarks, `memreport -full` and `DumpTicks`."
+  },
+  {
+   "kind": "talk",
+   "title": "Automated Testing and Profiling for Call of Duty",
+   "by": "Jan van Valburg (Activision)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=8d0wzyiikXM",
+   "where": "From 13:00 for the performance pages",
+   "why": "Measurement as a routine: each night a build visits fixed spots on every map, records CPU and GPU time and marks what moved since the night before."
   }
  ],
  "render-scale": [
@@ -390,6 +419,15 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-optimal-graphics-settings/",
    "why": "How Unreal's built-in hardware benchmark (`SynthBenchmark`, `scalability auto`, `UGameUserSettings::RunHardwareBenchmark`) scores CPU and GPU against a reference of 100 and picks scalability levels, including resolution quality, on first launch."
+  },
+  {
+   "kind": "talk",
+   "title": "Dynamic Temporal Antialiasing and Upsampling in Call of Duty",
+   "by": "Jorge Jimenez (Activision)",
+   "year": 2017,
+   "venue": "SIGGRAPH 2017 Advances in Real-Time Rendering",
+   "url": "https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf",
+   "why": "Joins dynamic resolution with temporal upsampling, so a heavy frame costs antialiasing samples while the output stays at 1080p."
   }
  ],
  "occlusion-culling": [
@@ -666,6 +704,24 @@
    "venue": "Unity 6 Manual",
    "url": "https://docs.unity3d.com/Manual/performance-garbage-collection-best-practices.html",
    "why": "Concrete ways to stop allocating every frame: caching, pooling, avoiding boxing and closures."
+  },
+  {
+   "kind": "paper",
+   "title": "A Real-time Garbage Collector with Low Overhead and Consistent Utilization",
+   "by": "David F. Bacon, Perry Cheng, V. T. Rajan",
+   "year": 2003,
+   "venue": "POPL 2003",
+   "doi": "10.1145/604131.604155",
+   "why": "Argues that the longest pause is not enough to judge a collector: what matters too is the share of time your program keeps while it runs, and the spare memory that costs."
+  },
+  {
+   "kind": "talk",
+   "title": "Garbage Collection in Lua",
+   "by": "Roberto Ierusalimschy",
+   "year": 2018,
+   "venue": "Lua Workshop 2018",
+   "url": "https://www.lua.org/wshop18/Ierusalimschy.pdf",
+   "why": "For Lua scripting: the two settings that pace the incremental collector, why shorter pauses do not lower the total cost, and what a generational collector changes."
   }
  ],
  "shader-compilation-hitches": [
@@ -723,6 +779,15 @@
    "venue": "Microsoft Learn",
    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12",
    "why": "The API-level definition of a pipeline state object and why switching to a new one is not free."
+  },
+  {
+   "kind": "talk",
+   "title": "Reduce Draw Time Hitching with Vulkan Graphics Pipeline Library Extension",
+   "by": "Chris Glover (Google), with Dan Ginsburg (Valve) and Tobias Hector (AMD)",
+   "year": 2022,
+   "venue": "Khronos Vulkanised Webinar",
+   "url": "https://www.khronos.org/developers/linkto/improving-hitching-with-vk-ext-graphics-pipeline-library",
+   "why": "Slides on compiling pipeline stages ahead, linking them at draw time and optimizing the result in a background job, for when materials and other assets multiply pipelines past what you can build ahead."
   }
  ],
  "multithreading": [
@@ -880,6 +945,15 @@
    "book": "rtr4",
    "where": "Ch. 18 Pipeline Optimization",
    "why": "Profiling and debugging tools, and a general method for finding which pipeline stage limits a frame."
+  },
+  {
+   "kind": "talk",
+   "title": "Optimizing Game Performance with the Radeon Developer Tool Suite",
+   "by": "Chris Hesik, Can Alper (AMD)",
+   "year": 2023,
+   "venue": "GDC 2023",
+   "url": "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Optimizing-Game-Performance-with-the-Radeon-Developer-Tool-Suite.pdf",
+   "why": "What Radeon GPU Profiler adds to a capture on AMD hardware (queue sync, barriers, wavefronts, cache use), and how to jump from an event in RenderDoc to the same one there."
   }
  ],
  "memory-bandwidth": [
@@ -1188,6 +1262,25 @@
    "year": 2025,
    "url": "https://developer.nvidia.com/rtx/dlss",
    "why": "The developer entry point for DLSS Super Resolution and Frame Generation through Streamline, with integration guides."
+  },
+  {
+   "kind": "paper",
+   "title": "ExtraNet: Real-time Extrapolated Rendering for Low-latency Temporal Supersampling",
+   "by": "Jie Guo, Xihao Fu, Liqiang Lin, Hengjun Ma, Yanwen Guo, Shiqiu Liu, Ling-Qi Yan",
+   "year": 2021,
+   "venue": "ACM Transactions on Graphics (SIGGRAPH Asia)",
+   "url": "https://sites.cs.ucsb.edu/~lingqi/publications/paper_extranet.pdf",
+   "why": "The other route: predict the next frame from past ones so no rendered frame is held back, and see why moving shadows and newly uncovered areas make that hard."
+  },
+  {
+   "kind": "talk",
+   "title": "Temporal Upscaling: Past, Present, and Future",
+   "by": "Stephan Hodes (AMD)",
+   "year": 2023,
+   "venue": "GDC 2023",
+   "url": "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Temporal-Upscaling.pdf",
+   "where": "From slide 30",
+   "why": "AMD's early look at FSR 3: where interpolation sits in the frame, and why non-linear motion, post-processing and UI are its hard parts."
   }
  ],
  "variable-rate-shading": [
@@ -1239,6 +1332,15 @@
    "year": 2025,
    "url": "https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html",
    "why": "Godot's texture-based VRS mode, how to author a rate texture and its XR foveation use."
+  },
+  {
+   "kind": "talk",
+   "title": "Software-based Variable Rate Shading in Call of Duty: Modern Warfare",
+   "by": "Michal Drobot (Infinity Ward)",
+   "year": 2020,
+   "venue": "SIGGRAPH 2020 Advances in Real-Time Rendering",
+   "url": "https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war",
+   "why": "Variable rate built from compute, so it does not depend on hardware support: how rates are estimated and pixels packed for the shading kernels."
   }
  ],
  "mesh-shaders": [
@@ -1290,6 +1392,24 @@
    "year": 2021,
    "url": "https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/",
    "why": "Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster."
+  },
+  {
+   "kind": "talk",
+   "title": "GPU-Driven Rendering Pipelines",
+   "by": "Ulrich Haar (Ubisoft Montreal), Sebastian Aaltonen (RedLynx)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "why": "Culling small triangle clusters on the GPU with compute, before mesh shaders existed: the route left when the hardware lacks them."
+  },
+  {
+   "kind": "paper",
+   "title": "Performance Comparison of Meshlet Generation Strategies",
+   "by": "Mark Bo Jensen, Jeppe Revall Frisvad, J. Andreas Bærentzen",
+   "year": 2023,
+   "venue": "Journal of Computer Graphics Techniques 12(2)",
+   "url": "https://jcgt.org/published/0012/02/01/paper-lowres.pdf",
+   "why": "Measures how the way a mesh is cut into meshlets changes render time, from 70 thousand to 39 million triangles; local, greedy builders come out ahead on the NVIDIA hardware tested."
   }
  ],
  "virtualized-geometry": [

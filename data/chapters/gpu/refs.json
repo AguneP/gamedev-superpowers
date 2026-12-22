@@ -120,6 +120,15 @@
    "year": 2026,
    "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/compute_shaders.html",
    "why": "A complete small example with GLSL, local_size, a storage buffer, a dispatch and a readback. Also warns about mobile driver bugs and long dispatches that trigger a Windows driver reset."
+  },
+  {
+   "kind": "talk",
+   "title": "DirectCompute Performance on DX11 Hardware",
+   "by": "Nicolas Thibieroz (AMD), Cem Cebenoyan (NVIDIA)",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://developer.download.nvidia.com/presentations/2010/gdc/DirectCompute_Performance.pdf",
+   "why": "Both vendors on what costs time: group size against wavefront size, divergence inside a group, shared memory, barriers, and switching between compute and draw."
   }
  ],
  "webgpu": [
@@ -203,6 +212,15 @@
    "year": 2026,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes",
    "why": "Epic's wording for its first web target: experimental, WebAssembly plus WebGPU, code-based projects only, no Nanite, virtual shadow maps or hardware ray tracing, and a Chromium 133 / iOS 27 floor."
+  },
+  {
+   "kind": "paper",
+   "title": "FusionRender: Harnessing WebGPU's Power for Enhanced Graphics Performance on Web Browsers",
+   "by": "Weichen Bi, Yun Ma, Yudong Han, Yifan Chen, Deyu Tian, Jiaqi Du",
+   "year": 2024,
+   "venue": "The Web Conference 2024",
+   "doi": "10.1145/3589334.3645395",
+   "why": "Measures WebGPU frameworks running behind WebGL ones when each object is drawn on its own, and gains 9.4% to 39.7% in its real cases by grouping objects."
   }
  ],
  "gpu-particles": [

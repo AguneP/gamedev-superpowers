@@ -379,6 +379,16 @@
    "year": 2025,
    "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html",
    "why": "hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear."
+  },
+  {
+   "kind": "talk",
+   "title": "Water Rendering in Far Cry 5",
+   "by": "Branislav Grujic (Ubisoft Toronto), Cristian Cutocheras (AMD)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=4oDtGnQNCx4",
+   "where": "From 21:00 for foam, depth and scattering",
+   "why": "An open world's water end to end: flow maps baked offline around shorelines and rocks, scattering coefficients and turbidity in place of a picked color, and lighting in one compute pass."
   }
  ],
  "vegetation-impostors": [
@@ -419,6 +429,16 @@
    "book": "rtr4",
    "where": "Ch. 13 Beyond Polygons (impostors and billboards)",
    "why": "The textbook treatment of billboards, impostors and their error metrics."
+  },
+  {
+   "kind": "talk",
+   "title": "Rendering the World of Far Cry 4",
+   "by": "Stephen McAuley (Ubisoft Montreal)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=rD6KcxcCl_8",
+   "where": "From 30:30",
+   "why": "A shipped tree impostor: views from around and above, albedo, normals and material so it lights like the mesh, and a tessellated card displaced by the captured depth."
   }
  ],
  "atmospheric-scattering": [

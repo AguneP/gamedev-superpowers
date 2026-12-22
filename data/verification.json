@@ -15944,5 +15944,194 @@
   "final": "https://contributing.godotengine.org/en/latest/feedback/issues/issue_report_writing.html",
   "blocked": false,
   "page_title": "How to write a good issue report &mdash; Contributing to Godot"
+ },
+ "https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://terathon.com/gdc07_lengyel.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://terathon.com/gdc07_lengyel.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=o1n02xKP138": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=o1n02xKP138",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://graphicsinterface.org/proceedings/gi2006/gi2006-8": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://graphicsinterface.org/proceedings/gi2006/gi2006-8",
+  "blocked": true
+ },
+ "https://diglib.eg.org/handle/10.2312/EGGH.HPG12.105-114": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://diglib.eg.org/items/faf24457-007c-472f-8bc2-0c0ab525bb15",
+  "blocked": false,
+  "page_title": "Adaptive Scalable Texture Compression"
+ },
+ "https://www.youtube.com/watch?v=4BuvKotqpWo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=4BuvKotqpWo",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.advances.realtimerendering.com/s2010/Lauritzen-SDSM(SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course).pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.advances.realtimerendering.com/s2010/Lauritzen-SDSM(SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course).pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=4oDtGnQNCx4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=4oDtGnQNCx4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=rD6KcxcCl_8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=rD6KcxcCl_8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developer.download.nvidia.com/presentations/2010/gdc/DirectCompute_Performance.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/presentations/2010/gdc/DirectCompute_Performance.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/3589334.3645395": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "FusionRender: Harnessing WebGPU's Power for Enhanced Graphics Performance on Web Browsers",
+  "found_year": 2024,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1020349/Avoiding-Catastrophic-Performance-Loss-Detecting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020349/Avoiding-Catastrophic-Performance-Loss-Detecting",
+  "blocked": false,
+  "page_title": "GDC Vault - Avoiding Catastrophic Performance Loss: Detecting CPU-GPU Sync Points"
+ },
+ "https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=8d0wzyiikXM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=8d0wzyiikXM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/604131.604155": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A real-time garbage collector with low overhead and consistent utilization",
+  "found_year": 2003,
+  "score": 1.0
+ },
+ "https://www.lua.org/wshop18/Ierusalimschy.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.lua.org/wshop18/Ierusalimschy.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.khronos.org/developers/linkto/improving-hitching-with-vk-ext-graphics-pipeline-library": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.khronos.org/assets/uploads/developers/presentations/VK_EXT_graphics_pipeline_library_webinar_2022-05-18.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Optimizing-Game-Performance-with-the-Radeon-Developer-Tool-Suite.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/GDC-2023-Optimizing-Game-Performance-with-the-Radeon-Developer-Tool-Suite.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://sites.cs.ucsb.edu/~lingqi/publications/paper_extranet.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sites.cs.ucsb.edu/~lingqi/publications/paper_extranet.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gpuopen.com/gdc-presentations/2023/GDC-2023-Temporal-Upscaling.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/GDC-2023-Temporal-Upscaling.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war",
+  "blocked": false,
+  "page_title": "Software-based Variable Rate Shading in Call of Duty: Modern Warfare"
+ },
+ "https://jcgt.org/published/0012/02/01/paper-lowres.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jcgt.org/published/0012/02/01/paper-lowres.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

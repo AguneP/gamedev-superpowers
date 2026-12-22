@@ -350,6 +350,15 @@
    "url": "https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression",
    "why": "Work through endpoints and selectors in a BC1 block.",
    "kind": "docs"
+  },
+  {
+   "kind": "paper",
+   "title": "Adaptive Scalable Texture Compression",
+   "by": "Jørn Nystad, Anders Lassen, Andy Pomianowski, Sean Ellis, Tom Olson",
+   "year": 2012,
+   "venue": "High Performance Graphics 2012",
+   "url": "https://diglib.eg.org/handle/10.2312/EGGH.HPG12.105-114",
+   "why": "The paper behind ASTC: how sparse weights and a procedural partition function let one format step from 8 bits per pixel to under 1."
   }
  ],
  "texture-streaming": [
@@ -381,6 +390,16 @@
    "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/texture_streaming.html",
    "why": "The settings, the memory budget and the limits of the engine's own streamer.",
    "kind": "docs"
+  },
+  {
+   "kind": "talk",
+   "title": "Efficient Texture Streaming in Titanfall 2",
+   "by": "Chad Barb (Respawn Entertainment)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=4BuvKotqpWo",
+   "where": "From 6:00 for the priority metric",
+   "why": "Respawn precomputes how many screen pixels each material covers, then loads and drops mips by coverage per texel instead of by distance or visibility alone."
   }
  ],
  "signed-distance-fields": [
