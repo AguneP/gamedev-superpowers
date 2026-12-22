@@ -217,6 +217,9 @@ body.noscroll {
 .demo[data-slug="lockstep-architecture"] canvas { touch-action: pan-y; }
 .demo[data-slug="lockstep-architecture"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="lockstep-architecture"] .demo-turn { bottom: calc(34.8% + var(--space-2)); }
+.demo[data-slug="crash-reporting"] canvas { touch-action: pan-y; }
+.demo[data-slug="crash-reporting"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="crash-reporting"] .demo-turn { bottom: calc(43.6% + var(--space-1)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
