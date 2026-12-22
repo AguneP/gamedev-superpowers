@@ -13264,5 +13264,69 @@
   "final": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.youtube.com/watch?v=JBp8zvLVsgg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=JBp8zvLVsgg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-",
+  "blocked": false,
+  "page_title": "Building the Level Design of a procedurally generated Metroidvania: a hybrid approach."
+ },
+ "https://www.youtube.com/watch?v=C9RyEiEzMiU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=C9RyEiEzMiU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://caseymuratori.com/blog_0010": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://caseymuratori.com/blog_0010",
+  "blocked": false,
+  "page_title": "The Color of Noise"
+ },
+ "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/",
+  "blocked": false,
+  "page_title": "Polygonal Map Generation for Games"
+ },
+ "https://www.youtube.com/watch?v=38xLmlomvyE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=38xLmlomvyE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=RiDy6CgBKqs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=RiDy6CgBKqs",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=In1wzUDopLM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=In1wzUDopLM",
+  "blocked": false,
+  "page_title": null
  }
 }

@@ -1514,5 +1514,142 @@
   "problem": "The first-person view and about four hours of cutscenes put faces close to the camera, and hair cards were slow to make and place.",
   "takeaway": "Most hair and fur is rendered as strands, shaded per vertex with the Marschner model's three paths (R, TT and TRT). Self-shadowing matters because the R and TT paths are very bright.",
   "tradeoff": "The budget was about 2 ms for the worst close-ups, with at most 2 million segments a frame and 32,000 or 65,000 strands depending on the platform. A couple of assets, such as dogs, stayed on cards."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft",
+  "title": "Procedural World Generation of Far Cry 5",
+  "by": "Etienne Carrier",
+  "venue": "GDC 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=JBp8zvLVsgg",
+  "concepts": [
+   "procedural-scattering",
+   "splines"
+  ],
+  "problem": "The terrain kept changing over two and a half years, and a forest painted by hand stopped making sense each time it did.",
+  "takeaway": "Vegetation is generated from the terrain: each species gets a viability score from data such as altitude and water flow, and a priority radius decides who keeps a spot. Artists draw splines for rivers, roads, fences and power lines, and the tools build along them and clear trees out of the way. A nightly build regenerates the world, giving the same result for the same inputs.",
+  "tradeoff": "The art direction wanted a dense forest that AI and large animals could not move through, so the team shipped the densest one that did not hurt gameplay. Some things, such as houses and vehicles, were still placed by hand."
+ },
+ {
+  "game": "Bad North",
+  "studio": "Plausible Concept",
+  "title": "Wave Function Collapse in Bad North",
+  "by": "Oskar Stålberg",
+  "venue": "Everything Procedural Conference 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=0bcZb-SsnrA",
+  "concepts": [
+   "wave-function-collapse"
+  ],
+  "problem": "Wave Function Collapse makes neighboring modules fit, but it does not know that it is making a level, or whether troops can walk from the beach to the houses.",
+  "takeaway": "The island is collapsed from about 300 modules, starting with rules such as sky around the outside and water at the bottom. Each module carries a simple idea of how it can be walked, a heuristic keeps the walkable area growing, and islands without enough beach are discarded.",
+  "tradeoff": "On a contradiction the generator does not backtrack. It reloads the state reached by the initial rules and collapses again. Generation time grows much faster than island size, so the game stays with small islands."
+ },
+ {
+  "game": "Dead Cells",
+  "studio": "Motion Twin",
+  "title": "Building the Level Design of a procedurally generated Metroidvania: a hybrid approach.",
+  "by": "Sébastien Bénard",
+  "venue": "Game Developer",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-",
+  "concepts": [
+   "designed-randomness"
+  ],
+  "problem": "Building every level by hand was too slow for a small team, and the procedural levels that replaced it felt illogical and chaotic.",
+  "takeaway": "The world layout is fixed by hand, rooms are designed by hand for each biome, and a graph per biome sets the length, the special rooms and how maze-like it is. For each node the generator tries random rooms until one fits. The number of monsters follows the length of the combat rooms.",
+  "tradeoff": "Each biome needs its own graph and its own rooms: a room built for the prison is not reused in the sewers."
+ },
+ {
+  "game": "No Man's Sky",
+  "studio": "Hello Games",
+  "title": "Building Worlds in No Man's Sky Using Math(s)",
+  "by": "Sean Murray",
+  "venue": "GDC 2017",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=C9RyEiEzMiU",
+  "concepts": [
+   "gradient-noise-fbm"
+  ],
+  "problem": "Plain Perlin noise gave repetitive shapes with a nearly constant slope, and noise driven by real elevation data looked realistic but dull.",
+  "takeaway": "Hello Games layers several kinds of noise with domain warping and uses the analytical derivative to vary detail with slope, which imitates erosion. Keeping the first octave weak avoids the same mountains repeating.",
+  "tradeoff": "A voxel is generated without querying its neighbors, so real erosion and rivers that flow from one feature into the next are very hard. The noise has to suggest them."
+ },
+ {
+  "game": "The Witness",
+  "studio": "Thekla",
+  "title": "The Color of Noise",
+  "by": "Casey Muratori",
+  "venue": "Author's blog",
+  "year": 2014,
+  "url": "https://caseymuratori.com/blog_0010",
+  "concepts": [
+   "poisson-disk-sampling"
+  ],
+  "problem": "The grass planter threw random points and rejected the ones too close to another. It left gaps, and every rejected point had already paid for a raycast against the world.",
+  "takeaway": "Muratori sampled around points already placed instead: try candidates between one and two radii away, and retire a point after many failures. The pattern looks much the same and takes far fewer samples.",
+  "tradeoff": "Blue noise can still line up into rows that show gaps from certain camera angles. He later found a staggered concentric pattern that hid them, and wrote that he was not sure it was worth the complexity to put it in the game."
+ },
+ {
+  "game": "Realm of the Mad God",
+  "studio": "Wild Shadow Studios",
+  "title": "Polygonal Map Generation for Games",
+  "by": "Amit Patel",
+  "venue": "Author's article",
+  "year": 2010,
+  "url": "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/",
+  "concepts": [
+   "voronoi-and-worley"
+  ],
+  "problem": "Players start on the beach and gather on a mountaintop to fight bosses, so elevation stands for difficulty and has to rise steadily inland.",
+  "takeaway": "Patel built maps from about 1,000 Voronoi polygons instead of a million tiles, ran Lloyd relaxation twice to even out the random points, and set elevation from the distance to the coast. The game uses elevation and moisture to place monsters and vegetation.",
+  "tradeoff": "Voronoi is more complex than a square or hexagonal grid. The game is tile based, so each map is rasterized into tiles afterwards."
+ },
+ {
+  "game": "Galak-Z",
+  "studio": "17-Bit",
+  "title": "Galak-Z: Forever: Building Space-Dungeons Organically",
+  "by": "Zach Aikman",
+  "venue": "GDC 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=38xLmlomvyE",
+  "concepts": [
+   "dungeon-generation",
+   "room-templates"
+  ],
+  "problem": "Cellular automata made good caves but gave no control over where to put treasure, patrols and hazards. Splitting space into rooms and joining them along a spanning tree gave messy corridors.",
+  "takeaway": "Rooms sit on a grid, ordered along a Hilbert curve. Sampling a random window of a larger curve keeps the path from being recognizable, and leftover neighbor cells become dead ends for treasure and objectives. Cellular automata only shape each fixed-size room, from templates that designers paint over.",
+  "tradeoff": "A layout without enough dead ends is thrown away and generated again, which is fast. A template can turn out differently in play, so the editor has to build and preview it in several zone styles."
+ },
+ {
+  "game": "Spelunky",
+  "studio": "Mossmouth",
+  "title": "The Spelunky HD Postmortem",
+  "by": "Derek Yu and Andy Hull",
+  "venue": "GDC 2011",
+  "year": 2011,
+  "url": "https://www.youtube.com/watch?v=RiDy6CgBKqs",
+  "concepts": [
+   "room-templates"
+  ],
+  "problem": "Platform games depend on designed platforms, while a roguelike needs a level that changes on every run.",
+  "takeaway": "A level is a grid of 4 by 4 rooms. The game draws a path from the entrance at the top to the exit at the bottom, then picks a hand-made template for each room according to the area and whether it is on the path. Random chunks inside a template add variety, and monsters, treasure and traps go in last.",
+  "tradeoff": "Every area and room role needs its own set of templates. The speakers describe the method as the simplest, most brute-force way they found to make a level that works."
+ },
+ {
+  "game": "Halo Wars",
+  "studio": "Ensemble Studios",
+  "title": "The Terrain of Halo Wars",
+  "by": "Colt McAnlis",
+  "venue": "GDC 2009",
+  "year": 2009,
+  "url": "https://www.youtube.com/watch?v=In1wzUDopLM",
+  "concepts": [
+   "hydraulic-erosion"
+  ],
+  "problem": "Noise filters did not look like terrain, which gets its shape from water and weather moving soil.",
+  "takeaway": "McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with.",
+  "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by his untimed estimate, and he says the result was probably not the best-looking erosion."
  }
 ]
