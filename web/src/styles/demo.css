@@ -211,6 +211,9 @@ body.noscroll {
 .demo[data-slug="using-ggpo"] canvas { touch-action: pan-y; }
 .demo[data-slug="using-ggpo"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="using-ggpo"] .demo-turn { bottom: calc(38.8% + var(--space-2)); }
+.demo[data-slug="ecs-netcode"] canvas { touch-action: pan-y; }
+.demo[data-slug="ecs-netcode"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="ecs-netcode"] .demo-turn { bottom: calc(34.9% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
