@@ -104,6 +104,7 @@ body.noscroll {
 .demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }
 .demo[data-slug="optimizing-the-fun-out"] .demo-turn { bottom: 29.5%; }
+.demo[data-slug="metrics-driven-balance"] .demo-turn { bottom: calc(39.6% + var(--space-2)); }
 .demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
