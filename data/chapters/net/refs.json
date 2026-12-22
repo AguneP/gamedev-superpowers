@@ -730,5 +730,53 @@
    "why": "The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.",
    "url": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html"
   }
+ ],
+ "ecs-netcode": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "The source of this lesson: the ECS rules, singletons and deferment from minute 1, the clock, prediction and input loss from minute 25, hit registration from minute 35."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to prediction",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Netcode for Entities 1.5",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html",
+   "why": "A shipping ECS netcode package: the client running ahead by a few ticks, rollback and replay, and what resimulation costs."
+  },
+  {
+   "kind": "docs",
+   "title": "Prediction in Netcode for Entities",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Netcode for Entities 1.5",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html",
+   "why": "Which systems belong in the predicted group and which entities a resimulated tick touches."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Mass Entity",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "why": "Unreal's data-oriented framework: fragments hold data, processors are stateless. Read what it gives you before planning netcode on it."
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature."
+  }
  ]
 }

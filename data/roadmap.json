@@ -937,7 +937,7 @@
         },
         {
           "slug": "ecs-netcode",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "ECS netcode: Overwatch",
           "chapter": "net",

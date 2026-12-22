@@ -241,5 +241,34 @@
     "why": "The bank grows ten times faster for every object, which is the same as running the same scheduler ten times slower in virtual time: the ranking and the long-run share w_i / Σw are unchanged."
    }
   ]
+ },
+ "ecs-netcode": {
+  "question": "Your predicted game plays an ability's impact sound three times when the connection is bad. Where is the fix?",
+  "answers": [
+   "Have predicted code record the impact, and let one system after simulation play each record once",
+   "Skip resimulation for abilities, so a correction only replays the character's movement",
+   "Send a sound event from the server, and stop the client from playing anything it predicts"
+  ],
+  "why": "Replaying frames runs their code again. A queued record keyed by tick and source can be checked against what already played, while skipping replay leaves wrong state and waiting for the server adds a round trip.",
+  "practice": [
+   {
+    "question": "A correction replays ten frames and ends somewhere different from the server, with the same inputs. What do you check first?",
+    "answers": [
+     "State the step reads that is not restored, such as a field kept inside a system",
+     "The order of packets on the wire, which may have delivered inputs out of turn",
+     "The size of the correction smoothing, which may be hiding the final position"
+    ],
+    "why": "The same inputs on the same state should give the same result. A field outside the restored components still holds its value from the present."
+   },
+   {
+    "question": "The server often runs out of a player's inputs on a lossy connection. What does Overwatch do about it?",
+    "answers": [
+     "It tells the client, which simulates a little faster so more inputs arrive ahead of need",
+     "It delays the whole server tick until the missing input has been sent again",
+     "It lets the client decide the result of those frames and accepts its position"
+    ],
+    "why": "The server repeats the last input for that frame and asks the client to run slightly ahead, then slow down again when the line is healthy. Every packet also carries the inputs not yet acknowledged."
+   }
+  ]
  }
 }

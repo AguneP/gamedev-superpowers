@@ -453,6 +453,46 @@
   ]
  },
  {
+  "slug": "ecs-netcode",
+  "num": "506",
+  "name": "Netcode in an ECS: Overwatch",
+  "level": "deep",
+  "tagline": "Keep netcode in a few systems by keeping state out of them",
+  "text": "Prediction means your client runs your own movement before the server has answered, and when the answer disagrees, it goes back and runs those frames again. That only works if you can find everything a frame depends on. In a codebase where each object hides state inside itself and calls whatever it likes, you cannot: one forgotten member variable or one sound spawned twice, and the replay is wrong.\n\nBlizzard built Overwatch on an ==entity component system==: components hold state and have no behavior, systems hold behavior and have no state. Timothy Ford's GDC 2017 talk is about what that rule bought. State that only exists once, like the buttons held this frame, moved into ==singleton components==. Large side effects were ==deferred==: code that wants an impact effect only writes a record, and one system later in the frame creates them all. When netcode replays a frame, there are few places where something can leak out.\n\nThe simulation runs in fixed ==command frames== of 16 ms, and the client runs ahead of the server by half the round trip plus one buffered frame. It keeps a ring of its inputs and movement states. If the server's answer differs, it restores that state and replays the inputs up to the present. For shots, the server rewinds every entity that carries a movement state, doors and platforms included, while taking damage is a separate component handled later. Ford says that only a handful of the game's many systems deal with netcode at all.\n\nThe price is discipline. Ford's team spent about a year and a half settling its rules, changed how entity creation worked after ship, and keeps old code that does not fit behind proxy components. Nor is the game strictly deterministic: it is deterministic enough that mispredictions are rare, and the server corrects the rest.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when a server-authoritative action game predicts more than plain movement: abilities, weapons or projectiles that have to be rewound and replayed. It also pays off when two simulations must run side by side, as Overwatch's killcam does. A game that only predicts a character can use the engine's character movement, and converting a working object-oriented game to ECS just to get netcode is rarely worth it."
+   ],
+   [
+    "Implementation example",
+    "```\n// components: data only\nInput   { buttons, aim }                 // singleton\nMove    { pos, vel, stun; history[] }    // has history, so it can be rewound\nPending { impacts[], damage[] }          // side effects wait here\n\n// one fixed command frame, the same code on client and server\nfor s in predicted_systems:\n    s.run(world, frame)                  // no fields in s; all state is in world\n\n// client, when the server's state for frame f arrives\nif server.move != history[f].move:\n    move = server.move\n    for g in f+1 .. now:\n        Input = inputs[g]\n        for s in predicted_systems: s.run(world, g)\n\n// once per frame, never inside a replay\nresolve_impacts(Pending.impacts)         // one call site, can be budgeted\napply_damage(Pending.damage)             // server only\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaving state in a system or a static, so a replay starts from the present instead of the past. Spawning effects and sounds from inside predicted code, so they play once per replay. Iterating entities in an order that differs between client and server. Predicting damage or death on the client and then taking it back. Using the ECS as the structure for everything, including physics, pathfinding and audio internals, which have their own data and only need a thin component in front."
+   ]
+  ],
+  "related": [
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "who-shot-first",
+    "Who shot first: Halo: Reach networking"
+   ]
+  ]
+ },
+ {
   "slug": "server-transfer",
   "num": "109",
   "name": "Server transfer",

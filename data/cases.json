@@ -154,7 +154,8 @@
    "fixed-timestep",
    "data-oriented-design",
    "entity-component-system",
-   "untangling-the-update-loop"
+   "untangling-the-update-loop",
+   "ecs-netcode"
   ],
   "takeaway": "An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame.",
   "problem": "Fast abilities and competitive hit detection need a game state that can be rewound and simulated again. Some systems also kept state of their own behind global accessors, and when the killcam added a second game world, that code broke.",

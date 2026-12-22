@@ -632,6 +632,7 @@
      "snapshot-delta-compression",
      "deterministic-lockstep",
      "rollback-netcode",
+     "ecs-netcode",
      "server-transfer",
      "host-migration"
     ]

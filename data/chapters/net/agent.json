@@ -461,5 +461,54 @@
    "fair share scheduling",
    "starvation in state sync"
   ]
+ },
+ "ecs-netcode": {
+  "prompt": "Before adding prediction to an ECS game, list every piece of state the predicted frame reads or writes and put it in components: no fields in systems, no statics, one-off state in singleton components. Run predicted systems on a fixed tick in an explicit order with the same code on client and server. Keep per-tick ring buffers of inputs and of the predicted components; on a server state that differs, restore it and re-run only the predicted systems up to the present. Route spawns of effects, sounds and damage into pending-record components that one system drains after simulation, keyed by tick and source so a replay cannot add them twice. Send the last unacknowledged inputs in every packet. For hit tests, rewind entities that have a history component and only those the shot's path can cross, and keep damage as a separate component applied on the server.",
+  "symptoms": [
+   "effects and sounds play twice after a correction",
+   "prediction works for movement but breaks with abilities",
+   "client and server disagree and nobody can find why",
+   "every new ability needs netcode changes",
+   "the killcam or replay world reads the live game's state"
+  ],
+  "engines": {
+   "unity": "Netcode for Entities: put predicted gameplay in PredictedSimulationSystemGroup, filter queries on the Simulate tag so only entities being resimulated run, and use prediction smoothing for corrections. Lag compensation is queried through PhysicsWorldHistorySingleton. Every snapshot can trigger several resimulated ticks, so profile the client's catch-up cost.",
+   "unreal": "Mass gives fragments (data) and stateless processors, but its documentation describes no prediction or rollback: keep predicted characters on CharacterMovementComponent, or write your own tick-stamped history for a fragment set.",
+   "godot": "No built-in ECS or rollback. Keep predicted state in plain data objects stepped from _physics_process in a fixed order, and keep nodes as the view; netfox is an addon with rollback for server-authoritative games."
+  },
+  "vr": "Do not predict or correct the head: it follows the headset on the client. Predict hands and held objects only if a correction can be smoothed where the player cannot feel it snap.",
+  "avoid": "Do not rewrite a working game into ECS to get prediction; put the same discipline (explicit state, one step function, deferred side effects) into the code you have. Do not predict outcomes a player cannot accept having taken back, such as a death.",
+  "verify": "Force a correction every tick in a test build and compare with a run without it: state hashes must match and each effect must be spawned once. Run with 150 ms of added latency and 5% loss and log mispredictions per minute with the component that differed. Grep predicted systems for fields, statics and direct spawn calls; there should be none.",
+  "terms": [
+   "ECS netcode",
+   "entity component system",
+   "command frame",
+   "singleton component",
+   "deferred side effects",
+   "rollback and replay",
+   "client prediction",
+   "misprediction",
+   "time dilation",
+   "input redundancy"
+  ],
+  "levers": [
+   "Fixed tick length: responsiveness against CPU and bandwidth",
+   "How far the client runs ahead: missing inputs on the server against felt delay",
+   "Input redundancy in each packet: hides loss without resends",
+   "Which components are predicted: resimulation cost and how much can be taken back",
+   "Where side effects are created: whether a replay duplicates them",
+   "Quantization: whether client and server compare equal",
+   "Rewind clamp: shooter's accuracy against victims hit behind cover"
+  ],
+  "bar": {
+   "shipped": "Inputs since the last acknowledged state travel in every packet; when the server runs short of inputs it says so and the client simulates slightly faster until the buffer refills; side effects are queued and created in one place; only entities the shot can cross are rewound; above about 220 ms round trip hit impacts wait for the server.",
+   "tells": [
+    "Lost packets become lost button presses",
+    "The same impact effect or sound plays again after a correction",
+    "The server rewinds the whole world for every shot",
+    "A high-ping shooter hits players long after they reached cover"
+   ],
+   "source": "Overwatch Gameplay Architecture and Netcode"
+  }
  }
 }
