@@ -1,0 +1,330 @@
+"""The sets of the engine history demos, as small mesh files.
+
+blender -b --factory-startup -t 4 -P media/demo-art/engines.py -- SET web/public/handbook/assets/levels [--samples 64]
+
+SET is depot (what a game engine does). Shapes, colors, baked light and the file layout are those of levels.py.
+Blender faces +y with z up, the file faces -z with y up.
+"""
+import math
+import random
+import sys
+from pathlib import Path
+
+from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).parent))
+import levels  # noqa: E402
+from dive import C, Part, at, bezier, dome, turn  # noqa: E402
+from levels import CLOTH, GLOW, LEAF, MATTE, METAL, STONE, Bush, scaled, worn  # noqa: E402
+
+WOOD, RUBBER = 7, 8
+C.update(yellow="#f2a51e", yellow2="#c97a12", charcoal="#2b2d33", tire="#1d1e22", steel="#9aa6b0", steel2="#5c6872", red="#d8432f", cream="#f1e6cd", skin="#e8a77c", overall="#2f6fae", helmet="#f4f0e4",
+         plank="#c48a4e", plank2="#a06c38", nail="#4a4038", chest="#7d4424", chest2="#5b2f1a", gold="#f0b63c", green="#3fae62", green2="#2a8a4d", belly="#f3dfa2", horn="#f6ecd2", wing="#e2604a", claw="#f6ecd2", maw="#7a1f2e",
+         wall="#7f9aa6", wall2="#5e7986", pane="#ffe2a8", shelf="#c9502f", box1="#c99f68", box2="#8fb3b0", box3="#d8c9a4", lampshade="#2f4e57", bulb="#fff0c8", castle="#a99f92", castle2="#8b8279", roof="#4d5f86", flag="#c8372a", flag2="#e9b44c",
+         enamel="#1f4a50", enamel2="#17383d", brass="#d9a441", bakelite="#241d1b", cart="#3a3d46", cart2="#2a2c33", copper="#cf7a44", door="#6d7f86")
+
+
+def maker(parts):
+    def new(name, distance=0.6, floor=False, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+    return new
+
+
+# ---------------------------------------------------------------- what the forklift and the dragon are made of
+def forklift(new):
+    b = new("truck", 0.7, True)
+    b.box((1.10, 1.45, 0.42), "yellow", METAL, at(0, 0.02, 0.46), 0.10, 3)
+    b.box((1.14, 0.55, 0.86), "yellow", METAL, at(0, -0.74, 0.68), 0.20, 4)          # the weight at the back
+    b.box((1.16, 0.10, 0.12), "charcoal", MATTE, at(0, -1.00, 0.40), 0.03)
+    for k in range(4):
+        b.box((0.62, 0.03, 0.035), "charcoal", MATTE, at(0, -1.012, 0.62 + k * 0.085), 0.01, 1)
+    b.box((1.12, 0.50, 0.10), "charcoal", MATTE, at(0, 0.36, 0.70), 0.03)             # floor of the cab
+    b.box((0.62, 0.24, 0.44), "yellow2", METAL, at(0, 0.62, 0.88), 0.06, 3)           # dashboard
+    b.tube([(0, 0.52, 1.06), (0, 0.38, 1.18)], 0.030, "charcoal", steps=8)
+    b.tube([(0.17 * math.cos(a), 0.36 + 0.09 * math.sin(a), 1.20 + 0.14 * math.sin(a)) for a in (k * math.pi / 8 for k in range(17))], 0.024, "charcoal", steps=6, caps=False)
+    b.box((0.58, 0.46, 0.14), "charcoal", CLOTH, at(0, -0.28, 0.98), 0.05, 3)
+    b.box((0.56, 0.13, 0.46), "charcoal", CLOTH, at(0, -0.52, 1.20) @ turn("X", 8), 0.05, 3)
+    for x in (-0.50, 0.50):                                                           # the roof guard
+        b.tube(bezier((x, 0.72, 0.72), (x, 0.66, 1.30), (x, 0.52, 1.80), (x, 0.42, 1.98), 10), 0.036, "charcoal", METAL, 8)
+        b.tube(bezier((x, -0.70, 1.02), (x, -0.70, 1.40), (x, -0.66, 1.85), (x, -0.56, 1.98), 10), 0.036, "charcoal", METAL, 8)
+        b.tube([(x, 0.44, 1.98), (x, -0.58, 1.98)], 0.036, "charcoal", METAL, 8)
+        b.ball(0.085, "bulb", GLOW, at(x * 0.86, 0.79, 1.02), 10, 6, (1, 0.6, 1))
+        b.lathe([(0.08, -0.05), (0.105, 0.0), (0.105, 0.05), (0.085, 0.06)], "charcoal", METAL, at(x * 0.86, 0.75, 1.02) @ turn("X", -90), 12)
+        b.box((0.09, 0.07, 1.86), "steel2", METAL, at(x * 0.62, 0.93, 1.06), 0.02)     # the mast
+        b.tube([(x * 0.40, 0.90, 0.25), (x * 0.40, 0.90, 1.55)], 0.032, "steel", METAL, 8)
+    for k in range(6):
+        b.tube([(-0.50, 0.38 - k * 0.18, 1.985), (0.50, 0.38 - k * 0.18, 1.985)], 0.022, "charcoal", METAL, 6)
+    for z in (0.30, 1.05, 1.96):
+        b.box((0.72, 0.06, 0.09), "steel2", METAL, at(0, 0.93, z), 0.02)
+    b.lathe([(0.001, 0.19), (0.05, 0.18), (0.075, 0.12), (0.080, 0.0)], "red", GLOW, at(0, -0.62, 2.0), 12)
+    # the driver
+    b.box((0.40, 0.27, 0.46), "overall", CLOTH, at(0, -0.34, 1.30), 0.11, 4)
+    for x in (-1, 1):
+        b.box((0.055, 0.29, 0.36), "red", CLOTH, at(x * 0.11, -0.33, 1.37), 0.02)
+        b.tube(bezier((x * 0.20, -0.32, 1.45), (x * 0.33, -0.20, 1.30), (x * 0.26, 0.10, 1.20), (x * 0.14, 0.33, 1.24), 8), lambda u: 0.066 - 0.014 * u, "overall", CLOTH, 9)
+        b.ball(0.066, "cream", CLOTH, at(x * 0.14, 0.34, 1.25), 9, 6)
+        b.tube(bezier((x * 0.12, -0.22, 1.08), (x * 0.14, 0.02, 1.12), (x * 0.15, 0.14, 1.05), (x * 0.15, 0.20, 0.80), 8), lambda u: 0.086 - 0.016 * u, "overall", CLOTH, 9)
+        b.box((0.13, 0.24, 0.10), "charcoal", MATTE, at(x * 0.15, 0.27, 0.79), 0.04, 3)
+    head = new("driver", 0.3, joint=(0, -0.33, 1.52))
+    head.ball(0.165, "skin", MATTE, at(0, -0.32, 1.66), 18, 12, (0.94, 0.98, 1.05))
+    head.ball(0.036, "skin", MATTE, at(0, -0.155, 1.645), 8, 6)
+    head.lathe([(0.225, 1.70), (0.232, 1.715), (0.186, 1.74), (0.180, 1.80)] + dome(0.180, 1.80, 0.105, 6)[1:], "helmet", METAL, at(0, -0.32, 0) @ scaled(1, 1.08, 1), 24)
+    head.box((0.050, 0.34, 0.03), "red", METAL, at(0, -0.34, 1.895), 0.012)
+    for x in (-1, 1):
+        head.ball(0.021, "tire", MATTE, at(x * 0.062, -0.168, 1.685), 8, 6)
+        head.tube([(x * 0.02, -0.150, 1.615), (x * 0.055, -0.150, 1.606), (x * 0.085, -0.168, 1.618)], 0.018, "chest2", MATTE, 6)   # a mustache
+    forks = new("forks", 0.5, joint=(0, 0.98, 0))
+    forks.box((0.92, 0.055, 0.10), "charcoal", METAL, at(0, 1.00, 0.20), 0.02)
+    forks.box((0.92, 0.055, 0.10), "charcoal", METAL, at(0, 1.00, 0.52), 0.02)
+    for k in range(5):
+        forks.box((0.045, 0.045, 0.62), "charcoal", METAL, at(-0.40 + k * 0.20, 1.00, 0.70), 0.012, 1)
+    forks.box((0.90, 0.045, 0.06), "charcoal", METAL, at(0, 1.00, 1.02), 0.015)
+    for x in (-0.27, 0.27):
+        forks.box((0.13, 0.05, 0.50), "steel", METAL, at(x, 1.05, 0.30), 0.015)
+        forks.box((0.13, 0.92, 0.045), "steel", METAL, at(x, 1.50, 0.065), 0.015)
+    wheel = new("wheel", 0.3)
+    side = turn("Y", 90)
+    wheel.lathe([(0.13, -0.12), (0.24, -0.12), (0.275, -0.09), (0.275, 0.09), (0.24, 0.12), (0.13, 0.12)], "tire", MATTE, side, 28)
+    wheel.lathe([(0.001, 0.105), (0.05, 0.105), (0.07, 0.085), (0.135, 0.095), (0.15, 0.12)], "cream", METAL, side, 20)
+    wheel.lathe([(0.15, -0.12), (0.135, -0.095), (0.07, -0.085), (0.05, -0.105), (0.001, -0.105)], "cream", METAL, side, 20)
+    for k in range(14):
+        a = 2 * math.pi * k / 14
+        wheel.box((0.21, 0.052, 0.03), "charcoal", MATTE, turn("X", math.degrees(a)) @ at(0, 0, 0.276), 0.01, 1)
+
+
+def dragon(new):
+    b = new("dragon", 0.7, True)
+    b.ball(1, "green", MATTE, at(0, -0.10, 0.80), 30, 18, (0.56, 0.78, 0.50))
+    b.ball(1, "green", MATTE, at(0, 0.38, 0.98), 26, 16, (0.44, 0.44, 0.46))
+    b.ball(1, "belly", MATTE, at(0, 0.10, 0.665), 28, 16, (0.46, 0.80, 0.39))
+    for k in range(5):                                                                 # folds across the belly
+        b.tube([(0.40 * math.sin(a) * (1 - 0.05 * k), 0.72 - k * 0.09 + 0.05 * math.cos(a), 0.92 - k * 0.105 - 0.05 * math.cos(a)) for a in (j * math.pi / 10 - math.pi / 2 for j in range(11))], 0.018, "belly", MATTE, 5)
+    for k in range(7):                                                                 # plates along the back
+        u = k / 6
+        y, z = 0.55 - 1.25 * u, 1.38 - 0.08 * abs(u - 0.4) - 0.34 * max(0, u - 0.6)
+        b.lathe([(0.115, -0.06), (0.10, 0.02), (0.05, 0.12), (0.001, 0.19)], "wing", MATTE, at(0, y, z) @ turn("X", 14) @ scaled(0.42, 1.2, 1.0 - 0.25 * abs(u - 0.35)), 10)
+    rng = random.Random(3)
+    for k in range(26):                                                                # spots
+        a, u = rng.uniform(-1.1, 1.1), rng.uniform(-0.75, 0.55)
+        n = Vector((math.sin(a), 0, math.cos(a)))
+        r = math.sqrt(max(0.05, 1 - (u / 0.9) ** 2))
+        b.ball(rng.uniform(0.03, 0.06), "green2", MATTE, at(n.x * 0.55 * r, -0.10 + u * 0.86, 0.80 + n.z * 0.49 * r), 7, 5, (1, 1, 0.5))
+    tail = new("tail", 0.5, joint=(0, -0.72, 0.72))
+    line = bezier((0, -0.60, 0.80), (0, -1.15, 0.62), (0, -1.55, 0.20), (0, -2.10, 0.46), 18)
+    tail.tube(line, lambda u: 0.36 * (1 - u) ** 0.85 + 0.035, "green", steps=16, extra=lambda u: 0.55 * u * u)
+    for k in range(6):
+        p = line[2 + k * 2]
+        u = (2 + k * 2) / 18
+        start = len(tail.v)
+        tail.lathe([(0.085 * (1 - u * 0.5), -0.03), (0.05, 0.07), (0.001, 0.15 * (1 - 0.4 * u))], "wing", MATTE, at(0, p.y, p.z + 0.33 * (1 - u) ** 0.85 + 0.02) @ scaled(0.45, 1.2, 1), 8)
+        for j in range(start, len(tail.v)):
+            tail.extra[j] = 0.55 * u * u
+    start = len(tail.v)
+    tail.lathe([(0.001, -0.10), (0.17, 0.0), (0.12, 0.10), (0.001, 0.36)], "wing", MATTE, at(0, -2.08, 0.45) @ turn("X", 62) @ scaled(1.1, 0.35, 1), 12)
+    for j in range(start, len(tail.v)):
+        tail.extra[j] = 0.55
+    head = new("dhead", 0.5, joint=(0, 0.52, 1.10))
+    head.tube(bezier((0, 0.42, 1.00), (0, 0.62, 1.20), (0, 0.58, 1.42), (0, 0.70, 1.66), 10), lambda u: 0.29 - 0.07 * math.sin(math.pi * min(1, u * 1.1)), "green", steps=18)
+    head.ball(1, "green", MATTE, at(0, 0.76, 1.74), 24, 16, (0.33, 0.36, 0.30))
+    head.ball(1, "green", MATTE, at(0, 1.05, 1.66), 22, 14, (0.25, 0.30, 0.165))
+    for x in (-1, 1):
+        head.ball(0.085, "green", MATTE, at(x * 0.12, 1.26, 1.76), 12, 8)
+        head.ball(0.030, "maw", MATTE, at(x * 0.125, 1.325, 1.785), 8, 5)
+        head.ball(0.135, "horn", METAL, at(x * 0.185, 0.93, 1.93), 16, 10, (0.85, 0.9, 1.05))
+        head.ball(0.070, "tire", METAL, at(x * 0.205, 1.030, 1.945), 12, 8, (0.75, 0.55, 1.1))
+        head.ball(0.020, "bulb", GLOW, at(x * 0.190, 1.070, 1.985), 6, 4)
+        head.tube(bezier((x * 0.16, 0.62, 1.96), (x * 0.24, 0.50, 2.12), (x * 0.30, 0.36, 2.20), (x * 0.27, 0.24, 2.36), 8), lambda u: 0.062 * (1 - u) + 0.010, "horn", MATTE, 9)
+        head.tube(bezier((x * 0.28, 0.66, 1.72), (x * 0.42, 0.58, 1.76), (x * 0.52, 0.50, 1.80), (x * 0.56, 0.38, 1.90), 6), lambda u: 0.055 * math.sin(math.pi * (0.25 + 0.75 * u)) + 0.008, "wing", MATTE, 7)
+        for k in range(3):
+            head.lathe([(0.001, -0.075), (0.026, 0.01)], "horn", MATTE, at(x * (0.10 + k * 0.05), 1.29 - k * 0.10, 1.555 + k * 0.01), 6)
+    head.lathe([(0.075, -0.02), (0.05, 0.07), (0.001, 0.16)], "wing", MATTE, at(0, 0.66, 2.02) @ scaled(0.45, 1.3, 1), 8)
+    jaw = new("jaw", 0.3, joint=(0, 0.82, 1.56))
+    jaw.ball(1, "green", MATTE, at(0, 1.03, 1.515), 20, 10, (0.215, 0.265, 0.075))
+    jaw.ball(1, "maw", MATTE, at(0, 1.03, 1.560), 18, 8, (0.180, 0.225, 0.045))
+    jaw.ball(1, "flag", MATTE, at(0, 1.09, 1.590), 12, 8, (0.085, 0.180, 0.030))
+    wing = new("dwing", 0.4, joint=(0.30, 0.18, 1.22))
+    bones = [Vector((0.30, 0.18, 1.22)), Vector((0.78, 0.22, 1.86)), Vector((1.95, 0.05, 1.98)), Vector((1.78, -0.55, 1.50)), Vector((1.28, -0.85, 1.22)), Vector((0.72, -0.72, 1.06))]
+    wing.tube([bones[0], (bones[0] + bones[1]) / 2 + Vector((0.05, 0.03, -0.02)), bones[1]], lambda u: 0.085 - 0.03 * u, "green", steps=10)
+    for tip in bones[2:]:
+        wing.tube([bones[1], (bones[1] + tip) / 2 + Vector((0, 0, 0.10)), tip], lambda u: 0.045 - 0.030 * u, "green", steps=8)
+    wing.ball(0.065, "green", MATTE, at(*bones[1]), 10, 7)
+    ring = bones[2:] + [Vector((0.30, -0.42, 1.10))]
+    for a, c in zip(ring, ring[1:]):
+        n, m = 6, 5
+        rows = []
+        for i in range(n + 1):
+            s = i / n
+            rim = a.lerp(c, s) + (bones[1] - a.lerp(c, s)) * 0.20 * math.sin(math.pi * s)
+            rows += [bones[1].lerp(rim, j / m) + Vector((0, 0, 0.10 * math.sin(math.pi * j / m) * (1 - 0.5 * math.sin(math.pi * s)))) for j in range(m + 1)]
+        wing.add(rows, [(i * (m + 1) + j, i * (m + 1) + j + 1, (i + 1) * (m + 1) + j + 1, (i + 1) * (m + 1) + j) for i in range(n) for j in range(m)], "wing", CLOTH)
+    leg = new("dleg", 0.3, joint=(0, 0, 0.62))
+    leg.ball(1, "green", MATTE, at(0, 0, 0.56), 16, 10, (0.20, 0.25, 0.27))
+    leg.tube([(0, 0, 0.55), (0, -0.03, 0.30), (0, 0.02, 0.10)], lambda u: 0.175 - 0.035 * u, "green", steps=14)
+    leg.ball(1, "green", MATTE, at(0, 0.06, 0.085), 16, 8, (0.185, 0.235, 0.095))
+    for x in (-0.105, 0, 0.105):
+        leg.lathe([(0.042, 0), (0.034, 0.06), (0.001, 0.13)], "claw", MATTE, at(x, 0.22, 0.055) @ turn("X", -78), 8)
+
+
+def boxes(new):
+    crate = new("crate", 0.25)
+    h = 0.45
+    for axis, a in (("Z", 0), ("Z", 90), ("Z", 180), ("Z", 270), ("X", 90), ("X", -90)):
+        m = turn(axis, a)
+        for k in range(4):
+            crate.box((0.74, 0.03, 0.172), "plank" if k % 2 else "plank2", WOOD, m @ at(0, h - 0.045, -0.27 + k * 0.18), 0.008, 1)
+        for s in (-1, 1):
+            crate.box((0.9, 0.045, 0.115), "plank", WOOD, m @ at(0, h - 0.0225, s * (h - 0.058)), 0.012, 1)
+            crate.box((0.115, 0.045, 0.69), "plank", WOOD, m @ at(s * (h - 0.058), h - 0.0225, 0), 0.012, 1)
+            for t in (-1, 1):
+                crate.ball(0.014, "nail", METAL, m @ at(s * (h - 0.058), h, t * (h - 0.058)), 5, 3)
+        crate.box((0.10, 0.028, 0.90), "plank2", WOOD, m @ at(0, h - 0.026, 0) @ turn("Y", 45), 0.008, 1)
+    crate.box((0.80, 0.80, 0.80), "nail", MATTE, bevel=0)
+    chest = new("chest", 0.25)
+    chest.box((0.88, 0.80, 0.52), "chest", WOOD, at(0, 0, -0.18), 0.03, 2)
+    rows = [(0.40 * math.cos(a), 0.36 * math.sin(a) + 0.08) for a in (math.pi * k / 10 for k in range(11))]
+    verts = [(x, y, z) for x in (-0.44, 0.44) for y, z in rows]
+    chest.add(verts, [(k, k + 1, 11 + k + 1, 11 + k) for k in range(10)] + [tuple(range(10, -1, -1)), tuple(range(11, 22))], "chest", WOOD)
+    for x in (-0.36, 0, 0.36):
+        chest.tube([(x, 0.415 * math.cos(a), 0.375 * math.sin(a) + 0.08) for a in (math.pi * k / 12 for k in range(13))], 0.045, "gold", METAL, 6)
+        for y in (-0.405, 0.405):
+            chest.box((0.085, 0.03, 0.52), "gold", METAL, at(x, y, -0.18), 0.01, 1)
+    for z in (0.07, -0.41):
+        chest.box((0.92, 0.84, 0.06), "gold", METAL, at(0, 0, z), 0.018, 2)
+    for s in (-1, 1):
+        chest.box((0.17, 0.05, 0.20), "gold", METAL, at(0, s * 0.43, 0.02), 0.03, 2)
+        chest.box((0.035, 0.02, 0.075), "tire", MATTE, at(0, s * 0.457, 0.0), 0.008, 1)
+
+
+# ---------------------------------------------------------------- two places to put them
+def depot_set(new):
+    d = new("hall", 1.6, True)
+    w = 11.0
+    for k in range(44):
+        d.box((0.30, 0.12 if k % 2 else 0.06, 5.6), "wall" if k % 2 else "wall2", METAL, at(-w + 0.25 + k * 0.5, 5.2, 2.8), 0.02, 1)
+    d.box((22, 0.16, 5.6), "wall2", MATTE, at(0, 5.32, 2.8), 0)
+    d.box((22, 0.34, 0.34), "charcoal", METAL, at(0, 5.06, 0.17), 0.04)
+    for k in range(5):                                                                 # windows high up
+        x = -8 + k * 4
+        d.box((2.5, 0.30, 1.35), "charcoal", METAL, at(x, 5.12, 4.35), 0.05)
+        for i in range(4):
+            for j in range(2):
+                d.box((0.52, 0.06, 0.55), "pane", GLOW, at(x - 0.87 + i * 0.58, 4.95, 4.05 + j * 0.60), 0.02, 1)
+    d.box((4.0, 0.22, 3.1), "charcoal", METAL, at(0, 5.05, 1.55), 0.05)                # a roller door
+    for k in range(11):
+        d.box((3.6, 0.10, 0.23), "door", METAL, at(0, 4.92, 0.18 + k * 0.262), 0.05, 2)
+    for s in (-1, 1):
+        d.box((0.24, 0.30, 3.2), "yellow", METAL, at(s * 2.02, 4.94, 1.6), 0.04)
+    rng = random.Random(8)
+    for side in (-1, 1):                                                               # shelves
+        cx = side * 5.7
+        for x in (-2.35, 0, 2.35):
+            for y in (3.55, 4.55):
+                d.box((0.12, 0.10, 3.5), "shelf", METAL, at(cx + x, y, 1.75), 0.02, 1)
+        for z in (0.35, 1.45, 2.55):
+            for y in (3.55, 4.55):
+                d.box((4.8, 0.09, 0.14), "shelf", METAL, at(cx, y, z), 0.02, 1)
+            d.box((4.7, 1.0, 0.05), "plank2", WOOD, at(cx, 4.05, z + 0.09), 0.01, 1)
+            x = -2.1
+            while x < 1.9:
+                size = (rng.uniform(0.45, 0.95), rng.uniform(0.6, 0.85), rng.uniform(0.35, 0.80))
+                if rng.random() < 0.86:
+                    d.box(size, rng.choice(["box1", "box1", "box2", "box3", "red", "yellow"]), MATTE, at(cx + x + size[0] / 2, 4.02, z + 0.115 + size[2] / 2) @ turn("Z", rng.uniform(-6, 6)), 0.03, 2)
+                x += size[0] + rng.uniform(0.04, 0.22)
+    d.tube(bezier((-9.6, 4.9, 0.2), (-9.6, 4.9, 3), (-9.6, 4.9, 3.4), (-9.2, 4.9, 3.42), 8), 0.10, "copper", METAL, 10)
+    d.tube([(-9.2, 4.9, 3.42), (9.2, 4.9, 3.42)], 0.10, "copper", METAL, 10)
+    lamp = new("lamp", 0.4)
+    lamp.tube([(0, 0, 0.35), (0, 0, 3.0)], 0.02, "charcoal", MATTE, 6)
+    lamp.lathe([(0.50, -0.02), (0.52, 0.0), (0.42, 0.10), (0.16, 0.22), (0.09, 0.36), (0.001, 0.38)], "lampshade", METAL, steps=24)
+    lamp.lathe([(0.001, 0.17), (0.20, 0.14), (0.44, 0.02)], "cream", MATTE, scaled(1, -1, 1), 24)
+    lamp.ball(0.12, "bulb", GLOW, at(0, 0, 0.05), 12, 8)
+
+
+def yard_set(new):
+    y = new("yard", 1.6, True)
+    n = 0
+    for row in range(8):
+        x = -11 + (0.7 if row % 2 else 0)
+        while x < 11:
+            w = 1.38
+            if not (abs(x + w / 2) < 1.75 and row < 6):
+                worn((w, 0.9, 0.58), "castle" if (n * 7) % 5 else "castle2", 100 + n, chip=0.02, cuts=2, faces=52, matrix=at(x + w / 2, 5.4, 0.3 + row * 0.6), part=y)
+            x += 1.4
+            n += 1
+    for k in range(12):                                                                # battlements
+        if k % 2 == 0:
+            worn((1.15, 0.9, 0.75), "castle", 300 + k, chip=0.02, cuts=2, faces=60, matrix=at(-10.2 + k * 1.86, 5.4, 5.15), part=y)
+    for s in (-1, 1):                                                                  # two round towers
+        for row in range(11):
+            for k in range(9):
+                a = math.pi * (k + 0.5 * (row % 2)) / 9 + math.pi
+                worn((0.80, 0.5, 0.56), "castle" if (k + row * 3) % 4 else "castle2", 400 + row * 20 + k, chip=0.018, cuts=1, faces=36, matrix=at(s * 7.7 + 1.75 * math.cos(a), 5.4 + 1.75 * math.sin(a), 0.3 + row * 0.58) @ turn("Z", math.degrees(a) + 90), part=y)
+        y.lathe([(2.35, 6.35), (2.40, 6.45), (0.02, 9.4)], "roof", STONE, at(s * 7.7, 5.4, 0), 20)
+        y.box((0.62, 0.10, 1.15), "pane", GLOW, at(s * 7.7, 3.62, 4.3), 0.05, 2)
+    for k in range(9):                                                                 # the arch and the gate
+        a = math.pi * k / 8
+        worn((0.62, 1.1, 0.72), "castle2", 700 + k, chip=0.02, cuts=2, faces=60, matrix=at(1.75 * math.cos(a), 5.25, 2.1 + 1.55 * math.sin(a)) @ turn("Y", 90 - math.degrees(a)), part=y)
+    y.box((3.5, 0.2, 3.8), "tire", MATTE, at(0, 5.8, 1.9), 0)
+    for k in range(6):
+        y.box((0.11, 0.11, 3.6), "nail", METAL, at(-1.35 + k * 0.54, 5.5, 1.8), 0.02, 1)
+    for k in range(5):
+        y.box((3.2, 0.09, 0.10), "nail", METAL, at(0, 5.45, 0.5 + k * 0.7), 0.02, 1)
+    ivy = Bush(y, 5)
+    for x, z, s in ((-4.6, 4.3, 0.9), (-5.1, 3.4, 0.7), (-4.2, 2.8, 0.5), (4.9, 4.6, 0.8), (4.4, 3.9, 0.6), (5.4, 3.7, 0.5), (-2.5, 0.2, 0.5), (9.6, 0.25, 0.7), (-9.6, 0.25, 0.7)):
+        ivy.puff((x, 4.86, z), (s, 0.22, s * 0.75), int(70 * s), 0.17, ["#4f8f45", "#6aa84f", "#3b7440"])
+    banner = new("banner", 0.4, joint=(0, 0, 0))
+    banner.tube([(-0.62, 0, 0), (0.62, 0, 0)], 0.045, "gold", METAL, 8)
+    m = 8
+    for color, wide, off in (("flag", 0.54, 0.0), ("flag2", 0.30, -0.035)):
+        rows = [(x * wide * (1 if color == "flag" else 1), off, -0.03 - 2.0 * (j / m) * (wide / 0.54) ** 0.3 - (0.24 * (1 - abs(x)) if j == m else 0)) for j in range(m + 1) for x in (-1, 0, 1)]
+        banner.add(rows, [(j * 3 + k, j * 3 + k + 1, (j + 1) * 3 + k + 1, (j + 1) * 3 + k) for j in range(m) for k in range(2)], color, CLOTH, extra=[0.10 * j / m for j in range(m + 1) for _ in range(3)])
+    torch = new("torch", 0.4)
+    torch.tube([(0, 0.35, -0.35), (0, 0.05, -0.05), (0, 0, 0.30)], 0.05, "nail", METAL, 8)
+    torch.lathe([(0.06, 0.18), (0.14, 0.26), (0.17, 0.42), (0.13, 0.42), (0.08, 0.30)], "nail", METAL, steps=12)
+
+
+# ---------------------------------------------------------------- the machine under the picture
+def machine(new):
+    r = new("rack", 0.6)
+    r.box((14.6, 1.9, 1.55), "enamel", METAL, at(0, 0, -0.80), 0.16, 4)
+    r.box((14.7, 2.0, 0.10), "brass", METAL, at(0, 0, -0.10), 0.04, 2)
+    r.box((14.7, 2.0, 0.08), "brass", METAL, at(0, 0, -1.40), 0.03, 2)
+    for k in range(7):
+        x = -6 + 2 * k
+        r.box((1.72, 0.06, 0.62), "enamel2", MATTE, at(x, -0.945, -0.74), 0.03, 2)
+        if k not in (1, 2):
+            r.lathe([(0.80, -0.06), (0.80, 0.05), (0.74, 0.10), (0.66, 0.10), (0.62, 0.02), (0.001, 0.02)], "brass", METAL, at(x, 0, 0), 28)
+        else:
+            r.box((1.66, 0.86, 0.16), "bakelite", MATTE, at(x, 0, 0.0), 0.05, 3)
+            r.box((1.40, 0.52, 0.02), "tire", MATTE, at(x, 0, 0.085), 0)
+    t = new("tube", 0.4)
+    t.lathe([(0.001, -0.02), (0.56, -0.02), (0.60, 0.02), (0.60, 0.24), (0.54, 0.30), (0.50, 0.34), (0.001, 0.36)], "bakelite", METAL, steps=26)
+    for z in (0.08, 0.17):
+        t.lathe([(0.60, z - 0.03), (0.625, z - 0.015), (0.625, z + 0.015), (0.60, z + 0.03)], "copper", METAL, steps=26)
+    for s in (-1, 1):
+        t.tube([(s * 0.34, 0.12, 0.34), (s * 0.36, 0.12, 0.90), (s * 0.30, 0.12, 1.38)], 0.018, "copper", METAL, 6)
+    t.lathe([(0.10, 1.66), (0.12, 1.70), (0.10, 1.80), (0.03, 1.86), (0.001, 1.87)], "brass", METAL, steps=14)
+    c = new("cart", 0.3)
+    c.box((1.36, 0.40, 1.60), "cart", MATTE, at(0, 0, 0.86), 0.07, 3)
+    c.box((1.10, 0.30, 0.20), "cart2", MATTE, at(0, 0, 0.02), 0.03, 2)
+    for k in range(5):
+        c.box((1.38, 0.44, 0.026), "cart2", MATTE, at(0, 0, 1.40 + k * 0.052), 0.008, 1)
+    c.box((1.14, 0.03, 0.98), "cart2", MATTE, at(0, -0.195, 0.80), 0.02, 2)
+    for k in range(7):
+        c.box((0.09, 0.32, 0.12), "gold", METAL, at(-0.42 + k * 0.14, 0, -0.03), 0.01, 1)
+
+
+def depot():
+    parts = []
+    new = maker(parts)
+    for build in (forklift, dragon, boxes, depot_set, yard_set, machine):
+        build(new)
+    return parts
+
+
+levels.SETS.clear()
+levels.SETS.update(depot=depot)
+
+if __name__ == "__main__":
+    levels.main()
