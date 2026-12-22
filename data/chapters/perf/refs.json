@@ -1519,5 +1519,61 @@
    "where": "How the render graph optimizes rendering",
    "why": "How Unity merges passes to keep images in tile memory."
   }
+ ],
+ "visibility-buffer-materials": [
+  {
+   "kind": "article",
+   "title": "Visibility Buffer Rendering with Material Graphs",
+   "by": "John Hable",
+   "year": 2021,
+   "venue": "Filmic Worlds",
+   "url": "http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/",
+   "why": "Classification, analytic derivatives through material graphs, quad utilization and timings at three triangle densities.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+   "by": "Christopher Burns, Warren Hunt",
+   "year": 2013,
+   "venue": "Journal of Computer Graphics Techniques",
+   "url": "https://jcgt.org/published/0002/02/04/",
+   "why": "The original: triangle IDs instead of a G-buffer, with a worklist of screen tiles for each material."
+  },
+  {
+   "kind": "talk",
+   "title": "A Deep Dive into Nanite Virtualized Geometry",
+   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal",
+   "year": 2021,
+   "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "why": "Material depth and tile culling in a shipping engine."
+  },
+  {
+   "kind": "article",
+   "title": "Take a deep dive into Nanite GPU-driven materials",
+   "by": "Epic Games",
+   "year": 2024,
+   "venue": "Unreal Engine blog",
+   "url": "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials",
+   "why": "Points to the GDC 2024 slides on how the material pipeline changed."
+  },
+  {
+   "kind": "article",
+   "title": "Triangle Visibility Buffer",
+   "by": "Wolfgang Engel",
+   "year": 2018,
+   "venue": "Diary of a Graphics Programmer",
+   "url": "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html",
+   "why": "A second design, with bindless textures and indirect draws, compared with a G-buffer."
+  },
+  {
+   "kind": "docs",
+   "title": "SampleGrad (DirectX HLSL Texture Object)",
+   "by": "Microsoft",
+   "year": 2020,
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad",
+   "why": "The sampling call that takes the derivatives you computed."
+  }
  ]
 }

@@ -724,5 +724,48 @@
    "cost": "Meta's example profile of a 1216 x 1344 eye buffer shows about 1.5 ms in unneeded color and depth loads and 0.9 ms in the depth and stencil store, of 10.6 ms.",
    "source": "Advanced GPU Pipelines and Loads, Stores, and Passes"
   }
+ },
+ "visibility-buffer-materials": {
+  "prompt": "First measure: capture the GPU frame on the target hardware and record the material or base pass time and quad overdraw. Only if small triangles dominate, build the resolve: a 32-bit visibility target holding instance and triangle IDs; a compute pass that counts pixels per material, prefix sums, and writes a pixel list; one indirect compute dispatch per material shader that fetches indices and vertices from buffers, computes perspective-correct barycentrics with screen derivatives, interpolates attributes, and writes the existing G-buffer so lighting is unchanged. In the material graph compiler, emit derivatives for each node on a path to a texture coordinate and sample with explicit gradients. Keep alpha-tested and vertex-animated geometry correct in the visibility pass, or leave them on the old path.",
+  "symptoms": [
+   "material pass cost rises steeply as meshes get denser at the same resolution",
+   "textures are blurry or sparkle along triangle edges after moving shading to compute",
+   "one material with a UV distortion samples the wrong mip",
+   "visibility path is slower than deferred on simple scenes",
+   "deformed or skinned meshes shade with wrong attributes"
+  ],
+  "engines": {
+   "unity": "URP and HDRP do not document a visibility buffer material path; this is custom Scriptable Render Pipeline work with its own shader compilation.",
+   "unreal": "Nanite already resolves materials from a visibility buffer, with GPU-driven material passes. Tune material count and complexity there instead of writing a resolve.",
+   "godot": "No built-in material resolve from a visibility buffer. It means engine rendering code and a material compiler change."
+  },
+  "vr": "The fixed classification cost and vertex fetches are paid at high resolution and frame rate, and standalone headsets use tile-based GPUs where forward with MSAA is the usual path. Do not adopt it for VR without a measured win on the headset.",
+  "avoid": "Don't build it for scenes with large triangles and cheap materials. Don't replace derivatives with a fixed or distance-based mip. Don't write a custom resolve inside Unreal for Nanite meshes. Don't dispatch over the full screen once per material.",
+  "verify": "Compare mip level and final color against the rasterized G-buffer on the same camera, including grazing angles, tiled UVs, UV distortion and triangle edges. Time each pass (visibility, classification, material, lighting) on big-triangle, ten-pixel and one-pixel scenes, and compare with the old path on the minimum GPU. Assert that the per-material counts sum to the number of covered pixels.",
+  "terms": [
+   "visibility buffer",
+   "material classification",
+   "indirect dispatch",
+   "prefix sum",
+   "analytic derivatives",
+   "barycentric coordinates",
+   "quad utilization",
+   "material depth"
+  ],
+  "levers": [
+   "Triangle size in pixels, set by LOD and resolution: the main source of the gain or loss.",
+   "Material cost: long graphs hide the fetch and interpolation overhead and short ones expose it.",
+   "Classification method: per-pixel lists, tiles or a material depth test.",
+   "Vertex data packing and coherence: small triangles make each pixel fetch different vertices.",
+   "The cheaper alternative: better LODs that remove small triangles from a deferred or forward renderer."
+  ],
+  "bar": {
+   "shipped": "Nanite of 2021 rasterized visibility once, built a material depth buffer in compute, and culled per-material screen tiles from a 32-bit mask before shading, so that a material covering little of the screen cost little.",
+   "tells": [
+    "A full-screen pass for every material",
+    "Mip selection that differs from the rasterized path at triangle edges"
+   ],
+   "source": "A Deep Dive into Nanite Virtualized Geometry"
+  }
  }
 }

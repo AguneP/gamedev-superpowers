@@ -596,7 +596,8 @@
      "frame-generation",
      "variable-rate-shading",
      "mesh-shaders",
-     "virtualized-geometry"
+     "virtualized-geometry",
+     "visibility-buffer-materials"
     ]
    },
    "gpu": {

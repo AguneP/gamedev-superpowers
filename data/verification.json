@@ -19542,5 +19542,36 @@
   "final": "https://github.com/NVIDIA-RTX/RTXNTC",
   "blocked": false,
   "page_title": "GitHub - NVIDIA-RTX/RTXNTC: NVIDIA Neural Texture Compression SDK · GitHub"
+ },
+ "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials",
+  "blocked": true
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad",
+  "blocked": false,
+  "page_title": "SampleGrad (DirectX HLSL Texture Object) - Win32 apps | Microsoft Learn"
+ },
+ "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html",
+  "blocked": false,
+  "page_title": "Diary of a Graphics Programmer: Triangle Visibility Buffer"
+ },
+ "http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/",
+  "blocked": false,
+  "page_title": "Visibility Buffer Rendering with Material Graphs &#8211; Filmic Worlds"
  }
 }
