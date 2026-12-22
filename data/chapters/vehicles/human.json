@@ -1,0 +1,468 @@
+[
+ {
+  "slug": "car-weight-transfer",
+  "num": "403",
+  "name": "Weight transfer",
+  "level": "intro",
+  "tagline": "Brake hard and watch the back wheels go light",
+  "text": "Brake hard in a real car and your body moves forward. The car's weight does the same: the front tires get pushed into the road and the back tires go light. This is ==weight transfer==. It matters because a tire can only hold as hard as it is pressed down, so every touch of the gas, the brake or the wheel changes which tires can still help you. The amount depends on two things, the height of the ==center of mass== and the distance between the wheels. Soft springs do not change how much moves. They change how long it takes, and they make the car lean, which is how a player sees it happening.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when a car feels like a sliding box: no nose dive, no lean, and the same grip whatever the player does. It is the cheapest step from a box to a car, because it needs one formula and two angles. Skip it for a top-down racer where the camera never shows the lean and grip is a fixed number; there a drawn lean on the sprite is enough."
+   ],
+   [
+    "Implementation example",
+    "```\n// weight on each axle, from the forward acceleration of the last step\nW     = mass * 9.81;\nmove  = (height / wheelbase) * mass * accel;   // + when speeding up\nfront = W * (toRear  / wheelbase) - move;      // toRear: center of mass to rear axle\nrear  = W * (toFront / wheelbase) + move;\n\n// the same across the car, with the width between the wheels\nside  = (height / track) * mass * sideAccel;\n\n// 1000 kg, center of mass 0.55 m up, 2.44 m between the axles, braking at 0.8 g:\n// 0.55 / 2.44 * 1000 * 0.8 = 180 kg moves from the back wheels to the front ones\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaning the body mesh without changing the load on the tires, so the car looks heavy and drives like a box. Using this step's acceleration to set this step's load, which feeds back and shakes; take the value from the last step or carry it through the springs. Putting the center of mass where the engine places it by default, in the middle of the collision box, which is far too high for a car and makes it roll over. Then lowering it below the road to stop the rolling, which makes the car lean into the turn like a motorbike."
+   ]
+  ],
+  "related": [
+   [
+    "tire-grip",
+    "Tire grip and slides"
+   ],
+   [
+    "car-suspension",
+    "Springs, dampers and roll bars"
+   ],
+   [
+    "rigid-bodies",
+    "Rigid bodies and impulses"
+   ],
+   [
+    "camera-look-ahead",
+    "Camera look-ahead and forward focus"
+   ]
+  ]
+ },
+ {
+  "slug": "car-suspension",
+  "num": "404",
+  "name": "Springs, dampers and roll bars",
+  "level": "core",
+  "tagline": "Drive over three bumps with good dampers, then with worn ones",
+  "text": "A car body sits on four springs. After a bump it wants to keep moving up and down at its own rhythm, the ==ride frequency==. Family cars sit between 0.5 and 1.5 bounces a second; race cars go to 3 and more. A spring alone would bounce for a long time, so each one has a ==damper==, which turns the movement into heat. The two do different jobs: the spring holds the car up, the damper makes it stop. Tune a spring by its rhythm and not by its stiffness in newtons, because the same rhythm feels the same on a small car and on a truck. In the demo the bumps come in the rhythm of the springs, so worn dampers let the movement build up with each one.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a spring at each wheel when the ground is uneven, when the player should feel weight, or when wheels must stay on the road over bumps and curbs. A ray or a swept wheel shape down from the body, with a spring and damper along it, is the usual build and is what the engines' wheel components do. For distant traffic, place the car on the road and play a small bounce."
+   ],
+   [
+    "Implementation example",
+    "```\n// choose by feel, then compute the numbers (one wheel carries `m` kg)\nw = 2 * PI * hertz;          // 1.3 Hz for a small old car\nk = m * w * w;               // spring, N/m\nc = 2 * ratio * sqrt(k * m); // damper; ratio 0.3 to 0.4 leaves one soft movement\nsag = 9.81 / (w * w);        // how far the car sits down on its springs\n// 215 kg at 1.3 Hz: k = 14 300 N/m, c = 1230 N*s/m at 0.35, sag = 0.147 m\n\n// every physics step, per wheel\ncompress = rest - (hit.distance - radius);\nforce    = max(0, k * compress + c * compressSpeed);  // a spring never pulls the road\nbody.addForceAt(force * hit.normal, wheelTop);\n\n// roll bar: moves load from the wheel that is less compressed to the other one\nbar = barStiffness * (compressLeft - compressRight);\nleft.force += bar;  right.force -= bar;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising the stiffness until the car stops touching the ground, when the travel was too short. Forgetting the sag: at 1.3 Hz a car sinks almost 15 cm, so the rest length has to include it. Letting the force go negative, which glues the car to the road over a crest. Adding damping until the bounce is gone; then a sharp bump goes straight into the body, because a damper pushes back harder the faster it moves. Stopping body roll with stiff springs, which ruins the ride, when a roll bar does it and leaves bumps soft. Running a stiff setup at 50 or 60 steps a second without checking that it settles."
+   ]
+  ],
+  "related": [
+   [
+    "car-weight-transfer",
+    "Weight transfer"
+   ],
+   [
+    "tire-grip",
+    "Tire grip and slides"
+   ],
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ]
+  ]
+ },
+ {
+  "slug": "tire-grip",
+  "num": "405",
+  "name": "Tire grip and slides",
+  "level": "core",
+  "tagline": "Slide a car wide, catch it, then try a tire that never lets go",
+  "text": "A rolling tire only pushes sideways when it points a little away from where it is going. That angle is the ==slip angle==. Turn a bit more and it pushes harder, up to a peak. Past the peak it holds less, and that is a slide. This one shape, a rise, a ==peak== and a fall, is what gives a car a limit you can feel. Take the fall away and the car turns vague: it drifts a little all the time and never truly breaks loose. The same tire also has to brake and speed up, and it has ==one budget== for everything. Spin the back wheels and there is nothing left to hold the car sideways, so the tail comes round.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a curve with a peak when driving is the game, or when players should be able to slide and save it. For an arcade racer, keep the peak but make the fall small and add help with the steering. For traffic, delivery missions or a car the player uses for two minutes, limit the sideways speed directly and spend the time elsewhere."
+   ],
+   [
+    "Implementation example",
+    "```\n// per wheel, in the wheel's own directions\nalong  = dot(velocityAtWheel, wheelForward);\nacross = dot(velocityAtWheel, wheelRight);\nbase   = max(abs(along), 1.5);                    // no division by zero at a stop\na = (spin * radius - along) / base / 0.10;        // 1 = best slip for pulling\nb = (-across / base) / tan(8 deg);                // 1 = best slip for cornering\ns = length(a, b);                                 // one budget for both\n\ncurve(s) = sin(1.55 * atan(1.60 * s));            // rises, peaks at 1, falls\nforce    = grip * load * curve(s);                // load comes from the spring\nF_along  = force * a / s;   F_across = force * b / s;\nspin    += (engine - brake - F_along * radius) / inertia * dt;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Using a flat limit with no fall after the peak, then adding fake drift on top because the car feels dull. Setting grip to 3 or 4 so the car stays on the road: street tires are near 1.0 and race tires reach about 1.5. Working out braking and cornering apart, so a car can brake fully and turn fully at once. Leaving out the load, so a wheel in the air still steers. Dividing by a speed near zero, which makes a parked car shake or creep. Blaming the tires when the back end is loose because the engine has too much torque in first gear."
+   ]
+  ],
+  "related": [
+   [
+    "car-weight-transfer",
+    "Weight transfer"
+   ],
+   [
+    "car-drivetrain",
+    "Engine, gears and drag"
+   ],
+   [
+    "friction-restitution",
+    "Friction and restitution"
+   ],
+   [
+    "decals",
+    "Decals"
+   ],
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to turn slip into force, from the simplest. Start with the first one that gives the handling your game needs.",
+   "rows": [
+    {
+     "name": "Cut the sideways speed",
+     "when": "arcade games",
+     "idea": "Remove most of the sideways velocity each step and keep a share for drifting.",
+     "cost": "one line",
+     "good": "Always under control; one number sets how much it drifts.",
+     "bad": "No limit to feel, and it ignores load."
+    },
+    {
+     "name": "Straight line with a limit",
+     "when": "Chaos Vehicles by default",
+     "idea": "Force grows with the slip angle until it meets grip times load.",
+     "cost": "a few operations per wheel",
+     "good": "Few numbers; stable.",
+     "bad": "No peak and no fall, so there is no clear moment when the car lets go.",
+     "src": {
+      "ref": "Car Physics for Games"
+     }
+    },
+    {
+     "name": "Curve through a peak and an end value",
+     "when": "Unity's WheelCollider",
+     "idea": "Two points, the peak and the level it settles at, joined by a smooth curve.",
+     "cost": "a few operations per wheel",
+     "good": "A designer can draw it, and it does let go.",
+     "bad": "Unity has one curve forward and one sideways.",
+     "src": {
+      "ref": "Unity 6 manual: Wheel collider friction"
+     }
+    },
+    {
+     "name": "Magic Formula (Pacejka)",
+     "when": "simulators",
+     "idea": "A formula with many coefficients, fitted to tires measured on a machine.",
+     "cost": "a few dozen operations per wheel",
+     "good": "Close to real tires if you have the data.",
+     "bad": "Data is hard to get and the coefficients mean little to a designer.",
+     "src": {
+      "ref": "A look at tire development in BeamNG (Part 2)"
+     }
+    },
+    {
+     "name": "Simulated tire",
+     "when": "BeamNG",
+     "idea": "Build the tire from masses and springs and let the slip curve come out of it.",
+     "cost": "far more work per wheel, at a high step rate",
+     "good": "Braking and cornering mix by themselves.",
+     "bad": "You tune a structure and measure what it does.",
+     "src": {
+      "ref": "A look at tire development in BeamNG (Part 2)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "car-drivetrain",
+  "num": "406",
+  "name": "Engine, gears and drag",
+  "level": "core",
+  "tagline": "Climb a hill in the wrong gear, then find the right one",
+  "text": "An engine turns fast and weakly. A wheel needs to turn slowly and strongly. ==Gears== trade one for the other: first gear multiplies the engine's push several times, and in return the engine runs out of revs at a low speed. Draw the pull of every gear against speed and you see why a gearbox exists. The car always wants the highest line. Now draw what holds it back: ==drag==, which grows with the square of speed, and any hill. Where the two lines meet, the car stops getting faster. You never have to type in a top speed; it comes out by itself.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when players should hear and feel gears, when cars should differ by more than a top speed, or when hills and towing matter. For an arcade racer, one curve of acceleration against speed is enough, and you can play a gear change in sound only."
+   ],
+   [
+    "Implementation example",
+    "```\nrpm   = wheelSpin * gear * finalDrive * 60 / (2 * PI);   // wheelSpin in rad/s\npull  = torque(rpm) * throttle * gear * finalDrive * efficiency / wheelRadius;\ndrag  = 0.5 * airDensity * Cd * area * v * v;\nslope = mass * 9.81 * sin(angle);\naccel = (pull - drag - rolling - slope) / mass;\n\n// change up when the next gear would pull at least as hard\nif (pullIn(gear + 1) >= pullIn(gear)) shiftUp();\n// change down only when it is clearly better, or it hunts between two gears\nif (pullIn(gear - 1) > pullIn(gear) * 1.12) shiftDown();\n\n// 50 km/h, wheels of 0.285 m, gear 1.38, final drive 4.2: 2700 rpm\n```"
+   ],
+   [
+    "Common mistakes",
+    "Working out rpm from the throttle and not from the wheels, so the sound has nothing to do with the speed. Capping the speed with a clamp, which makes the car hit a wall at its limit; let drag do it. Changing up and down at the same speed, so the box hunts on every hill. Pushing with full force during a gear change. Forgetting that at a stop the wheels give 0 rpm: the engine needs a floor at idle and a clutch that slips. Giving first gear so much torque that the tires always spin, then blaming the tire model."
+   ]
+  ],
+  "related": [
+   [
+    "engine-sound",
+    "Engine sound"
+   ],
+   [
+    "tire-grip",
+    "Tire grip and slides"
+   ],
+   [
+    "car-weight-transfer",
+    "Weight transfer"
+   ],
+   [
+    "acceleration-and-friction",
+    "Acceleration and friction"
+   ]
+  ]
+ },
+ {
+  "slug": "engine-sound",
+  "num": "407",
+  "name": "Engine sound",
+  "level": "core",
+  "tagline": "Rev an engine and hear why one loop turns into a toy",
+  "text": "An engine is a row of small explosions. A four-cylinder engine at 3000 rpm fires 100 times a second, and you hear that as a note. Rev it and the note climbs. The exhaust pipe does not change: it keeps ringing at its own ==fixed resonances==, however fast the explosions come. That is why one recording ==pitched up== sounds like a toy. Speeding it up moves the note and the pipe together, as if the whole car shrank. Games get round this in two ways. They ==crossfade== between loops recorded at several speeds, so each is stretched only a little, or they cut a recording of one long rev into single cycles and play the ones that fit. And a pushed engine sounds different from a coasting one at the same speed, so ==load== is a second direction next to rpm.",
+  "sections": [
+   [
+    "When to use it",
+    "Use layered loops or grains for the car the player drives, because they will hear it for hours. For other cars, two or three loops with pitch are enough, and far traffic can share a road noise. For a toy or cartoon car, one pitched loop may be the right joke."
+   ],
+   [
+    "Implementation example",
+    "```\n// the note: a four-stroke cylinder fires once every two turns\nfireHz = rpm / 60 * cylinders / 2;       // 4 cylinders at 3000 rpm: 100 Hz\n\n// loops recorded at fixed speeds, each with a version on and off the throttle\ni = the last loop with loop[i].rpm <= rpm;\nt = log(rpm / loop[i].rpm) / log(loop[i+1].rpm / loop[i].rpm);\nloop[i].gain   = cos(t * PI / 2) * load;       // equal power, no dip in the middle\nloop[i+1].gain = sin(t * PI / 2) * load;\nloop[k].playbackRate = rpm / loop[k].rpm;      // for both of them\noffThrottle[k].gain  = the same * (1 - load);\n```\nIn the demo every sound is made from bangs that ring in five resonances, so you can see the pipe stay in place while the note moves."
+   ],
+   [
+    "Common mistakes",
+    "Stretching one loop over the whole range. Fading by rpm alone, so lifting off the gas changes nothing. Loops that do not start and end on a full engine cycle, which click on every pass. A straight crossfade, which dips in the middle. Setting the pitch once per frame without smoothing, which sounds like stairs. Taking rpm from the speed and forgetting the gear, so the note never drops on a change. Starting the loops of two layers at random points, so they beat against each other."
+   ]
+  ],
+  "related": [
+   [
+    "car-drivetrain",
+    "Engine, gears and drag"
+   ],
+   [
+    "sound-variation",
+    "Sound variation and footstep systems"
+   ],
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "sound-occlusion",
+    "Sound occlusion and obstruction"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to play an engine at any speed.",
+   "rows": [
+    {
+     "name": "One pitched loop",
+     "when": "early games, small games",
+     "idea": "Play one recording faster or slower.",
+     "cost": "1 voice",
+     "good": "One file.",
+     "bad": "The pipe's resonances move with the note, so it sounds small when it revs.",
+     "src": {
+      "ref": "Case Study: The Sounds of Racer"
+     }
+    },
+    {
+     "name": "Crossfaded loops",
+     "when": "most racing games in 2014",
+     "idea": "Several loops at fixed speeds, on and off the throttle, faded by rpm and load.",
+     "cost": "4 voices playing at once, many files",
+     "good": "Runs everywhere and gives the designer control.",
+     "bad": "Recording and cutting takes long, and wide gaps sound synthetic.",
+     "src": {
+      "ref": "Vehicle Engine Design: Project CARS, Forza Motorsport 5 and REV"
+     }
+    },
+    {
+     "name": "Grains from a sweep",
+     "when": "REV, 2013",
+     "idea": "Cut one slow rev into single piston firings and play the ones near the wanted speed.",
+     "cost": "a few short voices and a list of cut points",
+     "good": "Real cycles at every speed from few recordings.",
+     "bad": "Can sound synthetic when it holds one speed; it needs careful cutting.",
+     "src": {
+      "ref": "Vehicle Engine Design: Project CARS, Forza Motorsport 5 and REV"
+     }
+    },
+    {
+     "name": "Synthesis",
+     "when": "small downloads",
+     "idea": "Make the bangs and the resonances in code.",
+     "cost": "processor time, no files",
+     "good": "Any engine from a handful of numbers.",
+     "bad": "Hard to make it sound like one real car."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "car-body-modeling",
+  "num": "408",
+  "name": "Modeling a car body",
+  "level": "core",
+  "tagline": "Put a car under striped lights and find the dents you made",
+  "text": "A car is a big mirror. You hardly see its shape directly; you see how the sky, the street and the lamps bend across it. So a dent too small to notice in gray shows at once when a reflection wobbles over it. Car makers check this with ==striped lights==, and you can do the same with a striped picture as the reflection. Smooth stripes mean a smooth body. The rule that follows is about order: finish the ==whole shell== first, as if the car had no doors, until the stripes glide. Only then cut the ==panel gaps==. Cut the doors early and every new edge pulls the surface around it, and the stripes pinch at each gap.",
+  "sections": [
+   [
+    "When to use it",
+    "Work this way for any large shiny shape seen up close: cars, bikes, helmets, phones, boats. For a car that is only seen from above or far away, a simple shell with gaps painted in the texture is enough. For a matte or very rusty wreck, reflections matter less and silhouette and dirt matter more."
+   ],
+   [
+    "Implementation example",
+    "```\n// the striped tunnel as a shader, for checking a surface\nR = reflect(-viewDir, normal);\nangle  = atan2(R.z, R.y);                 // stripes that run along the car\nstripe = smoothstep(-w, w, sin(angle * 12));  // w = fwidth(angle * 12)\ncolor  = stripe;\n```\nThe order that keeps the surface clean:\n1. Place the wheels at the real wheelbase, track and diameter.\n2. Shape one closed shell with few points. Check it with stripes.\n3. Cut the windows and wheel arches. Check again.\n4. Cut the doors, hood and trunk, a few millimeters apart, and give the edges a small bevel.\n5. Add bumpers, lamps, handles, seals, wipers and mirrors."
+   ],
+   [
+    "Common mistakes",
+    "Starting with a detailed front lamp and growing the car around it. Adding points to fix a dent, when removing them is what smooths a surface. Judging the shape in flat gray light. Sharp edges with no bevel, which catch no light and look like paper. Lamps as a flat texture, when a lamp is a clear cover with thickness over a bright bowl. Tires with a square edge or a shiny side. A grille with real thin bars, which shimmers in motion. Making the inside of the gaps in detail nobody can see."
+   ]
+  ],
+  "related": [
+   [
+    "topology-for-deformation",
+    "Topology for deformation"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ],
+   [
+    "flat-smooth-shading",
+    "Flat and smooth shading"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "rust-growth",
+    "Growing rust"
+   ]
+  ]
+ },
+ {
+  "slug": "rust-growth",
+  "num": "409",
+  "name": "Growing rust",
+  "level": "deep",
+  "tagline": "Age a car thirty years with one slider",
+  "text": "Rust is not a pattern you lay on a car. It ==starts somewhere== and spreads. Paint keeps water off the metal, so it begins where the paint is broken or where water sits: wheel arches hit by stones, the bottoms of doors, the seams. From each start it creeps outward a little at a time and ==at random==, which gives the ragged edge that noise alone never has. Now a trick makes it cheap. Simulate the growth once, and store for every spot the ==year the rust gets there==. The game reads that one picture and asks a single question: is the car older than this? One slider ages the car, every car on the street can have its own age, and nothing is simulated while you play.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the same object must show several ages, when wear has to look caused, or when you need many different cars from one model. The same map works for moss, snow, burnt paper, frost and mold: anything that starts in certain places and spreads. For one fixed prop, paint it by hand. For general wear on hundreds of assets, a mask from edges and hollows is quicker."
+   ],
+   [
+    "Implementation example",
+    "```\n// once, offline: the year rust gets to each pixel\nqueue = seeds;                       // [pixel, year], chosen by cause\nwhile (queue not empty) {\n  [p, year] = queue.popEarliest();\n  if (done[p]) continue;\n  done[p] = true;  arrives[p] = year;\n  for (q of neighbors(p))\n    queue.push(q, year + randomWait() / wetness[q]);   // -log(random) * mean\n}\nsave(arrives / 32);                  // one gray picture for 32 years\n\n// every frame, in the shader\nwhen = sample(map) + (noise - 0.5) * 0.03;    // detail finer than the map\nrust = smoothstep(-0.004, 0.006, age - when);\nlift = smoothstep(-0.055, -0.004, age - when) * (1 - rust);   // paint about to go\ncolor     = mix(paint, mix(fresh, old, age - when), rust);\nroughness = mix(roughness, 1.0, rust);   metal *= 1 - rust;   clearCoat *= 1 - rust;\n```"
+   ],
+   [
+    "Common mistakes",
+    "Covering the car evenly with noise, so rust sits on the roof before the sills. Leaving rust shiny: it is rough and is no longer metal, and the clear coat over it is gone. One orange for everything, when fresh rust is bright and old rust is dark brown. A clean cut between paint and rust, with no lifted edge. Growing at the same speed on every side, which gives circles. Forgetting that spots the rust never reaches need a value the slider cannot pass."
+   ]
+  ],
+  "related": [
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ],
+   [
+    "material-lobes",
+    "Clear coat, sheen, anisotropy and thin film"
+   ],
+   [
+    "decals",
+    "Decals"
+   ],
+   [
+    "car-body-modeling",
+    "Modeling a car body"
+   ]
+  ]
+ },
+ {
+  "slug": "traffic-following",
+  "num": "410",
+  "name": "Traffic that jams by itself",
+  "level": "deep",
+  "tagline": "Tap one brake and watch a jam travel backward",
+  "text": "In 2008 researchers put 22 cars on a circle 230 meters round and asked the drivers to go about 30 km/h. No lights, no crossing, no crash. Within minutes some cars were standing still, and the jam ==moved backward== at about 20 km/h. Each driver only reacted a little late to the car ahead. You can build this with one formula per car, the ==Intelligent Driver Model==. It speeds up toward the speed a driver wants and brakes for the ==gap== they want to keep, which grows with speed and with how fast they are closing in. Nobody programs the jam. It appears when there are enough cars, and it is gone when there is room or when drivers pull away quicker.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it for any car that follows another: city traffic, convoys, trains, queues of carts. It needs a lane, a place along it and the car ahead, so thousands of cars are cheap. It decides speed only. Lane changes, crossings and going round a parked truck need their own rules on top. Cars that push through crowds or drive off the road need steering and avoidance instead."
+   ],
+   [
+    "Implementation example",
+    "```\n// one car; gap = distance from my nose to the tail ahead\nclosing = v - vAhead;\nwant    = s0 + max(0, v * T + v * closing / (2 * sqrt(a * b)));\naccel   = a * (1 - pow(v / v0, 4) - (want / gap) * (want / gap));\n\n// move with the average speed of the step and never backward\nvNew = max(0, v + accel * dt);\ns   += (v + vNew) / 2 * dt;   v = vNew;\n\n// values from Kesting and others for a car:  T 1.5 s, s0 2 m, a 1.4, b 2.0 m/s^2\n// a red light is a standing car with no length at the stop line\n```\nIn the demo, 10 cars never jam. With 22 cars that pull away slowly, one touch of the brake leaves 13 or 14 of them standing."
+   ],
+   [
+    "Common mistakes",
+    "Measuring the gap from center to center, so long trucks are driven into. Taking the car ahead from last frame's order after someone changed lanes. Giving every car the same numbers, which looks like a train. Letting a car cut in with a tiny gap: the plain formula then brakes far too hard, and the 2010 version was made for that. Updating cars one after another, so the first in the list reacts to old values and the rest to new ones. Making a jam with a script, when more cars or lazier drivers do it."
+   ]
+  ],
+  "related": [
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "rvo-crowd-avoidance",
+    "Reciprocal collision avoidance (RVO/ORCA)"
+   ],
+   [
+    "integrators",
+    "Numerical integration"
+   ],
+   [
+    "car-suspension",
+    "Springs, dampers and roll bars"
+   ]
+  ],
+  "family": {
+   "intro": "Ways to decide how fast a car goes behind another.",
+   "rows": [
+    {
+     "name": "Keep a fixed distance",
+     "when": "first versions",
+     "idea": "Set the speed from the distance to the car ahead.",
+     "cost": "one line",
+     "good": "Fine for a queue of carts.",
+     "bad": "Ignores the speed difference, so it brakes late and swings."
+    },
+    {
+     "name": "Intelligent Driver Model",
+     "when": "2000",
+     "idea": "One smooth formula from speed, gap and closing speed.",
+     "cost": "about 20 operations per car",
+     "good": "Five numbers that mean something, and no collisions in its own lane.",
+     "bad": "Brakes too hard when someone cuts in.",
+     "src": {
+      "ref": "Congested Traffic States in Empirical Observations and Microscopic Simulations"
+     }
+    },
+    {
+     "name": "IDM with a cool head",
+     "when": "2010",
+     "idea": "Mix in the assumption that the car ahead keeps its present acceleration.",
+     "cost": "about twice the IDM",
+     "good": "Calm when a car cuts in, close to the IDM otherwise.",
+     "bad": "One more number, and you need the acceleration of the car ahead.",
+     "src": {
+      "ref": "Enhanced Intelligent Driver Model to Access the Impact of Driving Strategies on Traffic Capacity"
+     }
+    }
+   ]
+  }
+ }
+]

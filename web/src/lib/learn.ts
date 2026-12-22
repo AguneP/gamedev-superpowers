@@ -36,7 +36,7 @@ export const AREA_DESCRIPTIONS: Record<number, string> = {
   1: 'Trace arcade beams, hardware sprites, Wolfenstein raycasters, DOOM BSP trees, and Quake lightmaps.',
   2: 'Craft crisp controls, telegraphing, coyote time, hit-stop, creative prototypes, and balanced game economies.',
   3: 'Master silhouettes, pixel ramps, retro CRT tricks, 3D topology, spatial audio, and adaptive soundtracks.',
-  4: 'Build rock-solid loops, collision queries, physics solvers, animation systems, AI, ECS, and procgen.',
+  4: 'Build rock-solid loops, collision queries, physics solvers, cars that slide, animation systems, AI, ECS, and procgen.',
   5: 'Follow triangles to pixels, PBR materials, ray tracing, post-processing, outdoor worlds, and GPU compute.',
   6: 'Engineer authoritative servers, client prediction, rollback netcode, and comfortable 90 Hz VR.',
 };

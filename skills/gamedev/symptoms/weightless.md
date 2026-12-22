@@ -34,6 +34,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - stiffness changes when i change the frame rate: [Constraints and solvers](../lessons/constraint-solvers.md)
 - my rope gets stiffer when I raise the solver iterations; An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles: [Position-based dynamics and XPBD](../lessons/position-based-dynamics.md)
 
+## Cars and driving
+
+- car is too stiff and jumps on small bumps: [Springs, dampers and roll bars](../lessons/car-suspension.md)
+
 ## Animation
 
 - feet slide on the ground when the character walks: [Root motion and motion warping](../lessons/root-motion.md)

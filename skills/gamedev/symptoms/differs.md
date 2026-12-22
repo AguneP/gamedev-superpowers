@@ -41,6 +41,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - joints drift apart or separate under load: [Constraints and solvers](../lessons/constraint-solvers.md)
 
+## Cars and driving
+
+- drifting feels fake: [Tire grip and slides](../lessons/tire-grip.md)
+
 ## Animation
 
 - animation and collider drift apart; root motion character desyncs or rubber-bands in multiplayer: [Root motion and motion warping](../lessons/root-motion.md)
