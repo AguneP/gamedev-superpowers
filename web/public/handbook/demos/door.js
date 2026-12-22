@@ -300,7 +300,7 @@
     draw(ctx, S) {
       ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); render(ctx, S); overlay(ctx, S);
       const job = JOBS.find((j) => j.key === S.last), left = JOBS.filter((j) => !S.has[j.key]);
-      U.captions = [job && { color: S.has[job.key] ? C.good : C.bad, caption: S.has[job.key] ? `${job.title}: ${job.does}.` : `${job.title} asleep. Without this job it is no longer true that ${job.does}.` }, { color: C.ink, caption: left.length ? 'You asked for a door. Code is one job of nine.' : 'Every job is done, so the player walks through and never thinks about the door.' }].filter(Boolean);
+      U.captions = [job && { color: S.has[job.key] ? C.good : C.bad, caption: S.has[job.key] ? `${job.title}: ${job.does}.` : `${job.title} ${['art', 'text'].includes(job.key) ? 'are' : 'is'} asleep. Now nobody makes sure of this: ${job.does}.` }, { color: C.ink, caption: left.length ? 'You asked for a door. Code is one job of nine.' : 'Every job is done, so the player walks through and never thinks about the door.' }].filter(Boolean);
     },
   });
 })();
