@@ -21369,5 +21369,158 @@
   "final": "https://partner.steamgames.com/doc/store/reviews",
   "blocked": false,
   "page_title": "User Reviews (Steamworks Documentation)"
+ },
+ "https://github.com/ValveSoftware/the_lab_renderer/blob/master/Assets/TheLabRenderer/Scripts/ValveCamera.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/the_lab_renderer/blob/master/Assets/TheLabRenderer/Scripts/ValveCamera.cs",
+  "blocked": false,
+  "page_title": "the_lab_renderer/Assets/TheLabRenderer/Scripts/ValveCamera.cs at master · ValveSoftware/the_lab_renderer · GitHub"
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrVisibilityMaskKHR.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrVisibilityMaskKHR.html",
+  "blocked": false,
+  "page_title": "XrVisibilityMaskKHR(3)"
+ },
+ "https://github.com/godotengine/godot/blob/master/modules/openxr/extensions/openxr_visibility_mask_extension.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/godotengine/godot/blob/master/modules/openxr/extensions/openxr_visibility_mask_extension.cpp",
+  "blocked": false,
+  "page_title": "godot/modules/openxr/extensions/openxr_visibility_mask_extension.cpp at master · godotengine/godot · GitHub"
+ },
+ "https://docs.unity3d.com/ScriptReference/XR.XRSettings-occlusionMaskScale.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/xr/xrsettings/occlusionmaskscale",
+  "blocked": false,
+  "page_title": "occlusionMaskScale • XRSettings • 6000.7 • Unity Editor"
+ },
+ "https://www.fastcompany.com/3050016/unraveling-the-enigma-of-nintendos-virtual-boy-20-years-later": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.fastcompany.com/3050016/unraveling-the-enigma-of-nintendos-virtual-boy-20-years-later",
+  "blocked": true
+ },
+ "https://atari.com/pages/history": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://atari.com/pages/history",
+  "blocked": true
+ },
+ "https://www.fastcompany.com/3040889/the-untold-story-of-the-invention-of-the-game-cartridge": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.fastcompany.com/3040889/the-untold-story-of-the-invention-of-the-game-cartridge",
+  "blocked": true
+ },
+ "https://segaretro.org/images/f/fe/AnnualReport1998_English.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/images/f/fe/AnnualReport1998_English.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.sega.jp/history/hard/column/column_03.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sega.jp/history/hard/column/column_03.html",
+  "blocked": true
+ },
+ "https://www.sega.jp/history/hard/column/column_02.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sega.jp/history/hard/column/column_02.html",
+  "blocked": true
+ },
+ "https://www.sega.jp/history/hard/column/column_01.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sega.jp/history/hard/column/column_01.html",
+  "blocked": true
+ },
+ "https://www.adrenaline.com.br/microsoft/microsoft-revela-volume-total-unidades-vendidas-xbox-series-e-xbox-one/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.adrenaline.com.br/microsoft/microsoft-revela-volume-total-unidades-vendidas-xbox-series-e-xbox-one/",
+  "blocked": false,
+  "page_title": "Microsoft revela o volume total de unidades vendidas do Xbox Series e Xbox One - Adrenaline"
+ },
+ "https://techcrunch.com/2015/07/27/razer-confirms-ouya-acquisition/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://techcrunch.com/2015/07/27/razer-confirms-ouya-acquisition/",
+  "blocked": false,
+  "page_title": "Razer Confirms Acquisition Of Ouya&#039;s Software, Tech And Dev Teams In All-Cash Deal | TechCrunch"
+ },
+ "https://www.timeextension.com/news/2024/02/after-shipping-70000-playdates-panic-has-finally-caught-up-with-demand": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.timeextension.com/news/2024/02/after-shipping-70000-playdates-panic-has-finally-caught-up-with-demand",
+  "blocked": true
+ },
+ "https://news.microsoft.com/source/2006/05/09/gamers-catch-their-breath-as-xbox-360-and-xbox-live-reinvent-next-generation-gaming/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2006/05/09/gamers-catch-their-breath-as-xbox-360-and-xbox-live-reinvent-next-generation-gaming/",
+  "blocked": false,
+  "page_title": "Gamers Catch Their Breath as Xbox 360 and Xbox Live Reinvent Next-Generation Gaming - Source"
+ },
+ "https://www.gamedeveloper.com/blogs/sony-s-playstation-portal-is-little-more-than-a-retention-play-for-playstation-5": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/sony-s-playstation-portal-is-little-more-than-a-retention-play-for-playstation-5",
+  "blocked": false,
+  "page_title": "Sony’s PlayStation Portal is little more than a retention play for PlayStation 5"
+ },
+ "https://www.kitguru.net/?p=751890": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.kitguru.net/gaming/mustafa-mahmoud/analyst-claims-38-million-xbox-series-xs-consoles-have-been-sold-so-far/",
+  "blocked": false,
+  "page_title": "Analyst claims 38 million Xbox Series X|S consoles have been sold so far | KitGuru"
+ },
+ "https://consoledictionary.com/console/135": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://consoledictionary.com/console/135",
+  "blocked": false,
+  "page_title": "ネオジオポケットカラー - ハード 詳細 ｜ コンシューマーゲーム大辞典"
+ },
+ "https://www.segasammy.co.jp/cms/wp-content/uploads/2023/01/sega_annual_tuuki_2001.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.segasammy.co.jp/cms/wp-content/uploads/pdf/ja/ir/sega_annual_tuuki_2001.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.jprime.jp/articles/-/39434": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.jprime.jp/articles/-/39434",
+  "blocked": false,
+  "page_title": "《1994年の次世代ゲーム機戦争》圧勝したプレステ・セガサターンの影にギャルゲーが得意な“幻の機種”PC-FXあり | 週刊女性PRIME"
  }
 }

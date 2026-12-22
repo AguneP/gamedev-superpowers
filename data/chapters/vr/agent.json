@@ -379,49 +379,60 @@
   }
  },
  "vr-stereo-tricks": {
-  "prompt": "1) Hidden area: take the mesh from the runtime (xrGetVisibilityMaskKHR or the engine's occlusion mesh option), draw it first for each eye to stencil or near depth, and make full-screen passes respect it or use the same mesh. 2) Adaptive quality: a table of levels, each a pair of MSAA and resolution scale, with a default in the middle and a floor where text is still readable. Read GPU frame time from the XR runtime. Above 90% of the frame interval, drop two levels; above 85% with a linear extrapolation over 90%, drop two; below 70% for three frames, raise one; wait two frames after any change. Change the viewport inside a target allocated at the largest size, never reallocate during play. 3) Only if pixel shading still dominates and no foveation is available, mask 2 x 2 blocks in a checker pattern outside a radius and reconstruct. Log level, GPU time and missed frames.",
+  "prompt": "Confirm the frame is GPU-bound before starting. Hidden-area mesh: check whether the engine already draws one (Unity does by default) and only write your own in a custom renderer. Query it per eye from the runtime (OpenXR xrGetVisibilityMaskKHR with HIDDEN_TRIANGLE_MESH, OpenVR GetHiddenAreaMesh), accept a count of zero, and query again on XrEventDataVisibilityMaskChangedKHR. OpenXR vertices lie on the z = -1 plane of the view, so transform them with that eye's projection matrix, then force depth to the near value (0, or 1 with reversed Z). Draw it first in every depth-tested pass that covers the eye buffer, with depth write on and culling off. Use the visible-area mesh instead of a full-screen triangle for post effects. Adaptive quality: allocate the eye target once at the largest scale and change only the viewport. Build levels 15% apart in pixel count from about 0.8 to 1.4. Read GPU time from timer queries. With B = 1000 / refresh rate: last frame over 0.90 B, drop two levels; last frame over 0.85 B and its linear extrapolation over 0.90 B, drop two levels; last three frames under 0.70 B, rise one level; wait two frames after every change. At the lowest level, fall back to the runtime's reprojection instead of a smaller picture. Pass the used viewport size to every shader that samples the eye buffer. If pixel shading still dominates and no foveation is available, mask 2 x 2 pixel blocks in a checker pattern outside a radius, rebuild them with a filter, and keep it only if the total GPU time falls.",
   "symptoms": [
-   "VR game drops frames when the player leans into something",
-   "VR frame time varies a lot between scenes and headsets",
-   "VR GPU bound on pixel shading",
-   "Text gets blurry when dynamic resolution kicks in"
+   "headset frame drops when smoke or an explosion fills the view",
+   "GPU time in VR spikes for a few frames and the picture judders",
+   "VR game runs well on one graphics card and stutters on another",
+   "dark rim or black halo at the edge of the headset view after adding bloom",
+   "text in the headset gets blurry when the scene is busy",
+   "resolution in the headset jumps up and down",
+   "VR game drops frames when the player leans into something"
   ],
   "engines": {
-   "unity": "XRSettings.useOcclusionMesh is on by default; keep it. Scale with XRSettings.renderViewportScale or eyeTextureResolutionScale; renderViewportScale does not support deferred rendering.",
-   "unreal": "Turn on Instanced Stereo, and use image-based variable rate shading with vr.VRS.HMDFixedFoveationLevel where the hardware supports it.",
-   "godot": "Add an OpenXRVisibilityMask node under the XR camera, and use the xr/openxr/foveation_level and foveation_dynamic project settings where supported."
+   "unity": "XRSettings.useOcclusionMesh is on by default. Leave it on, and raise XRSettings.occlusionMaskScale if a blur reads the black corners. Set XRSettings.eyeTextureResolutionScale once to the largest scale (this allocates) and change XRSettings.renderViewportScale from 0 to 1 while playing. renderViewportScale does not support deferred rendering.",
+   "unreal": "The XR plugin supplies the mesh. vr.HiddenAreaMask 0 turns it off, which is the quick test for a dark rim caused by a post-process material. For the size, use r.DynamicRes.OperationMode with r.DynamicRes.MinScreenPercentage, MaxScreenPercentage and FrameTimeBudget, and check on the headset that the eye buffer really changes. Turn on Instanced Stereo, and where the hardware has variable rate shading use vr.VRS.HMDFixedFoveationLevel.",
+   "godot": "From 4.4, add an OpenXRVisibilityMask node as a child of XRCamera3D; it is not automatic. It draws nothing when the runtime has no mask. Change the size through the viewport's scaling_3d_scale. OpenXRInterface.render_target_size_multiplier must be set before the interface starts, so it cannot be the adaptive control."
   },
-  "vr": "This lesson is VR only. Check every step in the headset: a wrong mask shows as black edges when the eye moves, and a ladder that changes too often shows as pulsing sharpness.",
-  "avoid": "Do not mask the spectator view or a recording with the same mesh. Do not switch off shadows or specular highlights on the fly to save time, which players see at once. Do not let the interface render at the scaled resolution if the platform offers a separate layer for it.",
-  "verify": "Show the mask in a debug color and compare shaded pixel counts with it on and off. Drive a synthetic load up and down and plot the level against GPU time: it should fall within a frame or two of a spike, climb slowly and not oscillate at a steady load. Read the smallest in-game text at the lowest level.",
-  "terms": [
-   "hidden area mesh",
-   "visibility mask",
-   "occlusion mesh",
-   "stencil mask",
-   "radial density masking",
-   "adaptive quality",
-   "dynamic resolution",
-   "GPU timer"
-  ],
+  "vr": "This lesson is VR-specific. Stack it with foveated rendering: the mesh removes the corners, foveation makes the rest of the edge cheaper, and adaptive quality absorbs what still varies.",
+  "avoid": "Do not add either one to a CPU-bound frame. Quick test: halve the render scale; if GPU time barely moves, pixels are not the problem. Do not scale below about 0.8 when the game has text to read. Do not average GPU time over many frames before a drop, because the late frames have already been shown by then. Do not write a second mask on top of the engine's. Do not mask the spectator view or a recording with the same mesh. Do not switch shadows or highlights off on the fly to save time, because players see it at once. If the platform has a separate layer for the interface, draw text there at full size.",
+  "verify": "Mesh: capture one eye buffer with the mesh on and one with it off from a fixed pose, and compare them after the lens warp; no visible pixel may differ. Compare pixel shader invocations; Valve measured 17% fewer on its 2015 headset, and other lenses differ. Adaptive quality: log GPU ms, level and late frames on a scripted path with the heaviest effect. Late frames should be zero while the level is above the lowest, GPU time should sit between 70% and 90% of the budget, and the level must not alternate between two values in a still scene. Confirm no render target is created during play. Read the smallest in-game text at the lowest level, in the headset.",
   "levers": [
-   "Hidden-area mask: pixels outside the lens",
-   "Resolution scale: every shaded pixel, and text sharpness",
-   "MSAA level: edge quality and memory",
-   "Density mask or foveation: shading at the edge of view",
-   "Shader and lighting cost: what none of these reduce per pixel",
-   "Draw calls and CPU time: a CPU-bound frame gets nothing from fewer pixels"
+   "hidden-area mesh: removes a fixed share of every pixel pass",
+   "render scale: changes pixel cost with the square of the scale",
+   "foveated rendering: lowers shading cost toward the edges and keeps the size",
+   "radial density masking: skips part of the edge shading and adds a filter pass",
+   "overdraw from smoke and particles: often the cause of the spike itself; draw fewer or half-size layers",
+   "MSAA level: changes memory and bandwidth",
+   "post effects: every full-screen pass pays for the whole buffer again",
+   "reprojection: hides a late frame and does not make it cheaper",
+   "CPU submission: if the GPU starts late, no pixel saving brings the frame back"
   ],
   "bar": {
-   "shipped": "The hidden-area mesh is drawn, quality follows measured GPU time with headroom left for the runtime, and reprojection is only the safety net.",
+   "shipped": "Valve's Aperture Robot Repair steps through eleven levels, from 8x MSAA at 1.4 times the resolution down to 4x MSAA at 0.65 with radial density masking. The text-friendly version stops at 0.81 and turns on interleaved reprojection there. It keeps the GPU between 70% and 90% busy, drops two levels on a single frame over 90% or a predicted one, rises one level after three frames under 70%, and waits two frames after each change.",
    "tells": [
-    "Corners of the eye texture are fully shaded in a capture",
-    "One fixed resolution for every GPU",
-    "Quality that climbs and falls every other frame",
+    "The size only falls after several late frames, because the timer is averaged",
+    "A hitch at each size change, because the eye buffer is allocated again",
+    "The size climbs back to the level that was too expensive and drops again, over and over",
+    "The GPU is planned to 100% of the frame, with nothing left for the compositor and the desktop",
     "Frame rate held by reprojection during ordinary play"
    ],
-   "cost": "Vlachos reported 17% fewer shaded pixels from the stencil mesh at 1512 x 1680 per eye, 5 to 15% saved by density masking in Aperture Robot Repair, and a 90% high threshold leaving about 1 ms of each 90 Hz frame idle for other processes.",
-   "source": "Advanced VR Rendering Performance (slides)"
-  }
+   "cost": "With one build, a GeForce GTX 970 stays at or above 4x MSAA at 1.0, a GTX 980 Ti spends 95% of the experience at 8x MSAA at 1.4, and a GTX 680 stays at or above the lowest level. The 8x target at 1.4 takes 342 MB per eye.",
+   "source": "Advanced VR Rendering Performance"
+  },
+  "terms": [
+   "hidden-area mesh",
+   "visibility mask",
+   "occlusion mesh",
+   "stencil mesh",
+   "adaptive quality",
+   "render viewport scale",
+   "lens distortion",
+   "early depth test",
+   "radial density masking",
+   "stencil mask",
+   "dynamic resolution",
+   "GPU timer"
+  ]
  }
 }
