@@ -390,7 +390,8 @@
    "render-scale",
    "reprojection",
    "frame-budget",
-   "vr-frame-budget"
+   "vr-frame-budget",
+   "vr-stereo-tricks"
   ],
   "takeaway": "Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs.",
   "problem": "Dropping below 90 fps in VR causes immediate visual discomfort, yet stereo rendering multiplies pixel shading work.",
@@ -735,7 +736,8 @@
    "frame-budget",
    "anti-aliasing",
    "vr-frame-budget",
-   "motion-to-photon"
+   "motion-to-photon",
+   "vr-stereo-tricks"
   ],
   "takeaway": "Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz.",
   "problem": "Rendering two high-resolution eyes separately doubles CPU draw overhead and wastes shading on headset lens corners you cannot see.",
@@ -1157,7 +1159,8 @@
   "year": 2015,
   "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
   "concepts": [
-   "toon-shading"
+   "toon-shading",
+   "xrd-2d-look-3d"
   ],
   "problem": "A small change in a surface normal can flip a whole patch of a face from light to dark when shading has only two tones.",
   "takeaway": "The artists edited the direction of the normals and used a vertex color channel to move the shadow threshold. Follow the edge of a cheek shadow as the head turns to see why both controls matter.",

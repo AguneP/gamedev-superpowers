@@ -907,7 +907,7 @@
       "items": [
         {
           "slug": "xrd-2d-look-3d",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "A 2D look from 3D: Guilty Gear Xrd",
           "chapter": "art3d",
@@ -997,7 +997,7 @@
         },
         {
           "slug": "vr-stereo-tricks",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stereo rendering tricks",
           "chapter": "vr",
@@ -1068,7 +1068,7 @@
         },
         {
           "slug": "line-and-column-scroll",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mega Drive line and column scroll",
           "chapter": "history",
@@ -1083,7 +1083,7 @@
         },
         {
           "slug": "saturn-quads",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Sega Saturn's quad rendering",
           "chapter": "landmark-engines",
@@ -1098,7 +1098,7 @@
         },
         {
           "slug": "n64-rdp",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Nintendo 64 RDP and its texture cache",
           "chapter": "landmark-engines",
@@ -1626,7 +1626,7 @@
         },
         {
           "slug": "tile-based-gpus",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Tile-based GPUs and load/store",
           "chapter": "perf",

@@ -1377,7 +1377,8 @@
    "parallax-layers",
    "ordered-dithering",
    "crt-blending",
-   "arcade-hardware"
+   "arcade-hardware",
+   "line-and-column-scroll"
   ],
   "refs": [
    {
@@ -2149,7 +2150,8 @@
   "lessons": [
    "multithreading",
    "playstation-polygons",
-   "mode-7"
+   "mode-7",
+   "saturn-quads"
   ],
   "refs": [
    {
@@ -2530,7 +2532,8 @@
    "texture-filtering",
    "anti-aliasing",
    "camera-system",
-   "what-is-game-feel"
+   "what-is-game-feel",
+   "n64-rdp"
   ],
   "refs": [
    {
@@ -2770,7 +2773,8 @@
   "lessons": [
    "overdraw",
    "gpu-architecture",
-   "toon-shading"
+   "toon-shading",
+   "tile-based-gpus"
   ],
   "refs": [
    {
