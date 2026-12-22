@@ -13192,5 +13192,304 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://www.gutenberg.org/cache/epub/3691/pg3691.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gutenberg.org/cache/epub/3691/pg3691.txt",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://archive.org/stream/reisswitz-1824/Reisswitz1824_djvu.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/stream/reisswitz-1824/Reisswitz1824_djvu.txt",
+  "blocked": false,
+  "page_title": "Full text of &quot;Anleitung zur Darstellung militairischer Manöver mit dem Apparat des Kriegs-Spieles&quot;"
+ },
+ "https://bjmh.gold.ac.uk/index.php/bjmh/article/download/1561/1674/1895": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bjmh.gold.ac.uk/index.php/bjmh/article/download/1561/1674/1895",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/Kriegsspiel": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Kriegsspiel",
+  "blocked": false,
+  "page_title": "Kriegsspiel - Wikipedia"
+ },
+ "https://patents.google.com/patent/US748626A/en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://patents.google.com/patent/US748626A/en",
+  "blocked": false,
+  "page_title": "US748626A - Game-board  - Google Patents"
+ },
+ "https://dmdavid.com/tag/the-tangled-origins-of-dds-armor-class-hit-points-and-twenty-sided-die-rolls-to-hit/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dmdavid.com/tag/the-tangled-origins-of-dds-armor-class-hit-points-and-twenty-sided-die-rolls-to-hit/",
+  "blocked": false,
+  "page_title": "The Tangled Origins of D&#038;D&#8217;s Armor Class, Hit Points, and Twenty-Sided Die Rolls To-Hit | DMDavid"
+ },
+ "https://www.pcgamer.com/the-history-of-hit-points/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgamer.com/the-history-of-hit-points/",
+  "blocked": false,
+  "page_title": "The history of hit points | PC Gamer"
+ },
+ "https://www.youtube.com/watch?v=AJ-auWfJTts": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=AJ-auWfJTts",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=VscdPA6sUkc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://codeofhonor.com/blog/the-making-of-warcraft-part-3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.codeofhonor.com/blog/the-making-of-warcraft-part-3/",
+  "blocked": false,
+  "page_title": "The making of Warcraft part 3 | Code of Honor"
+ },
+ "https://gamesbeat.com/how-tomohiro-nishikado-created-space-invaders-46-years-ago-exclusive-interview/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamesbeat.com/how-tomohiro-nishikado-created-space-invaders-46-years-ago-exclusive-interview/",
+  "blocked": false,
+  "page_title": "How Tomohiro Nishikado created Space Invaders 46 years ago | exclusive interview - GamesBeat"
+ },
+ "https://shmuplations.com/nishikado/": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
+ },
+ "https://computerarcheology.com/Arcade/SpaceInvaders/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://computerarcheology.com/Arcade/SpaceInvaders/",
+  "blocked": false,
+  "page_title": "Space Invaders"
+ },
+ "https://pacman.holenet.info/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pacman.holenet.info/",
+  "blocked": false,
+  "page_title": "The Pac-Man Dossier"
+ },
+ "https://gamedeveloper.com/audio/postmortem-i-pac-man-i-iwatani-s-rhapsody-in-yellow": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/audio/postmortem-i-pac-man-i-iwatani-s-rhapsody-in-yellow",
+  "blocked": false,
+  "page_title": "Postmortem: Pac-Man, Iwatani's rhapsody in yellow"
+ },
+ "https://iwataasks.nintendo.com/interviews/wii/nsmb/0/0": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/wii/nsmb/0/0/",
+  "blocked": false,
+  "page_title": "Iwata Asks - New Super Mario Bros: Volume 1 - Page 1"
+ },
+ "https://www.youtube.com/watch?v=YbEw8J4pbC4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=YbEw8J4pbC4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.museumofplay.org/blog/gauntlet-by-design-creating-the-four-player-at-once-arcade-game-experience/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.museumofplay.org/blog/gauntlet-by-design-creating-the-four-player-at-once-arcade-game-experience/",
+  "blocked": false,
+  "page_title": "Gauntlet by Design: Creating the Four-Player-at-Once Arcade Game Experience - The Strong National Museum of Play"
+ },
+ "https://archive.org/download/ArcadeGameManualPac-man/pac-man_text.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ia801800.us.archive.org/25/items/ArcadeGameManualPac-man/pac-man_text.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://spectrum.ieee.org/space-invaders/particle-3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://spectrum.ieee.org/space-invaders/particle-3",
+  "blocked": false,
+  "page_title": "The Secrets of Space Invaders - IEEE Spectrum"
+ },
+ "https://gamedeveloper.com/design/how-miyamoto-built-i-super-mario-bros-i-legendary-world-1-1": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-miyamoto-built-i-super-mario-bros-i-legendary-world-1-1",
+  "blocked": false,
+  "page_title": "How Miyamoto built Super Mario Bros.' legendary World 1-1"
+ },
+ "https://soranews24.com/2015/09/09/super-mario-bros-creator-explains-how-and-why-he-designed-world-1-1-of-the-8-bit-classic-%E3%80%90video%E3%80%91/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://soranews24.com/2015/09/09/super-mario-bros-creator-explains-how-and-why-he-designed-world-1-1-of-the-8-bit-classic-%E3%80%90video%E3%80%91/",
+  "blocked": false,
+  "page_title": "Super Mario Bros. creator explains how and why he designed World 1-1 of the 8-bit classic 【Video】 | SoraNews24 —Japan Ne"
+ },
+ "https://iwataasks.nintendo.com/interviews/wii/mario25th/4/2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/wii/mario25th/4/2/",
+  "blocked": false,
+  "page_title": "Iwata Asks - Volume 5 : Original Super Mario Developers - Page 3"
+ },
+ "https://www.nintendo.co.uk/News/2016/November/Nintendo-Classic-Mini-NES-special-interview-Volume-4-The-Legend-of-Zelda-1160048.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/en-gb/News/2016/November/Nintendo-Classic-Mini-NES-special-interview-Volume-4-The-Legend-of-Zelda-1160048.html",
+  "blocked": false,
+  "page_title": "Nintendo Classic Mini: NES special interview &ndash; Volume 4: The Legend of Zelda | News | Nintendo UK"
+ },
+ "https://www.wichman.org/roguehistory.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.wichman.org/roguehistory.html",
+  "blocked": false,
+  "page_title": "A Brief History of Rogue — Glenn R. Wichman"
+ },
+ "https://gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-",
+  "blocked": false,
+  "page_title": "5 design lessons learned from Breath of the Wild"
+ },
+ "https://gameinformer.com/games/demons_souls/b/ps3/archive/2009/11/05/feature-demon-s-souls-director-discusses-difficulty-sequels-and-more.aspx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameinformer.com/games/demons_souls/b/ps3/archive/2009/11/05/feature-demon-s-souls-director-discusses-difficulty-sequels-and-more",
+  "blocked": false,
+  "page_title": "Demon’s Souls Director Discusses Difficulty, Sequels, And More"
+ },
+ "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)",
+  "blocked": false,
+  "page_title": "Dark Souls (video game) - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Dune_II": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dune_II",
+  "blocked": false,
+  "page_title": "Dune II - Wikipedia"
+ },
+ "https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/",
+  "blocked": false,
+  "page_title": "Making Crash Bandicoot &#8211; part 3 :: All Things Andy Gavin"
+ },
+ "https://all-things-andy-gavin.com/2011/02/06/making-crash-bandicoot-part-5/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://all-things-andy-gavin.com/2011/02/06/making-crash-bandicoot-part-5/",
+  "blocked": false,
+  "page_title": "Making Crash Bandicoot &#8211; part 5 :: All Things Andy Gavin"
+ },
+ "https://iwataasks.nintendo.com/interviews/wii/nsmb/0/1": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/wii/nsmb/0/1/",
+  "blocked": false,
+  "page_title": "Iwata Asks - New Super Mario Bros: Volume 1 - Page 2"
+ },
+ "https://gameinformer.com/b/features/archive/2013/08/02/the-pitfalls-of-atari-development-a-retrospective-on-the-industry-s-first-platformer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameinformer.com/b/features/archive/2013/08/02/the-pitfalls-of-atari-development-a-retrospective-on-the-industry-s-first-platformer",
+  "blocked": false,
+  "page_title": "The Pitfalls Of Atari Development: The Industry’s First Platformer"
+ },
+ "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html",
+  "blocked": false,
+  "page_title": "Twisting the system seeds - Elite on the 6502"
+ },
+ "https://www.timeextension.com/features/the-making-of-turok-dinosaur-hunter-the-n64s-other-must-have-fps": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.timeextension.com/features/the-making-of-turok-dinosaur-hunter-the-n64s-other-must-have-fps",
+  "blocked": true
+ },
+ "https://www.silenthillmemories.net/creators/interviews/2001.05.17_yamaoka_sato_imamura_ign_en.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.silenthillmemories.net/creators/interviews/2001.05.17_yamaoka_sato_imamura_ign_en.htm",
+  "blocked": false,
+  "page_title": "E3 2001: Interview with Akira Yamaoka, Takayoshi Sato and Akihiro Imamura (IGN)"
+ },
+ "https://en.wikipedia.org/wiki/Silent_Hill_(video_game)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Silent_Hill_(video_game)",
+  "blocked": false,
+  "page_title": "Silent Hill (video game) - Wikipedia"
+ },
+ "https://www.timeextension.com/features/tomohiro-nishikado-on-making-space-invaders-and-what-makes-games-fun": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.timeextension.com/features/tomohiro-nishikado-on-making-space-invaders-and-what-makes-games-fun",
+  "blocked": true
  }
 }

@@ -15,6 +15,16 @@
      "racing-the-beam"
     ]
    },
+   "play-history": {
+    "title": "How play was invented",
+    "description": "Run a war game by hand, tune an arcade ramp and see which rules and limits gave games their shapes.",
+    "lessons": [
+     "tabletop-roots-of-video-games",
+     "arcade-grammar-and-constraints",
+     "genre-inventions-and-design-grammar",
+     "hardware-limits-as-creative-catalysts"
+    ]
+   },
    "landmark-engines": {
     "title": "Engines that changed games",
     "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",

@@ -65,5 +65,10 @@
   "how": "manual",
   "blocked": true,
   "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
+ },
+ "https://shmuplations.com/nishikado/": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
  }
 }
