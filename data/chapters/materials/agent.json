@@ -339,7 +339,6 @@
   "bar": {
    "shipped": "Diffuse light alone is filtered with a diffusion profile, sampled densely near the center from a precomputed pattern and weighted by depth so it follows the surface, light through thin parts comes from an authored thickness map combined with shadow map depth, and pixels where the filter is smaller than a pixel skip it.",
    "tells": "Light bleeds across silhouettes or from the nose onto the background; specular highlights turn soft with the skin; ears and nostrils stay opaque against the light; the blur has the same width near and far.",
-   "cost": "In Unity HDRP the filter is skipped for disks smaller than a pixel and takes 21 samples at medium sizes and 55 otherwise.",
    "source": "Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time"
   }
  },
