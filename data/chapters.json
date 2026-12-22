@@ -254,6 +254,7 @@
      "voice-limiting",
      "adaptive-music",
      "hrtf-spatial-audio",
+     "baked-reverb",
      "audio-latency"
     ]
    }

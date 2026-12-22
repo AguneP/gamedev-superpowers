@@ -268,6 +268,46 @@
   ]
  },
  {
+  "slug": "baked-reverb",
+  "num": "511",
+  "name": "Room acoustics and baked reverb",
+  "level": "deep",
+  "tagline": "Let the geometry say how a room sounds, and do the hard work before the game runs",
+  "text": "Walk from a tiled washroom into a church and your ears know before your eyes adjust. Games often fake this with ==reverb zones==: a designer draws a box and picks a preset. That works for a dozen rooms. It breaks in a ruined building with half a roof, and nobody will draw boxes for thousands of rooms by hand.\n\nThe other way is to compute it from the level. An ==impulse response== is what you record when a single click plays in a room: every echo, with its delay and loudness. Feed any sound through it, an operation called ==convolution==, and the sound is in that room. Simulating one means tracing many paths or waves, too slow to do well every frame, so you ==bake== it: place probes, simulate offline, and look the result up at run time. For The Division 2, Massive faced over 2,500 interior rooms and generated a response for each from its size and materials, keeping hand-made reverb where a space mattered to the story.\n\nYou do not have to keep the response itself. Microsoft's Triton, shipped in Gears of War 4, kept a few numbers per source and listener, among them how blocked the sound is and how long the reverb takes to die away, and drove a handful of ordinary reverbs with them. The bake ran about four hours on 100 machines and most maps held 100 to 110 MB.\n\nBaked data describes the level as it was. A wall blown open at run time still sounds closed unless you handle it. And physics is only the start: The Coalition gave designers a way to lengthen a church's tail or dry out a room where a line of dialog had to be heard.",
+  "sections": [
+   [
+    "When to use it",
+    "Use baking when levels are large or many, mostly static, and the difference between spaces matters to play or mood. A dozen hand-placed zones are cheaper for a small game, and a stylized game may want presets that ignore geometry. Destructible or player-built spaces need a run-time estimate, such as a few rays that measure the space around the listener, or baked variants that swap."
+   ],
+   [
+    "Implementation example",
+    "```\n// offline, per probe (a grid about 2 m apart, at ear height)\nir[p] = trace(scene, materials, from=probes[p], rays, bounces)\nstore rt60[p] = time_to_fall_60_dB(ir[p]), wet[p] = reflected / direct\n\n// run time: no rays, only a lookup\np     = probes near the listener, not across a wall\nrt    = blend(rt60, p);  w = blend(wet, p)\n// three fixed reverbs: short, medium, long (0.5 s, 1 s, 3 s)\nsend each source to the two whose decay brackets rt, weighted by rt\nwet send level = w, eased over a few hundred ms\n```\nA few shared reverbs cost the same for one source or a hundred; a convolution per source does not."
+   ],
+   [
+    "Common mistakes",
+    "One reverb chosen from the listener's room, so a gunshot inside a church sounds dry to someone standing outside its door. Blending probes through a wall. Snapping between presets at a threshold. Baking with materials left at their defaults, or with every small prop as geometry. Using real decay times and loudness ranges in a mix that has to keep speech clear. Saving a full impulse response per probe without first working out the memory."
+   ]
+  ],
+  "related": [
+   [
+    "sound-occlusion",
+    "Sound occlusion and obstruction"
+   ],
+   [
+    "hrtf-spatial-audio",
+    "HRTF spatialization"
+   ],
+   [
+    "audio-attenuation",
+    "Distance attenuation"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps and baked lighting"
+   ]
+  ]
+ },
+ {
   "slug": "audio-latency",
   "num": "274",
   "name": "Audio latency and buffer size",

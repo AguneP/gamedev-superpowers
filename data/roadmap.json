@@ -922,7 +922,7 @@
         },
         {
           "slug": "baked-reverb",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Room acoustics and baked reverb",
           "chapter": "audio",

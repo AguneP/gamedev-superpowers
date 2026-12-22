@@ -2357,5 +2357,21 @@
   "problem": "Noise filters did not look like terrain, which gets its shape from water and weather moving soil.",
   "takeaway": "McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with.",
   "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by an untimed estimate, and the author says the result was probably not the best-looking erosion."
+ },
+ {
+  "game": "Gears of War 4",
+  "studio": "The Coalition",
+  "venue": "GDC 2017",
+  "concepts": [
+   "baked-reverb",
+   "sound-occlusion"
+  ],
+  "title": "Gears of War 4, Project Triton: Pre-Computed Environmental Wave Acoustics",
+  "by": "Nikunj Raghuvanshi and John Tennant",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=qCUEGvIgco8",
+  "problem": "Reverb volumes drawn by hand could not follow complex maps, and simulating sound waves while the game ran had cost a full core and gigabytes for a few rooms.",
+  "takeaway": "Triton simulates waves offline from probes on the navigation mesh and stores a few perceptual numbers per source and listener pair, such as occlusion and decay time, which drive a small set of ordinary reverbs. Sound designers can then reshape those numbers.",
+  "tradeoff": "Bakes took about four hours on 100 machines and most maps held 100 to 110 MB of acoustic data. Tuning many reverbs proved the main risk, so the team cut from twelve to six before shipping."
  }
 ]
