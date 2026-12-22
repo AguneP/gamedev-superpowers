@@ -15689,5 +15689,260 @@
   "how": "manual",
   "blocked": true,
   "note": "Automated requests time out. Page read by hand: it gives the 22 September 2024 change and the M and R 18+ classifications."
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/RITE_Method": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/RITE_Method",
+  "blocked": false,
+  "page_title": "RITE Method - Wikipedia"
+ },
+ "https://www.joelonsoftware.com/2001/07/31/hard-assed-bug-fixin/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.joelonsoftware.com/2001/07/31/hard-assed-bug-fixin/",
+  "blocked": false,
+  "page_title": "Hard-assed Bug Fixin&#8217; &#8211; Joel on Software"
+ },
+ "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+  "blocked": false,
+  "page_title": "Thinking Aloud: The #1 Usability Tool - NN/G"
+ },
+ "https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline",
+  "blocked": false,
+  "page_title": "Introducing the Quality Assurance Pipeline"
+ },
+ "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+  "blocked": false,
+  "page_title": "Painless Bug Tracking &#8211; Joel on Software"
+ },
+ "https://www.gamedeveloper.com/production/video-inside-bioware-s-embedded-qa-process": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/video-inside-bioware-s-embedded-qa-process",
+  "blocked": false,
+  "page_title": "Video: Inside BioWare's embedded QA process"
+ },
+ "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+  "blocked": false,
+  "page_title": "Why You Only Need to Test with 5 Users - NN/G"
+ },
+ "https://www.gamedeveloper.com/design/evolving-test-in-the-video-game-industry": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/evolving-test-in-the-video-game-industry",
+  "blocked": false,
+  "page_title": "Evolving Test in the Video Game Industry"
+ },
+ "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://factorio.com/blog/post/fff-366": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://factorio.com/blog/post/fff-366",
+  "blocked": false,
+  "page_title": "Friday Facts #366 - The only way to go fast, is to go well! | Factorio"
+ },
+ "https://www.gdcvault.com/play/1025978/Playtesting-God-of-War": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025978/Playtesting-God-of-War",
+  "blocked": false,
+  "page_title": "GDC Vault - Playtesting 'God of War'"
+ },
+ "https://gut.readthedocs.io/en/latest/Command-Line.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gut.readthedocs.io/en/latest/Command-Line.html",
+  "blocked": false,
+  "page_title": "Command Line &mdash; GUT 9.6.1 documentation"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-command-line.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-command-line.html",
+  "blocked": false,
+  "page_title": "Running tests from the command line | Test Framework | 1.4.6"
+ },
+ "https://developer.blender.org/docs/handbook/bug_reports/a_bugs_life/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.blender.org/docs/handbook/bug_reports/a_bugs_life/",
+  "blocked": false,
+  "page_title": "The Life of a Bug - Blender Developer Documentation"
+ },
+ "https://partner.steamgames.com/doc/store/review_process": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/review_process",
+  "blocked": false,
+  "page_title": "Review Process (Steamworks Documentation)"
+ },
+ "https://developer.apple.com/app-store/review/guidelines/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.apple.com/app-store/review/guidelines/",
+  "blocked": false,
+  "page_title": "App Review Guidelines - Apple Developer"
+ },
+ "https://www.gdcvault.com/play/1023996/BioWare-Embedded-QA-Your-Support": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023996/BioWare-Embedded-QA-Your-Support",
+  "blocked": false,
+  "page_title": "GDC Vault - BioWare Embedded QA: Your Support Class"
+ },
+ "https://martinfowler.com/articles/nonDeterminism.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://martinfowler.com/articles/nonDeterminism.html",
+  "blocked": false,
+  "page_title": "Eradicating Non-Determinism in Tests"
+ },
+ "https://partner.steamgames.com/doc/steamdeck/compat": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/steamhardware/compat",
+  "blocked": false,
+  "page_title": "Steam Deck and Steam Machine Compatibility Review (Steamworks Documentation)"
+ },
+ "https://developer.apple.com/distribute/app-review/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.apple.com/distribute/app-review/",
+  "blocked": false,
+  "page_title": "App Review - Distribute - Apple Developer"
+ },
+ "https://www.gdcvault.com/play/1021826/Automated-Testing-and-Instant-Replays": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1021826/Automated-Testing-and-Instant-Replays",
+  "blocked": false,
+  "page_title": "GDC Vault - Automated Testing and Instant Replays in Retro City Rampage"
+ },
+ "https://www.gdcvault.com/play/1018976/BioWare-QA-Partners-in-Development": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1018976/BioWare-QA-Partners-in-Development",
+  "blocked": false,
+  "page_title": "GDC Vault - BioWare QA - Partners in Development (Embed Model)"
+ },
+ "10.1037/0033-295X.84.3.231": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Telling more than we can know: Verbal reports on mental processes.",
+  "found_year": 1977,
+  "score": 1.0
+ },
+ "https://partner.steamgames.com/doc/steamdeck/recommendations": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/steamhardware/recommendations",
+  "blocked": false,
+  "page_title": "Getting your game ready for Steam Deck and Steam Machine (Steamworks Documentation)"
+ },
+ "https://support.google.com/googleplay/android-developer/answer/9842757?hl=en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://support.google.com/googleplay/android-developer/answer/9842757?hl=en",
+  "blocked": false,
+  "page_title": "Use a pre-launch report to identify issues - Play Console Help"
+ },
+ "https://www.gdcvault.com/play/1016021/Using-Technical-Testers-to-Reduce": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1016021/Using-Technical-Testers-to-Reduce",
+  "blocked": false,
+  "page_title": "GDC Vault - Using Technical Testers to Reduce Cost and Improve Quality in Your Titles"
+ },
+ "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/certification-requirements": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-certification-requirements-and-tests?view=gdk-2610",
+  "blocked": false,
+  "page_title": "Certification Tested XBOX Requirements for XBOX Games - Microsoft Game Development Kit | Microsoft Learn"
+ },
+ "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+  "blocked": false,
+  "page_title": "How to Report Bugs Effectively"
+ },
+ "https://www.st.cs.uni-saarland.de/publications/files/bettenburg-tr-2007.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.st.cs.uni-saarland.de/publications/files/bettenburg-tr-2007.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-topfailingtestcases": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-topfailingtestcases?view=gdk-2610",
+  "blocked": false,
+  "page_title": "Top failing test cases - Microsoft Game Development Kit | Microsoft Learn"
+ },
+ "https://contributing.godotengine.org/en/latest/feedback/issues/issue_report_writing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://contributing.godotengine.org/en/latest/feedback/issues/issue_report_writing.html",
+  "blocked": false,
+  "page_title": "How to write a good issue report &mdash; Contributing to Godot"
  }
 }

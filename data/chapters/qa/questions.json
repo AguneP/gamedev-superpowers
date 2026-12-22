@@ -1,0 +1,147 @@
+{
+ "running-a-playtest": {
+  "question": "A tester walks past the hidden ladder three times and then asks where to go. What do you do first?",
+  "answers": [
+   "Ask what they think the game wants, and note where they looked",
+   "Point out the ladder, so they can test the rest of the level today",
+   "Ask whether a glowing marker on the ladder would have helped them"
+  ],
+  "why": "Being lost is the data. Pointing or suggesting a fix ends it, and you learn nothing about what they expected to see.",
+  "practice": [
+   {
+    "question": "Every tester says the tutorial was clear, but your log shows most of them never used the dodge. What is the best reading?",
+    "answers": [
+     "The tutorial did not teach the dodge, so find where that lesson is missed",
+     "The dodge is an optional skill, since players say they understood it all",
+     "The group is too small to tell, so run the same build with more people"
+    ],
+    "why": "What people did outranks what they said. They cannot report a thing they never noticed."
+   },
+   {
+    "question": "Four of five players fail to see that a door can be broken. You have a clear fix and three more sessions tomorrow. What do you do?",
+    "answers": [
+     "Fix it tonight and let tomorrow's players try the new door",
+     "Keep the build as it is, so all eight results can be compared",
+     "Add a text pop-up for now and remove it after the last session"
+    ],
+    "why": "These sessions are for finding and fixing problems. Once the problem and the fix are clear, more players failing the same door teach you nothing, and new players can test the fix."
+   }
+  ]
+ },
+ "bug-reports-and-triage": {
+  "question": "You ship in a week. Bug A crashes the game after a rare chain of menu actions. Bug B blocks the first level's exit one time in twenty. Which goes first?",
+  "answers": [
+   "B, because many players use that exit and it stops them for good",
+   "A, because a crash is always the most severe kind of bug there is",
+   "Neither, until both can be made to happen on every single attempt"
+  ],
+  "why": "Severity is only half of it. One player in twenty meets B on the first level and cannot go on. Waiting for a perfect repro would ship it.",
+  "practice": [
+   {
+    "question": "A tester writes: 'Inventory is broken, happens a lot.' What do you ask for first?",
+    "answers": [
+     "What they did just before, what they expected and what they saw",
+     "What they think is wrong in the inventory and how it should work",
+     "How serious they would rate it, so it can take its place in line"
+    ],
+    "why": "Without steps and the gap between expected and actual, nobody can reproduce it, and a severity for an unknown bug is a guess."
+   },
+   {
+    "question": "You change code that you think causes a crash you could never reproduce. How should the report be marked?",
+    "answers": [
+     "As a likely fix, left open until reports from the new build agree",
+     "As fixed, since the code that could cause the crash has changed",
+     "As not reproducible, and closed so the list stays easy to read"
+    ],
+    "why": "Nothing has shown that the crash is gone. Keep it in view and let evidence from the new build close it."
+   }
+  ]
+ },
+ "embedded-qa": {
+  "question": "A tester joins the design talk for a new trading screen. What is the most useful thing for them to do there?",
+  "answers": [
+   "Ask what happens if a player leaves or dies while a trade is open",
+   "Record the design as agreed, so it can be checked once it is built",
+   "Estimate how many days of testing the screen will need when done"
+  ],
+  "why": "Questions about interruptions change the design while change is cheap. The other two are useful, and neither prevents a bug.",
+  "practice": [
+   {
+    "question": "Your two testers sit with the combat and online teams. Players then hit a bug where loading a save breaks a quest. What did the setup miss?",
+    "answers": [
+     "Nobody owned the places where features meet, such as saves and quests",
+     "Embedded testers cannot catch save bugs, so a final test phase is needed",
+     "Two testers are too few to split up, so both should leave their teams"
+    ],
+    "why": "Embedding buys depth in one area. Someone still has to own the seams and look at the whole game."
+   },
+   {
+    "question": "A developer says: 'We have an embedded tester now, so I do not need to try my changes.' What is the best answer?",
+    "answers": [
+     "Try them anyway, so the tester's time goes on what you cannot foresee",
+     "Agreed, since a trained tester will find more in them than you would",
+     "Try the risky ones only, and leave the small changes for the tester"
+    ],
+    "why": "A change you never ran can fail in the obvious way, small ones included, and finding that wastes the tester."
+   }
+  ]
+ },
+ "automated-gameplay-tests": {
+  "question": "A test presses jump, waits 2 seconds and checks that the player landed. It fails about one run in thirty on the build machine. What is the best fix?",
+  "answers": [
+   "Check every frame for the landing, and fail only after a long timeout",
+   "Raise the wait to 5 seconds, so that a slow machine can finish in time",
+   "Retry up to three times, and pass the test if any one of the runs passes"
+  ],
+  "why": "The test assumes how long something takes. Polling ends as soon as it happens and waits as long as needed, and a failure still means something is wrong.",
+  "practice": [
+   {
+    "question": "You fix a bug where a picked up key vanishes after loading. Your new test passes. What is missing before you trust it?",
+    "answers": [
+     "Seeing it fail on the code as it was before the fix",
+     "Running it ten more times to see that it stays green",
+     "Adding checks for every other item in the inventory"
+    ],
+    "why": "A test that has never failed may not test the bug at all. With the wrong save path or the wrong item it stays green either way."
+   },
+   {
+    "question": "A test expects a door to report open on the same frame it is used. A cleanup moves that one frame later and the test fails. What should change?",
+    "answers": [
+     "The test should wait until the door is open, which is what players see",
+     "The cleanup should be undone, since it changed behaviour a test relies on",
+     "The test should wait exactly one frame, to match how the door works now"
+    ],
+    "why": "Assert outcomes, not internal timing. Waiting exactly one frame keeps the same weakness and moves it."
+   }
+  ]
+ },
+ "store-review-and-compatibility": {
+  "question": "A build passes every check when run from the build folder on your development PC. What is most likely still untested?",
+  "answers": [
+   "Whether it installs and starts on a machine with none of your tools",
+   "Whether the game rules work, since a build folder skips some code",
+   "Whether saving works, since a build run from a folder cannot write"
+  ],
+  "why": "Your PC has libraries, drivers and files that a player's may not. Steam reviewers use wiped machines for this reason.",
+  "practice": [
+   {
+    "question": "A controller's battery dies in the middle of a boss fight. Which behaviour is safest to ship?",
+    "answers": [
+     "Pause, let any controller take over, then resume on a button press",
+     "Keep the fight running, so the player can plug the same one back in",
+     "Return to the title screen, so the new controller starts clean"
+    ],
+    "why": "Xbox requires a way to set up a new active controller. Pausing is advised, and losing progress to a flat battery is the worst outcome."
+   },
+   {
+    "question": "Your smallest letters are 12 px tall at 1080p, and the UI scales with screen width. What happens at 1280x800 on a Steam Deck?",
+    "answers": [
+     "They drop to 8 px, under the 9 px minimum, so the text must grow",
+     "They stay at 12 px, since scaling moves the layout and not the text",
+     "They drop to about 9 px, which only just clears the Deck's minimum"
+    ],
+    "why": "1280 is two thirds of 1920, and two thirds of 12 px is 8 px. Measure the captured frame, not the font size in the editor."
+   }
+  ]
+ }
+}
