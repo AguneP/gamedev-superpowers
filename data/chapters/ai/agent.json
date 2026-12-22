@@ -231,7 +231,18 @@
    "What the AI is allowed to know: a guard that tracks a hidden player usually reads the real position in chase. Fix that in the decision code, not here.",
    "Collision layers: a guard that sees through one wall and not another is hitting a wrong layer or a missing collider.",
    "Feedback: a cone, a meter or a sound. Fair detection still feels random when the player cannot see it building."
-  ]
+  ],
+  "bar": {
+   "shipped": "Splinter Cell: Blacklist casts rays to eight bones of the player and needs a number of them visible, set by stance, before detection starts. A timer then runs, scaled by distance, light and the guard's state, and the HUD shows it so there is time to break line of sight. Far vision is a coffin-shaped box that widens and then narrows instead of an ever-widening cone. Sound distance is measured through the chain of doors and windows between rooms, so walls do not leak it, and guards react to changes such as a door left open, with a bark that says why.",
+   "tells": [
+    "A guard detects the player on the first frame a single ray touches them",
+    "The player cannot tell they are being noticed until the alarm",
+    "Guards far down a wide cone spot the player well off their line of sight",
+    "A step on the other side of a wall is heard as if the wall were not there",
+    "A guard the player never saw reacts and nothing shows what they heard or where they were"
+   ],
+   "source": "Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist"
+  }
  },
  "flow-fields": {
   "prompt": "Use a flow field when many units share a goal: build a cost grid, compute an integration field with a Dijkstra or BFS from the goal, derive a direction per cell (pointing to the lowest-cost neighbor, with corner-cutting rules), and let each unit sample the direction with bilinear blending, combined with separation steering. Cache fields per goal, split large maps into sectors with a high-level portal graph, and update only dirty sectors.",
@@ -308,7 +319,18 @@
    "Where enemies come from: out of view, ahead or behind, and with a sound that announces them. Enemies appearing in view is a spawn-point problem, not a pacing one.",
    "Items: health and ammo placed for the team's state soften a run without touching the enemies.",
    "Base difficulty: weak players overwhelmed in every phase need a different difficulty, not a different rhythm."
-  ]
+  ],
+  "bar": {
+   "shipped": "Left 4 Dead tracks an intensity value for each survivor, raised by damage taken in proportion, by being incapacitated or dragged off a ledge and by infected dying nearby, and decaying only while nothing is engaging them. The director fills the world until the highest value crosses a peak, holds 3 to 5 seconds more, lets the fight in progress end, then keeps threats minimal for 30 to 45 seconds or until the team has moved on. Spawns come from the navigation mesh around the survivors, out of their sight, and are removed behind them, so a few reused bodies feel like hundreds.",
+   "tells": [
+    "Waves arrive on a fixed timer whether the team is crushed or untouched",
+    "A rest starts in the middle of a fight, or the next wave starts seconds after one ends",
+    "An enemy appears where a player can see it spawn",
+    "Intensity falls while enemies are still attacking",
+    "Two runs put the same enemies in the same places"
+   ],
+   "source": "The AI Systems of Left 4 Dead"
+  }
  },
  "navmesh-generation": {
   "prompt": "Use the engine's navmesh (Recast-based) rather than writing one. Configure: cell size = agent radius / 2 to / 3, cell height = cell size / 2, agent radius, height, max climb, max slope. Build per-tile (tile size 32-128 cells) so dynamic changes rebuild only affected tiles. Query: A* over polygons then funnel/string-pull through portals; path following steers toward the next corner and replans when off-mesh. Separate navmeshes or agent types per radius class. Debug view: polygons, the polygon corridor, portals and the string-pulled path with corner count.",
@@ -375,7 +397,26 @@
    "action planner",
    "F.E.A.R. AI",
    "preconditions and effects"
-  ]
+  ],
+  "levers": [
+   "Actions and goals: what exists sets what can be planned",
+   "Costs, which pick between valid plans",
+   "World state facts, and checks done in code",
+   "Memory of failures, so replanning changes",
+   "Replan triggers and how often the planner runs",
+   "Squad layer above the individuals",
+   "Animation and barks, without which the player cannot see the plan"
+  ],
+  "bar": {
+   "shipped": "F.E.A.R. gives characters goals and actions and lets the planner find the order, with a cost per action to prefer one plan and a check in code for whether an action is possible here. A character records what blocked it, such as a door, and plans around it. Squads are formed by proximity and run group behaviors such as one member laying suppression fire while others advance, and the lines the characters speak tell the player the coordination is intended.",
+   "tells": [
+    "After an action fails, the same plan is made and fails again",
+    "Two valid plans are picked arbitrarily because actions have no cost",
+    "A new behavior needs hand-written transitions to every old one",
+    "Enemies act together and nothing the player hears or sees says so, so it reads as chance"
+   ],
+   "source": "Three States and a Plan: The A.I. of F.E.A.R."
+  }
  },
  "rvo-crowd-avoidance": {
   "prompt": "Use ORCA per the RVO2 library: for each neighbor within neighborDist (max N nearest, default 10) build a half-plane line {point = v_A + u/2, direction} from the truncated velocity obstacle with time horizon tau (cutoff circle, left leg, right leg cases; collision case uses 1/dt). Solve linearProgram2 (closest velocity to preferred within max speed satisfying all lines); on failure run linearProgram3 (minimize max violation). Preferred velocity comes from the path's next corner. Use a spatial grid for neighbor queries. Add a tiny deterministic perturbation to preferred velocity to break symmetry. Debug view: per agent velocity and preferred velocity, ORCA half-planes for a selected agent, overlap count.",
