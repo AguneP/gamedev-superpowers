@@ -18412,5 +18412,13 @@
   "final": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)",
   "blocked": false,
   "page_title": "Steam Controller (2026) - Wikipedia"
+ },
+ "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
+  "blocked": false,
+  "page_title": "Game Design Deep Dive: Creating the striking pixel art of Crawl"
  }
 }
