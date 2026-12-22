@@ -81,3 +81,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [How Naughty Dog defined melee attacks and behaviors in The Last of Us Part II](https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-) (Game Developer, 2021). Report on Ming-Lun Chou's GDC 2021 talk: attacks and behaviors as data, longer tells and a dodge.
 - [Building a Better Battle: The Halo 3 AI Objectives System](https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf) (Damián Isla, 2008). The layer above single attackers: where a squad holds and when it falls back.
 - [NavMeshAgent](https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html) (Unity). The agent that walks an enemy to its assigned place around the player.
+
+Shipped games:
+
+- **Ghost of Tsushima**: An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times. [Master of the Katana: Melee Combat in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=1ih5BxnJu2I)
