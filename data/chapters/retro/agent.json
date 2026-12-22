@@ -76,7 +76,25 @@
    "NES palette",
    "limited palette",
    "sprite recolor shader"
-  ]
+  ],
+  "levers": [
+   "How colors are ordered: ramps by hue decide what an index shift does",
+   "Which ranges are reserved for swapping, cycling and interface",
+   "The lookup table for light, fog, damage and team colors",
+   "Where the swap happens: hardware palette or a shader on indexed textures",
+   "The art pipeline that keeps every asset on the palette",
+   "Filtering: an index texture must be sampled without blending"
+  ],
+  "bar": {
+   "shipped": "Diablo lights a 256-color screen through the palette. Half of it (128) is for backgrounds and half for everything else, arranged in runs of 16 from dark to light, one run per hue; each map square has a light level, and a lookup table turns a color and a light level into the darker or lighter index. Sprites rendered from 3D models were mapped into the right half of the palette by a conversion step in the art pipeline.",
+   "tells": [
+    "Darkening by multiplying RGB creates colors that are not in the palette, or turns hues muddy",
+    "Art arrives with arbitrary colors and breaks when a palette is swapped",
+    "One index is used by unrelated things, so changing it recolors both",
+    "Every lit variant of a sprite is stored as a separate image"
+   ],
+   "source": "'Diablo': A Classic Game Postmortem"
+  }
  },
  "ordered-dithering": {
   "prompt": "Write a dither post-process with a mode switch: off, Bayer 4x4, Bayer 8x8, blue noise (a tileable 64x64 or 128x128 texture) and, for stills only, Floyd-Steinberg. Input is a float image in 0..1, output is quantized to N levels per channel (N from 2 to 16). Ordered form: out = floor(v * (N - 1) + threshold[x mod S, y mod S]) / (N - 1), with the threshold map in 0..1. Add a toggle that anchors the map to screen pixels or offsets it by an object or world coordinate. Add two debug views: the quantization error, and the difference between two frames with the camera moved by one pixel.",
