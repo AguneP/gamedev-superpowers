@@ -2,6 +2,7 @@
 import Button from '../../components/Button.astro';
 import Cartridge from '../../components/Cartridge.astro';
 import CaseShelf from '../../components/CaseShelf.astro';
+import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
 import {
@@ -10,6 +11,7 @@ import {
   chapterOf,
   findDemoScripts,
   firstSentences,
+  getConsole,
   getLesson,
   isDeepDive,
   lessonLevel,
@@ -19,7 +21,7 @@ import {
   stages,
 } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
-import { casePageUrl, lessonPageUrl, url } from '../../lib/site';
+import { casePageUrl, consolePageUrl, lessonPageUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
   const slugs = new Set<string>();
@@ -36,6 +38,8 @@ const study = sortedCases.find((item) => caseSlug(item) === Astro.params.slug)!;
 const currentIndex = sortedCases.indexOf(study);
 const previous = sortedCases[currentIndex - 1];
 const next = sortedCases[currentIndex + 1];
+
+const machine = study.console ? getConsole(study.console) : undefined;
 
 const engineLabels: Record<string, string> = { unity: 'Unity', unreal: 'Unreal Engine', godot: 'Godot' };
 
@@ -114,6 +118,12 @@ const bylinePills = [
         </ul>
         <div class="hero-actions">
           <Button href={study.url} target="_blank">Watch or read the original ↗</Button>
+          {machine && (
+            <a class="machine" href={consolePageUrl(machine.slug)}>
+              <span class="machine-photo"><ConsolePhoto item={machine} widths={[320]} sizes="5rem" eager /></span>
+              <span><small>The machine</small>{machine.name}</span>
+            </a>
+          )}
         </div>
       </div>
       <Cartridge study={study} eager spin />
@@ -366,6 +376,46 @@ const bylinePills = [
       width: 62%;
       justify-self: center;
     }
+  }
+
+  .machine {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  .machine:hover {
+    border-color: var(--color-accent-line);
+  }
+
+  .machine-photo {
+    display: grid;
+    place-items: center;
+    width: var(--size-gap);
+    height: var(--size-control-large);
+    padding: var(--space-1);
+    border-radius: var(--radius-mark);
+    background: var(--console-stage);
+  }
+
+  .machine-photo :global(img) {
+    width: 100%;
+    height: calc(var(--size-control-large) - 2 * var(--space-1));
+    object-fit: contain;
+  }
+
+  .machine small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-regular);
   }
 
   /* 3-part engineering breakdown */

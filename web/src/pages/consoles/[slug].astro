@@ -1,10 +1,11 @@
 ---
 import ConsolePhoto from '../../components/ConsolePhoto.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
 import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
-import { consoles, getLesson, type ConsoleRecord } from '../../lib/handbook';
+import { caseSlug, cases, consoles, getLesson, type ConsoleRecord } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
-import { consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
+import { casePageUrl, consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
 
 export function getStaticPaths() {
   return consoles.map((item, index) => ({
@@ -23,7 +24,9 @@ const { item, previous, next } = Astro.props;
 const year = releaseYear(item);
 const generation = generations.find(({ number }) => number === item.generation)!;
 const specs = (Object.keys(SPEC_LABEL) as (keyof typeof SPEC_LABEL)[]).filter((key) => item.specs[key]);
-const { photo } = item;
+const studies = cases.filter((study) => study.console === item.slug);
+const models = item.models ?? [];
+const modelsTitle = models.some((model) => model.region) ? 'Versions and later models' : 'Later models';
 const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Console: ${item.name}`, labels: 'consoles' })}`;
 ---
 
@@ -41,11 +44,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
     <header class="hero">
       <figure>
         <div class="stage"><ConsolePhoto item={item} widths={[480, 960]} sizes="(width < 60rem) 92vw, 44rem" eager /></div>
-        <figcaption>
-          Photo: <a href={photo.page}>{photo.author}</a>{' · '}
-          {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
-          {' · '}cut out and resized
-        </figcaption>
+        <figcaption><PhotoCredit photo={item.photo} /></figcaption>
       </figure>
       <div class="intro">
         <p class="kicker">{KIND_LABEL[item.kind]} · {generation.name}</p>
@@ -73,6 +72,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
             )
           }
         </dl>
+        <p class="compare-link"><a href={url(`consoles/compare/?c=${item.slug}`)}>Compare it with another console →</a></p>
       </div>
     </header>
 
@@ -97,6 +97,23 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
             }
           </ul>
         </section>
+        {
+          studies.length > 0 && (
+            <section>
+              <h2>How its games were built</h2>
+              <ul class="lessons">
+                {studies.map((study) => (
+                  <li>
+                    <a href={casePageUrl(caseSlug(study))}>
+                      <strong>{study.game}</strong>
+                      <span>{study.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
       </div>
 
       <div class="side">
@@ -106,16 +123,6 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
             {specs.map((key) => <div><dt>{SPEC_LABEL[key]}</dt><dd>{item.specs[key]}</dd></div>)}
           </dl>
         </section>
-        {
-          item.models && (
-            <section>
-              <h2>Later models</h2>
-              <ol class="models">
-                {item.models.map((model) => <li><span>{model.year}</span>{model.name}</li>)}
-              </ol>
-            </section>
-          )
-        }
         <section>
           <h2>Sources</h2>
           <ul class="sources">
@@ -129,6 +136,35 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
         </section>
       </div>
     </div>
+
+    {
+      models.length > 0 && (
+        <section>
+          <h2>{modelsTitle}</h2>
+          <ul class="models">
+            {models.map((model) => (
+              <li>
+                <figure>
+                  <div class="model-stage">
+                    {model.photo ? (
+                      <ConsolePhoto item={{ slug: model.photo.slug, name: model.name }} widths={[320, 640]} sizes="(width < 40rem) 92vw, 18rem" />
+                    ) : (
+                      <span>No photo we can use yet</span>
+                    )}
+                  </div>
+                  <figcaption>
+                    <span class="model-meta">{[model.year, model.region].filter(Boolean).join(' · ')}</span>
+                    <strong>{model.name}</strong>
+                    {model.note && <span class="model-note">{model.note}</span>}
+                    {model.photo && <small><PhotoCredit photo={model.photo} /></small>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <nav class="turn" aria-label="More consoles">
       {previous && <a href={consolePageUrl(previous.slug)} rel="prev"><span>← {releaseYear(previous)}</span>{previous.name}</a>}
@@ -155,7 +191,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
   }
 
   .crumbs a,
-  figcaption a {
+  figcaption :global(a) {
     color: inherit;
   }
 
@@ -282,18 +318,73 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
     font-size: var(--text-small);
   }
 
-  .models,
   .sources {
     display: grid;
     gap: var(--space-2);
     font-size: var(--text-body);
   }
 
-  .models span {
-    margin-right: var(--space-3);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
+  .compare-link {
     font-size: var(--text-small);
+  }
+
+  .models {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-min)), 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .models li {
+    min-width: 0;
+  }
+
+  .models figure {
+    align-content: start;
+  }
+
+  .model-stage {
+    display: grid;
+    place-items: center;
+    height: calc(var(--console-photo) + 2 * var(--space-4));
+    padding: var(--space-4);
+    border-radius: var(--radius-panel);
+    background: var(--console-stage);
+  }
+
+  .model-stage :global(img) {
+    display: block;
+    width: 100%;
+    height: var(--console-photo);
+    object-fit: contain;
+    filter: drop-shadow(var(--console-shadow));
+  }
+
+  .model-stage span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .models figcaption {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-text);
+    font-size: var(--text-body);
+  }
+
+  .model-meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-tiny);
+  }
+
+  .model-note {
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .models small {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
   }
 
   .sources li {
