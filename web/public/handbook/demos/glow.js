@@ -169,6 +169,12 @@
       }
       this.middle = was; return this;
     }
+    // A tube along the horizontal axis: rings of [x, y, z, half height, half width]. paint(height from -1 to 1, ring) gives the color.
+    tube(rings, n, paint) {
+      const at = (j, k) => { const [x, y, z, h, w] = rings[j], a = (k + 0.5) / n * Math.PI * 2; return [x, y + Math.sin(a) * h, z + Math.cos(a) * w]; }, was = this.middle;
+      for (let j = 0; j + 1 < rings.length; j++) for (let k = 0; k < n; k++) { const a = rings[j], b = rings[j + 1]; this.middle = [0, 1, 2].map((q) => (a[q] + b[q]) / 2); this.face([at(j, k), at(j, k + 1), at(j + 1, k + 1), at(j + 1, k)], paint(Math.sin((k + 1) / n * Math.PI * 2), j)); }
+      this.middle = was; return this;
+    }
     build() {
       const geometry = new T.BufferGeometry();
       for (const [name, list] of Object.entries(this.data)) geometry.setAttribute(name, new T.BufferAttribute(new Float32Array(list), name === 'glow' ? 1 : 3));
