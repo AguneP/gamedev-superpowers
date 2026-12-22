@@ -1,0 +1,353 @@
+{
+ "diegetic-and-non-diegetic": {
+  "prompt": "List every piece of information the player needs. For each, record when it is needed, how fast it must be read, how exact it must be and what missing it costs. Give each one a slot: screen overlay (non-diegetic), marker in the world that characters cannot see (spatial), screen effect standing for a body state (meta), or object or display that exists in the world (diegetic). Sort audio cues the same way: a sound with a source in the world, or music and interface sounds that only the player hears. Move an item into the world only if it stays readable in the worst case: smallest supported screen at normal viewing distance, darkest and busiest scene, usual camera angle. Keep an overlay or a hold-to-show fallback for anything exact or critical. Give every critical state a second channel (sound, rumble or animation). Drive all presentations from the same game data so an element can change slot without touching game logic.",
+  "symptoms": [
+   "HUD covers the screen and breaks immersion",
+   "players cannot read the ammo counter on the gun",
+   "players do not notice they are low on health",
+   "interface feels pasted on top of the world",
+   "players miss the in-world indicator",
+   "damage effect hides the enemies",
+   "how to make a game without a HUD"
+  ],
+  "engines": {
+   "unity": "Screen HUD: a Canvas in a Screen Space render mode. In-world panel: set the Canvas Render Mode to World Space and parent it to the object. Status drawn on a model: change a material property through a MaterialPropertyBlock. World sound: an AudioSource with spatialBlend 1; interface sound: spatialBlend 0.",
+   "unreal": "Screen HUD: a UMG widget added to the viewport. In the world: a Widget Component with Space set to World; Space set to Screen gives a spatial marker that always faces the player. Status on a model: a parameter on a Material Instance Dynamic.",
+   "godot": "Screen HUD: Control nodes under a CanvasLayer. In-world text: Label3D. In-world panel: draw Controls into a SubViewport and show its ViewportTexture on a mesh. World sound: AudioStreamPlayer3D; interface sound: AudioStreamPlayer."
+  },
+  "vr": "A HUD fixed to the view is hard to focus on and sits on top of near objects. Put information on the hands, tools or body, or on a panel placed in the world at a reading distance, and judge legibility in the headset.",
+  "avoid": "Do not remove information to make a screenshot cleaner. Do not force diegetic UI into a camera that cannot see it, such as a suit display in first person. Do not rely on a single channel for a critical state. Do not move the whole HUD at once: move one element and measure it.",
+  "verify": "Capture each element in the brightest, darkest and busiest scenes at the smallest supported screen size: every value must be readable. In a playtest, pause at random and ask for health, ammo and objective: compare correct answers with the overlay version. Play once muted and once in grayscale: every critical state must still be noticed. With damage effects at full strength, enemies and hazards must stay visible.",
+  "terms": [
+   "diegetic UI",
+   "non-diegetic UI",
+   "HUD",
+   "spatial UI",
+   "meta UI",
+   "in-world interface",
+   "immersion",
+   "health indicator",
+   "minimap",
+   "screen effects"
+  ],
+  "levers": [
+   "What is shown at all: an item nobody needs can be removed instead of moved",
+   "When it shows: always, on change, on request, only in danger",
+   "Slot: overlay, spatial, meta or diegetic",
+   "Size, contrast and position: whether it is read in time",
+   "Second channel: sound, rumble or animation for the same state",
+   "Camera: whether a thing on the body or weapon is in view",
+   "Player options: HUD scale, opacity and per-element switches"
+  ]
+ },
+ "environmental-storytelling": {
+  "prompt": "For each story space write one sentence stating what happened there and who it happened to, drawn from the game's premise. Build it as cause and effect: a cause, a visible chain of traces in the order the player will meet them, and an outcome. Use props that each carry a meaning on their own, one out-of-place object that provokes the question, and light and sightlines that put the first clue in view from the entrance. Keep required information out of the scene or repeat it elsewhere. Depict only actions the game's systems allow or clearly place in the past. Where the player acts on the world, keep decals, broken objects and bodies so the space also records their history, within a stated budget.",
+  "symptoms": [
+   "levels feel empty and lifeless",
+   "players do not care about the world",
+   "story only happens in cutscenes and text logs",
+   "props look randomly placed",
+   "players cannot tell what happened in a room",
+   "too much exposition dialogue",
+   "world feels like a movie set"
+  ],
+  "engines": {
+   "unity": "Build each vignette as a prefab and use Prefab Variants for changes. Stains, writing and scorch marks: the URP Decal Projector, after adding the Decal Renderer Feature; it does not project onto transparent surfaces.",
+   "unreal": "Place stains and writing with Decal Actors. Package a room or vignette as a Level Instance to reuse it; every instance shares the source, so vary with overrides.",
+   "godot": "Save each vignette as a scene and instance it. The Decal node draws stains and writing in the Forward+ and Mobile renderers, not in Compatibility, and Mobile limits how many can touch one mesh."
+  },
+  "vr": "Players lean in and inspect. Model both sides of props, keep writing large enough to read in the headset, and expect objects to be picked up and turned over.",
+  "avoid": "Do not scatter set dressing and call it story. Do not put information needed to progress only in the environment. Do not stage actions the player's verbs cannot produce as if they were happening now. Do not generate scenes from random props: place or template the chain of cause and effect.",
+  "verify": "Show the space to three people who have not read the design, with text logs and dialogue off, and ask what happened: most should state the intended event. Walk in from each entrance: the first clue must be visible without turning around. Search the level for the same vignette twice. Leave and return: the player's own marks must still be there.",
+  "terms": [
+   "environmental storytelling",
+   "set dressing",
+   "vignette",
+   "mise-en-scene",
+   "embedded narrative",
+   "show don't tell",
+   "graffiti",
+   "decals",
+   "world building"
+  ],
+  "levers": [
+   "The event chosen: a scene tied to the premise says more than a generic one",
+   "Chain of traces: cause and effect the player can reconstruct",
+   "Sightlines and light: whether the clue is seen at all",
+   "Pace of the space: a quiet moment to look, or combat that runs past it",
+   "Contrast: one object that does not belong",
+   "Persistence: whether the player's own actions stay visible",
+   "A line of dialogue or a log: a second route for what must not be missed"
+  ],
+  "bar": {
+   "shipped": "Each scene draws on the premise and shows a chain of cause and effect the player can reconstruct without being told. Elements mean something on their own as well as together, nothing on show contradicts what the player can do, and the player's own marks persist and add to the history.",
+   "tells": [
+    "Props spread evenly with no order that points to an event",
+    "Corpses or debris posed as decoration with no tie to the premise",
+    "The meaning is only in a text log placed next to the scene",
+    "A depicted action that the player can never perform",
+    "Decals and broken objects vanish when the player looks away"
+   ],
+   "source": "What Happened Here? Environmental Storytelling"
+  }
+ },
+ "branching-structures": {
+  "prompt": "Before writing scenes, choose a shape per act (gauntlet, branch and bottleneck, sorting hat, quest, open map, time cave) and write down where paths rejoin. Store choices as a small set of named variables with a type, a default and the scenes that read them. After every choice, show within a few lines that it was heard: a reaction, a changed line or a visible consequence. Pay each tracked variable off at least once later. Keep the story graph as data with stable node IDs, validate it in a test (every node reachable, every path reaches an ending, no variable written and never read, no read before write) and support saving the current node plus variables.",
+  "symptoms": [
+   "choices do not matter",
+   "story branches are exploding",
+   "too much writing for one playthrough",
+   "players cannot tell their choice did anything",
+   "branching dialogue is impossible to test",
+   "stuck in a dialogue loop",
+   "all endings feel the same"
+  ],
+  "engines": {
+   "unity": "Keep the graph in a script language such as ink or Yarn Spinner, which have Unity integrations, or in ScriptableObjects with string IDs. Put story variables in one serializable object so saves are one write.",
+   "unreal": "Keep nodes as Data Table rows with a row name per node, and story flags as Gameplay Tags or a struct in the save game.",
+   "godot": "Keep the graph in a dialogue addon or in Resource files, and story variables in one autoload that the save system serializes."
+  },
+  "vr": "Choices have to be picked without a pointer on a flat menu: offer large world-space buttons, gestures or voice with a visible confirmation, and do not force a timed choice on a player who is looking elsewhere.",
+  "avoid": "Do not promise a branching story the budget cannot finish: count scenes per playthrough against scenes written before choosing a shape. Do not merge without reading state afterwards. Do not add a choice only to break up text. Do not index story progress by array position, which breaks saves when a scene is inserted.",
+  "verify": "Run an automated walker that takes every choice and report unreachable nodes, dead ends and variables never read. Count words written and words seen in an average run. Play two opposite runs and list the differences a player would notice. Load a save made before adding a scene: it must resume at the same place.",
+  "terms": [
+   "branching narrative",
+   "choice",
+   "branch and bottleneck",
+   "gauntlet",
+   "time cave",
+   "quest",
+   "sorting hat",
+   "delayed consequence",
+   "story flags",
+   "illusion of choice"
+  ],
+  "levers": [
+   "Shape: where paths split and where they meet",
+   "Acknowledgement: what the game says right after the choice",
+   "Delayed payoff: later scenes that read state",
+   "Choice quality: options the player can reason about and wants",
+   "Length of a run against total writing: how much each player sees",
+   "Replay support: skipping seen text, checkpoints"
+  ]
+ },
+ "storylets": {
+  "prompt": "Represent each storylet as data: stable ID, conditions over named world variables, effects, repeat policy (once, cooldown, always), priority or weight, and the content. Write a selector that collects the storylets whose conditions pass without side effects, applies the repeat policy, then picks by the chosen rule (player choice, weighted random, most specific). Apply effects only when one is actually played. Always keep a low-priority filler with no conditions. Order a storyline with one integer quality that each part tests and advances. Seed the random draw and save used IDs and cooldowns. Build a debug view listing every storylet with the first failing condition, and a way to set state by hand.",
+  "symptoms": [
+   "random events repeat too often",
+   "adding a side quest means editing the whole tree",
+   "events happen in an order that makes no sense",
+   "players see the same encounter again and again",
+   "content is never triggered",
+   "story needs to grow with updates",
+   "quality based narrative"
+  ],
+  "engines": {
+   "unity": "One ScriptableObject per storylet, or Yarn Spinner node groups: nodes that share a title, each with a `when:` header, chosen by a saliency strategy (the default is random among the best least recently viewed).",
+   "unreal": "One Data Asset per storylet with a Gameplay Tag Query for tag conditions plus explicit numeric checks. Keep the selector in a subsystem so levels share it.",
+   "godot": "One Resource per storylet with conditions as data, StringName keys for variables, and the selector in an autoload."
+  },
+  "vr": "Deliver a storylet where the player can notice it: check where they are and what they are looking at before playing a scene in the world, and do not take control of the camera to show it.",
+  "avoid": "Do not replace a short linear plot with storylets. Do not let conditions call code with side effects. Do not rely on the order of files for priority. Do not ship without coverage data: conditions that no playthrough satisfies are dead content.",
+  "verify": "Simulate thousands of runs with random choices and report storylets never played, the longest repeat streak and any step where only the filler was available. Play one storyline from a clean state: its parts must arrive in order. Save, load and draw again: the same seed and state must give the same result. Checking conditions twice must leave state unchanged.",
+  "terms": [
+   "storylet",
+   "quality-based narrative",
+   "salience",
+   "precondition",
+   "deck",
+   "weighted random",
+   "repeatable content",
+   "Fallen London",
+   "node groups",
+   "emergent narrative"
+  ],
+  "levers": [
+   "Selection rule: player choice, weighted draw, most specific, planner",
+   "Condition granularity: how often each piece can appear",
+   "Repeat policy and cooldowns",
+   "Progress qualities: whether order holds",
+   "Amount of content per situation: more lines where the player returns often",
+   "Presentation: a menu, a place on the map or an interruption"
+  ]
+ },
+ "dialogue-scripting": {
+  "prompt": "Keep dialogue in script files in an existing language (ink or Yarn Spinner, or the engine's usual addon) and keep game code out of them. Expose to scripts a short, named list of variables and commands, and implement commands as functions the game registers. Give every translatable line a stable ID and generate string tables from the scripts. Compile or parse all scripts in the build and fail on errors, missing targets and undeclared variables. Save the runtime's own state plus variables, not a line number. Show one line at a time from the runtime, with skip, auto-advance, a text speed setting and a backlog.",
+  "symptoms": [
+   "dialogue is hardcoded in scripts",
+   "writers need a programmer to add a line",
+   "translating the game is painful",
+   "dialogue save breaks after an update",
+   "conversation conditions are a mess",
+   "how to add choices to dialogue",
+   "typos break dialogue at runtime"
+  ],
+  "engines": {
+   "unity": "ink with the ink-unity-integration package, which compiles .ink files on import, or Yarn Spinner, which adds line ID tags and exports strings as CSV and works with Unity Localization.",
+   "unreal": "Unreal has no built-in dialogue language. Keep lines as FText so they can be localized, load rows from Data Tables imported from CSV, or add a third-party ink or Yarn plugin after checking it supports your engine version.",
+   "godot": "The Dialogue Manager addon (cues written `~ name`, `Name: line`, conditions, mutations, static line IDs for translation) or GodotInk for ink, which needs the .NET build. Translate with tr() and CSV or gettext files."
+  },
+  "vr": "Subtitles belong in the world near the speaker or low in view, not glued to the face, and choices need targets big enough to point at. Let the player turn away without the conversation breaking.",
+  "avoid": "Do not invent a language when ink or Yarn covers the need. Do not put gameplay logic in dialogue files beyond reading state and calling registered commands. Do not build sentences from fragments that cannot be reordered in another language. Do not block input on text that cannot be skipped.",
+  "verify": "Break a script on purpose: the build must fail and name the file and line. Change a sentence and confirm its ID, translation and audio still match. Save mid-conversation, edit a later line, load: it must resume. Run a random walker through every conversation and report lines never reached. Switch language mid-game and check the longest strings fit.",
+  "terms": [
+   "dialogue system",
+   "ink",
+   "Yarn Spinner",
+   "dialogue tree",
+   "script language",
+   "localization",
+   "line ID",
+   "barks",
+   "subtitles",
+   "Dialogue Manager"
+  ],
+  "levers": [
+   "Language and tooling: how fast a writer can try a line",
+   "What scripts may read and change: coupling with the game",
+   "Line IDs and string tables: translation and voice",
+   "Presentation: pacing, skip, backlog, who is speaking",
+   "Validation in the build: errors found before players do",
+   "Hot reload: seeing an edit without restarting"
+  ]
+ },
+ "ludonarrative-alignment": {
+  "prompt": "Write the theme as one sentence about an action. Make a table of the player's main verbs and every reward and penalty (points, loot, progress, unlocks, achievements), and mark for each whether it supports, ignores or contradicts that sentence and the protagonist as written. For each contradiction choose one: change what is rewarded, change the verb, change the fiction around it, or keep it on purpose and have the story acknowledge it. Prefer a change of rules over added dialogue. Put the theme into the main loop before adding it to cutscenes. Keep reward values in data so they can be retuned after playtests.",
+  "symptoms": [
+   "story says one thing and gameplay another",
+   "ludonarrative dissonance",
+   "players ignore the story",
+   "the hero is nice in cutscenes and a killer in gameplay",
+   "moral choices feel fake",
+   "theme does not come through",
+   "cutscenes and gameplay feel like two games"
+  ],
+  "engines": {
+   "unity": "No engine feature decides this. Keep rewards, costs and resource values in ScriptableObjects so designers can change what the game pays for without code.",
+   "unreal": "No engine feature decides this. Keep reward and cost values in Data Assets or Data Tables so they can be retuned per playtest.",
+   "godot": "No engine feature decides this. Keep reward and cost values in Resource files that designers edit."
+  },
+  "vr": "Physical acts carry more weight when performed with the hands. Check that gestures you reward are ones the story would want the player to make, and avoid forcing the body into an act the player would refuse.",
+  "avoid": "Do not patch a contradiction with more exposition. Do not punish players for doing what the only reward told them to do. Do not remove a fun verb before trying to change what it means or what it costs. Do not treat every gap as a bug: a deliberate one needs the story to notice it.",
+  "verify": "Let testers play without cutscenes or text and ask what the game is about and who their character is: compare with the written theme. Log which rewards players chase and check none of the top three contradicts the story. List every achievement and ask whether the protagonist would be proud of it. After a change of rules, repeat the first test.",
+  "terms": [
+   "ludonarrative dissonance",
+   "ludonarrative harmony",
+   "theme",
+   "mechanics as metaphor",
+   "verbs",
+   "reward",
+   "morality system",
+   "player character"
+  ],
+  "levers": [
+   "What the rules pay for",
+   "Which verbs exist and how they feel",
+   "The protagonist and setting: fiction that makes the verbs believable",
+   "Acknowledgement: characters who react to what the player actually did",
+   "Control scheme: what the hands have to do",
+   "How much happens in cutscenes against in play"
+  ]
+ },
+ "narrative-pacing-and-framing": {
+  "prompt": "Chart the intended intensity over a level or run before building it: build, peak, release, and where story is delivered. Put dialogue, reveals and choices in the low points and let combat interrupt or delay them. For repeatable content, implement a director: a per-player intensity value raised by damage, near kills and other stress, decaying only when not engaged, driving phases build up, sustain peak, peak fade and relax with a minimum length each. For authored content, shape intensity with space (safe rooms, travel, views) and gates. Frame repetition and failure in the fiction: vary the lines by cause of death and progress, never repeat one back to back, and keep restart short.",
+  "symptoms": [
+   "combat is nonstop and tiring",
+   "game feels slow and boring in the middle",
+   "story is drowned out by action",
+   "players skip all the dialogue",
+   "dying feels like wasted time",
+   "every level has the same rhythm",
+   "ending feels flat"
+  ],
+  "engines": {
+   "unity": "Author fixed beats with Timeline. A director is a plain component holding intensity and phase that spawners and dialogue query.",
+   "unreal": "Author fixed beats with Sequencer. Run the director's phases in a StateTree or a world subsystem that spawners and dialogue query.",
+   "godot": "A director autoload that emits a signal on phase change. AudioStreamInteractive moves between music clips through a transition table when the phase changes."
+  },
+  "vr": "Peaks are stronger and tire the body faster. Make relief longer than on a flat screen, never move the camera for a story beat, and leave a place to stand still.",
+  "avoid": "Do not tune pacing by adding enemies everywhere. Do not let a director remove set-piece fights the story depends on. Do not force story into a scene the player replays after each death. Do not copy another game's phase lengths without watching your own players.",
+  "verify": "Log intensity, phase and story events over time for several runs and plot them: peaks must be followed by release, and runs must not all peak at the same moments. Count story lines that started during combat. Time from death to control. Ask testers to draw the level's ups and downs afterwards and compare with the chart.",
+  "terms": [
+   "pacing",
+   "intensity curve",
+   "AI director",
+   "peak-end rule",
+   "framing",
+   "safe room",
+   "tension and release",
+   "roguelite",
+   "narrative beats"
+  ],
+  "levers": [
+   "Encounter density and timing",
+   "Length and content of quiet stretches",
+   "Where story sits relative to fights",
+   "Space: corridors, open areas and travel time",
+   "Music and light that signal the phase",
+   "Framing of failure and repetition",
+   "The last few minutes: what the player leaves with"
+  ],
+  "bar": {
+   "shipped": "Pacing follows a measured intensity for each player that rises with stress and decays only while they are not engaged. The director builds to a peak, sustains it 3 to 5 seconds, waits for a natural break, then relaxes for 30 to 45 seconds or until the team has moved far enough on. Boss encounters are left outside the system.",
+   "tells": [
+    "Encounters arrive on a fixed timer whatever just happened",
+    "Relief begins while enemies are still attacking",
+    "Story lines play during combat and are lost",
+    "Every run peaks in the same places"
+   ],
+   "source": "The AI Systems of Left 4 Dead"
+  }
+ },
+ "dynamic-dialogue-rules": {
+  "prompt": "Implement a rule matcher. A query is a set of named facts gathered from the event, the speaker, the speaker's memory and the world; walk those sources without copying them. A rule has criteria over facts, each stored as an inclusive interval (intern strings to integers), a response and optional memory writes, expiry and follow-up. All criteria must pass and a missing fact fails. Return the passing rule with the most criteria, random among ties from a seeded generator. Bucket rules by speaker and concept, sort each bucket by criteria count and stop at the first lower count after a match. Reject unknown fact names at load. Dispatch follow-ups when the line ends and match them against facts at that time. Keep lines as IDs, separate priority and cooldown for audio overlap, and provide a query log that names the failing criterion of every candidate.",
+  "symptoms": [
+   "characters repeat the same barks",
+   "NPC lines ignore what is happening",
+   "bark system is a giant if else",
+   "companions feel unaware",
+   "two characters talk over each other",
+   "dialogue plays after the situation changed",
+   "writers cannot add new contextual lines"
+  ],
+  "engines": {
+   "unity": "Rules as ScriptableObject data loaded into the dictionary of buckets; Yarn Spinner node groups with a custom saliency strategy if the lines already live in Yarn. Play voice on an AudioSource per speaker.",
+   "unreal": "Rules in Data Tables imported from CSV so writers can work in a spreadsheet; Gameplay Tags for concepts and state. Keep the matcher in a subsystem.",
+   "godot": "Rules as Resource files or a loaded table, StringName for fact keys and values, the matcher in an autoload and one AudioStreamPlayer3D per speaker."
+  },
+  "vr": "Lines should come from the speaker's position so the player can tell who spoke, and a companion should not talk just because the player looked away and back.",
+  "avoid": "Do not build this for a handful of barks: a list with a cooldown is enough. Do not let rules call arbitrary code to test criteria before measuring a need. Do not add spatial trees over criteria; partition first. Do not use it for player-driven conversation trees.",
+  "verify": "Unit-test that a more specific rule beats a general one, a missing fact rejects and equal scores all occur over many seeds. Run a long bot playthrough and report rules never fired and the most repeated lines. Interrupt a two-character exchange by changing a fact between lines: the reply must not play. Time the worst bucket on the slowest target and keep it inside the frame's audio budget. Save, load and confirm used rules stay used.",
+  "terms": [
+   "contextual dialogue",
+   "barks",
+   "response rules",
+   "fuzzy pattern matching",
+   "facts and criteria",
+   "specificity",
+   "salience",
+   "dynamic dialogue",
+   "Left 4 Dead",
+   "Elan Ruskin"
+  ],
+  "levers": [
+   "Facts offered to the query: a writer cannot react to what is not there",
+   "Number of rules per situation: variety",
+   "Memory and cooldowns: repetition",
+   "Priority and overlap rules in audio: who is heard",
+   "Trigger frequency: how often characters look for something to say",
+   "Recording variations per line",
+   "Bucketing keys: lookup time"
+  ],
+  "bar": {
+   "shipped": "Queries carry every fact available, so writers add special cases without code. The most specific passing rule wins with random choice among equals, responses hold several recorded takes, rules write memory with optional expiry, follow-ups are matched when a line ends so interruptions need no extra code, rules are partitioned for lookup, and debugging tools work while the game runs.",
+   "tells": [
+    "The same line for the same event every time",
+    "A reply plays after the listener has been grabbed or left",
+    "Adding a line for a new circumstance needs a programmer",
+    "Nobody can say why a line did not play"
+   ],
+   "source": "AI-driven Dynamic Dialog through Fuzzy Pattern Matching"
+  }
+ }
+}

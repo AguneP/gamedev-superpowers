@@ -17162,5 +17162,291 @@
   "final": "https://swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want",
+  "blocked": false,
+  "page_title": "Game UI Discoveries: What Players Want"
+ },
+ "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 103 - Microsoft Game Dev | Microsoft Learn"
+ },
+ "https://www.gamedeveloper.com/design/environmental-storytelling-creating-immersive-3d-worlds-using-lessons-learned-from-the-theme-park-industry": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/environmental-storytelling-creating-immersive-3d-worlds-using-lessons-learned-from-the-theme-park-industry",
+  "blocked": false,
+  "page_title": "Environmental Storytelling: Creating Immersive 3D Worlds Using Lessons Learned from the Theme Park Industry"
+ },
+ "https://aftermath.site/left-4-dead-graffiti-valve-interview/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://aftermath.site/left-4-dead-graffiti-valve-interview/",
+  "blocked": false,
+  "page_title": "Left 4 Dead’s Graffiti Is So Memorable Because It Was Made By People—A Whole Lot Of People"
+ },
+ "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/",
+  "blocked": false,
+  "page_title": "Standard Patterns in Choice-Based Games | These Heterogenous Tasks"
+ },
+ "https://www.gamedeveloper.com/design/how-i-gone-home-i-s-design-constraints-lead-to-a-powerful-story": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-i-gone-home-i-s-design-constraints-lead-to-a-powerful-story",
+  "blocked": false,
+  "page_title": "How Gone Home's design constraints lead to a powerful story"
+ },
+ "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+  "blocked": false,
+  "page_title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures &#8211; Emily Short&#039;s Interactiv"
+ },
+ "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+  "blocked": false,
+  "page_title": "ink/Documentation/WritingWithInk.md at master · inkle/ink · GitHub"
+ },
+ "https://emshort.blog/2019/11/29/storylets-you-want-them/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://emshort.blog/2019/11/29/storylets-you-want-them/",
+  "blocked": false,
+  "page_title": "Storylets: You Want Them &#8211; Emily Short&#039;s Interactive Storytelling"
+ },
+ "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.choiceofgames.com/2011/07/by-the-numbers-how-to-write-a-long-interactive-novel-that-doesnt-suck/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.choiceofgames.com/2011/07/by-the-numbers-how-to-write-a-long-interactive-novel-that-doesnt-suck/",
+  "blocked": false,
+  "page_title": "By the Numbers: How to Write a Long Interactive Novel That Doesn&#8217;t Suck - Choice of Games LLC"
+ },
+ "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/node-groups": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/node-groups",
+  "blocked": false,
+  "page_title": "Node Groups | Yarn Spinner"
+ },
+ "http://www.worch.com/files/gdc/What_Happened_Here_Web_Notes_Small.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.worch.com/files/gdc/What_Happened_Here_Web_Notes_Small.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md",
+  "blocked": false,
+  "page_title": "ink/Documentation/RunningYourInk.md at master · inkle/ink · GitHub"
+ },
+ "http://web.archive.org/web/20201028223402/http://web.mit.edu/~21fms/People/henry3/games&narrative.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://web.archive.org/web/20201028223402/http://web.mit.edu/~21fms/People/henry3/games&narrative.html",
+  "blocked": false,
+  "page_title": "Henry Jenkins"
+ },
+ "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency",
+  "blocked": false,
+  "page_title": "Saliency | Yarn Spinner"
+ },
+ "https://gamedeveloper.com/programming/deep-dive-yarn-spinner": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/deep-dive-yarn-spinner",
+  "blocked": false,
+  "page_title": "Deep Dive: Developing Yarn Spinner, a writer-focused tool for creating interactive dialogue"
+ },
+ "https://gdcvault.com/play/1017723/Crafting-Destruction-The-Evolution-of": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1017723/Crafting-Destruction-The-Evolution-of",
+  "blocked": false,
+  "page_title": "GDC Vault - Crafting Destruction: The Evolution of the Dead Space User Interface"
+ },
+ "https://docs.yarnspinner.dev/yarn-spinner-for-unity/assets-and-localization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.yarnspinner.dev/yarn-spinner-for-unity/assets-and-localization",
+  "blocked": false,
+  "page_title": "Localisation and Assets | Yarn Spinner"
+ },
+ "https://publications.lib.chalmers.se/records/fulltext/111921.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://publications.lib.chalmers.se/records/fulltext/111921.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gdcvault.com/play/1022112/Level-Design-in-a-Day": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1022112/Level-Design-in-a-Day",
+  "blocked": false,
+  "page_title": "GDC Vault - Level Design in a Day: The Level Design of Gone Home"
+ },
+ "https://eprints.whiterose.ac.uk/id/eprint/130581/1/Diegesis_and_immersion_final.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://eprints.whiterose.ac.uk/id/eprint/130581/1/Diegesis_and_immersion_final.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gamespot.com/articles/uncharted-2-and-4-director-talks-about-solving-lud/1100-6472610/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://gamespot.com/articles/uncharted-2-and-4-director-talks-about-solving-lud/1100-6472610/",
+  "blocked": true
+ },
+ "https://giantbomb.com/articles/a-tale-of-one-game/1100-4736/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://giantbomb.com/articles/a-tale-of-one-game/1100-4736/",
+  "blocked": true
+ },
+ "https://emshort.blog/2020/01/21/pacing-storylet-structures/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://emshort.blog/2020/01/21/pacing-storylet-structures/",
+  "blocked": false,
+  "page_title": "Pacing Storylet Structures &#8211; Emily Short&#039;s Interactive Storytelling"
+ },
+ "https://ciigar.csc.ncsu.edu/files/bib/Fendt2012-IllusionOfAgency.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ciigar.csc.ncsu.edu/files/bib/Fendt2012-IllusionOfAgency.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/nathanhoad/godot_dialogue_manager/blob/main/docs/writing-dialogue.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/nathanhoad/godot_dialogue_manager/blob/main/docs/writing-dialogue.md",
+  "blocked": false,
+  "page_title": "godot_dialogue_manager/docs/writing-dialogue.md at main · nathanhoad/godot_dialogue_manager · GitHub"
+ },
+ "https://www.failbettergames.com/echo-bazaar-narrative-structures-part-two": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.failbettergames.com/news/echo-bazaar-narrative-structures-part-two",
+  "blocked": false,
+  "page_title": "Echo Bazaar Narrative Structures, part two | Failbetter Games"
+ },
+ "https://gdcvault.com/play/1023221/Ink-The-Narrative-Scripting-Language": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1023221/Ink-The-Narrative-Scripting-Language",
+  "blocked": false,
+  "page_title": "GDC Vault - Ink: The Narrative Scripting Language Behind '80 Days' and 'Sorcery!'"
+ },
+ "http://web.archive.org/web/20201215090936/https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://web.archive.org/web/20201215090936/https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html",
+  "blocked": false,
+  "page_title": "Ludonarrative Dissonance in Bioshock - Click Nothing"
+ },
+ "https://reason.com/2013/09/26/papers-please-politics-in-games-and-the/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://reason.com/2013/09/26/papers-please-politics-in-games-and-the/",
+  "blocked": false,
+  "page_title": "Papers, Please, Politics in Games, and the Growth of Indie Development: An Interview with Lucas Pope"
+ },
+ "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System",
+  "blocked": false,
+  "page_title": "GDC Vault - Do You Copy? Dialog System and Tools in 'Firewatch'"
+ },
+ "https://gdcvault.com/play/1027008/Independent-Games-Summit-Sparking-Curiosity": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1027008/Independent-Games-Summit-Sparking-Curiosity",
+  "blocked": false,
+  "page_title": "GDC Vault - Independent Games Summit: Sparking Curiosity-Driven Exploration Through Narrative in 'Outer Wilds'"
+ },
+ "https://gdcvault.com/play/1017980/We-Are-Not-Heroes-Contextualizing": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1017980/We-Are-Not-Heroes-Contextualizing",
+  "blocked": false,
+  "page_title": "GDC Vault - We Are Not Heroes: Contextualizing Violence Through Narrative"
+ },
+ "https://www.cs.mcgill.ca/~jeromew/data/COMP766/CHI2016/p5608-gutwin.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.mcgill.ca/~jeromew/data/COMP766/CHI2016/p5608-gutwin.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
