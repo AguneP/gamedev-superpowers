@@ -377,6 +377,50 @@
   }
  },
  {
+  "slug": "forgiveness-mechanics",
+  "num": "499",
+  "name": "Forgiveness beyond coyote time",
+  "level": "core",
+  "tagline": "Give a near miss the result the player meant",
+  "text": "You jump, clip the corner of a ledge by two pixels and fall. You pressed the right button at about the right moment, and the game answered with geometry. ==Forgiveness mechanics== are small hidden rules that give a near miss the result the player meant.\n\nCoyote time and input buffering forgive timing. Position can be forgiven too. In Celeste, if your head hits a corner on the way up, the game slides you around it, and a sideways dash that clips a ledge pops you up onto it. The shipped code allows 4 pixels for each, on a 320×180 screen. That is ==corner correction==. Celeste also halves gravity near the top of a jump while the button is held, which buys a moment to aim the landing.\n\nSeth Coster's GDC 2020 talk on Levelhead adds the same idea for shapes: make hazards hurt in a smaller area than they are drawn, make pickups collect from a larger one, and when an enemy contact could go either way, check the good outcome first. A retry button that players squeezed by accident had to be held for 0.3 seconds.\n\nThe cost is that every rule is one more case where the simulation does not do what it shows. Too generous and a gap no longer asks for anything, or the character visibly jerks sideways. Speedrunners will find each one, so decide which are part of the game.",
+  "sections": [
+   [
+    "When to use it",
+    "Precision platformers, action games with tight gaps, and any control where players say they did the right thing and failed. Use less where exactness is the point: simulations, some competitive games and puzzles about precise placement."
+   ],
+   [
+    "Implementation example",
+    "```\n# head bonk while rising: try to slide past the corner\nif velocity.y < 0 and blocked(pos + up):\n    for offset in [1, -1, 2, -2, 3, -3, 4, -4]:\n        side = pos + right * offset\n        if not blocked(side) and not blocked(side + up):\n            pos = side      # keep the upward speed\n            break\n\n# softer apex while jump is held\ngravity_scale = 0.5 if jump_held and abs(velocity.y) < apex_speed else 1.0\n```"
+   ],
+   [
+    "Common mistakes",
+    "Correcting through a wall because only the destination was checked. Sizes in pixels copied from a game with another resolution and character size. Apex hang that also applies to a fall off a ledge when no jump was made. Assists so large the player sees the snap. A rule that fires for enemies as well as the player by accident."
+   ]
+  ],
+  "related": [
+   [
+    "coyote-time",
+    "Coyote time"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "hitbox-hurtbox",
+    "Hitbox and hurtbox"
+   ],
+   [
+    "jump-arcs-from-height-and-time",
+    "Jump arcs from height and time"
+   ],
+   [
+    "kinematic-controller",
+    "Kinematic character controller"
+   ]
+  ]
+ },
+ {
   "slug": "camera-deadzone",
   "num": "12",
   "name": "Camera deadzone",
@@ -604,5 +648,49 @@
    },
    "caveat": "Burr measured motion smear, not game feel, and found that moving targets look far sharper than 120 ms of summing predicts. Applying the timing to hit stop is an inference, not a direct test."
   }
+ },
+ {
+  "slug": "frame-data-balance",
+  "num": "502",
+  "name": "Frame data as a balance tool",
+  "level": "deep",
+  "tagline": "Count who can act first, then give different characters different answers",
+  "text": "Two fighters, two completely different move sets. One player says the other character is broken, and \"it feels fast\" is all the evidence either side has. Frame data turns that argument into numbers you can check.\n\nEvery move has startup, active and recovery frames. What decides the next exchange is ==frame advantage==: how many frames sooner you can act than your opponent after the move hits or is blocked. Capcom publishes it for Street Fighter 6. Ryu's standing light punch becomes active on frame 4, leaves him 4 frames ahead on hit and 1 behind on block. Since 4 is enough, it can ==link== into itself on hit. His standing medium kick is 4 behind on block, so a defender in range with a 4-frame attack can ==punish== it.\n\nAsymmetry then becomes a set of trades you can read side by side: a fast poke that wins little, a slow kick that stays ahead even when blocked, a long weapon that loses when you get close. Matthew DeLucas proposes writing this table early, as a shared target for design and animation, and notes that it can expose an infinite combo before anyone plays it.\n\nThe cost is that the table leaves out most of a fight: reach, pushback, movement, how hard a move is to perform and how readable it looks. Equal numbers do not make equal characters.",
+  "sections": [
+   [
+    "When to use it",
+    "Fighting games and any action game where characters or weapons differ and timing decides exchanges. Skip it for games decided by positioning or economy, where frames change little."
+   ],
+   [
+    "Implementation example",
+    "```\n# first_active is the frame the hitbox first appears (1 = first frame)\ntotal = first_active - 1 + active + recovery\n# advantage when the move connects on its first active frame\nadvantage = stun_frames - (total - first_active)\nlinks    = [m for m in moves if m.first_active <= advantage_on_hit]\npunishes = [m for m in theirs if m.first_active <= -advantage_on_block]\n# both lists still need a range check\n```"
+   ],
+   [
+    "Common mistakes",
+    "Mixing two conventions for startup, which shifts every result by one frame. Forgetting that a later active frame changes the advantage. Ignoring pushback, so a punish on paper cannot reach. Hit stun longer than the next attack's startup with no scaling, which loops forever. Animation changed after the data was tuned."
+   ]
+  ],
+  "related": [
+   [
+    "attack-phases-and-cancel-windows",
+    "Attack phases and cancel windows"
+   ],
+   [
+    "hitbox-hurtbox",
+    "Hitbox and hurtbox"
+   ],
+   [
+    "hit-stop",
+    "Hit stop"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ],
+   [
+    "metrics-driven-balance",
+    "Metrics-driven balance"
+   ]
+  ]
  }
 ]

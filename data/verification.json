@@ -19160,5 +19160,211 @@
   "final": "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work",
   "blocked": false,
   "page_title": "GDC Vault - Advanced Graphics Summit: GPU Work Graphs: Welcome to the Future of GPU Programming"
+ },
+ "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-",
+  "blocked": false,
+  "page_title": "How Naughty Dog defined melee attacks and behaviors in The Last of Us Part II"
+ },
+ "https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i-",
+  "blocked": false,
+  "page_title": "Game Design Deep Dive: One-hit kills in Titan Souls"
+ },
+ "https://www.youtube.com/watch?v=2KQNpQD8Ayo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=2KQNpQD8Ayo",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=fbzhHSexzpY": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=fbzhHSexzpY",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=dKS2kaI3aXE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=dKS2kaI3aXE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/theory-aiding-asymmetrical-balance-with-frame-data",
+  "blocked": false,
+  "page_title": "Theory:  Aiding Asymmetrical Balance with Frame Data"
+ },
+ "https://www.thumbsticks.com/how-obsidian-fixed-combat-in-the-outer-worlds-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.thumbsticks.com/how-obsidian-fixed-combat-in-the-outer-worlds-2/",
+  "blocked": false,
+  "page_title": "How Obsidian fixed combat in The Outer Worlds 2 - Thumbsticks"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+  "blocked": false,
+  "page_title": "AnimationPlayer &mdash; Godot Engine (stable) documentation in English"
+ },
+ "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://doi.org/10.7551/mitpress/9525.001.0001": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://doi.org/10.7551/mitpress/9525.001.0001",
+  "blocked": true
+ },
+ "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for",
+  "blocked": false,
+  "page_title": "GDC Vault - Teaching by Design: Tips for Effective Tutorials from 'Mushroom 11'"
+ },
+ "https://gamedeveloper.com/design/rubber-banding-as-a-design-requirement": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/rubber-banding-as-a-design-requirement",
+  "blocked": false,
+  "page_title": "Rubber-Banding as a Design Requirement"
+ },
+ "https://www.streetfighter.com/6/en-us/character/ryu/frame": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.streetfighter.com/6/en-us/character/ryu/frame",
+  "blocked": false,
+  "page_title": "RYU FRAME DATA | STREET FIGHTER 6 | CAPCOM"
+ },
+ "https://www.leagueoflegends.com/en-us/news/dev/quick-gameplay-thoughts-2-25-comeback-mechanics/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.leagueoflegends.com/en-us/news/dev/quick-gameplay-thoughts-2-25-comeback-mechanics/",
+  "blocked": false,
+  "page_title": "Quick Gameplay Thoughts 2/25: Comeback Mechanics"
+ },
+ "https://www.gdcvault.com/play/1034254/Teaching-Complex-Games-Onboarding-Redesign": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1034254/Teaching-Complex-Games-Onboarding-Redesign",
+  "blocked": false,
+  "page_title": "GDC Vault - Teaching Complex Games: Onboarding Redesign for 'Rainbow Six Siege'"
+ },
+ "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+  "blocked": false,
+  "page_title": "Third-person camera with spring arm &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.youtube.com/watch?v=C7307qRmlMI": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=C7307qRmlMI",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1020512/Prime-Teach-Observe-Tutorializing-Innovative": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020512/Prime-Teach-Observe-Tutorializing-Innovative",
+  "blocked": false,
+  "page_title": "GDC Vault - Prime, Teach, Observe: Tutorializing Innovative Mechanics"
+ },
+ "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Using Spring Arm Components in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://gdcvault.com/play/1012211": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1012211",
+  "blocked": false,
+  "page_title": "GDC Vault - Design in Detail: Changing the Time Between Shots for the Sniper Rifle from 0.5 to 0.7 Seconds for Halo 3"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html",
+  "blocked": false,
+  "page_title": "Cinemachine Deoccluder | Cinemachine | 3.1.8"
+ },
+ "https://docs.unity3d.com/ScriptReference/Physics2D.CapsuleCast.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/physics2d/capsulecast",
+  "blocked": false,
+  "page_title": "CapsuleCast • Physics2D • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/ai/navmeshagent",
+  "blocked": false,
+  "page_title": "NavMeshAgent • UnityEngine.AI • 6000.7 • Unity Editor"
+ },
+ "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.sirlin.net/articles/slippery-slope-and-perpetual-comeback",
+  "blocked": false,
+  "page_title": "Slippery Slope and Perpetual Comeback &mdash; Sirlin.Net &mdash; Game Design"
  }
 }

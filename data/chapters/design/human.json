@@ -132,6 +132,58 @@
   }
  },
  {
+  "slug": "onboarding-tutorials",
+  "num": "498",
+  "name": "Onboarding and tutorials",
+  "level": "intro",
+  "tagline": "Teach one thing when it is needed, and only what players cannot work out",
+  "text": "A new player opens your game and meets a page of text. Most of it is about things they cannot use yet, so it is skipped or forgotten, and ten minutes later they are stuck. ==Onboarding== is everything that takes a stranger from the first screen to playing with confidence, and the tutorial is only one part of it.\n\nGeorge Fan's GDC 2012 talk on Plants vs. Zombies shows the working version. The first level has one plant, one zombie and one lane, so the rules can be seen. The shovel arrives in the fifth level and money much later. To get beginners to plant sunflowers first, the team changed a price instead of adding a paragraph: the sunflower dropped from 100 sun to 50, and the starting sun dropped from 200 to 50, which left one thing to click. That is teaching by ==arranging the choice==.\n\nExtra words are for the players who need them. Fan's game suggested planting further left only after a plant had died in a right-hand column. Players who were doing well never saw it.\n\nThe cost is that every step needs testing with people who have never played, and some games need much less teaching than their makers think. A study with over 45,000 players found that tutorials lengthened play in the most complex of three games and made no significant difference to engagement in the two simpler ones.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game with rules a player cannot discover by trying things: unusual controls, an economy, several systems that interact. A game built on familiar verbs may need only a safe first room. This lesson is about what to teach and when across the whole game; the level design lesson covers how one stage teaches one mechanic."
+   ],
+   [
+    "Implementation example",
+    "```\n# one hint per problem, shown only to players who have it\nif state.sunflowers < 3 and state.level_time > 60 and not seen('plant_more'):\n    show_hint('Plant at least 3 sunflowers', blocking=False)\n    mark_seen('plant_more')\n```"
+   ],
+   [
+    "Common mistakes",
+    "A separate tutorial mode that looks like homework. Teaching every system in the first five minutes. Freezing the game for a message the player did not ask for. Several messages or popups competing at once. Teaching a mechanic long before it can be used."
+   ]
+  ],
+  "related": [
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "affordances-signifiers-and-mental-models",
+    "Affordances, signifiers and mental models"
+   ],
+   [
+    "running-a-playtest",
+    "Running a playtest"
+   ]
+  ],
+  "brain": {
+   "fact": "Instruction is worth most where trying things does not reveal the rules. In an experiment with over 45,000 players across three games, tutorials raised play time by up to 29% in the most complex one and did not significantly improve engagement in the two simpler ones.",
+   "source": {
+    "kind": "paper",
+    "title": "The Impact of Tutorials on Games of Varying Complexity",
+    "by": "Erik Andersen et al.",
+    "year": 2012,
+    "venue": "CHI 2012",
+    "url": "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf",
+    "why": "Randomized comparison of eight tutorial designs in three games, with their limits stated."
+   }
+  }
+ },
+ {
   "slug": "telegraphing",
   "num": "67",
   "name": "Telegraphing attacks",
@@ -476,6 +528,94 @@
    [
     "balancing-with-simulation",
     "Balancing with simulation"
+   ]
+  ]
+ },
+ {
+  "slug": "combat-lethality",
+  "num": "500",
+  "name": "Lethality and hits to kill",
+  "level": "core",
+  "tagline": "Decide how fast a fight ends before you tune any health bar",
+  "text": "Your samurai cuts a man across the chest and he shrugs it off. You cut again, and again, and the sword might as well be a foam bat. Raising enemy health is the easy way to make a game harder, and it changes what every weapon means.\n\n==Lethality== is how quickly damage ends a fight, and the number to hold on to is ==hits to kill==: how many times a player must connect before this enemy falls. Ghost of Tsushima kept it in a narrow band. Theodore Fishman's GDC 2021 talk says Sucker Punch tried level differences and a protective second bar, found they broke the fantasy, and lowered the hits instead. With so little health, enemies had to block and parry, and players got a stagger meter and stances to break through. Harder settings raised enemy damage and aggression and left enemy health alone.\n\nThe band also has to survive progression. Obsidian first set health for The Outer Worlds 2 around the starting pistol's damage. Players in the opening region were soon dealing about twice as much, and playtests said the game was too easy.\n\nThe cost is that short fights leave little time for anything else. An enemy that dies in two hits cannot show a second behavior, and a player who dies in two needs clear warnings and a quick retry. Bosses often need their own rule: Sucker Punch's duels had to be longer, with a health bar.",
+  "sections": [
+   [
+    "When to use it",
+    "Any game where damage ends fights: action, shooters, RPGs, survival. Set the target before tuning weapons, health or difficulty. Damage and armor formulas decide the arithmetic; this decides what result the arithmetic should give."
+   ],
+   [
+    "Implementation example",
+    "```\n# derive health from the target, per point in the game\nfor stage in stages:\n    damage = expected_damage(stage)         # with the gear players really have\n    for enemy in roster:\n        hp[enemy, stage] = (enemy.hits_to_kill - 0.5) * damage\n# log actual hits per kill and compare with the target\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising health for every difficulty step. Balancing against the starting weapon. Showing big damage numbers that mean nothing without the health they are taken from. Using one lethality rule for crowds, duels and bosses. Lowering health without giving enemies a way to defend it."
+   ]
+  ],
+  "related": [
+   [
+    "damage-formulas",
+    "Damage formulas and armor"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "flow-and-difficulty",
+    "Flow and difficulty curves"
+   ],
+   [
+    "melee-enemy-behaviour",
+    "Designing melee enemies"
+   ],
+   [
+    "attack-phases-and-cancel-windows",
+    "Attack phases and cancel windows"
+   ]
+  ]
+ },
+ {
+  "slug": "melee-enemy-behaviour",
+  "num": "501",
+  "name": "Designing melee enemies",
+  "level": "core",
+  "tagline": "Decide who may attack now, and give everyone else something to do",
+  "text": "Eight enemies see you. All eight run in and swing at once, you cannot read any of them, and you die. Make them polite and take turns in single file, and the fight becomes a queue.\n\nThe usual answer is an ==attack token==: an enemy must get one before it may use an attack. id Software's 2018 GDC talk on DOOM describes tokens per kind of attack, with a cooldown when one is returned and more of them on higher difficulties. An enemy without a token does something else, such as a weaker attack, moving or taunting. Kingdoms of Amalur counted weight instead: each creature took up part of the player's capacity, and each attack did too, so a troll used up more than a soldier.\n\nSpacing carries the other half. In Amalur, creatures with permission stepped inside an inner circle and the rest waited outside, so you could see who the threat was. Ghost of Tsushima let one enemy start winding up while another finished, as long as the hits landed at separate times. Each attack needs a ==tell== long enough to answer: Naughty Dog made melee wind-ups longer and clearer for The Last of Us Part II and added a dodge.\n\nThe cost is believability. A crowd that waits too obviously looks staged, and limits that are too strict make ten enemies play like one.",
+  "sections": [
+   [
+    "When to use it",
+    "Brawlers, action adventures and shooters with melee enemies, whenever more than one can reach the player. Single duels need spacing and tells but no token limit."
+   ],
+   [
+    "Implementation example",
+    "```\n# a small director shared by all enemies\ndef request(enemy, attack):\n    if used + attack.weight > capacity[difficulty]: return False\n    if now < cooldown.get(attack.kind, 0):           return False\n    used += attack.weight\n    return True\n# release on finish, stagger, death and despawn\n```"
+   ],
+   [
+    "Common mistakes",
+    "A token that is never returned when its holder dies. Waiting enemies standing still and staring. Two wind-ups that hit in the same instant from opposite sides. Attacks from off screen with no sound. Fixing an unfair fight by cutting health when the problem is how many may attack."
+   ]
+  ],
+  "related": [
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "combat-lethality",
+    "Lethality and hits to kill"
+   ],
+   [
+    "encounter-design",
+    "Combat encounters"
+   ],
+   [
+    "steering-behaviors",
+    "Steering behaviors"
+   ],
+   [
+    "attack-phases-and-cancel-windows",
+    "Attack phases and cancel windows"
    ]
   ]
  },

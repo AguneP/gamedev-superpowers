@@ -136,5 +136,63 @@
     "why": "Spreadsheets inevitably diverge from real code as reload timings, status ticks, and hitbox rules evolve. Headless simulations driven directly by the game's actual data tables and combat resolver keep balance models truthful."
    }
   ]
+ },
+ "value-chains": {
+  "question": "In a life sim, testers gather fiber for ten minutes, then stop and ask why. Gathering animations and sounds tested well. What should the designer check first?",
+  "answers": [
+   "Whether anything they want consumes fiber, and whether they can see that it does",
+   "Whether fiber drops often enough, so that each swing feels more generous than now",
+   "Whether gathering needs a timing minigame, so the action holds interest by itself"
+  ],
+  "why": "A pleasant action with nothing pulling on its output soon stops. More drops make a surplus of something unwanted, and a minigame decorates a chain that still ends nowhere.",
+  "practice": [
+   {
+    "question": "Two dungeons both reward only XP. Nearly everyone farms the first and the second, costly to build, is empty. What change makes both matter?",
+    "answers": [
+     "Give each a different material and require both for the upgrade that players want",
+     "Raise the second dungeon's XP until both pay exactly the same amount per minute",
+     "Lower the XP from the first dungeon so that players are pushed toward the second"
+    ],
+    "why": "With one shared currency, players pick whichever is a little better. Two required outputs create pull on both. Exact parity is never exact for long."
+   },
+   {
+    "question": "A game sells five cosmetic items once each, while daily quests pay coins forever. After a month, coins stop motivating. Which addition addresses the cause?",
+    "answers": [
+     "A repeatable or rising-price sink that keeps wanting coins as long as they arrive",
+     "A sixth cosmetic item priced high enough to take about a month of daily quests",
+     "Larger daily payouts, so that the coins keep feeling like a meaningful reward"
+    ],
+    "why": "An endless source swamps one-time sinks. A bigger price only delays it, and bigger payouts deepen the surplus."
+   }
+  ]
+ },
+ "systemic-feedback": {
+  "question": "In a 30-minute team game, the side ahead at minute 8 almost always wins, and many losers quit. Kills give gold that buys permanent power. Which change targets the cause?",
+  "answers": [
+   "Pay extra for defeating players who are far ahead, and limit how much one kill snowballs",
+   "Give the trailing team a free periodic damage bonus that grows with the gold difference",
+   "Hide the gold and kill totals so that the losing side does not know the game is decided"
+  ],
+  "why": "A bounty makes the comeback something the trailing side does, and a smaller snowball keeps the lead from deciding alone. A free bonus hands out wins, and hiding totals leaves the game just as decided.",
+  "practice": [
+   {
+    "question": "After adding strong catch-up income, leaders start holding back on purpose until the last minutes, and early fights feel pointless. What does this show?",
+    "answers": [
+     "The catch-up outweighs the lead, so early success no longer improves the chance to win",
+     "The match is too short for players to feel how the income changes their position",
+     "Players have not learned the new income rule yet and will soon play the early game"
+    ],
+    "why": "If being behind pays better than being ahead, the best play is to trail. Reduce or cap the catch-up until leading is still worth it."
+   },
+   {
+    "question": "Testers lose a card match to one huge random effect in the last turn and say they learned nothing. What best keeps variety and restores the lesson?",
+    "answers": [
+     "Move randomness earlier, where players can see it and still plan a response to it",
+     "Remove all randomness so that every result follows only from the two players' choices",
+     "Show the random effect's odds in a tooltip after it has decided the match"
+    ],
+    "why": "Randomness that arrives before the decision is something to play around. Arriving after, it cuts the link between choices and result."
+   }
+  ]
  }
 }

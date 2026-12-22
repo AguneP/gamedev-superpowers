@@ -356,5 +356,164 @@
    "UI hit target",
    "infinite screen edges"
   ]
+ },
+ "onboarding-tutorials": {
+  "prompt": "Before writing any tutorial, list what a new player must know, and for each item say whether the game already shows it when the player tries it. Teach only the rest. Put each item in normal play right before its first use, one new thing at a time, with a level or two to use it before the next. Prefer changing the situation (one unit, one lane, one affordable choice) to adding text. Where text is needed, use one short non-blocking line that names the action, and trigger hints from what the player is doing wrong, once each, so players who are doing well never see them. Keep a way to skip and a way to look something up.",
+  "symptoms": [
+   "players quit in the first ten minutes",
+   "players skip the tutorial and then ask how to play",
+   "players never use a mechanic that was explained at the start",
+   "a new player does not know what to do on the first screen",
+   "the tutorial feels like homework",
+   "experienced players complain about being held by the hand"
+  ],
+  "engines": {
+   "unity": "Keep each hint as a ScriptableObject with its trigger condition and seen flag; log step reached and hint shown with Analytics custom events; bind prompts to Input System actions so the right button glyph shows.",
+   "unreal": "Hint definitions in a Data Table or Data Assets; a subsystem that checks trigger conditions from gameplay events; UMG widgets that do not take input focus.",
+   "godot": "Hint definitions as custom Resources; an autoload that listens to gameplay signals and records seen hints in the save; show text in a Control with mouse_filter set to ignore."
+  },
+  "vr": "Text is harder to read and a locked camera is unsafe. Show the motion with hands or a ghost object placed where the player is already looking, and give time to try it before anything threatens them.",
+  "avoid": "Don't add a tutorial for verbs the genre's players already know, or for a game whose rules appear on the first try. Don't block input to force a sequence unless a test shows players cannot find the control otherwise: the Andersen study found no engagement gain from restricting freedom. Don't answer every playtest failure with text before checking whether the interface or level caused it.",
+  "verify": "Watch five people who have never seen the game, without helping. Log, per step, the time to first successful use and whether the player uses it again unprompted. Compare a build without the tutorial step against one with it before keeping it. Count the words on screen at once and the number of blocking popups in the first session.",
+  "terms": [
+   "onboarding",
+   "tutorial",
+   "first time user experience",
+   "FTUE",
+   "contextual hints",
+   "adaptive messaging",
+   "staggered mechanics",
+   "learn by doing",
+   "teach new players",
+   "first session"
+  ],
+  "levers": [
+   "when a mechanic is introduced: whether it can be used right away",
+   "the situation: how many wrong things the player is able to do",
+   "defaults and prices: which choice a beginner makes first",
+   "visual design: how much is understood without words",
+   "hint trigger: who sees a message and who is left alone",
+   "message length and blocking: whether it is read or dismissed",
+   "pace of new mechanics: overload against boredom",
+   "theme and naming: how much players already know before playing"
+  ],
+  "bar": {
+   "shipped": "No section labeled as a tutorial; mechanics introduced over many levels, each just before use; the first level teaches by what it allows; hints that appear only for players showing the mistake they address; messages of one short sentence that do not freeze play.",
+   "tells": [
+    "A wall of text before the first input",
+    "Every system explained in the first level",
+    "An OK dialog that stops the action",
+    "The same messages shown to a player who is already doing it right"
+   ],
+   "source": "How I Got My Mom to Play Through Plants vs. Zombies"
+  }
+ },
+ "combat-lethality": {
+  "prompt": "Write the target first: hits to kill each enemy type at each stage, and hits the player can take from each, as ranges. Derive health and damage from the targets using the damage players really have at that stage, including upgrades and optional content, not the starting weapon. Where the target is low, protect it with enemy behavior (block, dodge, spacing) and give the player a readable way through. Scale difficulty by enemy damage, aggression, attack mix and timing windows before health. Give duels and bosses their own targets and show progress when a fight takes many hits. Keep the numbers in one table and log hits per kill in play.",
+  "symptoms": [
+   "enemies feel like sword sponges",
+   "bullet sponge enemies",
+   "my attacks feel weak and weightless",
+   "the game gets too easy after a few upgrades",
+   "hard mode just takes longer",
+   "boss fights are over in seconds",
+   "players die before they understand what hit them"
+  ],
+  "engines": {
+   "unity": "Keep hits-to-kill targets in a ScriptableObject or table and compute health at spawn; log hits per kill with Analytics custom events.",
+   "unreal": "Curve Tables or Data Tables keyed by stage for health and damage; with the Gameplay Ability System apply them as attributes and scalable floats in Gameplay Effects.",
+   "godot": "Custom Resources per enemy with target hits per stage; an autoload computes health from the expected damage and records hits per kill."
+  },
+  "vr": "Melee hit counts interact with how hard and how often players swing. Count hits by distinct swings with a minimum speed, or a wrist flick will end fights at once.",
+  "avoid": "Don't change lethality when the complaint is about feedback: weak hit reactions, sound or hit stop can make a correct number feel wrong. Don't force a narrow band onto games whose pleasure is number growth. Don't copy another game's hit counts: they depend on attack speed, enemy count and defense.",
+  "verify": "Script or bot the common fights and count hits and seconds to kill at each stage with low, typical and high gear. Flag any enemy outside its range. In playtests with players who rush and players who do everything, compare actual hits per kill and deaths with the targets, and ask whether upgrades felt like they mattered.",
+  "terms": [
+   "lethality",
+   "hits to kill",
+   "time to kill",
+   "TTK",
+   "sword sponge",
+   "bullet sponge",
+   "HP inflation",
+   "enemy health scaling",
+   "one hit kill",
+   "combat balance"
+  ],
+  "levers": [
+   "enemy health: hits to kill",
+   "player damage and upgrade steps: whether gear is felt",
+   "enemy damage: how many mistakes the player can make",
+   "enemy blocking, dodging and armor: how a low health pool survives",
+   "stagger and guard break: how the player gets through defense",
+   "attack speed and recovery: hits per second, so the same count takes longer or shorter",
+   "number of enemies and attackers at once: total length and pressure",
+   "hit feedback: how strong each hit feels at the same number",
+   "checkpoint distance: how costly high lethality is"
+  ],
+  "bar": {
+   "shipped": "Hit counts held in a narrow band charted per stage and difficulty; harder modes raise enemy damage and aggression without raising enemy health or stagger; enemies defend their low health and the player can break the defense; duels tuned separately with a health bar; models for players who do little, some or all optional content.",
+   "tells": [
+    "Difficulty levels that only multiply health",
+    "Upgrades that do not change any hit count",
+    "Health bars needed to tell whether a hit did anything",
+    "Bosses and fodder tuned by the same rule"
+   ],
+   "source": "Honoring the Blade: Lethality and Combat Balance in 'Ghost of Tsushima'"
+  }
+ },
+ "melee-enemy-behaviour": {
+  "prompt": "Add one combat coordinator per target. Enemies request permission before attacking; grant it from a capacity counted in tokens or weights, with a cooldown per attack kind and values per difficulty. Release it on finish, interruption, death and despawn. Assign positions around the player: attackers close, waiting enemies on an outer ring, spread around rather than stacked. Give waiting enemies behavior that shows intent (circle, threaten, reposition, weaker attack). Prefer on-screen and nearest enemies when granting, and let the one right in front of the player take over a token. Give every attack a readable wind-up, keep impact times apart, stop tracking before the hit, and define start conditions (range, facing, clear line) in data.",
+  "symptoms": [
+   "all the enemies attack me at once",
+   "enemies wait in line and attack one at a time",
+   "I get hit from behind by enemies I cannot see",
+   "melee enemies just run straight at the player",
+   "enemies clump on top of each other",
+   "fights with many enemies are unreadable",
+   "stunlocked by a group"
+  ],
+  "engines": {
+   "unity": "A coordinator MonoBehaviour owns the tokens; NavMeshAgent moves enemies to their ring positions; Animation Events or state callbacks release the token, plus OnDisable as a safety.",
+   "unreal": "A World Subsystem owns the tokens; Behavior Tree tasks request and release them, with Environment Query System queries to pick positions around the player; Anim Notify States mark tracking and hit windows.",
+   "godot": "An autoload or a node on the player owns the tokens; NavigationAgent3D for ring positions; release on the AnimationPlayer's finished signal and in _exit_tree."
+  },
+  "vr": "Attacks from behind are far harder to notice and turning takes effort. Keep attackers in the front arc more strictly, add spatial sound on every wind-up and allow fewer at once.",
+  "avoid": "Don't add a coordinator for a single enemy or for games where swarms that all hit are the point. Don't use it to cover attacks that cannot be read: fix the tell first. Don't let tokens make enemies passive; if the player can stand still safely, raise capacity or give waiting enemies weak attacks.",
+  "verify": "Draw each enemy's state, token and ring slot on screen. Log concurrent attackers, the time between impacts on the player, hits taken from off screen and token leaks (tokens held by dead or idle enemies). Run a long fight with random deaths and interrupts and check that used capacity returns to zero.",
+  "terms": [
+   "attack token",
+   "kung fu circle",
+   "attack slots",
+   "enemy coordination",
+   "combat director",
+   "melee AI",
+   "enemy spacing",
+   "crowd combat",
+   "brawler enemies",
+   "attack capacity",
+   "grid slots"
+  ],
+  "levers": [
+   "tokens or capacity: how many attack at once",
+   "attack weight: how much a heavy enemy crowds out the others",
+   "cooldown per attack kind: how often the same threat repeats",
+   "gap between impacts: whether each can be answered",
+   "wind-up length and clarity: whether it can be read",
+   "tracking cutoff: whether a dodge works",
+   "ring radius and slot spread: who reads as a threat and from where",
+   "off-screen penalty: hits from behind",
+   "waiting behavior: whether the group looks alive",
+   "enemy mix: how many different answers one fight asks for"
+  ],
+  "bar": {
+   "shipped": "A shared limit on attackers with tokens per attack kind, cooldowns and counts that change with difficulty; enemies without a token keep acting with lesser attacks or repositioning; a token can be taken over so the enemy in front of the player does not stand idle.",
+   "tells": [
+    "Every enemy runs the same path to the same point",
+    "Simultaneous hits from two sides",
+    "Enemies idling in a circle while one attacks",
+    "Difficulty that changes only health and damage"
+   ],
+   "source": "Embracing Push Forward Combat in DOOM"
+  }
  }
 }

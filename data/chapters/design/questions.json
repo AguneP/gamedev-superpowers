@@ -194,5 +194,92 @@
     "why": "Analog sticks control turn velocity with deadzones and limited travel, so aim slowdown expands an enemy's effective Fitts width. Mice map hand displacement directly to angle; altering gain mid-flick breaks established muscle memory."
    }
   ]
+ },
+ "onboarding-tutorials": {
+  "question": "In a tower defense game, most first-time players spend their starting money on attackers, never build the income building, and lose in the third level. The first screen already explains income. What should change first?",
+  "answers": [
+   "Price and starting money, so the income building is the only thing affordable at the start",
+   "The explanation, rewritten as a shorter message that pauses play until it is dismissed",
+   "The third level, with fewer enemies so that players without income can still get through"
+  ],
+  "why": "Arranging the first choice makes the player do the right thing and see its effect. A second message repeats what was already ignored, and an easier level hides that the economy was never learned.",
+  "practice": [
+   {
+    "question": "A puzzle game with one verb (push a block) adds a ten-step guided tutorial. Players finish it, but fewer reach level 10 than before. What is the best next step?",
+    "answers": [
+     "Test a build with a safe first room and no guided steps against the current one",
+     "Add a replay button to the tutorial so players can repeat any step they missed",
+     "Lock the camera during each step so attention stays on the block being pushed"
+    ],
+    "why": "When the rules show themselves through play, forced steps can cost more than they teach. Compare without them before polishing them."
+   },
+   {
+    "question": "Testers keep placing archers behind a wall where they cannot shoot. Skilled testers never do. How should the game tell them?",
+    "answers": [
+     "Show one line after an archer behind a wall fails to fire, and only the first time",
+     "Show one line about walls to everyone when the first archer is bought, before placing",
+     "Forbid placing archers behind walls so the mistake cannot happen to anyone at all"
+    ],
+    "why": "A hint triggered by the mistake reaches the players who need it and leaves the others alone. Forbidding the spot removes a rule the player could learn and use later."
+   }
+  ]
+ },
+ "combat-lethality": {
+  "question": "Players say hard mode is dull: every enemy takes twice as many hits and nothing else changes. Normal mode feels sharp. What should hard mode change?",
+  "answers": [
+   "Enemy damage, aggression and attack variety, with health kept close to the normal values",
+   "Player damage, halved, so that health bars can stay the same while fights still last longer",
+   "Enemy numbers, doubled, so fights last longer while each single enemy still dies quickly"
+  ],
+  "why": "Difficulty that asks for better play keeps each hit meaningful. Halving damage is the same as doubling health, and doubling every group mostly adds length unless attack rules change too.",
+  "practice": [
+   {
+    "question": "Health was tuned so a grunt falls in four hits with the starting blade. By the third area, testers kill it in two and call the game too easy. What should the team fix first?",
+    "answers": [
+     "Tune each area's health against the damage players actually carry when they reach it",
+     "Make upgrades add much less damage so the starting blade's hit counts stay true",
+     "Raise every grunt's health to the value that a fully upgraded blade needs for four"
+    ],
+    "why": "The target belongs to the stage, so health follows expected damage. Flattening upgrades removes the reward, and tuning to the best gear punishes everyone who skipped content."
+   },
+   {
+    "question": "In a game where enemies die in three hits, a boss using the same rule dies before showing its second attack. What is the best change?",
+    "answers": [
+     "Give the boss its own hit target split into phases, and show the player their progress",
+     "Keep three hits and make the boss invulnerable except during rare short openings",
+     "Keep three hits and have the boss use its strongest attack first, so it is seen"
+    ],
+    "why": "A boss is a different contract: longer, with visible progress and sections. Long invulnerability lengthens the fight by waiting instead of playing."
+   }
+  ]
+ },
+ "melee-enemy-behaviour": {
+  "question": "A brawler limits attacks to one enemy at a time. Testers stand still, wait for each swing, counter it and call six enemies boring. Which change keeps fights readable but adds pressure?",
+  "answers": [
+   "Allow weighted overlapping attacks with separate impact times, more of them on harder settings",
+   "Remove the limit so every enemy in range attacks whenever its own cooldown has finished",
+   "Shorten all wind-ups so the single attacker's swing is much harder to counter in time"
+  ],
+  "why": "Overlap with spaced impacts asks the player to plan while each hit stays answerable. No limit loses readability, and faster wind-ups keep the queue while making it unfair.",
+  "practice": [
+   {
+    "question": "After an hour of play, a fight sometimes freezes: every enemy circles and nobody attacks. What is the most likely bug?",
+    "answers": [
+     "A token is not returned when its holder is staggered, killed or removed mid-attack",
+     "The navmesh slots around the player overlap walls so no enemy can ever reach one",
+     "The attack cooldown is longer on hard difficulty than the designers had intended"
+    ],
+    "why": "A leaked token lowers capacity for good, so the freeze builds up over time. Release on every exit path, not only on a finished attack."
+   },
+   {
+    "question": "Players complain of being hit from behind in group fights, though attacks have clear wind-ups. What helps most?",
+    "answers": [
+     "Grant attacks to on-screen enemies first and give any off-screen wind-up a clear sound",
+     "Turn the camera automatically toward whichever enemy has just been given a token",
+     "Make enemies behind the player deal less damage, so a surprise hit matters less"
+    ],
+    "why": "The player cannot read a tell they never see. Choosing who attacks and adding sound fixes that without taking the camera away."
+   }
+  ]
  }
 }

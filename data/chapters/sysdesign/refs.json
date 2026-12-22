@@ -395,5 +395,101 @@
    "where": "Chapter 24, Statistics, and Chapters 26 to 37 on spreadsheets",
    "why": "How to read a win rate, and how to build a balance sheet from the first formula."
   }
+ ],
+ "value-chains": [
+  {
+   "kind": "article",
+   "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+   "by": "Daniel Cook",
+   "year": 2021,
+   "url": "https://lostgarden.com/2021/12/12/value-chains/",
+   "why": "The whole method: notation, the source and sink types, how to debug a broken chain and how several chains fit together.",
+   "where": "Chapters 1 to 3",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The Designer's Notebook: Machinations, A New Way to Design Game Mechanics",
+   "by": "Ernest Adams",
+   "year": 2012,
+   "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics",
+   "why": "The diagram form of the same economy, for when you need to run it."
+  },
+  {
+   "kind": "paper",
+   "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+   "by": "Joris Dormans",
+   "year": 2012,
+   "venue": "University of Amsterdam",
+   "url": "https://eprints.illc.uva.nl/id/document/11998",
+   "why": "A formal treatment of resources, converters and the feedback a chain leaves out."
+  },
+  {
+   "kind": "book",
+   "title": "Virtual Economies: Design and Analysis",
+   "by": "Vili Lehdonvirta, Edward Castronova",
+   "year": 2014,
+   "venue": "MIT Press",
+   "url": "https://doi.org/10.7551/mitpress/9525.001.0001",
+   "why": "Textbook on demand, money supply and market design in game economies."
+  },
+  {
+   "kind": "article",
+   "title": "Loops and Arcs",
+   "by": "Daniel Cook",
+   "year": 2012,
+   "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/",
+   "why": "The difference between actions that can repeat and content that is used up, which sets how long a chain holds."
+  }
+ ],
+ "systemic-feedback": [
+  {
+   "kind": "article",
+   "title": "Systemic Feedback in Competitive Games",
+   "by": "Fabian Fischer",
+   "year": 2016,
+   "url": "https://www.gamedeveloper.com/design/systemic-feedback-in-competitive-games",
+   "why": "Four conditions for a result that teaches: causality, reliability, adaptation to skill and regular completion.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Slippery Slope and Perpetual Comeback",
+   "by": "David Sirlin",
+   "url": "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback",
+   "why": "Snowball and catch-up with examples from Chess, StarCraft, fighting games and Puzzle Fighter, and the limited, temporary middle."
+  },
+  {
+   "kind": "article",
+   "title": "Quick Gameplay Thoughts 2/25: Comeback Mechanics",
+   "by": "Riot Games",
+   "url": "https://www.leagueoflegends.com/en-us/news/dev/quick-gameplay-thoughts-2-25-comeback-mechanics/",
+   "why": "A live team's statement of what an earned comeback is and the edge cases of bounties."
+  },
+  {
+   "kind": "slides",
+   "title": "Formal Design Tools: Feedback Systems and the Dramatic Structure of Competition",
+   "by": "Marc LeBlanc",
+   "year": 1999,
+   "venue": "GDC 1999",
+   "url": "http://algorithmancy.8kindsoffun.com/cgdc99.ppt",
+   "why": "The talk that brought feedback systems to game design, tied to how a contest's drama unfolds."
+  },
+  {
+   "kind": "article",
+   "title": "Rubber-Banding as a Design Requirement",
+   "by": "Dave Mark",
+   "url": "https://gamedeveloper.com/design/rubber-banding-as-a-design-requirement",
+   "why": "When catch-up serves a game's central mechanic and not only closeness."
+  },
+  {
+   "kind": "paper",
+   "title": "Understanding Game Balance with Quantitative Methods",
+   "by": "Alexander Jaffe",
+   "year": 2013,
+   "venue": "PhD thesis, University of Washington",
+   "url": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download",
+   "why": "Measuring balance questions with restricted agents and with data split by player skill."
+  }
  ]
 }

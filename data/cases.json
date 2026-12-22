@@ -858,7 +858,8 @@
   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
   "concepts": [
    "coyote-time",
-   "input-buffering"
+   "input-buffering",
+   "forgiveness-mechanics"
   ],
   "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs.",
   "problem": "Strict frame-exact jump checks punish human reaction latency and make players blame the controls instead of themselves.",
@@ -1697,7 +1698,8 @@
   "year": 2021,
   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
   "concepts": [
-   "attack-phases-and-cancel-windows"
+   "attack-phases-and-cancel-windows",
+   "melee-enemy-behaviour"
   ],
   "problem": "Enemy wind-ups were slow enough to react to and the quick attack was fast, so players could poke enemies during their wind-ups and win by mashing.",
   "takeaway": "An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times.",

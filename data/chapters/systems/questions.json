@@ -234,5 +234,34 @@
     "why": "Fixed-point precision is uniform with a hard floor at 2^(-F). A step of 0.00001 is only about two thirds of a unit, so cutting it to a whole number gives zero, every tick. (Rounding would not help much: it would move one whole unit, half again too fast.) Carry the remainder in an accumulator or choose a finer scale."
    }
   ]
+ },
+ "camera-mistakes": {
+  "question": "In a third-person game, the player turns the camera to look past a corner, and the camera's wall avoidance pushes it back. What should happen?",
+  "answers": [
+   "The camera turns as the player asks and moves closer to the character to fit past the wall",
+   "The camera holds its angle and fades the wall so the player can see where they were aiming",
+   "The camera turns only as far as the wall allows, then shows an icon that it cannot go on"
+  ],
+  "why": "Player input should win on the axis it controls, so another degree of freedom gives way. Fading may suit some art styles but the rule that blocked the turn would still be fighting the player.",
+  "practice": [
+   {
+    "question": "In a forest level, the camera lurches forward and back as thin trunks cross between it and the character. What is the best fix?",
+    "answers": [
+     "Tag thin trunks as allowed to block the view and only keep them out of the camera itself",
+     "Smooth every distance change with a much longer damping time so lurches are slower",
+     "Raise the camera high above the trees so no trunk can ever come between the two"
+    ],
+    "why": "The eye tracks a character behind a thin post without trouble. Long damping leaves the view blocked behind real walls, and a high camera changes the game."
+   },
+   {
+    "question": "Testers running off ledges cannot judge where they will land. Which camera change addresses it?",
+    "answers": [
+     "Probe the ground ahead and tilt the view down before the drop, unless the player is steering",
+     "Widen the field of view during the fall so that more of the ground is on screen",
+     "Cut to a fixed overhead view at the moment the character leaves the ledge"
+    ],
+    "why": "Looking down early shows the landing while there is time to act. A sudden cut or field of view change disorients and can cause sickness."
+   }
+  ]
  }
 }

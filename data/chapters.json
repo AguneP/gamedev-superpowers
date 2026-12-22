@@ -78,6 +78,7 @@
      "core-loop-and-verbs",
      "mda-framework",
      "teaching-through-level-design",
+     "onboarding-tutorials",
      "telegraphing",
      "feedback-latency",
      "flow-and-difficulty",
@@ -85,6 +86,8 @@
      "reward-schedules",
      "player-motivation-sdt",
      "dynamic-difficulty-adjustment",
+     "combat-lethality",
+     "melee-enemy-behaviour",
      "hicks-law-choice",
      "fitts-law"
     ]
@@ -101,11 +104,13 @@
      "easing",
      "input-buffering",
      "invincibility-frames",
+     "forgiveness-mechanics",
      "camera-deadzone",
      "camera-look-ahead",
      "attack-phases-and-cancel-windows",
      "jump-arcs-from-height-and-time",
-     "hit-stop"
+     "hit-stop",
+     "frame-data-balance"
     ]
    },
    "creativity": {
@@ -128,11 +133,13 @@
      "feedback-loops",
      "progression-curves",
      "economy-sinks-and-faucets",
+     "value-chains",
      "resource-flow-diagrams",
      "loot-tables-and-pity",
      "damage-formulas",
      "stat-modifiers",
-     "balancing-with-simulation"
+     "balancing-with-simulation",
+     "systemic-feedback"
     ]
    },
    "levels": {
@@ -351,6 +358,7 @@
      "input-actions",
      "state-machine",
      "camera-system",
+     "camera-mistakes",
      "particle-system",
      "object-pooling",
      "seeded-noise",

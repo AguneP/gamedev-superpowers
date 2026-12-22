@@ -601,5 +601,175 @@
    "doi": "10.1038/29528",
    "why": "Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off."
   }
+ ],
+ "onboarding-tutorials": [
+  {
+   "kind": "talk",
+   "title": "How I Got My Mom to Play Through Plants vs. Zombies",
+   "by": "George Fan (PopCap)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://www.youtube.com/watch?v=fbzhHSexzpY",
+   "why": "Ten concrete rules for tutorials, each with the version of Plants vs. Zombies that failed and the one that shipped.",
+   "where": "Minutes 6 to 11 on spacing mechanics, 18 to 23 on the sunflower price, 34 on adaptive messages",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Tutorials on Games of Varying Complexity",
+   "by": "Erik Andersen et al.",
+   "year": 2012,
+   "venue": "CHI 2012",
+   "url": "https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf",
+   "why": "Measures when tutorials help, and finds a case where a help button hurt."
+  },
+  {
+   "kind": "talk",
+   "title": "Teaching by Design: Tips for Effective Tutorials from 'Mushroom 11'",
+   "by": "Itay Keren (Untame)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024187/Teaching-by-Design-Tips-for",
+   "why": "Teaching an unfamiliar mechanic through playable puzzles with little hand-holding."
+  },
+  {
+   "kind": "talk",
+   "title": "Prime, Teach, Observe: Tutorializing Innovative Mechanics",
+   "by": "Asher Vollmer",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020512/Prime-Teach-Observe-Tutorializing-Innovative",
+   "why": "Preparing the player, helping them internalize a mechanic, and iterating on the result."
+  },
+  {
+   "kind": "talk",
+   "title": "Teaching Complex Games: Onboarding Redesign for 'Rainbow Six Siege'",
+   "by": "Marc Ballart Germ (Ubisoft Barcelona)",
+   "year": 2024,
+   "venue": "GDC 2024",
+   "url": "https://www.gdcvault.com/play/1034254/Teaching-Complex-Games-Onboarding-Redesign",
+   "why": "Onboarding a very complex live game, past the first tutorial into the early player journey."
+  },
+  {
+   "kind": "talk",
+   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+   "by": "Chris Zimmerman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "why": "Makes a new ability's first use easy and rewarding, trained at a moment that suits it.",
+   "where": "Minutes 31 to 35"
+  }
+ ],
+ "combat-lethality": [
+  {
+   "kind": "talk",
+   "title": "Honoring the Blade: Lethality and Combat Balance in 'Ghost of Tsushima'",
+   "by": "Theodore Fishman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.youtube.com/watch?v=dKS2kaI3aXE",
+   "why": "The failed approaches, the narrow hits-to-kill band and the places where the team had to break it.",
+   "where": "Minutes 2 to 7 on the prototypes, 13 to 17 on data and difficulty, 17 to 21 on duels and co-op",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "How Obsidian fixed combat in The Outer Worlds 2",
+   "by": "Thumbsticks",
+   "year": 2026,
+   "url": "https://www.thumbsticks.com/how-obsidian-fixed-combat-in-the-outer-worlds-2/",
+   "why": "Report on Robert Donovan's GDC 2026 talk: balancing against a fixed damage value failed, and hits to kill replaced it."
+  },
+  {
+   "kind": "talk",
+   "title": "Design in Detail: Changing the Time Between Shots for the Sniper Rifle from 0.5 to 0.7 Seconds for Halo 3",
+   "by": "Jaime Griesemer (Bungie)",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://gdcvault.com/play/1012211",
+   "why": "How one timing value that sets how fast a weapon kills was proposed, tested and judged."
+  },
+  {
+   "kind": "article",
+   "title": "Game Design Deep Dive: One-hit kills in Titan Souls",
+   "by": "Mark Foster",
+   "year": 2015,
+   "url": "https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i-",
+   "why": "The far end of lethality: one hit for player and boss, and what had to carry the difficulty instead."
+  },
+  {
+   "kind": "talk",
+   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+   "by": "Chris Zimmerman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "why": "Keeping fast attacks powerful while stopping them from winning every fight.",
+   "where": "Minutes 7 to 11"
+  },
+  {
+   "kind": "article",
+   "title": "Level 3: Transitive Mechanics and Cost Curves",
+   "by": "Ian Schreiber",
+   "year": 2010,
+   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+   "why": "Keeping cost and power in step, which upgrades that change hit counts have to do."
+  }
+ ],
+ "melee-enemy-behaviour": [
+  {
+   "kind": "book",
+   "title": "Beyond the Kung-Fu Circle: A Flexible System for Managing NPC Attacks",
+   "by": "Michael Dawe",
+   "venue": "Game AI Pro, chapter 28",
+   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf",
+   "why": "The complete system from Kingdoms of Amalur: slots, weights, two circles and difficulty scaling, with the edge cases.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Embracing Push Forward Combat in DOOM",
+   "by": "Kurt Loudy, Jake Campbell (id Software)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=2KQNpQD8Ayo",
+   "why": "Enemy roles, limits on active attackers and the token system.",
+   "where": "Minutes 16 to 24 on roles and encounters, 39 to 43 on tokens"
+  },
+  {
+   "kind": "talk",
+   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+   "by": "Chris Zimmerman (Sucker Punch)",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "why": "Overlapping wind-ups with separate impacts, enemy types that blunt one strategy, and archers announced by sound.",
+   "where": "Minutes 7 to 9 and 23 to 26"
+  },
+  {
+   "kind": "article",
+   "title": "How Naughty Dog defined melee attacks and behaviors in The Last of Us Part II",
+   "by": "Game Developer",
+   "year": 2021,
+   "url": "https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-",
+   "why": "Report on Ming-Lun Chou's GDC 2021 talk: attacks and behaviors as data, longer tells and a dodge."
+  },
+  {
+   "kind": "slides",
+   "title": "Building a Better Battle: The Halo 3 AI Objectives System",
+   "by": "Damián Isla",
+   "year": 2008,
+   "venue": "GDC 2008",
+   "url": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf",
+   "why": "The layer above single attackers: where a squad holds and when it falls back."
+  },
+  {
+   "kind": "docs",
+   "title": "NavMeshAgent",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html",
+   "why": "The agent that walks an enemy to its assigned place around the player."
+  }
  ]
 }
