@@ -177,7 +177,18 @@
    "A server input buffer of one or two ticks: corrections caused by jitter, at the price of that much latency.",
    "Correction smoothing time and snap distance: how visible a correction is, not how often it happens.",
    "Server rewind (lag compensation): 'I shot them and it did not count' is decided there, not in prediction."
-  ]
+  ],
+  "bar": {
+   "shipped": "Rocket League steps physics at a fixed 120 Hz and has each client predict everything: its car, the other cars and the ball. The client records each frame; when the server's state for a frame differs, it rewinds the whole physics scene and reruns it, about 24 steps at 200 ms of ping. The server pulls inputs from a small buffer and consumes zero, one or two per step to keep it from running dry or growing, and it does no lag compensation.",
+   "tells": [
+    "Only the player's own body is predicted, so touching a moving object happens late or rubber-bands",
+    "A correction moves one object while what touches it stays where it was",
+    "Jittery inputs reach the server simulation raw and starve it",
+    "Prediction runs on a variable time step, so replaying the same inputs gives another result",
+    "Correction cost at high ping was never measured"
+   ],
+   "source": "It IS Rocket Science! The Physics of 'Rocket League' Detailed"
+  }
  },
  "tick-rate-bandwidth": {
   "prompt": "Choose the simulation tick and the send rate from the genre: 60–128 Hz for competitive shooters with few players, 20–30 Hz for large-player-count and slower games. Compute bytes per client per second as rate × (packet headers + relevant entities × bytes per entity) and keep it under a per-client budget measured on the worst target connection. Reduce with interest management, per-entity priority and rate, quantization and delta compression before lowering the tick. Set the client interpolation delay to about two send intervals plus expected jitter.",

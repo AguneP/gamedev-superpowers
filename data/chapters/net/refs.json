@@ -261,6 +261,15 @@
     "Decouple simulation state from rendering/audio so resimulating N rollback frames skips draw/audio submission until the final confirmed frame.",
     "Keep a fixed-size ring buffer of full serializable simulation snapshots (at least max_rollback_frames + 1) and deterministic integer/fixed-point or identical-order stepping with per-frame state checksums."
    ]
+  },
+  {
+   "kind": "talk",
+   "title": "It IS Rocket Science! The Physics of 'Rocket League' Detailed",
+   "by": "Jared Cone (Psyonix)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+   "why": "A shipped physics game predicts every car and the ball on the client, buffers input on the server and reruns the whole scene on correction."
   }
  ],
  "tick-rate-bandwidth": [
