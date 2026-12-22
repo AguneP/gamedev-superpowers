@@ -546,13 +546,14 @@
     {
       "id": "next-level-design",
       "title": "Next: level design",
-      "description": "Only one lesson covers level design today.",
+      "description": "Lessons on building levels, from the first blockout to multiplayer maps.",
       "items": [
         {
           "slug": "level-blockout",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Blockouts",
+          "chapter": "levels",
           "level": "intro",
           "summary": "Build the level from plain boxes and play it before any art exists.",
           "sources": [
@@ -568,9 +569,10 @@
         },
         {
           "slug": "guiding-with-shape-and-light",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Guiding players with shape and light",
+          "chapter": "levels",
           "level": "core",
           "summary": "Lead the eye with openings, landmarks and light instead of arrows.",
           "sources": [
@@ -582,9 +584,10 @@
         },
         {
           "slug": "level-flow",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Level flow",
+          "chapter": "levels",
           "level": "core",
           "summary": "Loops, dead ends and choices: how a layout decides the way people move.",
           "sources": [
@@ -600,9 +603,10 @@
         },
         {
           "slug": "encounter-design",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Combat encounters",
+          "chapter": "levels",
           "level": "core",
           "summary": "Place cover, enemies and entrances so a fight has a beginning, a middle and an end.",
           "sources": [
@@ -614,9 +618,10 @@
         },
         {
           "slug": "multiplayer-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multiplayer maps",
+          "chapter": "levels",
           "level": "deep",
           "summary": "One map that works for casual and competitive players.",
           "sources": [
@@ -628,9 +633,10 @@
         },
         {
           "slug": "level-design-principles",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Principles of good level design",
+          "chapter": "levels",
           "level": "intro",
           "summary": "A short checklist for judging a level, tested on one small example.",
           "sources": [
