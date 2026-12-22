@@ -1993,13 +1993,14 @@
     {
       "id": "next-accessibility",
       "title": "Next: accessibility and localization",
-      "description": "Let more people play. The course has no lessons on either yet.",
+      "description": "Let more people play: accessibility options, and text that is ready for translation.",
       "items": [
         {
           "slug": "planning-accessibility",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Accessibility from the start",
+          "chapter": "access",
           "level": "intro",
           "summary": "Which barriers stop people from playing, and which options remove them.",
           "sources": [
@@ -2015,9 +2016,10 @@
         },
         {
           "slug": "readable-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text people can read",
+          "chapter": "access",
           "level": "intro",
           "summary": "Size, contrast and spacing on a TV, a monitor and a handheld.",
           "sources": [
@@ -2029,9 +2031,10 @@
         },
         {
           "slug": "subtitles-and-captions",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Subtitles and captions",
+          "chapter": "access",
           "level": "intro",
           "summary": "Show speech and important sounds clearly: speaker names, line length and background.",
           "sources": [
@@ -2043,9 +2046,10 @@
         },
         {
           "slug": "more-than-one-cue",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "More than color, more than sound",
+          "chapter": "access",
           "level": "core",
           "summary": "Never put important information in only one color or only one sound.",
           "sources": [
@@ -2057,9 +2061,10 @@
         },
         {
           "slug": "remappable-controls",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Controls people can change",
+          "chapter": "access",
           "level": "core",
           "summary": "Remapping, hold or toggle, and playing without fast presses.",
           "sources": [
@@ -2071,9 +2076,10 @@
         },
         {
           "slug": "photosensitivity",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Flashing and photosensitivity",
+          "chapter": "access",
           "level": "core",
           "summary": "Which flashes are dangerous, and how to measure them in your own game.",
           "sources": [
@@ -2085,9 +2091,10 @@
         },
         {
           "slug": "localization-ready-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text that survives translation",
+          "chapter": "access",
           "level": "core",
           "summary": "Longer words, plurals and word order: prepare strings before translators see them.",
           "sources": [
@@ -2103,9 +2110,10 @@
         },
         {
           "slug": "pseudolocalization",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Pseudolocalization",
+          "chapter": "access",
           "level": "core",
           "summary": "Fake a translation to find layout problems before paying for a real one.",
           "sources": [
