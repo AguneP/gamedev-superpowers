@@ -107,7 +107,7 @@
 
   const colorOf = (S, row, c, f, sure) => {
     const wide = COLS - START - 2, mark = (f + 4) % 12, at = c - START, motif = (Math.abs(((at + 3) % 13) - 6) + Math.abs(mark - 6)) % 6 === 0;
-    if (c < 2 || c >= COLS - 2) return (c + f) % 4 < 2 ? YARN.red : YARN.cream; if (c === 5 || c === 9 || c === 13 || c === 14 || c === 1) return c === 14 ? YARN.red : YARN.cream;
+    if (c < 2 || c >= COLS - 2) return (((c + f) % 4) + 4) % 4 < 2 ? YARN.red : YARN.cream; if (c === 5 || c === 9 || c === 13 || c === 14 || c === 1) return c === 14 ? YARN.red : YARN.cream;
     if (c >= BAND[0] && c < BAND[0] + 3) { const v = clamp(Math.abs(row.v) * 1.1, 0, 1), tone = row.v < 0 ? YARN.left : YARN.right; return tone.map((t, k) => lerp(YARN.navy[k], t, v)); }
     if (c >= BAND[1] && c < BAND[1] + 3) return row.stun > 0 ? YARN.stun : YARN.navy; if (c >= BAND[2] && c < BAND[2] + 3) return row.boost == null ? null : row.boost > 0 ? YARN.gold : YARN.navy;
     if (at >= 0 && at < wide) { if (Math.abs(at + 0.5 - row.x) < 1.6) return row.stun > 0 ? YARN.stun : row.boost > 0 && Math.abs(at + 0.5 - row.x) < 0.6 ? YARN.gold : YARN.fox; if (row.ram != null && Math.abs(at + 0.5 - row.ram) < 1.1) return YARN.ram; }
