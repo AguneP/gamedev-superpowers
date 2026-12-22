@@ -350,5 +350,34 @@
     "why": "The weights depend on the signal's own variance, so the filter is not linear. A sharp reflection and a soft bounce need different widths, and summing noisy signals adds their variances."
    }
   ]
+ },
+ "ltc-area-lights": {
+  "question": "Your LTC rect light looks right on a rough wall, but a polished floor shows rings once an artist raises the light's intensity. What do you check first?",
+  "answers": [
+   "The precision of the angle term in the edge integral, since a standard acos approximation is too coarse here",
+   "The size of the lookup textures, since 64 texels per side cannot hold a sharp lobe at low roughness",
+   "The horizon clip, since a floor under the light receives from vertices below its tangent plane"
+  ],
+  "why": "Hill and Heitz traced rings under bright light on smooth receivers to acos and fixed them with a rational fit of theta over sin(theta). A missing clip darkens near the light and does not ring.",
+  "practice": [
+   {
+    "question": "A designer wants a neon sign shaped like a 40-sided outline to light a wet street. Which plan is sensible?",
+    "answers": [
+     "A few rectangles that approximate the sign, with the fine shape left to the emissive mesh and reflections",
+     "One 40-vertex LTC polygon per tube, because the method integrates any polygon exactly",
+     "A single point light at the center of the sign, since the outline cannot be integrated in real time"
+    ],
+    "why": "The integral does handle polygons, but each edge adds work in every lit pixel. A few rectangles give the streak on the street, which is what a viewer reads."
+   },
+   {
+    "question": "Your custom rect light lights the floor correctly, but boxes under it look like they float. What is missing?",
+    "answers": [
+     "A shadow method, because the integral assumes the whole polygon is visible",
+     "Two-sided evaluation, because the boxes occlude the back face of the light",
+     "The Fresnel table, because without it surfaces under the box stay too bright"
+    ],
+    "why": "LTC integrates the light as if nothing were in the way. Visibility is a separate problem that needs shadow maps, ray tracing or a baked term."
+   }
+  ]
  }
 }

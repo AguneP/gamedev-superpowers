@@ -1442,7 +1442,7 @@
         },
         {
           "slug": "ltc-area-lights",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Area lights with linearly transformed cosines",
           "chapter": "light",

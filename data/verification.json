@@ -19366,5 +19366,45 @@
   "final": "https://www.sirlin.net/articles/slippery-slope-and-perpetual-comeback",
   "blocked": false,
   "page_title": "Slippery Slope and Perpetual Comeback &mdash; Sirlin.Net &mdash; Game Design"
+ },
+ "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html",
+  "blocked": false,
+  "page_title": "AreaLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://hal.science/hal-01458129": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hal.science/hal-01458129",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

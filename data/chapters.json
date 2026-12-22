@@ -518,6 +518,7 @@
      "shadow-resolution",
      "ray-tracing",
      "soft-shadows",
+     "ltc-area-lights",
      "light-probes",
      "dynamic-gi",
      "radiance-cascades",

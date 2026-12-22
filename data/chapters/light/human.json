@@ -1597,5 +1597,49 @@
     "ReSTIR for many lights"
    ]
   ]
+ },
+ {
+  "slug": "ltc-area-lights",
+  "num": "527",
+  "name": "Area lights with linearly transformed cosines",
+  "level": "deep",
+  "tagline": "move the rectangle into a space where the integral has an exact answer",
+  "text": "A softbox reflects in a car door as a soft rectangle that stretches when you look along the panel. To shade one pixel honestly you must add up what the material reflects from every direction that the rectangle covers. A renderer can sample random points on the light and average them, which is noisy. For a rough, glossy material there is no formula that gives the sum directly.\n\nThere is one for a simpler case. A diffuse surface weighs incoming light by the cosine of its angle, and Lambert worked out in the eighteenth century how much such a surface receives from a polygon: walk around the outline and add one term per edge. ==Linearly transformed cosines== (LTC), by Heitz, Dupuy, Hill and Neubelt, reuse that answer. A 3x3 matrix can squash, stretch and skew the cosine lobe until it looks like the glossy lobe of your material. Instead of carrying the matrix into the integral, apply its ==inverse== to the four corners of the light. The problem becomes the easy one again, with the same result.\n\nThe matrices are fitted offline for each roughness and view angle and kept in small textures. A second table keeps what a transformed cosine cannot: how much energy the material reflects and its Fresnel. Diffuse is the same routine with no matrix. Hill and Heitz reported 0.9 ms on a PS4 at 1080p for diffuse plus specular.\n\nMost of the hard work is after the math. The part of the light below the horizon of the surface must be cut away, the usual approximation of acos is not precise enough for bright lights on smooth floors, and nothing in this method casts a shadow.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the shape of the highlight is part of the look: windows, screens, softboxes and signs on glossy floors and paint. Check what your engine already does before writing it, because a rect light there may be this technique already. Skip it when the lights are small on screen or the surfaces are rough, where a sphere or tube approximation looks close enough for less. It gives no shadows and no light from an emissive mesh of any shape: a shadow needs its own method, and a polygon with many edges costs more per edge."
+   ],
+   [
+    "Implementation example",
+    "```\n// Two 64 x 64 textures from the reference code, indexed by roughness and view angle\nvec2 uv = vec2(roughness, sqrt(1.0 - NdotV)) * (63.0 / 64.0) + 0.5 / 64.0;\nvec4 t1 = texture(ltc_1, uv);        // the variable terms of the inverse matrix\nvec4 t2 = texture(ltc_2, uv);        // x: norm, y: Fresnel term\nmat3 Minv = mat3(vec3(t1.x, 0, t1.y), vec3(0, 1, 0), vec3(t1.z, 0, t1.w));\n\n// one routine: rotate corners into the (view, normal) frame, apply Minv,\n// clip to the horizon, normalize, sum one term per edge\nfloat spec = ltcQuad(N, V, P, Minv,      corners);\nfloat diff = ltcQuad(N, V, P, mat3(1.0), corners);\n\ncolor = lightColor * (spec * (f0 * t2.x + (1.0 - f0) * t2.y) + diffuseColor * diff);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Dividing the whole matrix by one of its own entries to save a channel without checking the table afterwards: Hill and Heitz divided by the bottom-right value, the stored terms stopped varying smoothly, and bright highlights broke up. Using the standard acos for the edge term, which rings under intense light on smooth surfaces. Skipping the horizon clip, which darkens surfaces close to the light. Expecting the lookup to cover Fresnel by itself, since the fit is normalized and the norm and Fresnel come from a second table. Mixing tables from one code base with the lookup of another: the reference code stores and indexes them differently from the paper."
+   ]
+  ],
+  "related": [
+   [
+    "area-lights",
+    "Area lights and light shapes"
+   ],
+   [
+    "microfacet-brdf",
+    "Microfacet BRDF: GGX, Fresnel and energy"
+   ],
+   [
+    "multiscatter-energy",
+    "Multiple-scattering energy compensation"
+   ],
+   [
+    "soft-shadows",
+    "Contact-hardening shadows"
+   ],
+   [
+    "clustered-shading",
+    "Clustered shading"
+   ]
+  ]
  }
 ]
