@@ -67,8 +67,9 @@
   }
 
   class World {
+    // mix: how the friction of two bodies becomes the friction between them.
     // rounds: how often the contacts are gone over in a step. stiff: how fast an overlap is pushed apart.
-    constructor({ gravity = -9.8, rounds = 10, steps = 2, stiff = 0.2, grip = 1, bounce = 1, calm = 0.02 } = {}) { Object.assign(this, { gravity, rounds, steps, stiff, grip, bounce, calm, bodies: [], old: new Map(), touches: [], hits: [], next: 1, took: [0, 0] }); }
+    constructor({ gravity = -9.8, rounds = 10, steps = 2, stiff = 0.2, grip = 1, bounce = 1, calm = 0.02, mix = (a, b) => Math.sqrt(a * b) } = {}) { Object.assign(this, { gravity, rounds, steps, stiff, grip, bounce, calm, mix, bodies: [], old: new Map(), touches: [], hits: [], next: 1, took: [0, 0] }); }
     // mass 0 is something that nothing can push: a floor, or a body that the game moves by its speed.
     add({ p = [0, 0, 0], q = [0, 0, 0, 1], half, mass = 0, friction = 0.6, restitution = 0, ghost = false, ...more }) {
       const [x, y, z] = half.map((h) => h * h * 4), im = mass ? 1 / mass : 0, k = 12 * im;
@@ -91,7 +92,7 @@
         const rest = (x) => !x.im ? dot(x.v, x.v) + dot(x.w, x.w) < 1e-6 : x.still >= 0.5; const key = a.id * 4096 + b.id;
         if (rest(a) && rest(b)) { if (was.has(key)) this.old.set(key, was.get(key)); continue; }
         const m = touch(a, b); if (!m) continue;
-        m.a = a; m.b = b; m.mu = Math.sqrt(a.friction * b.friction) * this.grip; this.prepare(m, was.get(key), h); this.old.set(key, m); found.push(m);
+        m.a = a; m.b = b; m.mu = this.mix(a.friction, b.friction) * this.grip; this.prepare(m, was.get(key), h); this.old.set(key, m); found.push(m);
         if (!was.has(key) && m.speed > 0.35) this.hits.push({ a, b, p: m.points[0].p, speed: m.speed });
         if (m.speed > 0.25) { a.still = b.still = 0; }
       }

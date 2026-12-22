@@ -2,7 +2,8 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/engines.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is depot (what a game engine does) or caretaker (engine family trees). Shapes, colors, baked light and the file layout are those of levels.py.
+SET is depot (what a game engine does), caretaker (engine family trees) or harbor (renderware and middleware).
+Shapes, colors, baked light and the file layout are those of levels.py.
 Blender faces +y with z up, the file faces -z with y up.
 """
 import math
@@ -483,8 +484,181 @@ def family():
     return parts
 
 
+# ---------------------------------------------------------------- a small container port, seen from behind the ship
+PAINTED = 11
+C.update(navy="#1d3a56", navy2="#142a40", keel="#b5382c", stripe="#f3ead6", deckgreen="#4f7a6b", deckline="#e9c46a", white="#f2efe6", white2="#d9d6cc", funnel="#e8662c", life="#ff7a2e", craneyellow="#f0a81f", craneyellow2="#b87812",
+         quaystone="#8e8a82", quaystone2="#6d6a66", iron3="#2c3037", glasswarm="#ffcf86", rocky="#4a4650", lightred="#d8432f", paintable="#ffffff", rubber2="#1a1b1f")
+
+
+def ship(new):
+    h = new("ship", 1.2)
+    stations = [(-1.55, 3.30), (-1.45, 3.42), (0.0, 3.50), (3.0, 3.50), (6.0, 3.20), (8.5, 2.30), (10.5, 0.90), (11.4, 0.06)]
+    bands = [("navy", [(1.00, 1.16), (1.005, 0.95), (0.995, 0.50)]), ("stripe", [(0.995, 0.50), (0.985, 0.36)]), ("keel", [(0.985, 0.36), (0.95, -0.10), (0.80, -0.60), (0.40, -0.95), (0.0, -1.0)])]
+    for color, ring in bands:
+        for s in (-1, 1):
+            verts = [(s * w * f, y, z + max(0, y - 5) ** 2 * 0.022) for y, w in stations for f, z in ring]
+            m = len(ring)
+            faces = [(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(len(stations) - 1) for j in range(m - 1)]
+            h.add(verts, [tuple(reversed(f)) for f in faces] if s > 0 else faces, color, METAL)
+        w, y = stations[0][1], stations[0][0]                                          # the transom, in strips so that baked light has corners
+        n = 10
+        verts = [(w * f * (2 * i / n - 1), y, z) for f, z in ring for i in range(n + 1)]
+        h.add(verts, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(len(ring) - 1) for i in range(n)], color, METAL)
+    n, m = 14, 10
+    verts = [(-3.42 + 6.84 * i / n, -1.5 + 3.6 * j / m, 1.10) for j in range(m + 1) for i in range(n + 1)]
+    h.add(verts, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], "deckgreen", METAL)
+    for k in range(6):                                                                 # lines and lashing eyes on the deck
+        x = -3.0 + k * 1.2
+        h.box((0.05, 2.3, 0.012), "deckline", MATTE, at(x, -0.1, 1.108), 0)
+        for y in (-1.25, 1.05):
+            h.lathe([(0.05, 0), (0.07, 0.02), (0.05, 0.05), (0.02, 0.05)], "iron3", METAL, at(x, y, 1.10), 10)
+    h.tube([(-3.36, -1.5, 1.15), (3.36, -1.5, 1.15)], 0.045, "stripe", METAL, 8)
+    for x in (-2.75, 2.75):                                                           # tires on the stern
+        h.lathe([(0.17, -0.09), (0.28, -0.10), (0.34, 0.0), (0.28, 0.10), (0.17, 0.09), (0.17, -0.09)], "rubber2", RUBBER, at(x, -1.66, 0.62) @ turn("X", 90), 18)
+        h.tube([(x, -1.62, 0.95), (x, -1.52, 1.18)], 0.02, "iron3", METAL, 6)
+    # the house
+    for z, w, d, y in ((1.10, 6.1, 3.0, 3.75), (2.40, 5.4, 2.7, 3.80), (3.60, 4.4, 2.4, 3.80)):
+        tall = 1.30 if z < 2 else 1.20
+        h.box((w, d, tall), "white", METAL, at(0, y, z + tall / 2), 0.06)
+        h.box((w + 0.30, d + 0.34, 0.09), "white2", METAL, at(0, y - 0.05, z + tall), 0.03)
+        k = int(w / 0.72)
+        for i in range(k):
+            x = (i - (k - 1) / 2) * 0.70
+            lit = (i * 7 + int(z * 3)) % 4 != 0
+            h.box((0.40, 0.05, 0.42), "iron3", METAL, at(x, y - d / 2 - 0.005, z + tall * 0.55), 0.03)
+            h.box((0.31, 0.05, 0.33), "glasswarm" if lit else "iron3", GLOW if lit else METAL, at(x, y - d / 2 - 0.02, z + tall * 0.55), 0.02)
+        for s in (-1, 1):
+            for j in range(8):
+                x = s * (w / 2 + 0.12)
+                h.tube([(x * (j - 3.5) / 4 * (1 if s > 0 else -1), y - d / 2 - 0.16, z + tall), (x * (j - 3.5) / 4 * (1 if s > 0 else -1), y - d / 2 - 0.16, z + tall + 0.32)], 0.014, "stripe", METAL, 5) if s > 0 else None
+        h.tube([(-w / 2 - 0.12, y - d / 2 - 0.16, z + tall + 0.32), (w / 2 + 0.12, y - d / 2 - 0.16, z + tall + 0.32)], 0.018, "stripe", METAL, 6)
+    h.box((6.9, 1.2, 0.10), "white2", METAL, at(0, 3.4, 4.86), 0.03)                   # wings and wheelhouse
+    h.box((3.9, 1.9, 1.05), "white", METAL, at(0, 3.7, 5.42), 0.08)
+    h.box((3.6, 0.06, 0.52), "iron3", METAL, at(0, 2.74, 5.52), 0.03)
+    for i in range(6):
+        h.box((0.50, 0.05, 0.42), "glasswarm", GLOW, at(-1.45 + i * 0.58, 2.715, 5.52), 0.02)
+    h.box((4.3, 2.3, 0.12), "funnel", METAL, at(0, 3.7, 6.0), 0.04)
+    h.lathe([(0.62, 5.2), (0.62, 7.05), (0.52, 7.05), (0.50, 6.9), (0.001, 6.9)], "funnel", METAL, at(0, 5.3, 0) @ scaled(1.0, 1.35, 1), 26)
+    h.lathe([(0.63, 6.25), (0.632, 6.27), (0.632, 6.62), (0.63, 6.64)], "stripe", METAL, at(0, 5.3, 0) @ scaled(1.0, 1.35, 1), 26)
+    h.tube([(1.35, 3.6, 6.0), (1.35, 3.6, 7.7)], 0.045, "stripe", METAL, 8)
+    h.tube([(0.75, 3.6, 7.15), (1.95, 3.6, 7.15)], 0.03, "stripe", METAL, 6)
+    h.ball(0.09, "lightred", GLOW, at(1.35, 3.6, 7.76), 10, 6)
+    h.box((0.95, 0.10, 0.12), "white2", METAL, at(-1.1, 3.4, 6.42) @ turn("Z", 24), 0.03)
+    h.tube([(-1.1, 3.4, 6.0), (-1.1, 3.4, 6.4)], 0.05, "stripe", METAL, 8)
+    for s in (-1, 1):                                                                  # lifeboats and rings
+        h.ball(0.40, "life", MATTE, at(s * 3.05, 3.7, 3.0), 18, 10, (0.72, 2.0, 0.72))
+        h.tube([(s * 2.75, 2.95, 2.5), (s * 2.85, 2.95, 3.5), (s * 3.10, 2.95, 3.52)], 0.04, "stripe", METAL, 8)
+        ring = [(0.19 * math.cos(2 * math.pi * i / 20), 0.19 * math.sin(2 * math.pi * i / 20), 0) for i in range(21)]
+        h.tube(ring, 0.055, "life", MATTE, 8, at(s * 2.85, 2.18, 1.72) @ turn("X", 90))
+
+
+def container(new):
+    c = new("box", 0.5)
+    w, d, t = 1.20, 2.00, 0.96
+    c.box((w - 0.06, d - 0.06, t - 0.06), "paintable", PAINTED, at(0, 0, 0), 0)
+    for k in range(17):                                                                # folded steel on the long sides and the roof
+        y = -d / 2 + 0.14 + k * (d - 0.28) / 16
+        for s in (-1, 1):
+            c.box((0.035, 0.062, t - 0.16), "paintable", PAINTED, at(s * (w / 2 - 0.022), y, 0), 0)
+        c.box((w - 0.16, 0.062, 0.03), "paintable", PAINTED, at(0, y, t / 2 - 0.02), 0)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            c.box((0.09, 0.09, t - 0.02), "paintable", PAINTED, at(x * (w / 2 - 0.045), y * (d / 2 - 0.045), 0), 0.012)
+            for z in (-1, 1):
+                c.box((0.125, 0.125, 0.10), "iron3", METAL, at(x * (w / 2 - 0.0625), y * (d / 2 - 0.0625), z * (t / 2 - 0.05)), 0.018)
+    for z in (-1, 1):
+        for x in (-1, 1):
+            c.box((0.08, d - 0.1, 0.09), "paintable", PAINTED, at(x * (w / 2 - 0.04), 0, z * (t / 2 - 0.045)), 0.012)
+        for y in (-1, 1):
+            c.box((w - 0.1, 0.08, 0.09), "paintable", PAINTED, at(0, y * (d / 2 - 0.04), z * (t / 2 - 0.045)), 0.012)
+    for y in (-1, 1):                                                                  # doors, bars and handles
+        c.box((0.018, 0.02, t - 0.18), "iron3", METAL, at(0, y * (d / 2 - 0.022), 0), 0)
+        for x in (-0.40, -0.16, 0.16, 0.40):
+            c.tube([(x, y * (d / 2 - 0.005), -t / 2 + 0.06), (x, y * (d / 2 - 0.005), t / 2 - 0.06)], 0.014, "white2", METAL, 6)
+            c.box((0.13, 0.02, 0.03), "white2", METAL, at(x + 0.05, y * (d / 2 + 0.008), -0.06), 0.006, 1)
+        c.box((0.26, 0.012, 0.14), "white", MATTE, at(0.28 * y, y * (d / 2 - 0.018), 0.26), 0)
+
+
+def crane(new):
+    s = new("grab", 0.4)
+    s.box((1.22, 0.16, 0.14), "craneyellow", METAL, at(0, 0.88, 0.62), 0.03)
+    s.box((1.22, 0.16, 0.14), "craneyellow", METAL, at(0, -0.88, 0.62), 0.03)
+    s.box((0.42, 1.90, 0.18), "craneyellow", METAL, at(0, 0, 0.66), 0.04)
+    s.box((0.66, 0.70, 0.26), "iron3", METAL, at(0, 0, 0.84), 0.05)
+    for x in (-0.55, 0.55):
+        for y in (-0.92, 0.92):
+            s.box((0.11, 0.11, 0.24), "iron3", METAL, at(x, y, 0.55), 0.02)
+    for x in (-0.24, 0.24):
+        s.lathe([(0.11, -0.05), (0.15, -0.04), (0.15, 0.04), (0.11, 0.05)], "craneyellow2", METAL, at(x, 0, 1.02) @ turn("X", 90), 18)
+    t = new("trolley", 0.4)
+    t.box((1.5, 1.7, 0.34), "iron3", METAL, at(0, 0, -0.16), 0.06)
+    t.box((0.95, 0.90, 0.80), "white", METAL, at(1.15, -0.42, -0.62), 0.10, 3)         # the cabin of the crane driver
+    t.box((0.80, 0.06, 0.44), "glasswarm", GLOW, at(1.15, -0.88, -0.62), 0.03)
+    t.box((0.06, 0.70, 0.44), "glasswarm", GLOW, at(0.665, -0.42, -0.62), 0.03)
+    for x in (-0.5, 0.5):
+        t.lathe([(0.10, -0.95), (0.16, -0.93), (0.16, 0.93), (0.10, 0.95)], "craneyellow2", METAL, at(x, 0, 0.05) @ turn("X", 90), 16)
+    b = new("boom", 1.0)
+    for y in (-0.75, 0.75):
+        b.box((24, 0.20, 0.24), "craneyellow", METAL, at(4.5, y, 0.24), 0.03)
+        b.box((24, 0.10, 0.10), "craneyellow", METAL, at(4.5, y * 0.6, 1.34), 0.02)
+        for k in range(20):
+            x = -7.3 + k * 1.2
+            b.tube([(x, y, 0.3), (x + 0.6, y * 0.6, 1.32)], 0.045, "craneyellow2", METAL, 6)
+            b.tube([(x + 0.6, y * 0.6, 1.32), (x + 1.2, y, 0.3)], 0.045, "craneyellow2", METAL, 6)
+    for y in (-2.1, 2.1):                                                              # legs on the quay
+        for x in (8.0, 12.6):
+            b.box((0.46, 0.46, 7.4), "craneyellow", METAL, at(x, y, -2.8), 0.06)
+            b.box((0.9, 0.7, 0.5), "iron3", METAL, at(x, y, -6.2), 0.08)
+        b.tube([(8.0, y, -5.6), (12.6, y, -1.6)], 0.10, "craneyellow2", METAL, 8)
+        b.box((5.2, 0.36, 0.36), "craneyellow", METAL, at(10.3, y, 0.6), 0.05)
+        b.box((5.0, 0.30, 0.30), "craneyellow", METAL, at(10.3, y, -3.4), 0.05)
+    for x in (8.0, 12.6):
+        b.box((0.36, 4.4, 0.40), "craneyellow", METAL, at(x, 0, 0.62), 0.05)
+
+
+def quay(new):
+    q = new("quay", 1.4)
+    rng = random.Random(4)
+    for row in range(3):
+        for k in range(12):
+            worn((1.94, 0.9, 0.62), "quaystone" if rng.random() < 0.6 else "quaystone2", 900 + row * 20 + k, chip=0.02, cuts=1, faces=40, matrix=at(6.9, -6 + k * 1.96 + (0.9 if row % 2 else 0), 1.0 - row * 0.62 - 0.1) @ turn("Z", 90), part=q)
+    q.box((16, 24, 0.30), "quaystone", STONE, at(15.0, 5, 1.33), 0.04)
+    q.box((0.5, 24, 0.12), "deckline", MATTE, at(7.35, 5, 1.50), 0.02)
+    for k in range(6):
+        q.lathe([(0.20, 0), (0.14, 0.08), (0.14, 0.30), (0.24, 0.36), (0.24, 0.44), (0.001, 0.47)], "iron3", METAL, at(6.95, -4 + k * 3.2, 1.46), 16)
+        q.lathe([(0.24, -0.11), (0.38, -0.12), (0.46, 0.0), (0.38, 0.12), (0.24, 0.11), (0.24, -0.11)], "rubber2", RUBBER, at(6.32, -3 + k * 3.2, 0.62) @ turn("Y", 90), 16)
+    lamp = [(9.4, 0.5), (9.4, 9.5)]
+    for x, y in lamp:
+        q.tube([(x, y, 1.4), (x, y, 5.4), (x - 0.5, y, 5.7), (x - 1.1, y, 5.7)], 0.06, "iron3", METAL, 8)
+        q.box((0.6, 0.22, 0.10), "glasswarm", GLOW, at(x - 1.2, y, 5.66), 0.03)
+    rock = new("rock", 1.0)                                                            # a lighthouse on a rock, far away
+    for k in range(9):
+        a = k * 2.4
+        worn((2.4, 2.0, 1.3), "rocky", 1200 + k, chip=0.10, cuts=2, faces=90, matrix=at(1.6 * math.cos(a) * (k / 9), 1.6 * math.sin(a) * (k / 9), 0.25 - 0.05 * k) @ turn("Z", k * 40), part=rock)
+    for i, c in enumerate(("white", "lightred", "white", "lightred", "white")):
+        rock.lathe([(0.78 - i * 0.075, 0.8 + i * 0.95), (0.78 - (i + 1) * 0.075, 0.8 + (i + 1) * 0.95)], c, MATTE, steps=22)
+    rock.lathe([(0.62, 5.55), (0.64, 5.60), (0.64, 5.72), (0.40, 5.74)], "iron3", METAL, steps=22)
+    rock.lathe([(0.30, 5.74), (0.30, 6.25)], "glasswarm", GLOW, steps=18)
+    rock.lathe([(0.46, 6.25), (0.42, 6.35), (0.05, 6.75), (0.001, 6.95)], "lightred", METAL, steps=18)
+    b = new("buoy", 0.6)
+    b.lathe([(0.001, -0.35), (0.42, -0.30), (0.50, 0.0), (0.44, 0.16), (0.12, 0.22), (0.001, 0.22)], "lightred", METAL, steps=22)
+    for k in range(4):
+        a = math.pi / 2 * k + 0.4
+        b.tube([(0.30 * math.cos(a), 0.30 * math.sin(a), 0.18), (0.10 * math.cos(a), 0.10 * math.sin(a), 1.05)], 0.028, "lightred", METAL, 6)
+    b.lathe([(0.15, 1.02), (0.16, 1.06), (0.12, 1.10), (0.001, 1.11)], "lightred", METAL, steps=14)
+    b.ball(0.10, "glasswarm", GLOW, at(0, 0, 1.18), 10, 6)
+
+
+def harbor():
+    parts = []
+    new = maker(parts)
+    for build in (ship, container, crane, quay):
+        build(new)
+    return parts
+
+
 levels.SETS.clear()
-levels.SETS.update(depot=depot, caretaker=family)
+levels.SETS.update(depot=depot, caretaker=family, harbor=harbor)
 
 if __name__ == "__main__":
     levels.main()
