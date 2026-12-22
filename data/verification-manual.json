@@ -65,5 +65,10 @@
   "how": "manual",
   "blocked": true,
   "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
+ },
+ "https://shmuplations.com/mario64/": {
+  "ok": true,
+  "how": "manual",
+  "note": "opened by hand on 2026-12-22; the checker's browser User-Agent gets no response"
  }
 }

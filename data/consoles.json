@@ -20,7 +20,8 @@
    "graphics": "Up to three square dots and one vertical line, black and white",
    "display": "Television, with plastic overlays for color",
    "sound": "None",
-   "media": "Plug-in circuit cards that rewire the logic"
+   "media": "Plug-in circuit cards that rewire the logic",
+   "controls": "Two boxes with knobs and a button; a light gun was sold separately"
   },
   "lessons": ["first-video-games", "core-loop-and-verbs", "creative-constraints"],
   "refs": [
@@ -46,7 +47,8 @@
    "graphics": "Fixed ball, paddles and score",
    "display": "Television",
    "sound": "Built into the console",
-   "media": "Built-in game"
+   "media": "Built-in game",
+   "controls": "One paddle control for each of two players"
   },
   "lessons": ["first-video-games", "arcade-hardware", "core-loop-and-verbs"],
   "refs": [
@@ -75,7 +77,8 @@
    "memory": "64 bytes RAM",
    "video": "2 KB video buffer",
    "display": "About 104 × 60 visible pixels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two hand grips whose knob moves in eight directions, pushes, pulls and twists"
   },
   "ramBytes": 64,
   "lessons": ["hardware-generations", "first-video-games"],
@@ -105,7 +108,8 @@
    "graphics": "RCA CDP1861 “Pixie”",
    "memory": "512 bytes, 256 of them for the picture",
    "display": "64 × 32, black and white",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two ten-key keypads built into the console; no joystick"
   },
   "ramBytes": 512,
   "lessons": ["tiles-and-sprites", "hardware-generations"],
@@ -133,7 +137,8 @@
   "specs": {
    "cpu": "None. Dedicated game chip",
    "display": "Television, in color",
-   "media": "Built-in games"
+   "media": "Built-in games",
+   "controls": "Dials on the console; the TV-Game 15 has two detachable paddles"
   },
   "models": [
    { "name": "Color TV-Game 15", "year": 1977 },
@@ -171,7 +176,8 @@
    "memory": "128 bytes RAM",
    "display": "160 pixels per line, drawn as the beam moves",
    "sound": "TIA, 2 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "One-button joysticks and rotary paddles; driving and keypad controllers were also made"
   },
   "ramBytes": 128,
   "models": [
@@ -181,7 +187,42 @@
   "refs": [
    { "title": "Stella Programmer's Guide", "url": "https://www.qotile.net/minidig/docs/stella.pdf", "by": "Steve Wright, Atari" },
    { "title": "Atari 2600", "url": "https://en.wikipedia.org/wiki/Atari_2600", "by": "Wikipedia" }
-  ]
+  ],
+  "games": [
+   {
+    "game": "Pitfall!",
+    "year": 1982,
+    "text": "The screens are not stored: a pseudo-random generator with a chosen seed rebuilds the same jungle every time.",
+    "source": {
+     "title": "How I wrote Pitfall! for the Atari 2600",
+     "url": "https://hackaday.com/2013/06/05/retrotechtacular-how-i-wrote-pitfall-for-the-atari-2600/",
+     "by": "Hackaday, on David Crane's GDC talk"
+    },
+    "lesson": "seeded-noise"
+   }
+  ],
+  "limits": {
+   "around": [
+    "No frame buffer: the program sets up each line as the beam draws it",
+    "76 processor cycles per scan line",
+    "Two players, two missiles, one ball and a coarse playfield",
+    "128 bytes of RAM, shared by variables and the stack",
+    "4 KB of cartridge visible at once"
+   ],
+   "memory": [
+    { "at": "$80–$FF", "holds": "128 bytes of RAM in the RIOT chip" },
+    { "at": "TIA registers", "holds": "Colours, shapes and positions for the current line" },
+    { "at": "4 KB window", "holds": "Cartridge ROM; later games switch banks behind it" }
+   ],
+   "bus": "The processor draws the picture, so game logic waits for the blank lines above and below the image.",
+   "tools": "Code was written and assembled on a DEC PDP-11 minicomputer and downloaded to the hardware for testing.",
+   "claims": "The 4 KB window was thought to be plenty when the launch cartridge was 2 KB. Later games got past it with bank switching and, like Pitfall!, changed the picture on every line.",
+   "refs": [
+    { "title": "Stella Programmer's Guide", "url": "https://www.qotile.net/minidig/docs/stella.pdf", "by": "Steve Wright, Atari" },
+    { "title": "Atari 2600", "url": "https://en.wikipedia.org/wiki/Atari_2600", "by": "Wikipedia" },
+    { "title": "Atari 2600 prototype", "url": "https://www.computerhistory.org/revolution/computer-games/16/185/758?position=2", "by": "Computer History Museum" }
+   ]
+  }
  },
  {
   "slug": "odyssey-2",
@@ -205,7 +246,8 @@
    "graphics": "Intel 8244",
    "memory": "192 bytes: 64 in the CPU, 128 outside",
    "display": "160 × 200, 16 colors",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two eight-way joysticks with one button each"
   },
   "ramBytes": 192,
   "lessons": ["tile-reuse", "tiles-and-sprites"],
@@ -238,7 +280,8 @@
    "memory": "1 KB RAM",
    "display": "159 × 96, 16 colors",
    "sound": "GI AY-3-8914, 3 channels and noise",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A disc for direction, a 12-key keypad with overlays and side buttons"
   },
   "ramBytes": 1024,
   "models": [
@@ -269,7 +312,8 @@
    "cpu": "Intel 8021 or TI TMS1100 at 100 kHz, inside the cartridge",
    "memory": "64 bytes RAM",
    "display": "16 × 16 LCD",
-   "media": "ROM cartridge with its own processor"
+   "media": "ROM cartridge with its own processor",
+   "controls": "A 12-key keypad and a paddle knob, built in"
   },
   "ramBytes": 64,
   "lessons": ["silhouette-readability", "creative-constraints"],
@@ -297,13 +341,27 @@
    "cpu": "Sharp SM5xx family, 4-bit",
    "display": "Segmented LCD with fixed shapes",
    "sound": "Beeper",
-   "media": "Built-in game"
+   "media": "Built-in game",
+   "controls": "Buttons built into each game; the D-pad arrived with Donkey Kong in 1982"
   },
   "lessons": ["silhouette-readability", "timing-and-spacing", "rapid-prototyping"],
   "refs": [
    { "title": "Game & Watch: History (Japanese)", "url": "https://www.nintendo.co.jp/hardware/gamewatch/history.html", "by": "Nintendo" },
    { "title": "The day Game & Watch went on sale (Japanese)", "url": "https://game.watch.impress.co.jp/docs/kikaku/2009162.html", "by": "GAME Watch" },
-   { "title": "Game & Watch", "url": "https://en.wikipedia.org/wiki/Game_&_Watch", "by": "Wikipedia" }
+   { "title": "Game & Watch", "url": "https://en.wikipedia.org/wiki/Game_&_Watch", "by": "Wikipedia" },
+   { "title": "Game & Watch Ball Reward", "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4", "by": "Iwata Asks" }
+  ],
+  "games": [
+   {
+    "game": "Donkey Kong",
+    "year": 1982,
+    "text": "The arcade climb was rebuilt from a limited set of LCD segments across two folding screens, steered by the first D-pad.",
+    "source": {
+     "title": "Game & Watch Ball Reward",
+     "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4",
+     "by": "Iwata Asks"
+    }
+   }
   ]
  },
  {
@@ -326,7 +384,8 @@
    "memory": "1 KB RAM",
    "display": "128 × 208 or 128 × 104, 8 colors",
    "sound": "2 channels, beeper and noise",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two pads with a disc or stick, a 12-key keypad and side fire buttons"
   },
   "ramBytes": 1024,
   "lessons": ["hardware-generations"],
@@ -357,7 +416,8 @@
    "video": "16 KB",
    "display": "256 × 192, 15 colors and transparent",
    "sound": "SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A joystick with a numeric keypad; roller, driving and Super Action controllers as add-ons"
   },
   "ramBytes": 1024,
   "lessons": ["tiles-and-sprites", "arcade-hardware"],
@@ -385,7 +445,8 @@
    "graphics": "ANTIC and GTIA",
    "memory": "16 KB RAM",
    "sound": "POKEY, 4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An analog stick, a 12-key keypad, two fire buttons on each side, Start, Pause and Reset"
   },
   "ramBytes": 16384,
   "lessons": ["what-is-game-feel", "input-actions"],
@@ -415,7 +476,8 @@
    "memory": "1 KB RAM",
    "display": "Built-in 9-inch CRT",
    "sound": "AY-3-8912",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An analog joystick and four buttons"
   },
   "ramBytes": 1024,
   "lessons": ["arcade-hardware", "spacewar-gravity"],
@@ -447,7 +509,8 @@
    "video": "16 KB",
    "display": "256 × 192, 16 colors",
    "sound": "SN76489AN",
-   "media": "ROM cartridge, Sega My Card"
+   "media": "ROM cartridge, Sega My Card",
+   "controls": "The SJ-200 joystick; a joypad with the SG-1000 II"
   },
   "ramBytes": 1024,
   "models": [
@@ -485,7 +548,8 @@
    "video": "2 KB, and 256 bytes for sprites",
    "display": "256 × 240",
    "sound": "5 channels: 2 pulse, triangle, noise, samples",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Start and Select; the Famicom's second pad has a microphone"
   },
   "ramBytes": 2048,
   "models": [
@@ -495,7 +559,51 @@
   "refs": [
    { "title": "NES / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/nes/", "by": "Rodrigo Copetti" },
    { "title": "Nintendo Entertainment System", "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System", "by": "Wikipedia" }
-  ]
+  ],
+  "controller": {
+   "text": "The D-pad came over from Nintendo's Game & Watch version of Donkey Kong, made a year before the console went on sale. Gunpei Yokoi wanted players to use it without looking at their hands, so the team pressed a dip into its centre for the thumb to find.",
+   "lessons": ["input-actions", "input-buffering"],
+   "refs": [
+    { "title": "Game & Watch Ball Reward", "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4", "by": "Iwata Asks" }
+   ]
+  },
+  "games": [
+   {
+    "game": "Super Mario Bros. 3",
+    "year": 1988,
+    "text": "An MMC3 mapper chip in the cartridge swaps banks of program and tiles, far past what the console can see at once.",
+    "source": {
+     "title": "NES / Famicom Architecture",
+     "url": "https://www.copetti.org/writings/consoles/nes/",
+     "by": "Rodrigo Copetti"
+    },
+    "lesson": "tiles-and-sprites"
+   }
+  ],
+  "limits": {
+   "around": [
+    "Eight sprites per scan line, 64 on screen",
+    "2 KB of work RAM and 2 KB of video RAM",
+    "Room for two of the four background screens without extra cartridge hardware",
+    "Video memory is safe to change in the vertical blank"
+   ],
+   "memory": [
+    { "at": "$0000–$07FF", "holds": "2 KB of work RAM, with the stack at $0100" },
+    { "at": "$2000–$2007", "holds": "Picture chip registers" },
+    { "at": "$4000–$4017", "holds": "Sound and controller registers" },
+    { "at": "$6000–$7FFF", "holds": "Cartridge RAM, when there is any" },
+    { "at": "$8000–$FFFF", "holds": "Cartridge program ROM and mapper registers" },
+    { "at": "Picture chip bus", "holds": "Tiles from the cartridge, 2 KB of screen maps, palette and sprite list" }
+   ],
+   "bus": "The processor and the picture chip have separate buses. A DMA copy sends the sprite list across, and most other updates wait for the vertical blank.",
+   "tools": "Games were mainly written in 6502 assembly.",
+   "claims": "The console sees about 49 KB of cartridge at once. Mapper chips changed that: with the MMC3, up to 512 KB of program and 256 KB of tiles.",
+   "refs": [
+    { "title": "NES / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/nes/", "by": "Rodrigo Copetti" },
+    { "title": "CPU memory map", "url": "https://www.nesdev.org/wiki/CPU_memory_map", "by": "NESdev Wiki" },
+    { "title": "PPU memory map", "url": "https://www.nesdev.org/wiki/PPU_memory_map", "by": "NESdev Wiki" }
+   ]
+  }
  },
  {
   "slug": "master-system",
@@ -521,7 +629,8 @@
    "video": "16 KB",
    "display": "256 × 192, 32 colors on screen",
    "sound": "SN76489, and FM sound in Japan",
-   "media": "ROM cartridge, Sega Card"
+   "media": "ROM cartridge, Sega Card",
+   "controls": "D-pad and two buttons"
   },
   "ramBytes": 8192,
   "models": [
@@ -554,7 +663,8 @@
    "memory": "4 KB RAM",
    "display": "160 × 240 or 320 × 240, up to 25 colors from 256",
    "sound": "TIA, 2 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A joystick with two buttons"
   },
   "ramBytes": 4096,
   "lessons": ["tiles-and-sprites", "draw-calls"],
@@ -586,7 +696,8 @@
    "video": "64 KB",
    "display": "256 × 239 up to 565 × 242, 482 colors on screen",
    "sound": "6 channels, in the CPU",
-   "media": "HuCard, and CD-ROM with an add-on"
+   "media": "HuCard, and CD-ROM with an add-on",
+   "controls": "D-pad, buttons I and II, Select and Run"
   },
   "ramBytes": 8192,
   "models": [
@@ -597,6 +708,18 @@
   "refs": [
    { "title": "PC Engine / TurboGrafx-16 Architecture", "url": "https://www.copetti.org/writings/consoles/pc-engine/", "by": "Rodrigo Copetti" },
    { "title": "TurboGrafx-16", "url": "https://en.wikipedia.org/wiki/TurboGrafx-16", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Street Fighter II': Champion Edition",
+    "year": 1993,
+    "text": "A 2.5 MB HuCard carried the arcade fighter to a machine that can address 1 MB of card without a mapper.",
+    "source": {
+     "title": "PC Engine / TurboGrafx-16 Architecture",
+     "url": "https://www.copetti.org/writings/consoles/pc-engine/",
+     "by": "Rodrigo Copetti"
+    }
+   }
   ]
  },
  {
@@ -623,7 +746,8 @@
    "video": "64 KB",
    "display": "320 × 224, 61 colors on screen from 512",
    "sound": "Yamaha YM2612 FM and SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "D-pad, three buttons and Start; a six-button pad followed in 1993"
   },
   "ramBytes": 65536,
   "models": [
@@ -635,7 +759,52 @@
   "refs": [
    { "title": "Mega Drive / Genesis Architecture", "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/", "by": "Rodrigo Copetti" },
    { "title": "Sega Genesis", "url": "https://en.wikipedia.org/wiki/Sega_Genesis", "by": "Wikipedia" }
-  ]
+  ],
+  "games": [
+   {
+    "game": "Sonic the Hedgehog 2",
+    "year": 1992,
+    "text": "Two-player split screen switches the video chip to an interlaced mode that doubles the vertical resolution, at the cost of flicker.",
+    "source": {
+     "title": "Mega Drive / Genesis Architecture",
+     "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+     "by": "Rodrigo Copetti"
+    }
+   },
+   {
+    "game": "Mickey Mania",
+    "year": 1994,
+    "text": "A chase that runs into the screen is faked with layers, repeated animation and palette shifting.",
+    "source": {
+     "title": "The process behind Mickey Mania's into-the-screen chase",
+     "url": "https://www.nintendolife.com/news/2018/08/video_exploring_the_process_behind_mickey_manias_into-the-screen_chase",
+     "by": "Nintendo Life"
+    },
+    "lesson": "palette-tricks"
+   }
+  ],
+  "limits": {
+   "around": [
+    "80 sprites on screen, 20 per scan line",
+    "Four palettes of 16 colours, chosen from 512",
+    "64 KB of work RAM, 64 KB of video RAM and 8 KB of sound RAM",
+    "About 7 KB of DMA to video memory in one vertical blank"
+   ],
+   "memory": [
+    { "at": "$000000–$3FFFFF", "holds": "Cartridge ROM, up to 4 MB without a mapper" },
+    { "at": "$A00000", "holds": "The Z80 sound processor's space" },
+    { "at": "$A10000", "holds": "Controllers and I/O" },
+    { "at": "$C00000", "holds": "Video processor, with 64 KB of VRAM behind it" },
+    { "at": "$FF0000–$FFFFFF", "holds": "64 KB of work RAM" }
+   ],
+   "bus": "A DMA copy from cartridge or work RAM to video memory stops the 68000. The Z80 keeps running as long as it stays off the 68000's memory.",
+   "tools": "Games were mainly written in 68000 assembly, with the sound driver in Z80 assembly.",
+   "claims": "Sega's overview lists a 320 × 224 picture. Sonic 2's split screen goes to an interlaced mode with twice the lines, and pays in flicker.",
+   "refs": [
+    { "title": "Genesis Technical Overview", "url": "https://segaretro.org/images/1/18/GenesisTechnicalOverview.pdf", "by": "Sega" },
+    { "title": "Mega Drive / Genesis Architecture", "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/", "by": "Rodrigo Copetti" }
+   ]
+  }
  },
  {
   "slug": "game-boy",
@@ -660,7 +829,8 @@
    "video": "8 KB",
    "display": "160 × 144 LCD, 4 shades",
    "sound": "4 channels, stereo with headphones",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Select and Start"
   },
   "ramBytes": 8192,
   "models": [
@@ -693,7 +863,8 @@
    "memory": "64 KB RAM",
    "display": "160 × 102 backlit color LCD, 3.5 inches",
    "sound": "4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An eight-way joypad and two fire buttons, doubled so the unit can be flipped"
   },
   "ramBytes": 65536,
   "models": [
@@ -728,7 +899,8 @@
    "video": "84 KB",
    "display": "320 × 224, 3,840 colors on screen",
    "sound": "Yamaha YM2610",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An arcade-style stick and four buttons"
   },
   "ramBytes": 65536,
   "models": [
@@ -763,14 +935,16 @@
    "video": "16 KB",
    "display": "160 × 144 backlit LCD, 3.2 inches",
    "sound": "SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "D-pad, two buttons and Start"
   },
   "ramBytes": 8192,
   "lessons": ["camera-look-ahead", "tiles-and-sprites"],
   "refs": [
    { "title": "Sega's own history of the Game Gear, reported (Japanese)", "url": "https://game.watch.impress.co.jp/docs/news/1096766.html", "by": "GAME Watch" },
    { "title": "Game Gear turns 30 (Japanese)", "url": "https://www.famitsu.com/news/202010/06207160.html", "by": "Famitsu" },
-   { "title": "Game Gear", "url": "https://en.wikipedia.org/wiki/Game_Gear", "by": "Wikipedia" }
+   { "title": "Game Gear", "url": "https://en.wikipedia.org/wiki/Game_Gear", "by": "Wikipedia" },
+   { "title": "Game Gear", "url": "https://segaretro.org/Game_Gear", "by": "Sega Retro" }
   ]
  },
  {
@@ -797,14 +971,60 @@
    "video": "64 KB",
    "display": "256 × 224 up to 512 × 448, 256 colors from 32,768",
    "sound": "Sony S-SMP, 8 sample channels, 64 KB",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, X, Y, two shoulder buttons, Start and Select"
   },
   "ramBytes": 131072,
   "lessons": ["mode-7", "parallax-layers", "prerendered-views", "palette-tricks"],
   "refs": [
    { "title": "Super Nintendo / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/super-nintendo/", "by": "Rodrigo Copetti" },
    { "title": "Super Nintendo Entertainment System", "url": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System", "by": "Wikipedia" }
-  ]
+  ],
+  "games": [
+   {
+    "game": "F-Zero",
+    "year": 1990,
+    "text": "Changing the Mode 7 matrix on every scan line turns a flat rotating map into a road that runs to the horizon.",
+    "source": {
+     "title": "Super Nintendo Architecture",
+     "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+     "by": "Rodrigo Copetti"
+    },
+    "lesson": "mode-7"
+   },
+   {
+    "game": "Star Fox",
+    "year": 1993,
+    "text": "The Super FX, a programmable processor inside the cartridge, draws the polygons the console cannot.",
+    "source": {
+     "title": "The making of Star Fox",
+     "url": "https://www.timeextension.com/features/the-making-of-star-fox-nintendos-first-3d-smash-hit",
+     "by": "Time Extension"
+    }
+   }
+  ],
+  "limits": {
+   "around": [
+    "128 sprites, 32 per scan line",
+    "Sprite slivers per line are also capped, at 34 tiles of 8 × 8",
+    "64 KB of video RAM, and tiles must be copied into it",
+    "Sound runs on a separate processor with 64 KB of its own memory"
+   ],
+   "memory": [
+    { "at": "Banks $7E–$7F", "holds": "128 KB of work RAM" },
+    { "at": "VRAM, 64 KB", "holds": "Tiles and background maps" },
+    { "at": "CGRAM, 512 bytes", "holds": "Palette" },
+    { "at": "OAM, 544 bytes", "holds": "Sprite list" },
+    { "at": "Audio RAM, 64 KB", "holds": "Sound program and samples, loaded by the main processor" }
+   ],
+   "bus": "General DMA stops the processor until the copy ends. HDMA moves a few bytes after each scan line, which is how registers change down the picture.",
+   "tools": "Development units run from a host computer's debugger, flash cartridges, assemblers for both processors and Nintendo's manuals.",
+   "claims": "Nintendo shipped one sound driver, with documentation that was vague and left features out. Studios wrote their own and got more from the chip.",
+   "refs": [
+    { "title": "Super NES development manual", "url": "https://archive.org/download/snes_manual1/snes_manual1_text.pdf", "by": "Nintendo" },
+    { "title": "Super Nintendo Architecture", "url": "https://www.copetti.org/writings/consoles/super-nintendo/", "by": "Rodrigo Copetti" }
+   ]
+  }
  },
  {
   "slug": "cd-i",
@@ -825,7 +1045,8 @@
    "cpu": "Philips SCC68070 at 15.5 MHz",
    "memory": "1 MB RAM",
    "display": "384 × 280 up to 768 × 560",
-   "media": "CD-i disc"
+   "media": "CD-i disc",
+   "controls": "An infrared remote on most players; mouse, trackball and gamepad sold separately"
   },
   "ramBytes": 1048576,
   "lessons": ["feedback-latency", "input-latency"],
@@ -855,7 +1076,8 @@
    "memory": "2 MB, shared with graphics",
    "display": "320 × 256 up to 1280 × 512, 256 colors or more",
    "sound": "4 sample channels",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "D-pad, four play buttons and pause, eleven switches in all"
   },
   "ramBytes": 2097152,
   "lessons": ["raycast-rendering", "memory-bandwidth"],
@@ -888,7 +1110,8 @@
    "video": "1 MB",
    "display": "320 × 240",
    "sound": "16-bit stereo DSP",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "One pad with seven buttons; up to eight daisy-chain from a single port"
   },
   "ramBytes": 2097152,
   "lessons": ["playstation-polygons", "triangle-to-pixel"],
@@ -919,7 +1142,8 @@
    "graphics": "“Tom” at 26.6 MHz",
    "memory": "2 MB RAM",
    "sound": "“Jerry”, 16-bit stereo",
-   "media": "ROM cartridge, and CD with an add-on"
+   "media": "ROM cartridge, and CD with an add-on",
+   "controls": "D-pad, three buttons, Pause, Option and a 12-key keypad"
   },
   "ramBytes": 2097152,
   "models": [
@@ -955,13 +1179,26 @@
    "video": "1.5 MB",
    "display": "320 × 224 up to 704 × 480",
    "sound": "Yamaha YMF292, 512 KB",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "A digital control pad; the 3D Pad, made for Nights, adds an analog stick"
   },
   "ramBytes": 2097152,
   "lessons": ["multithreading", "playstation-polygons", "mode-7"],
   "refs": [
    { "title": "Sega Saturn Architecture", "url": "https://www.copetti.org/writings/consoles/sega-saturn/", "by": "Rodrigo Copetti" },
    { "title": "Sega Saturn", "url": "https://en.wikipedia.org/wiki/Sega_Saturn", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Sonic R",
+    "year": 1997,
+    "text": "Scenery fades and turns see-through by changing the second video processor's mixing ratio.",
+    "source": {
+     "title": "Sega Saturn Architecture",
+     "url": "https://www.copetti.org/writings/consoles/sega-saturn/",
+     "by": "Rodrigo Copetti"
+    }
+   }
   ]
  },
  {
@@ -987,7 +1224,8 @@
    "video": "1 MB",
    "display": "256 × 224 up to 640 × 480",
    "sound": "24 sample channels, 512 KB",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "D-pad, four face buttons, four shoulder buttons; DualShock adds two sticks and rumble"
   },
   "ramBytes": 2097152,
   "models": [
@@ -998,7 +1236,51 @@
    { "title": "PlayStation Architecture", "url": "https://www.copetti.org/writings/consoles/playstation/", "by": "Rodrigo Copetti" },
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
    { "title": "PlayStation (console)", "url": "https://en.wikipedia.org/wiki/PlayStation_(console)", "by": "Wikipedia" }
-  ]
+  ],
+  "controller": {
+   "text": "DualShock put two sticks and two rumble motors on the standard pad. Ape Escape, in June 1999, was the first game built entirely around it, with gadgets and vehicles that needed both sticks, so a second stick stopped being an extra.",
+   "lessons": ["input-actions", "camera-deadzone", "haptics"],
+   "refs": [
+    { "title": "How Ape Escape's DualShock legacy lives on", "url": "https://www.gamesradar.com/games/platformer/how-ape-escapes-dualshock-legacy-lives-on-in-todays-ps5-games-well-never-make-it-compatible-with-regular-controls", "by": "GamesRadar+" },
+    { "title": "Dual Analog Controller", "url": "https://en.wikipedia.org/wiki/Dual_Analog_Controller", "by": "Wikipedia" }
+   ]
+  },
+  "games": [
+   {
+    "game": "Crash Bandicoot",
+    "year": 1996,
+    "text": "Levels many times larger than the 2 MB of RAM stream from the disc in 64 KB chunks while the player runs.",
+    "source": {
+     "title": "How Naughty Dog broke Sony's hardware rules",
+     "url": "https://gamedeveloper.com/design/how-naughty-dog-broke-sony-s-hardware-rules-to-create-i-crash-bandicoot-i-",
+     "by": "Game Developer"
+    },
+    "lesson": "chunk-streaming"
+   }
+  ],
+  "limits": {
+   "around": [
+    "2 KB texture cache",
+    "1 MB of video RAM for frame buffers, textures and palettes",
+    "No depth buffer: polygons are sorted into an ordering table",
+    "Vertices snap to whole pixels and textures warp with depth",
+    "A 2× disc drive"
+   ],
+   "memory": [
+    { "at": "Main RAM, 2 MB", "holds": "Code and game data" },
+    { "at": "Scratchpad, 1 KB", "holds": "Fast memory inside the processor, used by hand" },
+    { "at": "Video RAM, 1 MB", "holds": "Frame buffers, 256 × 256 texture pages and palettes" },
+    { "at": "Sound RAM, 512 KB", "holds": "Samples; 508 KB is free for the game" },
+    { "at": "Disc", "holds": "Everything else, streamed as needed" }
+   ],
+   "bus": "While DMA holds the main bus the processor waits, unless what it needs is already in the scratchpad or the instruction cache.",
+   "tools": "A C compiler and libraries from Sony, the DTL-H2000 development card in a Windows PC, and later Net Yaroze for hobbyists.",
+   "claims": "The figure of 360,000 polygons a second is for flat shading. With textures it is 180,000.",
+   "refs": [
+    { "title": "PlayStation Architecture", "url": "https://www.copetti.org/writings/consoles/playstation/", "by": "Rodrigo Copetti" },
+    { "title": "PlayStation technical specifications", "url": "https://en.wikipedia.org/wiki/PlayStation_technical_specifications", "by": "Wikipedia" }
+   ]
+  }
  },
  {
   "slug": "pc-fx",
@@ -1021,7 +1303,8 @@
    "video": "1.25 MB",
    "display": "256 × 240 up to 341 × 240, 16.77 million colors",
    "sound": "16-bit stereo",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "A six-button pad with two mode switches"
   },
   "ramBytes": 2097152,
   "lessons": ["prerendered-views", "hardware-generations"],
@@ -1053,7 +1336,8 @@
    "video": "256 KB",
    "display": "384 × 224 for each eye, 4 shades of red",
    "sound": "6 channels, stereo",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A pad with two D-pads"
   },
   "ramBytes": 65536,
   "lessons": ["vr-comfort", "world-scale-ipd", "parallax-layers"],
@@ -1082,7 +1366,8 @@
    "memory": "6 MB RAM, shared with graphics",
    "display": "640 × 480, 8-bit or 16-bit color",
    "sound": "16-bit, 44 kHz",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "The AppleJack gamepad"
   },
   "lessons": ["hardware-generations"],
   "refs": [
@@ -1114,7 +1399,8 @@
    "memory": "4 MB, shared. 8 MB with the Expansion Pak",
    "display": "256 × 240 up to 640 × 480",
    "sound": "Mixed by the CPU or the Reality Co-Processor",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "Analog stick, D-pad, A, B, four C buttons, L, R, Z trigger and Start; Rumble Pak add-on"
   },
   "ramBytes": 4194304,
   "models": [
@@ -1124,7 +1410,47 @@
   "refs": [
    { "title": "Nintendo 64 Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-64/", "by": "Rodrigo Copetti" },
    { "title": "Nintendo 64", "url": "https://en.wikipedia.org/wiki/Nintendo_64", "by": "Wikipedia" }
-  ]
+  ],
+  "controller": {
+   "text": "The analog stick made how far the player pushes part of the move. Miyamoto's team settled it in a room of blocks before building Super Mario 64's courses: a light push walks, and how long Mario takes to speed up had to be tuned until he stopped feeling slippery.",
+   "lessons": ["input-actions", "acceleration-and-friction"],
+   "refs": [
+    { "title": "Super Mario 64 developer interviews", "url": "https://shmuplations.com/mario64/", "by": "shmuplations" }
+   ]
+  },
+  "games": [
+   {
+    "game": "Resident Evil 2",
+    "year": 1999,
+    "text": "Two PlayStation discs, video included, fit on one 64 MB cartridge with the port team's own video compression.",
+    "source": {
+     "title": "Postmortem: Angel Studios' Resident Evil 2",
+     "url": "https://gamedeveloper.com/programming/postmortem-angel-studios-i-resident-evil-2-i-n64-version-",
+     "by": "Game Developer"
+    }
+   }
+  ],
+  "limits": {
+   "around": [
+    "4 KB of texture memory, half of it with mipmaps",
+    "4 MB of RAM shared by the processor and the graphics chip",
+    "About 640 ns from asking memory to having the value",
+    "4 KB each for the signal processor's code and data"
+   ],
+   "memory": [
+    { "at": "RDRAM, 4 MB", "holds": "Code, data, display lists and frame buffers; 8 MB with the Expansion Pak" },
+    { "at": "Cartridge", "holds": "Copied into RAM to be used" },
+    { "at": "RSP memory, 4 KB + 4 KB", "holds": "Microcode and the data it works on" },
+    { "at": "TMEM, 4 KB", "holds": "The textures being drawn" }
+   ],
+   "bus": "Everything shares one memory, and its delay is long. Textures are copied into TMEM by DMA before the pixels that use them are drawn.",
+   "tools": "Mainly C and assembly, on SGI Indy workstations with a board holding the console's hardware, and later Windows tools.",
+   "claims": "Nintendo claimed up to 500 MB a second for consecutive data. Its own manual warns that peak fill is hard to reach, because small triangles leave the pipeline waiting on memory.",
+   "refs": [
+    { "title": "Nintendo 64 Programming Manual", "url": "https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Programming_Manual_NU6-06-0030-001G_HQ.pdf", "by": "Nintendo" },
+    { "title": "Nintendo 64 Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-64/", "by": "Rodrigo Copetti" }
+   ]
+  }
  },
  {
   "slug": "game-com",
@@ -1144,7 +1470,8 @@
    "cpu": "Sharp SM8521 at 10 MHz",
    "display": "200 × 160 LCD, shades of gray, touchscreen",
    "sound": "2 waveform channels, noise, samples",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Touchscreen with stylus, D-pad and buttons"
   },
   "models": [
    { "name": "Game.com Pocket Pro", "year": 1999 }
@@ -1179,7 +1506,8 @@
    "video": "16 KB",
    "display": "160 × 144 LCD, 56 colors on screen from 32,768",
    "sound": "4 channels",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Select and Start"
   },
   "ramBytes": 32768,
   "lessons": ["palette-ramps", "palette-tricks", "color-value-hierarchy"],
@@ -1211,13 +1539,15 @@
    "video": "8 MB",
    "display": "640 × 480",
    "sound": "Yamaha AICA, 64 channels, 2 MB",
-   "media": "GD-ROM"
+   "media": "GD-ROM",
+   "controls": "Analog stick, D-pad, four buttons, two analog triggers and Start"
   },
   "ramBytes": 16777216,
   "lessons": ["overdraw", "gpu-architecture", "toon-shading"],
   "refs": [
    { "title": "Dreamcast Architecture", "url": "https://www.copetti.org/writings/consoles/dreamcast/", "by": "Rodrigo Copetti" },
-   { "title": "Dreamcast", "url": "https://en.wikipedia.org/wiki/Dreamcast", "by": "Wikipedia" }
+   { "title": "Dreamcast", "url": "https://en.wikipedia.org/wiki/Dreamcast", "by": "Wikipedia" },
+   { "title": "Dreamcast controller", "url": "https://en.wikipedia.org/wiki/Dreamcast_controller", "by": "Wikipedia" }
   ]
  },
  {
@@ -1239,7 +1569,8 @@
    "memory": "16 KB RAM, shared with graphics",
    "display": "224 × 144 LCD, shades of gray",
    "sound": "4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two sets of four direction buttons and three more, for play in portrait or landscape"
   },
   "models": [
    { "name": "WonderSwan Color", "year": 2000 },
@@ -1273,7 +1604,8 @@
    "memory": "12 KB RAM, and 4 KB for the Z80",
    "display": "160 × 152 LCD, 146 colors on screen from 4,096",
    "sound": "T6W28 and sample output",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A clicking eight-way thumb stick, two buttons and Option"
   },
   "ramBytes": 12288,
   "models": [
@@ -1310,7 +1642,8 @@
    "video": "4 MB",
    "display": "Mostly 640 × 448, up to 1080i",
    "sound": "SPU2, 48 channels, 2 MB",
-   "media": "DVD, CD"
+   "media": "DVD, CD",
+   "controls": "DualShock 2: two sticks, two rumble motors and pressure-sensitive buttons"
   },
   "ramBytes": 33554432,
   "models": [
@@ -1321,7 +1654,41 @@
    { "title": "PlayStation 2 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-2/", "by": "Rodrigo Copetti" },
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
    { "title": "PlayStation 2", "url": "https://en.wikipedia.org/wiki/PlayStation_2", "by": "Wikipedia" }
-  ]
+  ],
+  "games": [
+   {
+    "game": "Jak and Daxter: The Precursor Legacy",
+    "year": 2001,
+    "text": "One continuous world with no loading screens, laid out so that areas move in and out of memory without stalls or popping.",
+    "source": {
+     "title": "Postmortem: Jak and Daxter",
+     "url": "https://www.gamedeveloper.com/design/postmortem-naughty-dog-s-i-jak-and-daxter-the-precursor-legacy-i-",
+     "by": "Game Developer"
+    },
+    "lesson": "chunk-streaming"
+   }
+  ],
+  "limits": {
+   "around": [
+    "4 MB of video memory, inside the graphics chip",
+    "32 MB of main memory",
+    "16 KB of scratchpad",
+    "Each vector unit works from its own small memory"
+   ],
+   "memory": [
+    { "at": "Main RAM, 32 MB", "holds": "Code, geometry and textures on their way to the chips" },
+    { "at": "Scratchpad, 16 KB", "holds": "Fast memory the processor manages by hand" },
+    { "at": "Vector unit memory", "holds": "Microcode and the vertices being transformed" },
+    { "at": "GS memory, 4 MB", "holds": "Frame buffers, depth buffer and textures" }
+   ],
+   "bus": "A DMA controller moves data in bursts and leaves gaps for other transfers. Code that works from cache and scratchpad stays off the bus the vector units are fed from.",
+   "tools": "C and C++ compilers, assembly for the vector units, profilers and Sony's Development Tool, a tower running Red Hat Linux. CodeWarrior was a popular choice.",
+   "claims": "The graphics chip is rated at 75 million small polygons a second. With skinning, textures and lights, transform is put at 15 to 20 million vertices a second.",
+   "refs": [
+    { "title": "PlayStation 2 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-2/", "by": "Rodrigo Copetti" },
+    { "title": "PlayStation 2 technical specifications", "url": "https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications", "by": "Wikipedia" }
+   ]
+  }
  },
  {
   "slug": "game-boy-advance",
@@ -1346,7 +1713,8 @@
    "video": "96 KB",
    "display": "240 × 160 LCD, up to 32,768 colors",
    "sound": "4 channels and 2 sample streams",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, L, R, Select and Start"
   },
   "ramBytes": 294912,
   "models": [
@@ -1357,6 +1725,18 @@
   "refs": [
    { "title": "Game Boy Advance Architecture", "url": "https://www.copetti.org/writings/consoles/game-boy-advance/", "by": "Rodrigo Copetti" },
    { "title": "Game Boy Advance", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Tony Hawk's Pro Skater 2",
+    "year": 2001,
+    "text": "Skaters are polygons at 60 frames a second, because 80 MB of sprite animation would not fit an 8 MB cartridge.",
+    "source": {
+     "title": "How Tony Hawk's Pro Skater got onto the Game Boy Advance",
+     "url": "https://www.gamesradar.com/uk/games/sports/usd1-million-in-debt-devs-on-handheld-tony-hawks-pro-skater-saved-the-company-by-pitching-fake-screenshots-that-forced-them-to-turn-the-gba-into-a-3d-gaming-machine-nobody-could-believe-it/",
+     "by": "GamesRadar+"
+    }
+   }
   ]
  },
  {
@@ -1382,13 +1762,26 @@
    "video": "3 MB inside the graphics chip",
    "display": "640 × 480",
    "sound": "DSP, 64 channels",
-   "media": "GameCube disc, 8 cm"
+   "media": "GameCube disc, 8 cm",
+   "controls": "Two analog sticks, D-pad, eight buttons and a rumble motor"
   },
   "ramBytes": 25165824,
   "lessons": ["memory-bandwidth", "fragment-shader", "toon-shading"],
   "refs": [
    { "title": "GameCube Architecture", "url": "https://www.copetti.org/writings/consoles/gamecube/", "by": "Rodrigo Copetti" },
    { "title": "GameCube", "url": "https://en.wikipedia.org/wiki/GameCube", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Star Wars Rogue Squadron II: Rogue Leader",
+    "year": 2001,
+    "text": "Ships shade themselves, and the texture pipeline layers up to eight textures in sixteen programmable stages.",
+    "source": {
+     "title": "Interview with Julian Eggebrecht of Factor 5",
+     "url": "https://nintendoworldreport.com/interview/1906",
+     "by": "Nintendo World Report"
+    }
+   }
   ]
  },
  {
@@ -1414,7 +1807,8 @@
    "display": "640 × 480, up to 1080i",
    "sound": "Nvidia audio processor, 5.1",
    "media": "DVD",
-   "storage": "8 GB hard drive"
+   "storage": "8 GB hard drive",
+   "controls": "Two sticks, D-pad, two analog triggers, six analog face buttons, Back and Start"
   },
   "ramBytes": 67108864,
   "lessons": ["fragment-shader", "normal-map", "chunk-streaming", "shadow-maps"],
@@ -1439,7 +1833,8 @@
   "specs": {
    "cpu": "ARM920T at 104 MHz",
    "display": "176 × 208 LCD, 4,096 colors",
-   "media": "MultiMediaCard"
+   "media": "MultiMediaCard",
+   "controls": "D-pad and a phone's number keys"
   },
   "models": [
    { "name": "N-Gage QD", "year": 2004 }
@@ -1474,7 +1869,8 @@
    "video": "656 KB",
    "display": "Two 256 × 192 LCDs, the lower one touch",
    "sound": "16 channels",
-   "media": "DS Game Card, and GBA cartridges"
+   "media": "DS Game Card, and GBA cartridges",
+   "controls": "D-pad, A, B, X, Y, L, R, a touchscreen with stylus and a microphone"
   },
   "ramBytes": 4194304,
   "models": [
@@ -1486,6 +1882,25 @@
   "refs": [
    { "title": "Nintendo DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-ds/", "by": "Rodrigo Copetti" },
    { "title": "Nintendo DS", "url": "https://en.wikipedia.org/wiki/Nintendo_DS", "by": "Wikipedia" }
+  ],
+  "controller": {
+   "text": "Touching the thing on the screen needs no explanation. Nintendo saw adults who did not play games want to try the DS because they could see themselves using a stylus, and that carried into the design of the Wii Remote.",
+   "lessons": ["input-actions"],
+   "refs": [
+    { "title": "Wii Remote: the Nintendo DS connection", "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0", "by": "Iwata Asks" }
+   ]
+  },
+  "games": [
+   {
+    "game": "The Legend of Zelda: Phantom Hourglass",
+    "year": 2007,
+    "text": "The whole adventure is played with the stylus, from walking to swinging the sword.",
+    "source": {
+     "title": "Interview: Zelda: Phantom Hourglass",
+     "url": "https://www.nintendo.co.uk/News/2007/Interview-Zelda-Phantom-Hourglass-249679.html",
+     "by": "Nintendo"
+    }
+   }
   ]
  },
  {
@@ -1510,7 +1925,8 @@
    "memory": "32 MB RAM. 64 MB from the second model",
    "video": "2 MB",
    "display": "480 × 272 LCD, 4.3 inches",
-   "media": "UMD disc"
+   "media": "UMD disc",
+   "controls": "D-pad, one analog stick, four face buttons, L and R"
   },
   "ramBytes": 33554432,
   "models": [
@@ -1549,7 +1965,8 @@
    "video": "10 MB of fast eDRAM for the picture",
    "display": "Mostly 720p, up to 1080p",
    "media": "DVD",
-   "storage": "Memory card or hard drive"
+   "storage": "Memory card or hard drive",
+   "controls": "Two clickable sticks, D-pad, two analog triggers, two bumpers and four face buttons"
   },
   "ramBytes": 536870912,
   "models": [
@@ -1559,7 +1976,21 @@
   "lessons": ["multithreading", "render-scale", "anti-aliasing", "memory-bandwidth"],
   "refs": [
    { "title": "Xbox 360 Architecture", "url": "https://www.copetti.org/writings/consoles/xbox-360/", "by": "Rodrigo Copetti" },
-   { "title": "Xbox 360", "url": "https://en.wikipedia.org/wiki/Xbox_360", "by": "Wikipedia" }
+   { "title": "Xbox 360", "url": "https://en.wikipedia.org/wiki/Xbox_360", "by": "Wikipedia" },
+   { "title": "Xbox 360 controller", "url": "https://en.wikipedia.org/wiki/Xbox_360_controller", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Halo 3",
+    "year": 2007,
+    "text": "Bounced light is computed ahead of time and stored in lightmaps as spherical harmonics, so materials still react to its direction.",
+    "source": {
+     "title": "Lighting and Material of Halo 3",
+     "url": "https://advances.realtimerendering.com/s2008/SIGGRAPH-Lighting%20of%20Halo%203.pdf",
+     "by": "Hao Chen and Xinguo Liu, SIGGRAPH 2008"
+    },
+    "lesson": "lightmaps"
+   }
   ]
  },
  {
@@ -1585,7 +2016,8 @@
    "video": "256 MB",
    "display": "Mostly 720p, up to 1080p",
    "media": "Blu-ray, DVD, CD",
-   "storage": "Hard drive in every model but the smallest"
+   "storage": "Hard drive in every model but the smallest",
+   "controls": "Sixaxis with motion sensing and no rumble; DualShock 3 restored rumble"
   },
   "ramBytes": 268435456,
   "models": [
@@ -1597,7 +2029,41 @@
    { "title": "PlayStation 3 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-3/", "by": "Rodrigo Copetti" },
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
    { "title": "PlayStation 3", "url": "https://en.wikipedia.org/wiki/PlayStation_3", "by": "Wikipedia" }
-  ]
+  ],
+  "games": [
+   {
+    "game": "God of War III",
+    "year": 2010,
+    "text": "Anti-aliasing runs on the SPU cores as a pass over the finished image, using about 5% of their time at 30 frames a second.",
+    "source": {
+     "title": "MLAA on PS3",
+     "url": "https://www.iryoku.com/aacourse/downloads/06-MLAA-on-PS3.pdf",
+     "by": "Santa Monica Studio and Sony, SIGGRAPH course"
+    },
+    "lesson": "anti-aliasing"
+   }
+  ],
+  "limits": {
+   "around": [
+    "256 KB of local store in each SPU, for code and data",
+    "Six SPUs free for games",
+    "Two 256 MB memories in place of one pool",
+    "A DMA transfer moves at most 16 KB"
+   ],
+   "memory": [
+    { "at": "XDR, 256 MB", "holds": "Main memory on the Cell" },
+    { "at": "GDDR3, 256 MB", "holds": "The graphics chip's vertices, shaders, textures and commands" },
+    { "at": "Local store, 256 KB per SPU", "holds": "Filled and emptied by DMA" }
+   ],
+   "bus": "An SPU reaches only its local store, so work is cut into jobs that copy data in and results out. The graphics chip can read main memory too, at a cost.",
+   "tools": "Sony's devkits, a GCC toolchain with Visual Studio, the low-level GCM and the OpenGL ES-style PSGL, and Cg for shaders.",
+   "claims": "Sony announced 2 teraflops for the whole system. God of War III got its frame by moving culling, geometry processing and more onto the SPUs to help the other two processors.",
+   "refs": [
+    { "title": "PlayStation 3 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-3/", "by": "Rodrigo Copetti" },
+    { "title": "PlayStation 3 announced for 2006", "url": "https://www.gamespot.com/articles/playstation-3-announced-for-2006/1100-6124681/", "by": "GameSpot" },
+    { "title": "Practical SPU programming in God of War III", "url": "https://www.slideshare.net/slideshow/practical-spu-programming-in-god-of-war-iii/88316227", "by": "Santa Monica Studio" }
+   ]
+  }
  },
  {
   "slug": "wii",
@@ -1621,7 +2087,8 @@
    "memory": "88 MB: 24 MB fast and 64 MB",
    "display": "480p",
    "media": "Wii Optical Disc, GameCube disc",
-   "storage": "512 MB flash"
+   "storage": "512 MB flash",
+   "controls": "Wii Remote with motion, pointer, speaker and rumble; Nunchuk adds a stick"
   },
   "ramBytes": 92274688,
   "models": [
@@ -1632,7 +2099,15 @@
   "refs": [
    { "title": "Wii Architecture", "url": "https://www.copetti.org/writings/consoles/wii/", "by": "Rodrigo Copetti" },
    { "title": "Wii", "url": "https://en.wikipedia.org/wiki/Wii", "by": "Wikipedia" }
-  ]
+  ],
+  "controller": {
+   "text": "Nintendo wanted a controller that anyone would pick up, the way they pick up a television remote. A pointer and motion sensors in a one-handed rod replaced much of the button learning with gestures, and the Nunchuk added a stick for games that needed one.",
+   "lessons": ["input-actions", "input-latency"],
+   "refs": [
+    { "title": "Wii Remote: a controller for everyone", "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/1", "by": "Iwata Asks" },
+    { "title": "Wii Remote: the Nintendo DS connection", "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0", "by": "Iwata Asks" }
+   ]
+  }
  },
  {
   "slug": "nintendo-3ds",
@@ -1657,7 +2132,8 @@
    "video": "6 MB",
    "display": "400 × 240 for each eye, and a 320 × 240 touchscreen",
    "media": "Game card, download",
-   "storage": "2 GB flash, SD card"
+   "storage": "2 GB flash, SD card",
+   "controls": "Circle Pad, D-pad, face and shoulder buttons, touchscreen, gyroscope and accelerometer"
   },
   "ramBytes": 134217728,
   "models": [
@@ -1671,6 +2147,18 @@
    { "title": "Nintendo 3DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-3ds/", "by": "Rodrigo Copetti" },
    { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
    { "title": "Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/Nintendo_3DS", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Super Mario 3D Land",
+    "year": 2011,
+    "text": "Stages stay readable with the 3D slider off, because drop shadows show where the player and every floating block are.",
+    "source": {
+     "title": "Super Mario 3D Land",
+     "url": "https://iwataasks.nintendo.com/interviews/3ds/super-mario-3d-land/0/3",
+     "by": "Iwata Asks"
+    }
+   }
   ]
  },
  {
@@ -1696,7 +2184,8 @@
    "video": "128 MB",
    "display": "960 × 544 OLED, 5 inches",
    "media": "PS Vita card, download",
-   "storage": "Memory card made for the Vita"
+   "storage": "Memory card made for the Vita",
+   "controls": "Two sticks, buttons, front touchscreen, rear touchpad and motion sensors"
   },
   "ramBytes": 536870912,
   "models": [
@@ -1731,7 +2220,8 @@
    "memory": "2 GB RAM, 1 GB of it for games",
    "display": "Up to 1080p, and 854 × 480 on the GamePad",
    "media": "Wii U Optical Disc, download",
-   "storage": "8 or 32 GB flash"
+   "storage": "8 or 32 GB flash",
+   "controls": "GamePad with a touchscreen, sticks, D-pad, buttons and motion sensing"
   },
   "ramBytes": 2147483648,
   "lessons": ["input-latency", "frame-budget"],
@@ -1761,7 +2251,8 @@
    "memory": "1 GB RAM",
    "display": "720p or 1080p",
    "media": "Download",
-   "storage": "8 GB flash"
+   "storage": "8 GB flash",
+   "controls": "Two sticks, D-pad, O U Y A buttons, bumpers, triggers and a touchpad"
   },
   "ramBytes": 1073741824,
   "lessons": ["rapid-prototyping"],
@@ -1793,7 +2284,8 @@
    "memory": "8 GB GDDR5, shared",
    "display": "Up to 1080p. 4K on PS4 Pro",
    "media": "Blu-ray, DVD, download",
-   "storage": "500 GB hard drive"
+   "storage": "500 GB hard drive",
+   "controls": "DualShock 4: two sticks, clickable touchpad, motion sensing, rumble and a light bar"
   },
   "ramBytes": 8589934592,
   "models": [
@@ -1803,7 +2295,34 @@
   "lessons": ["async-compute", "compute-shaders", "temporal-reprojection", "pbr-maps"],
   "refs": [
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 4", "url": "https://en.wikipedia.org/wiki/PlayStation_4", "by": "Wikipedia" }
+   { "title": "PlayStation 4", "url": "https://en.wikipedia.org/wiki/PlayStation_4", "by": "Wikipedia" },
+   { "title": "DualShock", "url": "https://en.wikipedia.org/wiki/DualShock", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Horizon Zero Dawn",
+    "year": 2017,
+    "text": "Rocks and plants are not placed by hand: the GPU scatters them around the player from painted maps and artists' rules.",
+    "source": {
+     "title": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'",
+     "url": "https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural",
+     "by": "Jaap van Muijden"
+    },
+    "lesson": "procedural-scattering",
+    "case": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
+   },
+   {
+    "game": "Marvel's Spider-Man",
+    "year": 2018,
+    "text": "A dense Manhattan streams off a hard drive at web-swinging speed by duplicating common assets and budgeting detail levels.",
+    "source": {
+     "title": "'Marvel's Spider-Man': A Technical Postmortem",
+     "url": "https://gdcvault.com/play/1026496",
+     "by": "Elan Ruskin"
+    },
+    "lesson": "chunk-streaming",
+    "case": "'Marvel's Spider-Man': A Technical Postmortem"
+   }
   ]
  },
  {
@@ -1829,7 +2348,8 @@
    "video": "32 MB ESRAM",
    "display": "Up to 1080p. 4K on One X",
    "media": "Blu-ray, DVD, download",
-   "storage": "500 GB hard drive"
+   "storage": "500 GB hard drive",
+   "controls": "Two sticks, D-pad and triggers with haptic feedback"
   },
   "ramBytes": 8589934592,
   "models": [
@@ -1864,7 +2384,8 @@
    "memory": "4 GB LPDDR4, shared",
    "display": "720p, 6.2 inches. Up to 1080p docked",
    "media": "Game card, download",
-   "storage": "32 GB flash"
+   "storage": "32 GB flash",
+   "controls": "Two detachable Joy-Con with motion and tactile feedback, plus a touchscreen"
   },
   "ramBytes": 4294967296,
   "models": [
@@ -1875,6 +2396,18 @@
   "refs": [
    { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
    { "title": "Nintendo Switch", "url": "https://en.wikipedia.org/wiki/Nintendo_Switch", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "The Witcher 3: Wild Hunt",
+    "year": 2019,
+    "text": "A port that had to cut CPU time, memory use and install size at once to run on a handheld.",
+    "source": {
+     "title": "Witcher 3 on the Nintendo Switch: CPU and memory optimization",
+     "url": "https://www.gdcvault.com/play/1026635/-Witcher-3-on-the",
+     "by": "GDC Vault"
+    }
+   }
   ]
  },
  {
@@ -1896,7 +2429,8 @@
    "memory": "16 GB GDDR6 (X) or 10 GB (S), shared",
    "display": "Up to 4K (X) or 1440p (S), 120 Hz",
    "media": "Ultra HD Blu-ray (X), download",
-   "storage": "1 TB SSD (X) or 512 GB SSD (S)"
+   "storage": "1 TB SSD (X) or 512 GB SSD (S)",
+   "controls": "Two clickable sticks, D-pad, four face buttons, View, Menu, triggers and bumpers"
   },
   "ramBytes": 17179869184,
   "lessons": ["variable-rate-shading", "mesh-shaders", "ray-tracing", "render-scale"],
@@ -1928,7 +2462,8 @@
    "memory": "16 GB GDDR6, shared",
    "display": "Up to 4K, 120 Hz",
    "media": "Ultra HD Blu-ray, download",
-   "storage": "825 GB SSD"
+   "storage": "825 GB SSD",
+   "controls": "DualSense: adaptive triggers, haptics, touchpad, motion sensing and a microphone"
   },
   "ramBytes": 17179869184,
   "models": [
@@ -1939,7 +2474,21 @@
   "refs": [
    { "title": "Unveiling new details of PlayStation 5: hardware technical specs", "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/" },
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 5", "url": "https://en.wikipedia.org/wiki/PlayStation_5", "by": "Wikipedia" }
+   { "title": "PlayStation 5", "url": "https://en.wikipedia.org/wiki/PlayStation_5", "by": "Wikipedia" },
+   { "title": "DualSense", "url": "https://en.wikipedia.org/wiki/DualSense", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Ratchet & Clank: Rift Apart",
+    "year": 2021,
+    "text": "A rift unloads one world and loads the next from the SSD in under a second, inside the action.",
+    "source": {
+     "title": "Ratchet & Clank: Rift Apart interview",
+     "url": "https://digitaltrends.com/gaming/ratchet-and-clank-rift-apart-interview",
+     "by": "Digital Trends"
+    },
+    "lesson": "async-asset-loading"
+   }
   ]
  },
  {
@@ -1962,7 +2511,8 @@
    "memory": "16 GB LPDDR5, shared",
    "display": "1280 × 800 LCD, 60 Hz. OLED at 90 Hz on the later model",
    "media": "Download",
-   "storage": "64 GB flash up to 512 GB SSD"
+   "storage": "64 GB flash up to 512 GB SSD",
+   "controls": "Two sticks, two trackpads, D-pad, buttons, triggers, four grips, gyro and touchscreen"
   },
   "ramBytes": 17179869184,
   "models": [
@@ -1992,13 +2542,27 @@
    "memory": "16 MB RAM",
    "display": "400 × 240, black and white, 2.7 inches",
    "media": "Download",
-   "storage": "4 GB flash"
+   "storage": "4 GB flash",
+   "controls": "D-pad, A, B, a crank, an accelerometer and a microphone"
   },
   "ramBytes": 16777216,
   "lessons": ["ordered-dithering", "silhouette-readability", "creative-constraints", "rapid-prototyping"],
   "refs": [
    { "title": "Playdate", "url": "https://play.date/" },
    { "title": "Playdate (console)", "url": "https://en.wikipedia.org/wiki/Playdate_(console)", "by": "Wikipedia" }
+  ],
+  "games": [
+   {
+    "game": "Mars After Midnight",
+    "year": 2024,
+    "text": "One-bit art is modelled in Blender and then corrected pixel by pixel for the 400 × 240 screen.",
+    "source": {
+     "title": "Working in one bit",
+     "url": "https://dukope.itch.io/mars-after-midnight/devlog/285964/working-in-one-bit",
+     "by": "Lucas Pope"
+    },
+    "lesson": "ordered-dithering"
+   }
   ]
  },
  {
@@ -2020,7 +2584,8 @@
    "memory": "12 GB LPDDR5X, shared",
    "display": "1080p, 7.9 inches, 120 Hz. Up to 4K at 60 Hz docked",
    "media": "Game card, download",
-   "storage": "256 GB flash"
+   "storage": "256 GB flash",
+   "controls": "Joy-Con 2 with motion sensors, mouse sensor and HD rumble 2; touchscreen"
   },
   "ramBytes": 12884901888,
   "lessons": ["upscaling", "frame-pacing", "temporal-reprojection", "ray-tracing"],
@@ -2048,7 +2613,8 @@
    "memory": "16 GB LPDDR5X, or 24 GB LPDDR5X on the Ally X, shared",
    "display": "1920 × 1080 LCD, 7 inches, 120 Hz",
    "media": "Download",
-   "storage": "512 GB SSD, or 1 TB on the Ally X"
+   "storage": "512 GB SSD, or 1 TB on the Ally X",
+   "controls": "Two sticks, D-pad, face buttons, bumpers, triggers, two back buttons, gyro and touchscreen"
   },
   "ramBytes": 17179869184,
   "lessons": ["render-scale", "upscaling", "frame-budget"],
@@ -2078,13 +2644,15 @@
    "video": "8 GB GDDR6",
    "display": "Up to 4K",
    "media": "Download",
-   "storage": "512 GB or 2 TB SSD"
+   "storage": "512 GB or 2 TB SSD",
+   "controls": "Steam Controller: two sticks, two trackpads, D-pad, triggers, four grips and gyro"
   },
   "ramBytes": 17179869184,
   "lessons": ["texture-streaming", "shader-compilation-hitches", "upscaling"],
   "refs": [
    { "title": "Steam Machine", "url": "https://store.steampowered.com/hardware/steammachine", "by": "Valve" },
-   { "title": "Steam Machine", "url": "https://en.wikipedia.org/wiki/Steam_Machine", "by": "Wikipedia" }
+   { "title": "Steam Machine", "url": "https://en.wikipedia.org/wiki/Steam_Machine", "by": "Wikipedia" },
+   { "title": "Steam Controller (second generation)", "url": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)", "by": "Wikipedia" }
   ]
  }
 ]
