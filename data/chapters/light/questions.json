@@ -321,5 +321,34 @@
     "why": "A miss means the band lets everything through, so the light over the longer stretch is the rest of the stretch, which the next cascade stores. Zero would drop everything beyond the band."
    }
   ]
+ },
+ "svgf-denoising": {
+  "question": "Your SVGF output keeps soft shadows well on a still camera, but a light that switches off fades out over several frames. What is the most direct lever?",
+  "answers": [
+   "Raise the blend weight of the new frame where the lighting changed, as A-SVGF does with gradients",
+   "Lower the luminance sigma so the wavelet passes stop mixing lit and unlit neighboring pixels",
+   "Feed the output of the last wavelet pass back as history so that the filtered result settles sooner"
+  ],
+  "why": "The lag is in the temporal average, which keeps giving old frames weight. Sigma only controls spatial mixing inside one frame. Feeding back a more filtered image keeps the old light and adds blur.",
+  "practice": [
+   {
+    "question": "A thin fence reveals wall behind it as the camera strafes. The revealed strip boils for a few frames while the rest is calm. Which part of the filter owns that strip?",
+    "answers": [
+     "The spatial variance estimate and the filter strength used when history is only a few frames long",
+     "The albedo division, since textures behind the fence were not available in the previous frame",
+     "The number of wavelet passes, since the widest taps step over a strip that is only a few pixels wide"
+    ],
+    "why": "Revealed pixels have no usable history, so their variance comes from neighbors and they depend on spatial filtering. Albedo comes from this frame's G-buffer. Fewer passes would leave more noise there."
+   },
+   {
+    "question": "A colleague wants a single SVGF instance for the sum of sun shadow, emissive bounce and glossy reflections to save time. What would you expect?",
+    "answers": [
+     "Worse results, because one variance and one history cannot suit signals with different noise and detail",
+     "Identical results, because the filter is linear, so filtering the sum equals summing the filtered parts",
+     "Better results, because the summed signal has more samples per pixel and therefore a lower variance"
+    ],
+    "why": "The weights depend on the signal's own variance, so the filter is not linear. A sharp reflection and a soft bounce need different widths, and summing noisy signals adds their variances."
+   }
+  ]
  }
 }

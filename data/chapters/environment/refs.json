@@ -896,5 +896,129 @@
    "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118",
    "why": "What counts as a dangerous flash and how to tone one down."
   }
+ ],
+ "deformable-snow": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Deformable Snow Rendering in Batman: Arkham Origins (talk video)",
+   "by": "Colin Barré-Brisebois (WB Games Montréal)",
+   "year": 2014,
+   "venue": "GDC 2014, on GDC's YouTube channel",
+   "url": "https://www.youtube.com/watch?v=87rg95XBalE",
+   "why": "The whole shipped method in 24 minutes: capture from below (9:10), accumulate and refill (12:13 to 13:00), and the tessellated PC version (17:56)."
+  },
+  {
+   "kind": "talk",
+   "title": "Deformable Snow Rendering in Batman: Arkham Origins (slides)",
+   "by": "Colin Barré-Brisebois",
+   "year": 2014,
+   "venue": "GDC 2014 slides",
+   "url": "https://www.slideshare.net/colinbb/gdc2014-deformable-snow-rendering-in-batman-arkham-origins",
+   "why": "The update loop, the height map size rule, memory and timing numbers and the normal blending code."
+  },
+  {
+   "kind": "talk",
+   "title": "The Rendering Techniques of Deus Ex: Mankind Divided and Rise of the Tomb Raider",
+   "by": "Eidos Montréal Labs",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015",
+   "url": "https://www.slideshare.net/EidosMontreal/labs-siggraph15trxno-videos",
+   "why": "The snow part compares Assassin's Creed III and Arkham Origins and introduces deferred deformation for slopes and open terrain."
+  },
+  {
+   "kind": "article",
+   "title": "Creating Snow Deformation System For Large Terrains In Godot",
+   "by": "80 Level, with Fabian of Studio Flugmaschine",
+   "year": 2025,
+   "url": "https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot",
+   "why": "An indie version that wraps one trail map over a large world, refills from timestamps and names what made it slow."
+  },
+  {
+   "kind": "article",
+   "title": "Realtime realistic snow deformation",
+   "by": "Niels",
+   "year": 2025,
+   "url": "https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html",
+   "why": "Depth capture over uneven ground, smoothing, normal reconstruction in compute and tessellation."
+  },
+  {
+   "kind": "article",
+   "title": "Creating Snow Trails in Unreal Engine 4",
+   "by": "Tommy Tran (Kodeco)",
+   "year": 2018,
+   "url": "https://www.kodeco.com/5760-creating-snow-trails-in-unreal-engine-4",
+   "why": "Shows why a top-down capture prints too much and a capture from below does not."
+  },
+  {
+   "kind": "docs",
+   "title": "Custom Render Textures",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity3d.com/Manual/class-CustomRenderTexture.html",
+   "why": "The double-buffered texture that lets a shader read the previous trail."
+  },
+  {
+   "kind": "docs",
+   "title": "SubViewport",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://docs.godotengine.org/en/stable/classes/class_subviewport.html",
+   "why": "Clear and update modes for a texture that keeps what was drawn into it."
+  }
+ ],
+ "nubis-cubed": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2023,
+   "venue": "SIGGRAPH 2023, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf",
+   "why": "Modeling, up-rez code, lighting cache, distance-field marching and the memory and time tables."
+  },
+  {
+   "kind": "article",
+   "title": "Nubis, Cubed",
+   "by": "Guerrilla",
+   "year": 2023,
+   "url": "https://www.guerrilla-games.com/read/nubis-cubed",
+   "why": "The team's own summary of what the voxel system had to do and how long it took."
+  },
+  {
+   "kind": "talk",
+   "title": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2022,
+   "venue": "SIGGRAPH 2022, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf",
+   "why": "The vertical profile and envelope methods the voxel version grows from."
+  },
+  {
+   "kind": "talk",
+   "title": "The Real-Time Volumetric Superstorms of 'Horizon Forbidden West'",
+   "by": "Andrew Schneider (Guerrilla)",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.gdcvault.com/play/1028023/The-Real-Time-Volumetric-Superstorms",
+   "why": "Storm clouds, internal lightning and faster-moving clouds in the layer system."
+  },
+  {
+   "kind": "talk",
+   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
+   "by": "Andrew Schneider and Nathan Vos (Guerrilla)",
+   "year": 2015,
+   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf",
+   "why": "Where the noise shapes and lighting terms started."
+  },
+  {
+   "kind": "article",
+   "title": "Understanding BCn Texture Compression Formats",
+   "by": "Nathan Reed",
+   "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/",
+   "why": "What the block formats used for the voxel data cost in bytes and quality."
+  }
  ]
 }

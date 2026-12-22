@@ -481,5 +481,125 @@
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
    "why": "What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw."
   }
+ ],
+ "work-graphs": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "D3D12 Work Graphs",
+   "by": "Microsoft DirectX team",
+   "year": 2024,
+   "venue": "DirectX Developer Blog",
+   "url": "https://devblogs.microsoft.com/directx/d3d12-work-graphs/",
+   "why": "The model, the node types, the limits and a minimal setup from start to DispatchGraph."
+  },
+  {
+   "kind": "docs",
+   "title": "D3D12 Work Graphs specification",
+   "by": "Microsoft",
+   "year": 2024,
+   "venue": "DirectX-Specs",
+   "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html",
+   "why": "Exact output limits, backing memory rules and ordering guarantees."
+  },
+  {
+   "kind": "article",
+   "title": "D3D12 Mesh Nodes in Work Graphs",
+   "by": "Microsoft DirectX team",
+   "year": 2024,
+   "venue": "DirectX Developer Blog",
+   "url": "https://devblogs.microsoft.com/directx/d3d12-mesh-nodes-in-work-graphs/",
+   "why": "Drawing straight from a graph, published as a preview."
+  },
+  {
+   "kind": "article",
+   "title": "Work graphs mesh nodes: tips, tricks and best practices",
+   "by": "AMD GPUOpen",
+   "year": 2024,
+   "url": "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-tips_tricks_best_practices/",
+   "why": "Why small dispatches are slow and how coalescing and shared records fix it."
+  },
+  {
+   "kind": "paper",
+   "title": "Real-Time Procedural Generation with GPU Work Graphs",
+   "by": "Bastian Kuth, Max Oberberger, Carsten Faber and others",
+   "year": 2024,
+   "venue": "Proceedings of the ACM on Computer Graphics and Interactive Techniques (HPG 2024)",
+   "url": "https://gpuopen.com/download/Real-Time_Procedural_Generation_with_GPU_Work_Graphs-GPUOpen_preprint.pdf",
+   "why": "A full procedural system with timings and the limits its authors hit."
+  },
+  {
+   "kind": "talk",
+   "title": "Advanced Graphics Summit: GPU Work Graphs: Welcome to the Future of GPU Programming",
+   "by": "Matthäus Chajdas (AMD) and Shawn Hargreaves (Microsoft)",
+   "year": 2024,
+   "venue": "GDC 2024",
+   "url": "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work",
+   "why": "The launch introduction: what the API is for."
+  },
+  {
+   "kind": "talk",
+   "title": "Advanced Graphics Summit: GPU Work Graphs: Towards GPU-Driven Games",
+   "by": "Max Oberberger (AMD)",
+   "year": 2025,
+   "venue": "GDC 2025",
+   "url": "https://www.gdcvault.com/play/1035577/Advanced-Graphics-Summit-GPU-Work",
+   "why": "Workloads that gain from work graphs, mesh nodes included."
+  }
+ ],
+ "decoupled-lookback-scan": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
+   "by": "Duane Merrill, Michael Garland (NVIDIA)",
+   "year": 2016,
+   "venue": "NVIDIA Technical Report NVR-2016-002",
+   "url": "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf",
+   "why": "The protocol, the latency argument with numbers, and the deadlock fix for virtual processors."
+  },
+  {
+   "kind": "article",
+   "title": "Prefix sum on portable compute shaders",
+   "by": "Raph Levien",
+   "year": 2021,
+   "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+   "why": "Where the method failed across Vulkan, DX12, Metal and WebGPU, and why, as of late 2021."
+  },
+  {
+   "kind": "code",
+   "title": "GPUPrefixSums",
+   "by": "Thomas Smith",
+   "year": 2024,
+   "venue": "GitHub",
+   "url": "https://github.com/b0nes164/GPUPrefixSums",
+   "why": "Reduce-then-scan, look-back and Decoupled Fallback in D3D12, CUDA, Unity and wgpu."
+  },
+  {
+   "kind": "paper",
+   "title": "Decoupled Fallback: A Portable Single-Pass GPU Scan",
+   "by": "Thomas Smith, Raph Levien, John D. Owens",
+   "year": 2025,
+   "venue": "SPAA 2025",
+   "doi": "10.1145/3694906.3743326",
+   "why": "The published form of the fallback for GPUs without forward-progress guarantees."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+   "year": 2007,
+   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "why": "The multi-pass scan this method replaces."
+  },
+  {
+   "kind": "paper",
+   "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
+   "by": "Andy Adinets, Duane Merrill",
+   "year": 2022,
+   "venue": "NVIDIA Research",
+   "url": "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus",
+   "why": "The same single-pass idea applied to sorting."
+  }
  ]
 }
