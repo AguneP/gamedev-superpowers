@@ -148,7 +148,7 @@
    "what is built first: the riskiest question or the easiest",
    "size and experience of the group doing it",
    "time limit and the decision taken at its end",
-   "fidelity of each test: grey for questions of play, finished for questions of look or speed",
+   "fidelity of each test: gray for questions of play, finished for questions of look or speed",
    "whether measurements and budgets are written down before content starts"
   ],
   "bar": {
@@ -450,7 +450,7 @@
    "godot": "`godot --headless --export-release <preset> <path>`, with the preset in export_presets.cfg and the export templates installed on the build machine."
   },
   "vr": "Build every headset target. A test without a headset can show that the game starts and loads, not frame rate or comfort, which still need a device.",
-  "avoid": "Do not put licence files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.",
+  "avoid": "Do not put license files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.",
   "verify": "Run the build script from a fresh clone on a machine without the editor's caches and start the result. Break a script on purpose and check that the pipeline turns red, names the change and exits non-zero. Time a cold build and a cached one.",
   "terms": [
    "build automation",

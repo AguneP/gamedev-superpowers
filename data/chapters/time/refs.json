@@ -259,7 +259,7 @@
    "year": 2018,
    "venue": "GDC 2018",
    "url": "https://www.youtube.com/watch?v=ueEmiDM94IE",
-   "why": "A tick rate chosen in a shipped game: 120 Hz physics for consistent ball hits, what it made more expensive, and why a lagging client has to rerun many ticks at once. The speaker says he wishes they had found another fix.",
+   "why": "A tick rate chosen in a shipped game: 120 Hz physics for consistent ball hits, what it made more expensive, and why a lagging client has to rerun many ticks at once. The speaker says they wish they had found another fix.",
    "where": "Minutes 5 to 8, and the client cost at minute 42"
   }
  ],

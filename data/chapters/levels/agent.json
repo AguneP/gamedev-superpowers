@@ -1,6 +1,6 @@
 {
  "level-blockout": {
-  "prompt": "Before any art, build the level from engine primitives or a blockout tool with real collision. Read the player's size, run speed and jump height from the code or a running build and derive door, hall, step and gap sizes from them; build a test room with one of each. Add a player-sized scale reference, give each surface role (floor, wall, climbable, hazard) one flat colour or grid, then play it with the real controller, not a free camera. Record where testers stop, fall or turn back and change geometry until those go away.",
+  "prompt": "Before any art, build the level from engine primitives or a blockout tool with real collision. Read the player's size, run speed and jump height from the code or a running build and derive door, hall, step and gap sizes from them; build a test room with one of each. Add a player-sized scale reference, give each surface role (floor, wall, climbable, hazard) one flat color or grid, then play it with the real controller, not a free camera. Record where testers stop, fall or turn back and change geometry until those go away.",
   "symptoms": [
    "the level feels too big and empty",
    "doors and corridors feel cramped",
@@ -34,7 +34,7 @@
    "Player metrics (size, speed, jump): every gap, door and distance is measured against them",
    "Width, height and length of spaces: decide how big and how fast the level feels",
    "Camera height and field of view: the same room reads bigger or smaller",
-   "Surface colour by role: lets testers tell floor, wall and climbable apart before art",
+   "Surface color by role: lets testers tell floor, wall and climbable apart before art",
    "Who tests and what you tell them: the author already knows the route",
    "Pass order: rough layout of every level first, or one level polished first"
   ],
@@ -49,7 +49,7 @@
   }
  },
  "level-design-principles": {
-  "prompt": "When asked to judge or improve a level, first write its goal in one sentence (what the player should feel, learn and do), pick the two or three principles that serve that goal, and turn each into something observable in a playtest or a log. Report each finding as place, observed behaviour, principle and one change. Do not score all the principles or redesign the whole level.",
+  "prompt": "When asked to judge or improve a level, first write its goal in one sentence (what the player should feel, learn and do), pick the two or three principles that serve that goal, and turn each into something observable in a playtest or a log. Report each finding as place, observed behavior, principle and one change. Do not score all the principles or redesign the whole level.",
   "symptoms": [
    "is this level any good",
    "review my level design",
@@ -127,7 +127,7 @@
   ],
   "levers": [
    "Approach direction and camera height: decide what is on screen when the choice is made",
-   "Brightness and colour contrast at the exit: the cheapest strong pull to tune",
+   "Brightness and color contrast at the exit: the cheapest strong pull to tune",
    "Shape and framing: openings, leading lines and pinches that aim the eye",
    "Landmarks: a far goal that stays visible and orients",
    "Movement and sound: when a static cue is missed",
@@ -159,7 +159,7 @@
    "unreal": "Get Path Length to measure routes on the navmesh; Draw Debug Line to draw logged positions.",
    "godot": "NavigationServer3D.map_get_path to measure routes; ImmediateMesh to draw logged positions."
   },
-  "vr": "Artificial turning and long walks cost comfort: favour routes with few forced reversals, shorter return trips, and landmarks that keep the player oriented after a teleport.",
+  "vr": "Artificial turning and long walks cost comfort: favor routes with few forced reversals, shorter return trips, and landmarks that keep the player oriented after a teleport.",
   "avoid": "Don't apply smooth-flow rules to horror, stealth or exploration that wants blind corners and dead ends. Don't add loops to a short linear set piece that depends on controlled pacing. Don't move walls to fix wandering that a clearer view or objective would fix.",
   "verify": "Position samples from testers who have not seen the level: they bunch along the intended route, no large area is empty and revisits are the ones you planned. Time the longest forced return and compare it with what you would accept doing twice.",
   "terms": [

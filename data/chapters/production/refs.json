@@ -247,7 +247,7 @@
    "by": "The Level Design Book",
    "venue": "The Level Design Book",
    "url": "https://book.leveldesignbook.com/process/blockout",
-   "why": "Where grey boxes stop working, with the Firewatch example."
+   "why": "Where gray boxes stop working, with the Firewatch example."
   },
   {
    "kind": "article",
@@ -272,7 +272,7 @@
    "year": 2002,
    "venue": "Game Developer magazine",
    "url": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf",
-   "why": "The neighbouring idea of a publishable first playable, which asks for at least two levels."
+   "why": "The neighboring idea of a publishable first playable, which asks for at least two levels."
   }
  ],
  "small-mixed-teams": [
@@ -604,7 +604,7 @@
    "title": "Builder",
    "by": "GameCI",
    "url": "https://game.ci/docs/github/builder",
-   "why": "A free action that builds Unity projects in GitHub Actions, with licence and cache setup."
+   "why": "A free action that builds Unity projects in GitHub Actions, with license and cache setup."
   },
   {
    "kind": "docs",

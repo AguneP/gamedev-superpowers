@@ -107,7 +107,7 @@
    {
     "question": "You need to know whether gliding between towers is fun. What do you build?",
     "answers": [
-     "Grey towers with the real controls and camera, and nothing else yet",
+     "Gray towers with the real controls and camera, and nothing else yet",
      "One finished tower with final textures, so that players can judge the mood",
      "The whole flight upgrade tree, so that gliding is tested the way it will ship"
     ],
@@ -203,7 +203,7 @@
   ]
  },
  "finishing-a-game": {
-  "question": "Eight months in, a platformer has thirty levels in grey boxes and no menu, save or ending. Launch is two months away. What should the team do first?",
+  "question": "Eight months in, a platformer has thirty levels in gray boxes and no menu, save or ending. Launch is two months away. What should the team do first?",
   "answers": [
    "Build one path from title to ending now, then cut levels until the rest fits",
    "Finish the art for all thirty levels, since they are the bulk of the game",

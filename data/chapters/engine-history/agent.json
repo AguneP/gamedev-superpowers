@@ -176,7 +176,7 @@
   ]
  },
  "unreal-engine-history": {
-  "prompt": "In an Unreal project, find where the project's gameplay framework already puts each job before writing code. Data that must outlive a level load goes in the GameInstance or one of its subsystems; match rules in the GameMode; state that every client reads in GameState and PlayerState; input and decisions in a PlayerController or AIController; the body in a Pawn or Character; shared behaviour in components. Define systems in C++ and tune instances in Blueprint subclasses, following the split the project already uses. Before building a tool to speed up work, time the loop from a change to seeing it in Play In Editor and fix the slowest step first.",
+  "prompt": "In an Unreal project, find where the project's gameplay framework already puts each job before writing code. Data that must outlive a level load goes in the GameInstance or one of its subsystems; match rules in the GameMode; state that every client reads in GameState and PlayerState; input and decisions in a PlayerController or AIController; the body in a Pawn or Character; shared behavior in components. Define systems in C++ and tune instances in Blueprint subclasses, following the split the project already uses. Before building a tool to speed up work, time the loop from a change to seeing it in Play In Editor and fix the slowest step first.",
   "symptoms": [
    "my score resets when the level changes",
    "it takes minutes to see a change in the Unreal editor",
@@ -283,7 +283,7 @@
   ]
  },
  "in-house-engines": {
-  "prompt": "In a project on a private engine, treat the engine's source and existing content as the documentation. Before writing a feature, find the nearest thing the engine already does and follow its pattern for update order, memory, saving and editor exposure. Do not assume Unity or Unreal behaviour. Find out who owns the engine code and whether game programmers may change it. When the game needs something the engine lacks, write the gap down with who will use it and what content it needs, then build the smallest version inside the engine's existing structure, including the way a designer edits it. Time the loop from change to play and report it if it takes minutes.",
+  "prompt": "In a project on a private engine, treat the engine's source and existing content as the documentation. Before writing a feature, find the nearest thing the engine already does and follow its pattern for update order, memory, saving and editor exposure. Do not assume Unity or Unreal behavior. Find out who owns the engine code and whether game programmers may change it. When the game needs something the engine lacks, write the gap down with who will use it and what content it needs, then build the smallest version inside the engine's existing structure, including the way a designer edits it. Time the loop from change to play and report it if it takes minutes.",
   "symptoms": [
    "our engine was made for another genre",
    "designers wait minutes to see a change",
@@ -293,7 +293,7 @@
   ],
   "engines": {
    "unity": "A studio's shared packages and editor tools raise the same question: check what they assume about genre before reusing them.",
-   "unreal": "A studio's fork of Unreal is a private engine too. Read the fork's changes before assuming stock behaviour, and prefer a plugin to editing engine source.",
+   "unreal": "A studio's fork of Unreal is a private engine too. Read the fork's changes before assuming stock behavior, and prefer a plugin to editing engine source.",
    "godot": "A studio build with custom C++ modules behaves like a private engine. Read the modules first, and prefer GDExtension when new native code need not be compiled into the engine."
   },
   "vr": "Before planning VR content, measure the engine drawing both eyes on the target headset. A renderer built for one screen may never have had to.",

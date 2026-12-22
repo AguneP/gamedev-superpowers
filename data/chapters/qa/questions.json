@@ -108,7 +108,7 @@
     "question": "A test expects a door to report open on the same frame it is used. A cleanup moves that one frame later and the test fails. What should change?",
     "answers": [
      "The test should wait until the door is open, which is what players see",
-     "The cleanup should be undone, since it changed behaviour a test relies on",
+     "The cleanup should be undone, since it changed behavior a test relies on",
      "The test should wait exactly one frame, to match how the door works now"
     ],
     "why": "Assert outcomes, not internal timing. Waiting exactly one frame keeps the same weakness and moves it."
@@ -125,7 +125,7 @@
   "why": "Your PC has libraries, drivers and files that a player's may not. Steam reviewers use wiped machines for this reason.",
   "practice": [
    {
-    "question": "A controller's battery dies in the middle of a boss fight. Which behaviour is safest to ship?",
+    "question": "A controller's battery dies in the middle of a boss fight. Which behavior is safest to ship?",
     "answers": [
      "Pause, let any controller take over, then resume on a button press",
      "Keep the fight running, so the player can plug the same one back in",

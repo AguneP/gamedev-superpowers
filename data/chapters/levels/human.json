@@ -5,7 +5,7 @@
   "name": "Blockouts",
   "level": "intro",
   "tagline": "play the boxes before you build the art",
-  "text": "A level can look right on paper and feel wrong the moment you walk it. The door is tight, the jump is a hair too far, the hallway goes on and on. If you find that out after the art is in, fixing it means throwing finished work away.\n\nA ==blockout== (also called a greybox or blockmesh) is the level built from plain boxes and ramps, with real collision, so you can play it before any art exists. Stand a ==scale figure== the size of the player next to your walls. Then walk the space with the game's real speed and gravity instead of flying around in the editor. Delete and rebuild freely: rough geometry is cheap.\n\nBethesda built Fallout 3 and Skyrim this way, in ==passes==. First came a short written concept, then a layout made from kit pieces with no enemies, lighting or clutter, then gameplay, then the rest of the content, and art polish last. Each pass went through every level before the next one started. The reason was blunt: no amount of theorizing replaced reacting to something playable.\n\nThe catch is that grey boxes cannot answer every question. Campo Santo found that a blockout of Firewatch did not tell them whether the game worked, because the experience lived in its scenery and voices. A small, finished slice did.",
+  "text": "A level can look right on paper and feel wrong the moment you walk it. The door is tight, the jump is a hair too far, the hallway goes on and on. If you find that out after the art is in, fixing it means throwing finished work away.\n\nA ==blockout== (also called a greybox or blockmesh) is the level built from plain boxes and ramps, with real collision, so you can play it before any art exists. Stand a ==scale figure== the size of the player next to your walls. Then walk the space with the game's real speed and gravity instead of flying around in the editor. Delete and rebuild freely: rough geometry is cheap.\n\nBethesda built Fallout 3 and Skyrim this way, in ==passes==. First came a short written concept, then a layout made from kit pieces with no enemies, lighting or clutter, then gameplay, then the rest of the content, and art polish last. Each pass went through every level before the next one started. The reason was blunt: no amount of theorizing replaced reacting to something playable.\n\nThe catch is that gray boxes cannot answer every question. Campo Santo found that a blockout of Firewatch did not tell them whether the game worked, because the experience lived in its scenery and voices. A small, finished slice did.",
   "sections": [
    [
     "When to use it",
@@ -171,7 +171,7 @@
      "when": "the first blockout",
      "idea": "Doorways, pinches and lines in the geometry aim the eye and the feet.",
      "cost": "shapes the layout, so decide early",
-     "good": "works in grey boxes",
+     "good": "works in gray boxes",
      "bad": "clutter added later can bury the line",
      "src": {
       "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
@@ -400,7 +400,7 @@
      "when": "before the first playtest",
      "idea": "Plot the main routes and time them from spawn to objective.",
      "cost": "minutes per change, no players needed",
-     "good": "catches arrival and respawn problems in grey boxes",
+     "good": "catches arrival and respawn problems in gray boxes",
      "bad": "says nothing about who wins the fight on arrival",
      "src": {
       "ref": "Blocktober: Dirty Bomb"
@@ -422,7 +422,7 @@
      "when": "once many matches are played",
      "idea": "Plot where players die across many matches.",
      "cost": "logging and enough matches to mean something",
-     "good": "shows a side or position that is favoured",
+     "good": "shows a side or position that is favored",
      "bad": "shows where, not why: you still need the shooter's position and the footage",
      "src": {
       "ref": "Halo 3: How Microsoft Labs Invented a New Science of Play"
@@ -441,8 +441,8 @@
     },
     {
      "name": "Public test queue",
-     "when": "grey boxes, before art",
-     "idea": "Put grey-box maps in front of live players before art starts.",
+     "when": "gray boxes, before art",
+     "idea": "Put gray-box maps in front of live players before art starts.",
      "cost": "players willing to play unfinished maps",
      "good": "results your own team would not have predicted",
      "bad": "designers end up reading data, and players judge rough maps",

@@ -5,7 +5,7 @@
   "name": "Running a playtest",
   "level": "intro",
   "tagline": "Watch them get stuck and do not help",
-  "text": "You know where the door is, because you put it there. A stranger does not. That gap is why you ==playtest==: every choice in your design is a guess about what a player will do, and the way to check a guess is to watch one. Sit someone down, tell them only what the game itself would, and stay quiet. Write down what they do, not only what they say. In tests of Halo 3, reports showed players running out of rifle ammunition, although the designers had left plenty lying around. The video showed why: people were firing from too far away. Bungie made the aiming circle turn red when an enemy was in range. The cost is time, people, and the discipline to sit still while someone walks past your best idea.",
+  "text": "You know where the door is, because you put it there. A stranger does not. That gap is why you ==playtest==: every choice in your design is a guess about what a player will do, and the way to check a guess is to watch one.\n\nSit someone down, tell them only what the game itself would, and stay quiet. Write down what they do, not only what they say.\n\nIn tests of Halo 3, reports showed players running out of rifle ammunition, although the designers had left plenty lying around. The video showed why: people were firing from too far away. Bungie made the aiming circle turn red when an enemy was in range.\n\nThe cost is time, people, and the discipline to sit still while someone walks past your best idea.",
   "brain": {
    "fact": "People often cannot report accurately what influenced their own judgments. Asked why, they tend to answer with a plausible theory of why someone would do that. So a player's explanation is a lead to check against what you saw, not a finding on its own.",
    "source": {
@@ -21,7 +21,7 @@
   "sections": [
    [
     "When to use it",
-    "Playtest as soon as something can be played, a paper version or a grey box included, and again after any change to what a player has to understand. A round of about five people is enough to find places where players get stuck; then fix and run another round. That number comes from usability research. It is about finding problems, not about proving that the game is fun or balanced, which takes many more players or logged data. Skip the watched session when the only question is whether the code works. That is a test, not a playtest."
+    "Playtest as soon as something can be played, a paper version or a gray box included, and again after any change to what a player has to understand. A round of about five people is enough to find places where players get stuck; then fix and run another round. That number comes from usability research. It is about finding problems, not about proving that the game is fun or balanced, which takes many more players or logged data. Skip the watched session when the only question is whether the code works. That is a test, not a playtest."
    ],
    [
     "Implementation example",
@@ -57,7 +57,7 @@
   "name": "Bug reports and triage",
   "level": "intro",
   "tagline": "Steps anyone can follow, then what to fix first",
-  "text": "\"The boss is broken\" is a complaint. \"Pause while the boss is jumping, unpause, and it never lands, 3 tries out of 3\" is a ==bug report==. Someone else can make it happen, and a bug that can be made to happen is far easier to fix. Then the reports pile up and you meet the second problem: you will not fix them all. ==Triage== is sorting them: how bad is it, how many players will meet it, and what does it cost to fix now compared with later. For some the answer is \"not now\" or \"never\", written down with a reason. Rare paired automated tests on Sea of Thieves with a rule that new bugs came before new features. Its open bug count peaked at 214, against nearly 3,000 on their earlier Banjo-Kazooie: Nuts & Bolts.",
+  "text": "\"The boss is broken\" is a complaint. \"Pause while the boss is jumping, unpause, and it never lands, 3 tries out of 3\" is a ==bug report==. Someone else can make it happen, and a bug that can be made to happen is far easier to fix.\n\nThen the reports pile up and you meet the second problem: you will not fix them all. ==Triage== is sorting them: how bad is it, how many players will meet it, and what does it cost to fix now compared with later. For some the answer is \"not now\" or \"never\", written down with a reason.\n\nRare paired automated tests on Sea of Thieves with a rule that new bugs came before new features. Its open bug count peaked at 214, against nearly 3,000 on their earlier Banjo-Kazooie: Nuts & Bolts.",
   "sections": [
    [
     "When to use it",
@@ -97,7 +97,7 @@
   "name": "Testers inside the team",
   "level": "core",
   "tagline": "A tester at the first design talk, not only at the end",
-  "text": "Picture a dialogue system that is built, recorded and handed to testers a month later. They find that leaving mid-sentence breaks the quest, and fixing it needs new lines from the studio booth. The flaw was in the plan from the first day. ==Embedded QA== puts a tester in the team that builds a feature, where they can ask what happens if the player walks away before anyone records a thing. BioWare worked this way on Mass Effect 3 and reported that testers found problems in the narrative pipeline early, which made costly late changes to content easier to avoid. The price is that a tester close to one team sees less of the whole game, so someone still has to look at it with fresh eyes.",
+  "text": "Picture a dialogue system that is built, recorded and handed to testers a month later. They find that leaving mid-sentence breaks the quest, and fixing it needs new lines from the studio booth. The flaw was in the plan from the first day.\n\n==Embedded QA== puts a tester in the team that builds a feature, where they can ask what happens if the player walks away before anyone records a thing. BioWare worked this way on Mass Effect 3 and reported that testers found problems in the narrative pipeline early, which made costly late changes to content easier to avoid.\n\nThe price is that a tester close to one team sees less of the whole game, so someone still has to look at it with fresh eyes.",
   "sections": [
    [
     "When to use it",
@@ -137,7 +137,7 @@
   "name": "Automated gameplay tests",
   "level": "deep",
   "tagline": "Change the jump and see what notices",
-  "text": "A change makes the skeletons forget you the moment you step behind a wall. The programmer misses it, because the test level is flat and empty. The testers miss it too. Weeks later players say the skeletons got dumber, and thousands of changes stand between the cause and the report. Rare tells this story about ==Sea of Thieves==, and their answer was to test gameplay with code. A test builds a small situation, runs the real game for a few frames and checks the outcome. Most are tiny and fast. A few load a map and play a feature from start to finish. The price is real: tests take time to write, slow ones clog the queue, and a ==flaky test== that fails at random teaches everyone to ignore red.",
+  "text": "A change makes the skeletons forget you the moment you step behind a wall. The programmer misses it, because the test level is flat and empty. The testers miss it too. Weeks later players say the skeletons got dumber, and thousands of changes stand between the cause and the report.\n\nRare tells this story about ==Sea of Thieves==, and their answer was to test gameplay with code. A test builds a small situation, runs the real game for a few frames and checks the outcome. Most are tiny and fast. A few load a map and play a feature from start to finish.\n\nThe price is real: tests take time to write, slow ones clog the queue, and a ==flaky test== that fails at random teaches everyone to ignore red.",
   "sections": [
    [
     "When to use it",
@@ -181,7 +181,7 @@
   "name": "Store review and compatibility",
   "level": "core",
   "tagline": "Fail your own review before the store does",
-  "text": "Your game is done, you press submit, and it comes back: the controller dropped out during play and the game never accepted another one. Console makers and most big stores check builds against written rules before players get them. The rules cover things you seldom try on your own machine, such as a ==clean install==, waking from sleep, a lost controller, or text read on a handheld screen. Microsoft publishes which Xbox checks fail most often, and the first on the list is plain stability. So run the list yourself, early, as a normal part of testing. It costs a few dull hours per platform and some code you would rather not write. A rejection costs a new submission, and sometimes the launch date.",
+  "text": "Your game is done, you press submit, and it comes back: the controller dropped out during play and the game never accepted another one.\n\nConsole makers and most big stores check builds against written rules before players get them. The rules cover things you seldom try on your own machine, such as a ==clean install==, waking from sleep, a lost controller, or text read on a handheld screen. Microsoft publishes which Xbox checks fail most often, and the first on the list is plain stability.\n\nSo run the list yourself, early, as a normal part of testing. It costs a few dull hours per platform and some code you would rather not write. A rejection costs a new submission, and sometimes the launch date.",
   "sections": [
    [
     "When to use it",

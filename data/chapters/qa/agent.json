@@ -1,6 +1,6 @@
 {
  "running-a-playtest": {
-  "prompt": "Before building anything, state the one or two questions the playtest must answer and what behaviour would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest.",
+  "prompt": "Before building anything, state the one or two questions the playtest must answer and what behavior would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest.",
   "symptoms": [
    "how do I playtest my game",
    "players get stuck and I do not know why",
@@ -31,7 +31,7 @@
    "Task wording: a goal in the player's words shows whether the game explains itself",
    "Round size: small rounds with a fix in between find more than one large round",
    "Recording: video shows why, event logs show how often",
-   "Timing: a grey box is cheap to change, a finished level is not"
+   "Timing: a gray box is cheap to change, a finished level is not"
   ],
   "bar": {
    "shipped": "Each round records video and logs where players are at short intervals (every five seconds in Halo 3's tests), so a complaint can be traced to a place and watched, and each fix is checked in a later round.",
@@ -102,7 +102,7 @@
    "unreal": "Add feature commands as Exec functions on a CheatManager subclass, which shipping builds do not create. Put content rules in Data Validation, which by default runs when an asset is saved and can run in CI with -run=DataValidation.",
    "godot": "Gate debug shortcuts with OS.is_debug_build() and let a tester jump to a state with arguments after -- on the command line, read with OS.get_cmdline_user_args()."
   },
-  "vr": "Put a tester in a headset from the first grey box of a VR feature: reach, comfort and play space limits are design problems, and they are cheap to change only before content is built around them.",
+  "vr": "Put a tester in a headset from the first gray box of a VR feature: reach, comfort and play space limits are design problems, and they are cheap to change only before content is built around them.",
   "avoid": "Do not write a long test plan for a throwaway prototype. Do not let the test note stand in for playing the feature. Do not call your own change tested when only the main path ran.",
   "verify": "The test note exists before the first code change and covers the interruptions that apply, each marked automated, manual or not applicable with a reason. Every question was answered by the person or is listed as an assumption. Each manual case can be reached in under a minute with the debug command or flag.",
   "terms": [

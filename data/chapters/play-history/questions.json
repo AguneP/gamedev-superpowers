@@ -91,7 +91,7 @@
   "answers": [
    "Fog only hides objects; they are still drawn until something culls them",
    "Fog is too thin; thicker fog would make the hidden objects cheaper to draw",
-   "Fog costs as much as it saves, so a lighter fog colour would recover the time"
+   "Fog costs as much as it saves, so a lighter fog color would recover the time"
   ],
   "why": "Fog changes how pixels look. Time is saved only when the hidden objects are no longer submitted, for example through a shorter far plane or culling.",
   "practice": [
@@ -100,15 +100,15 @@
     "answers": [
      "Redesign the fight around eight distinct enemies and measure it again",
      "Keep forty and lower the resolution until the frame rate is acceptable",
-     "Keep forty and give enemies beyond eight no animation and no behaviour"
+     "Keep forty and give enemies beyond eight no animation and no behavior"
     ],
     "why": "When the limit is on the thing that matters, changing the encounter can give a better fight. Resolution may not be the budget that is over, and frozen enemies read as broken."
    },
    {
-    "question": "A team wants its new PC game to use a four-colour palette \"because limits made old games creative\". What question matters most?",
+    "question": "A team wants its new PC game to use a four-color palette \"because limits made old games creative\". What question matters most?",
     "answers": [
      "What does the limit make players see or do that they otherwise would not?",
-     "Which old console had four colours, so that the palette is historically exact?",
+     "Which old console had four colors, so that the palette is historically exact?",
      "Will players who never used old hardware recognise the style as a tribute?"
     ],
     "why": "A limit helps when it pushes the design somewhere useful, as Mario's pixel budget did. A chosen limit needs an effect the player can feel, not a history."

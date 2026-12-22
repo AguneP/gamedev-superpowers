@@ -1393,7 +1393,7 @@
    "hrtf-spatial-audio",
    "sound-occlusion"
   ],
-  "problem": "Sound had to tell a player where the danger was. On-or-off occlusion could not: an enemy a few metres above, in another room, was still heard, and players spun around looking for them.",
+  "problem": "Sound had to tell a player where the danger was. On-or-off occlusion could not: an enemy a few meters above, in another room, was still heard, and players spun around looking for them.",
   "takeaway": "Using the path data built for flying AI, the game compares the walkable route to a sound with the straight line and muffles by the length of the detour: 6 m counts as 30% and 20 m as fully occluded. For direction on headphones it added Dolby Atmos, so players can pick out an enemy above them.",
   "tradeoff": "Atmos over headphones took about a year of work with Audiokinetic and Dolby, and at the time of the talk it was PC only and about to enter beta."
  },
@@ -1746,7 +1746,7 @@
    "foliage-wind"
   ],
   "problem": "The wind guides the player and gameplay can turn it at any time, so the motion of trees and plants could not be baked.",
-  "takeaway": "The wind is mostly one vector toward the goal, its strength varied by Perlin noise, with no fluid simulation. The vertex shader bends each tree on three levels of branches, using branch end points stored in the vertices and a phase taken from each branch's position so neighbours do not sway in step.",
+  "takeaway": "The wind is mostly one vector toward the goal, its strength varied by Perlin noise, with no fluid simulation. The vertex shader bends each tree on three levels of branches, using branch end points stored in the vertices and a phase taken from each branch's position so neighbors do not sway in step.",
   "tradeoff": "The extra branch data makes vertices fairly large. In return a tree can have a very large number of branches, and the same sway runs on nearly all greenery, including most distant tree impostors."
  },
  {
@@ -1791,7 +1791,7 @@
    "water-shading"
   ],
   "problem": "Montana needed fast rivers, rapids and dozens of waterfalls, and flat water with a normal map could not show sloped water.",
-  "takeaway": "Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a colour. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it.",
+  "takeaway": "Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a color. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it.",
   "tradeoff": "Writing depth means keeping two depth buffers, with and without water, which the talk warns causes many bugs. The budget was 2 ms of GPU time, and reaching about 1.34 ms with async compute assumes the frame has gaps for that work."
  },
  {
@@ -1836,7 +1836,7 @@
    "terrain-clipmaps"
   ],
   "problem": "The engine had to stream height maps larger than 16,384 samples on a side, with less than 0.5 m between vertices.",
-  "takeaway": "Height, control and colour data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures.",
+  "takeaway": "Height, control and color data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures.",
   "tradeoff": "Cave entrances need holes, and a discard turns off early depth rejection. Only the tessellation blocks that contain a hole use it, in a separate draw call, and the rest of the terrain keeps the faster path."
  },
  {
@@ -1852,7 +1852,7 @@
    "bvh-construction"
   ],
   "problem": "Ray-traced reflections went in over about ten months, in the middle of production. The first version was noisy and slow, and keeping every object of one level in the acceleration structure took 64 ms of GPU time to build.",
-  "takeaway": "Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut bottom-level rebuilds from 5,000 to 400 a frame. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms.",
+  "takeaway": "Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut most of the bottom-level rebuilds. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms.",
   "tradeoff": "The culling causes occasional popping and missing objects. Alpha-tested trees remained by far the slowest thing to trace."
  },
  {

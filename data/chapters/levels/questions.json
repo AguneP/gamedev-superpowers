@@ -18,10 +18,10 @@
     "why": "Gaps are sized from measured player metrics, and the fix has to be tested by people who have not learned the old one. Art on top of a wrong distance locks it in."
    },
    {
-    "question": "Your game is a quiet walk through an old house with a narrator. The grey-box version feels completely flat. What next?",
+    "question": "Your game is a quiet walk through an old house with a narrator. The gray-box version feels completely flat. What next?",
     "answers": [
      "Build one short stretch with near-final art and voice, and judge the game on that",
-     "Keep reshaping the rooms in grey boxes until the walk by itself holds a tester's attention",
+     "Keep reshaping the rooms in gray boxes until the walk by itself holds a tester's attention",
      "Add more rooms and branching corridors to the blockout so that there is more to explore"
     ],
     "why": "A blockout tests space and movement. When the appeal is scenery and voice, only a finished slice can answer whether it works, which is what Campo Santo did for Firewatch."
