@@ -872,7 +872,7 @@
 
   const home = (k, label) => ({ k, label, type: 'select', options: HOMES.map((h) => OPTION[h]), v: OPTION.screen });
   define('diegetic-and-non-diegetic', {
-    h: H, fidelity: 'playable', play: { controls: 'arrows or press to walk, down or the lower edge to put out the lamp', tap: 'steer' },
+    h: H, fidelity: 'playable', play: { controls: 'press or arrows to walk, low or down for the lamp', tap: 'steer' },
     params: [home('air', 'Air'), home('way', 'Way to the bell'), home('eel', 'The eel'), { k: 'silt', label: 'Silt in the water', min: 0, max: 100, step: 5, v: 10, unit: '%' }, { k: 'out', label: 'Step out from behind the screen', min: 0, max: 100, step: 5, v: 0, unit: '%' }, { k: 'sound', label: 'Sound', type: 'bool', v: false }],
     hint: 'A diver needs three facts: how much air is left, the way back to the bell, and where the eel is. The chart has a place for each one: on the glass or in the scene, known only to you or to the diver too. Drag a round marker to another place, or use the menus. The list on the left says what you can tell from it at that moment. Then turn up the silt, or step out from behind the screen. To play, walk to the bell before the air runs out. The eel comes for the light, so put out the lamp and let it pass.',
     modelNote: 'What you can tell is worked out from the scene: how much silt is in the way, whether the lamp is on, which way the diver faces and what is in the picture.',
