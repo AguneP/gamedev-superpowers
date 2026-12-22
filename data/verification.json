@@ -13262,6 +13262,29 @@
   "blocked": false,
   "page_title": "\"Effects of Dependency Injection on Maintainability\" by Ekaterina Razina and David S. Janzen"
  },
+ "https://www.gamedevs.org/uploads/tribes-networking-model.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=h47zZrqjgLc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1109/INFCOM.2001.916692": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Cheat-proof playout for centralized and distributed online games",
+  "found_year": null,
+  "score": 1.0
+ },
  "https://arxiv.org/abs/2210.16471": {
   "ok": true,
   "how": "http",
