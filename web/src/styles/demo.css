@@ -104,6 +104,9 @@ body.noscroll {
 .demo[data-slug="encounter-design"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="encounter-design"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="encounter-design"] .demo-turn { bottom: 29%; }
+.demo[data-slug="multiplayer-maps"] canvas { touch-action: pan-y; }
+.demo[data-slug="multiplayer-maps"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="multiplayer-maps"] .demo-turn { bottom: 26%; }
 .demo[data-slug="puzzle-design"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }

@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P media/demo-art/places.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is house (principles of good level design) or fort (combat encounters).
+SET is house (principles of good level design), fort (combat encounters) or town (multiplayer maps).
 """
 import math
 import random
@@ -594,6 +594,153 @@ def fort():
     return parts
 
 
-levels.SETS = {"house": house, "fort": fort}
+def town():
+    """A town of white plaster, 64 by 40 m. What can be moved is wood. x runs from one camp to the other, y away from the camera."""
+    parts = []
+
+    def new(name, distance=3.0, floor=True, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+
+    C.update(plaster="#f4f1ea", plaster2="#ece8df", shade="#cfcac0", glass="#a9a8a6", beech="#d9a566", beech2="#b98246", coral="#ff5a4e", teal="#2fb8a0", white="#ffffff", linen="#f3e6cf", rope="#8a5f38")
+    half = [(-18, -7.4, 5.4, 3.0), (-17.6, 7.2, 5.0, 3.2), (-4.2, -8.8, 3.6, 3.4), (-6.8, 8.4, 3.0, 3.0), (-27.5, -14.6, 4.5, 5.4), (-14, -18.8, 9, 1.2), (6, -18.8, 11, 1.2), (-9.6, -4.1, 1.1, 1.3), (-9.6, 4.1, 1.1, 1.3)]
+    s = new("town", 3.4, False)
+    rng = random.Random(12)
+
+    def windows(x, y, z, w, side, n, tall=0.75):
+        for k in range(n):
+            u = (k + 0.5) / n - 0.5
+            p = at(x + u * w, y, z) if side == "y" else at(x, y + u * w, z)
+            size = (0.52, 0.16, tall) if side == "y" else (0.16, 0.52, tall)
+            s.box(size, "glass", MATTE, p, 0.0)
+            sill = (0.72, 0.26, 0.10) if side == "y" else (0.26, 0.72, 0.10)
+            s.box(sill, "plaster", MATTE, p @ at(0, 0, -tall / 2 - 0.05), 0.02, 1)
+
+    def gable(x, y, z, hx, hy, rise):
+        long = hx >= hy
+        a, b = (hx, hy) if long else (hy, hx)
+        m = at(x, y, z) @ (turn("Z", 0) if long else turn("Z", 90))
+        s.add([(-a, -b - 0.2, 0), (a, -b - 0.2, 0), (a, b + 0.2, 0), (-a, b + 0.2, 0), (-a, 0, rise), (a, 0, rise)], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)], "plaster2", MATTE, m)
+        n = int(a * 2 / 0.55)
+        for k in range(n + 1):
+            X = -a + 2 * a * k / n
+            for q in (-1, 1):
+                s.tube([(X, q * (b + 0.24), 0.05), (X, 0, rise + 0.05)], 0.06, "plaster", MATTE, 4, m)
+        s.tube([(-a, 0, rise + 0.05), (a, 0, rise + 0.05)], 0.12, "plaster", MATTE, 6, m)
+
+    def house(x, y, hx, hy, h, roof):
+        s.box((hx * 2, hy * 2, h), "plaster", MATTE, at(x, y, h / 2), 0.06, 1)
+        s.box((hx * 2 + 0.24, hy * 2 + 0.24, 0.18), "plaster", MATTE, at(x, y, h), 0.04, 1)
+        s.box((hx * 2 + 0.16, hy * 2 + 0.16, 0.40), "plaster2", MATTE, at(x, y, 0.20), 0.04, 1)
+        for level in range(max(1, int(h / 1.7))):
+            z = 1.15 + level * 1.6
+            if z + 0.5 < h:
+                for side in (-1, 1):
+                    windows(x, y + side * hy, z, hx * 2 - 0.5, "y", max(1, int(hx * 2 / 1.5)))
+                    windows(x + side * hx, y, z, hy * 2 - 0.5, "x", max(1, int(hy * 2 / 1.5)))
+        if roof == "gable":
+            gable(x, y, h + 0.08, hx, hy, min(hx, hy) * 0.62)
+        elif roof == "flat":
+            for sx, sy, w, d in ((0, 1, hx * 2, 0.2), (0, -1, hx * 2, 0.2), (1, 0, 0.2, hy * 2), (-1, 0, 0.2, hy * 2)):
+                s.box((w + 0.1, d + 0.1, 0.45), "plaster", MATTE, at(x + sx * (hx - 0.05), y + sy * (hy - 0.05), h + 0.28), 0.04, 1)
+            if min(hx, hy) > 1.5:
+                s.box((1.2, 1.0, 0.9), "plaster2", MATTE, at(x - hx * 0.4, y + hy * 0.2, h + 0.45), 0.05, 1)
+                s.lathe([(0.45, 0), (0.45, 0.7), (0.001, 0.95)], "plaster", MATTE, at(x + hx * 0.45, y - hy * 0.15, h + 0.08), 14)
+        elif roof == "dome":
+            r = min(hx, hy) * 0.78
+            s.lathe([(r * 1.08, 0), (r * 1.08, 0.5), (r, 0.55)] + [(r * math.cos(k * math.pi / 16), 0.55 + r * 0.95 * math.sin(k * math.pi / 16)) for k in range(1, 8)] + [(0.10, 0.6 + r * 0.95), (0.10, 1.2 + r * 0.95), (0.001, 1.25 + r * 0.95)], "plaster", MATTE, at(x, y, h + 0.05), 28)
+        elif roof == "tower":
+            s.box((min(hx, hy) * 2 + 0.4, min(hx, hy) * 2 + 0.4, 0.25), "plaster", MATTE, at(x, y, h + 0.1), 0.05, 1)
+            s.lathe([(min(hx, hy) * 1.25, 0), (0.001, 2.0)], "plaster2", MATTE, at(x, y, h + 0.2) @ turn("Z", 45), 4)
+
+    for x, z, hx, hz in half:
+        for q in (1, -1):
+            X, Y = x * q, -z * q
+            if hx < 1.2:
+                house(X, Y, hx - 0.05, hz - 0.05, 4.6, "tower")
+            elif hz < 1.5:   # low rows along the edge
+                n, w = max(2, round(hx * 2 / 4.6)), hx * 2
+                for k in range(n):
+                    front = Y < 0
+                    house(X - hx + w * (k + 0.5) / n, Y, w / n / 2 - 0.03, hz - 0.05, (1.5 if front else 3.4) + 0.5 * ((k * 7) % 3) / 2, "flat" if (k + (q > 0)) % 2 or front else "gable")
+            elif hx > 4.6 and hz < 3.5:   # three houses that share walls
+                cut = [0, 0.36 + 0.06 * q, 0.70, 1]
+                for k in range(3):
+                    a, b = X - hx + 2 * hx * cut[k], X - hx + 2 * hx * cut[k + 1]
+                    house((a + b) / 2, Y, (b - a) / 2 - 0.02, hz - (0.0 if k != 1 else 0.25), (3.2, 2.5, 3.7)[(k + (q > 0)) % 3], ("gable", "flat", "gable")[k])
+            elif hz > 5:
+                house(X, Y + 2.6, hx, hz - 2.7, 3.0, "gable")
+                house(X, Y - 2.8, hx, hz - 2.9, 2.4, "dome" if q > 0 else "flat")
+            else:
+                house(X, Y, hx, hz, 2.9 if q > 0 else 2.6, "dome" if hz > 3.2 else "gable")
+    # arches over the two gates in the middle, on the towers beside them
+    for x in (-9.6, 9.6):
+        for k in range(11):
+            a = math.pi * (k + 0.5) / 11
+            s.box((1.5, 0.92, 0.62), "plaster" if k % 2 else "plaster2", MATTE, at(x, -2.75 * math.cos(a), 2.5 + 1.25 * math.sin(a)) @ turn("X", math.degrees(math.atan2(1.25 * math.cos(a), 2.75 * math.sin(a)))), 0.04, 1)
+    # the well
+    s.lathe([(1.5, 0), (1.5, 0.55), (1.62, 0.60), (1.62, 0.72), (1.30, 0.72), (1.30, 0.35), (0.35, 0.35), (0.25, 1.5), (0.75, 1.75), (0.80, 1.85), (0.30, 1.85), (0.16, 2.5), (0.001, 2.6)], "plaster", MATTE, steps=30)
+    # stalls for the market, and one big tree
+    for k in range(4):
+        x = -1.2 + k * 2.2
+        s.box((1.7, 0.9, 0.7), "plaster2", MATTE, at(x, 17.0, 0.35), 0.04, 1)
+        for e in (-0.75, 0.75):
+            s.tube([(x + e, 16.5, 0), (x + e, 16.5, 1.7)], 0.05, "plaster", MATTE, 5)
+        for j in range(6):
+            s.box((0.30, 1.5, 0.05), "plaster" if j % 2 else "shade", MATTE, at(x - 0.75 + j * 0.30, 16.8, 1.85) @ turn("X", 16), 0.0)
+    s.tube(bezier((2.6, -15.6, 0), (2.5, -15.6, 1.0), (2.8, -15.6, 1.8), (2.6, -15.6, 2.8), 6), lambda u: 0.42 - 0.16 * u, "plaster2", MATTE, 9)
+    for dx, dy, z, r in ((0, 0, 3.6, 1.35), (-1.1, 0.2, 3.0, 0.95), (1.1, 0.0, 3.1, 1.0), (0.1, 0.6, 4.4, 0.95)):
+        s.mesh(worn_ball(r, int(z * 10)), "plaster", MATTE, at(2.6 + dx, -15.5 + dy, z))
+    spots = [(-30, 6), (-29.5, 12), (-25, 15.6), (-22, 17.4), (-30.3, 17.2), (30, -6.6), (29.5, -12), (25, -15.6), (22.4, -17.6), (30.4, -17.2), (-30.2, -5.6), (30.2, 5.4), (-23.5, 11.8), (23.5, -11.8), (-19.5, 17.4)]
+    for k, (x, z) in enumerate(spots):   # small trees; one can run past them
+        r = 0.75 + 0.25 * rng.random()
+        s.tube([(x, -z, 0), (x, -z, 1.0)], 0.10, "plaster2", MATTE, 6)
+        s.mesh(worn_ball(r, k), "plaster", MATTE, at(x, -z, 1.0 + r * 0.8))
+    b = new("board", 3.0, False)   # the board the model stands on
+    b.box((66.4, 42.4, 1.2), "beech", WOOD, at(0, 0, -0.66), 0.12, 2)
+
+    g = new("gate", 0.8)   # 1 m wide and long, stretched to fit
+    g.box((1.0, 0.36, 2.1), "beech", WOOD, at(0, 0, 1.05), 0.04, 1)
+    for z in (0.45, 1.65):
+        g.box((1.01, 0.52, 0.22), "beech2", WOOD, at(0, 0, z), 0.03, 1)
+    k = new("crate", 0.8)
+    k.box((2.0, 2.0, 1.9), "beech", WOOD, at(0, 0, 0.96), 0.05, 1)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            k.box((0.26, 0.26, 2.02), "beech2", WOOD, at(x * 0.93, y * 0.93, 1.01), 0.03, 1)
+    for z in (0.12, 1.88):
+        for a in (0, 90):
+            for e in (-0.95, 0.95):
+                k.box((2.0, 0.22, 0.24), "beech2", WOOD, turn("Z", a) @ at(0, e, z), 0.03, 1)
+    t = new("camp", 1.2)   # a tent and a flag; the cloth takes the color of the team
+    for q in (-1, 1):
+        t.add([(-1.7, 0, 2.2), (1.7, 0, 2.2), (1.7, q * 1.7, 0.02), (-1.7, q * 1.7, 0.02)], [(0, 1, 2, 3) if q < 0 else (3, 2, 1, 0)], "white", COAT)
+        t.tube([(-1.75, q * 1.75, 0), (-1.75, -q * 0.12, 2.35)], 0.07, "beech2", WOOD, 6)
+        t.tube([(1.75, q * 1.75, 0), (1.75, -q * 0.12, 2.35)], 0.07, "beech2", WOOD, 6)
+    t.add([(-1.65, -1.6, 0.02), (-1.65, 1.6, 0.02), (-1.65, 0, 2.1)], [(0, 1, 2)], "linen", CLOTH)
+    t.tube([(-1.9, 0, 2.2), (1.9, 0, 2.2)], 0.08, "beech2", WOOD, 6)
+    t.tube([(0, 0, 2.2), (0, 0, 6.2)], 0.09, "beech", WOOD, 7)
+    t.ball(0.18, "beech2", WOOD, at(0, 0, 6.25), 10, 7)
+    rows = [(0.05 + 2.6 * i / 8, 0, 6.0 - 1.5 * j / 4 + (0.0)) for j in range(5) for i in range(9)]
+    t.add(rows, [(j * 9 + i, j * 9 + i + 1, (j + 1) * 9 + i + 1, (j + 1) * 9 + i) for j in range(4) for i in range(8)], "white", COAT, extra=[0.32 * (i / 8) ** 1.3 for j in range(5) for i in range(9)])
+    m = new("man", 0.7)   # a pawn from a board game
+    m.lathe([(0.001, 0), (0.62, 0), (0.66, 0.10), (0.62, 0.22), (0.50, 0.32), (0.30, 0.62), (0.22, 1.10), (0.24, 1.30), (0.40, 1.38), (0.40, 1.46), (0.24, 1.52)], "white", COAT, steps=24)
+    m.ball(0.42, "white", COAT, at(0, 0, 1.86), 20, 14)
+    return parts
+
+
+def worn_ball(r, seed):
+    """A ball of plaster with a hand-made surface, used as a tree top."""
+    import bmesh
+    from mathutils import noise
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r)
+    for v in bm.verts:
+        v.co *= 1 + 0.16 * noise.noise(v.co * 1.9 / r + Vector((seed * 3.1, 0, 0))) + 0.05 * noise.noise(v.co * 5 / r + Vector((0, seed, 0)))
+    return bm
+
+
+levels.SETS = {"house": house, "fort": fort, "town": town}
 if __name__ == "__main__":
     levels.main()
