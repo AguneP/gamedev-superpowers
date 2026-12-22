@@ -260,6 +260,15 @@
    "year": 2025,
    "url": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
    "why": "Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes."
+  },
+  {
+   "kind": "talk",
+   "title": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile",
+   "by": "Hang Jiao and co-presenters",
+   "year": 2025,
+   "venue": "GDC",
+   "url": "https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf",
+   "why": "A shipped terrain that compares triplanar, biplanar and a one-sample stochastic projection for cliffs."
   }
  ],
  "height-blending": [
@@ -423,6 +432,15 @@
    "year": 2023,
    "url": "https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/",
    "why": "Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look."
+  },
+  {
+   "kind": "talk",
+   "title": "Large Scale Terrain Rendering in Call of Duty",
+   "by": "Stephane Etienne",
+   "year": 2023,
+   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf",
+   "why": "How a shipped series hides terrain tiling with per-vertex rotation and magnified UVs, and what the rotation costs."
   }
  ],
  "subsurface-scattering": [
@@ -681,6 +699,15 @@
    "year": 2025,
    "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine",
    "why": "Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible."
+  },
+  {
+   "kind": "paper",
+   "title": "Crafting a Next-Gen Material Pipeline for The Order: 1886",
+   "by": "David Neubelt and Matt Pettineo",
+   "year": 2013,
+   "venue": "SIGGRAPH, Physically Based Shading course",
+   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf",
+   "why": "A shipped game's cloth and anisotropic models beside its default material, with the reasons cloth needed its own."
   }
  ],
  "eye-shading": [
@@ -706,6 +733,15 @@
    "url": "https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission",
    "why": "Implement refraction and Fresnel reflection at an interface.",
    "kind": "book"
+  },
+  {
+   "kind": "talk",
+   "title": "The Technical Art of The Last of Us Part II",
+   "by": "Waylon Brinck and Qingzhou Tang",
+   "year": 2020,
+   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx",
+   "why": "Its eye section builds a shipped eye shader one observed feature at a time, from lid shadows to caustics."
   }
  ],
  "hair-shading": [
@@ -731,6 +767,15 @@
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
    "why": "The hair section: what the two highlights are, what Scatter does, and how Epic groomed and lit real characters with Unreal’s Hair shading model.",
    "kind": "docs"
+  },
+  {
+   "kind": "talk",
+   "title": "Strand-based hair and fur in Indiana Jones and the Great Circle",
+   "by": "Sergei Kulikov",
+   "year": 2025,
+   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+   "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+   "why": "A shipped strand hair system with its shading, self-shadowing, level of detail and measured cost per console."
   }
  ],
  "multiscatter-energy": [

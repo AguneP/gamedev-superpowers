@@ -27,7 +27,12 @@
    "Metallic: tints the highlight with the base color and removes the diffuse color. Halfway values look like neither.",
    "What there is to reflect: with no sky or probe, polished surfaces look flat whatever the roughness.",
    "Lamp size, bloom and exposure: each widens or blows out the same highlight without the material changing."
-  ]
+  ],
+  "bar": {
+   "shipped": "Materials are authored as base color, roughness and metallic instead of a painted specular intensity, nonmetals share one fixed reflectance of 4 percent, metallic is 0 or 1 with layer masks describing the transitions, small crevices get their own cavity map, and prefiltered environment reflections give every finish something to show.",
+   "tells": "Metallic sits at middle values across whole surfaces; paint and plastic have different reflection strengths set by hand; glossy objects look black or flat for lack of an environment; one roughness value covers an entire object; crevices shine as brightly as raised parts.",
+   "source": "Real Shading in Unreal Engine 4"
+  }
  },
  "decals": {
   "prompt": "Implement box-projected decals. A decal is an oriented box (world-to-local matrix), an atlas rect, opacity and a sort order. For a rigid moving receiver store the box relative to its transform and update it before drawing. Mask unrelated receivers. Draw the box's back faces with the depth test off or reversed, so the mark stays when the camera is inside the box. In the pixel shader, rebuild world position from depth, transform to local space, discard if any abs(local) > 0.5, uv = local.xy + 0.5 mapped into the atlas rect. Sample with explicit gradients, because ddx and ddy of a uv rebuilt from depth jump at depth edges. Fade by angle with smoothstep(cos 70 degrees, cos 50 degrees, dot(surfaceNormal, -decalForward)) and by distance. Blend albedo, normal and roughness by the decal alpha. Cap the active decals (start 128), spawn bullet holes from a ring buffer, and fade the oldest. Debug views: box wireframe, decal overdraw heat map, angle-fade mask.",
@@ -73,7 +78,12 @@
    "Channels written, and what the receiving material accepts: a color-only decal looks flat and ignores bumps.",
    "Pixels covered and overlap: GPU time follows these more than the number of decals.",
    "Layers or cull mask: which objects can be marked at all."
-  ]
+  ],
+  "bar": {
+   "shipped": "Each decal is a thin box that rebuilds the surface position from depth and discards what falls outside, stretched sides are removed by comparing the box direction with the surface normal in the G-buffer (60 degrees worked), and the boxes are kept thin so early depth testing rejects most pixels; artists use them for decoration as well as effects.",
+   "tells": "Streaks smear down the sides of steps and pipes; a decal vanishes when the camera moves inside its box; large overlapping marks after explosions drop the frame rate; decals appear on only a few surfaces and only as bullet holes.",
+   "source": "Screen Space Decals in Warhammer 40,000: Space Marine"
+  }
  },
  "weathering-masks": {
   "prompt": "After the base material, sample curvature (0.5 flat), AO, height (0 low to 1 high) and object-space noise n in [0,1]. Wear painted metal with smoothstep(0.55, 0.75, curvature + (n − 0.5) × 0.3) × dirt. Blend toward the exposed metal’s color, roughness and metallic value. Darken cavities by (1 − AO)² × dirt. Compute upDot = saturate(dot(worldNormal, worldUp)) and exposed = 1 − shelter from a top-down depth test. Use localWet = wet × exposed. Set porosity = smoothstep(0.4, 0.8, roughness) × (1 − metallic), factor = lerp(1, 0.2, porosity). Multiply albedo by lerp(1, factor, localWet) and roughness by lerp(1, factor, 0.5 × localWet). Pool = saturate((0.6 × localWet − height) × 8) × upDot. Blend toward geometric normal and roughness 0.02 there. Blend the snow material by smoothstep(0.55, 0.85, upDot + (n − 0.5) × 0.1) × snow × exposed. Show each mask separately.",
@@ -119,7 +129,12 @@
    "Shelter: which up-facing surfaces stay dry or clear of snow.",
    "Mask source: baked curvature and AO for wear and grime, slope and height for rain and snow.",
    "Noise: how clean the edge of each mask is."
-  ]
+  ],
+  "bar": {
+   "shipped": "Accumulation is computed from how far the surface normal, normal map included, faces up, a top-down depth map keeps it off everything under cover, its edges thin out and are broken by noise, and objects pick up the ground material where they meet it, so no model needs a second painted texture set.",
+   "tells": "Snow or dust lies under roofs and inside objects; it ends in a clean line at a fixed angle; rocks and props sit on snowy ground with clean bases; changing the amount means swapping textures.",
+   "source": "Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2"
+  }
  },
  "triplanar-mapping": {
   "prompt": "Add a triplanar function: inputs position (world or object), normal, texture set, tile size in meters, sharpness. Use position and normal in the same space. Divide position by tile size to get p. Build uvX = p.zy, uvY = p.xz, uvZ = p.xy. Multiply u by sign(n.x), sign(n.y) and −sign(n.z) respectively (treat zero as positive). These signs are for a left-handed, y-up engine such as Unity. Negate all three in a right-handed one (Godot, OpenGL). In Unreal, which is z-up, swap y and z first. Check with a texture that has text on it. Apply each flip to the sampled tangent normal’s x component so grain and text do not mirror on back faces. Weights w = pow(abs(n), sharpness), w /= w.x + w.y + w.z; start sharpness at 4 (2 for soft soil, 8 for rock). Blend albedo, normal and packed data by w. For normals use the whiteout blend: add the surface normal's matching components, multiply z, swizzle to the projection frame and normalize after blending. For local projection transform the final normal to world space with the normal matrix and normalize again. Use world position for terrain, object position for moving props. Add a debug view that colors pixels by dominant axis, and a checker toggle.",
@@ -164,7 +179,12 @@
    "Normal blend and signs: bumps lit from the wrong side.",
    "Coordinate space: a pattern that swims on moving props.",
    "Mesh UVs: a mesh that already has good ones needs none of this."
-  ]
+  ],
+  "bar": {
+   "shipped": "Cliffs are textured from world space where the flat terrain mapping would stretch them, and the cost is cut to one sample per pixel by choosing the projection stochastically while drawing into the virtual texture, which hides the seam and still has correct mips.",
+   "tells": "Textures stretch into vertical streaks on cliffs; a hard seam runs where the projection switches; cliff textures shimmer for lack of mips; the cliff shader takes three full material samples everywhere, flat ground included.",
+   "source": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile"
+  }
  },
  "height-blending": {
   "prompt": "Add height blending to the terrain or layered-material shader. Per layer you have albedo, normal, roughness and a height in the albedo alpha (0 to 1, centered near 0.5). Weights come from a splat map (RGBA = 4 layers) and sum to 1. If paint is absent use layer zero. For nonpositive window use normalized paint. Otherwise exclude zero paint weights, score remaining layers by height × heightStrength + paint and take max(score − highestScore + window, 0). Normalize by the sum, falling back to normalized paint if the sum vanishes. Keep excluded weights at zero. Start with heightStrength 0.5 and window 0.2, and expose both. Blend albedo, normal and roughness with the same w_i, then renormalize the normal. Add two debug views: the winning layer as a flat color, and the four weights in separate channels.",
@@ -206,7 +226,12 @@
    "Height strength: how far relief can push the border away from the painted line.",
    "Blend window: how hard the edge is. Very small values shimmer at distance.",
    "Which channels use the weights: if normals or roughness still cross-fade, the edge looks blurred."
-  ]
+  ],
+  "bar": {
+   "shipped": "Near the camera the layers blend by their height maps and painted weight with an adjustable sharpness, so one material fills the low spots of the other, and with distance the blend eases into a plain linear one because the small mips of the height maps make height blending blocky.",
+   "tells": "Transitions look like a soft cross-fade up close; the same blend turns blocky or speckled in the distance; raising the sharpness leaves hard aliased edges.",
+   "source": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile"
+  }
  },
  "anti-tiling": {
   "prompt": "Write sampleNoTile(tex, uv) and use it in the ground and wall shaders behind a quality switch. Mode 0 is a plain sample. Mode 1 samples twice with offsets chosen by a low-frequency noise (Quilez technique 3, 2 base fetches plus the shared mask). Mode 2 is hex tiling, 3 fetches: per hex cell, hash to a random offset (and a rotation of up to 180 degrees); weight each sample by pow(barycentric, 7) × lerp(1, luminance, 0.6), normalize and blend. Take derivatives before cell selection. Apply the cell rotation and scale to both gradients for textureGrad, excluding translation. Rotate sampled normal XY by the inverse rotation. Reuse the transforms on all material maps. Debug views: tint each hex cell, and a flat checker test texture.",
@@ -253,7 +278,12 @@
    "Things on top: props, decals and paths that interrupt open ground.",
    "Random offsets or hex cells: remove the repeat itself, for two or three times the samples.",
    "Gradients: lines at cell borders come from these, not from the texture."
-  ]
+  ],
+  "bar": {
+   "shipped": "Each terrain layer is rotated by a different amount from vertex to vertex and blended, so the repeat grid cannot be followed, and a second, magnified sample of the same albedo and normal takes over with distance so far ground keeps large-scale detail instead of collapsing into one color.",
+   "tells": "A grid of repeats is visible from a height; the far ground is one flat color; every layer is sampled four times even where the rotation adds nothing.",
+   "source": "Large Scale Terrain Rendering in Call of Duty"
+  }
  },
  "subsurface-scattering": {
   "prompt": "Flag scattering materials and separate diffuse light from specular. Blur only the diffuse, with a 1D RGB kernel fitted to a diffusion profile and normalized per channel. Jimenez’s SeparableSSS.h has ready kernels of 11, 17 and 25 taps; start with 17. For your own skin profile start at 0.75, 0.32 and 0.2 mm in red, green and blue, as HDRP’s does. Burley’s R(r) is infinite at r = 0, so integrate it over the center tap instead of evaluating it there. Project a world-space radius to pixels using focal length in pixels and positive view depth. Skip subpixel kernels. Filter diffuse horizontally and vertically. In both passes reject taps outside the same scattering profile or across depth gaps larger than the world-space radius, then renormalize. Restore albedo detail and sharp specular. For a backlit thin part add attenuated light color × albedo × thinness × pow(saturate(dot(V, −normalize(L + N × 0.2))), 4), with thinness 1 at the thinnest part. Show mask, thickness and projected radius.",
@@ -305,7 +335,13 @@
    "Thickness map and its convention: which parts glow from behind.",
    "Light settings: in Unreal, light passes through an ear only when Transmission is on for that light.",
    "Depth and profile checks in the blur: halos at the silhouette."
-  ]
+  ],
+  "bar": {
+   "shipped": "Diffuse light alone is filtered with a diffusion profile, sampled densely near the center from a precomputed pattern and weighted by depth so it follows the surface, light through thin parts comes from an authored thickness map combined with shadow map depth, and pixels where the filter is smaller than a pixel skip it.",
+   "tells": "Light bleeds across silhouettes or from the nose onto the background; specular highlights turn soft with the skin; ears and nostrils stay opaque against the light; the blur has the same width near and far.",
+   "cost": "In Unity HDRP the filter is skipped for disks smaller than a pixel and takes 21 samples at medium sizes and 55 otherwise.",
+   "source": "Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time"
+  }
  },
  "microfacet-brdf": {
   "prompt": "Write one shared shading include with D_GGX, a height-correlated Smith visibility V and Schlick Fresnel. Inputs: baseColor, metallic, perceptualRoughness, reflectance (default 0.5). Use alpha = r*r, with r clamped to at least 0.045 (0.089 in half precision). f0 = lerp(0.16 * reflectance^2, baseColor, metallic); diffuse = baseColor * (1 - metallic). Bake a 32x32 table of the specular albedo E over (NoV, r) once, and multiply the specular lobe by 1 + f0 * (1/E - 1). Add specular AA: kernel = 2 * 0.159 * fwidth(h.xy / |h.z|)^2, clamped to 0.18, take the maximum component, add it to alpha² and take the square root after clamping to [0,1]. Index E with NoV and the square root of this filtered alpha. Use a guard on the half-vector denominator. Debug views: a row of white-furnace spheres (roughness 0 to 1) and a toggle that shows D, V and F separately.",
@@ -349,7 +385,12 @@
    "Energy compensation: the last part of the darkening, on rough metals only.",
    "Normal map mips, geometric filtering and TAA: sparkle.",
    "Minimum roughness and light size: single hot pixels."
-  ]
+  ],
+  "bar": {
+   "shipped": "GGX distribution with roughness squared into alpha, a matched Smith visibility term and Schlick Fresnel light both the analytic lights and the environment, which is read from a prefiltered cubemap and a lookup table of roughness against view angle, so a material keeps its character under either kind of light.",
+   "tells": "A material looks glossy under a lamp and matte under the sky, or the reverse; rough spheres show no broad highlight; reflections stay sharp as roughness rises; rims of rough objects glow or go black.",
+   "source": "Real Shading in Unreal Engine 4"
+  }
  },
  "material-lobes": {
   "prompt": "Keep the base material and add one lobe at a time behind a material flag. Clear coat: a second GGX lobe with F0 0.04 (IOR 1.5), its own roughness (start at 0.1, never below 0.045) and the smooth surface normal. Multiply everything under it by (1 − F(NoL)) × (1 − F(NoV)), then add the coat lobe with F(VoH). Sheen: a Charlie lobe, with the base scaled by 1 − max(sheenColor) × E(NoV, sheenRoughness) from a baked table. Start its roughness near 0.5, because near 0 it collapses to a thin ring. Brushed metal: alpha along the tangent = lerp(alpha, 1, strength²), alpha across it unchanged, with the matching anisotropic visibility term and a tangent frame that is continuous across UV seams. Thin film: IOR 1.3 and 100 to 400 nm of thickness to start (the glTF defaults), evaluated with the Belcour-Barla code or a thickness-by-angle table, never at three single wavelengths. Check a lossless white furnace and isolate each lobe. Record shader and storage cost with each lobe off and on.",
@@ -403,7 +444,12 @@
    "Normal used by the coat: with the base’s bumps in it, varnish looks like rough paint.",
    "Tangent direction: a streak that points the wrong way or breaks at a seam.",
    "Roughness and base color: a wet look usually needs only these."
-  ]
+  ],
+  "bar": {
+   "shipped": "Fabric gets its own specular model fitted to cloth, with a lobe that peaks toward grazing angles and environment probes filtered to match it, anisotropic surfaces get a stretched GGX with its own direction, and both are separate choices beside the default material instead of tweaks to its roughness.",
+   "tells": "Velvet and wool look like matte plastic with no rim light; a fabric matches under lamps and changes character under ambient light alone; brushed metal shows a round highlight.",
+   "source": "Crafting a Next-Gen Material Pipeline for The Order: 1886"
+  }
  },
  "eye-shading": {
   "prompt": "Treat the eye as two surfaces: a clear outer shell with a bulged cornea, and an iris disc behind it, in the plane where the iris meets the white. On cornea pixels, refract the view ray with the outer normal (start at IOR 1.4, HDRP’s default), intersect it with the iris plane, and sample the iris at the hit point divided by the iris radius. When the hit lands outside the iris, use the white of the eye. Compute highlights and reflections from the outer normal only, at roughness 0.05 or lower, and keep them out of the skin blur. Blend iris into white over a soft dark ring. Make sure a light or a reflection probe is there to catch. Add views for the outer normal, the iris hit point and the highlight alone.",
@@ -433,7 +479,13 @@
    "Iris depth and refraction: how sunken it looks from the side.",
    "Shadow from lids and lashes: without it eyes glow and look pasted on.",
    "Gaze animation: eyes that never make small movements look lifeless with any shader."
-  ]
+  ],
+  "bar": {
+   "shipped": "The cornea and the iris are lit with separate normals, the dark ring at the iris edge comes from refraction and changes with the light, a caustic brightens the iris opposite the light, the eyelids and lashes cast short screen-space shadows, reflections are occluded by the lids, and the white gets subsurface light.",
+   "tells": "Eyes glow in shade because nothing occludes them; the highlight and the iris shade as one flat surface; the lids cast no shadow onto the eyeball; the eyes look painted and the same under every light.",
+   "cost": "The whole eye shader was under a millisecond of GPU time in a close-up shot in The Last of Us Part II.",
+   "source": "The Technical Art of The Last of Us Part II"
+  }
  },
  "hair-shading": {
   "prompt": "Give every card or strand a tangent that runs from root to tip and shade with it instead of the surface normal. Add two highlight lobes around it. R: not tinted, shifted 5 to 10 degrees toward the root and 5 to 10 degrees wide. TRT: tinted by the hair’s absorption, shifted the other way by 1.5 times that angle and twice as wide. For light from behind add TT: tinted, shifted half as far as R toward the tip and half as wide. These are Marschner’s typical values, for a fiber with IOR 1.55. A cheap version uses two Kajiya-Kay lobes with the tangent nudged along the normal in opposite directions. Test each path alone under a moving light. Profile overlapping transparent cards separately, because they often cost more than the shading.",
@@ -463,7 +515,13 @@
    "Light bouncing between strands: blond hair looks gray and flat without it.",
    "Shadow and occlusion inside the hair: a lit interior looks like a solid shell.",
    "Transparency sorting and coverage: thin, crawling or see-through edges are not a shading fault."
-  ]
+  ],
+  "bar": {
+   "shipped": "Strands are shaded with a fiber scattering model, self-shadow under every light including lights without shadow maps, lose strand count with distance while the rest thicken to keep the shape, and are composited as sorted transparency that writes depth and motion.",
+   "tells": "Hair glows from behind or looks flat for lack of self-shadowing; distant hair thins out or sparkles; hair swims under temporal anti-aliasing; lights without shadows pass straight through the head of hair.",
+   "cost": "Indiana Jones and the Great Circle, all hair passes with async compute off: 1.94 ms on Xbox Series X at 1800p, 2.39 ms on Series S at 1080p.",
+   "source": "Strand-based hair and fur in Indiana Jones and the Great Circle"
+  }
  },
  "multiscatter-energy": {
   "prompt": "First render the furnace spheres with the material you have. If the rough white metal already matches the room, stop: the engine compensates. Otherwise add Kulla-Conty multiple-scattering compensation to your GGX specular lobe. Offline, integrate the single-scatter lobe with Fresnel = 1 using the same D and Smith visibility as the shader: E[roughness][mu] on a 32 x 32 grid (4 KB as floats) and Eavg[roughness] = 2 * integral of E * mu dmu on 32 entries. At runtime, per light or per probe sample: Eo = E(NoV), Ei = E(NoL), Ea = Eavg. Favg = f0 + (1 - f0) / 21 for Schlick Fresnel. Fms = Favg^2 * Ea / (1 - Favg * (1 - Ea)). Add fms = Fms * (1 - Eo) * (1 - Ei) / (pi * max(1 - Ea, 1e-4)) to D * V * F, then multiply by NoL. Index E by cosine and roughness and Eavg by roughness alone. Reuse those tables as an approximation for anisotropic surfaces. Add a debug view of the white furnace and a view of 1 - E.",
