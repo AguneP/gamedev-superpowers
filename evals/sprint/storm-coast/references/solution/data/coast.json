@@ -1,0 +1,32 @@
+{
+  "name": "Storm Coast",
+  "wind": { "speed": 9, "toward": [1, 0.4] },
+  "fog": { "density": 0.008 },
+  "moon": [0.42, 0.36, -0.83],
+  "lighthouse": { "position": [-70, 24, -110], "light": 1, "width": 7, "reach": 190, "heading": 100, "turn": 14 },
+  "boat": { "position": [12, 45], "heading": 345 },
+  "rocks": [
+    { "position": [-70, -110], "size": 19 },
+    { "position": [-34, -74], "size": 8 },
+    { "position": [46, -52], "size": 11 },
+    { "position": [63, -70], "size": 7 },
+    { "position": [-12, -150], "size": 13 },
+    { "position": [104, 12], "size": 15 }
+  ],
+  "mines": [
+    { "id": "m1", "position": [2, -6] },
+    { "id": "m2", "position": [26, -34] },
+    { "id": "m3", "position": [-28, -30] },
+    { "id": "m4", "position": [8, -92] },
+    { "id": "m5", "position": [70, -20] },
+    { "id": "m6", "position": [-60, 14] }
+  ],
+  "markers": [
+    { "position": [-10, 18], "glow": [0.1, 0.9, 0.35] },
+    { "position": [34, 14], "glow": [1, 0.12, 0.06] },
+    { "position": [-14, -46], "glow": [0.1, 0.9, 0.35] },
+    { "position": [30, -72], "glow": [1, 0.12, 0.06] },
+    { "position": [-22, -108], "glow": [0.1, 0.9, 0.35] },
+    { "position": [34, -124], "glow": [1, 0.12, 0.06] }
+  ]
+}
