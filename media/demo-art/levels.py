@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P media/demo-art/levels.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is shrine (blockouts) or cistern (guiding with shape and light). Shapes, colors, baked light and the file layout are those of dive.py: three.js axes, 16 bytes a vertex.
+SET is shrine (blockouts), cistern (guiding with shape and light) or garden (level flow). Shapes, colors, baked light and the file layout are those of dive.py: three.js axes, 16 bytes a vertex.
 The fourth number of a place says how far that corner moves in the wind.
 """
 import argparse
@@ -535,7 +535,201 @@ def cistern():
     return parts
 
 
-SETS = {"shrine": shrine, "cistern": cistern}
+def garden():
+    """A walled garden in the snow, in rooms of 3.4 m. Hedges and walls lie along x, steps go up along +x, people look along +y."""
+    parts = []
+    SNOW, COAT = 9, 10
+    C.update(yew="#33503a", yew2="#27402f", yew3="#466348", pine="#2b4a40", pine2="#213b35", snow="#eef3fa", granite="#8b8a92", granite2="#777780", iron="#33343c", plank="#7a5238", coal="#2a2224", coat="#ffffff", trunk="#4b382e", carrot="#f08a35")
+
+    def new(name, distance=0.6, floor=True, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+
+    def drift(part, size, z, seed, thick=0.13, matrix=None, n=(12, 5)):
+        """Snow that lies on a flat top: thick in the middle, round at the rim."""
+        off, (a, b) = Vector((seed * 3.7, seed * 1.9, 0)), n
+        rows, faces = [], []
+        for j in range(b + 1):
+            for i in range(a + 1):
+                u, v = i / a * 2 - 1, j / b * 2 - 1
+                x, y = u * size[0] / 2, v * size[1] / 2
+                rim = min(1, (1 - abs(u)) * size[0] / 0.30, (1 - abs(v)) * size[1] / 0.42)
+                rows.append((x * (1 + 0.02 * noise.noise(Vector((y * 3, x, seed)))), y + 0.03 * noise.noise(Vector((x * 2.4, y, seed))), z - 0.03 + thick * math.sin(rim * math.pi / 2) ** 0.6 * (1 + 0.55 * noise.noise(Vector((x * 1.5, y * 1.5, 0)) + off))))
+        for j in range(b):
+            for i in range(a):
+                faces.append((j * (a + 1) + i, j * (a + 1) + i + 1, (j + 1) * (a + 1) + i + 1, (j + 1) * (a + 1) + i))
+        part.add(rows, faces, "snow", SNOW, matrix)
+
+    greens = ("yew", "yew", "yew2", "yew3")
+
+    def clipped(part, size, z, seed, count):
+        """A clipped hedge: a dark core and leaves on its faces."""
+        rng = random.Random(seed)
+        part.box((size[0] - 0.10, size[1] - 0.10, z), "yew2", LEAF, at(0, 0, z / 2), 0.05, 1)
+        part.puffs = getattr(part, "puffs", {})
+        faces = [((0, -1, 0), size[0] * z), ((0, 1, 0), size[0] * z), ((-1, 0, 0), size[1] * z), ((1, 0, 0), size[1] * z), ((0, 0, 1), size[0] * size[1])]
+        for _ in range(count):
+            d = Vector(rng.choices([f[0] for f in faces], [f[1] for f in faces])[0])
+            p = Vector((rng.uniform(-0.5, 0.5) * size[0], rng.uniform(-0.5, 0.5) * size[1], rng.uniform(0.04, 1) * z))
+            for k in range(3):
+                if d[k]:
+                    p[k] = (size[k] / 2 if k < 2 else 0) * d[k] + (z if k == 2 else 0) + rng.uniform(-0.05, 0.025) * d[k]
+            face = (d + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.6, 1))) * 0.65).normalized()
+            side = Matrix.Rotation(rng.uniform(0, 6.28), 4, face) @ face.orthogonal().normalized()
+            up, s, start = face.cross(side), rng.uniform(0.045, 0.085), len(part.v)
+            part.add([p - side * s, p - up * s * 0.7, p + side * s, p + up * s * 0.7], [(0, 1, 2, 3)], rng.choice(greens), LEAF, extra=[0.05] * 4)
+            for k in range(4):
+                part.puffs[start + k] = (d + Vector((0, 0, 0.3))).normalized()
+
+    for name, seed in (("hedgea", 1), ("hedgeb", 2)):
+        hedge = new(name)
+        clipped(hedge, (2.62, 0.74), 1.16, seed, 620)
+        drift(hedge, (2.60, 0.80), 1.17, seed, 0.15, n=(18, 6))
+    knot = new("knot")
+    clipped(knot, (0.88, 0.88), 1.42, 5, 300)
+    drift(knot, (0.96, 0.96), 1.42, 5, 0.14, n=(7, 7))
+    Bush(knot, 6).puff((0, 0, 1.86), (0.34, 0.34, 0.34), 170, 0.075, greens, 0.05)
+    knot.ball(0.32, "yew2", LEAF, at(0, 0, 1.86), 10, 7)
+    knot.lathe([(0.355, 1.90), (0.345, 2.02), (0.25, 2.18), (0.12, 2.27), (0.001, 2.29)], "snow", SNOW, steps=14)
+
+    wall = new("wall")
+    rng = random.Random(4)
+    for row in range(3):
+        x = -1.7
+        while x < 1.65:
+            w = min(rng.uniform(0.55, 0.95), 1.7 - x)
+            w = 1.7 - x if 1.7 - x - w < 0.3 else w
+            worn((w - 0.02, 0.50, 0.41), rng.choice(("granite", "granite2")), rng.randrange(99), part=wall, matrix=at(x + w / 2, 0, 0.20 + 0.42 * row), faces=70, chip=0.02, cuts=2)
+            x += w
+    worn((3.4, 0.66, 0.13), "granite", 12, part=wall, matrix=at(0, 0, 1.33), faces=160, chip=0.015)
+    drift(wall, (3.44, 0.72), 1.40, 9, 0.16, n=(20, 6))
+    pier = new("pier")
+    for k in range(4):
+        worn((0.86, 0.86, 0.46), "granite" if k % 2 else "granite2", 20 + k, part=pier, matrix=at(0, 0, 0.22 + 0.46 * k), faces=110, chip=0.02)
+    worn((1.06, 1.06, 0.16), "granite", 26, part=pier, matrix=at(0, 0, 1.92), faces=110, chip=0.015)
+    pier.ball(0.30, "granite", STONE, at(0, 0, 2.26), 16, 10)
+    drift(pier, (1.06, 1.06), 1.99, 3, 0.12, n=(7, 7))
+    pier.lathe([(0.315, 2.30), (0.30, 2.42), (0.20, 2.58), (0.10, 2.64), (0.001, 2.66)], "snow", SNOW, steps=14)
+
+    # the gate people leave through, and the arch they come in by. The way through goes along y.
+    gate = new("gate", 1.0)
+    for x in (-1.25, 1.25):
+        for k in range(6):
+            worn((0.72 if k % 2 else 0.80, 0.86, 0.46), "granite" if k % 2 else "granite2", 30 + k, part=gate, matrix=at(x, 0, 0.22 + 0.46 * k), faces=120, chip=0.02)
+    for k in range(9):
+        a = math.pi * (k + 0.5) / 9
+        worn((0.46, 0.80 if k != 4 else 0.92, 0.50 if k != 4 else 0.62), "granite" if k % 2 else "granite2", 40 + k, part=gate, matrix=at(-1.20 * math.cos(a), 0, 2.72 + 1.20 * math.sin(a)) @ turn("Y", 90 - math.degrees(a)), faces=110, chip=0.02)
+    arc = [(-1.52 * math.cos(math.pi * k / 16), 2.76 + 1.52 * math.sin(math.pi * k / 16)) for k in range(3, 14)]
+    for (x0, z0), (x1, z1) in zip(arc, arc[1:]):
+        gate.add([(x0, -0.44, z0 - 0.10), (x1, -0.44, z1 - 0.10), (x1, -0.30, z1 + 0.10), (x0, -0.30, z0 + 0.10), (x1, 0.30, z1 + 0.10), (x0, 0.30, z0 + 0.10), (x1, 0.44, z1 - 0.10), (x0, 0.44, z0 - 0.10)], [(0, 1, 2, 3), (3, 2, 4, 5), (5, 4, 6, 7)], "snow", SNOW)
+    for x in (-1.62, 1.62):
+        drift(gate, (0.5, 0.9), 2.72, 7 + x, 0.14, at(x * 0.86, 0, 0), (5, 7))
+    door = new("door", 0.5, joint=(-0.86, 0, 0))
+    for k in range(4):
+        door.box((0.205, 0.07, 2.62 + 0.26 * k), "plank", MATTE, at(-0.75 + 0.212 * k, 0, 1.36 + 0.13 * k), 0.015, 1)
+    for z in (0.5, 1.5, 2.4):
+        door.box((0.84, 0.10, 0.09), "iron", METAL, at(-0.43, 0, z), 0.012, 1)
+    door.ball(0.055, "gold", METAL, at(-0.10, -0.08, 1.25), 8, 6)
+    bower = new("bower", 0.8)
+    for y in (-0.35, 0.35):
+        line = [(-1.15, y, 0), (-1.15, y, 1.9)] + [(-1.15 * math.cos(math.pi * k / 14), y, 2.05 + 1.0 * math.sin(math.pi * k / 14)) for k in range(1, 14)] + [(1.15, y, 1.9), (1.15, y, 0)]
+        bower.tube(line, 0.055, "plank", MATTE, 6)
+    for k in range(9):
+        a = math.pi * k / 8
+        bower.tube([(-1.15 * math.cos(a), -0.42, 2.05 + 1.0 * math.sin(a)), (-1.15 * math.cos(a), 0.42, 2.05 + 1.0 * math.sin(a))], 0.035, "plank", MATTE, 5)
+    arc = [(-1.17 * math.cos(math.pi * k / 16), 2.09 + 1.02 * math.sin(math.pi * k / 16)) for k in range(3, 14)]
+    for (x0, z0), (x1, z1) in zip(arc, arc[1:]):
+        bower.add([(x0, -0.45, z0), (x1, -0.45, z1), (x1, -0.30, z1 + 0.15), (x0, -0.30, z0 + 0.15), (x1, 0.30, z1 + 0.15), (x0, 0.30, z0 + 0.15), (x1, 0.45, z1), (x0, 0.45, z0)], [(0, 1, 2, 3), (3, 2, 4, 5), (5, 4, 6, 7)], "snow", SNOW)
+
+    # steps up to a ledge: easy from one side, too high from the other
+    steps = new("steps")
+    for k in range(4):
+        worn((0.44, 2.56, 0.27 * (k + 1)), "granite" if k % 2 else "granite2", 60 + k, part=steps, matrix=at(-1.02 + 0.43 * k, 0, 0.135 * (k + 1)), faces=170, chip=0.012)
+        for y in (-0.96, 0.96):
+            drift(steps, (0.42, 0.62), 0.27 * (k + 1), 60 + k + y, 0.07, at(-1.02 + 0.43 * k, y, 0), (4, 5))
+    worn((0.50, 2.60, 1.10), "granite", 66, part=steps, matrix=at(0.70, 0, 0.55), faces=220, chip=0.015)
+    for x in (-0.80, -0.10, 0.62):
+        z = {-0.80: 0.40, -0.10: 0.83, 0.62: 1.115}[x]
+        steps.add([(x - 0.13, -0.30, z), (x + 0.13, 0, z), (x - 0.13, 0.30, z), (x - 0.02, 0.30, z), (x + 0.26, 0, z), (x - 0.02, -0.30, z)], [(0, 5, 4, 1), (1, 4, 3, 2)], "gold", GLOW)
+
+    # ---- people, 1.5 m tall. The coat takes the color given to the copy.
+    person = new("person", 0.4)
+    person.lathe([(0.10, 0.26), (0.31, 0.25), (0.335, 0.29), (0.27, 0.55), (0.205, 0.84), (0.17, 0.98), (0.10, 1.05)], "coat", COAT, scaled(1, 0.86, 1), 18)
+    person.lathe([(0.10, 0.95), (0.175, 0.97), (0.195, 1.02), (0.165, 1.08), (0.10, 1.10)], "scarf", CLOTH, steps=14)
+    person.box((0.11, 0.045, 0.34), "scarf", CLOTH, at(0.06, -0.20, 0.86) @ turn("X", -14), 0.02, 1)
+    person.ball(0.165, "skin", MATTE, at(0, 0.02, 1.22), 14, 10)
+    person.lathe([(0.172, 1.20), (0.196, 1.225), (0.196, 1.29), (0.172, 1.31)], "snow", CLOTH, at(0, 0, 0) @ turn("X", 4), 16)
+    person.lathe([(0.176, 1.29), (0.165, 1.37), (0.11, 1.45), (0.05, 1.48), (0.001, 1.485)], "coat", COAT, steps=16)
+    person.ball(0.062, "snow", CLOTH, at(0, -0.01, 1.53), 8, 6)
+    for s in (-1, 1):
+        person.ball(0.020, "black", METAL, at(s * 0.062, 0.176, 1.225), 6, 5)
+    person.tube(bezier((0.17, 0, 0.94), (0.27, 0.04, 0.88), (0.27, 0.17, 0.86), (0.23, 0.28, 0.92), 6), lambda u: 0.068 - 0.014 * u, "coat", COAT, 8)
+    person.tube(bezier((-0.17, 0, 0.94), (-0.27, 0, 0.86), (-0.28, 0.02, 0.76), (-0.27, 0.06, 0.66), 6), lambda u: 0.068 - 0.014 * u, "coat", COAT, 8)
+    for x, y, z in ((0.23, 0.31, 0.93), (-0.27, 0.07, 0.62)):
+        person.ball(0.055, "scarf", CLOTH, at(x, y, z), 8, 6)
+    person.tube([(0.23, 0.24, 0.80), (0.23, 0.32, 0.96), (0.23, 0.56, 1.30)], 0.017, "plank", MATTE, 5)
+    boot = new("boot", 0.3, joint=(0.10, 0, 0.36))
+    boot.tube([(0.10, 0, 0.42), (0.10, 0, 0.10)], 0.062, "pants", MATTE, 8)
+    boot.box((0.125, 0.24, 0.12), "boot", MATTE, at(0.10, 0.04, 0.06), 0.04, 2)
+    lamp = new("lamp", 0.3, joint=(0.23, 0.56, 1.28))
+    lamp.box((0.15, 0.15, 0.19), "paper", GLOW, at(0.23, 0.56, 1.10), 0.02, 1)
+    for z, r in ((0.995, 0.115), (1.205, 0.13)):
+        lamp.lathe([(0.001, z - 0.015), (r, z - 0.015), (r * 0.9, z + 0.02), (0.001, z + 0.035)], "iron", METAL, at(0.23, 0.56, 0), 8)
+
+    fire = new("fire", 0.6)
+    for k in range(10):
+        worn((0.40, 0.30, 0.42), "granite" if k % 2 else "granite2", 70 + k, part=fire, matrix=turn("Z", 36 * k) @ at(0, 0.66, 0.20) @ turn("X", -8), faces=90, chip=0.03)
+    fire.lathe([(0.60, 0.30), (0.40, 0.36), (0.001, 0.40)][::-1], "coal", MATTE, steps=16)
+    for k in range(6):
+        limb(fire, (0.42 * math.cos(k * 1.05), 0.42 * math.sin(k * 1.05), 0.34), (0.05 * math.cos(k * 1.05 + 2), 0.05 * math.sin(k * 1.05 + 2), 1.02), 0.075, 0.05, k, "coal", 0.05, 6, 4)
+    rng = random.Random(2)
+    for k in range(26):
+        a, r = rng.uniform(0, 6.28), 0.48 * rng.random() ** 0.5
+        fire.ball(0.055, "scarf", GLOW, at(r * math.cos(a), r * math.sin(a), 0.41 - 0.06 * r), 5, 4)
+
+    # ---- what stands around
+    pine = new("pine", 1.2)
+    pine.tube([(0, 0, 0), (0, 0, 1.1)], 0.16, "trunk", MATTE, 8)
+    rng = random.Random(7)
+    for tier in range(6):
+        z, r = 0.75 + tier * 0.62, 1.35 - tier * 0.215
+        n = 22
+        for shell, color, kind, lift, grow in ((0, "pine", LEAF, 0.0, 1.0), (1, "snow", SNOW, 0.075, 0.90)):
+            ring = []
+            for k in range(n):
+                a, j = 2 * math.pi * k / n + tier, (1 if k % 2 else 0.80) * (1 + 0.12 * noise.noise(Vector((k * 1.7, tier * 3.1, shell))))
+                ring.append((r * grow * j * math.cos(a), r * grow * j * math.sin(a), z - (0.17 if k % 2 else 0.05) + lift))
+            mid = [(0.50 * r * math.cos(2 * math.pi * k / n + tier), 0.50 * r * math.sin(2 * math.pi * k / n + tier), z + 0.34 + lift * 1.5) for k in range(n)]
+            verts = ring + mid + [(0, 0, z + 0.98 + lift)]
+            faces = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
+            if shell == 0:
+                verts.append((0, 0, z + 0.25))
+                faces += [((k + 1) % n, k, 2 * n + 1) for k in range(n)]
+            pine.add(verts, faces, color if tier % 2 or shell else "pine2", kind, extra=[0.03 + 0.03 * tier] * len(verts))
+    snowman = new("snowman", 0.6)
+    for r, z in ((0.52, 0.42), (0.38, 1.10), (0.27, 1.62)):
+        snowman.ball(r, "snow", SNOW, at(0, 0, z), 18, 12, (1, 1, 0.92))
+    snowman.lathe([(0.001, 0), (0.05, 0.0), (0.001, 0.30)][::-1], "carrot", CLOTH, at(0, 0.25, 1.62) @ turn("X", -90), 8)
+    for x, y, z in ((-0.09, 0.245, 1.71), (0.09, 0.245, 1.71), (0, 0.37, 1.12), (0, 0.35, 1.28)):
+        snowman.ball(0.032, "coal", MATTE, at(x, y, z), 6, 5)
+    snowman.lathe([(0.24, 1.40), (0.30, 1.42), (0.30, 1.48), (0.22, 1.50)], "scarf", CLOTH, steps=16)
+    snowman.lathe([(0.34, 1.82), (0.34, 1.85), (0.20, 1.86), (0.19, 2.12), (0.001, 2.13)], "iron", MATTE, steps=16)
+    for s in (-1, 1):
+        limb(snowman, (s * 0.34, 0, 1.16), (s * 0.82, 0.05, 1.46), 0.028, 0.014, 3 + s, "trunk", 0.1, 5, 4)
+    bench = new("bench", 0.6)
+    for x in (-0.62, 0.62):
+        worn((0.20, 0.42, 0.42), "granite2", 80 + x, part=bench, matrix=at(x, 0, 0.21), faces=80, chip=0.015)
+    worn((1.70, 0.50, 0.11), "granite", 82, part=bench, matrix=at(0, 0, 0.47), faces=120, chip=0.012)
+    drift(bench, (1.66, 0.50), 0.52, 4, 0.12, n=(12, 5))
+    urn = new("urn", 0.6)
+    worn((0.60, 0.60, 0.60), "granite2", 85, part=urn, matrix=at(0, 0, 0.30), faces=110, chip=0.02)
+    urn.lathe([(0.001, 0.60), (0.20, 0.61), (0.12, 0.70), (0.13, 0.78), (0.32, 0.98), (0.36, 1.18), (0.42, 1.22), (0.42, 1.27), (0.34, 1.28)], "granite", STONE, steps=20)
+    urn.lathe([(0.38, 1.26), (0.30, 1.38), (0.14, 1.46), (0.001, 1.48)], "snow", SNOW, steps=16)
+    return parts
+
+
+SETS = {"shrine": shrine, "cistern": cistern, "garden": garden}
 
 
 def soften(ob, part):

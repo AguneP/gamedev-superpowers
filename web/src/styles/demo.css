@@ -97,6 +97,8 @@ body.noscroll {
 .demo[data-slug="level-blockout"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="guiding-with-shape-and-light"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="guiding-with-shape-and-light"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-flow"] canvas { touch-action: pan-y; cursor: pointer; }
+.demo[data-slug="level-flow"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
