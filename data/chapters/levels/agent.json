@@ -1,0 +1,303 @@
+{
+ "level-blockout": {
+  "prompt": "Before any art, build the level from engine primitives or a blockout tool with real collision. Read the player's size, run speed and jump height from the code or a running build and derive door, hall, step and gap sizes from them; build a test room with one of each. Add a player-sized scale reference, give each surface role (floor, wall, climbable, hazard) one flat colour or grid, then play it with the real controller, not a free camera. Record where testers stop, fall or turn back and change geometry until those go away.",
+  "symptoms": [
+   "the level feels too big and empty",
+   "doors and corridors feel cramped",
+   "testers can't make a jump that I can make",
+   "we redo art every time the layout changes",
+   "I want to block out a level before making art",
+   "the level looks fine in the editor but plays badly"
+  ],
+  "engines": {
+   "unity": "ProBuilder for blockout geometry; NavMesh.CalculatePath to measure walking routes between two points.",
+   "unreal": "Modeling Mode and its CubeGrid tool for blockout geometry.",
+   "godot": "CSGBox3D and CSGCombiner3D with use_collision on, which the docs offer for prototyping levels; GridMap once a kit is settled."
+  },
+  "vr": "Judge scale in the headset, not on the monitor: walk every space at the player's real eye height and check that things meant to be touched are within reach for short and seated players.",
+  "avoid": "Don't add art, lighting polish or clutter to a layout nobody has played. Don't use a blockout to answer a question it cannot: if the experience depends on scenery, voice or mood, build one small finished slice. Don't copy real-architecture sizes. In a 2D tile game the tilemap with placeholder tiles already is the blockout; no 3D tooling is needed.",
+  "verify": "Play from spawn to exit with the real controller: every door, stair and jump on the main route works for you and for at least one person who has not seen it. Log positions and deaths, and time spawn-to-goal against the duration you intended.",
+  "terms": [
+   "blockout",
+   "greybox",
+   "graybox",
+   "whitebox",
+   "blockmesh",
+   "level metrics",
+   "scale figure",
+   "level prototype",
+   "metrics room",
+   "ProBuilder",
+   "CSG"
+  ],
+  "levers": [
+   "Player metrics (size, speed, jump): every gap, door and distance is measured against them",
+   "Width, height and length of spaces: decide how big and how fast the level feels",
+   "Camera height and field of view: the same room reads bigger or smaller",
+   "Surface colour by role: lets testers tell floor, wall and climbable apart before art",
+   "Who tests and what you tell them: the author already knows the route",
+   "Pass order: rough layout of every level first, or one level polished first"
+  ],
+  "bar": {
+   "shipped": "Bethesda built Fallout 3 and Skyrim levels in passes run across the whole game: a written concept, then a layout from kit pieces with no encounters, lighting or clutter and no kitbashing, then gameplay, then content complete, then art.",
+   "tells": [
+    "One level is polished while others do not exist yet",
+    "Kit pieces are bent or stacked to hide a gap in the layout",
+    "The level has only been flown through in the editor"
+   ],
+   "source": "Joel Burgess: GDC 2014 Transcript: The Iterative Level Design Process Used to Ship Fallout 3 and Skyrim"
+  }
+ },
+ "level-design-principles": {
+  "prompt": "When asked to judge or improve a level, first write its goal in one sentence (what the player should feel, learn and do), pick the two or three principles that serve that goal, and turn each into something observable in a playtest or a log. Report each finding as place, observed behaviour, principle and one change. Do not score all the principles or redesign the whole level.",
+  "symptoms": [
+   "is this level any good",
+   "review my level design",
+   "the level is boring",
+   "the level feels repetitive",
+   "what makes a good level",
+   "players get through the level but don't remember it"
+  ],
+  "engines": {
+   "unity": "Log positions and deaths per level to a file, then draw them back with Debug.DrawLine.",
+   "unreal": "Log positions and deaths to a file, then draw them back with Draw Debug Line.",
+   "godot": "An autoload that appends position samples to a file under user://; draw them back with an ImmediateMesh."
+  },
+  "vr": "Add two questions no flat-screen list has: does any space or movement cause discomfort, and can a seated or short player reach what the level asks them to.",
+  "avoid": "Don't treat the list as acceptance criteria; a level can break a principle on purpose, such as a maze meant to disorient. Don't use it to replace a playtest, and don't apply shooter or action advice to a puzzle or story level without asking what that level is for.",
+  "verify": "Each principle you claim the level meets has an observation behind it from someone who did not build the level: a path log, a death cluster, a time, or what they did at a choice. A claim with no observation is reported as untested.",
+  "terms": [
+   "level design principles",
+   "level review",
+   "good level design",
+   "player agency",
+   "optional challenge",
+   "backtracking",
+   "Ten Principles of Good Level Design",
+   "level critique"
+  ],
+  "levers": [
+   "The goal of the level: decides which principles matter",
+   "Layout and sightlines: what can be understood without words",
+   "Number of workable approaches: what-not-how needs more than one",
+   "Optional routes and rewards: difficulty the player picks",
+   "What changes on reuse: new enemies, tools or direction on the same space",
+   "Enemy and item placement: often the cause of what looks like a layout problem"
+  ],
+  "bar": {
+   "shipped": "Valve treated Half-Life 2 playtests as experiments: external players, no hints and no answers from the team, one or two week increments where the test set the next week's work, and reactions to trends without overcorrecting.",
+   "tells": [
+    "The only tester is the author",
+    "Testers are coached past the spot that confuses them",
+    "Every single comment turns into a change"
+   ],
+   "source": "Valve's Design Process for Creating Half-Life 2"
+  }
+ },
+ "guiding-with-shape-and-light": {
+  "prompt": "At each point where the player chooses a direction, check the view from eye height on the approach they actually take: the way forward must have the strongest contrast in value, shape, light or movement, and false ways must be visibly blocked or muted. Give each affordance (climb, open, interact) one mark, use it everywhere it works and nowhere it does not. Add no HUD marker until a playtest shows the level cue failing; then strengthen cues one step at a time.",
+  "symptoms": [
+   "players don't know where to go",
+   "players miss the door",
+   "testers walk in circles",
+   "players try to climb things that aren't climbable",
+   "I had to add a waypoint arrow",
+   "nobody looks up at the objective"
+  ],
+  "engines": {
+   "unity": "Light components (spot and point) for contrast at exits; one shared material or prefab per affordance; Debug.DrawLine to replay logged paths.",
+   "unreal": "Spot and Point Lights for contrast at exits; one shared material per affordance; Draw Debug Line to replay logged paths.",
+   "godot": "SpotLight3D and OmniLight3D for contrast at exits; one shared material resource per affordance; ImmediateMesh to draw logged paths."
+  },
+  "vr": "Cue with light, sound and motion placed in the world and never move the player's camera to point at something. Players turn their heads freely, so test the cue from wherever they really stand and give a sound to anything above or behind them.",
+  "avoid": "Not where finding the route is the challenge (mazes, exploration, horror meant to disorient). Don't force the camera or add particle trails before trying layout and light. Don't signpost so heavily that optional exploration stops. Don't light a space without knowing the approach direction.",
+  "verify": "Playtest with people new to the level and give no hints: log the first direction taken at each decision point and the time to leave each space; a wrong exit or a stall (start at 30 s and adjust per game) marks that view for rework. In a grayscale screenshot the way forward still stands out.",
+  "terms": [
+   "wayfinding",
+   "player guidance",
+   "leading lines",
+   "landmark",
+   "weenie",
+   "affordance",
+   "environmental guidance",
+   "lighting for navigation",
+   "signposting",
+   "triangle rule",
+   "contrast"
+  ],
+  "levers": [
+   "Approach direction and camera height: decide what is on screen when the choice is made",
+   "Brightness and colour contrast at the exit: the cheapest strong pull to tune",
+   "Shape and framing: openings, leading lines and pinches that aim the eye",
+   "Landmarks: a far goal that stays visible and orients",
+   "Movement and sound: when a static cue is missed",
+   "Consistency of the affordance mark: one false use teaches players to ignore it",
+   "Competing detail: clutter elsewhere outshines a cue more often than the cue is too weak"
+  ],
+  "bar": {
+   "shipped": "The practice David Shaver describes from Naughty Dog: affordance shape and color stay consistent through the whole game, affordances and denied affordances go into the blockmesh before art, every denied route shows why it is denied, and failed grab attempts are recorded so the geometry that invites them gets changed.",
+   "tells": [
+    "A HUD arrow is the only cue",
+    "Blocked ways are invisible walls",
+    "The climbing color also appears on plain scenery"
+   ],
+   "source": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+  }
+ },
+ "level-flow": {
+  "prompt": "Write the level as a graph: rooms and connections, with one-way, locked and optional edges marked, and keep the order of tasks (keys, switches, goals) separate from the space. Give every dead end a purpose or remove it, add a short way back after a task that sends the player deep, and keep the next exit visible without a turn back. Then log positions in a blockout playtest and change the geometry where players wander, revisit or never go.",
+  "symptoms": [
+   "players get lost",
+   "too much backtracking",
+   "the layout is just one long corridor",
+   "nobody goes into half of the map",
+   "walking back after the key is boring",
+   "my generated dungeons are all branches and dead ends"
+  ],
+  "engines": {
+   "unity": "NavMesh.CalculatePath to measure route lengths between tasks; Debug.DrawLine to draw logged positions.",
+   "unreal": "Get Path Length to measure routes on the navmesh; Draw Debug Line to draw logged positions.",
+   "godot": "NavigationServer3D.map_get_path to measure routes; ImmediateMesh to draw logged positions."
+  },
+  "vr": "Artificial turning and long walks cost comfort: favour routes with few forced reversals, shorter return trips, and landmarks that keep the player oriented after a teleport.",
+  "avoid": "Don't apply smooth-flow rules to horror, stealth or exploration that wants blind corners and dead ends. Don't add loops to a short linear set piece that depends on controlled pacing. Don't move walls to fix wandering that a clearer view or objective would fix.",
+  "verify": "Position samples from testers who have not seen the level: they bunch along the intended route, no large area is empty and revisits are the ones you planned. Time the longest forced return and compare it with what you would accept doing twice.",
+  "terms": [
+   "level flow",
+   "loops",
+   "dead ends",
+   "backtracking",
+   "critical path",
+   "desire lines",
+   "circulation",
+   "hub and spoke",
+   "one-way drop",
+   "shortcut",
+   "cyclic dungeon generation",
+   "lanes"
+  ],
+  "levers": [
+   "Connections between rooms: loops, branches and dead ends",
+   "One-way drops and closing doors: stop backtracking and commit the player",
+   "Task order against space: the same space plays differently with keys moved",
+   "Visibility of the next exit: lost players often have a sight problem, not a layout one",
+   "What waits at a dead end: makes it a reward or a waste",
+   "Distances and move speed: decide whether a return trip is a chore",
+   "Verticality: adds routes and views, and can confuse when added for its own sake"
+  ],
+  "bar": {
+   "shipped": "Halo 3 testers' positions were sampled every five seconds and drawn on the map; where the dots scattered, Bungie changed the terrain with one-way ledge drops to stop backtracking, and tested again until the dots clustered along the route.",
+   "tells": [
+    "Position dots spread evenly over a level meant to be crossed",
+    "Testers reverse direction and re-enter rooms with nothing left in them",
+    "The layout has only been judged on a floor plan"
+   ],
+   "source": "Halo 3: How Microsoft Labs Invented a New Science of Play"
+  }
+ },
+ "encounter-design": {
+  "prompt": "For each fight, write its beginning, middle and end before placing anything: how it starts, what changes during it, and how the player knows it is over. Give the player a view of the arena and a cover position inside it that beats fighting from the entrance; break sightlines so no single spot covers everything; use two or three enemy types with distinct jobs; make at least one change of situation. Then play it and log where the player stands, what damages them and how long it takes.",
+  "symptoms": [
+   "players fight from the doorway",
+   "the arena goes unused",
+   "every fight feels the same",
+   "players camp behind one crate",
+   "combat is a shooting gallery",
+   "where should I place cover and enemies",
+   "the ambush feels unfair"
+  ],
+  "engines": {
+   "unity": "NavMesh.CalculatePath to check that enemies can reach their fallback and flanking points; Physics.Linecast to test which positions see each other.",
+   "unreal": "Environment Query System to score cover and firing positions; line traces for sightlines; Get Path Length to check that fallback points are reachable.",
+   "godot": "PhysicsDirectSpaceState3D.intersect_ray to test sightlines between positions; NavigationServer3D.map_get_path for routes to fallback points."
+  },
+  "vr": "Players look around freely and dodge with their bodies: keep threats in front or announced by sound, make cover the right height to crouch behind, and be sparing with attacks from behind.",
+  "avoid": "Not for set pieces with one scripted solution or games where position does not matter. Don't close the way back in a game that promises backtracking and secrets without opening another route. Don't tune health or damage to fix a fight whose problem is that one spot is safe.",
+  "verify": "In playtests most of the fighting happens inside the arena and from more than one position, and no single spot is used from start to finish. A first-time player can say where the damage came from. Time and deaths match what you wrote down as the intent.",
+  "terms": [
+   "encounter design",
+   "combat arena",
+   "door problem",
+   "foothold",
+   "cover placement",
+   "sightlines",
+   "choke point",
+   "enemy waves",
+   "fallback",
+   "ambush",
+   "vista"
+  ],
+  "levers": [
+   "View of the arena from the entrance: whether the player can plan before committing",
+   "Cover position, height and facing: where the player can stand and who can flank them",
+   "Sightline breaks: whether one spot controls the room",
+   "Enemy types and roles: what each one forces the player to do",
+   "Enemy movement limits (height, territories): whether they funnel into the door",
+   "Timing of waves and reinforcements: the shape of the fight",
+   "Health, ammo and weapon placement: draws the player to a position",
+   "Enemy AI and player weapons: often the real reason a fight plays the same way"
+  ],
+  "bar": {
+   "shipped": "Halo 3's canonical encounter has enemies holding a territory, pushed to a fallback point and then a last stand before the player breaks them, with snipers, turrets or dropships added; mission designers write it as tasks with a territory and an aggressiveness, and the system assigns squads to the tasks.",
+   "tells": [
+    "Every enemy charges the player at once",
+    "The fight is the same from the first second to the last",
+    "The best position in the fight is the entrance"
+   ],
+   "source": "Building a Better Battle: The Halo 3 AI Objectives System"
+  }
+ },
+ "multiplayer-maps": {
+  "prompt": "Before changing geometry, measure: for each team, the run time from spawn to every objective and choke point (navmesh path length over run speed, then confirmed in game), the sightlines longer than the longest intended weapon range, and the number of separate ways into each held position. Change one thing at a time and measure again. In real matches log death and shooter positions, time from spawn to first contact and win rate by side before calling the map balanced.",
+  "symptoms": [
+   "one side always wins on this map",
+   "spawn camping",
+   "one sniper spot dominates the map",
+   "players run around and find nobody",
+   "nobody uses that lane",
+   "is my map balanced",
+   "how long should it take to reach the objective"
+  ],
+  "engines": {
+   "unity": "NavMesh.CalculatePath for spawn-to-objective path length; Physics.Linecast between sampled positions for sightlines.",
+   "unreal": "Get Path Length for spawn-to-objective routes; line traces between sampled positions for sightlines.",
+   "godot": "NavigationServer3D.map_get_path for routes; PhysicsDirectSpaceState3D.intersect_ray for sightlines."
+  },
+  "vr": "Players move more slowly or by teleport and aim with their hands, so measure run times and engagement ranges again with VR players; numbers from a flat-screen map do not carry over.",
+  "avoid": "Not for co-op or PvE maps, where the computer's side need not get a fair fight (use encounter design). Don't copy another game's seconds or distances: speed, time to kill and team size set them. Don't rebalance from a handful of matches or one skill level.",
+  "verify": "Arrival times at each contested point match the advantage you intend; no sightline is longer than the intended maximum unless it is deliberate and can be flanked; over enough matches the win rate by side is close to the target and death and position maps show no unused lane or single dominant spot. State the number of matches behind each claim.",
+  "terms": [
+   "multiplayer map design",
+   "map balance",
+   "sightlines",
+   "spawn timing",
+   "choke point",
+   "lanes",
+   "three lane map",
+   "death heatmap",
+   "spawn camping",
+   "rotation",
+   "c-clamp",
+   "competitive maps"
+  ],
+  "levers": [
+   "Spawn locations and run speed: set arrival times at every contested point",
+   "Respawn delay: with the run back, how much a death costs",
+   "Sightline length and cover: which weapons rule where",
+   "Ways into a held position: how hard it is to break",
+   "Links between lanes: how fast defenders rotate and attackers pinch",
+   "Team size and time to kill: the same map plays cramped or empty",
+   "Power weapons and objectives: pull the fights to where they are",
+   "Weapons and abilities: a dominant position can be a weapon problem"
+  ],
+  "bar": {
+   "shipped": "On Dirty Bomb, Splash Damage measured each map's main paths, aiming for 8 to 12 seconds from spawn to an objective in 8v8, checked combat ranges and the indoor to outdoor ratio so the whole roster had room, and playtested every day during map development.",
+   "tells": [
+    "Run times to the objective were never measured",
+    "One weapon range dominates the whole map",
+    "Only the person who built it knows the map has been balanced"
+   ],
+   "source": "Blocktober: Dirty Bomb"
+  }
+ }
+}

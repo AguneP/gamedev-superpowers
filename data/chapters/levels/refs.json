@@ -1,0 +1,366 @@
+{
+ "level-blockout": [
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Blockout",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout",
+   "why": "What a blockout is for, a step-by-step process, common problems and cases where it did not help.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Metrics",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout/metrics",
+   "why": "Player metrics against building guidelines, a metrics test map, and why real-world sizes mislead."
+  },
+  {
+   "kind": "talk",
+   "title": "Joel Burgess: GDC 2014 Transcript: The Iterative Level Design Process Used to Ship Fallout 3 and Skyrim",
+   "by": "Joel Burgess",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html",
+   "why": "The pass-by-pass process Bethesda used, with what is left out of each pass and why."
+  },
+  {
+   "kind": "talk",
+   "title": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players",
+   "by": "David Shaver",
+   "year": 2018,
+   "venue": "GDC 2018, director's cut slides",
+   "url": "http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf",
+   "why": "Why a Naughty Dog designer's blockmesh carries color and lighting, and what to test with it."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Playtesting",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout/playtesting",
+   "why": "How to run a blockout test: a hypothesis, then watching behavior more than comments."
+  },
+  {
+   "kind": "talk",
+   "title": "Level Design Fundamentals & Techniques",
+   "by": "Joel Burgess, Lee Perry",
+   "url": "https://www.gdcvault.com/play/1022444/",
+   "why": "Vault page of a level design tutorial covering layout, pacing and difficulty; the abstract lists the games used as examples."
+  },
+  {
+   "kind": "doc",
+   "title": "Prototyping levels with CSG",
+   "by": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html",
+   "why": "Boxes, cylinders and boolean operations for greyboxing inside the engine."
+  },
+  {
+   "kind": "article",
+   "title": "Blocktober: Dirty Bomb",
+   "by": "Splash Damage",
+   "year": 2020,
+   "url": "https://splashdamage.com/?p=5172",
+   "why": "Level designers on blocking out a competitive map: main-path timing, combat ranges and daily playtests."
+  }
+ ],
+ "level-design-principles": [
+  {
+   "kind": "article",
+   "title": "Ten Principles of Good Level Design (Part 1)",
+   "by": "Dan Taylor",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-",
+   "why": "The first five principles, each with shipped examples.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Ten Principles of Good Level Design (Part 2)",
+   "by": "Dan Taylor",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-2-",
+   "why": "Empowerment, player-chosen difficulty, efficient reuse, emotion and mechanics."
+  },
+  {
+   "kind": "talk",
+   "title": "Valve's Design Process for Creating Half-Life 2",
+   "by": "David Speyrer, Brian Jacobson",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "why": "How to test a level as an experiment, and which qualities only show once everything is together."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Flow",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/layout/flow",
+   "why": "Why awkward movement can be right: the answer depends on what the level is meant to do."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Playtesting",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout/playtesting",
+   "why": "Turning a question about a level into a test you can run."
+  },
+  {
+   "kind": "talk",
+   "title": "Joel Burgess: GDC 2014 Transcript: The Iterative Level Design Process Used to Ship Fallout 3 and Skyrim",
+   "by": "Joel Burgess",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html",
+   "why": "Deciding which feedback to act on across many levels and many passes."
+  }
+ ],
+ "guiding-with-shape-and-light": [
+  {
+   "kind": "talk",
+   "title": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players",
+   "by": "David Shaver",
+   "year": 2018,
+   "venue": "GDC 2018, director's cut slides",
+   "url": "http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf",
+   "why": "Fourteen ways a blockmesh guides players, with before and after examples from shipped games.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Level Design Workshop: Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood",
+   "by": "David Shaver, Robert Yang",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.gdcvault.com/play/1025179/",
+   "why": "The Vault page of the session: layout first, then light, as ways to guide without HUD markers."
+  },
+  {
+   "kind": "article",
+   "title": "GDC 2018: How To Light A Level, slides and transcript",
+   "by": "Robert Yang",
+   "url": "https://www.blog.radiator.debacle.us/2018/03/gdc-2018-how-to-light-level-slides-and.html",
+   "why": "A lighting workflow that starts from the blockout and lights exits, setpieces and encounters."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Wayfinding",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout/wayfinding",
+   "why": "Aids ranked from subtle to direct, and an argument against treating players as things to steer."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Lighting",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/lighting",
+   "why": "How light tells players which door matters, and why to light early."
+  },
+  {
+   "kind": "article",
+   "title": "An inline image version of Matt Walker's translation of CEDEC 2017 talks by Nintendo",
+   "by": "Matt Walker (translator)",
+   "year": 2017,
+   "venue": "CEDEC 2017",
+   "url": "https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399",
+   "why": "Secondhand notes on Breath of the Wild: triangles that hide and reveal, and structures that pull players by how visible they are."
+  },
+  {
+   "kind": "paper",
+   "title": "Beyond Depth Cues: Lighting and visual complexity as factors in navigation",
+   "by": "Hugo Loydell, Sean Hanna",
+   "year": 2024,
+   "venue": "14th International Space Syntax Symposium",
+   "url": "https://discovery.ucl.ac.uk/10194320/1/sss142024_final_paper_39.pdf",
+   "why": "An experiment on how light and surface detail relate to the corridor people choose."
+  }
+ ],
+ "level-flow": [
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Flow",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/layout/flow",
+   "why": "What flow is made of, desire lines against forced paths, and why awkward can be right.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Circulation",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/layout/flow/circulation",
+   "why": "How areas link: lanes, rotation and a hub that sends players back on purpose."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Typology",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/layout/typology",
+   "why": "Named layout shapes and what each does to movement."
+  },
+  {
+   "kind": "article",
+   "title": "Halo 3: How Microsoft Labs Invented a New Science of Play",
+   "by": "Clive Thompson",
+   "year": 2007,
+   "venue": "Wired",
+   "url": "https://www.wired.com/2007/08/ff-halo-2/",
+   "why": "How position dots and heatmaps from playtests led Bungie to change terrain."
+  },
+  {
+   "kind": "article",
+   "title": "Deathmatch Map Design: The Architecture of Flow",
+   "by": "James Holloway",
+   "year": 2013,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow",
+   "why": "Designers from 343, Certain Affinity and Respawn on routes that read at a run."
+  },
+  {
+   "kind": "paper",
+   "title": "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games",
+   "by": "Joris Dormans",
+   "year": 2010,
+   "venue": "PCGames 2010 workshop",
+   "url": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf",
+   "why": "Separates the order of tasks from the shape of the space, with a Zelda dungeon studied both ways."
+  },
+  {
+   "kind": "article",
+   "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
+   "by": "AI and Games",
+   "venue": "Game Developer",
+   "url": "https://gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+   "why": "A shipped generator that builds levels from loops instead of branches."
+  }
+ ],
+ "encounter-design": [
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Encounter",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/combat/encounter",
+   "why": "Encounters as a combat story, three ways to let players find a foothold, and choosing which play styles to support.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The Door Problem of Combat Design",
+   "by": "Andrew Yoder",
+   "year": 2019,
+   "url": "https://andrewyoderdesign.blog/2019/08/04/the-door-problem-of-combat-design/",
+   "why": "Why players hang back at the entrance and several ways to draw them in, shown on one room."
+  },
+  {
+   "kind": "talk",
+   "title": "Building a Better Battle: The Halo 3 AI Objectives System",
+   "by": "Damián Isla",
+   "year": 2008,
+   "venue": "GDC 2008, slides",
+   "url": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf",
+   "why": "How Halo 3 designers shaped where squads fight and fall back."
+  },
+  {
+   "kind": "article",
+   "title": "The Level Design Book: Cover",
+   "by": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/combat/cover",
+   "why": "What cover does and the properties that change how it plays: height, width, facing, permanence."
+  },
+  {
+   "kind": "talk",
+   "title": "The AI Systems of Left 4 Dead",
+   "by": "Michael Booth",
+   "year": 2009,
+   "venue": "Valve",
+   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+   "why": "Alternating build-up and relax periods, driven by how stressed the players are."
+  },
+  {
+   "kind": "paper",
+   "title": "The Science of Level Design: Design Patterns and Analysis of Player Behavior in First-Person Shooter Levels",
+   "by": "Kenneth M. Hullett",
+   "year": 2012,
+   "venue": "University of California, Santa Cruz",
+   "url": "https://escholarship.org/uc/item/1m25b5j5.pdf",
+   "why": "Dissertation testing what arenas, choke points, strongholds and sniper locations did to players, against what was intended."
+  },
+  {
+   "kind": "article",
+   "title": "Combat Evolved: The Encounter Design of Halo 3",
+   "by": "AI and Games",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/combat-evolved-the-encounter-design-of-halo-3",
+   "why": "A readable account of the task system behind those encounters."
+  }
+ ],
+ "multiplayer-maps": [
+  {
+   "kind": "article",
+   "title": "Blocktober: Dirty Bomb",
+   "by": "Splash Damage",
+   "year": 2020,
+   "url": "https://splashdamage.com/?p=5172",
+   "why": "Designers on a shipped objective shooter: path timing from spawn, combat ranges, daily playtests and what the art pass can break.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Level Design Workshop: The Holy Grail of Multiplayer Level Design: Maps for Casual and Competitive Play",
+   "by": "Andrew Yoder",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.gdcvault.com/play/1025183/",
+   "why": "The session summary: a public queue of grey-box maps as outside, data-driven iteration, and whether one map can serve both audiences."
+  },
+  {
+   "kind": "article",
+   "title": "My Public Work on Paladins",
+   "by": "Andrew Yoder",
+   "year": 2018,
+   "url": "https://andrewyoderdesign.blog/2018/07/07/my-public-work-on-paladins/",
+   "why": "What the designer concluded afterwards about competitive maps on Paladins and what it cost other players."
+  },
+  {
+   "kind": "article",
+   "title": "The Making Of: Dust 2",
+   "by": "Dave Johnston",
+   "url": "https://www.johnsto.co.uk/design/making-dust2",
+   "why": "Arches, chokepoints and sightlines in one of the most played shooter maps, from its author."
+  },
+  {
+   "kind": "article",
+   "title": "Deathmatch Map Design: The Architecture of Flow",
+   "by": "James Holloway",
+   "year": 2013,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow",
+   "why": "Designers from 343, Certain Affinity and Respawn on distances, time between objectives and what to watch in early tests."
+  },
+  {
+   "kind": "article",
+   "title": "Halo 3: How Microsoft Labs Invented a New Science of Play",
+   "by": "Clive Thompson",
+   "year": 2007,
+   "venue": "Wired",
+   "url": "https://www.wired.com/2007/08/ff-halo-2/",
+   "why": "Bungie's playtest lab, including the heatmap that exposed a lopsided multiplayer map."
+  },
+  {
+   "kind": "article",
+   "title": "Controlled Ruptures - Making VALORANT's Fracture",
+   "by": "Joe Lansford, Brian Yam",
+   "venue": "Riot Games",
+   "url": "https://playvalorant.com/en-gb/news/dev/controlled-ruptures-making-valorant-s-fracture/",
+   "why": "How a map built around attacking from two sides had to give defenders a safer way to rotate."
+  },
+  {
+   "kind": "paper",
+   "title": "The Science of Level Design: Design Patterns and Analysis of Player Behavior in First-Person Shooter Levels",
+   "by": "Kenneth M. Hullett",
+   "year": 2012,
+   "venue": "University of California, Santa Cruz",
+   "url": "https://escholarship.org/uc/item/1m25b5j5.pdf",
+   "why": "Telemetry showing that a layout pattern's measured effect can differ from the intended one. Its levels are single-player."
+  }
+ ]
+}

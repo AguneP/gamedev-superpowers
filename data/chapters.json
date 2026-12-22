@@ -110,6 +110,18 @@
      "stat-modifiers",
      "balancing-with-simulation"
     ]
+   },
+   "levels": {
+    "title": "Level design",
+    "description": "Building places that play well: blockouts, guiding the eye, flow, combat encounters and multiplayer maps.",
+    "lessons": [
+     "level-blockout",
+     "level-design-principles",
+     "guiding-with-shape-and-light",
+     "level-flow",
+     "encounter-design",
+     "multiplayer-maps"
+    ]
    }
   }
  },

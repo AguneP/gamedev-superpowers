@@ -1,0 +1,176 @@
+{
+ "level-blockout": {
+  "question": "Your blockout looks right from the editor camera, but testers say the middle of the level drags. What do you do first?",
+  "answers": [
+   "Walk and time that stretch at real player speed, then shorten it while it is still boxes",
+   "Add props and landmarks along that stretch so there is more to look at on the way through",
+   "Raise the player's run speed until crossing that stretch takes about as long as you planned"
+  ],
+  "why": "The editor camera hides distance. Measure it as the player experiences it and fix the space while it is cheap. Changing run speed also changes every jump and fight in the game.",
+  "practice": [
+   {
+    "question": "A wall-jump gap works for you, but half your testers fall into it. The art team starts next week. What is the best next step?",
+    "answers": [
+     "Measure the real jump in game, resize the gap from it, and retest with new players",
+     "Keep the gap and ask the artists to paint a ledge so players can judge the distance better",
+     "Widen the landing platform and keep the gap, since testers learn the timing in a few tries"
+    ],
+    "why": "Gaps are sized from measured player metrics, and the fix has to be tested by people who have not learned the old one. Art on top of a wrong distance locks it in."
+   },
+   {
+    "question": "Your game is a quiet walk through an old house with a narrator. The grey-box version feels completely flat. What next?",
+    "answers": [
+     "Build one short stretch with near-final art and voice, and judge the game on that",
+     "Keep reshaping the rooms in grey boxes until the walk by itself holds a tester's attention",
+     "Add more rooms and branching corridors to the blockout so that there is more to explore"
+    ],
+    "why": "A blockout tests space and movement. When the appeal is scenery and voice, only a finished slice can answer whether it works, which is what Campo Santo did for Firewatch."
+   }
+  ]
+ },
+ "level-design-principles": {
+  "question": "A mission sends the player back through the same canyon to where they started. A reviewer says backtracking is bad. What is the best response?",
+  "answers": [
+   "Change what happens on the way back, with new enemies, a vehicle or a different goal",
+   "Cut the return trip and fade to the start, because players dislike seeing a place a second time",
+   "Keep the canyon the same but raise enemy health so that the trip back lasts about as long"
+  ],
+  "why": "Reusing space is efficient and can work well when the second pass plays differently, as Halo 3 does with a tank. Tougher enemies only make the same fight longer.",
+  "practice": [
+   {
+    "question": "Your combat level suits most testers, but skilled players find it dull and newcomers stall at one arena. How can one layout serve both?",
+    "answers": [
+     "Keep the main route fair and add a visible, optional risky route with a better reward",
+     "Add a difficulty menu at the arena door so each player can pick how many enemies to face",
+     "Lower every enemy's damage until the slowest tester clears the arena on the first try"
+    ],
+    "why": "An optional path lets players set their own challenge in the moment, once they can see the risk and the reward. Lowering everything serves only one of the two groups."
+   },
+   {
+    "question": "The objective says to get the documents. Every tester uses the front door although you built a sewer and a roof route. What do you check first?",
+    "answers": [
+     "Whether the other routes can be seen and read as ways in from where players decide",
+     "Whether the objective text should list all three routes so players know that they exist",
+     "Whether the front door should be locked so players must find one of the other two ways"
+    ],
+    "why": "Telling the player what, not how, only works if the hows are visible. Listing them or removing one takes the choice away instead of showing it."
+   }
+  ]
+ },
+ "guiding-with-shape-and-light": {
+  "question": "Testers keep leaving a hall by a side door that leads to storage. The main exit is a dim archway opposite. What do you try first?",
+  "answers": [
+   "Make the archway the brightest, clearest shape seen from where players enter",
+   "Put an objective marker over the archway so that nobody can walk past it by mistake",
+   "Lock the side door with no visible reason so that only the archway can be used"
+  ],
+  "why": "The room is pointing at the wrong door. Change the contrast from the approach view first; a marker hides the fault and a door that is locked for no visible reason frustrates.",
+  "practice": [
+   {
+    "question": "Ledges you can climb are painted yellow. An artist adds yellow hazard tape to a wall that cannot be climbed, and testers keep jumping at it. What is the best fix?",
+    "answers": [
+     "Change the tape to another color, so yellow still means only that you can climb",
+     "Keep the tape and add a small prompt at that wall saying it cannot be climbed",
+     "Make the real ledges glow as well, so they stand out from the tape on the wall"
+    ],
+    "why": "A mark works because it is always true. One false use teaches players to doubt it, and adding more signals on top does not repair the rule."
+   },
+   {
+    "question": "Your lighting guides players well on the first visit. Later the story sends them back through the room from the far side, and they get lost. Why?",
+    "answers": [
+     "The lights were placed for one approach, so from the other side the cue is gone",
+     "Players already know the room, so they ignore light and follow memory, wrongly",
+     "Second visits need a map, because lighting cues only work on places not yet seen"
+    ],
+    "why": "What a light does depends on where it is seen from. Check the view from every direction players arrive and add or change cues for the return."
+   }
+  ]
+ },
+ "level-flow": {
+  "question": "A key sits at the far end of a long wing, and testers groan on the walk back to the locked door. What is the best change?",
+  "answers": [
+   "Open a shortcut or one-way drop from the key room that lands near the door",
+   "Fill the walk back with a few more weak enemies so that there is always something to do",
+   "Move the key next to the door so that players never need to cross that wing again"
+  ],
+  "why": "A loop keeps the trip out and removes the dull trip back. More enemies lengthen it, and moving the key throws away the wing.",
+  "practice": [
+   {
+    "question": "A horror game's blind corners and dead ends score badly on your flow checklist. Testers say they were frightened the whole way. What should you do?",
+    "answers": [
+     "Keep them, and fix only the places where testers stalled without knowing why",
+     "Widen the corners and join the dead ends into loops to bring the flow up to standard",
+     "Add a minimap so that the layout stays as it is and nobody can lose their way in it"
+    ],
+    "why": "Flow serves the intended experience. Rules written for fast shooters would remove the thing that works here."
+   },
+   {
+    "question": "Position logs show half of your testers never enter a large side wing with the best set piece. What do you check first?",
+    "answers": [
+     "Whether its entrance can be seen and looks worth taking from the main route",
+     "Whether the main route should be closed so that everyone has to pass through it",
+     "Whether the set piece should move to the main route, where nobody can miss it"
+    ],
+    "why": "An unused area is often one players never noticed. Check the view and the invitation before forcing the route or moving content."
+   }
+  ]
+ },
+ "encounter-design": {
+  "question": "A tester backs into the entrance and shoots your enemies as they file through. What is the best first fix?",
+  "answers": [
+   "Give the player strong cover inside the arena and break it up so the doorway sees less",
+   "Add more enemies and raise their damage so that standing in the doorway stops working",
+   "Make the doorway much wider so that several enemies can get at the player at once"
+  ],
+  "why": "The door wins because the arena offers nothing better. A foothold inside and hidden angles change that; more damage or a wider door leave the same choice in place.",
+  "practice": [
+   {
+    "question": "Testers die to your mid-room ambush on the first try, then beat it easily by waiting beside the trigger. They call it cheap. What do you change?",
+    "answers": [
+     "Show hints of it and the cover beforehand, and make the first ambush forgiving",
+     "Move the trigger to a random spot on each retry so that nobody can learn where it is",
+     "Double the ambushing enemies so that waiting beside the trigger no longer helps"
+    ],
+    "why": "A surprise is spent after the first try, so the fight has to be good without it. Making it harder turns it into trial and error."
+   },
+   {
+    "question": "You placed a choke point to make a section tense. Testers rush through it calmly. What now?",
+    "answers": [
+     "Trust what you saw, and change who holds the advantage or what happens there",
+     "Keep it, since choke points create tension and testers will feel it on harder settings",
+     "Narrow it until testers are forced to slow down, which will make them feel tense"
+    ],
+    "why": "A pattern is a guess about behavior until someone plays it. In Hullett's study, choke points meant to raise tension did not."
+   }
+  ]
+ },
+ "multiplayer-maps": {
+  "question": "Attackers reach the first objective room about 5 seconds before defenders can, and they win most rounds. What do you try first?",
+  "answers": [
+   "Change routes or spawns so defenders get there in time to set up, then measure",
+   "Give the defenders stronger weapons so they can retake the room after losing the race",
+   "Widen the attackers' route so their team is spread out when it reaches the objective"
+  ],
+  "why": "The fight is decided by who arrives first, so fix the arrival times. Stronger weapons change every other fight on the map to hide a timing problem.",
+  "practice": [
+   {
+    "question": "A death heatmap shows far more deaths at one base than the other on a mirrored map. What do you check before editing?",
+    "answers": [
+     "Where the shooters stood and which side won, over enough matches and skill levels",
+     "Which base has less cover on the plan, then add boxes there until the counts match",
+     "Which players were on that side, since a mirrored map cannot itself be unbalanced"
+    ],
+    "why": "A heatmap shows where, not why. Lighting, terrain or spawn direction can differ on a mirrored plan, and a few matches can be noise."
+   },
+   {
+    "question": "Casual players love your map full of flanks and long sniper lines. Ranked players call it broken. What is a sensible call?",
+    "answers": [
+     "Keep it for casual play and build the ranked maps to a tighter set of rules",
+     "Remove the flanks and long lines so that one version can satisfy both groups",
+     "Keep it in ranked as well, since players will find the counters if given time"
+    ],
+    "why": "The two audiences want different things. Yoder called his own maps of this kind fun gimmicks that would have made terrible competitive maps."
+   }
+  ]
+ }
+}
