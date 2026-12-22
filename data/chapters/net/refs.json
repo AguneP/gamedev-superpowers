@@ -826,5 +826,62 @@
    "url": "https://gafferongames.com/post/state_synchronization/",
    "why": "A small, complete version of ranking state updates into a packet."
   }
+ ],
+ "using-ggpo": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "GGPO Developer Guide",
+   "by": "Tony Cannon and GGPO contributors",
+   "year": 2019,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+   "why": "The integration in order: callbacks, the per-frame calls, frame delay, keeping state apart and the sync test."
+  },
+  {
+   "kind": "code",
+   "title": "ggponet.h",
+   "by": "GroundStorm Studios",
+   "year": 2009,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h",
+   "why": "Every call and callback with its contract, and the limits: 4 players, 8 predicted frames, 32 spectators."
+  },
+  {
+   "kind": "code",
+   "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
+   "by": "Tony Cannon and GGPO contributors",
+   "year": 2019,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://github.com/pond3r/ggpo",
+   "why": "The source, the Vector War sample and the MIT license."
+  },
+  {
+   "kind": "article",
+   "title": "Netcode: developer interview with Iron Galaxy",
+   "by": "Infil, with Ramón Franco and Adam Heart",
+   "year": 2019,
+   "venue": "words.infil.net",
+   "url": "https://words.infil.net/w02-netcode-p6.html",
+   "why": "What shipping GGPO games taught two developers, including what move start-up does to how a rollback looks."
+  },
+  {
+   "kind": "talk",
+   "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+   "by": "Michael Stallone",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+   "why": "Rollback built in-house and added to a shipped game: serialization, optimization and desync hunting."
+  },
+  {
+   "kind": "code",
+   "title": "netfox",
+   "by": "Fox's Sake Studio",
+   "year": 2025,
+   "venue": "GitHub (foxssake/netfox)",
+   "url": "https://github.com/foxssake/netfox",
+   "why": "A Godot addon with rollback in a client-server setup, to compare with GGPO's peer-to-peer one."
+  }
  ]
 }

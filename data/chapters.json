@@ -629,6 +629,7 @@
      "state-sync-priority",
      "lag-compensation",
      "nat-traversal",
+     "using-ggpo",
      "snapshot-delta-compression",
      "deterministic-lockstep",
      "rollback-netcode",

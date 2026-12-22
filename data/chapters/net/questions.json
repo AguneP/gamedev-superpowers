@@ -299,5 +299,34 @@
     "why": "Players pressed the lag button at moments with no network fault. The recordings showed it, and the fix was for designers, not for the network code."
    }
   ]
+ },
+ "using-ggpo": {
+  "question": "Your GGPO game plays fine offline, but two machines drift apart after a minute. What finds the cause fastest?",
+  "answers": [
+   "Run the sync test session, which rolls back each frame on one machine and stops at a difference",
+   "Raise the frame delay, so that fewer predictions are made and fewer rollbacks can go wrong",
+   "Send the full game state from one player each second and overwrite the other player's copy"
+  ],
+  "why": "A desync is a step that does not repeat. The sync test reproduces that alone and at once; more delay only makes it rarer, and copying state hides it.",
+  "practice": [
+   {
+    "question": "ggpo_synchronize_input returns an error for this frame. What should the game do?",
+    "answers": [
+     "Skip stepping the simulation this frame, keep calling idle and draw the current state",
+     "Step with the last inputs it has, so the animation does not freeze on screen",
+     "Step with the local pad and an empty remote pad, and let rollback fix it later"
+    ],
+    "why": "The library has usually hit its prediction limit. Advancing past it makes frames that can no longer be rolled back."
+   },
+   {
+    "question": "Online, fast moves seem to teleport when they are corrected, though no desync occurs. Which change helps most?",
+    "answers": [
+     "Give those moves a few frames of start-up, so a correction cuts off less that is visible",
+     "Predict the opponent as doing nothing, so that no wrong move is ever shown on screen",
+     "Save the state every second frame, which halves the length of each rollback"
+    ],
+    "why": "A rollback hides the first frames of the opponent's action. If nothing big happens in them, little is missed. Divekick's designer named its instant jumps as the reason for this."
+   }
+  ]
  }
 }

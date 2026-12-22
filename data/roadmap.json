@@ -982,7 +982,7 @@
         },
         {
           "slug": "using-ggpo",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Using a rollback library",
           "chapter": "net",

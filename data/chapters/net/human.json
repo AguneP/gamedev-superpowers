@@ -329,6 +329,46 @@
   ]
  },
  {
+  "slug": "using-ggpo",
+  "num": "509",
+  "name": "Using a rollback library: GGPO",
+  "level": "core",
+  "tagline": "Hand the library your inputs, and give it a way to rewind your game",
+  "text": "You have a two-player game that feels right offline and sluggish online, and you have heard that ==rollback== fixes it. Rollback guesses the other player's buttons, and when the guess was wrong, it restores an old frame and runs forward again. Writing the guessing, the packets and the clock sync yourself is a project of its own. ==GGPO==, Tony Cannon's library, now free under the MIT license, does that part.\n\nThe deal is narrow. You tell the library your local inputs each frame, ask it which inputs to use for every player, run one step of your game, and tell it you did. It asks three things of you through callbacks: ==save== the whole game state into a buffer, ==load== it back, and ==advance== one frame without drawing. When a rollback is needed, it loads and calls advance until you are back in the present.\n\nThe library does not make your game able to do this. The simulation has to be deterministic, all of its state has to be in what you save, and a step has to be cheap enough to run several times inside one frame. A static counter in one function, a random generator you forgot to save or a sound played from inside the step will each break it. GGPO's ==sync test== mode helps: it rolls back one frame on every frame, offline, and stops when the two runs disagree.\n\nDesign feels it too. Iron Galaxy shipped Divekick with GGPO, and its designer later said the instant start of its jumps and kicks made rollbacks look like teleports; a few frames of start-up would have hidden much of it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GGPO or a library like it for a peer-to-peer game of two to four players with a small state and tight timing: fighting games, versus platformers, arcade sports. It caps prediction at 8 frames and a session at 4 players, and the repository builds on Windows. Pick something else for a server-authoritative game, for large worlds or for an engine whose physics you cannot save and replay."
+   ],
+   [
+    "Implementation example",
+    "```\n// every callback is required, even if it only returns true\ncb.save_game_state = [](buf, len, checksum, frame) { copy state into *buf; };\ncb.load_game_state = [](buf, len)                  { copy buf over state; };\ncb.advance_frame   = [](flags) { inputs = sync(); step(state, inputs);\n                                 ggpo_advance_frame(s); };   // no drawing, no sound\n\n// once per frame\nggpo_idle(s, ms_to_spare);            // packets and rollbacks happen here\nr = ggpo_add_local_input(s, me, &pad, sizeof pad);\nif (GGPO_SUCCEEDED(r)) r = ggpo_synchronize_input(s, all, sizeof all, &gone);\nif (GGPO_SUCCEEDED(r)) {\n    step(state, all);                 // use these inputs, not the pad\n    ggpo_advance_frame(s);\n}                                     // else: do not advance this frame\nrender(state);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stepping the game with the pad you just read instead of the inputs the library returned. Advancing anyway when synchronize returns an error, which usually means the prediction limit is reached. Saving pointers into memory that has moved. Leaving the random generator's position, a static or a timer out of the saved state. Playing effects from inside advance, so they repeat. Ignoring the time sync event, so one player runs ahead and takes all the rollbacks."
+   ]
+  ],
+  "related": [
+   [
+    "rollback-netcode",
+    "Rollback netcode"
+   ],
+   [
+    "simulation-determinism",
+    "Why does the same input give a different result?"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "nat-traversal",
+    "NAT traversal and relays"
+   ]
+  ]
+ },
+ {
   "slug": "snapshot-delta-compression",
   "num": "277",
   "name": "Snapshot compression and delta encoding",
