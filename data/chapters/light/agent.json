@@ -73,7 +73,24 @@
    "light function",
    "emissive mesh light",
    "emissive lighting"
-  ]
+  ],
+  "levers": [
+   "Source size and shape: sets how broad and how soft the highlight is, and most of how real the lamp reads.",
+   "Energy normalization: decides whether a bigger source keeps the same total light in the highlight.",
+   "Surface roughness: rough surfaces hide most of the difference from a point light, polished ones expose it.",
+   "Units: lumens keep total output fixed when the size changes, nits add light as the source grows.",
+   "Shadows: a soft highlight over a hard point-light shadow still reads as a point light.",
+   "Attenuation radius: cuts the cost and, set too small, cuts the light off visibly."
+  ],
+  "bar": {
+   "shipped": "Unreal Engine 4 keeps its point-light shading for sphere and tube lights: it moves the light vector to the representative point on the source closest to the reflection ray, then renormalizes the specular term by the square of the original over the widened roughness so the highlight does not gain energy.",
+   "tells": [
+    "A lamp with a visible size still leaves a pinpoint highlight on polished metal",
+    "Polished materials look rough under a large light, the sign of widening roughness instead of moving the light vector",
+    "The highlight gains total brightness as the source radius grows"
+   ],
+   "source": "Real Shading in Unreal Engine 4"
+  }
  },
  "light-units": {
   "prompt": "Record incident lux, camera EV100 and linear gray-card output before display mapping. For exposure = 1 / (1.2 × 2^EV100), a perpendicular 18% Lambertian card under 100,000 lux at EV100 14.6 should read about 0.19. Disable adaptation for the test. Verify that raising EV100 by one halves the reading.",
@@ -178,7 +195,25 @@
    "contact darkening",
    "distance field ambient occlusion",
    "RTAO"
-  ]
+  ],
+  "levers": [
+   "Radius in world units: sets whether the effect reads as contact shading or as a gray halo.",
+   "Resolution and upsampling filter: most of the cost, and halos on depth edges when the filter ignores depth.",
+   "Samples spread over neighbors and frames: noise against cost.",
+   "Where it is applied: indirect light only, or direct light gets dirtied.",
+   "Albedo: pale surfaces bounce light back into creases, so plain occlusion over-darkens them.",
+   "Thin geometry: leaves and poles cast too much occlusion in screen space."
+  ],
+  "bar": {
+   "shipped": "Activision's GTAO computes occlusion at half resolution from one direction per pixel (12 steps, both sides), filters over a 4 by 4 neighborhood, rotates the directions over 6 frames with reprojection for 96 effective directions, upsamples bilaterally, limits the occlusion cast by thin objects and remaps it by albedo to stand in for multiple bounces.",
+   "tells": [
+    "Dark halos around leaves, railings and other thin objects that shift as the camera moves",
+    "Creases on white or brightly colored surfaces turn flat gray or black",
+    "A fixed noise or dot pattern visible on open walls"
+   ],
+   "cost": "0.5 ms on PS4 for a game at 1080p with a half-resolution occlusion buffer.",
+   "source": "Practical Real-Time Strategies for Accurate Indirect Occlusion"
+  }
  },
  "reflections": {
   "prompt": "Layer reflections: per-room box-projected reflection probes as the base, SSR (hierarchical depth march, max ~64 steps, thickness test, fade near screen edges and for rays pointing at the camera) blended over them, and ray-traced reflections only on surfaces with roughness below ~0.4, traced at half resolution and denoised. Normalize probe brightness against the local lighting so reflections do not glow in dark corners.",
@@ -254,7 +289,24 @@
    "Environment Lighting",
    "ambient light (Godot)",
    "skybox lighting"
-  ]
+  ],
+  "levers": [
+   "Environment source: a probe that does not match the room looks wrong however well it is filtered.",
+   "Specular prefilter with the shader's own distribution, one mip per roughness.",
+   "The 2D table for Fresnel and visibility: without it rough and grazing reflections have the wrong strength.",
+   "Diffuse irradiance: spherical harmonics or a small cubemap.",
+   "Occlusion: without it, cavities and interiors glow with sky light.",
+   "Probe count, placement and box correction: decides whether reflections line up with the room."
+  ],
+  "bar": {
+   "shipped": "Unreal Engine 4 splits the specular integral in two: the environment is importance-sampled with GGX ahead of time into cubemap mips by roughness, and the BRDF part is read from a 2D table by roughness and N dot V. At runtime each local map costs one sample, which is what makes blending several maps per pixel affordable.",
+   "tells": [
+    "Rough metals show a sharp mirror image of the sky",
+    "Speckles on glossy surfaces, the sign of sampling the environment live with too few samples",
+    "Every material reflects the sky at the same strength, with no change toward grazing angles"
+   ],
+   "source": "Real Shading in Unreal Engine 4"
+  }
  },
  "lighting-models": {
   "prompt": "Use clustered forward shading: split the view frustum into a grid (e.g. 16x9 screen tiles x 24 exponential depth slices), run a compute pass each frame that tests every visible light's bounding sphere against each cluster and writes a compact light-index list, then in the pixel shader find the cluster from screen position and view depth and loop only over its lights. Handle directional lights separately. Fade each local light to zero at its finite range so culling works, keep a per-cluster cap (e.g. 64) and show a heatmap debug view of lights per cluster. On overflow, fall back to a conservative light list and count affected clusters. Compare against an uncapped reference.",
@@ -308,7 +360,24 @@
    "virtual shadow maps",
    "shadow clipmaps",
    "texel snapping"
-  ]
+  ],
+  "levers": [
+   "Resolution where the pixels are: cascade splits or page-based maps.",
+   "Filtering and source radius: hides texel edges and sets how penumbrae soften.",
+   "Bias: trades acne against detached shadows.",
+   "What casts: proxies, alpha-tested foliage and vertex animation drive the cost.",
+   "Caching static casters: cheap until the casters or the sun move.",
+   "Screen-space contact shadows: small detail that the map cannot hold, such as grass."
+  ],
+  "bar": {
+   "shipped": "Fortnite Chapter 4 replaced cascades, distance-field shadows, a far cascade and a per-character map with one virtual shadow map from the camera to the horizon. To hold 60 fps it dropped sun shadow caching, halved the resolution target, removed alpha test from foliage, gave trees shadow-proxy meshes of 60 thousand triangles or more, and left grass to screen-space contact shadows.",
+   "tells": [
+    "Visible bands where shadow sharpness or technique changes with distance",
+    "Distant shadows that are blurry blocks or vanish before the horizon",
+    "Grass and small props float with no contact shadow"
+   ],
+   "source": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4"
+  }
  },
  "ray-tracing": {
   "prompt": "Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), build deforming meshes with ALLOW_UPDATE, update after skinning and rebuild when topology changes or traversal cost warrants it, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.",
@@ -382,7 +451,25 @@
    "spherical harmonics",
    "irradiance probes",
    "PRT"
-  ]
+  ],
+  "levers": [
+   "Probe spacing: detail of the lighting against memory and bake time.",
+   "Basis: spherical harmonics or six axis colors; directions the basis lacks go dark.",
+   "Separating indoor and outdoor data: the main fix for bleeding through walls.",
+   "Placement: automatic grids miss floors, doorways and thin structures.",
+   "Relighting at runtime or baking per time of day: whether the sun can move.",
+   "Sampling position and normal offset: decides which probes a surface reads."
+  ],
+  "bar": {
+   "shipped": "The Division stores six axis-aligned ambient coefficients per probe, relights the probes on the GPU so sun, weather and time of day can change, copies them into a camera-centered volume texture of 32 by 16 by 32 voxels over 100 by 50 by 100 meters for trilinear sampling, and keeps separate indoor and outdoor volumes, clamping reads to the room to stop sky light bleeding inside.",
+   "tells": [
+    "Blue sky ambient inside a doorway or along the inner side of a wall",
+    "Streets or floors too dark because no basis direction points straight up or down",
+    "Dark patches on floors or structures where no probe was placed"
+   ],
+   "cost": "About 1 ms of async compute to relight on Xbox One and about half a millisecond on a GeForce GTX 760, as reported in the 2016 talk.",
+   "source": "Global Illumination in Tom Clancy's The Division"
+  }
  },
  "dynamic-gi": {
   "prompt": "Trace rays from each scheduled probe. Blend directional irradiance, mean distance and mean squared distance into separate history channels. Estimate variance as max(meanSquaredDistance − meanDistance², 0). Use directional visibility to downweight probes beyond blockers. Normalize surviving interpolation weights and return zero indirect light if all are rejected. Invalidate history on large changes. Record update cost and lag.",
@@ -404,7 +491,25 @@
    "Lumen",
    "irradiance fields",
    "probe hysteresis"
-  ]
+  ],
+  "levers": [
+   "Trace representation: distance fields are cheap and coarse, hardware rays match the meshes and suffer under overlapping instances.",
+   "Lighting cache and its update budget: how fast indirect light follows a change.",
+   "Rays per pixel and spatial and temporal reuse: noise against lag.",
+   "Geometry thickness: walls thinner than the representation leak.",
+   "Screen traces in front of the world trace: fine contact detail, lost at the screen edges.",
+   "Emissive size: small bright emitters are the hardest source of noise."
+  ],
+  "bar": {
+   "shipped": "Lumen traces rays against a simplified scene and looks up lighting from a surface cache that holds material and lighting on cards, updated under a fixed budget each frame and fed back into itself for multiple bounces; a final gather traces few rays adaptively and reuses them across neighbors and frames.",
+   "tells": [
+    "Light bleeds through walls or appears inside sealed rooms",
+    "Splotches that boil on indoor walls lit mostly by bounce",
+    "Indirect light stays for seconds after the lamp that made it is off"
+   ],
+   "cost": "Final gather tracing alone took 0.94 to 1.83 ms with software tracing on PS5 at 1080p across three Epic demos.",
+   "source": "Lumen: Real-time Global Illumination in Unreal Engine 5"
+  }
  },
  "bvh-construction": {
   "prompt": "Bin centroids per axis, accumulate counts and full primitive bounds from both ends, then minimize Ctrav + Cisect × (AL NL + AR NR) / Aparent. Compare against the leaf cost and reject empty partitions. Skip axes with zero centroid extent. For zero parent area or no valid split, make a leaf or split by index if the leaf cap requires it.",
@@ -478,7 +583,23 @@
    "reservoir resampling",
    "RTXDI",
    "RIS"
-  ]
+  ],
+  "levers": [
+   "Initial candidates: quality of what there is to reuse.",
+   "Temporal history length: stability against lag on moving lights.",
+   "Spatial samples and passes, and whether they feed back into the temporal loop.",
+   "Extra samples where history was lost.",
+   "Visibility tests during reuse: cost against light leaks and dark halos.",
+   "Denoiser settings, which have to be retuned once reuse is on."
+  ],
+  "bar": {
+   "shipped": "Cyberpunk 2077's path-traced mode spends more spatial samples on newly uncovered pixels (8 during a disocclusion against 2 afterwards in the talk's example) and retunes the denoiser behind the reuse: the pre-blur pass can be skipped, history shortened and the final blur narrowed.",
+   "tells": [
+    "Noisy or dark patches trail behind moving objects where history was lost",
+    "The denoised image lags and smears as if reuse were off, the sign of a denoiser still tuned for raw one-sample input"
+   ],
+   "source": "Cyberpunk 2077 - Ray Tracing: Overdrive, ReSTIR Integration"
+  }
  },
  "denoising": {
   "prompt": "Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history against expected previous linear depth and normals in a common frame, clamp valid history to the current neighborhood before blending, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping. Then remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.",
@@ -510,7 +631,24 @@
    "ray reconstruction",
    "temporal accumulation",
    "noisy ray tracing"
-  ]
+  ],
+  "levers": [
+   "Rays per pixel and how they are distributed: the noise the filter starts from.",
+   "Edge weights on depth and normal: detail kept against noise left.",
+   "Filter radius from distance, variance and occlusion.",
+   "History length: stability against ghosting and lag.",
+   "Demodulating albedo, so the filter does not blur textures.",
+   "Resolution of the traced signal and of the filter."
+  ],
+  "bar": {
+   "shipped": "Metro Exodus denoises with a spatial and a temporal part: a wide kernel gathered in world space, rotated per frame, weighted by distance from the tangent plane and by a linear normal term, with a radius that shrinks for low variance, strong direct light and occluded corners, over temporally accumulated history.",
+   "tells": [
+    "Thin objects and surfaces seen at grazing angles stay noisy because the kernel is a fixed circle on screen",
+    "Rounded objects keep their noise while flat walls come out clean",
+    "Contact shadows and corners are blurred as widely as open floor"
+   ],
+   "source": "Exploring Raytraced Future in Metro Exodus"
+  }
  },
  "clustered-shading": {
   "prompt": "Build clustered shading in three passes: (1) On grid, viewport or projection changes including near and far planes, run a compute shader to compute view-space AABBs for a 3D frustum grid (e.g. 16x9x24 = 3,456 clusters) using exponential depth slices z_i = near * (far/near)^(i/nz). (2) Each frame, reset a global atomic index counter and overflow counter to 0, then cull every finite-range local light sphere against each cluster AABB (batch lights in workgroup shared memory above ~1,024 lights), cap per-cluster count (e.g. 64), and compact indices into a global buffer with bounds checks. Mark any incomplete span and fall back to testing all local lights for that cluster. (3) In the fragment shader, map (fragCoord, positive viewZ) to the cluster index using precomputed sliceScale/sliceBias uniforms and evaluate inverse-square falloff multiplied by a smooth window that reaches exact zero at light.radius. Keep directional lights outside the cluster loop and expose a heatmap debug view plus overflow counter.",
@@ -528,7 +666,24 @@
   },
   "vr": "Clustered forward works well for desktop PC VR where MSAA is preferred for stereo sharpness and transparent effects share the light list. On standalone mobile VR headsets, keep cluster grids coarse, local light counts low, and ranges tight to stay inside the 11.1 ms (90 Hz) stereo frame budget.",
   "avoid": "Don't build a custom clustered renderer inside Unity, Unreal, or Godot when the engine's built-in Forward+ or deferred path already ships one. Don't use clustering for fewer than ~8 dynamic lights where a simple forward loop is faster and simpler.",
-  "verify": "Toggle a cluster-count heatmap and assert overflowCount stays 0 on the heaviest camera angle in the scene. Verify exponential slice indices increase monotonically from near to far without NaN on right-handed viewZ. Confirm every local light has a finite culling radius and that screenshots match an uncapped brute-force reference within floating-point tolerance."
+  "verify": "Toggle a cluster-count heatmap and assert overflowCount stays 0 on the heaviest camera angle in the scene. Verify exponential slice indices increase monotonically from near to far without NaN on right-handed viewZ. Confirm every local light has a finite culling radius and that screenshots match an uncapped brute-force reference within floating-point tolerance.",
+  "levers": [
+   "Grid dimensions and depth slicing: how many false lights each cluster carries.",
+   "Light radius: overlap is what makes lists long.",
+   "What goes in the lists: decals and reflection probes can share them.",
+   "Where the lists are built: CPU jobs or a compute pass.",
+   "Cap per cluster: overflow drops lights and shows as square patches.",
+   "Shading path: forward keeps transparency and MSAA, deferred avoids overdraw cost."
+  ],
+  "bar": {
+   "shipped": "idTech 666 (DOOM, 2016) voxelizes lights, decals and environment probes on the CPU, one job per depth slice with logarithmic slicing, into a 16 by 8 by 24 grid; each cluster stores an offset and counts, and opaque and transparent surfaces read the same lists. Its hotspot case is about 300 lights and 1.2 thousand decals.",
+   "tells": [
+    "Square patches where lighting changes along cluster boundaries when the camera moves",
+    "Transparent surfaces and particles lit differently from the opaque geometry behind them",
+    "Frame time follows the number of lights in the level instead of the number near each pixel"
+   ],
+   "source": "The devil is in the details: idTech 666"
+  }
  },
  "radiance-cascades": {
   "prompt": "Add radiance cascades to a 2D lighting pass, or to a screen-space pass, as a replacement for casting many rays per pixel. Use N cascades (start with 4). Cascade c has probes 2^c pixels apart, 4^(c+1) directions and a ray interval [L0 (4^c - 1) / 3, L0 (4^(c+1) - 1) / 3]; the last cascade runs to the end of the scene. Start L0 near one pixel. Evaluate from the top cascade down. For each ray, march its interval: a lamp hit stores the lamp's radiance, an opaque hit stores zero, and a miss stores the blend over the four nearest probes of cascade c + 1 of the average of directions 4d to 4d + 3, or zero in the top cascade. Each pixel is the mean of the four directions of cascade 0. Keep bands contiguous with no gap or overlap. Every cascade should hold the same texel count, so one atlas or equal textures works. For a screen-space version, the paper places cascade i probes 2^i pixels apart on the depth buffer, each an octahedral map of about 2^i by 2^i texels. Add a debug view of each cascade's contribution, and log rays and milliseconds per cascade.",
