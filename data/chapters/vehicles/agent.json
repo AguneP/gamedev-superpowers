@@ -1,0 +1,368 @@
+{
+ "car-weight-transfer": {
+  "prompt": "Compute the load on every wheel each physics step and feed it to the tire model as its force limit. With a spring per wheel, read the load from the spring and damper force. Without springs, use front = W*(toRear/L) - (h/L)*m*a and rear = W*(toFront/L) + (h/L)*m*a, and the same across the track with the lateral acceleration, taking the acceleration from the previous step and smoothing it over about 0.1 s. Clamp every load at 0. Set the center of mass by hand from the real car's data. Pitch and roll the body mesh from the same loads. Draw a debug circle under each wheel sized by its load and print the front share.",
+  "symptoms": [
+   "my car feels like a sliding box",
+   "the car has no weight",
+   "car rolls over in every corner",
+   "car does not lean or dive when braking",
+   "car flips when turning"
+  ],
+  "engines": {
+   "unity": "Set Rigidbody.centerOfMass in local space on Awake; the default is worked out from the colliders and is usually too high. WheelCollider carries the load through its own spring: read WheelHit.force from GetGroundHit for each wheel to draw it.",
+   "unreal": "On the ChaosWheeledVehicleMovementComponent, turn on the center of mass override and set it from the real car. Each wheel's DebugNormalizedTireLoad shows its share of the load. If you compute load yourself, do it in the async physics callback, not in Tick.",
+   "godot": "On VehicleBody3D set center_of_mass_mode to Custom and lower center_of_mass. VehicleWheel3D.wheel_roll_influence scales how much a wheel's side force rolls the body; it hides a high center of mass instead of fixing it, so set the center first."
+  },
+  "vr": "In a cockpit view, keep the horizon still and let the car body move around the head. Do not copy pitch and roll to the camera: motion the player's inner ear does not feel is a common cause of sickness.",
+  "avoid": "Do not add a full spring model only to get nose dive in a game where cars are scenery. Tilt the mesh from the smoothed acceleration. Do not tune grip to stop a car rolling over before checking the center of mass.",
+  "verify": "Drive in a straight line and brake at a known deceleration a. The front load must rise by (h/L)*m*a within 5% once the springs settle, and the four loads must add up to m*g at all times on a flat road. Hold a steady turn and check the same across the track. Set the height to 0: the loads must stop moving.",
+  "terms": [
+   "weight transfer",
+   "load transfer",
+   "center of mass",
+   "nose dive",
+   "squat",
+   "body roll",
+   "wheelbase",
+   "axle load"
+  ],
+  "levers": [
+   "Height of the center of mass: how much weight moves and when the car rolls over",
+   "Wheelbase and track: a longer or wider car moves less weight",
+   "Spring stiffness: how far the body leans and how fast the weight arrives",
+   "Roll bars: which end takes the sideways transfer",
+   "Tire grip: how hard the car can brake or turn, which sets the acceleration in the formula",
+   "Camera: whether the player sees the lean at all"
+  ]
+ },
+ "car-suspension": {
+  "prompt": "Give each wheel a spring and damper derived from three designer numbers: ride frequency in Hz, damping ratio and travel in meters. Compute k = m*(2*pi*f)^2 and c = 2*ratio*sqrt(k*m) from the mass each wheel carries at rest, and set the rest length so the car stands at its real ride height after sagging by g/(2*pi*f)^2. Cast a ray or sweep the wheel shape down from the mount, clamp the force at 0 and apply it at the mount. Add a bump stop at the end of the travel and a roll bar per axle from the difference in compression. Start a normal road car at 1.3 Hz and ratio 0.35. Plot body height over time in a debug view.",
+  "symptoms": [
+   "car bounces forever after a bump",
+   "car is too stiff and jumps on small bumps",
+   "car sinks into the ground",
+   "suspension shakes at rest",
+   "car rolls too much in corners",
+   "wheels go through the road"
+  ],
+  "engines": {
+   "unity": "WheelCollider.suspensionSpring takes spring in N/m, damper in N*s/m and targetPosition 0 to 1; compute them from the frequency and the sprung mass instead of guessing. suspensionDistance is the travel. Roll bars are not built in: add forces from the difference in travel, as the Edy article does.",
+   "unreal": "UChaosVehicleWheel has SpringRate (default 250), SpringPreload, SuspensionMaxRaise and SuspensionMaxDrop (default 10 cm each), SuspensionDampingRatio (default 0.5) and RollbarScaling (default 0.15), read in Unreal 5.9. Read the units in the header of your engine version before you convert.",
+   "godot": "VehicleWheel3D.suspension_stiffness defaults to 5.88, which is very soft; the docs suggest under 50 for off-road, 50 to 100 for a race car and about 200 for Formula 1. damping_compression and damping_relaxation set the two directions, and suspension_travel is in meters. The docs warn that the node has known issues and is not meant for realistic physics."
+  },
+  "vr": "Filter the seat, not the world: let the cabin move on its springs and keep the camera on a smoothed anchor, because shaking the view up and down is uncomfortable in a headset.",
+  "avoid": "Do not simulate springs for cars the player never drives or touches. Do not fix a car that jumps on small bumps with more damping before checking the frequency and the travel. Do not add downforce to hide a wheel that leaves the road over crests; real cars do that too.",
+  "verify": "Drop the resting car from 5 cm and log body height. With the damping ratio at 0.05 count the time between peaks: it must match 1/f within 5%. With the ratio at 0.35 the second peak must be under a tenth of the first. Let the car stand for 10 s: the height must not change by more than 1 mm. Repeat at 30, 60 and 120 physics steps a second and compare the curves.",
+  "terms": [
+   "suspension",
+   "spring rate",
+   "damper",
+   "shock absorber",
+   "ride frequency",
+   "damping ratio",
+   "anti-roll bar",
+   "stabilizer bar",
+   "bump stop",
+   "sag",
+   "raycast vehicle"
+  ],
+  "levers": [
+   "Ride frequency: how soft the car feels and how far it leans",
+   "Damping ratio: how many times it moves after a bump",
+   "Travel and bump stop: when it hits the end with a bang",
+   "Roll bars: lean in corners without a harder ride, and which end slides first",
+   "Wheel shape cast instead of a ray: how it climbs curbs",
+   "Physics rate: whether a stiff setup stays calm",
+   "Ground mesh: a coarse or stepped collision mesh feels like bad springs"
+  ]
+ },
+ "tire-grip": {
+  "prompt": "Implement one tire function per wheel that takes longitudinal slip ratio, slip angle, load and surface grip, and returns two forces. Normalize each slip by its peak (start with 0.10 and 8 degrees), take the length of the pair, look it up on a curve that rises to 1 at slip 1 and falls to about 0.85 at slip 3, multiply by grip*load, and split the result back along the pair. Integrate wheel spin from engine torque, brake torque and the tire's reaction, and solve that part implicitly or in substeps. Floor the speed in the slip divisions near 1.5 m/s and hold the car with a brake constraint below walking speed. Set grip near 1.0 on dry road and 0.7 on wet. Expose front and rear grip apart. Draw the curve with a live dot per axle, skid marks and smoke driven by slip past the peak.",
+  "symptoms": [
+   "car feels glued to the road",
+   "car slides like on ice",
+   "drifting feels fake",
+   "car spins out with no warning",
+   "car shakes when it is parked",
+   "car handling feels vague",
+   "car creeps down a slope with the brake on"
+  ],
+  "engines": {
+   "unity": "WheelCollider.forwardFriction and sidewaysFriction are WheelFrictionCurve values: extremumSlip and extremumValue set the peak, asymptoteSlip and asymptoteValue the level after it, stiffness scales the whole curve. Change stiffness per surface from the hit collider, because the ground's physics material has no effect on wheels. For one shared budget, write the tire yourself with WheelHit.force as load.",
+   "unreal": "In Unreal 5.9 the default Chaos wheel has no peak: side force is slip angle times CorneringStiffness until it meets FrictionForceMultiplier (default 2.0) times load. Fill LateralSlipGraph to get a peak and lower SideSlipModifier from 1.0 to lose grip in a slide. The graph is a force in its own units and does not grow with load, so tune it per car. Bring FrictionForceMultiplier down toward 1.0 for a road car.",
+   "godot": "VehicleWheel3D.wheel_friction_slip defaults to 10.5, which is far too much; the docs say to start at 1.0. It is one number with no peak. For slides worth playing, use a RigidBody3D with a ray per wheel and your own tire function in _integrate_forces."
+  },
+  "vr": "Slides turn the view without the player's head turning. Offer a camera that follows the car's direction of travel, and a vignette during fast rotation.",
+  "avoid": "Do not reach for a measured tire formula because it sounds realistic: the Just Cause 4 team presented a simpler model with fewer parameters made for game handling. Do not tune the curve while the load, the center of mass or the gearing is wrong. Do not write a tire model for AI traffic.",
+  "verify": "Test each wheel alone: sweep the slip from 0 to 3 at fixed load and plot force; it must peak at 1 and be lower at 3. Double the load: the peak must double. Brake fully while turning: the total force must never pass grip*load. Brake from 100 km/h at grip 1.0: about 39 m plus the time the brakes take. Park on a 10% slope for 30 s: the car must not creep more than 1 cm. Drive a 22 m circle and raise the speed: a front-heavy setup must run wide and a loose rear must swing out.",
+  "terms": [
+   "slip angle",
+   "slip ratio",
+   "tire curve",
+   "Pacejka",
+   "magic formula",
+   "friction circle",
+   "understeer",
+   "oversteer",
+   "drift",
+   "handbrake turn",
+   "grip",
+   "WheelFrictionCurve",
+   "cornering stiffness"
+  ],
+  "levers": [
+   "Shape of the curve: how clear the limit is and how fast grip goes past it",
+   "Front against rear grip: runs wide or swings out",
+   "Load on each wheel: set by weight transfer, springs and roll bars",
+   "Engine torque and gearing: what breaks the driven wheels loose",
+   "Surface grip: dry, wet, gravel",
+   "Steering speed, limit and counter-steer help: whether a player on a gamepad can catch a slide",
+   "Physics rate and low-speed handling: shaking and creeping",
+   "Camera, sound and smoke: whether the player notices the limit coming"
+  ],
+  "bar": {
+   "shipped": "Side force rises to a rounded peak and then falls, cornering stiffness per unit of load goes down as load goes up, and grip changes with speed. The team plots measured force against slip, load and speed for each tire and compares it with real tire data.",
+   "tells": [
+    "The car holds the same whatever the player does with the brake",
+    "It drifts a little in every corner and never lets go",
+    "The parked car shakes or creeps",
+    "Skid marks appear on a timer or with a button and not with slip"
+   ],
+   "source": "A look at tire development in BeamNG (Part 2)"
+  }
+ },
+ "car-drivetrain": {
+  "prompt": "Model the drivetrain as data: a torque curve as rpm/Nm points, gear ratios, final drive, efficiency, wheel radius, idle and redline. Each physics step get engine rpm from the driven wheels, floor it at idle with a slipping clutch, read the torque, multiply by throttle, gear, final drive and efficiency, and divide by the wheel radius for force. Cut the drive while a shift lasts (0.2 to 0.5 s). Shift up when the next gear pulls at least as hard and down with a margin of at least 10%. Take drag as 0.5*rho*Cd*A*v^2 plus rolling resistance. Plot pull per gear and total resistance against speed; use the plot to set the top speed and the time to 100 km/h.",
+  "symptoms": [
+   "car accelerates the same at every speed",
+   "car keeps switching gears up and down",
+   "car cannot climb the hill",
+   "top speed feels like a wall",
+   "engine sound does not match the speed",
+   "wheels always spin at the start"
+  ],
+  "engines": {
+   "unity": "WheelCollider.motorTorque is the torque at that wheel, after gears. There is no engine or gearbox: compute them in FixedUpdate from WheelCollider.rpm of the driven wheels, and split the torque between them.",
+   "unreal": "ChaosWheeledVehicleMovementComponent has EngineSetup (torque curve, max torque, max and idle RPM), TransmissionSetup (ratios, final ratio, change-up and change-down RPM, gear change time, efficiency) and DifferentialSetup. In Unreal 5.9 the brake wins over the throttle on a wheel, so a launch against the brake needs your own code.",
+   "godot": "VehicleBody3D.engine_force is a plain force with no gears. Compute it yourself in _physics_process from the wheel speed (VehicleWheel3D.get_rpm), and set use_as_traction on the driven wheels."
+  },
+  "vr": "Show the gear and the revs on the car's own dashboard, not on a flat overlay near the eyes.",
+  "avoid": "Do not simulate a clutch, flywheel and differential for a car the player only holds a trigger for. Do not add a boost to make a car feel fast before checking the camera, the sound and the gearing.",
+  "verify": "Plot pull against speed for every gear. On a flat road the measured top speed must be within 2% of the point where the best line crosses the resistance. At a steady 50 km/h, compare rpm with speed / radius * gear * final * 60 / (2*pi). Drive a slope that rises slowly from 0 to 20%: the box may change down once per gear and must not switch back within 2 s. The revs must drop on every upshift by the ratio of the two gears.",
+  "terms": [
+   "gear ratio",
+   "final drive",
+   "torque curve",
+   "rpm",
+   "redline",
+   "clutch",
+   "drag",
+   "rolling resistance",
+   "top speed",
+   "automatic transmission",
+   "differential"
+  ],
+  "levers": [
+   "Gear ratios and final drive: pull against speed",
+   "Torque curve: where in the revs the car comes alive",
+   "Mass: everything at once, so change it last",
+   "Drag: top speed, with little effect in town",
+   "Tire grip: the ceiling on what first gear can use",
+   "Shift time and shift points: how smooth or how sporty it feels",
+   "Sound and camera: most of what a player calls fast"
+  ]
+ },
+ "engine-sound": {
+  "prompt": "Drive the engine sound from two smoothed inputs, rpm and load, both read from the drivetrain and never from speed or from the button. Prepare loops at 5 to 8 engine speeds, on and off the throttle, cut on full engine cycles. Pick the two loops around the current rpm, set playbackRate = rpm / loopRpm on both, fade them with equal power on a logarithmic scale, and fade on and off the throttle by load. Smooth parameters over 15 to 30 ms. Add separate layers for intake, exhaust, tires by slip, wind by speed and gear changes. For grains, analyze one slow sweep into cycle start points, play two cycles at a time from a random pick near the wanted rpm and overlap them by half. Limit full engines to the player's car and give the rest a cheap version.",
+  "symptoms": [
+   "engine sounds like a toy",
+   "engine sounds like a vacuum cleaner",
+   "engine sound clicks",
+   "engine pitch jumps in steps",
+   "engine sound does not react to the gas",
+   "all cars sound the same"
+  ],
+  "engines": {
+   "unity": "Use one AudioSource per loop with loop on, and set pitch = rpm / loopRpm and volume each frame. Start all of them with PlayScheduled at the same dspTime so they stay in step. For grains or synthesis, write samples in OnAudioFilterRead. FMOD and Wwise do the blending with an rpm and a load parameter.",
+   "unreal": "Build a MetaSound with Float inputs for RPM and Load. Use Wave Player nodes in loop mode with Pitch Shift in semitones, 12*log2(rpm/loopRpm), and equal-power crossfades. Set the inputs from the vehicle movement component's engine rotation speed on a smoothed value.",
+   "godot": "Use one AudioStreamPlayer3D per loop with pitch_scale = rpm / loop_rpm and volume_db from the fade, with loops switched on in the import. AudioStreamGenerator lets you push grains or synthesized samples, at the cost of script time."
+  },
+  "vr": "Place the engine, the exhaust and the tires as separate sources around the driver, and close the sound in when the windows are shut. The player's head moves inside the car, so a single source in the center sounds wrong.",
+  "avoid": "Do not build a granular engine for cars that only pass by. Do not add distortion to make an engine feel strong before the off-throttle layer exists. Do not ship recordings of a real car without the rights to them.",
+  "verify": "Record a slow rev from idle to redline and look at its spectrogram: the firing line must rise at rpm/60*cylinders/2 while the bright bands of the exhaust stay level. No jump in loudness over 2 dB where two loops cross. Hold each engine speed for 10 s and listen for clicks and beating. At the same rpm, on and off the throttle must be clearly different with closed eyes. Count voices with 20 cars in view.",
+  "terms": [
+   "engine sound",
+   "rpm loop",
+   "crossfade",
+   "granular synthesis",
+   "firing frequency",
+   "exhaust note",
+   "pitch shift",
+   "REV",
+   "engine load",
+   "tachometer",
+   "spectrogram"
+  ],
+  "levers": [
+   "Number of loops and the gap between them: how toy-like the revs sound",
+   "Load layer: whether the engine answers the foot",
+   "Firing order and small differences between cylinders: character at idle",
+   "Exhaust resonances: size of the car",
+   "Tire, wind and road layers: sense of speed",
+   "Gear changes: the drop in revs and the gap in the pull",
+   "Mix: the engine must leave room for tires, since they announce a slide"
+  ],
+  "bar": {
+   "shipped": "Each car is a set of well over one hundred sound files, layered and crossfaded by physics inputs in Project CARS. Forza drives its audio from rpm, throttle, engine load, torque, boost pressure, clutch, gear and many more values from the simulation.",
+   "tells": [
+    "One loop pitched from idle to redline",
+    "Lifting off the gas changes only the volume",
+    "The note follows the speed and does not drop on a gear change"
+   ],
+   "source": "Vehicle Engine Design: Project CARS, Forza Motorsport 5 and REV"
+  }
+ },
+ "car-body-modeling": {
+  "prompt": "Build a car in this order and render a check after each stage. (1) Collect side, front, rear and top references and the real wheelbase, track, length, width, height and wheel diameter. (2) Place wheels at those numbers. (3) Build one continuous shell from few control points with a subdivision surface, mirrored. (4) Render it with a striped reflection from four angles and fix every stripe that wobbles. (5) Cut windows and arches, then panel gaps of 4 to 6 mm with beveled edges, keeping the normals of the finished shell. (6) Add parts as separate objects: bumpers, lamps with a cover over a reflector, handles, seals, wipers, mirrors, plates, wheels with a round tire shoulder. (7) Add a dark floor and simple seats so the windows are not empty. (8) Make lower levels of detail and pack the texture. Compare silhouettes with the references at the same camera angle.",
+  "symptoms": [
+   "my car model looks like a box",
+   "car reflections look wobbly",
+   "car looks like plastic",
+   "car looks like a toy",
+   "the doors look painted on",
+   "the generated car looks fake"
+  ],
+  "engines": {
+   "unity": "Use the Lit shader with Clear Coat (HDRP Lit, or URP Complex Lit) and a Reflection Probe near the car. Import with the authored normals (Normals: Import), or the engine recalculates them and brings the pinches back.",
+   "unreal": "Use the Clear Coat shading model. Import with Import Normals so the shell's normals survive. A car that moves needs captures or Lumen reflections around it, or the paint has nothing to show. For Chaos vehicles, point the mesh along +X with one joint per wheel.",
+   "godot": "StandardMaterial3D has a clearcoat setting with its own roughness. Place a ReflectionProbe on the street or use a sky with contrast; a plain gradient hides the shape of the body."
+  },
+  "vr": "Both eyes see a reflection at a different depth from the paint, so wobbles stand out more than on a screen. Check the stripes in the headset before you approve a shell.",
+  "avoid": "Do not use a scan or a model of a real brand's car without a license. Do not start texturing before the stripes are clean: paint cannot hide a dent, only rust can. Do not spend triangles in the gaps or under the car before the silhouette is right.",
+  "verify": "Render the striped view from the front corner, the side, the rear corner and above. On the finished shell no stripe may bend sharply except at a crease you meant. Turn the panel gaps on: the stripes on both sides must line up. Overlay the silhouette on the reference photo at the same angle; it must match within 2% of the length. Then look at the car on its street at the distance the player sees it from.",
+  "terms": [
+   "car modeling",
+   "hard surface",
+   "subdivision",
+   "zebra stripes",
+   "reflection lines",
+   "panel gap",
+   "shut line",
+   "clear coat",
+   "weighted normals",
+   "level of detail",
+   "wheelbase"
+  ],
+  "levers": [
+   "Proportions: wheel size, wheelbase, glass height; wrong ones cannot be saved by detail",
+   "Order of work: shell, openings, gaps, parts",
+   "Normals: kept from the clean shell or recalculated",
+   "Bevel width: whether edges catch light",
+   "Surroundings: a car needs something with contrast to reflect",
+   "Paint: color, flakes and a clear coat",
+   "Lamps, tires and stance: the first places people look"
+  ],
+  "bar": {
+   "shipped": "The panels stay one continuous shell until the reflections are perfect, and gaps are carved at the end. A bright highlight is rotated across every panel to look for waves, bands and seams, and the mesh is fixed, not the shader. Lamps have a cover with thickness over a bright reflector.",
+   "tells": [
+    "The stripes pinch around the doors",
+    "Edges with no highlight",
+    "Lamps are a flat picture",
+    "You can see through empty windows to the other side of the car"
+   ],
+   "source": "3D Car Models for Games: Modeling Workflow, Topology & PBR Guide"
+  }
+ },
+ "rust-growth": {
+  "prompt": "Make a growth map offline and age the object with one shader value. Choose seeds by cause: lower wheel arches, sills, door bottoms, drip rails, seams, trim holes, stone chips on the leading edge, each with a start year and a random offset. Spread with a priority queue where each neighbor's wait is drawn from an exponential distribution and divided by a local factor that is high near the ground and in seams and low on smooth upper panels. Store arrival time normalized to the longest age, with a reserved value for never. In the shader compare it with the age, add fine noise that fades when it gets smaller than a pixel, and blend four layers: paint, lifted paint, fresh rust, old rust. Rust gets roughness 1, metal 0 and no clear coat. Fade paint on upward faces and add dust low on the body from the same age. Give each instance its own age.",
+  "symptoms": [
+   "rust looks like a texture on top",
+   "rust looks like brown paint",
+   "rust is everywhere at once",
+   "weathering looks random",
+   "every car on the street looks the same",
+   "rust looks shiny",
+   "all my cars look brand new"
+  ],
+  "engines": {
+   "unity": "Sample the map in a Shader Graph and drive it with an _Age property. Give each car its own value: with the SRP Batcher use a material per age step, with GPU instancing use an instanced property.",
+   "unreal": "Read the map in the material and compare it with Custom Primitive Data, so every instance has its own age without a new material. Blend to a rough, nonmetal rust and take Clear Coat to 0 with the same mask. Import the map as Masks or Grayscale, with sRGB off.",
+   "godot": "Use a ShaderMaterial with an instance uniform for the age, so cars can share one material. Import the map without the sRGB hint and keep mipmaps on, or the edges crawl at a distance."
+  },
+  "vr": "Rust seen from 30 cm needs detail the map does not have. Add a fine normal and color texture inside the rust area that fades in up close.",
+  "avoid": "Do not simulate corrosion while the game runs unless the player watches it happen. Do not use the growth map for dirt, which gathers and washes off by different rules. Do not cover a car to hide a bad model; the silhouette still shows.",
+  "verify": "Render the car at 0, 8, 16, 24 and 32 years from the same camera. At 0 there must be no rust. Rust must appear first at the arches and sills and may never shrink as the age rises. Measure the share of rusted pixels per age: it must grow slowly at first. Compare with photos of three old cars of the same type. Move the camera back until the car is 100 pixels wide: no flicker.",
+  "terms": [
+   "rust",
+   "corrosion",
+   "weathering",
+   "growth map",
+   "arrival time",
+   "random walk",
+   "aging",
+   "patina",
+   "decay",
+   "wear mask"
+  ],
+  "levers": [
+   "Where it starts: decides whether it looks caused",
+   "Random wait between neighbors: how ragged the edge is",
+   "Local speed: near the ground, in seams, on flat panels",
+   "Color by depth: fresh at the edge, dark in the middle",
+   "Lifted paint and lost clear coat: what separates rust from brown paint",
+   "Roughness: rust must stop the reflections",
+   "What surrounds it: faded paint, dust, a gray bumper"
+  ]
+ },
+ "traffic-following": {
+  "prompt": "Store traffic as arrays per lane: position along the lane, speed, acceleration, length and driver values, sorted by position. Each fixed step compute all accelerations from the old state, then move all cars. Use the Intelligent Driver Model with the gap measured bumper to bumper and floored at a small positive number, clamp braking near -8 m/s^2, and clamp speed at 0. Start from v0 = the road's limit, T 1.5 s, s0 2 m, a 1.4, b 2.0 m/s^2 for cars and T 2.0 s, s0 4 m, a 0.7 for trucks, and vary each by 10 to 20% per driver. Treat red lights, stop lines and pedestrians as standing leaders. Use the improved version with coolness 0.99 where cars change lanes. Draw far cars as instances from the lane position and swap in a physics car only near the player, with position, speed and wheel angle handed over. Record a space-time plot as a debug view.",
+  "symptoms": [
+   "traffic cars crash into each other",
+   "traffic moves like a train",
+   "ai cars brake too late",
+   "ai cars stop and go for no reason",
+   "traffic never jams",
+   "cars pile up at the light"
+  ],
+  "engines": {
+   "unity": "Keep lanes in NativeArrays and run the update as a Burst IJobParallelFor that reads the old arrays and writes new ones. Draw with RenderMeshInstanced or entities. Splines gives you a position and direction from the distance along a lane.",
+   "unreal": "MassAI with ZoneGraph lanes ships with Unreal 5; the full city traffic lives in Epic's City Sample project and not in the engine. For a smaller game, one manager actor with arrays and an Instanced Static Mesh component per car model does the job. Pass age and color through custom data.",
+   "godot": "Use one manager script with PackedFloat32Array per lane and a MultiMeshInstance3D per car model. Path3D's curve gives the place with sample_baked_with_rotation. Move to C# or GDExtension once thousands of cars cost too much."
+  },
+  "vr": "A player who stands on the street judges speed and distance well. Use real gaps and braking values, and let the nose dip when a car stops.",
+  "avoid": "Do not give every traffic car a physics body, a raycast vehicle or a path search. Do not use this for racing opponents: they need lines, overtaking and mistakes. Do not tune for no jams at all in a city; a street with no queue looks empty.",
+  "verify": "Put 22 cars on a 230 m ring with a = 0.5 and T = 0.8 s, brake one for 2 s, and record a space-time plot: a standing wave must appear and travel backward. Repeat with 10 cars: it must die out. Run 10 minutes at 20, 30 and 60 steps a second with random braking and count overlaps: it must be 0. Let a car cut in with a gap of 5 m at equal speed: nobody may brake harder than b by more than half. Time the update with ten times the cars you plan.",
+  "terms": [
+   "traffic simulation",
+   "car following",
+   "Intelligent Driver Model",
+   "IDM",
+   "phantom jam",
+   "stop-and-go wave",
+   "time gap",
+   "ring road",
+   "cut-in",
+   "space-time diagram",
+   "lane"
+  ],
+  "levers": [
+   "Number of cars per meter: whether a jam can exist at all",
+   "Time gap T: how close they follow",
+   "Acceleration a: how fast a queue dissolves",
+   "Differences between drivers: life, and small jams",
+   "Cut-in handling: panic or calm",
+   "Lights, crossings and parked cars: where queues form",
+   "Lean, brake lights and horns: whether the player reads it as people driving"
+  ],
+  "bar": {
+   "shipped": "Cars keep 1.5 s and 2 m to the car ahead, with trucks slower and further back, and react calmly to a car that cuts in because they do not assume that the car ahead will brake as hard as it can. The model stays free of collisions.",
+   "tells": [
+    "Every car has the same gap",
+    "Cars stop dead or slide to a stop at a fixed distance",
+    "A car that cuts in makes the one behind brake as if it would crash",
+    "The queue at a light starts all at once"
+   ],
+   "source": "Enhanced Intelligent Driver Model to Access the Impact of Driving Strategies on Traffic Capacity"
+  }
+ }
+}

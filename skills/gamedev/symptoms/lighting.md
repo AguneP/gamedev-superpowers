@@ -18,6 +18,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - bumps look inverted: [Baking normal maps](../lessons/normal-map-baking.md)
 
+## Cars and driving
+
+- car reflections look wobbly: [Modeling a car body](../lessons/car-body-modeling.md)
+
 ## 3D graphics
 
 - lighting looks faceted or inverted: [Normals](../lessons/normals.md)

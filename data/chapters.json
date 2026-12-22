@@ -215,6 +215,20 @@
      "soft-bodies"
     ]
    },
+   "vehicles": {
+    "title": "Cars and driving",
+    "description": "Feel the weight move when you brake, slide a car wide and catch it, rev an engine, age a car thirty years and start a traffic jam with one tap.",
+    "lessons": [
+     "car-weight-transfer",
+     "car-suspension",
+     "tire-grip",
+     "car-drivetrain",
+     "engine-sound",
+     "car-body-modeling",
+     "rust-growth",
+     "traffic-following"
+    ]
+   },
    "animation": {
     "title": "Animation",
     "description": "How characters move: skinning, root motion, motion matching, procedural animation, ragdolls, secondary motion, faces and retargeting.",
