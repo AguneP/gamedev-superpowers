@@ -145,7 +145,7 @@
   "price": "$169.95",
   "sold": {
    "millions": 0.35,
-   "note": "by 1979"
+   "note": "about, while Fairchild had it, to 1979"
   },
   "specs": {
    "cpu": "Fairchild F8",
@@ -190,6 +190,11 @@
     "title": "Fairchild Channel F",
     "url": "https://en.wikipedia.org/wiki/Fairchild_Channel_F",
     "by": "Wikipedia"
+   },
+   {
+    "title": "The Untold Story Of The Invention Of The Game Cartridge",
+    "url": "https://www.fastcompany.com/3040889/the-untold-story-of-the-invention-of-the-game-cartridge",
+    "by": "Benj Edwards, Fast Company"
    }
   ]
  },
@@ -359,7 +364,8 @@
   "discontinued": "1992",
   "price": "$189.95",
   "sold": {
-   "millions": 30
+   "millions": 30,
+   "note": "nearly, by Atari's own count"
   },
   "specs": {
    "cpu": "MOS 6507 at 1.19 MHz",
@@ -399,6 +405,11 @@
     "title": "Atari 2600",
     "url": "https://en.wikipedia.org/wiki/Atari_2600",
     "by": "Wikipedia"
+   },
+   {
+    "title": "History",
+    "url": "https://atari.com/pages/history",
+    "by": "Atari"
    }
   ],
   "games": [
@@ -1001,8 +1012,8 @@
   "discontinued": "1985",
   "price": "¥15,000",
   "sold": {
-   "millions": 0.4,
-   "note": "original model, in Japan"
+   "millions": 0.16,
+   "note": "in its first year, by Sega's own account"
   },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
@@ -1051,6 +1062,11 @@
     "title": "SG-1000",
     "url": "https://en.wikipedia.org/wiki/SG-1000",
     "by": "Wikipedia"
+   },
+   {
+    "title": "セガはなぜ家庭用ゲームに参入したのか (Japanese)",
+    "url": "https://www.sega.jp/history/hard/column/column_01.html",
+    "by": "Sega"
    }
   ]
  },
@@ -1249,8 +1265,8 @@
   "discontinued": "1996",
   "price": "¥15,000 / $150 with a light gun",
   "sold": {
-   "millions": 13,
-   "note": "Sega's own. Tectoy adds about 8 million"
+   "millions": 19,
+   "note": "about, with the Mark III, as Sega's history page reports it"
   },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
@@ -1307,6 +1323,11 @@
     "title": "Master System",
     "url": "https://en.wikipedia.org/wiki/Master_System",
     "by": "Wikipedia"
+   },
+   {
+    "title": "本格的な家庭用ハード開発時代へ (Japanese)",
+    "url": "https://www.sega.jp/history/hard/column/column_02.html",
+    "by": "Sega"
    }
   ]
  },
@@ -1501,8 +1522,8 @@
   "discontinued": "1997",
   "price": "¥21,000 / $189",
   "sold": {
-   "millions": 30.75,
-   "note": "Sega's own"
+   "millions": 26,
+   "note": "at least: Sega's figures for North America, Europe and Japan, added up"
   },
   "specs": {
    "cpu": "Motorola 68000 at 7.6 MHz, and Zilog Z80 at 3.58 MHz",
@@ -1571,6 +1592,11 @@
     "title": "32X",
     "url": "https://en.wikipedia.org/wiki/32X",
     "by": "Wikipedia"
+   },
+   {
+    "title": "“時代が求めた16ビット” 『メガドライブ』 (Japanese)",
+    "url": "https://www.sega.jp/history/hard/column/column_03.html",
+    "by": "Sega"
    }
   ],
   "games": [
@@ -2412,7 +2438,8 @@
   "discontinued": "2000",
   "price": "¥44,800 / $399.99",
   "sold": {
-   "millions": 9.26
+   "millions": 8.8,
+   "note": "to March 1998"
   },
   "specs": {
    "cpu": "2 Hitachi SH-2 at 28.6 MHz",
@@ -2451,6 +2478,11 @@
     "title": "Sega Saturn",
     "url": "https://en.wikipedia.org/wiki/Sega_Saturn",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Sega Annual Report 1998",
+    "url": "https://segaretro.org/images/f/fe/AnnualReport1998_English.pdf",
+    "by": "Sega"
    }
   ],
   "games": [
@@ -2641,7 +2673,8 @@
   "discontinued": "1998",
   "price": "¥49,800",
   "sold": {
-   "millions": 0.3
+   "millions": 0.111,
+   "note": "final total, as the Japanese weekly Josei Prime reports it"
   },
   "specs": {
    "cpu": "NEC V810 at 21.5 MHz",
@@ -2678,6 +2711,11 @@
     "title": "PC-FX",
     "url": "https://en.wikipedia.org/wiki/PC-FX",
     "by": "Wikipedia"
+   },
+   {
+    "title": "1994年の次世代ゲーム機戦争 (Japanese)",
+    "url": "https://www.jprime.jp/articles/-/39434",
+    "by": "Josei Prime"
    }
   ]
  },
@@ -2702,7 +2740,8 @@
   "discontinued": "1996",
   "price": "$179.99",
   "sold": {
-   "millions": 0.77
+   "millions": 0.77,
+   "note": "about, as widely reported"
   },
   "specs": {
    "cpu": "NEC V810 at 20 MHz",
@@ -2740,6 +2779,11 @@
     "title": "Virtual Boy",
     "url": "https://en.wikipedia.org/wiki/Virtual_Boy",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Unraveling The Enigma Of Nintendo's Virtual Boy, 20 Years Later",
+    "url": "https://www.fastcompany.com/3050016/unraveling-the-enigma-of-nintendos-virtual-boy-20-years-later",
+    "by": "Benj Edwards, Fast Company"
    }
   ]
  },
@@ -3099,7 +3143,8 @@
   "discontinued": "2001",
   "price": "¥29,800 / $199",
   "sold": {
-   "millions": 9.13
+   "millions": 8.2,
+   "note": "shipped to March 2001"
   },
   "specs": {
    "cpu": "Hitachi SH-4 at 200 MHz",
@@ -3143,6 +3188,11 @@
     "title": "Dreamcast controller",
     "url": "https://en.wikipedia.org/wiki/Dreamcast_controller",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Sega Annual Report 2001",
+    "url": "https://www.segasammy.co.jp/cms/wp-content/uploads/2023/01/sega_annual_tuuki_2001.pdf",
+    "by": "Sega"
    }
   ]
  },
@@ -3287,6 +3337,11 @@
     "title": "Neo Geo Pocket",
     "url": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket",
     "by": "Wikipedia"
+   },
+   {
+    "title": "ネオジオポケットカラー ハード詳細 (Japanese)",
+    "url": "https://consoledictionary.com/console/135",
+    "by": "コンシューマーゲーム大辞典"
    }
   ]
  },
@@ -3634,7 +3689,8 @@
   "discontinued": "2006",
   "price": "$299.99",
   "sold": {
-   "millions": 24
+   "millions": 24,
+   "note": "more than, by May 2006"
   },
   "specs": {
    "cpu": "Intel Pentium III class at 733 MHz",
@@ -3678,6 +3734,11 @@
     "title": "Xbox (console)",
     "url": "https://en.wikipedia.org/wiki/Xbox_(console)",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Gamers Catch Their Breath as Xbox 360 and Xbox Live Reinvent Next-Generation Gaming",
+    "url": "https://news.microsoft.com/source/2006/05/09/gamers-catch-their-breath-as-xbox-360-and-xbox-live-reinvent-next-generation-gaming/",
+    "by": "Microsoft, 2006"
    }
   ]
  },
@@ -4472,8 +4533,8 @@
   "discontinued": "2019",
   "price": "$249.99",
   "sold": {
-   "millions": 15,
-   "note": "an estimate, Sony has not disclosed it"
+   "millions": 14.1,
+   "note": "Omdia's estimate; Sony has not disclosed the total"
   },
   "specs": {
    "cpu": "Quad-core ARM Cortex-A9",
@@ -4517,6 +4578,11 @@
     "title": "PlayStation Vita",
     "url": "https://en.wikipedia.org/wiki/PlayStation_Vita",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Sony’s PlayStation Portal is little more than a retention play for PlayStation 5",
+    "url": "https://www.gamedeveloper.com/blogs/sony-s-playstation-portal-is-little-more-than-a-retention-play-for-playstation-5",
+    "by": "James McWhirter, Omdia"
    }
   ]
  },
@@ -4601,7 +4667,7 @@
   "price": "$99",
   "sold": {
    "millions": 0.2,
-   "note": "estimate"
+   "note": "estimate: Razer counted about 200,000 users when it bought the business in 2015"
   },
   "specs": {
    "cpu": "Nvidia Tegra 3 at 1.7 GHz, 4 cores",
@@ -4636,6 +4702,11 @@
     "title": "Ouya",
     "url": "https://en.wikipedia.org/wiki/Ouya",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Razer Confirms Acquisition Of Ouya's Software, Tech And Dev Teams In All-Cash Deal",
+    "url": "https://techcrunch.com/2015/07/27/razer-confirms-ouya-acquisition/",
+    "by": "TechCrunch, 2015"
    }
   ]
  },
@@ -4774,7 +4845,7 @@
   "price": "$499",
   "sold": {
    "millions": 58,
-   "note": "from a Microsoft presentation in Brazil in 2023"
+   "note": "79 million with Series X|S less their 21 million, from a Microsoft slide in 2023"
   },
   "specs": {
    "cpu": "AMD Jaguar at 1.75 GHz, 8 cores",
@@ -4831,6 +4902,11 @@
     "title": "Xbox One",
     "url": "https://en.wikipedia.org/wiki/Xbox_One",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Microsoft revela o volume total de unidades vendidas do Xbox Series e Xbox One (Portuguese)",
+    "url": "https://www.adrenaline.com.br/microsoft/microsoft-revela-volume-total-unidades-vendidas-xbox-series-e-xbox-one/",
+    "by": "Adrenaline, 2023"
    }
   ]
  },
@@ -4928,8 +5004,8 @@
   ],
   "price": "$499.99 (X) or $299.99 (S)",
   "sold": {
-   "millions": 35.9,
-   "note": "estimate, November 2026"
+   "millions": 38,
+   "note": "analyst Daniel Ahmad's estimate, November 2026"
   },
   "specs": {
    "cpu": "AMD Zen 2, 8 cores, 3.8 GHz (X) or 3.6 GHz (S)",
@@ -4967,6 +5043,11 @@
     "title": "Xbox Series X and Series S",
     "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
     "by": "Wikipedia"
+   },
+   {
+    "title": "Analyst claims 38 million Xbox Series X|S consoles have been sold so far",
+    "url": "https://www.kitguru.net/?p=751890",
+    "by": "KitGuru, 2026"
    }
   ]
  },
@@ -5144,7 +5225,7 @@
   "price": "$179",
   "sold": {
    "millions": 0.07,
-   "note": "more than"
+   "note": "shipped by February 2024"
   },
   "specs": {
    "cpu": "ARM Cortex-M7F at 168 MHz",
@@ -5180,6 +5261,11 @@
     "title": "Playdate (console)",
     "url": "https://en.wikipedia.org/wiki/Playdate_(console)",
     "by": "Wikipedia"
+   },
+   {
+    "title": "After Shipping 70,000 Playdates, Panic Has Finally Caught Up With Demand",
+    "url": "https://www.timeextension.com/news/2024/02/after-shipping-70000-playdates-panic-has-finally-caught-up-with-demand",
+    "by": "Time Extension, 2024"
    }
   ],
   "games": [
