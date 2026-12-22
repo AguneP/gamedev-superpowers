@@ -18420,5 +18420,140 @@
   "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
   "blocked": false,
   "page_title": "Game Design Deep Dive: Creating the striking pixel art of Crawl"
+ },
+ "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-",
+  "blocked": false,
+  "page_title": "Revolutionary Warfare | The AI of Total War (Part 3)"
+ },
+ "https://www.youtube.com/watch?v=WumyfLEa6bU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://potassco.org/clingo/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://potassco.org/clingo/",
+  "blocked": false,
+  "page_title": "clingo"
+ },
+ "10.1007/978-3-319-27036-4_14": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Tracery: An Author-Focused Generative Text Tool",
+  "found_year": 2015,
+  "score": 1.0
+ },
+ "https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/",
+  "blocked": false,
+  "page_title": "Bowls of Oatmeal and Text Generation &#8211; Emily Short&#039;s Interactive Storytelling"
+ },
+ "https://github.com/galaxykate/tracery": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/galaxykate/tracery",
+  "blocked": false,
+  "page_title": "GitHub - galaxykate/tracery: Tracery: a story-grammar generation library for javascript · GitHub"
+ },
+ "https://ianparberry.com/pubs/pcg2011.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ianparberry.com/pubs/pcg2011.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1028925/AI-Summit-Beyond-WaveFunctionCollapse-Constraint": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1028925/AI-Summit-Beyond-WaveFunctionCollapse-Constraint",
+  "blocked": false,
+  "page_title": "GDC Vault - AI Summit: Beyond WaveFunctionCollapse: Constraint-Based Tile Map Generation and Editing"
+ },
+ "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte",
+  "blocked": false,
+  "page_title": "GDC Vault - Rolling the Dice: Leveraging Monte-Carlo Tree Search in Game AI"
+ },
+ "https://sub-q.com/making-interactive-fiction-using-generative-prose/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sub-q.com/making-interactive-fiction-using-generative-prose/",
+  "blocked": false,
+  "page_title": "Making Interactive Fiction: Using Generative Prose - sub-Q Magazine"
+ },
+ "https://www.pcgbook.com/chapter08.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgbook.com/chapter08.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://adamsmith.as/papers/tciaig-asp4pcg.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://adamsmith.as/papers/tciaig-asp4pcg.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://grail.cs.washington.edu/wp-content/uploads/2015/08/smith2013qop.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grail.cs.washington.edu/wp-content/uploads/2015/08/smith2013qop.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

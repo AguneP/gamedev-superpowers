@@ -781,5 +781,129 @@
     "Designed randomness"
    ]
   ]
+ },
+ {
+  "slug": "constraint-level-gen",
+  "num": "523",
+  "name": "Constraint-based level generation",
+  "level": "deep",
+  "tagline": "describe what a good level is and let a solver find one",
+  "text": "Your generator places walls, a key and an exit. Then you patch it: no key behind its own door, at least five walls, a route of at least twenty steps. Each patch is another loop that retries, and the rules fight each other. ==Constraint-based generation== turns this around. You write down what may be chosen and what must be true, and a general ==solver== finds a level that satisfies all of it.\n\nOne common language for this is ==answer set programming== (ASP). Choice rules say what is free, such as which cells hold a wall. Ordinary rules derive facts, such as which cells the player can reach. An ==integrity constraint== throws out any world where something is wrong, such as an unreachable exit. A tool like clingo searches for worlds that survive. A new design rule is often one more line, and if no level can satisfy the rules, a full search says so.\n\nAdam Smith and co-authors applied this to Refraction, an online educational puzzle game where players split laser beams to make fractions. One solver could design a puzzle, lay it out on the grid and solve it. On a 3 GHz Xeon from 2006, laying out a hard late-game puzzle took 110 ms of search after 630 ms of preparing the problem. Solving it took 350 ms of search, where the team's own hand-written depth-first solver found nothing within an hour.\n\nThe harder lesson is that solvable is not enough. A puzzle meant to teach a fraction is useless if a ==shortcut== solves it without one. The solver will happily build such levels unless you also demand that no unwanted solution exists, which is a much harder search. The other costs: preparation grows quickly with map size, asking for a little more can turn seconds into hours, and a solver left alone may give levels that are valid and all alike.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when levels are small and the rules are strict: puzzles, lock-and-key rooms, one screen of a tactics map, placing a few dozen objects with guarantees. It suits design work where the rules keep changing, and offline generation where you ship the results. Wave function collapse covers the case where the only rule is which neighbors fit; reach for a general solver when you also need counts, distances, reachability or a required order. Skip it for large open terrain, for quality that is a matter of degree rather than yes or no, and when a short constructive generator already guarantees what you need."
+   ],
+   [
+    "Implementation example",
+    "```\n% clingo level.lp --seed=7 --rand-freq=1\n#const n = 8.\ncell(1..n, 1..n).\nadj((X,Y),(X+DX,Y+DY)) :- cell(X,Y), cell(X+DX,Y+DY), |DX|+|DY| = 1.\n\n% design space: what the solver may choose\n10 { wall(X,Y) : cell(X,Y) } 20.\n1 { key(X,Y) : cell(X,Y) } 1.\nopen(X,Y) :- cell(X,Y), not wall(X,Y).\n\n% what follows from a choice: flood fill from the entrance at (1,1)\nreach((1,1)).\nreach((X,Y)) :- reach(C), adj(C,(X,Y)), open(X,Y).\n\n% what must be true\n:- wall(1,1).\n:- wall(n,n).\n:- key(X,Y), not reach((X,Y)).\n:- not reach((n,n)).\n:- key(X,Y), X+Y < n.          % the key is not next to the entrance\n```"
+   ],
+   [
+    "Common mistakes",
+    "Checking only that a solution exists, so the level can be finished by walking straight past the idea it was built to teach. Writing the path as a sequence of moves over many time steps when plain reachability would do, which multiplies the size of the problem. Running the solver with its default settings and shipping the first answers, which tend to look alike. Calling it from the game thread with no time limit. Adding constraints until no level exists and not knowing which one did it: add them one at a time and keep the failing set. Testing on 8 by 8 and shipping 40 by 40. Trusting the model of the rules more than the game: replay each level in the real movement code."
+   ]
+  ],
+  "related": [
+   [
+    "wave-function-collapse",
+    "Wave function collapse"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon and level generation"
+   ],
+   [
+    "mission-space-grammars",
+    "Mission and space grammars"
+   ],
+   [
+    "puzzle-design",
+    "Puzzle design"
+   ]
+  ]
+ },
+ {
+  "slug": "mission-space-grammars",
+  "num": "524",
+  "name": "Mission and space grammars",
+  "level": "deep",
+  "tagline": "write the quest as a graph first, then grow rooms to fit it",
+  "text": "A room generator can give you forty rooms with no reason to visit any of them. A good action-adventure dungeon has a plan: learn the boomerang, find the key, open the shortcut, fight the boss. Joris Dormans separates the two things. The ==mission== is the graph of tasks and what each one depends on. The ==space== is the rooms and corridors. One mission fits many maps, so generate the mission first and then build a map that holds it.\n\nBoth are made with ==grammars==, which are find-and-replace rules. A ==graph grammar== finds a small pattern of nodes and swaps in a bigger one. An abstract \"obstacle\" becomes a lock, with its key placed earlier on the route; later a lock becomes a lava pit and the key becomes a potion. A second set of rules, a shape grammar in Dormans's 2010 paper, turns each task into floor plan and remembers which task made which room, so a key cannot end up behind its own door.\n\nUnexplored, his roguelike, starts each floor on a small grid with a large loop from entrance to goal, so there are two arcs to work with: a short guarded one and a long safe one, or a locked door on one arc and its key at the end of the other. It has 24 of these cycle types. Keys keep a link to their locks while rules move things around, and when a player is stuck the game can use those links to work out why.\n\nThe cost is authoring. Boris the Brave's breakdown counts about 5,000 replacement rules in each of the game's two generators. A grammar only knows what you wrote into it, a bad rule shows up as an odd map several steps later, and turning an abstract graph into walkable tiles is the hard part.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when a level needs intent: locks and keys, shortcuts, teaching a tool before testing it, a climax. It suits action-adventures and roguelikes where players should feel a designed route on a new map each time. It pays off once you have several kinds of obstacle to combine. For a few handmade dungeons, draw the mission graph on paper and build by hand. When all you need is connected rooms, a tree or a carver is far less work. When rooms are already authored, a guaranteed path through templates gets much of the safety with no grammar."
+   ],
+   [
+    "Implementation example",
+    "```\ngraph = entrance -> obstacle -> obstacle -> goal\n\nrules (each rewrites one obstacle node, and is tried by weight):\n  lock_and_key:  A -> obstacle -> B\n                 becomes  A -> fork -> lock -> B\n                          fork -> obstacle -> key(lock)     // dead-end branch\n  two_ways:      A -> obstacle -> B\n                 becomes  A -> fight -> B  and  A -> long_way -> B\n  lengthen:      A -> obstacle -> B\n                 becomes  A -> obstacle -> obstacle -> B\n\nwhile nodes < target and attempts < limit:\n    node = rng.pick(obstacle nodes)\n    rule = rng.weighted(rules that match node and keep depth <= maxDepth)\n    apply(rule, node)\nresolve every remaining obstacle into fight, trap or puzzle, by depth\nassert solvable(graph)        // walk it, collecting keys\nlayout = embed(graph, grid)   // one room per node, edges between neighbors\nif layout fails: start again with seed + 1\n```"
+   ],
+   [
+    "Common mistakes",
+    "Generating the map first and hiding keys in it afterwards, which loses the order of events. Rules that move a lock without its key, so store the pair as a link that every rule keeps. Allowing the layout step to add a corridor between two rooms the mission keeps apart, which skips half the level. Unbounded recursion, so one seed in a thousand never stops growing. Assuming any graph fits a grid: a node with five neighbors has nowhere to go on a square tiling. Only trees of rooms, so every dead end is a walk back. Testing by looking at pictures rather than solving thousands of seeds."
+   ]
+  ],
+  "related": [
+   [
+    "dungeon-generation",
+    "Dungeon and level generation"
+   ],
+   [
+    "room-templates",
+    "Room templates"
+   ],
+   [
+    "level-flow",
+    "Level flow"
+   ],
+   [
+    "text-grammars",
+    "Text and quest grammars"
+   ]
+  ]
+ },
+ {
+  "slug": "text-grammars",
+  "num": "525",
+  "name": "Text and quest grammars",
+  "level": "core",
+  "tagline": "small lists that nest into many sentences, and quests with a motive",
+  "text": "Every guard says the same line, and the job board offers \"kill 10 rats\" for the hundredth time. A ==text grammar== is a set of named lists. A line such as `The #trade# wants #item.a#` picks one entry for each name, and entries can name further lists, so a few short lists nest into thousands of sentences. Kate Compton's ==Tracery== writes a grammar as a JSON file of lists, plus small modifiers for capitals, plurals and \"a\" or \"an\".\n\nTwo things make the output read as if someone meant it. Choose the hero's name once, save it, and use it for the rest of the story. And let the game state choose: draw only from lines that are true right now. Without that, the grammar praises your sword while you hold a bow.\n\nQuests can nest the same way. Jonathan Doran and Ian Parberry studied over 750 quests from four online role-playing games and found shared shapes: the giver has one of nine motives, such as protection or wealth, the motive picks a strategy, and the strategy is a short chain of actions. \"Get an item\" can itself expand into going somewhere and taking it from someone.\n\nThe catch is what Compton calls ==procedural oatmeal==: ten thousand bowls, each one different and nobody can tell. Emily Short's answer is to tie the variation to something the player has done or can use. It is also writing work. Bruno Dias wrote thousands of words for Voyageur's generated descriptions, as loose phrases that each had to fit many contexts and carry tags telling the game when to use them.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a grammar for text that is seen often and matters a little: barks, shop names, rumors, item descriptions, a job board, creature names, bots. It also works to show a state change, so a companion who has learned about plants starts naming them. Do not use it for the main story, for a line the player will reread closely, or to make a game look bigger than its mechanics. If there are only a dozen lines, write them. When each scene needs conditions and consequences, use storylets and fill their text with a grammar."
+   ],
+   [
+    "Implementation example",
+    "```\ngrammar = {\n  \"origin\": [\"#greet# #need#\"],\n  \"greet\":  [\"Traveler!\", \"You there.\", \"Psst.\"],\n  \"need\":   [\"#threat.capitalize# took my #loss#.\", \"My #loss# never came back.\"],\n  \"threat\": [\"a wolf\", \"the tax collector\", \"my own cousin\"],\n  \"loss\":   [\"mule\", \"wedding ring\", \"best pot\"]\n}\n\nexpand(symbol, ctx):\n    if symbol in ctx.saved: return ctx.saved[symbol]    // same name all story\n    options = [r for r in grammar[symbol] if r.condition(ctx.world)]\n    options = options without the last few used\n    if options is empty: options = fallback[symbol]\n    text = ctx.rng.pick(options)\n    repeat while text has #name.modifier#, at most 20 levels deep:\n        replace it with modifier(expand(name, ctx))\n    return text\n```"
+   ],
+   [
+    "Common mistakes",
+    "Picking a fresh name each time it is mentioned. Sentences built from fragments that only work in English, so articles, plurals and gender break in translation: translate whole templates and give translators the variables. Modifiers that write \"a hour\" or \"gooses\". Recursion with no base case. Measuring variety by the number of possible strings instead of what a player notices in an hour. The same joke structure coming back with different nouns. Generated text that claims things the game never does, such as a promised reward. Letting players' own words enter a grammar that others will read, without filtering."
+   ]
+  ],
+  "related": [
+   [
+    "dynamic-dialogue-rules",
+    "Dynamic dialogue rules"
+   ],
+   [
+    "storylets",
+    "Storylets"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "localization-ready-text",
+    "Localization-ready text"
+   ],
+   [
+    "mission-space-grammars",
+    "Mission and space grammars"
+   ]
+  ]
  }
 ]

@@ -152,5 +152,92 @@
    "Raise inertia to 1 so drops keep their starting direction and never revisit the same cells"
   ],
   "why": "Taking more soil than the height difference digs a hole deeper than the cell the drop came from, so drops collect there and dig further; single-cell erosion concentrates it into pits and leaves spikes between them. Clamping to −dh and spreading erosion with a brush keeps the surface smooth."
+ },
+ "constraint-level-gen": {
+  "question": "Your solver builds puzzle levels that always have a solution, but players finish most of them without ever using the mirror the level was meant to teach. What fixes it?",
+  "answers": [
+   "Require that the level has no solution when the mirror is taken away, and reject the rest",
+   "Require the mirror to sit on the shortest path between the entrance and the exit of the level",
+   "Require two or more mirrors in every level so that players run into one of them sooner"
+  ],
+  "why": "A generator that only asks for a solution is free to leave another route. Demanding that no solution exists without the mirror is the direct statement of what you want. A mirror on the shortest path can still be walked around or ignored, and extra mirrors add clutter without forcing any of them.",
+  "practice": [
+   {
+    "question": "A clingo generator takes 0.4 s on a 10 × 10 map. On 40 × 40 it has not finished after ten minutes. What do you try first?",
+    "answers": [
+     "Solve a coarse plan first, then each room on its own, with the connections fixed",
+     "Run the same program with a different seed on several threads and keep the first answer",
+     "Remove the reachability constraint and reject unfinishable maps after they are built"
+    ],
+    "why": "The problem grows much faster than the map, so smaller solves with fixed borders attack the cause. Another seed can get lucky but does not shrink the problem. Dropping reachability produces maps that mostly fail the later check on a large grid, so you pay in retries instead."
+   },
+   {
+    "question": "A designer wants levels that feel \"tense but fair\". How should that reach a constraint generator?",
+    "answers": [
+     "As measurable rules such as cover within a few steps and two exits from each arena",
+     "As a single constraint named tense that the solver is asked to maximize across the map",
+     "As a filter after solving that asks a language model to approve each generated level"
+    ],
+    "why": "A solver only judges what is written as yes or no facts, so the feeling has to be turned into properties you can check and then confirmed by playtests. A named constraint with no definition means nothing to it. An approval filter gives no guarantee and no way to say why a level failed."
+   }
+  ]
+ },
+ "mission-space-grammars": {
+  "question": "Your dungeon generator builds rooms first and then drops keys and locked doors into them. About one seed in forty cannot be finished. What is the soundest change?",
+  "answers": [
+   "Decide the order of keys and locks as a graph first, then build rooms that keep it",
+   "Run a flood fill that opens one random locked door whenever the exit is unreachable",
+   "Place each key in the room closest to the entrance so that it is always found early"
+  ],
+  "why": "Building from the mission makes the order true by construction, and a final check confirms it. Opening a random door hides the failure and can delete the puzzle. Keys by the entrance are reachable but turn the locks into a formality.",
+  "practice": [
+   {
+    "question": "The mission graph is solvable on every seed, yet testers reach the boss in a minute on some maps. What is the likely cause?",
+    "answers": [
+     "The layout step joined two nearby rooms that the graph does not connect",
+     "The rule weights make the lock and key rule fire far too often on those seeds",
+     "The size target is counted in mission nodes, while players measure it in rooms"
+    ],
+    "why": "A connection that exists in the map but not in the mission bypasses everything between. Check the map's edges against the graph. More locks would slow players down, and counting nodes affects typical length rather than producing a sudden one-minute run."
+   },
+   {
+    "question": "A designer wants each dungeon to teach the hookshot before testing it. Where does that belong?",
+    "answers": [
+     "In a mission rule that always places a safe use of the tool before any hard one",
+     "In the room templates, by drawing a practice target into every third room of the set",
+     "In the difficulty curve, by weakening enemies near the entrance of each dungeon"
+    ],
+    "why": "Teaching is about order, which is what the mission graph controls, so a rule can guarantee it on every seed. Targets scattered by template may come after the test or never appear. Weaker enemies do not teach the tool."
+   }
+  ]
+ },
+ "text-grammars": {
+  "question": "A job board fills \"#verb# #count# #monster.s# near #place#\" from large lists. It can print millions of jobs, and players say they are all the same. Why?",
+  "answers": [
+   "Every job has one shape and one activity, so new nouns change nothing that is played",
+   "The lists are still too short, so the same monsters and places come round again too soon",
+   "The seed is reused between visits, so the board repeats the jobs that it showed before"
+  ],
+  "why": "Different strings are not different experiences. A single template that always means travel and kill reads and plays identically whatever the nouns. Longer lists add more bowls of the same oatmeal, and a reused seed would repeat exact jobs rather than a feeling of sameness.",
+  "practice": [
+   {
+    "question": "Your grammar builds sentences as article + adjective + noun + verb phrase. The game is about to be translated. What should change?",
+    "answers": [
+     "Translate whole sentence templates with named slots, with plural and gender forms",
+     "Translate each word list separately and keep the same order of parts in every language",
+     "Keep generated text in English and translate only the menus and the main story"
+    ],
+    "why": "Word order, agreement and plural rules differ between languages, so a sentence assembled in English order cannot be fixed by translating its pieces. Leaving it in English makes part of the game unreadable to the players you translated for."
+   },
+   {
+    "question": "A companion's line says \"Nice sword\" while the player carries a bow. What is the right fix?",
+    "answers": [
+     "Give the line a condition on the equipped weapon and filter before picking one",
+     "Add more weapon lines to the list so that the sword one comes up less often",
+     "Reroll the line a few seconds later if the player has changed their weapon"
+    ],
+    "why": "The line is only true in some states, so the state has to gate it. Making it rarer leaves it wrong whenever it appears, and a later reroll does nothing about the moment it was spoken."
+   }
+  ]
  }
 }
