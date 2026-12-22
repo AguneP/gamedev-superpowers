@@ -18420,5 +18420,213 @@
   "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
   "blocked": false,
   "page_title": "Game Design Deep Dive: Creating the striking pixel art of Crawl"
+ },
+ "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://box2d.org/posts/2024/08/releasing-box2d-3.0/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/",
+  "blocked": false,
+  "page_title": "Releasing Box2D 3.0 :: Box2D"
+ },
+ "https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/erincatto/solver2d": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/solver2d",
+  "blocked": false,
+  "page_title": "GitHub - erincatto/solver2d: A project for testing rigid body solver algorithms · GitHub"
+ },
+ "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html",
+  "blocked": false,
+  "page_title": "Rigid Body Dynamics &mdash; physx 5.4.1 documentation"
+ },
+ "https://github.com/sebastianstarke/AI4Animation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/sebastianstarke/AI4Animation",
+  "blocked": false,
+  "page_title": "GitHub - sebastianstarke/AI4Animation: Bringing Characters to Life with Computer Brains in Unity · GitHub"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/IslandBuilder.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/IslandBuilder.cpp",
+  "blocked": false,
+  "page_title": "JoltPhysics/Jolt/Physics/IslandBuilder.cpp at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://box2d.org/posts/2024/08/simd-matters/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://box2d.org/posts/2024/08/simd-matters/",
+  "blocked": false,
+  "page_title": "SIMD Matters :: Box2D"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md",
+  "blocked": false,
+  "page_title": "JoltPhysics/Docs/Architecture.md at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/LargeIslandSplitter.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/LargeIslandSplitter.h",
+  "blocked": false,
+  "page_title": "JoltPhysics/Jolt/Physics/LargeIslandSplitter.h at master · jrouwe/JoltPhysics · GitHub"
+ },
+ "https://www.youtube.com/watch?v=o-QLSjSSyVk": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=o-QLSjSSyVk",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c",
+  "blocked": false,
+  "page_title": "box2d/src/contact_solver.c at main · erincatto/box2d · GitHub"
+ },
+ "https://github.com/erincatto/box2d/blob/main/src/constraint_graph.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/src/constraint_graph.c",
+  "blocked": false,
+  "page_title": "box2d/src/constraint_graph.c at main · erincatto/box2d · GitHub"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html",
+  "blocked": false,
+  "page_title": "Inference Engine overview | Inference Engine | 2.2.2"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Neural Network Engine in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://github.com/erincatto/box2d/blob/main/include/box2d/constants.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/erincatto/box2d/blob/main/include/box2d/constants.h",
+  "blocked": false,
+  "page_title": "box2d/include/box2d/constants.h at main · erincatto/box2d · GitHub"
+ },
+ "https://github.com/bepu/bepuphysics2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/bepu/bepuphysics2",
+  "blocked": false,
+  "page_title": "GitHub - bepu/bepuphysics2: Pure C# 3D real time physics simulation library, now with a higher version number. · GitHub"
+ },
+ "https://github.com/savant117/avbd-demo2d": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/savant117/avbd-demo2d",
+  "blocked": false,
+  "page_title": "GitHub - savant117/avbd-demo2d: Augmented Vertex Block Descent (AVBD) reference implementation · GitHub"
+ },
+ "https://graphics.cs.utah.edu/research/projects/vbd/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/vbd/",
+  "blocked": false,
+  "page_title": "Utah Graphics Lab"
+ },
+ "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control",
+  "blocked": false,
+  "page_title": "Phase-Functioned Neural Networks for Character Control"
+ },
+ "https://theorangeduck.com/page/learned-motion-matching": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/page/learned-motion-matching",
+  "blocked": false,
+  "page_title": "Learned Motion Matching"
+ },
+ "https://graphics.cs.utah.edu/research/projects/vbd/vbd-siggraph2024.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/vbd/vbd-siggraph2024.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://jrouwe.nl/architectingjolt/ArchitectingJoltPhysics_Rouwe_Jorrit_Notes.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jrouwe.nl/architectingjolt/ArchitectingJoltPhysics_Rouwe_Jorrit_Notes.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Manual/class-PhysicsManager.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-physics-manager",
+  "blocked": false,
+  "page_title": "Physics project settings reference • Project Settings reference • 6000.7 • Unity Editor"
  }
 }
