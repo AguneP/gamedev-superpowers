@@ -13192,5 +13192,173 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://www.gamedeveloper.com/business/how-steam-users-see-your-game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/how-steam-users-see-your-game",
+  "blocked": false,
+  "page_title": "How Steam users see your game"
+ },
+ "https://www.gamedeveloper.com/business/making-20xx-listening-well-and-lucking-out": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/making-20xx-listening-well-and-lucking-out",
+  "blocked": false,
+  "page_title": "Making 20XX: Listening Well and Lucking Out"
+ },
+ "https://www.gamedeveloper.com/business/a-reflection-on-early-access-was-it-the-right-choice-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/a-reflection-on-early-access-was-it-the-right-choice-",
+  "blocked": false,
+  "page_title": "A reflection on Early Access. Was it the right choice?"
+ },
+ "https://partner.steamgames.com/doc/marketing/wishlist": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/wishlist",
+  "blocked": false,
+  "page_title": "Wishlists (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/marketing/visibility": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/visibility",
+  "blocked": false,
+  "page_title": "Visibility on Steam (Steamworks Documentation)"
+ },
+ "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access",
+  "blocked": false,
+  "page_title": "Postmortem: The journey of Inkbound through Early Access"
+ },
+ "https://partner.steamgames.com/doc/store/coming_soon": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/coming_soon",
+  "blocked": false,
+  "page_title": "Coming Soon (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/page/description": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/page/description",
+  "blocked": false,
+  "page_title": "Store Page Written Description (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/earlyaccess": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/earlyaccess",
+  "blocked": false,
+  "page_title": "Early Access (Steamworks Documentation)"
+ },
+ "https://gameinformer.com/2018/08/06/under-construction-the-process-pressure-and-mindset-behind-developing-with-early-access": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameinformer.com/2018/08/06/under-construction-the-process-pressure-and-mindset-behind-developing-with-early-access",
+  "blocked": false,
+  "page_title": "Under Construction: The Process, Pressure, And Mindset Behind Developing With Early Access"
+ },
+ "https://www.esrb.org/ratings-guide/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.esrb.org/ratings-guide/",
+  "blocked": false,
+  "page_title": "ESRB Ratings Guides, Categories, Content Descriptors"
+ },
+ "https://www.esrb.org/ratings/ratings-process/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.esrb.org/ratings/ratings-process/",
+  "blocked": false,
+  "page_title": "ESRB ratings process for physical and digital video games"
+ },
+ "https://globalratings.com/faq/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://globalratings.com/faq/",
+  "blocked": false,
+  "page_title": "FAQ | IARC"
+ },
+ "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+  "blocked": false,
+  "page_title": "Steam Next Fest (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/trailer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/trailer",
+  "blocked": false,
+  "page_title": "Trailers (Steamworks Documentation)"
+ },
+ "https://store.steampowered.com/earlyaccessfaq/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://store.steampowered.com/earlyaccessfaq/",
+  "blocked": false,
+  "page_title": "Introducing Early Access"
+ },
+ "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany",
+  "blocked": false,
+  "page_title": "Age Ratings Mandatory in Germany (Steamworks Documentation)"
+ },
+ "https://www.designer-notes.com/offworld-trading-company-early-access-postmortem/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.designer-notes.com/offworld-trading-company-early-access-postmortem/",
+  "blocked": false,
+  "page_title": "Offworld Trading Company Early Access Postmortem | DESIGNER NOTES"
+ },
+ "https://pegi.info/what-do-the-labels-mean": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pegi.info/what-do-the-labels-mean",
+  "blocked": false,
+  "page_title": "What do the labels mean? | Pegi Public Site"
+ },
+ "https://www.cero.gr.jp/en/publics/index/17/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cero.gr.jp/en/publics/index/17/",
+  "blocked": false,
+  "page_title": "Rating System｜CERO (official homepage)"
+ },
+ "https://usk.de/en/the-usk/faqs/age-categories/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://usk.de/en/the-usk/faqs/age-categories/",
+  "blocked": false,
+  "page_title": "What are the age categories? - Unterhaltungssoftware Selbstkontrolle"
  }
 }

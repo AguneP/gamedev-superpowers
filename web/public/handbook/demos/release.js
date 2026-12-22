@@ -91,7 +91,7 @@
       ];
       U.pair(ctx, H, boards, (c, w, top, base, i) => {
         const line = 238;
-        U.world(c, 0, 0, w, H, { theme: 'meadow', line });
+        U.world(c, 0, 0, w, H, { theme: 'castle', line });
         U.platform(c, -4, line, w + 8, 60);
         const { plate } = boards[i], size = plate.length < 3 ? 40 : 20;
         c.font = U.font(size, 700);
