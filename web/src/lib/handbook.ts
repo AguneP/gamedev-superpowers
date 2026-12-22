@@ -18,7 +18,18 @@ export interface Reference {
   bookId?: string;
 }
 
-export type PersonDiscipline = 'design' | 'engineering' | 'rendering' | 'animation';
+export type PersonDiscipline =
+  | 'design'
+  | 'levels'
+  | 'narrative'
+  | 'art'
+  | 'animation'
+  | 'audio'
+  | 'production'
+  | 'accessibility'
+  | 'engines'
+  | 'engineering'
+  | 'rendering';
 
 export interface PersonRecord {
   slug: string;
