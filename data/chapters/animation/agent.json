@@ -193,7 +193,28 @@
    "spring bones",
    "critically damped spring",
    "second-order dynamics"
-  ]
+  ],
+  "levers": [
+   "Gameplay body: acceleration and collision decide the motion; the pose follows and never changes it",
+   "Phase: advance the cycle by distance moved, with stride length per speed",
+   "Key poses: which extremes are authored, and the curve between them",
+   "Transitions: a spring's stiffness and damping, or a timed blend",
+   "Body response: tilt into acceleration, facing toward real velocity, bounce per step",
+   "Contacts: IK targets for feet, hands and gaze, and when a foot is allowed to move",
+   "Secondary motion: softness per bone and on attachments",
+   "The clips underneath: poor key poses stay poor however they are blended"
+  ],
+  "bar": {
+   "shipped": "Wolfire's Overgrowth builds locomotion from a handful of key poses (13 cover its moves) and lets code do the rest. Physics moves the character first and the pose follows: it faces its real velocity, tilts into acceleration and advances the walk by distance covered, blending walk and run with their stride lengths. Keys are joined by bicubic curves, so joints keep their speed through a key, poses change through a spring with stiffness and damping, a landing is a downward push on the crouch spring instead of a clip, and each bone has a softness for follow-through.",
+   "tells": [
+    "Feet slide because the cycle plays on a timer instead of distance moved",
+    "A visible jerk at each key pose, where linear blending reverses a limb at once",
+    "The character faces the stick while sliding along a wall, or runs on the spot into it",
+    "The body stays upright while speeding up, braking and turning",
+    "Crouch and stand, or landing, switch with no ease and no settle"
+   ],
+   "source": "Animation Bootcamp: An Indie Approach to Procedural Animation"
+  }
  },
  "secondary-motion": {
   "prompt": "Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.",
@@ -541,7 +562,18 @@
    "Source of x and v: the shown pose, not the clip, or the second transition pops",
    "Order in the frame: before foot IK, or the feet slide",
    "Pops that remain with this on: root motion, a level of detail change or an IK weight that switches in one frame"
-  ]
+  ],
+  "bar": {
+   "shipped": "The Coalition dropped crossfades for a post-process in Gears of War: only the new animation is evaluated, so a frame costs the same whether or not anyone is changing state, and the old pose's offset and speed decay on a fifth-order curve. A speed that points away from the target is set to zero, and the blend is shortened when the offset would otherwise overshoot. Offsets are taken from the poses last shown, so a transition can interrupt another. The same request also hides root snaps, such as turning the character at once when a sprint starts.",
+   "tells": [
+    "A one-frame pose pop on a transition, or on the second of two quick transitions",
+    "The motion slows to a near stop and starts again at the change, a kink in the joint curve",
+    "A hand or weapon dips well past the new pose before coming back",
+    "A periodic motion bleeds through the next clip while the two are mixed",
+    "Animation cost rises when many characters change state on the same frame"
+   ],
+   "source": "Inertialization: High-Performance Animation Transitions in 'Gears of War'"
+  }
  },
  "motion-matching": {
   "prompt": "Implement motion matching on a mocap database sampled at 30 to 60 fps. Per frame store a feature vector in character space: left and right foot position, foot velocity, hip velocity, and future root position and facing (2D) at +0.33, +0.67 and +1.0 s. Normalize each feature group by its standard deviation, then scale by a weight (start: foot position 0.75, foot velocity 1, hip velocity 1, trajectory position 1, trajectory direction 1.5). Every 0.1 s build the query from the current pose and a predicted trajectory (spring-smoothed stick input), find the nearest frame (brute force first, bounding boxes or a KD-tree after profiling), skip it if within 0.2 s of the playing frame, else transition with inertialization (half-life 0.1 s). Draw the query trajectory and the matched one.",
