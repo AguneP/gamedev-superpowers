@@ -2,13 +2,15 @@
 import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
-import { KIND_LABEL, formatBytes, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { KIND_LABEL, formatBytes, formatSold, isConsole, releaseYear, shelves } from '../../lib/consoles';
 import { consoles, type ConsoleKind, type ConsoleRecord } from '../../lib/handbook';
 import { consolePageUrl, url } from '../../lib/site';
 
 const years = consoles.map(releaseYear);
-// An add-on is listed with the consoles but is not counted as one.
-const systems = consoles.filter((item) => item.kind !== 'addon').length;
+// Add-ons, arcade boards and computers are listed with the consoles but not counted as one.
+const systems = consoles.filter(isConsole).length;
+const boards = consoles.filter((item) => item.kind === 'arcade').length;
+const computers = consoles.filter((item) => item.kind === 'computer').length;
 const kinds = (Object.keys(KIND_LABEL) as ConsoleKind[]).map((id) => ({
   id,
   label: KIND_LABEL[id],
@@ -34,7 +36,7 @@ const filterData = (item: ConsoleRecord) => ({
 });
 
 const columns = [
-  { id: 'name', label: 'Console' },
+  { id: 'name', label: 'Machine' },
   { id: 'year', label: 'Year' },
   { id: 'cpu', label: 'Processor', fixed: true },
   { id: 'ram', label: 'Memory' },
@@ -44,18 +46,19 @@ const columns = [
 ---
 
 <Base
-  title="Video game consoles: years, hardware and specs | GameDev Superpowers"
-  description={`${systems} video game consoles and their add-ons from ${Math.min(...years)} to ${Math.max(...years)} with photos, release dates, hardware specs and sales, and what each one meant for the people making its games.`}
+  title="Game consoles, arcade boards and computers: hardware and specs | GameDev Superpowers"
+  description={`${systems} video game consoles and their add-ons, ${boards} arcade boards and ${computers} home computers, ${Math.min(...years)} to ${Math.max(...years)}: photos, release dates, hardware specs, and what each one meant for the people making its games.`}
 >
   <section class="container page" data-consoles-page>
     <StudioCover art="consoles" label="Consoles">
       <h1>Know the <em>machine.</em></h1>
       <p class="lead">
-        Every console sets the rules its games are made under. See what was inside, when it came out, and what developers
-        did about its limits.
+        Every machine sets the rules its games are made under: console, arcade board or home computer. See what was
+        inside, when it came out, and what developers did about its limits.
       </p>
       <ul class="hero-stats" aria-label="Consoles overview">
         <li><strong>{systems}</strong><span>consoles</span></li>
+        <li><strong>{boards + computers}</strong><span>boards and computers</span></li>
         <li><strong>{Math.min(...years)}–{Math.max(...years)}</strong><span>first to latest</span></li>
         <li><strong>{new Set(consoles.flatMap((item) => item.lessons)).size}</strong><span>lessons linked</span></li>
       </ul>
@@ -69,12 +72,12 @@ const columns = [
       <a href={url('consoles/')} aria-current="page">Consoles</a>
     </nav>
 
-    <div class="controls" role="region" aria-label="Filter consoles">
+    <div class="controls" role="region" aria-label="Filter machines">
       <input
         class="search-input"
         type="search"
-        aria-label="Search consoles"
-        placeholder="Search name, maker, year or chip…"
+        aria-label="Search machines"
+        placeholder="Name, maker, year or chip…"
         autocomplete="off"
         data-search-input
       />
@@ -94,26 +97,26 @@ const columns = [
       </div>
       <a class="pill versus" href={url('consoles/compare/')}>Side by side →</a>
       <a class="pill versus" href={url('consoles/one-scene/')}>One scene, every machine →</a>
-      <p class="count" role="status" data-count>{consoles.length} consoles</p>
+      <p class="count" role="status" data-count>{consoles.length} machines</p>
     </div>
 
-    <p class="empty" data-empty hidden>No console matches. Try a maker, a year or a chip such as “68000”.</p>
+    <p class="empty" data-empty hidden>No machine matches. Try a maker, a year or a chip such as “68000”.</p>
 
     <div class="shelf" data-panel="shelf">
       {
-        generations.map((generation) => (
-          <section class="generation" data-generation aria-labelledby={`generation-${generation.number}`}>
+        shelves.map((group, index) => (
+          <section class="generation" data-generation aria-labelledby={group.id}>
             <header>
-              <h2 id={`generation-${generation.number}`}>{generation.name}</h2>
-              <span class="span">{generation.from}–{generation.to}</span>
-              <p>{generation.summary}</p>
+              <h2 id={group.id}>{group.name}</h2>
+              <span class="span">{group.from}–{group.to}</span>
+              <p>{group.summary}</p>
             </header>
             <ul class="grid">
-              {generation.items.map((item) => (
+              {group.items.map((item) => (
                 <li {...filterData(item)}>
                   <a href={consolePageUrl(item.slug)}>
                     <span class="stage">
-                      <ConsolePhoto item={item} widths={[320, 640]} sizes="(width < 40rem) 45vw, 18rem" eager={generation.number === 1} />
+                      <ConsolePhoto item={item} widths={[320, 640]} sizes="(width < 40rem) 45vw, 18rem" eager={index === 0} />
                     </span>
                     <span class="meta">{releaseYear(item)} · {item.maker}</span>
                     <strong>{item.name}</strong>
@@ -127,7 +130,7 @@ const columns = [
       }
     </div>
 
-    <div class="table-scroll" data-panel="table" tabindex="0" role="region" aria-label="Consoles compared" hidden>
+    <div class="table-scroll" data-panel="table" tabindex="0" role="region" aria-label="Machines compared" hidden>
       <table>
         <thead>
           <tr>
@@ -192,7 +195,7 @@ const columns = [
     for (const section of sections) section.hidden = !section.querySelector('li[data-console]:not([hidden])');
     const visible = cards.filter((card) => !card.hidden).length;
     empty.hidden = visible > 0;
-    count.textContent = visible === cards.length ? `${visible} consoles` : `${visible} of ${cards.length} consoles`;
+    count.textContent = visible === cards.length ? `${visible} machines` : `${visible} of ${cards.length} machines`;
   };
 
   const press = (buttons: HTMLButtonElement[], active: HTMLButtonElement) =>

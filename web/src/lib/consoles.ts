@@ -26,7 +26,12 @@ export const KIND_LABEL: Record<ConsoleKind, string> = {
   handheld: 'Handheld',
   hybrid: 'Hybrid',
   addon: 'Add-on',
+  arcade: 'Arcade',
+  computer: 'Computer',
 };
+
+/** Whether it counts as a console: add-ons, arcade boards and computers are listed beside them. */
+export const isConsole = ({ kind }: ConsoleRecord) => kind === 'home' || kind === 'handheld' || kind === 'hybrid';
 
 const GENERATIONS: Record<number, { name: string; summary: string }> = {
   1: { name: 'First generation', summary: 'The game is the circuit. There is no program to change and no memory to fill.' },
@@ -45,11 +50,32 @@ export const firstRelease = (item: ConsoleRecord) =>
   item.released.map(({ date }) => date).reduce((first, date) => (date < first ? date : first));
 export const releaseYear = (item: ConsoleRecord) => Number(firstRelease(item).slice(0, 4));
 
-export const generations = Object.entries(GENERATIONS).map(([number, { name, summary }]) => {
-  const items = consoles.filter((item) => item.generation === Number(number));
+const shelf = (id: string, name: string, summary: string, items: ConsoleRecord[]) => {
   const years = items.map(releaseYear);
-  return { number: Number(number), name, summary, items, from: Math.min(...years), to: Math.max(...years) };
-});
+  return { id, name, summary, items, from: Math.min(...years), to: Math.max(...years) };
+};
+
+export const generations = Object.entries(GENERATIONS).map(([number, { name, summary }]) => ({
+  number: Number(number),
+  ...shelf(`generation-${number}`, name, summary, consoles.filter((item) => item.generation === Number(number))),
+}));
+
+/** Everything in the order it is shown: the generations, then what belongs to none of them. */
+export const shelves = [
+  ...generations,
+  shelf(
+    'arcade-boards',
+    'Arcade boards',
+    'Hardware built to sell one coin at a time, often years ahead of what a home could buy.',
+    consoles.filter((item) => item.kind === 'arcade'),
+  ),
+  shelf(
+    'home-computers',
+    'Home computers',
+    'Machines that loaded games and also made them, each with its own limits to learn.',
+    consoles.filter((item) => item.kind === 'computer'),
+  ),
+];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

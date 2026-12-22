@@ -3,13 +3,13 @@ import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import MemoryChart from '../../components/MemoryChart.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
-import { KIND_LABEL, SPEC_LABEL, firstRelease, formatBytes, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { KIND_LABEL, SPEC_LABEL, firstRelease, formatBytes, formatDate, formatSold, releaseYear, shelves } from '../../lib/consoles';
 import { consoles, type ConsoleRecord } from '../../lib/handbook';
 import { consolePageUrl, url } from '../../lib/site';
 
 // What shows before a link or a choice says otherwise.
 const FIRST = ['nes', 'playstation'];
-const PICKS = ['First console', 'Second console', 'Third console'];
+const PICKS = ['First machine', 'Second machine', 'Third machine'];
 
 const rows: [label: string, value: (item: ConsoleRecord) => string | undefined][] = [
   ['First release', (item) => formatDate(firstRelease(item))],
@@ -27,8 +27,8 @@ const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug))
 ---
 
 <Base
-  title="Compare video game consoles side by side | GameDev Superpowers"
-  description="Put two or three video game consoles side by side: photos, release dates, processor, graphics and memory, with a chart of memory from the first cartridge machines to today."
+  title="Compare game hardware side by side | GameDev Superpowers"
+  description="Put two or three consoles, arcade boards or home computers side by side: photos, release dates, processor, graphics and memory, with a chart of memory from the first cartridge machines to today."
 >
   <section class="container page" data-compare-page>
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -39,7 +39,7 @@ const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug))
 
     <header class="head">
       <h1 class="page-title">Side by side</h1>
-      <p class="lead">Pick two or three consoles and see how far apart their hardware is.</p>
+      <p class="lead">Pick two or three machines and see how far apart their hardware is.</p>
     </header>
 
     <form class="picker" data-picker>
@@ -47,10 +47,10 @@ const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug))
         <label>
           <span>{label}</span>
           <select data-pick>
-            <option value="">{index > 1 ? 'None' : 'Pick a console'}</option>
-            {generations.map((generation) => (
-              <optgroup label={generation.name}>
-                {generation.items.map((item) => (
+            <option value="">{index > 1 ? 'None' : 'Pick a machine'}</option>
+            {shelves.map((group) => (
+              <optgroup label={group.name}>
+                {group.items.map((item) => (
                   <option value={item.slug} selected={item.slug === FIRST[index]}>{item.name} ({releaseYear(item)})</option>
                 ))}
               </optgroup>
@@ -62,7 +62,7 @@ const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug))
       <p class="copied" role="status" data-copied></p>
     </form>
 
-    <noscript><p>Choosing other consoles needs JavaScript.</p></noscript>
+    <noscript><p>Choosing other machines needs JavaScript.</p></noscript>
 
     <p class="jump" role="status" data-jump></p>
 
@@ -112,9 +112,9 @@ const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug))
   const times = (ratio: number) =>
     ratio.toLocaleString('en-US', { maximumFractionDigits: ratio < 10 ? 1 : 0 });
 
-  /** One sentence per step from the oldest chosen console to the newest. */
+  /** One sentence per step from the oldest chosen machine to the newest. */
   const describe = (chosen: HTMLElement[]) => {
-    if (chosen.length < 2) return 'Pick a second console to compare.';
+    if (chosen.length < 2) return 'Pick a second machine to compare.';
     const byYear = [...chosen].sort((a, b) => Number(a.dataset.year) - Number(b.dataset.year));
     return byYear
       .slice(1)
