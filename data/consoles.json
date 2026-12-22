@@ -270,7 +270,7 @@
   "released": [
    {
     "region": "Japan",
-    "date": "1977-07"
+    "date": "1977"
    }
   ],
   "discontinued": "1983",
@@ -1523,22 +1523,10 @@
     "photo": "mega-drive"
    },
    {
-    "name": "Sega CD add-on",
-    "year": 1991,
-    "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.",
-    "photo": "genesis-sega-cd"
-   },
-   {
     "name": "Genesis Model 2",
     "year": 1993,
     "note": "No headphone jack, the only stereo output of the first model. Stereo moved to the video port on the back.",
     "photo": "genesis-model-2"
-   },
-   {
-    "name": "32X add-on",
-    "year": 1994,
-    "note": "Adds two 32-bit SH-2 processors.",
-    "photo": "genesis-32x"
    }
   ],
   "lessons": [
@@ -2845,14 +2833,6 @@
    "controls": "Analog stick, D-pad, A, B, four C buttons, L, R, Z trigger and Start; Rumble Pak add-on"
   },
   "ramBytes": 4194304,
-  "models": [
-   {
-    "name": "64DD disk add-on",
-    "year": 1999,
-    "note": "Writable 64 MB disks, a real-time clock and the 4 MB Expansion Pak in the box. Sold only in Japan.",
-    "photo": "64dd"
-   }
-  ],
   "lessons": [
    "texture-filtering",
    "anti-aliasing",
@@ -2884,11 +2864,6 @@
    {
     "title": "Nintendo 64",
     "url": "https://en.wikipedia.org/wiki/Nintendo_64",
-    "by": "Wikipedia"
-   },
-   {
-    "title": "64DD",
-    "url": "https://en.wikipedia.org/wiki/64DD",
     "by": "Wikipedia"
    }
   ],
@@ -5586,8 +5561,9 @@
   ],
   "price": "¥3,300 a month with a Nintendo 64, through Randnet",
   "specs": {
+   "memory": "The 4 MB Expansion Pak for the console came in the box",
    "media": "Magnetic disk of about 64 MB",
-   "storage": "Part of each disk is writable"
+   "storage": "Part of each disk is writable. The drive also has a real-time clock"
   },
   "lessons": [
    "save-games",
@@ -5609,6 +5585,16 @@
     "title": "64DD",
     "url": "https://n64brew.dev/wiki/64DD",
     "by": "N64brew Wiki"
+   },
+   {
+    "title": "Nintendo 64 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "64DD, at Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/64DD",
+    "by": "Wikipedia"
    }
   ]
  },

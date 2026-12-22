@@ -768,13 +768,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:PSone-Console-Set-NoLCD.png"
  },
- "64dd": {
-  "file": "64DD-Attached.png",
-  "author": "Evan-Amos",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:64DD-Attached.png"
- },
  "wonderswan-color": {
   "file": "WonderSwan-Color-Blue-Left.jpg",
   "author": "Evan-Amos",
@@ -1951,17 +1944,5 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tokyo-Game-Show-2025_0728.jpg"
- },
- "genesis-sega-cd": {
-  "file": "Sega-CD-Model1-Set.jpg",
-  "author": "Evan-Amos",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg"
- },
- "genesis-32x": {
-  "file": "Sega-Genesis-Model2-32X.png",
-  "author": "Evan-Amos",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.png"
  }
 }
