@@ -57,7 +57,11 @@ A new lesson needs an entry in `data/chapters.json`, each of its chapter's four 
 
 ## Demos
 
-Demos share a visual style: small lit scenes, rendered in Blender and shown as crisp pixels, with few elements and almost no text on the canvas. `core.js` has the palette, type and layout helpers. `world.js` draws the scenes, characters and props from the pictures in `web/public/handbook/assets/kit/`, and the scripts that render those are in `media/demo-art/`. Use them instead of literal colors or fonts. Put the name and result in the header strip, and put the explanation in the lesson text, not on the canvas.
+A demo may have any art style, as long as it is good enough that people want to show it to somebody. Give it a clear scene, few elements and little text on the canvas. Put the name and result in the header strip, and put the explanation in the lesson text.
+
+Our small blue robot with the red cape is ready to use, so he is the easy choice for a main character: `U.hero` in `world.js` draws him, and his model is in `media/demo-art/`. Make a new character only when the idea is better for it, because each one has to be modeled and animated as well as he is.
+
+`core.js` has the palette, type and layout helpers. Use them for the header, controls and labels in every style, instead of literal colors or fonts. `world.js` draws ready-made scenes, characters and props from the pictures in `web/public/handbook/assets/kit/`, and the scripts that render those are in `media/demo-art/`.
 
 Add `play: { controls, tap }` only when the visitor controls a character or a camera and feels the difference. It shows the "Play it yourself" button. If moving the mouse or clicking just changes the scene, add a short `tip` instead, such as `tip: 'Click to add a wall'`. If neither helps, leave both out.
 
