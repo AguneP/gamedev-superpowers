@@ -138,6 +138,8 @@ body.noscroll {
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) canvas { touch-action: pan-y; }
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]).is-your-turn canvas { touch-action: none; }
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="learning-from-postmortems"] canvas { touch-action: pan-y; }
+.demo[data-slug="learning-from-postmortems"] .demo-turn { bottom: calc(27.9% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
