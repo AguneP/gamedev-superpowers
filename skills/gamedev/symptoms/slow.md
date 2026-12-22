@@ -137,3 +137,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../lessons/foveated-rendering.md)
 - VR frame rate drops: [VR frame budgets](../lessons/vr-frame-budget.md)
+
+## Making the game
+
+- the repository is huge and slow to clone: [Version control for games](../lessons/version-control-for-games.md)

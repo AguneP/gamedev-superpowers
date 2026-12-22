@@ -98,3 +98,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - a custom shader only shows in one eye; post effect is offset or missing in the right eye: [Single-pass stereo](../lessons/single-pass-stereo.md)
+
+## Making the game
+
+- someone's scene changes disappeared after a merge: [Version control for games](../lessons/version-control-for-games.md)

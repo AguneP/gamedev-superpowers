@@ -52,6 +52,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) (Arseny Kapoulkine, 2025). meshopt_buildMeshlets and meshopt_computeMeshletBounds: a widely used open-source meshlet builder, with the exact cone-culling formulas in the header and size advice per GPU maker.
 - [Mesh Shading for Vulkan](https://www.khronos.org/blog/mesh-shading-for-vulkan) (Khronos Group, 2022). The cross-vendor VK_EXT_mesh_shader extension and how it differs from the NVIDIA-only version.
 - [Advanced API Performance: Mesh Shaders](https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/) (NVIDIA, 2021). Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster.
+- [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar (Ubisoft Montreal), Sebastian Aaltonen (RedLynx), 2015). Culling small triangle clusters on the GPU with compute, before mesh shaders existed: the route left when the hardware lacks them.
+- [Performance Comparison of Meshlet Generation Strategies](https://jcgt.org/published/0012/02/01/paper-lowres.pdf) (Mark Bo Jensen, Jeppe Revall Frisvad, J. Andreas Bærentzen, 2023). Measures how the way a mesh is cut into meshlets changes render time, from 70 thousand to 39 million triangles; local, greedy builders come out ahead on the NVIDIA hardware tested.
 
 Shipped games:
 

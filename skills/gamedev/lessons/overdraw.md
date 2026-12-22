@@ -50,6 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-66.md) (Michael Abrash, 1997, Ch. 66: Quake's Hidden-Surface Removal). How Quake's software renderer avoided drawing pixels twice using sorted spans, a direct look at fighting overdraw.
 - [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, 2010). Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 66 Quake's Hidden-Surface Removal; Ch. 67 Sorted Spans in Action). Sorted spans let Quake draw each world pixel once, a software answer to overdraw.
+- [Graphics Gems for Games: Findings from Avalanche Studios](https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx) (Emil Persson (Avalanche Studios), 2012, Particle trimming, the first section). How particle and cloud quads were trimmed to tight polygons for Just Cause 2: a tool that builds the shape from alpha, the area each extra vertex saves, and where it stops paying.
 
 Shipped games:
 

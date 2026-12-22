@@ -54,3 +54,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Rasterization Rules](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules) (Microsoft). Check sample coverage and the top-left tie rule.
 - [Pixel Shader Stage](https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage) (Microsoft). Check interpolated inputs and the outputs of one pixel shader invocation.
 - [Visualizing Depth Precision](https://developer.nvidia.com/blog/visualizing-depth-precision/) (Nathan Reed). Compare the float distributions before and after reversing depth.
+- [Triangle Scan Conversion using 2D Homogeneous Coordinates](https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf) (Marc Olano, Trey Greer, 1997). Rasterizes a triangle straight from homogeneous coordinates with edge tests and added clip edges, so one that crosses the camera plane never has to be split.

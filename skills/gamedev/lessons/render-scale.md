@@ -52,6 +52,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Resolution scaling](https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html) (Godot Engine, 2024). Godot's 3D scale, its modes, and the automatic texture mip bias.
 - [Dynamic Resolution (Unity)](https://developers.meta.com/horizon/documentation/unity/dynamic-resolution-unity/) (Meta, 2024). Quest dynamic resolution: min/max scale, how it reacts to dropped frames, and why to disable it while profiling.
 - [Determine Optimal Scalability Settings for Players Hardware](https://tomlooman.com/unreal-engine-optimal-graphics-settings/) (Tom Looman, 2020). How Unreal's built-in hardware benchmark (`SynthBenchmark`, `scalability auto`, `UGameUserSettings::RunHardwareBenchmark`) scores CPU and GPU against a reference of 100 and picks scalability levels, including resolution quality, on first launch.
+- [Dynamic Temporal Antialiasing and Upsampling in Call of Duty](https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf) (Jorge Jimenez (Activision), 2017). Joins dynamic resolution with temporal upsampling, so a heavy frame costs antialiasing samples while the output stays at 1080p.
 
 Shipped games:
 
