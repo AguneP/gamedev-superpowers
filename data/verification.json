@@ -13192,5 +13192,267 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://en.wikipedia.org/wiki/Game_Description_Language": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Description_Language",
+  "blocked": false,
+  "page_title": "Game Description Language - Wikipedia"
+ },
+ "https://www.gamedeveloper.com/design/designing-i-baba-is-you-i-s-delightfully-innovative-rule-writing-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/designing-i-baba-is-you-i-s-delightfully-innovative-rule-writing-system",
+  "blocked": false,
+  "page_title": "Designing Baba is You's delightfully innovative rule-writing system"
+ },
+ "https://gamedeveloper.com/design/gdc-2012-sid-meier-on-how-to-see-games-as-sets-of-interesting-decisions": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/gdc-2012-sid-meier-on-how-to-see-games-as-sets-of-interesting-decisions",
+  "blocked": false,
+  "page_title": "GDC 2012: Sid Meier on how to see games as sets of interesting decisions"
+ },
+ "https://www.gamedeveloper.com/design/formal-abstract-design-tools": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/formal-abstract-design-tools",
+  "blocked": false,
+  "page_title": "Formal Abstract Design Tools"
+ },
+ "https://jnd.org/signifiers-not-affordances/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jnd.org/signifiers-not-affordances/",
+  "blocked": false,
+  "page_title": "Signifiers, not affordances &#8211; Don Norman&#039;s JND.org"
+ },
+ "https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+  "blocked": false,
+  "page_title": "How Slay the Spire's devs use data to balance their roguelike deck-builder"
+ },
+ "https://jnd.org/affordance-conventions-and-design-part-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jnd.org/affordance-conventions-and-design-part-2/",
+  "blocked": false,
+  "page_title": "Affordance, Conventions and Design (Part 2) &#8211; Don Norman&#039;s JND.org"
+ },
+ "https://www.gamedeveloper.com/design/living-on-the-edge-dice-s-owen-o-brien-speaks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/living-on-the-edge-dice-s-owen-o-brien-speaks",
+  "blocked": false,
+  "page_title": "Living On The Edge: DICE's Owen O'Brien Speaks"
+ },
+ "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 103 - XBOX Game Development Documentation"
+ },
+ "https://www.engadget.com/2010-08-17-overheard-gdc-mirrors-edges-odd-go-here-color.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2010-08-17-overheard-gdc-mirrors-edges-odd-go-here-color.html",
+  "blocked": false,
+  "page_title": "Overheard@GDC: Seeing red in Mirror's Edge"
+ },
+ "https://www.gamedeveloper.com/design/randomness-and-game-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/randomness-and-game-design",
+  "blocked": false,
+  "page_title": "Randomness and Game Design"
+ },
+ "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gamedeveloper.com/design/sources-of-uncertainty": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/sources-of-uncertainty",
+  "blocked": false,
+  "page_title": "Sources of Uncertainty"
+ },
+ "https://www.gamedeveloper.com/design/jake-solomon-explains-the-careful-use-of-randomness-in-i-xcom-2-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/jake-solomon-explains-the-careful-use-of-randomness-in-i-xcom-2-i-",
+  "blocked": false,
+  "page_title": "Jake Solomon explains the careful use of randomness in XCOM 2"
+ },
+ "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology",
+  "blocked": false,
+  "page_title": "GDC: Sid Meier's Lessons On Gamer Psychology"
+ },
+ "https://www.nngroup.com/articles/mental-models/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nngroup.com/articles/mental-models/",
+  "blocked": false,
+  "page_title": "Mental Models and User Experience Design - NN/G"
+ },
+ "https://gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+  "blocked": false,
+  "page_title": "Road to the IGF: Subset Games' Into the Breach"
+ },
+ "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+  "blocked": false,
+  "page_title": "GD Column 17: Water Finds a Crack | DESIGNER NOTES"
+ },
+ "https://media.wizards.com/2015/rules/diplomacy_rules.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.wizards.com/2015/rules/diplomacy_rules.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light",
+  "blocked": false,
+  "page_title": "FTL: Faster Than Light - Wikipedia"
+ },
+ "https://www.riotgames.com/en/news/demolishing-wallhacks-valorants-fog-war": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/demolishing-wallhacks-valorants-fog-war",
+  "blocked": false,
+  "page_title": "Demolishing Wallhacks with VALORANT&#x27;s Fog of War | Riot Games"
+ },
+ "https://www.gamedeveloper.com/disciplines/the-origin-and-future-of-frozen-time-fps-hit-superhot-and-the-positive-crunching-behind-it": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/the-origin-and-future-of-frozen-time-fps-hit-superhot-and-the-positive-crunching-behind-it",
+  "blocked": false,
+  "page_title": "The origin and future of frozen time FPS hit SUPERHOT, and the positive crunching behind it"
+ },
+ "https://www.saremba.de/chessgml/standards/pgn/pgn-complete.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.saremba.de/chessgml/standards/pgn/pgn-complete.htm",
+  "blocked": false,
+  "page_title": "Standard: Portable Game Notation Specification and Implementation\n      Guide"
+ },
+ "https://jesperjuul.net/text/gameplayerworld/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.jesperjuul.net/text/gameplayerworld/",
+  "blocked": false,
+  "page_title": "The Game, the Player, the World: Looking for a Heart of Gameness"
+ },
+ "10.1037/0033-2909.134.2.270": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings.",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "10.1037/0096-1523.24.3.830": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "On the relations between seen objects and components of potential actions.",
+  "found_year": 1998,
+  "score": 1.0
+ },
+ "https://www.designer-notes.com/game-developer-column-8-turn-based-vs-real-time/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.designer-notes.com/game-developer-column-8-turn-based-vs-real-time/",
+  "blocked": false,
+  "page_title": "GD Column 8: Turn-Based vs. Real-Time | DESIGNER NOTES"
+ },
+ "https://gamingbolt.com/baldurs-gate-3-devs-went-with-turn-based-combat-because-they-find-the-real-time-pause-system-messy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamingbolt.com/baldurs-gate-3-devs-went-with-turn-based-combat-because-they-find-the-real-time-pause-system-messy",
+  "blocked": false,
+  "page_title": "Baldur&#8217;s Gate 3 Devs Went With Turn-Based Combat Because They Find the Real Time Pause System &#8220;Messy&#8221;"
+ },
+ "https://plato.stanford.edu/entries/game-theory/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://plato.stanford.edu/entries/game-theory/",
+  "blocked": false,
+  "page_title": "Game Theory (Stanford Encyclopedia of Philosophy)"
+ },
+ "https://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/",
+  "blocked": false,
+  "page_title": "A Turn-Based Game Loop &ndash; journal.stuffwithstuff.com"
+ },
+ "https://www.gdcvault.com/play/1015756/Interesting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1015756/Interesting",
+  "blocked": false,
+  "page_title": "GDC Vault - Interesting Decisions"
+ },
+ "https://handbook.fide.com/chapter/E012023": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://handbook.fide.com/chapter/E012023",
+  "blocked": false,
+  "page_title": "FIDE Handbook FIDE Laws of Chess taking effect from 1 January 2023"
  }
 }

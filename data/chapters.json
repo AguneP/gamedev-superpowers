@@ -31,6 +31,17 @@
  {
   "name": "Design & feel",
   "chapters": {
+   "rules": {
+    "title": "What a game is made of",
+    "description": "Start with rules and state, then the choices they offer, the cues that tell a player what works, what stays hidden or left to chance, and when things happen.",
+    "lessons": [
+     "rules-state-and-formal-systems",
+     "agency-and-meaningful-choices",
+     "affordances-signifiers-and-mental-models",
+     "information-uncertainty-and-randomness",
+     "time-space-and-game-logic"
+    ]
+   },
    "design": {
     "title": "Game design",
     "description": "Start with what the player does and feels: core loops, verbs and the MDA lens, then teaching, readable threats, difficulty, rewards and motivation, and the interface laws behind fast decisions.",
