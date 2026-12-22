@@ -502,5 +502,53 @@
     "Quake III shader scripts and Bézier patches"
    ]
   ]
+ },
+ {
+  "slug": "quake3-shaders-patches",
+  "num": "491",
+  "name": "Quake III shader scripts and Bézier patches",
+  "level": "deep",
+  "tagline": "Describe a surface in a text file, and a curve with nine points.",
+  "text": "In ==Quake III Arena== (1999) a level designer could make pulsing lava, a scrolling sign or a waving banner without touching engine code. A ==shader script== is a text file that lists passes: which texture, how it blends with what is already there, and how its coordinates or color change over time.\n\nThese are not the programs we call shaders today. They drive fixed-function OpenGL. The engine works out moving vertices, colors and texture coordinates on the CPU and draws the surface once per pass. When the card has two texture units, it folds a compatible pair of passes into one.\n\nThe second idea is the curved wall. A ==Bézier patch== is a grid of control points, three by three per piece. The game turns it into triangles when the level loads, adding rows until the flat pieces are close enough to the curve, and drops some again for patches far from the camera.\n\nBoth cost something. Each extra pass draws the same pixels again. Two neighboring patches that drop different rows open a ==crack== between them, and the loading code has to stitch them and force shared edges to agree.",
+  "sections": [
+   [
+    "When to use it",
+    "Put surface behavior in data when artists need many variations of a few operations. Use patches, or any mesh built at load from control points, when curves must be smooth on strong hardware and light on weak."
+   ],
+   [
+    "Implementation example",
+    "A curve from (0, 0) through control point (64, 64) to (128, 0) reaches height 32 at its middle, halfway to the control point. The straight chord stays at 0, so the error is 32 units, above a limit of 4: split. Each half then misses by 8 and splits again, and each quarter misses by 2 and stops. Two segments of error have become eight flat pieces."
+   ],
+   [
+    "Why it matters today",
+    "Material files and material graphs keep the idea that a surface's look is data. Error-driven subdivision with a crack fix is still the core of terrain and tessellation."
+   ],
+   [
+    "Timeline",
+    "1999|Quake III Arena ships with shader scripts and curved surfaces.\n2005|id Software releases the source under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"The curve you see is the curve you hit.\" The collision code subdivides patches on its own, to its own tolerance, apart from the renderer's detail setting."
+   ]
+  ],
+  "related": [
+   [
+    "quake2-hardware-lightmaps",
+    "Quake II: from surface cache to GPU lightmaps"
+   ],
+   [
+    "splines",
+    "Splines"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ]
+  ]
  }
 ]

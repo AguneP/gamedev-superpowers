@@ -617,5 +617,88 @@
    "where": "Release and technology",
    "why": "Release date and native OpenGL support."
   }
+ ],
+ "quake3-shaders-patches": [
+  {
+   "kind": "code",
+   "title": "tr_curve.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c",
+   "where": "R_SubdividePatchToGrid",
+   "why": "Subdivision by error, row removal and the error table used later.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "tr_shader.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c",
+   "where": "ParseShader, CollapseMultitexture, FinishShader and R_FindShader",
+   "why": "From script text to passes, merging, sort order and defaults."
+  },
+  {
+   "kind": "code",
+   "title": "tr_shade.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c",
+   "where": "RB_StageIteratorGeneric",
+   "why": "One draw per remaining pass over the same vertices."
+  },
+  {
+   "kind": "code",
+   "title": "tr_surface.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c",
+   "where": "LodErrorForVolume and RB_SurfaceGrid",
+   "why": "Choosing rows and columns by distance."
+  },
+  {
+   "kind": "code",
+   "title": "tr_bsp.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c",
+   "where": "R_FixSharedVertexLodError and R_StitchAllPatches",
+   "why": "How cracks between patches are closed at load."
+  },
+  {
+   "kind": "code",
+   "title": "cm_patch.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c",
+   "where": "CM_SubdivideGridColumns",
+   "why": "The separate subdivision used for collision."
+  },
+  {
+   "kind": "article",
+   "title": "Quake III Arena Shader Manual, stage directives",
+   "by": "id Software and community authors",
+   "year": "",
+   "venue": "q3map2.robotrenegade.com",
+   "url": "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html",
+   "where": "Whole page",
+   "why": "What each pass keyword does, written for level makers."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 3 Source Code Review: Renderer",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/quake3/renderer.php",
+   "where": "Shaders",
+   "why": "How the shader system sits on fixed-function OpenGL."
+  }
  ]
 }

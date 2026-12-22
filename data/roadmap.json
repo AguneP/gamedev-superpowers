@@ -1158,7 +1158,7 @@
         },
         {
           "slug": "quake3-shaders-patches",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake III shader scripts and Bézier patches",
           "chapter": "landmark-engines",

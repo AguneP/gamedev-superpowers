@@ -32,7 +32,8 @@
      "quake-surface-cache",
      "descent-portals",
      "quake-pvs-build",
-     "quake2-hardware-lightmaps"
+     "quake2-hardware-lightmaps",
+     "quake3-shaders-patches"
     ]
    },
    "engine-history": {

@@ -19654,5 +19654,69 @@
   "final": "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c",
   "blocked": false,
   "page_title": "Quake-2/ref_soft/r_surf.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://fabiensanglard.net/quake3/renderer.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake3/renderer.php",
+  "blocked": false,
+  "page_title": "Quake 3 Source Code Review: Renderer"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_curve.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_bsp.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html",
+  "blocked": false,
+  "page_title": "Q3Map2 Shader Manual"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_shader.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_surface.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_shade.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/qcommon/cm_patch.c at master · id-Software/Quake-III-Arena · GitHub"
  }
 }

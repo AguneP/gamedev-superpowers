@@ -350,5 +350,40 @@
    "Real-time lights in the shader instead of rebuilt maps",
    "Padding: bleeding between patches"
   ]
+ },
+ "quake3-shaders-patches": {
+  "prompt": "For data-driven surfaces, define a small text or asset format: a list of passes with texture, blend mode, color source, coordinate animation and vertex deformation, plus a draw-order class. Parse it once, merge passes that the renderer can do together, give a plain texture a default definition, and fail to a visible default material with the file and line. Sort draws by order class then material. For curved geometry from 3x3 quadratic control grids, split a span while its midpoint is farther from the chord than a limit, remove straight rows, store each row's error and choose rows by error over distance. Give every patch that shares an edge the same level-of-detail origin and the same error on shared points, then check for gaps. Build collision from the control points with a fixed tolerance.",
+  "symptoms": [
+   "Cracks open between curved surfaces at a distance",
+   "Curved walls look faceted up close",
+   "The player floats above or sinks into a curve",
+   "A material with many layers is slow",
+   "Transparent surfaces draw in the wrong order"
+  ],
+  "engines": {
+   "unity": "Use Shader Graph or ShaderLab for the materials and a Mesh built from your control points for curves; set render queue values for ordering.",
+   "unreal": "Use Material Editor graphs with material instances for variations. Model curves as meshes and give them levels of detail.",
+   "godot": "Write a Shader or a VisualShader and set render_priority for transparent order; build curved geometry with ArrayMesh."
+  },
+  "vr": "Choose patch detail from a point between the eyes so that both eyes see the same triangles.",
+  "avoid": "Do not write your own material script language inside an engine with a material system, or tessellate curves at run time where a mesh made in a modeling tool will do.",
+  "verify": "Fly along every shared edge at several distances with a bright clear color behind and look for pixels of it. Walk along curves and compare the collision shape with the finest mesh. Count passes and draws per frame.",
+  "terms": [
+   "Quake III",
+   "shader script",
+   "multipass rendering",
+   "quadratic Bézier patch",
+   "tessellation",
+   "LOD cracks"
+  ],
+  "levers": [
+   "Number of passes per material: fill cost",
+   "Pass merging on multitexture hardware",
+   "Subdivision limit: smoothness against triangles",
+   "Distance error threshold: when rows drop",
+   "Shared level-of-detail origin: cracks",
+   "Collision tolerance: separate from the picture",
+   "Draw-order class: blending correctness and batching"
+  ]
  }
 }

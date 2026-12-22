@@ -281,5 +281,34 @@
     "why": "The card combines color and light per pixel. Light values still have to be computed when lights change."
    }
   ]
+ },
+ "quake3-shaders-patches": {
+  "question": "Two curved pipe pieces meet cleanly up close but show a flickering gap from across the room. What is the cause?",
+  "answers": [
+   "They drop different rows along the shared edge",
+   "They use different blend modes on their passes",
+   "Their control points were subdivided too finely"
+  ],
+  "why": "Detail is picked by stored error and distance. Shared points need the same values so both sides keep or drop them together.",
+  "practice": [
+   {
+    "question": "A wall material has five passes and fills most of the screen on a weak target. What do you do first?",
+    "answers": [
+     "Merge layers that can be baked or combined",
+     "Sort that material to draw after the others",
+     "Subdivide the wall so each pass has less work"
+    ],
+    "why": "Each pass shades the same pixels again. Order and triangle count do not reduce that."
+   },
+   {
+    "question": "You raise render detail on curves and players report getting stuck as before. Why?",
+    "answers": [
+     "Collision builds its own mesh from the points",
+     "Render detail takes effect after a map reload",
+     "Stitched edges add collision faces at the joins"
+    ],
+    "why": "The two subdivisions are independent, so the fix belongs in the collision tolerance or the control points."
+   }
+  ]
  }
 }
