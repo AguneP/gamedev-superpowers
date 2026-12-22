@@ -13192,5 +13192,83 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://www.youtube.com/watch?v=85uOa2m_kBc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=85uOa2m_kBc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=HCnZhs-92j0": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1109/VR.2009.4811022": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Efficient Large-Scale Sweep and Prune Methods with AABB Insertion and Removal",
+  "found_year": 2009,
+  "score": 1.0
+ },
+ "https://www.youtube.com/watch?v=3Omb5exWpd4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The",
+  "blocked": false,
+  "page_title": "GDC Vault - Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"
+ },
+ "https://www.youtube.com/watch?v=wwLW6CjswxM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=ueEmiDM94IE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/1353445.1353446": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The pitfalls of verifying floating-point computations",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "http://www.swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
