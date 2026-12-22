@@ -48,6 +48,8 @@ export function mountStage(canvas: HTMLCanvasElement, width: number, height: num
     canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
     canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
     paint(performance.now());
+    // A paused scene draws again when the art it asked for has arrived.
+    window.Demo?.art.settled().then(() => !stopped && paint(performance.now()));
   });
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

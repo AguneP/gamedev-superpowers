@@ -91,6 +91,7 @@ body.noscroll {
 .sim-stage .demo-bar { flex-wrap: wrap; }
 .sim-stage .demo-bar .icon-button { border-color: var(--glass-edge); border-radius: var(--radius-full); }
 .demo[data-slug="shadow-maps"] canvas { touch-action: none; cursor: ns-resize; }
+.demo[data-slug="weather-effects"] canvas { touch-action: pan-y; cursor: ew-resize; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);

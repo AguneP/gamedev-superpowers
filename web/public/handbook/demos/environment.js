@@ -7,7 +7,7 @@
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const lin = (h) => hex(h).map((v) => v * v);
   const glsl = (h) => `vec3(${lin(h).map((v) => v.toFixed(4)).join(',')})`;
-  const DUSK = U.themes.dusk, DAWN = U.themes.dawn;
+  const DUSK = U.themes.dusk;
 
   // ---------------------------------------------------------------- volumetric clouds
   // A real raymarch through a 1.5-4 km cloud slab: Beer-Lambert transmittance, a light march
@@ -81,8 +81,8 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
     for (let x = 0; x < w; x += 2) {
       const n = U.noise1(x / 70, seed) * 0.55 + U.noise1(x / 23, seed + 4) * 0.2;
       const top = Math.round((y - h * (0.35 + n * 0.5)) / 2) * 2;
-      ctx.fillStyle = DUSK.layers[2][2]; ctx.fillRect(x0 + x, top, 2, y - top + 40);
-      if (U.hash(x, 3, seed) < 0.16) { ctx.fillStyle = DUSK.layers[2][1]; ctx.fillRect(x0 + x, top - 6, 2, 6); ctx.fillRect(x0 + x - 2, top - 2, 6, 2); }
+      ctx.fillStyle = '#24545a'; ctx.fillRect(x0 + x, top, 2, y - top + 40);
+      if (U.hash(x, 3, seed) < 0.16) { ctx.fillStyle = '#2b5f62'; ctx.fillRect(x0 + x, top - 6, 2, 6); ctx.fillRect(x0 + x - 2, top - 2, 6, 2); }
     }
   }
 
@@ -209,7 +209,7 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
     return (F[a * N + c] * (1 - fx) + F[a * N + d] * fx) * (1 - fz) + (F[b * N + c] * (1 - fx) + F[b * N + d] * fx) * fz;
   }
 
-  const SEA_DEEP = lin('#0e2f3f'), SEA_MID = lin(DAWN.layers[1][1]), FOAM = lin('#f3efe0'), SKY_HI = lin(DUSK.sky[1]), SKY_LO = lin(DUSK.sky[3]), SUNC = lin('#fff3cf');
+  const SEA_DEEP = lin('#0e2f3f'), SEA_MID = lin('#2b4d5d'), FOAM = lin('#f3efe0'), SKY_HI = lin(DUSK.sky[1]), SKY_LO = lin(DUSK.sky[3]), SUNC = lin('#fff3cf');
   function shadeSea(img, ox, w, h, casc, t, grid) {
     const camH = 14, pitch = 0.24, f = 1.0, px = img.data, sun = [0.35, 0.22, 0.91];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -304,7 +304,7 @@ void main(){ vec3 c=texelFetch(img,ivec2(gl_FragCoord.xy),0).rgb; c=srgb(aces(c*
             if (col >= 0 && col < tops.length) { if (y < tops[col]) tops[col] = y; if (g.J < 0.5 && g.Y > 0) foam[col] = true; }
             if (g.J < 0) loops.push([g.X, y]);
           }
-          const bands = [DAWN.layers[0][1], DAWN.layers[1][1], '#173743', '#112b36'];
+          const bands = ['#46697a', '#2b4d5d', '#173743', '#112b36'];
           for (let k = 0; k < tops.length; k++) {
             const y0 = Math.round(tops[k] / 2) * 2;
             for (let y = y0; y < h; y += 2) { const d = (y - y0) / 26; c.fillStyle = bands[Math.min(3, Math.floor(d))]; c.fillRect(k * 2, y, 2, 2); }

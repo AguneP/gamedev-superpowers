@@ -36,8 +36,8 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.goto(f"{PAGE}#{options.slugs}@{options.at}")
+        page.wait_for_function("window.DONE", timeout=120000)
         page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(500)
         log = page.inner_text("#log")
         print(log)
         missing = [s for s in options.slugs.split(",") if s not in log]

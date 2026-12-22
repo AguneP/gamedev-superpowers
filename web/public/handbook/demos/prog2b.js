@@ -1251,7 +1251,7 @@
         caption: i ? 'push opens a screen, pop returns to exactly the one below; only the top screen runs and takes input' : 'unpausing sets “running” back to true even though the inventory is still open, so enemies move behind it',
       })), (c, w, y0, y1, i) => {
         const m = S.M[i], sx = 14, sw = w - 28, sh = 92, sy = y0 + 10;
-        U.world(c, sx, sy, sw, sh, { theme: 'day', line: sh - 16, camera: m.x, ground: false });
+        U.world(c, sx, sy, sw, sh, { theme: 'dusk', line: sh - 16, camera: m.x, ground: false });
         c.fillStyle = '#5b4238'; c.fillRect(sx, sy + sh - 16, sw, 16); c.fillStyle = '#8fae5a'; c.fillRect(sx, sy + sh - 16, sw, 3);
         U.hero(c, sx + 60, sy + sh - 16, { h: 26, color: C.info, run: m.running ? m.x / 5 : null });
         const ex = sx + sw - ((m.x * 0.8) % (sw - 80)) - 10;
@@ -1262,7 +1262,7 @@
         U.text(c, `event: ${S.last || '…'}`, sx, sy + sh + 18, C.mute, 10);
         const by = sy + sh + 30;
         if (m.kind === 'flags') {
-          Object.entries(m.f).forEach(([k, v], j) => { const x = sx + j * 98; U.shape(c, x, by, 90, 26, v ? U.mix(C.bg2, C.accent, 0.4) : C.bg2, C.line); U.text(c, `${k} = ${v}`, x + 8, by + 17, v ? C.ink : C.mute, 10, 'left', U.MONO); });
+          Object.entries(m.f).forEach(([k, v], j) => { const x = sx + j * 99; U.shape(c, x, by, 95, 26, v ? U.mix(C.bg2, C.accent, 0.4) : C.bg2, C.line); U.text(c, `${k} = ${v}`, x + 6, by + 17, v ? C.ink : C.mute, 10, 'left', U.MONO); });
           U.shape(c, sx, by + 36, 186, 26, m.running ? U.mix(C.bg2, C.good, 0.35) : C.bg2, C.line); U.text(c, `running = ${m.running}`, sx + 8, by + 53, C.ink, 10, 'left', U.MONO);
         } else {
           m.stack.forEach((s, j) => { const y = by + 66 - j * 22, top = j === m.stack.length - 1; U.shape(c, sx + j * 6, y - 4, 180, 20, top ? U.mix(C.bg2, C.good, 0.35) : C.bg2, top ? C.good : C.line); U.text(c, GS_NAMES[s], sx + j * 6 + 8, y + 10, top ? C.ink : C.mute, 10); });

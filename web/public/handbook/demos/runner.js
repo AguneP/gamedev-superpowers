@@ -232,7 +232,7 @@
       if (!host.isConnected) { resize.disconnect(); def.dispose?.(st.S); io.unobserve(canvas); return; }
       requestAnimationFrame(frame);
       const dt = Math.min(0.05, (t - (st.last || t)) / 1000); st.last = t;
-      if (!demo.visible) return;
+      if (!demo.visible || !ready) return;
       if (!I.auto && !I.pinned && !I.keys.size && !I.mouse.down && performance.now() - (I.lastInput || 0) > 3000) I.auto = true; // back to the self-playing demo after 3 s idle
       if (modeBtn) {
         const label = I.auto ? 'Play it yourself' : 'Playing: back to auto';
@@ -252,10 +252,16 @@
       syncCaptions();
       I.pressed.clear(); I.mouse.clicked = false;
     }
-    // poster frame: draw once right away, so the canvas is never blank while waiting for the first visible tick
-    U.captions = [];
-    try { ctx.setTransform(sc, 0, 0, sc, 0, 0); window.Demo._mouse = I.mouse; def.update(st.S, 1 / 60, P, I); def.draw(ctx, st.S, P, U.W, H, I); } catch (err) { console.error(slug, err); }
+    // First frame: drawing it asks for the art of this demo. The demo starts when that art is there.
+    let ready = false;
+    const first = () => {
+      U.captions = [];
+      try { ctx.setTransform(sc, 0, 0, sc, 0, 0); window.Demo._mouse = I.mouse; def.draw(ctx, st.S, P, U.W, H, I); } catch (err) { console.error(slug, err); }
+    };
+    try { def.update(st.S, 1 / 60, P, I); } catch (err) { console.error(slug, err); }
+    first();
     syncCaptions();
+    window.Demo.art.settled().then(() => { ready = true; first(); });
     host.querySelector('.demo-help').open = !captionItems.length;
     requestAnimationFrame(frame);
     return demo;

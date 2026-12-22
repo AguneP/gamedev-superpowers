@@ -7,7 +7,7 @@ interface WorldOptions {
   line: number;
   camera?: number;
   seed?: number;
-  tile?: number; sun?: boolean;
+  sun?: boolean;
   ground?: boolean;
 }
 
@@ -28,7 +28,7 @@ interface HeroOptions {
 
 export interface PixelKit {
   W: number;
-  themes: Record<string, { sky: string[]; ground: string[]; cloud?: string }>;
+  themes: Record<string, { sky: string[]; ground: string[] }>;
   C: Record<'ink' | 'accent' | 'bg', string> & Record<string, string>;
   hash(...values: number[]): number;
   lerp(a: number, b: number, t: number): number;
@@ -59,6 +59,7 @@ declare global {
     Demo?: {
       U: PixelKit;
       defs: Record<string, DemoDefinition>;
+      art: { settled(): Promise<void> };
       _mouse?: object;
       mount?(host: HTMLElement, slug: string): unknown;
       tunedText?(slug: string): string;

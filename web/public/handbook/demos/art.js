@@ -175,22 +175,14 @@
   // ---------- Parallax ----------
   const TILE = 640, CUT = 520;
   const wrap = (x, n) => ((x % n) + n) % n;
-  const wave = (x, parts) => parts.reduce((sum, [n, amp, phase]) => sum + amp * Math.sin((x / TILE) * Math.PI * 2 * n + phase), 0);
-  // Each strip is drawn to repeat after TILE px. Repeating it after CUT px leaves edges that do not meet.
-  function strip(c, shift, period, y, h, color, parts) {
-    for (let x = 0; x < TILE; x += 2) { const top = Math.round((y - wave(wrap(x + shift, period), parts)) / 2) * 2; box(c, x, top, 2, h - top, color); }
-  }
+  // Each picture repeats after TILE px. Repeating it after CUT px leaves edges that do not meet.
   function valley(c, cam, ground, f, period) {
-    const { layers } = U.themes.dusk;
-    strip(c, cam * f.far, period, ground - 58, ground, layers[0][1], [[2, 14, 0], [5, 6, 1]]);
-    strip(c, cam * f.mid, period, ground - 28, ground, layers[1][1], [[1, 8, 2], [4, 6, 0]]);
-    const shift = wrap(cam * f.near, period);
-    for (let copy = 0; copy < 3; copy++) for (let k = 0; k < 11; k++) {
-      const local = k * (TILE / 11) + U.hash(k, 4) * 26; if (local > period) continue;
-      const x = Math.round((local + copy * period - shift) / 2) * 2, tall = 30 + Math.round(U.hash(k, 8) * 12) * 2; if (x < -30 || x > 670) continue;
-      for (let row = 0; row < tall; row += 2) { const half = Math.round(((row / tall) * tall * 0.24) / 2) * 2; box(c, x - half, ground - tall + row, half * 2 + 2, 2, layers[2][1]); }
-    }
+    ['far', 'mid', 'near'].forEach((key, k) => {
+      const picture = U.scenery('dusk', k, TILE), tall = TILE * 420 / 1280;
+      for (let left = -Math.round(wrap(cam * f[key], period)); left < TILE; left += period) c.drawImage(picture, 0, 0, picture.width * period / TILE, picture.height, left, ground - tall, period, tall);
+    });
   }
+
   define('parallax-layers', {
     h: 340, fidelity: 'live-sim', params: [range('far', 'Mountains', 0, 1, 0.15, 0.05, '×'), range('mid', 'Hills', 0, 1, 0.4, 0.05, '×'), range('near', 'Trees', 0, 1.2, 0.8, 0.05, '×'), toggle('seam', 'Edges match', true)],
     tip: 'Move the pointer left or right to steer', hint: 'Move the pointer left or right to steer. Turn off Edges match to see the hills jump where the picture repeats.',
