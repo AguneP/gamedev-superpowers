@@ -10,6 +10,12 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - A rotated track still looks like a flat map: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
 
+## Story & dialogue
+
+- interface feels pasted on top of the world: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)
+- moral choices feel fake: [Ludonarrative alignment](../lessons/ludonarrative-alignment.md)
+- ending feels flat: [Narrative pacing and framing](../lessons/narrative-pacing-and-framing.md)
+
 ## Visual foundations
 
 - Character pose is hard to read: [Silhouette readability](../lessons/silhouette-readability.md)
@@ -112,3 +118,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - VR text is blurry or hard to read: [UI in VR](../lessons/vr-ui.md)
+
+## Accessibility & localization
+
+- players say the font is hard to read: [Text people can read](../lessons/readable-text.md)
+- subtitles are hard to read: [Subtitles and captions](../lessons/subtitles-and-captions.md)

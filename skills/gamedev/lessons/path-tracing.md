@@ -53,3 +53,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Optimally combining sampling techniques for Monte Carlo rendering](https://doi.org/10.1145/218380.218498) (Eric Veach, Leonidas J. Guibas, 1995). Multiple importance sampling: the balance and power heuristics used in nearly every path tracer.
 - [Ray Tracing: The Rest of Your Life](https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html) (Peter Shirley, Trevor David Black, Steve Hollasch, 2025). Short, hands-on introduction to Monte Carlo, PDFs and importance sampling in a toy path tracer.
 - [RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further](https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/) (NVIDIA, CD PROJEKT RED, 2024). A shipped real-time path tracer: ReSTIR GI, radiance caching and DLSS Ray Reconstruction in an open-world game.
+
+Shipped games:
+
+- **Cyberpunk 2077**: Path tracing lets every light, sometimes hundreds, cast shadows with NVIDIA's RTXDI, and adds indirect diffuse and specular light without a probe grid. Two bounces were chosen as the balance between quality and performance. [Cyberpunk 2077 Ray Tracing: Overdrive Mode - CD PROJEKT RED, RTX Inside The Game Interview](https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-mode-interview/)

@@ -14,6 +14,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Every interaction requires bespoke level scripting: [Systemic toys & emergence](../lessons/emergent-play-systems.md)
 
+## Story & dialogue
+
+- writers need a programmer to add a line: [Dialogue scripting](../lessons/dialogue-scripting.md)
+
 ## Gameplay systems
 
 - boolean flags like isJumping && !isAttacking everywhere: [Finite state machine](../lessons/state-machine.md)

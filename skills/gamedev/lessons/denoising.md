@@ -62,3 +62,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [NVIDIA Real-time Denoising (NRD) library](https://github.com/NVIDIA-RTX/NRD) (NVIDIA, 2024). Production denoisers: REBLUR (recurrent blur), RELAX (à-trous, designed for RTXDI) and SIGMA (shadows), with integration notes on inputs and motion vectors.
 - [Generate Groundbreaking Ray-Traced Images with Next-Generation NVIDIA DLSS](https://developer.nvidia.com/blog/?p=69920) (NVIDIA, 2023). DLSS 3.5 Ray Reconstruction: a single network replacing hand-tuned denoisers, and what inputs it needs.
 - [Q2RTX](https://github.com/NVIDIA/Q2RTX) (NVIDIA, 2019). NVIDIA's Quake II RTX source: path tracing plus denoising in a complete, playable game.
+
+Shipped games:
+
+- **Metro Exodus**: Accumulate over time before filtering, then run two spatial passes whose radius shrinks with distance, low variance and dark corners. The wider first pass ignores normals and the second uses them, and each output is mixed with its noisy input to keep small details. [Exploring Raytraced Future in Metro Exodus](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf)

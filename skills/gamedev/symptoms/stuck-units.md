@@ -14,6 +14,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - one build or unit is used in every match: [Players optimize the fun out](../lessons/optimizing-the-fun-out.md)
 
+## Story & dialogue
+
+- NPC lines ignore what is happening: [Dynamic dialogue rules](../lessons/dynamic-dialogue-rules.md)
+
 ## Visual foundations
 
 - players attack the friendly NPC: [Shape language](../lessons/shape-language.md)

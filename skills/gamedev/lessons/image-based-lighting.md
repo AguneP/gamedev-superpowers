@@ -71,3 +71,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Stupid Spherical Harmonics (SH) Tricks](https://www.ppsloan.org/publications/StupidSH36.pdf) (Peter-Pike Sloan, 2008). What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur.
 - [Sky Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-lights-in-unreal-engine) (Epic Games, 2026). Source Type, Real Time Capture, Cubemap Resolution, lower-hemisphere handling and the occlusion settings, including the note that Lumen computes sky occlusion itself.
 - [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window) (Unity Technologies, 2025). The Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient, Color), Environment Reflections Source and their intensity multipliers.
+
+Shipped games:
+
+- **Ghost of Tsushima**: Capture albedo, normals and depth cubes offline, then relight one probe a frame in async compute. Far shadow maps could not shadow interiors, so the depth cube is traced for occlusion with 4×4 filtering, which the talk calls crude but cheap. [Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima](https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf)

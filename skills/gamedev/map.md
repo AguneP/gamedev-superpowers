@@ -13,6 +13,7 @@ Every lesson by area. A slug is the file `lessons/<slug>.md`.
 - **Level design:** `level-blockout`, `level-design-principles`, `guiding-with-shape-and-light`, `level-flow`, `encounter-design`, `multiplayer-maps`
 - **Design problems:** `loops-and-arcs`, `optimizing-the-fun-out`, `metrics-driven-balance`, `showing-enemy-intent`, `puzzle-design`, `dark-patterns`, `cursed-design-problems`, `skill-based-matchmaking`
 - **What a game is made of:** `rules-state-and-formal-systems`, `agency-and-meaningful-choices`, `affordances-signifiers-and-mental-models`, `information-uncertainty-and-randomness`, `time-space-and-game-logic`
+- **Story & dialogue:** `diegetic-and-non-diegetic`, `environmental-storytelling`, `branching-structures`, `storylets`, `dialogue-scripting`, `ludonarrative-alignment`, `narrative-pacing-and-framing`, `dynamic-dialogue-rules`
 - **Visual foundations:** `shape-language`, `silhouette-readability`, `squash-and-stretch`, `color-harmony-and-saturation-budgets`, `composition-and-focal-point`, `areas-of-rest-and-detail-density`, `value-grouping`, `timing-and-spacing`, `tangents-and-depth-clarity`, `scale-proportion-and-consistency`, `lighting-for-readability-and-mood`, `color-value-hierarchy`
 - **2D game art:** `sprite-sheet-animation`, `parallax-layers`, `pixel-scaling`, `palette-ramps`, `subpixel-animation`
 - **Retro hardware tricks:** `pixel-aspect-ratio`, `crt-blending`, `palette-tricks`, `ordered-dithering`, `tile-reuse`, `prerendered-views`
@@ -40,3 +41,4 @@ Every lesson by area. A slug is the file `lessons/<slug>.md`.
 - **VR:** `motion-to-photon`, `vr-comfort`, `world-scale-ipd`, `haptics`, `physics-hands`, `vr-ui`, `single-pass-stereo`, `foveated-rendering`, `reprojection`, `vr-frame-budget`
 - **Making the game:** `roles-on-a-game-team`, `scope-and-cutting`, `one-page-design-docs`, `preproduction-first-playable`, `vertical-slice`, `small-mixed-teams`, `fixed-time-variable-scope`, `finishing-a-game`, `learning-from-postmortems`, `version-control-for-games`, `build-automation`, `store-page-and-wishlists`, `early-access`, `age-ratings`
 - **Playtests & QA:** `running-a-playtest`, `bug-reports-and-triage`, `embedded-qa`, `automated-gameplay-tests`, `store-review-and-compatibility`
+- **Accessibility & localization:** `planning-accessibility`, `readable-text`, `subtitles-and-captions`, `more-than-one-cue`, `remappable-controls`, `photosensitivity`, `localization-ready-text`, `pseudolocalization`

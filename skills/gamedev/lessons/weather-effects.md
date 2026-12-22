@@ -64,3 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [GPUParticlesCollisionHeightField3D](https://docs.godotengine.org/en/stable/classes/class_gpuparticlescollisionheightfield3d.html) (Godot Engine contributors, 2026). A real-time heightmap collider that follows the camera, designed for rain and snow, with its limit stated: it cannot represent overhangs such as interiors.
 - [Collide with Depth Buffer Block (VFX Graph)](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/Block-CollideWithDepthBuffer.html) (Unity Technologies, 2026). Particles collide with a camera's depth buffer, which Unity recommends for fast particles such as sparks or rain drops where precision matters less.
 - [GPU Raytracing Collisions in Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-raytracing-collisions-in-niagara-for-unreal-engine) (Epic Games, 2026). Explains why the older depth-buffer collision is cheap but inaccurate (particles vanish when they leave the screen) and the experimental ray-traced option with a fallback to global distance fields.
+
+Shipped games:
+
+- **Far Cry 6**: A weather manager reads an hourly forecast of presets for each region. Static props get wet in the deferred lighting pass, masked by a wetness shadow map so covered surfaces stay dry. Characters, weapons and vehicles check their exposure to rain with ray casts. [Simulating Tropical Weather in 'Far Cry 6'](https://www.youtube.com/watch?v=mGHCOOnI5aE)

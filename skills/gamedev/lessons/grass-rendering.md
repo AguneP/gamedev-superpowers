@@ -66,3 +66,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Grass and other details (Terrain)](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html) (Unity Technologies, 2026). The built-in route: Instanced Mesh detail mode, Grass mesh and Grass Texture modes, noise seed and spread, and the density and distance settings.
 - [Grass Quick Start in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine) (Epic Games, 2026). Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers.
 - [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html) (Godot Engine contributors, 2026). The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format.
+
+Shipped games:
+
+- **Ghost of Tsushima**: A compute shader writes data for each blade, and each blade is a Bézier curve with 15 vertices near the camera and 7 farther away. A scene considers just over a million blades and draws about 83,000 in about 2.5 ms. Blades are grouped into Voronoi clumps, because random variation alone looked like a golf course. [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y)

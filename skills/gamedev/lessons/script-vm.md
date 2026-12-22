@@ -60,3 +60,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Bytecode](https://gameprogrammingpatterns.com/bytecode.html) (Robert Nystrom). Build a compact instruction set for game behavior.
 - [Lua 5.4 Reference Manual](https://www.lua.org/manual/5.4/manual.html) (Lua). Check coroutine yields and instruction-count hooks for host supervision.
 - [A Virtual Machine](https://craftinginterpreters.com/a-virtual-machine.html) (Robert Nystrom). Step through a dispatch loop and watch how the instruction pointer changes at each fetch.
+- [The Implementation of Lua 5.0](https://www.lua.org/doc/jucs05.pdf) (Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes, 2005). The authors of a scripting language widely used in games explain its insides: a register-based virtual machine, tables used as arrays, closures and coroutines.

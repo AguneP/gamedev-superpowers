@@ -48,6 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Animation Compression: Table of Contents](https://nfrechette.github.io/2016/10/21/anim_compression_toc) (Nicholas Frechette, 2016). A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone.
 - [Animation Compression Library (ACL)](https://github.com/nfrechette/acl) (Nicholas Frechette, 2017). Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size.
 - [Error metrics](https://nfrechette.github.io/acl/develop/error_metrics/) (Animation Compression Library). See how object-space error accounts for the lever arm of a rotating joint.
+- [Simple and Powerful Animation Compression](https://www.youtube.com/watch?v=85uOa2m_kBc) (Nicholas Frechette (Eidos-Montreal), 2017, Bit rates from minute 21, the error metric from minute 28). A compression scheme explained end to end: a bit rate picked for each track, and error measured in object space on virtual vertices around each bone, so that it matches what a skinned mesh would show.
 
 Shipped games:
 

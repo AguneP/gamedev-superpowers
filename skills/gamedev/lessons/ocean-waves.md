@@ -76,3 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [GodotOceanWaves](https://github.com/2Retr0/GodotOceanWaves) (2Retr0, 2024). A complete Godot 4 FFT ocean in compute shaders: JONSWAP and TMA spectra, directional spread and swell, Stockham FFT, cascades with an update-rate control, Jacobian foam and spray particles. The README explains each choice.
 - [Water system simulation (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-water-system-simulation.html) (Unity Technologies, 2025). Swell and ripple bands, distant and local wind, Chaos as the inverse of directionality, Patch versus Grid, and scripting queries for buoyancy.
 - [Simulating Waves Using the Water Waves Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine) (Epic Games, 2025). The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model.
+
+Shipped games:
+
+- **Atlas**: An FFT ocean that depends only on time and the wave spectrum gives every machine the same surface. Four frequency bands use small FFTs, and the large waves distort the small tiles enough to hide their repeats. [Wakes, Explosions and Lighting: Interactive Water Simulation in 'Atlas'](https://www.youtube.com/watch?v=Dqld965-Vv0)

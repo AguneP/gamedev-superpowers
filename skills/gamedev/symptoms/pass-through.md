@@ -56,3 +56,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - hands go through walls and tables; held weapons pass through shields and enemies: [Physics hands](../lessons/physics-hands.md)
+
+## Accessibility & localization
+
+- deaf players can't hear enemies coming: [Subtitles and captions](../lessons/subtitles-and-captions.md)

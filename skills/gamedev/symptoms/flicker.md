@@ -93,3 +93,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../lessons/foveated-rendering.md)
+
+## Accessibility & localization
+
+- subtitles flash by too fast: [Subtitles and captions](../lessons/subtitles-and-captions.md)
+- the screen flashes a lot; add a reduce flashing option: [Flashing and photosensitivity](../lessons/photosensitivity.md)

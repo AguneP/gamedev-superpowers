@@ -42,6 +42,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - players say the game is unfair or random; players cannot tell why they took damage; players stop planning and attack whatever is nearest: [Showing what will happen next](../lessons/showing-enemy-intent.md)
 
+## Story & dialogue
+
+- damage effect hides the enemies: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)
+
 ## Visual foundations
 
 - players attack the friendly NPC: [Shape language](../lessons/shape-language.md)

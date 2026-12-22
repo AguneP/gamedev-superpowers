@@ -102,3 +102,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Making the game
 
 - someone's scene changes disappeared after a merge: [Version control for games](../lessons/version-control-for-games.md)
+
+## Accessibility & localization
+
+- HUD text disappears against the sky: [Text people can read](../lessons/readable-text.md)
+- text is cut off in other languages: [Pseudolocalization](../lessons/pseudolocalization.md)

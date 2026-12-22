@@ -59,6 +59,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - playtesters ask which doors open; players never discover that a move works on an object: [Affordances and signifiers](../lessons/affordances-signifiers-and-mental-models.md)
 - a 90% shot misses and the player quits: [Information and randomness](../lessons/information-uncertainty-and-randomness.md)
 
+## Story & dialogue
+
+- players miss the in-world indicator: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)
+- players skip all the dialogue: [Narrative pacing and framing](../lessons/narrative-pacing-and-framing.md)
+
 ## Visual foundations
 
 - Players miss the objective: [Value grouping](../lessons/value-grouping.md)

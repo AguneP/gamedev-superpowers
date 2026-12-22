@@ -61,6 +61,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Using Area2D](https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html) (Godot Engine). Implement damage zones with overlap events.
 - [Area2D](https://docs.godotengine.org/en/stable/classes/class_area2d.html) (Godot Engine). Distinguish shape-level notifications from body-level contact.
 - [Physics introduction](https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html) (Godot Engine). Compare layers, masks and query types before wiring combat triggers.
+- [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4) (Ian Cofino (Afterburner Studios), 2022, Minutes 34 to 36). Boxes bent for feel in an action game: generous for the player's attacks, precise for the enemies', and a separate one per target type, so a projectile lands easily without catching on scenery.
+- [Forgiveness Mechanics: Reading Minds for Responsive Gameplay](https://www.youtube.com/watch?v=HCnZhs-92j0) (Seth Coster (Butterscotch Shenanigans), 2020, Minutes 16 to 26). Shaping boxes in the player's favour: hazards smaller than their art, the area that counts for a stomp larger than the enemy, and a pinched movement box that does not snag on ledges.
 
 Shipped games:
 

@@ -73,6 +73,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Character Controllers](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/CharacterControllers.html) (NVIDIA PhysX). Check sliding, contact offset, slopes and step handling.
 - [CharacterBody2D](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html) (Godot Engine). What Godot's controller already does about moving platforms, before you write your own.
   - Verified fact: platform_floor_layers selects the floor bodies that act as moving platforms and propagate their velocity (all by default); platform_on_leave chooses between adding the platform's velocity on leaving, adding it without downward motion, or doing nothing.
+- [Understanding Constraints](https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf) (Erin Catto (Blizzard), 2014, Slides 57 to 62). Two ways to move a character against several surfaces: clipping velocity, which suffers from precision error, and solving for position against planes collected with shape casts, with the sharp corner where that converges slowly.
 
 Shipped games:
 

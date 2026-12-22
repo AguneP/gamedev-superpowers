@@ -38,3 +38,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [An Efficient Representation for Irradiance Environment Maps](https://graphics.stanford.edu/papers/envmap/) (Ravi Ramamoorthi, Pat Hanrahan, 2001). Why nine SH coefficients are enough for diffuse light (about 1 percent average error, 9 percent worst case) and the closed form with the constants c1 to c5 that fits in a few lines of shader code.
 - [Precomputed Radiance Transfer for Real-Time Rendering in Dynamic, Low-Frequency Lighting Environments](https://www.microsoft.com/en-us/research/publication/precomputed-radiance-transfer-real-time-rendering-dynamic-low-frequency-lighting-environments/) (Sloan, Kautz and Snyder, 2002). See what remains fixed when incident lighting changes.
 - [Stupid Spherical Harmonics (SH) Tricks](https://www.ppsloan.org/publications/StupidSH36.pdf) (Peter-Pike Sloan, 2008). What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur.
+
+Shipped games:
+
+- **Tom Clancy's The Division**: Probes store precomputed radiance transfer: which surfaces each one sees and how much sky. The GPU relights them from the current sun, sky and local lights, in about 1 ms on Xbox One, so lights change with no rebake. [Global Illumination in Tom Clancy's The Division](https://www.youtube.com/watch?v=04YUZ3bWAyg)

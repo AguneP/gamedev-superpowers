@@ -64,3 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Simulating the Colors of the Sky](https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/simulating-sky/simulating-colors-of-the-sky.html) (Scratchapixel, 2022). A step-by-step tutorial with C++ code for Nishita-style single scattering: Rayleigh, Mie, optical depth, aerial perspective and light shafts. Note that its constants differ slightly from Hillaire's.
 - [Why Is the Sky Blue?](https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue) (NOAA NESDIS, 2025). A short, reliable explanation of why blue scatters more and why long paths at sunset leave red. Use it to check your own explanation of what the shader should do.
 - [Sky Atmosphere component](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine) (Epic Games, 2025). Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds.
+
+Shipped games:
+
+- **Red Dead Redemption 2**: Sky scattering uses precomputed lookup tables with support for the earth's shadow, updated over several frames. Along each ray it is applied once, at a depth weighted by transmittance, and a separate visibility term keeps the light shafts. [Creating the Atmospheric World of Red Dead Redemption 2](https://advances.realtimerendering.com/s2019/slides_public_release.pptx)

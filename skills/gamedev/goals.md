@@ -26,3 +26,4 @@ Where to start reading for a kind of game. These are starting points, not a chec
 | Third-person character action | `lessons/root-motion.md`, `lessons/motion-matching.md`, `lessons/procedural-animation.md`, `lessons/secondary-motion.md` |
 | Ocean, sailing or island game | `lessons/ocean-waves.md`, `lessons/water-shading.md`, `lessons/flow-maps.md`, `lessons/weather-effects.md` |
 | Racing or driving | `lessons/car-weight-transfer.md`, `lessons/tire-grip.md`, `lessons/car-suspension.md`, `lessons/car-drivetrain.md`, `lessons/engine-sound.md` |
+| Story-driven or narrative game | `lessons/environmental-storytelling.md`, `lessons/branching-structures.md`, `lessons/dialogue-scripting.md`, `lessons/narrative-pacing-and-framing.md` |
