@@ -510,5 +510,56 @@
    ],
    "source": "Overwatch Gameplay Architecture and Netcode"
   }
+ },
+ "who-shot-first": {
+  "prompt": "Before networking a mechanic, draw it as a two-column sequence diagram (client, host) with one-way latency on every arrow. Mark which steps are cosmetic and predicted and which change game state and are decided by the host. For each, name where the round trip is hidden: a wind-up, a camera move, an effect covering the delay, or a shortened timer on the host. If the diagram shows no place where it is paid, expect a warp or a disagreement and redesign. If nothing hides it, propose a change to the mechanic to the designer and state who benefits and who sees it. For replication, treat state as eventually delivered and events as droppable, and rank objects per client by relevance and gameplay rules, with a cap on how many stale low-priority objects may jump into one packet. Test with added latency, jitter and loss and record moments players mark as lag.",
+  "symptoms": [
+   "'I shot first and still died'",
+   "a shield or parry was pressed in time and did not count",
+   "the button feels dead until the server answers",
+   "players warp after a paired animation",
+   "a pile of props suddenly uses the whole packet",
+   "16 players work on the LAN and not over the internet"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects: decide in Rpc(SendTo.Server) methods, start the wind-up animation locally, and confirm with NetworkVariable state; measure round trip with NetworkManager.NetworkConfig.NetworkTransport.GetCurrentRtt. Netcode for Entities ranks ghosts by the Importance set on GhostAuthoringComponent.",
+   "unreal": "Start montages locally and confirm through server RPCs and replicated properties; use unreliable multicasts for droppable events. Per-actor NetPriority and GetNetPriority rank what fits a saturated connection; APlayerState::GetPingInMilliseconds gives the round trip estimate.",
+   "godot": "Use @rpc methods to the server for requests, start the animation in the caller, and replicate state with MultiplayerSynchronizer; unreliable RPCs suit droppable events. Godot has no per-object priority, so rank updates in your own code."
+  },
+  "vr": "A hand or head action must show at once on the person doing it. Hide the round trip in the effect on the target, never in the player's own arm.",
+  "avoid": "Do not shorten defensive timers for latency without a cap and the designer's agreement: the other players lose reaction time. Do not use host-decided confirmation in a rollback fighting game, where the frame itself is replayed.",
+  "verify": "For each timed mechanic, script the press on the last frame it should work and run it at 0, 100 and 200 ms round trip: the result must match the client's screen or the design note must say why not. Log bytes per object type per client and check no idle class is in the top five. Confirm an object left alone eventually reaches every client at its final state.",
+  "terms": [
+   "host authority",
+   "prediction",
+   "shot first",
+   "hiding latency",
+   "sequence diagram",
+   "state replication",
+   "unreliable events",
+   "network priority",
+   "relevance",
+   "favor the shooter"
+  ],
+  "levers": [
+   "Who decides each result: fairness against responsiveness",
+   "Where the round trip is hidden in the animation",
+   "Changing timers or rules so latency costs the player who cares less",
+   "Delivery guarantee per message: eventual, none or reliable",
+   "Priority and relevance rules per object",
+   "Which machine hosts: a better host can matter as much as less bandwidth",
+   "Cosmetic smoothing of corrections, kept apart from the simulated position"
+  ],
+  "bar": {
+   "shipped": "Each mechanic is split: the animation starts at once, the result waits for the host, and the delay has a named hiding place or a changed timer. The bandwidth target is met in a full match with no lag marks from testers, using a per-object profiler that replays with the recording.",
+   "tells": [
+    "Every mechanic is networked the same way",
+    "The wind-up only starts when the server replies",
+    "Invulnerability starts later than the player saw it",
+    "Nobody can say why one object was updated late"
+   ],
+   "cost": "Halo: Reach reported a 16-player game without perceived lag at 250 kbit/s total, and about 1.8 ms of one Xbox 360 hardware thread for prioritization on the host at maximum bandwidth.",
+   "source": "I Shot You First: Networking the Gameplay of Halo: Reach"
+  }
  }
 }

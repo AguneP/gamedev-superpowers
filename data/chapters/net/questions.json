@@ -270,5 +270,34 @@
     "why": "The server repeats the last input for that frame and asks the client to run slightly ahead, then slow down again when the line is healthy. Every packet also carries the inputs not yet acknowledged."
    }
   ]
+ },
+ "who-shot-first": {
+  "question": "A parry must feel exact to the player who presses it, on a host-authoritative game with 150 ms round trips. Which design hides the delay best?",
+  "answers": [
+   "Start the swing at once, and have the host open the parry window earlier by that player's round trip",
+   "Start the swing when the host confirms it, so the animation and the window always agree",
+   "Let the parrying client decide whether the parry worked, and have the host accept the result"
+  ],
+  "why": "The player sees the window where they expect it and the host still decides. Waiting makes the button feel dead, and trusting the client hands a cheater the result.",
+  "practice": [
+   {
+    "question": "A grenade throw starts instantly on the client and no step ever waits for the host. What should you expect?",
+    "answers": [
+     "The delay was not removed, so the two machines will disagree and something will warp",
+     "The throw is now free of latency, so only the bandwidth of the grenade is left",
+     "The host will run behind by one frame, which interpolation covers for everyone"
+    ],
+    "why": "If nothing paid the round trip, the client's grenade left before the host's did. That gap has to be reconciled later."
+   },
+   {
+    "question": "Testers say a match felt laggy, but the logs show free bandwidth. What did Bungie find behind some of these reports?",
+    "answers": [
+     "Rules that confused players, such as dying to one grenade from full health",
+     "A host whose frame rate fell, which no network tool can show on a graph",
+     "Reliable messages that filled the queue without appearing in the byte counts"
+    ],
+    "why": "Players pressed the lag button at moments with no network fault. The recordings showed it, and the fix was for designers, not for the network code."
+   }
+  ]
  }
 }

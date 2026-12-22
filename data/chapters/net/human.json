@@ -493,6 +493,50 @@
   ]
  },
  {
+  "slug": "who-shot-first",
+  "num": "507",
+  "name": "Who shot first: Halo: Reach networking",
+  "level": "deep",
+  "tagline": "Decide who is right, then decide where the delay hides",
+  "text": "You press the trigger to raise your shield, you see the grenade coming, you are sure you made it, and you die. Your screen and the host's screen disagree, and only one of them can count. Halo: Reach had one of the players' consoles as the host, 16 players, consumer connections and hundreds of objects that can stop a bullet.\n\nDavid Aldridge's GDC 2011 talk starts from a split that many games copy. The ==host decides== anything a cheater would want: health, damage, projectiles. Clients ==predict== what has to feel immediate. Then, for each mechanic, you ask ==where the lag is hiding==. A round trip has to go somewhere. Throwing a grenade starts the arm moving at once, but the grenade leaves the hand only when the host says so, and players did not notice because the arm fills the screen meanwhile. If you find no place where the lag went, you have not removed it: you owe it, and it comes back as a warp or two screens that disagree.\n\nArmor lock shows how hard that can be. Predicting the whole shield on the client failed, and so did waiting for the host, which was in the public beta: players saw their button press and still took the grenade. The shipped fix changed the game. The host ==shortens the wind-up== by the measured round trip, so the shield appears when its owner expects it. Everyone else sees it a few frames early and hardly cares.\n\nThe other half is bandwidth. State updates are only guaranteed to arrive eventually and events may be dropped, so the host can rank every object for every client and fill each packet from the top. That buys a 16-player game in about 250 kbit/s, at the price of real work: special cases built up from player complaints, priority calculations that cost CPU, and tools to find out why something looked laggy.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this way of deciding for any server or host authoritative action game, feature by feature, before writing its netcode. It matters most for timed defensive moves, throws, melee trades and paired animations. It matters less in co-op, where trusting the client costs little, and it does not apply to lockstep or rollback games, where every machine runs the same simulation."
+   ],
+   [
+    "Implementation example",
+    "```\n// a shield with a 3-frame wind-up, host authoritative\n// client\non button:  play windup_anim            // at once: cosmetic\n            send RequestShield\non ShieldOn from host: show shield, become solid\n\n// host\non RequestShield from p:\n    delay = max(0, WINDUP - rtt_frames(p))   // pay the round trip here\n    after delay: p.invulnerable = true\n                 broadcast ShieldOn(p)\n```\nThe cost is explicit: everyone but p sees a shorter wind-up, and a very high ping removes it. Cap how much you give away."
+   ],
+   [
+    "Common mistakes",
+    "Predicting a result on the client with no plan for the answer being no. Waiting for the host before showing anything at all, so the button feels broken. Hiding the lag from the wrong player: the one who pressed the button cares about the exact frame, the others rarely do. Sending everything reliably, which builds a queue on a bad line. One priority for a whole class of objects, which once let idle grenades on the ground eat about a fifth of Reach's bandwidth. Judging lag by whether the testers won."
+   ]
+  ],
+  "related": [
+   [
+    "ecs-netcode",
+    "Netcode in an ECS: Overwatch"
+   ],
+   [
+    "state-sync-priority",
+    "State sync with a priority accumulator"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "authority-models",
+    "Who decides what is true"
+   ]
+  ]
+ },
+ {
   "slug": "server-transfer",
   "num": "109",
   "name": "Server transfer",

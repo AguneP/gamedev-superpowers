@@ -633,6 +633,7 @@
      "deterministic-lockstep",
      "rollback-netcode",
      "ecs-netcode",
+     "who-shot-first",
      "server-transfer",
      "host-migration"
     ]

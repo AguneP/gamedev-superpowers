@@ -778,5 +778,53 @@
    "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
    "why": "A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature."
   }
+ ],
+ "who-shot-first": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "The source of this lesson. Protocols from minute 15, priority from 21, grenade, armor lock and assassinations from 26, the four design rules from 52, tools and savings from 57."
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First (GDC Vault page)",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+   "why": "The session's own page, with the official summary."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "The dedicated-server contrast: it predicts abilities and hits and takes mispredictions back."
+  },
+  {
+   "kind": "article",
+   "title": "Source Multiplayer Networking",
+   "by": "Valve",
+   "year": 2024,
+   "venue": "Valve Developer Community",
+   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "why": "Prediction, interpolation and lag compensation in another shipped engine, and the oddities each one causes."
+  },
+  {
+   "kind": "article",
+   "title": "State Synchronization",
+   "by": "Glenn Fiedler",
+   "year": 2015,
+   "venue": "Gaffer On Games",
+   "url": "https://gafferongames.com/post/state_synchronization/",
+   "why": "A small, complete version of ranking state updates into a packet."
+  }
  ]
 }

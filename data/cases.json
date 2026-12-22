@@ -317,7 +317,8 @@
   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
   "concepts": [
    "client-prediction",
-   "network-interpolation"
+   "network-interpolation",
+   "who-shot-first"
   ],
   "takeaway": "Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair.",
   "problem": "In 16-player console matches over consumer connections, naive client authority invites cheating while pure server authority feels sluggish.",
