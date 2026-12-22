@@ -1,0 +1,178 @@
+{
+ "what-a-game-engine-does": {
+  "prompt": "Before building a feature, find out what the project's engine already provides. Read the engine name and version from the project files, then for each part the feature touches (frame loop, input, physics, collision, audio, scene objects, scripting, asset import, editor tooling) record who provides it: the engine, a third-party library, or the project's own code, with the file or setting that shows it. Use the engine's path for anything it provides. Put the game's rules in game code. Change engine or third-party package files only when no extension point can do the job, and record the change. If someone asks you to write or replace 'the engine', ask which they mean: one library, the runtime that owns the loop, or the editor.",
+  "symptoms": [
+   "i don't know what the engine does and what we have to write",
+   "the code reimplements things the engine already does",
+   "should we write our own physics or use the engine's",
+   "scripts update in the wrong order and something lags a frame behind"
+  ],
+  "engines": {
+   "unity": "PlayerLoop.GetCurrentPlayerLoop returns the systems that run each frame, in order. Order your own scripts with Script Execution Order instead of relying on the order Update happens to run in.",
+   "unreal": "Actors and components tick in tick groups around the physics step (TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics). Choose the group by whether the code needs this frame's physics result.",
+   "godot": "_process runs every drawn frame and _physics_process at a fixed rate, 60 per second by default. Most subsystems live in servers under the scene layer."
+  },
+  "vr": "Use the engine's XR support for head tracking and stereo rendering. Do not move or rotate the tracked camera from game code.",
+  "avoid": "Do not add a library for a job the engine already does without naming what the engine's version fails at. Do not edit engine source to hold a rule that belongs to one game.",
+  "verify": "List each part the feature touches with its provider and the file or setting that shows it. Run the scene and log one frame: the order in which input is read, game logic runs, physics steps and the frame is drawn. Count calls of the per-frame and fixed-step callbacks over one second and report both rates.",
+  "terms": [
+   "game engine",
+   "engine architecture",
+   "main loop",
+   "player loop",
+   "scene",
+   "gameplay code",
+   "subsystem",
+   "runtime",
+   "editor"
+  ],
+  "levers": [
+   "Which provider does the job: engine, library or project code",
+   "Update order: which system reads another's result this frame or the next",
+   "Fixed step rate and frame rate: what each callback can assume",
+   "Extension point or engine edit: what it costs to update the engine later",
+   "Data or code: whether a change needs a programmer"
+  ]
+ },
+ "first-game-engines": {
+  "prompt": "When asked to make code reusable for another level or game, or to let non-programmers add content, split content from the runtime. Define the small set of verbs and object types the runtime understands, put levels, dialogue and tuning in data files, and keep character, room and level names out of runtime code. Give long actions (walk, wait, play) a way to pause one script without blocking the others. Validate data when it loads and report the file and line of a mistake. Give the author a tool or a fast reload for the files. Extract from the game that exists; do not design a general engine for games nobody has started. Call it reusable only after a second, different content set runs on it.",
+  "symptoms": [
+   "every new level needs a code change",
+   "writers cannot add dialogue without a programmer",
+   "we want to reuse this game's code for the sequel",
+   "the code is full of checks for specific level names"
+  ],
+  "engines": {
+   "unity": "Put content in ScriptableObject assets or text files that the runtime loads, and keep names and values out of MonoBehaviour code.",
+   "unreal": "Put content in Data Assets derived from UDataAsset and let the runtime read them.",
+   "godot": "Put content in custom Resource classes saved as files, and keep the nodes that play them generic."
+  },
+  "vr": "Store sizes and distances in data in the engine's world units, and check each new content set in the headset, since wrong scale is obvious there.",
+  "avoid": "Do not invent a scripting language when a data table covers the cases. Do not build options for genres the project does not have.",
+  "verify": "Add a second content set that differs in rooms, characters and at least one rule, and run it: the diff must touch only data files. Search the runtime for the first game's content names and report zero hits. Break one data file on purpose and check the error names the file and line.",
+  "terms": [
+   "game engine origins",
+   "interpreter",
+   "data-driven",
+   "SCUMM",
+   "Z-machine",
+   "reuse code across games",
+   "content pipeline",
+   "level editor"
+  ],
+  "levers": [
+   "Where the split falls: which choices are data and which are code",
+   "Verb set: too small forces code back in, too large becomes a programming language",
+   "Author tool and reload time: how fast content can be tried",
+   "Validation: whether a bad file fails at load or in play",
+   "Data format version: whether old content still loads after the runtime changes",
+   "Number of games on the runtime: each one limits what can change"
+  ]
+ },
+ "engine-family-trees": {
+  "prompt": "When the project runs on a forked, vendored or inherited engine, establish its lineage before changing it: the upstream it came from, the version or commit it was copied at, and the license of each part, read from LICENSE files and file headers. Compare with upstream to list local changes. Prefer a change in game code or a plugin to an edit in engine files, and keep the edits that remain small, marked and listed. Before removing inherited behavior that looks pointless, search code and content for what depends on it. Take upstream updates on a branch and compare a recorded scene before and after. Never copy code into a shipped product on the strength of it being public: check that its license allows that use, and ask the user when it is unclear.",
+  "symptoms": [
+   "the engine does something odd and nobody on the team knows why",
+   "we are stuck on an old engine version",
+   "upgrading the engine breaks everything",
+   "can we use this source code in our game"
+  ],
+  "engines": {
+   "unity": "A package copied into the project's Packages folder is embedded: it can be edited and takes priority over the installed version. List every embedded package as a local fork.",
+   "unreal": "Put changes in plugins where possible. Keep a list of the engine source files you edited so that each engine update can be merged deliberately.",
+   "godot": "Add native features with GDExtension, which needs no engine rebuild. A custom module under modules/ means building and maintaining your own engine binary."
+  },
+  "vr": "After an engine update or merge, retest head tracking, stereo rendering and frame time on the headset.",
+  "avoid": "Do not delete inherited behavior before you know what content depends on it. Do not treat source you can read as source you may ship, or a released game SDK as the engine's source.",
+  "verify": "Produce the upstream and base version, the list of engine files that differ from it, and a table of license per third-party part with the file it was read from. After an update or merge, run the same scripted scene on both builds and compare screenshots, logs and frame times.",
+  "terms": [
+   "engine fork",
+   "upstream",
+   "lineage",
+   "GoldSrc",
+   "Source engine",
+   "source-available",
+   "open source license",
+   "GPL",
+   "vendored code",
+   "engine upgrade"
+  ],
+  "levers": [
+   "Where a change lives: game code, plugin or engine file",
+   "Distance from upstream: how old the base version is",
+   "How often upstream is merged: small conflicts often or one large one late",
+   "License of each part: what may be shipped, sold or published",
+   "Content that depends on old behavior",
+   "Repeatable test scene: whether a behavior change is noticed"
+  ]
+ },
+ "renderware-and-middleware": {
+  "prompt": "Before adding a third-party engine, SDK or plugin, write down what it does, what the project still has to build, the license terms (fee or royalty, platforms, source access, what happens if the supplier is sold or stops) and who maintains it. Test it on the case the game depends on most, at the game's scale, on target hardware. Put it behind an interface the project owns so its types stay out of game code, save files and level files, and keep authored data in a format you can export. When a dependency is already at risk, list every call site, asset and file format that touches it before proposing a replacement, and tell the user what behavior would have to be retuned.",
+  "symptoms": [
+   "the plugin we depend on is no longer maintained",
+   "the company that makes our middleware was bought",
+   "swapping the physics library means rewriting the game",
+   "should we buy this system or write it ourselves"
+  ],
+  "engines": {
+   "unity": "Call a third-party package from a few adapter scripts. A package can be embedded in the project's Packages folder when it must be patched, which makes its upkeep yours.",
+   "unreal": "Plugins can be enabled or disabled per project. Keep a vendor plugin's types behind your own component or interface so the plugin can be turned off.",
+   "godot": "Native libraries attach through GDExtension. PhysicsServer3DExtension lets another 3D physics engine replace the built-in one, and Jolt ships built in."
+  },
+  "vr": "Measure a bought part's frame cost on the headset at the headset's refresh rate before adopting it.",
+  "avoid": "Do not wrap a whole engine in your own layer to make it swappable; wrap the parts that are likely to change. Do not replace a working dependency only because it might be bought one day.",
+  "verify": "Search the code for the supplier's namespace or types and report that only adapter files match. Build and start the game with a stub adapter in place of the part. Record the version, license and source access of each dependency.",
+  "terms": [
+   "middleware",
+   "third-party SDK",
+   "licensing",
+   "RenderWare",
+   "vendor lock-in",
+   "adapter",
+   "build or buy",
+   "plugin dependency"
+  ],
+  "levers": [
+   "How far the supplier's types spread through code and content",
+   "Who owns the data format of authored assets",
+   "Source access: whether you can fix it when the supplier will not",
+   "License terms: fee, royalty, platforms and what a sale changes",
+   "How much the part makes the game different",
+   "Cost of leaving: retuning and retesting, not only code"
+  ]
+ },
+ "rage-engine-history": {
+  "prompt": "When a team plans to replace its engine or a core system, write what forces the change and what the new one must do that the old cannot. Build the smallest real, shippable slice that stresses the riskiest of those, and list what the slice does not exercise. For an open world, test streaming early: travel at the player's fastest speed on target hardware, request cells ahead of the direction of travel, load in the background, unload at a larger radius than you load, and keep a cheap stand-in for what is far away. Say which statements about another studio's engine come from its developers and which are outside analysis or rumor.",
+  "symptoms": [
+   "we are writing a new engine and want to prove it",
+   "the demo worked but the full game does not",
+   "the open world stutters when driving fast",
+   "buildings and textures pop in late"
+  ],
+  "engines": {
+   "unity": "Load world cells additively with SceneManager.LoadSceneAsync, or through Addressables, and give distant objects a LOD Group.",
+   "unreal": "World Partition streams a large level by distance, and its hierarchical level of detail (HLOD) stands in for unloaded cells.",
+   "godot": "Load cells with ResourceLoader.load_threaded_request and swap distant groups for cheaper ones with visibility ranges."
+  },
+  "vr": "A streaming hitch that is tolerable on a screen causes discomfort in a headset. Set the load budget from the headset's frame time.",
+  "avoid": "Do not start a new engine because a large studio has one. Do not present a test of one system as proof of the others.",
+  "verify": "Write the list of risks the slice exercises and the ones it does not. On target hardware, run a fixed route at the fastest travel speed for several minutes and report the longest frame, peak memory and every cell that was still missing when it came into view.",
+  "terms": [
+   "RAGE",
+   "Rockstar Advanced Game Engine",
+   "proprietary engine",
+   "open world streaming",
+   "vertical slice",
+   "engine replacement",
+   "HLOD"
+  ],
+  "levers": [
+   "Cell size and load radius: how much is in memory and how early it arrives",
+   "Player top speed: how far ahead the game must load",
+   "Disc or drive speed and decompression time",
+   "Stand-ins for distant scenery: what can stay unloaded",
+   "Memory budget of the weakest target",
+   "Which risk the first slice tests"
+  ]
+ }
+}

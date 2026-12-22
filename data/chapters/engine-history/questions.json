@@ -1,0 +1,147 @@
+{
+ "what-a-game-engine-does": {
+  "question": "A designer wants a double jump in a Unity game. A teammate suggests editing the physics engine to support it. What do you check first?",
+  "answers": [
+   "Whether game code can set the velocity on the second press through what the engine exposes",
+   "Whether the physics library has a jump routine that can be extended to run a second time",
+   "Whether a custom character physics system would give the team full control of every jump"
+  ],
+  "why": "A double jump is one game's rule, so it belongs in game code. Engine edits and custom systems are for what no extension point can do, and both cost you at the next update.",
+  "practice": [
+   {
+    "question": "A door reads the player's position in Update and sometimes reacts a frame late. The player also moves in Update. What is the likely cause?",
+    "answers": [
+     "No order is set between the two scripts, so the door may run before the player has moved",
+     "The physics step is too slow, so new positions arrive only after the door has read them",
+     "The renderer draws the door before the player, so the door only appears to be running late"
+    ],
+    "why": "Unity does not promise an order between objects' Update calls. Give the two a set order, or read the position after all movement is done."
+   },
+   {
+    "question": "A team says they want to swap engines. The only complaint is that stacked crates jitter. What is the most useful reply?",
+    "answers": [
+     "Physics can be a library inside the engine, so try tuning or replacing that part first",
+     "Physics and the main loop are one piece, so a better simulation needs a different engine",
+     "The editor decides how physics behaves, so change editor preferences before anything else"
+    ],
+    "why": "Physics is often a separate library behind the engine: Godot ships Jolt, and Havok plugs into Unreal."
+   }
+  ]
+ },
+ "first-game-engines": {
+  "question": "Your adventure game works, but every new room needs a programmer and writers wait days. What is the first change?",
+  "answers": [
+   "Move rooms and dialogue into data files that the program reads using a few verbs",
+   "Rewrite the program as a general engine able to run whatever kind of game comes next",
+   "Give writers access to the source so they can add each new room as its own function"
+  ],
+  "why": "Splitting content from the runtime removes the wait. A general engine solves problems you do not have yet, and code access leaves writers programming.",
+  "practice": [
+   {
+    "question": "After moving rooms into scripts, the runtime still checks whether the room is the kitchen. A sequel is planned. What does that tell you?",
+    "answers": [
+     "Game content is still inside the shared code, so the sequel will have to edit it",
+     "Nothing yet, since the sequel can keep a kitchen that behaves in the very same way",
+     "The script language is too weak, so the rooms should all move back into the runtime"
+    ],
+    "why": "A content name in shared code ties it to one game. Turn the special case into a property or a verb that data can set."
+   },
+   {
+    "question": "Another studio wants to license the runtime you built for your one game. What should happen before you promise anything?",
+    "answers": [
+     "Build a second, different game on it and see how much of the runtime has to change",
+     "Document every function in full, so that the buyers can use whichever parts they need",
+     "Add options for the genres they might try, so the runtime is ready for their ideas"
+    ],
+    "why": "Only a second game shows what is really shared. id's seminar for the Keen engine drew one order, and that buyer later built its own."
+   }
+  ]
+ },
+ "engine-family-trees": {
+  "question": "You inherit a forked engine. A lamp flickers from a strange hard-coded string and you want to clean it up. What do you do first?",
+  "answers": [
+   "Find which levels and scripts use that style number, then decide with the content in view",
+   "Delete it, since a string that old cannot be part of a game your team is making today",
+   "Rewrite the lighting system, so that no pattern from the original code is left behind"
+  ],
+  "why": "Inherited behavior is often something content depends on. The same light strings run from Quake into Source's game code.",
+  "practice": [
+   {
+    "question": "A friend finds a game SDK on its maker's GitHub page and wants to sell a game built from it. What do you tell them?",
+    "answers": [
+     "Read the license first: public code can still forbid selling what you make with it",
+     "It is fine, since code that its owner publishes on GitHub counts as open source code",
+     "It is fine if they change enough of the files for the result to count as a new work"
+    ],
+    "why": "Source you can read is not source you may sell. Half-Life's published code is limited to non-commercial changes to Valve products."
+   },
+   {
+    "question": "Your team has edited the engine in many places. A new upstream release has a fix you need. What lowers this cost most over time?",
+    "answers": [
+     "Move what you can into plugins or game code, and keep a list of the edits that remain",
+     "Copy the newest engine over your folder and repair whatever stops compiling afterwards",
+     "Stop taking updates from now on, so that your version of the engine always stays stable"
+    ],
+    "why": "Fewer and known edits make every later merge smaller. Copying over loses changes silently, and never updating only delays the bill."
+   }
+  ]
+ },
+ "renderware-and-middleware": {
+  "question": "Your game's physics comes from a small vendor that a rival publisher has just bought. You ship in two years. What is the best first step?",
+  "answers": [
+   "List every place the game touches the vendor and read what your license still allows",
+   "Start writing your own physics now, before the new owner can cancel your license",
+   "Carry on unchanged, since the new owner has announced that licensing will continue"
+  ],
+  "why": "You need to know the size of the dependency and your rights before choosing. An announcement is not a contract, and a rewrite may not be needed.",
+  "practice": [
+   {
+    "question": "You wrapped a rented physics library behind your own interface. You swap suppliers and the code compiles. Is the job done?",
+    "answers": [
+     "No: the new one behaves differently, so tuned play must be tested and tuned again",
+     "Yes: the interface is the same, so the game will behave just as it did before",
+     "No: the interface must be rewritten, since every supplier needs different calls"
+    ],
+    "why": "An interface hides names, not behavior. Stacking, friction and fast objects differ between libraries."
+   },
+   {
+    "question": "A small team is making a story game with an unusual dialogue system. Which part is the strongest candidate to rent?",
+    "answers": [
+     "Audio playback and mixing, which players need but do not choose the game for",
+     "The dialogue system, since it is the largest and hardest part the team has",
+     "Nothing at all, since any rented part may one day be bought by a competitor"
+    ],
+    "why": "Rent what is necessary and ordinary. Keep what makes the game different, and reduce supplier risk with terms and a narrow interface."
+   }
+  ]
+ },
+ "rage-engine-history": {
+  "question": "A new engine runs a polished one-room table game. The next project is a huge open world. What has been proved?",
+  "answers": [
+   "The things that room exercises, and nothing yet about streaming a large world",
+   "The engine as a whole, since rendering and physics are its two hardest parts",
+   "Nothing of use, since only the finished open world can test any of the engine"
+  ],
+  "why": "A small slice is real evidence for the risks it touches. List the ones it does not, such as streaming and memory, and test them next.",
+  "practice": [
+   {
+    "question": "A team wants its own engine because a famous studio has one. Which question matters most?",
+    "answers": [
+     "What must our game do that existing engines cannot, and who will maintain it?",
+     "Which features of the famous engine should ours copy so that it can compete?",
+     "How soon can the first tools be ready, so that artists are never kept waiting?"
+    ],
+    "why": "Rockstar had a forcing reason, a supplier bought by a competitor, and very specific needs. A reason and an owner come before features and schedules."
+   },
+   {
+    "question": "A forum post explains how a game engine works, citing a capture of one frame. How much does that capture show?",
+    "answers": [
+     "What was drawn in that frame, not how the engine is written or why",
+     "The engine's design, since each draw call matches one part of its code",
+     "Nothing, since a capture cannot show which buffers or passes were used"
+    ],
+    "why": "A capture is good evidence about the rendering of that frame. Code structure and reasons need the developers."
+   }
+  ]
+ }
+}

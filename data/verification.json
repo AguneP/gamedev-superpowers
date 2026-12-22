@@ -13192,5 +13192,293 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://docs.godotengine.org/en/stable/engine_details/architecture/godot_architecture_diagram.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/engine_details/architecture/godot_architecture_diagram.html",
+  "blocked": false,
+  "page_title": "Godot&#39;s architecture overview &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.youtube.com/watch?v=WD64ExGHBWE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=WD64ExGHBWE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/LowLevel.PlayerLoop.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/lowlevel/playerloop",
+  "blocked": false,
+  "page_title": "PlayerLoop • UnityEngine.LowLevel • 6000.0 • Unity Editor"
+ },
+ "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-terminology": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-terminology",
+  "blocked": false,
+  "page_title": "Unreal Engine Terminology | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.godotengine.org/en/stable/getting_started/introduction/key_concepts_overview.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/getting_started/introduction/key_concepts_overview.html",
+  "blocked": false,
+  "page_title": "Overview of Godot&#39;s key concepts &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://github.com/jrouwe/JoltPhysics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/jrouwe/JoltPhysics",
+  "blocked": false,
+  "page_title": "GitHub - jrouwe/JoltPhysics: A multi core friendly rigid body physics and collision detection library. Written in C++. S"
+ },
+ "https://www.kinephanos.ca/2014/game-engines-and-game-history/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.kinephanos.ca/2014/game-engines-and-game-history/",
+  "blocked": false,
+  "page_title": "Game Engines and Game History | Kinephanos"
+ },
+ "https://www.gamedeveloper.com/design/the-scumm-diary-stories-behind-one-of-the-greatest-game-engines-ever-made": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/the-scumm-diary-stories-behind-one-of-the-greatest-game-engines-ever-made",
+  "blocked": false,
+  "page_title": "The SCUMM Diary: Stories behind one of the greatest game engines ever made"
+ },
+ "https://inform-fiction.org/zmachine/standards/current/appd.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://inform-fiction.org/zmachine/standards/current/appd.html",
+  "blocked": false,
+  "page_title": "The Z-Machine Standards Document"
+ },
+ "https://www.gamedeveloper.com/design/classic-tools-retrospective-john-romero-talks-about-creating-ted-the-tile-editor-that-shipped-over-30-games": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/classic-tools-retrospective-john-romero-talks-about-creating-ted-the-tile-editor-that-shipped-over-30-games",
+  "blocked": false,
+  "page_title": "Classic Tools Retrospective: John Romero talks about creating TEd, the tile editor that shipped over 30 games"
+ },
+ "https://web.archive.org/web/2024/https://5years.doomworld.com/doombible/section15.shtml": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.archive.org/web/20240729101805/https://5years.doomworld.com/doombible/section15.shtml",
+  "blocked": false,
+  "page_title": "5 Years of Doom"
+ },
+ "https://github.com/ValveSoftware/halflife/blob/master/dlls/world.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/halflife/blob/master/dlls/world.cpp",
+  "blocked": false,
+  "page_title": "halflife/dlls/world.cpp at master · ValveSoftware/halflife · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/world.qc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/world.qc",
+  "blocked": false,
+  "page_title": "Quake-Tools/qcc/v101qc/world.qc at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/world.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/world.cpp",
+  "blocked": false,
+  "page_title": "source-sdk-2013/src/game/server/world.cpp at master · ValveSoftware/source-sdk-2013 · GitHub"
+ },
+ "https://github.com/id-Software/Quake": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake",
+  "blocked": false,
+  "page_title": "GitHub - id-Software/Quake: Quake GPL Source Release · GitHub"
+ },
+ "https://fabiensanglard.net/quake3/index.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake3/index.php",
+  "blocked": false,
+  "page_title": "Quake 3 Source Code Review: Architecture"
+ },
+ "https://fabiensanglard.net/doom3/interviews.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/doom3/interviews.php",
+  "blocked": false,
+  "page_title": "Doom3 Source Code Review: Interviews"
+ },
+ "https://www.xda-developers.com/source-engine-shouldve-died-decade-ago-valve-finding-ways/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.xda-developers.com/source-engine-shouldve-died-decade-ago-valve-finding-ways/",
+  "blocked": false,
+  "page_title": "The Source engine should&#039;ve died a decade ago, but Valve kept finding ways to keep it alive"
+ },
+ "https://www.pcgamer.com/star-citizen-switches-from-cryengine-to-amazons-lumberyard": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgamer.com/star-citizen-switches-from-cryengine-to-amazons-lumberyard/",
+  "blocked": false,
+  "page_title": "Star Citizen switches from CryEngine to Amazon's Lumberyard [Updated] | PC Gamer"
+ },
+ "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-form-new-open-3d-foundation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-form-new-open-3d-foundation",
+  "blocked": false,
+  "page_title": "Linux Foundation to Form New Open 3D Foundation - Linux Foundation"
+ },
+ "https://opensource.org/osd": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://opensource.org/osd",
+  "blocked": false,
+  "page_title": "The Open Source Definition &#8211; Open Source Initiative"
+ },
+ "https://mcvuk.com/development-news/ip-profile-burnout/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mcvuk.com/development-news/ip-profile-burnout/",
+  "blocked": false,
+  "page_title": "IP Profile: Burnout - MCV/DEVELOP"
+ },
+ "http://www.nintendoworldreport.com/pr/9757/ea-acquires-criterion": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.nintendoworldreport.com/pr/9757/ea-acquires-criterion",
+  "blocked": false,
+  "page_title": "EA Acquires Criterion - Press Release - Nintendo World Report"
+ },
+ "https://www.nbcnews.com/id/wbna5539819": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nbcnews.com/id/wbna5539819",
+  "blocked": false,
+  "page_title": "Electronic Arts to acquire Criterion Software"
+ },
+ "https://www.gamedeveloper.com/game-platforms/criterion-to-provide-middleware-for-playstation2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/criterion-to-provide-middleware-for-playstation2",
+  "blocked": false,
+  "page_title": "Criterion to Provide Middleware for Playstation2"
+ },
+ "https://github.com/electronicarts/RenderWare3Docs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/electronicarts/RenderWare3Docs",
+  "blocked": false,
+  "page_title": "GitHub - electronicarts/RenderWare3Docs: White Papers and User Guide from the RenderWare game engine release for PC. · G"
+ },
+ "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/",
+  "blocked": false,
+  "page_title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA - Gameranx"
+ },
+ "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/",
+  "blocked": false,
+  "page_title": "Rockstar founder reveals the truth about Table Tennis - Gamereactor"
+ },
+ "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://mcvuk.com/development-news/inside-rockstar-north-part-3-the-tech/",
+  "blocked": false,
+  "page_title": "Inside Rockstar North - Part 3: The Tech - MCV/DEVELOP"
+ },
+ "https://www.guerrilla-games.com/read/architecting-jolt-physics-for-horizon-forbidden-west": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.guerrilla-games.com/read/architecting-jolt-physics-for-horizon-forbidden-west",
+  "blocked": false,
+  "page_title": "Architecting Jolt Physics for Horizon Forbidden West"
+ },
+ "https://www.havok.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.havok.com/",
+  "blocked": false,
+  "page_title": "Havok | Physics, Navigation &amp; Cloth Middleware for Game Studios"
+ },
+ "https://techradar.com/news/gaming/the-tech-that-built-an-empire-how-rockstar-created-the-world-of-gta-5-1181281": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.techradar.com/news/gaming/the-tech-that-built-an-empire-how-rockstar-created-the-world-of-gta-5-1181281",
+  "blocked": false,
+  "page_title": "The tech that built an empire: how Rockstar created the world of GTA 5 | TechRadar"
+ },
+ "https://www.gtabase.com/articles/interview-with-obbe-vermeij-ex-technical-director-at-rockstar-north": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gtabase.com/articles/interview-with-obbe-vermeij-ex-technical-director-at-rockstar-north",
+  "blocked": false,
+  "page_title": "Interview with Obbe Vermeij, ex Technical Director at Rockstar North"
+ },
+ "https://advances.realtimerendering.com/s2019/index.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2019/index.htm",
+  "blocked": false,
+  "page_title": "SIGGRAPH 2019 Advances in Real-Time Rendering course"
+ },
+ "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+  "blocked": false,
+  "page_title": "GTA V - Graphics Study - Adrian Courrèges"
+ },
+ "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/",
+  "blocked": false,
+  "page_title": "GTA V - Graphics Study - Part 2 - Adrian Courrèges"
  }
 }
