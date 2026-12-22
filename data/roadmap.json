@@ -423,9 +423,10 @@
       "items": [
         {
           "slug": "loops-and-arcs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Loops and arcs",
+          "chapter": "design-problems",
           "level": "intro",
           "summary": "Some parts of a game are repeated and mastered; others are used once. Know which one you are making.",
           "sources": [
@@ -437,9 +438,10 @@
         },
         {
           "slug": "cursed-design-problems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Cursed design problems",
+          "chapter": "design-problems",
           "level": "deep",
           "summary": "Some goals contradict each other. Recognize them, then choose what to give up.",
           "sources": [
@@ -451,9 +453,10 @@
         },
         {
           "slug": "optimizing-the-fun-out",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Players optimize the fun out",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "If the best strategy is boring, players will use it anyway. Find it first and change the reward.",
           "sources": [
@@ -465,9 +468,10 @@
         },
         {
           "slug": "metrics-driven-balance",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Balancing with player data",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Use pick rates and win rates to find problems, and know what the numbers cannot tell you.",
           "sources": [
@@ -483,9 +487,10 @@
         },
         {
           "slug": "showing-enemy-intent",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Showing what will happen next",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "What changes in a strategy game when the player can see the next enemy move.",
           "sources": [
@@ -497,9 +502,10 @@
         },
         {
           "slug": "puzzle-design",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Designing puzzles",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Teach one idea at a time, then combine them, so the solution feels like the player’s own discovery.",
           "sources": [
@@ -511,9 +517,10 @@
         },
         {
           "slug": "skill-based-matchmaking",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Skill ratings and matchmaking",
+          "chapter": "design-problems",
           "level": "deep",
           "summary": "Estimate a player’s skill, and how sure you are about it, from match results.",
           "sources": [
@@ -525,9 +532,10 @@
         },
         {
           "slug": "dark-patterns",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Dark patterns",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Tricks that make people spend or play more than they meant to. How to recognize them and what to do instead.",
           "sources": [

@@ -89,5 +89,15 @@
   "how": "manual",
   "blocked": true,
   "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2025/01/genshin-impact-game-developer-will-be-banned-selling-lootboxes-teens-under-16-without-parental": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
  }
 }

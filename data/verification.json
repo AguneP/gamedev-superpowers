@@ -14024,5 +14024,436 @@
   "final": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/live-die-repeat-how-i-outer-wilds-i-piques-curiosity-in-an-ambivalent-solar-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/live-die-repeat-how-i-outer-wilds-i-piques-curiosity-in-an-ambivalent-solar-system",
+  "blocked": false,
+  "page_title": "Live, die, repeat: How Outer Wilds piques curiosity in an ambivalent solar system"
+ },
+ "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+  "blocked": false,
+  "page_title": "How Supergiant weaves narrative rewards into Hades' cycle of perpetual death"
+ },
+ "https://www.gamedeveloper.com/design/how-i-spelunky-i-s-designer-set-out-to-create-complexity-with-simplicity": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-i-spelunky-i-s-designer-set-out-to-create-complexity-with-simplicity",
+  "blocked": false,
+  "page_title": "How Spelunky's designer set out to create complexity with simplicity"
+ },
+ "https://www.player.one/whats-next-xcom-jake-solomon-talks-xcom-5-dlcs-and-mission-timers-589331": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.player.one/whats-next-xcom-jake-solomon-talks-xcom-5-dlcs-and-mission-timers-589331",
+  "blocked": false,
+  "page_title": "What's Next For 'XCOM'? Jake Solomon Talks XCOM 5, DLCs And Mission Timers"
+ },
+ "https://www.gamedeveloper.com/design/how-doom-encourages-aggression": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-doom-encourages-aggression",
+  "blocked": false,
+  "page_title": "How DOOM Encourages Aggression"
+ },
+ "https://lostgarden.com/2007/07/19/the-chemistry-of-game-design/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://lostgarden.com/2007/07/19/the-chemistry-of-game-design/",
+  "blocked": false,
+  "page_title": "The Chemistry of Game Design &#8211; Lostgarden"
+ },
+ "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+  "blocked": false,
+  "page_title": "How Slay the Spire's devs use data to balance their roguelike deck-builder"
+ },
+ "https://openai.com/index/faulty-reward-functions/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://openai.com/index/faulty-reward-functions/",
+  "blocked": false,
+  "page_title": "Faulty reward functions in the wild | OpenAI"
+ },
+ "https://www.leagueoflegends.com/en-us/news/dev/dev-champion-balance-framework/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.leagueoflegends.com/en-us/news/dev/dev-champion-balance-framework/",
+  "blocked": false,
+  "page_title": "/dev: Champion Balance Framework"
+ },
+ "https://arxiv.org/pdf/2604.18314": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2604.18314",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/reimagining-failure-in-strategy-game-design-in-i-into-the-breach-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/reimagining-failure-in-strategy-game-design-in-i-into-the-breach-i-",
+  "blocked": false,
+  "page_title": "Reimagining failure in strategy game design in Into the Breach"
+ },
+ "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+  "blocked": false,
+  "page_title": "Road to the IGF: Subset Games' Into the Breach"
+ },
+ "https://www.evanmiller.org/how-not-to-sort-by-average-rating.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.evanmiller.org/how-not-to-sort-by-average-rating.html",
+  "blocked": false,
+  "page_title": "How Not To Sort By Average Rating – Evan Miller"
+ },
+ "https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-2-2016-06-06": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-2-2016-06-06",
+  "blocked": false,
+  "page_title": "Twenty Years, Twenty Lessons—Part 2"
+ },
+ "https://en.wikipedia.org/wiki/Slay_the_Spire": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Slay_the_Spire",
+  "blocked": false,
+  "page_title": "Slay the Spire - Wikipedia"
+ },
+ "https://www.gamedeveloper.com/design/randomness-and-game-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/randomness-and-game-design",
+  "blocked": false,
+  "page_title": "Randomness and Game Design"
+ },
+ "https://gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-",
+  "blocked": false,
+  "page_title": "Into the Breach dev on UI design: 'Sacrifice cool ideas for the sake of clarity every time'"
+ },
+ "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+  "blocked": false,
+  "page_title": "Specification gaming: the flip side of AI ingenuity — Google DeepMind"
+ },
+ "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+  "blocked": false,
+  "page_title": "GD Column 17: Water Finds a Crack | DESIGNER NOTES"
+ },
+ "https://media.gdcvault.com/gdc2019/presentations/Taylor_Brett_PuzzleGameMagic.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2019/presentations/Taylor_Brett_PuzzleGameMagic.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Traynor_Patrick_SystemCentricPuzzle.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Traynor_Patrick_SystemCentricPuzzle.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamesradar.com/the-making-of-outer-wilds": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamesradar.com/the-making-of-outer-wilds/",
+  "blocked": false,
+  "page_title": "The making of Outer Wilds: The many reincarnations of Mobius Digital’s transcendent space adventure | GamesRadar+"
+ },
+ "https://gamecenter.nyu.edu/?p=5193": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gamecenter.nyu.edu/game-designers-in-detail-daniel-cook/",
+  "blocked": false,
+  "page_title": "Game Designers in Detail: Daniel Cook - NYU | Game Center"
+ },
+ "https://homes.cs.washington.edu/~zoran/jaffe2012ecg.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://homes.cs.washington.edu/~zoran/jaffe2012ecg.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1025731/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025731/",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Slay the Spire': Metrics Driven Design and Balance"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2025/01/genshin-impact-game-developer-will-be-banned-selling-lootboxes-teens-under-16-without-parental": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://www.deceptive.design/types": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://deceptive.design/types/",
+  "blocked": false,
+  "page_title": "Types of deceptive pattern | Deceptive Patterns"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://media.gdcvault.com/gdc2019/presentations/Jaffe_Alex_Cursed_Problems_In.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2019/presentations/Jaffe_Alex_Cursed_Problems_In.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.skeletoncodemachine.com/p/is-kingmaking-cursed": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.skeletoncodemachine.com/p/is-kingmaking-cursed",
+  "blocked": false,
+  "page_title": "Is kingmaking cursed? - Skeleton Code Machine"
+ },
+ "http://www.fdg2013.org/program/papers/paper06_zagal_etal.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.fdg2013.org/program/papers/paper06_zagal_etal.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://theportalwiki.com/wiki/Portal_developer_commentary": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theportalwiki.com/wiki/Portal_developer_commentary",
+  "blocked": false,
+  "page_title": "Portal developer commentary - Portal Wiki"
+ },
+ "https://commission.europa.eu/document/download/8af13e88-6540-436c-b137-9853e7fe866a_en?filename=Key%20principles%20on%20in-game%20virtual%20currencies.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://commission.europa.eu/document/download/8af13e88-6540-436c-b137-9853e7fe866a_en?filename=Key%20principles%20on%20in-game%20virtual%20currencies.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://grumpygamer.com/puzzle_dependency_charts": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://grumpygamer.com/puzzle_dependency_charts/",
+  "blocked": false,
+  "page_title": "Puzzle Dependency Charts | Grumpy Gamer"
+ },
+ "https://www.gdcvault.com/play/1025715/Open-Ended-Puzzle-Design-at": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025715/Open-Ended-Puzzle-Design-at",
+  "blocked": false,
+  "page_title": "GDC Vault - Open-Ended Puzzle Design at Zachtronics"
+ },
+ "https://darkpattern.games/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.darkpattern.games/",
+  "blocked": false,
+  "page_title": "DarkPattern.games » Healthy Gaming « Avoid Addictive Dark Patterns"
+ },
+ "https://www.gdcvault.com/play/1025772/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025772/",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Into the Breach' Design Postmortem"
+ },
+ "https://www.activision.com/cdn/research/CallofDuty_Matchmaking_Series_2.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.activision.com/cdn/research/CallofDuty_Matchmaking_Series_2.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://jmlr.org/papers/volume12/weng11a/weng11a.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jmlr.org/papers/volume12/weng11a/weng11a.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://openskill.me/en/stable/manual.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://openskill.me/en/stable/manual.html",
+  "blocked": false,
+  "page_title": "User Manual - OpenSkill: Multiplayer Rating System. No Friction."
+ },
+ "https://www.moserware.com/2010/03/computing-your-skill.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.moserware.com/2010/03/computing-your-skill.html",
+  "blocked": false,
+  "page_title": "Computing Your Skill"
+ },
+ "https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-1-2016-05-30": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-1-2016-05-30",
+  "blocked": false,
+  "page_title": "Twenty Years, Twenty Lessons—Part 1"
+ },
+ "https://trueskill.org/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://trueskill.org/",
+  "blocked": false,
+  "page_title": "TrueSkill &#8212; trueskill 0.4.5 documentation"
+ },
+ "https://www.gamedeveloper.com/design/indiecade-inside-jonathan-blow-s-puzzle-design-process": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/indiecade-inside-jonathan-blow-s-puzzle-design-process",
+  "blocked": false,
+  "page_title": "IndieCade: Inside Jonathan Blow's Puzzle Design Process"
+ },
+ "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+  "blocked": false,
+  "page_title": "PEGI expands age rating criteria with interactive risk categories | Pegi Public Site"
+ },
+ "https://www.gdcvault.com/play/1027306/30-Puzzle-Design-Lessons-From": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1027306/30-Puzzle-Design-Lessons-From",
+  "blocked": false,
+  "page_title": "GDC Vault - 30 Puzzle Design Lessons From The World's Greatest Puzzle Communities"
+ },
+ "10.1037/a0020198": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Decision making and the avoidance of cognitive demand.",
+  "found_year": 2010,
+  "score": 1.0
+ },
+ "10.1080/13546783.2016.1141798": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Insight solutions are correct more often than analytic solutions",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "10.1093/jla/laaa006": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Shining a Light on Dark Patterns",
+  "found_year": 2021,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1025756/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025756/",
+  "blocked": false,
+  "page_title": "GDC Vault - Cursed Problems in Game Design"
+ },
+ "https://proceedings.neurips.cc/paper_files/paper/2006/file/f44ee263952e65b3610b8ba51229d1f9-Paper.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://proceedings.neurips.cc/paper_files/paper/2006/file/f44ee263952e65b3610b8ba51229d1f9-Paper.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.glicko.net/glicko/glicko2.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.glicko.net/glicko/glicko2.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1023014/Skill-Matchmaking-and-Ranking-Systems": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1023014/Skill-Matchmaking-and-Ranking-Systems",
+  "blocked": false,
+  "page_title": "GDC Vault - Skill, Matchmaking, and Ranking Systems Design"
+ },
+ "https://handbook.fide.com/chapter/B022024": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://handbook.fide.com/chapter/B022024",
+  "blocked": false,
+  "page_title": "FIDE Handbook FIDE Rating Regulations effective from 1 March 2024"
+ },
+ "https://www.microsoft.com/en-us/research/uploads/prod/2018/03/trueskill2.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.microsoft.com/en-us/research/wp-content/uploads/2018/03/trueskill2.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

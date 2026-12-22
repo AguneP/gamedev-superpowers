@@ -122,6 +122,20 @@
      "encounter-design",
      "multiplayer-maps"
     ]
+   },
+   "design-problems": {
+    "title": "Design problems",
+    "description": "The hard cases: promises that collide, players who optimize the fun away, ratings, telegraphed turns, puzzles and designs that work against the player.",
+    "lessons": [
+     "loops-and-arcs",
+     "optimizing-the-fun-out",
+     "metrics-driven-balance",
+     "showing-enemy-intent",
+     "puzzle-design",
+     "dark-patterns",
+     "cursed-design-problems",
+     "skill-based-matchmaking"
+    ]
    }
   }
  },
