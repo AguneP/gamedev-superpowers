@@ -101,11 +101,13 @@
      "easing",
      "input-buffering",
      "invincibility-frames",
+     "forgiveness-mechanics",
      "camera-deadzone",
      "camera-look-ahead",
      "attack-phases-and-cancel-windows",
      "jump-arcs-from-height-and-time",
-     "hit-stop"
+     "hit-stop",
+     "frame-data-balance"
     ]
    },
    "creativity": {
