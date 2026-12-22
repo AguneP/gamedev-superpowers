@@ -496,4 +496,5 @@ def main():
     print("DIVE", len(v), "vertices", len(t), "triangles", len(raw) // 1024, "KB", {k: g["count"] // 3 for k, g in groups.items()})
 
 
-main()
+if __name__ == "__main__":
+    main()
