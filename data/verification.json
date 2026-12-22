@@ -17893,5 +17893,141 @@
   "final": "https://www.vice.com/en/article/celeste-difficulty-assist-mode/",
   "blocked": false,
   "page_title": "Why The Very Hard &#039;Celeste&#039; is Perfectly Fine With You Breaking Its Rules"
+ },
+ "https://advances.realtimerendering.com/s2011/Lazarov-Physically-Based-Lighting-in-Black-Ops%20(Siggraph%202011%20Advances%20in%20Real-Time%20Rendering%20Course).pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2011/Lazarov-Physically-Based-Lighting-in-Black-Ops%20(Siggraph%202011%20Advances%20in%20Real-Time%20Rendering%20Course).pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=ZW8gWgpptI8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ZW8gWgpptI8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.slideshare.net/slideshow/colin-barrebrisebois-gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurfacescattering-look-7170855/7170855": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/colin-barrebrisebois-gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurfacescattering-look-7170855/7170855",
+  "blocked": false,
+  "page_title": "Colin Barre-Brisebois - GDC 2011 - Approximating Translucency for a Fast, Cheap and Convincing Subsurface-Scattering Loo"
+ },
+ "https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=JBp8zvLVsgg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=JBp8zvLVsgg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-",
+  "blocked": false,
+  "page_title": "Building the Level Design of a procedurally generated Metroidvania: a hybrid approach."
+ },
+ "https://www.youtube.com/watch?v=C9RyEiEzMiU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=C9RyEiEzMiU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://caseymuratori.com/blog_0010": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://caseymuratori.com/blog_0010",
+  "blocked": false,
+  "page_title": "The Color of Noise"
+ },
+ "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/",
+  "blocked": false,
+  "page_title": "Polygonal Map Generation for Games"
+ },
+ "https://www.youtube.com/watch?v=38xLmlomvyE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=38xLmlomvyE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=RiDy6CgBKqs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=RiDy6CgBKqs",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=In1wzUDopLM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=In1wzUDopLM",
+  "blocked": false,
+  "page_title": null
  }
 }
