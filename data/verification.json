@@ -21369,5 +21369,37 @@
   "final": "https://partner.steamgames.com/doc/store/reviews",
   "blocked": false,
   "page_title": "User Reviews (Steamworks Documentation)"
+ },
+ "https://github.com/ValveSoftware/the_lab_renderer/blob/master/Assets/TheLabRenderer/Scripts/ValveCamera.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/the_lab_renderer/blob/master/Assets/TheLabRenderer/Scripts/ValveCamera.cs",
+  "blocked": false,
+  "page_title": "the_lab_renderer/Assets/TheLabRenderer/Scripts/ValveCamera.cs at master · ValveSoftware/the_lab_renderer · GitHub"
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrVisibilityMaskKHR.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrVisibilityMaskKHR.html",
+  "blocked": false,
+  "page_title": "XrVisibilityMaskKHR(3)"
+ },
+ "https://github.com/godotengine/godot/blob/master/modules/openxr/extensions/openxr_visibility_mask_extension.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/godotengine/godot/blob/master/modules/openxr/extensions/openxr_visibility_mask_extension.cpp",
+  "blocked": false,
+  "page_title": "godot/modules/openxr/extensions/openxr_visibility_mask_extension.cpp at master · godotengine/godot · GitHub"
+ },
+ "https://docs.unity3d.com/ScriptReference/XR.XRSettings-occlusionMaskScale.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/xr/xrsettings/occlusionmaskscale",
+  "blocked": false,
+  "page_title": "occlusionMaskScale • XRSettings • 6000.7 • Unity Editor"
  }
 }

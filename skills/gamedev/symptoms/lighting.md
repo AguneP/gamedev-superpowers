@@ -79,3 +79,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - i want a planet seen from space with a glowing atmosphere: [Sky and atmospheric scattering](../lessons/atmospheric-scattering.md)
 - clouds look like smoke or cotton wool, dark in the middle: [Volumetric clouds](../lessons/volumetric-clouds.md)
+
+## VR
+
+- dark rim or black halo at the edge of the headset view after adding bloom: [Hidden-area mesh and adaptive quality](../lessons/vr-stereo-tricks.md)

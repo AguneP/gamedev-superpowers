@@ -151,7 +151,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../lessons/foveated-rendering.md)
 - VR frame rate drops: [VR frame budgets](../lessons/vr-frame-budget.md)
-- VR frame time varies a lot between scenes and headsets; VR GPU bound on pixel shading: [Pixels a headset never shows](../lessons/vr-stereo-tricks.md)
+- headset frame drops when smoke or an explosion fills the view; GPU time in VR spikes for a few frames and the picture judders: [Hidden-area mesh and adaptive quality](../lessons/vr-stereo-tricks.md)
 
 ## Making the game
 
