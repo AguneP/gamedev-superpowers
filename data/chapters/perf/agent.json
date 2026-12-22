@@ -735,9 +735,9 @@
    "deformed or skinned meshes shade with wrong attributes"
   ],
   "engines": {
-   "unity": "URP and HDRP do not document a visibility buffer material path; this is custom Scriptable Render Pipeline work with its own shader compilation.",
+   "unity": "No built-in path is assumed. Plan it as custom Scriptable Render Pipeline work with its own shader compilation.",
    "unreal": "Nanite already resolves materials from a visibility buffer, with GPU-driven material passes. Tune material count and complexity there instead of writing a resolve.",
-   "godot": "No built-in material resolve from a visibility buffer. It means engine rendering code and a material compiler change."
+   "godot": "No built-in path is assumed. Plan it as engine rendering code and a material compiler change."
   },
   "vr": "The fixed classification cost and vertex fetches are paid at high resolution and frame rate, and standalone headsets use tile-based GPUs where forward with MSAA is the usual path. Do not adopt it for VR without a measured win on the headset.",
   "avoid": "Don't build it for scenes with large triangles and cheap materials. Don't replace derivatives with a fixed or distance-based mip. Don't write a custom resolve inside Unreal for Nanite meshes. Don't dispatch over the full screen once per material.",
