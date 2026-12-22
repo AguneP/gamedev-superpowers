@@ -1699,7 +1699,7 @@
   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
   "concepts": [
    "attack-phases-and-cancel-windows",
-   "melee-enemy-behaviour"
+   "melee-enemy-behavior"
   ],
   "problem": "Enemy wind-ups were slow enough to react to and the quick attack was fast, so players could poke enemies during their wind-ups and win by mashing.",
   "takeaway": "An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times.",

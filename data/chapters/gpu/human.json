@@ -516,7 +516,7 @@
    ],
    [
     "Implementation example",
-    "```\nstruct Branch { float3 p; float3 dir; uint depth; };\n\n[Shader(\"node\")] [NodeLaunch(\"thread\")] [NodeMaxRecursionDepth(6)]\nvoid Grow(ThreadNodeInputRecord<Branch> input,\n          [MaxRecords(2)] NodeOutput<Branch> Grow,\n          [MaxRecords(8)] NodeOutput<Leaf> Leaves)\n{\n    Branch b = input.Get();\n    // decide here how many children and leaves, then allocate only those records\n    uint children = (GetRemainingRecursionLevels() > 0) ? CountForks(b) : 0;\n    ThreadNodeOutputRecords<Branch> out = Grow.GetThreadNodeOutputRecords(children);\n    for (uint i = 0; i < children; i++) out.Get(i) = Fork(b, i);\n    out.OutputComplete();\n}\n```"
+    "```\nstruct Branch { float3 p; float3 dir; uint depth; };\n\n[Shader(\"node\")] [NodeLaunch(\"thread\")] [NodeMaxRecursionDepth(6)]\nvoid Grow(ThreadNodeInputRecord<Branch> input,\n          [MaxRecords(2)] NodeOutput<Branch> Grow,\n          [MaxRecords(8)] NodeOutput<Leaf> Leaves)\n{\n    Branch b = input.Get();\n    // decide here how many children and leaves, then allocate only those records\n    uint children = (GetRemainingRecursionLevels() > 0) ? CountForks(b) : 0;\n    ThreadNodeOutputRecords<Branch> forks = Grow.GetThreadNodeOutputRecords(children);\n    for (uint i = 0; i < children; i++) forks.Get(i) = Fork(b, i);\n    forks.OutputComplete();\n}\n```"
    ],
    [
     "Common mistakes",

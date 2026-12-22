@@ -41,7 +41,7 @@ Signs of the first-try version, to look for in a render or a run:
 - Lines of one width everywhere
 - A stepped camera or a stuttering background
 
-Measured cost: Motomura gave about 40,000 triangles and 500 bones per character, three textures (one 2K and two 1K), 60 fps on PS4 with two characters on screen, and about two months of modeling plus an estimated two of animation per character.
+Measured cost: Motomura gave about 40,000 triangles and 500 bones per character, 60 fps on PS4 with two characters on screen, and about two months of modeling plus an estimated two of animation per character.
 
 From [GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)](https://www.youtube.com/watch?v=yhGjCzxJV3E).
 
