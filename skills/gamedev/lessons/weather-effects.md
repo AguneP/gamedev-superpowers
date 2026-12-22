@@ -20,6 +20,31 @@ Use it for any outdoor game where rain or snow is part of the mood: third-person
 
 Do not build a dynamic weather system for a game that has one fixed weather: bake the wet look into the materials and use a single looping particle effect. Do not run a physics ray for every drop, and do not make every asset wet-aware by hand. If the camera is far from the ground, a scrolling rain texture on a camera-attached cylinder is cheaper and nearly as good. Keep the water simulation out of the first version: ripples from a tiled texture are enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- what gets wet: whether terrain, characters, weapons, vehicles and plants all respond
+- exposure test: whether cover keeps surfaces dry
+- albedo darkening and smoothness by porosity: how materials read when wet
+- puddle placement and growth: whether water collects in places or coats everything
+- ripples and splashes: whether the rain lands
+- sky, indirect light and fog under cloud: whether the mood follows the weather
+- transition timing: how the world wets and dries
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: A top-down shadow map for wetness keeps covered and indoor places dry, characters, weapons, vehicles, plants and terrain all respond, porous surfaces darken and turn smoother while metals keep their color, puddles grow from authored centers with rain and wind ripples on them, and indirect light and fog fade with cloud cover.
+
+Signs of the first-try version, to look for in a render or a run:
+- The ground under a roof is as wet as the open
+- The player and weapons stay dry in rain
+- Every surface gets the same gloss
+- Puddles switch on at once
+- Overcast looks like the sunny scene with rain drawn over it, or flat and washed out
+
+From [Simulating Tropical Weather in Far Cry 6](https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6).
+
 ## Targets and checks
 
 Stand under a roof and print the live rain particle count, the splash count and the lens-droplet spawn count: all three must be 0 while the same values outside are non-zero. Log wetness through a 60-second storm followed by 120 s of clear: it should rise smoothly to near 1.0 and fall back below 0.1 without a step, with puddles draining after the surface dries. Compare GPU time with rain at intensity 0 and at 1 on your lowest target and keep the difference under your budget (start at 1 ms). Capture the top-down depth map to confirm it follows the camera and covers the area around the player. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

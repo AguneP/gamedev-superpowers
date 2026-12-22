@@ -32,6 +32,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Transparent objects: they write no depth and take the blur of what is behind them.
 - Composition: more distance between subject and background blurs it without any setting.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Call of Duty: Advanced Warfare gathers a circular 49-tap bokeh at half resolution over split foreground and background layers, sized by the largest circle of confusion in the tile and its neighbors, after a 9-tap bilateral prefilter that damps fireflies and before a 3x3 median; a small full-resolution filter is blended back so sharp areas stay sharp.
+
+Signs of the first-try version, to look for in a render or a run:
+- An out-of-focus object in front of a sharp one has a hard cut-out edge instead of bleeding over it
+- Bright points sparkle or leave single dots inside the bokeh disc
+- In-focus surfaces look soft because the whole frame comes from the half-resolution buffer
+
+Measured cost: 1.27 ms on Xbox One for a portrait shot, as reported in the 2014 talk.
+
+From [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare).
+
 ## Targets and checks
 
 Place a sharp object in front of a blurred wall and check that no halo appears around its silhouette; place a blurred object in front of a sharp one and check its edge is soft, not cut out. Print the CoC radius at the focus distance (must be 0) and at infinity (half of A * f / (zf - f), which is 12 px for the starting lens at 1080p). Pan the focus probe across an edge and check the focus distance eases over 0.1-0.3 s. Render a flat color with the pass on: it must not change. Time the pass at the target resolution and compare it with your budget. For scale: 1.27 ms on Xbox One for a portrait shot in Call of Duty: Advanced Warfare (2014), with the gather at half resolution. Runnable recipes: [visual](../../game-verify/visual.md).

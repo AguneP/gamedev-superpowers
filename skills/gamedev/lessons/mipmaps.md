@@ -31,6 +31,16 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Normal and roughness maps: sparkling highlights need wider roughness in small levels.
 - Edge aliasing: shimmer on outlines is a job for anti-aliasing.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Cut-out textures keep their coverage down the mip chain: for each level the alpha is rescaled so the same share of texels passes the alpha test as in the base level, and the same is done where alpha-to-coverage is used.
+
+Signs of the first-try version, to look for in a render or a run:
+- Tree crowns, fences and grass cards thin out and turn see-through as they get farther away
+- The far forest looks sparser than the near one
+
+From [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/).
+
 ## Targets and checks
 
 Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, compare the opaque share of the card (opaque pixels / pixels the card covers) at 1 m and at 100 m and assert the two are within about 10%. Runnable recipes: [visual](../../game-verify/visual.md).

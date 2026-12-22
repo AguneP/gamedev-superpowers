@@ -33,6 +33,20 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Import filter: a color flag or 8-bit conversion on import destroys a good 16-bit file.
 - Collision resolution: a coarser collider makes feet float or sink.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: One heightfield drives a mesh generated at run time, ground clamping of vegetation and objects, and composited ground textures; it is streamed as quadtree tiles with overlapping borders in priority order, and newly composited texture tiles fade in over the coarser ones.
+
+Signs of the first-try version, to look for in a render or a run:
+- Trees and rocks float or sink where the drawn ground differs from the placement data
+- Cracks between tiles
+- Ground snaps to sharp as tiles arrive
+- Terraced steps from too little height precision
+
+Measured cost: Battlefield 3 on PS3: about 2.5 to 3 ms to render the full screen from the composited virtual texture.
+
+From [Terrain in Battlefield 3: A modern, complete and scalable system](https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf).
+
 ## Targets and checks
 
 Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders. Runnable recipes: [visual](../../game-verify/visual.md).

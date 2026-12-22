@@ -20,6 +20,30 @@ Use clipmaps for large height-field terrain seen from the ground or low flight: 
 
 Do not use clipmaps for small levels, for terrain with caves or overhangs, or where terrain is built from authored meshes. They also assume the camera is near the ground; for space-to-ground planets use a quadtree on a cube sphere.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- level count and window size: view distance and memory
+- vertex spacing: the smallest shape the ground can hold
+- blend between levels: seams and popping
+- triangle placement by height error: detail on cliffs, waste on flats
+- streaming and update order: stalls and late tiles when moving fast
+- normals and shading maps: whether distant relief still reads
+- holes and overlays: caves, roads and structures the heightfield cannot express
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Height, material control and color live in streamed clipmaps around the camera, normals, height error and terrain shadows are generated from them at run time, tessellation puts triangles where the height error asks for them, and tiles can have holes for cave meshes.
+
+Signs of the first-try version, to look for in a render or a run:
+- Cracks or steps at level boundaries
+- Flat fields as densely triangulated as cliffs, or cliffs that turn faceted
+- Shadows on distant terrain shimmer or vanish
+- A hitch or a late patch of low detail when the camera moves fast
+
+From [Landscape creation and rendering in REDengine 3](https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf).
+
 ## Targets and checks
 
 Tint each level a different color and fly across the terrain: rings must move in steps of two of their own cells. Turn the transition blend off and on: with it on, no cracks or pops should show at seams (check with a wireframe or by rendering on a bright background). Log vertex count per frame: it must stay constant as you fly. Time the height texture update; it should touch only the newly exposed strips, not the whole texture. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -51,6 +75,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [CDLOD: Continuous Distance-Dependent Level of Detail for Rendering Heightmaps](https://github.com/fstrugar/CDLOD) (Filip Strugar, 2009). The quadtree alternative with the same vertex morphing idea, with paper and full source.
 - [Terrain3D](https://github.com/TokisanGames/Terrain3D) (Tokisan Games and contributors, 2024). An open-source Godot 4 terrain built on geometry clipmaps, so you can read a production implementation.
 - [Terrain Settings reference](https://docs.unity3d.com/Manual/terrain-OtherSettings.html) (Unity Technologies, 2025). Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD.
+- [Landscape creation and rendering in REDengine 3](https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf) (Marcin Gollent, 2014). How The Witcher 3 built its terrain on clipmaps, with tessellation driven by height error, terrain shadows and holes for caves.
 
 Shipped games:
 

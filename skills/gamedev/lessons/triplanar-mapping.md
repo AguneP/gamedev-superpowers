@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Coordinate space: a pattern that swims on moving props.
 - Mesh UVs: a mesh that already has good ones needs none of this.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Cliffs are textured from world space where the flat terrain mapping would stretch them, and the cost is cut to one sample per pixel by choosing the projection stochastically while drawing into the virtual texture, which hides the seam and still has correct mips.
+
+Signs of the first-try version, to look for in a render or a run:
+- Textures stretch into vertical streaks on cliffs
+- A hard seam runs where the projection switches
+- Cliff textures shimmer for lack of mips
+- The cliff shader takes three full material samples everywhere, flat ground included
+
+From [Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile](https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf).
+
 ## Targets and checks
 
 Five tests. Weights: for 100,000 random unit normals check that w.x + w.y + w.z is 1 within 1e-5 and that the three weights are equal at (1,1,1)/sqrt(3). Flat normal map: feed a constant (0,0,1) tangent normal and require the blended world normal to equal the geometric normal within 1 degree for all normals; the naive and swizzle-only versions fail this. Seams: render the three weights as red, green and blue on a sphere and require smooth color with no hard line; in biplanar mode an edge detector should find no one-pixel lines in the final texture. Mirroring: put a texture with a letter on a cube and read it from all six sides. Cost: confirm in a frame capture that a triplanar material issues 3 samples per map (2 for biplanar) and note the frame time against the UV version (starting thresholds). Runnable recipes: [visual](../../game-verify/visual.md).
@@ -77,6 +89,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Texturing Material Functions in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/texturing-material-functions-in-unreal-engine) (Epic Games, 2025). Reference for WorldAlignedTexture, WorldAlignedNormal, WorldCoordinate3Way and LocalAlignedTexture: inputs, outputs and the transition contrast control.
 - [UE5 Triplanar Deep Dive: From WorldAlignedTexture to High-Quality Normals (Part 1)](https://80.lv/articles/ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals-part-1) (Alina Ledeneva (80 Level), 2025). Why a naive triplanar normal in Unreal lights a sphere like a cube, how to remap each projection's normal into world space, and why to normalize after blending and handle object scale for local space.
 - [Standard Material 3D and ORM Material 3D (Triplanar Mapping)](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot Engine contributors, 2025). Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes.
+- [Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile](https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf) (Lichuan Wang, Hang Jiao (TiMi Studio Group, Tencent Games), 2025). A shipped terrain that compares triplanar, biplanar and a one-sample stochastic projection for cliffs.
 
 Shipped games:
 

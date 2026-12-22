@@ -30,6 +30,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Tangent direction: a streak that points the wrong way or breaks at a seam.
 - Roughness and base color: a wet look usually needs only these.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Fabric gets its own specular model fitted to cloth, with a lobe that peaks toward grazing angles and environment probes filtered to match it, anisotropic surfaces get a stretched GGX with its own direction, and both are separate choices beside the default material instead of tweaks to its roughness.
+
+Signs of the first-try version, to look for in a render or a run:
+- Velvet and wool look like matte plastic with no rim light
+- A fabric matches under lamps and changes character under ambient light alone
+- Brushed metal shows a round highlight
+
+From [Crafting a Next-Gen Material Pipeline for The Order: 1886](https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf).
+
 ## Targets and checks
 
 Per-layer furnace test: with base albedo 1 and a uniform white environment, print the maximum pixel value for coat strength 0, 0.5 and 1, then the same for sheen color 0, 0.5 and 1; no value may exceed 1.0 (plus 0.02), and strength 0 must match the bare material to within 1/255. Anisotropy: set strength 0 and require identical output to the isotropic path; set it to 1 on a flat quad under a point light and measure the highlight's extent along the tangent and the bitangent, which should differ by a factor above 3 at roughness 0.3. Iridescence: render a sphere with film thickness 400 nm, IOR 1.3, and print the hue at N dot V 1.0, 0.6 and 0.2; at least two of the three should differ by 30 degrees or more (starting thresholds). Runnable recipes: [visual](../../game-verify/visual.md).
@@ -75,6 +86,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [KHR_materials_iridescence](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_iridescence) (Khronos Group, 2022). Thin-film parameters with usable defaults (film IOR 1.3, thickness 100 to 400 nm), how a thickness map drives them, and how the base is weighted to stay energy conserving.
 - [A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence](https://belcour.github.io/blog/research/publication/2017/05/01/brdf-thin-film.html) (Laurent Belcour, Pascal Barla, 2017). How to anti-alias thin-film interference so an RGB renderer can show it, and how to plug it into microfacet Fresnel. The project page links the paper, code and slides.
 - [Overview of Substrate Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine) (Epic Games, 2025). Unreal's layering model: Slab BSDF with fuzz, anisotropy and second roughness, Vertical Layer for coats, Horizontal Blend for mixes, the Thin-Film helper, and the warning that Substrate Add is not energy plausible.
+- [Crafting a Next-Gen Material Pipeline for The Order: 1886](https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf) (David Neubelt and Matt Pettineo, 2013). A shipped game's cloth and anisotropic models beside its default material, with the reasons cloth needed its own.
 
 Shipped games:
 

@@ -33,6 +33,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Resolution and denoising: flicker against cost.
 - Planar reflection or ray tracing: the fix for one flat mirror or for things off screen.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Killzone Shadow Fall traces at half resolution and falls back from the screen ray to placed, parallax-corrected cubemaps and then to a background cubemap. It picks blur from surface roughness and ray length through a filtered mip chain, reprojects the previous reflection to remove jitter, takes reflected color from the previous frame so particles and earlier bounces appear, and fades hits near the screen edges.
+
+Signs of the first-try version, to look for in a render or a run:
+- Black or missing patches where the reflected ray leaves the screen
+- Reflections equally sharp on rough and smooth floors, or as sharp far from the contact point as at it
+- Reflections that crawl or sparkle while the camera is still
+
+Measured cost: About 2.8 ms on PS4 at 1080p in the 2014 talk, a figure that includes the full-resolution pass that also applies cubemaps, ambient occlusion and volumetrics.
+
+From [Reflections and Volumetrics of Killzone Shadow Fall](https://advances.realtimerendering.com/s2014/valient/Valient_Siggraph14_Killzone.pptx).
+
 ## Targets and checks
 
 Render a debug mask of hit (green) and miss (red) pixels; tilting the camera down should increase misses, and every miss must show the probe, never black. Move an object toward the screen edge and confirm its reflection fades out smoothly. Check thin objects (poles, railings) for streaks and lower thickness until they are gone. Time the pass with a GPU timer, once facing a wet floor and once a dry wall, and compare the worst case with your budget. Runnable recipes: [visual](../../game-verify/visual.md).

@@ -33,6 +33,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Tone curve and bloom: they change the flat colors you picked.
 - Light direction: a light per character often fixes a face at once.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Guilty Gear Xrd steps N dot L at a threshold that artists offset per vertex, lights each character with its own light vector (animated in cutscenes), hand-edits vertex normals on every major feature, and gets the shadow color from a second tint texture multiplied over the base color, so skin shades toward red. Its characters average about 40,000 triangles with detail modeled in geometry.
+
+Signs of the first-try version, to look for in a render or a run:
+- Blotchy or jagged shadow shapes on a face, coming from automatically computed normals
+- Every shadow is the base color times the same gray
+- Shadow or line detail painted in textures turns into pixel stairs in a close-up
+
+From [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E).
+
 ## Targets and checks
 
 Render a debug view of N dot L as grayscale next to the toon result and check that the band edge lies where ndl crosses your threshold. Count distinct luminance levels in the lit result of a sphere: with two bands plus a specular blob and rim you should see about 4 distinct tones and no gradient pixels except in an edge at most 2 pixels wide. Rotate the light through 360 degrees over 120 frames and count pixels that flip band per frame: it should be smooth, with no flicker. Zoom to 800 percent on a band edge to confirm there is no stair-stepping. On a mid-gray material check that the darkest shadow channel stays above about 0.05, so shadows are tinted, not black. Runnable recipes: [visual](../../game-verify/visual.md).

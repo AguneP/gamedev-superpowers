@@ -18,6 +18,30 @@ Look for it when the frame rate falls as the camera enters smoke, grass or fire,
 
 Do not spend time on overdraw before confirming you are pixel-bound: set the render scale to 0.5 or lower the window size, and if GPU time does not fall by a clear margin, overdraw is not your problem. It rarely matters for opaque scenes (early depth tests skip hidden pixels) or for a single smoke puff on desktop. It matters on mobile, with full-screen smoke, grass and layered UI. Cutting the particle count while each particle gets bigger usually makes it worse; shrink or trim the quads instead.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- layer count of particles, foliage and interface: the multiplier
+- empty texels inside quads: fill spent on nothing
+- opaque draw order and depth prepass: hidden pixels shaded
+- pixel shader cost per layer: what each layer costs
+- resolution of the transparent pass: fill against sharpness
+- alpha test and discard: whether early depth still works
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Particle and cloud sprites are drawn as polygons fitted to their visible texels by a tool instead of full quads, with more corners where the fill saved is worth the vertices and atlas neighbors kept out.
+
+Signs of the first-try version, to look for in a render or a run:
+- The overdraw view shows solid rectangles around smoke, clouds or leaves
+- Frame time climbs when the camera is inside an effect
+- Large transparent margins in sprite textures
+
+Measured cost: In Just Cause 2, 4 vertices per sprite for clouds and 8 for particle effects; trimming the cloud atlas more than doubled its performance.
+
+From [Graphics Gems for Games: Findings from Avalanche Studios](https://advances.realtimerendering.com/s2012/Avalanche/Persson_GraphicsGemsForGames.pptx).
+
 ## Targets and checks
 
 Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. Compare coverage before and after with the same effect and camera. Time the particle and composite passes together and require a net saving at the target quality. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects. Runnable recipes: [performance](../../game-verify/performance.md).

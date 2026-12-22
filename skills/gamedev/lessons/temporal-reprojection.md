@@ -20,6 +20,29 @@ Build or tune this layer when you adopt TAA, a temporal upscaler (TSR, FSR 2, DL
 
 Do not write your own temporal resolver if the engine already ships TAA, TSR, STP or FSR 2: enable it and spend the time making motion vectors correct. Skip temporal techniques in pixel-art, 2D and integer-scaled games, in VR titles that already run clean on forward MSAA, and in scenes where most surfaces cannot produce a correct vector. If you only need smoother edges on a static or slow game, SMAA or MSAA is smaller, has no ghosting and needs no motion vectors.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- motion vector coverage: what ghosts
+- disocclusion handling: trails behind moving edges
+- history constraint: ghosting against flicker
+- blend weight: stability against lag
+- history filter: blur after many frames
+- jitter sequence: which detail is recovered
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: History is fetched with camera and per-object velocity, taking the velocity of the closest depth in a 3x3 neighborhood so moving edges carry their background correctly, and is clipped toward the colors around the current pixel before blending, with motion blur covering where it has to be thrown away.
+
+Signs of the first-try version, to look for in a render or a run:
+- Ghost trails behind characters
+- A halo of aliasing around moving silhouettes
+- Transparent or unwritten motion smears
+- History survives a camera cut
+
+From [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.gdcvault.com/play/1022970/Temporal-Reprojection-Anti-Aliasing-in).
+
 ## Targets and checks
 
 Add a debug view that prints motion vector length in pixels. With a static camera and a static scene the maximum should stay under about 0.05 px once jitter is removed, and a constant pan across a flat wall should show one smooth value; animated characters, particles and scrolling surfaces should each differ from their background. Ghost test: move a bright 32 px square at 10 px per frame across black, capture the frame, and measure the trail behind it, which should be no more than about 2-3 px; check that the measured vector maps a point back 10 px, then zero the vector and confirm this correspondence test fails. Flicker test: hold the camera still on a fence for 120 frames and check that the mean absolute difference between consecutive resolved frames stays within a few levels of 255. Log the share of pixels where history was clipped: in a still scene it should settle near the share of edge pixels, and compare against a known-good capture of this scene. Runnable recipes: [performance](../../game-verify/performance.md).

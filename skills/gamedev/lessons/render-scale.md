@@ -20,6 +20,29 @@ Whenever the GPU is the bottleneck and the content varies: open worlds, effects-
 
 Do not add dynamic resolution to a CPU-bound game: set the scale to 0.5 and if frame time hardly drops, pixels are not the bottleneck. If GPU time is steady and a fixed scale or a settings slider already meets the budget on your lowest device, skip the controller. Pixel-art and 2D games should use integer scaling, not a fractional scale. Never drive it from fps or CPU time, and never scale the UI with the scene.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- internal resolution range: GPU time against sharpness
+- controller response: how fast it drops and recovers
+- upscaling filter and history: what the lower resolution looks like
+- jitter pattern: detail recovered over frames
+- which passes scale: interface and text stay native
+- CPU-bound frames: where scaling gains nothing
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Internal resolution follows the load from any size in its range, not only half or full, a temporal upsampler always outputs the same size and adapts its subpixel jitter to motion, so the picture degrades gradually from supersampled to native.
+
+Signs of the first-try version, to look for in a render or a run:
+- Sharpness jumps between two fixed levels
+- The output size itself changes
+- Thin lines shimmer at low scale
+- The interface blurs with the scene
+
+From [Dynamic Temporal Antialiasing and Upsampling in Call of Duty](https://www.activision.com/cdn/research/Dynamic_Temporal_Antialiasing_and_Upsampling_in_Call_of_Duty_v4.pdf).
+
 ## Targets and checks
 
 First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; separate fixed GPU work from pixel cost. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Check that the scale holds steady between thresholds, falls above the high threshold and recovers below the low one. Report missed deadlines at minimum scale. Check that the scale never goes below your minimum (for example 0.6), and a steady workload does not cause repeated oscillations. Take a screenshot and check that the UI is still sharp at native resolution. Runnable recipes: [performance](../../game-verify/performance.md).

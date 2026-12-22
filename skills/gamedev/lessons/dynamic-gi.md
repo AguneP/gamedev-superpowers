@@ -13,6 +13,30 @@ Track what a probe can see as a room changes. Background for people (explanation
 
 Use baked lightmaps when geometry and lighting never change.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Trace representation: distance fields are cheap and coarse, hardware rays match the meshes and suffer under overlapping instances.
+- Lighting cache and its update budget: how fast indirect light follows a change.
+- Rays per pixel and spatial and temporal reuse: noise against lag.
+- Geometry thickness: walls thinner than the representation leak.
+- Screen traces in front of the world trace: fine contact detail, lost at the screen edges.
+- Emissive size: small bright emitters are the hardest source of noise.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Lumen traces rays against a simplified scene and looks up lighting from a surface cache that holds material and lighting on cards, updated under a fixed budget each frame and fed back into itself for multiple bounces; a final gather traces few rays adaptively and reuses them across neighbors and frames.
+
+Signs of the first-try version, to look for in a render or a run:
+- Light bleeds through walls or appears inside sealed rooms
+- Splotches that boil on indoor walls lit mostly by bounce
+- Indirect light stays for seconds after the lamp that made it is off
+
+Measured cost: Final gather tracing alone took 0.94 to 1.83 ms with software tracing on PS5 at 1080p across three Epic demos.
+
+From [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf).
+
 ## Targets and checks
 
 Close a door and plot leak intensity and frames to settle. Check probes inside geometry before raising ray count. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

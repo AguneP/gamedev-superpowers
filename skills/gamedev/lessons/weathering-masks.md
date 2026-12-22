@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Mask source: baked curvature and AO for wear and grime, slope and height for rain and snow.
 - Noise: how clean the edge of each mask is.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Accumulation is computed from how far the surface normal, normal map included, faces up, a top-down depth map keeps it off everything under cover, its edges thin out and are broken by noise, and objects pick up the ground material where they meet it, so no model needs a second painted texture set.
+
+Signs of the first-try version, to look for in a render or a run:
+- Snow or dust lies under roofs and inside objects
+- It ends in a clean line at a fixed angle
+- Rocks and props sit on snowy ground with clean bases
+- Changing the amount means swapping textures
+
+From [Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2](https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech).
+
 ## Targets and checks
 
 Add one debug view per mask (edge wear, cavity, wet, pool, snow) in grayscale, and check each on a cube, a sphere and a rotated prop. Check that on an exposed horizontal patch at wet = 1 and porosity 1 the albedo is multiplied by 0.2 (Lagarde's chosen floor; his measured data spans 0.2 to 1.0), that a metal albedo does not change, and that puddle pixels have roughness near 0.02 and a flat normal. At snow = 1 the faces with dot(worldNormal, worldUp) below 0.5 must be unchanged, and a surface under a roof must stay clear. Compare GPU time with all effects on and with all at 0; the branch for amount 0 should cost close to nothing if you skip it. Runnable recipes: [visual](../../game-verify/visual.md).

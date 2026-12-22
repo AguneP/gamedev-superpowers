@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Normal map mips, geometric filtering and TAA: sparkle.
 - Minimum roughness and light size: single hot pixels.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: GGX distribution with roughness squared into alpha, a matched Smith visibility term and Schlick Fresnel light both the analytic lights and the environment, which is read from a prefiltered cubemap and a lookup table of roughness against view angle, so a material keeps its character under either kind of light.
+
+Signs of the first-try version, to look for in a render or a run:
+- A material looks glossy under a lamp and matte under the sky, or the reverse
+- Rough spheres show no broad highlight
+- Reflections stay sharp as roughness rises
+- Rims of rough objects glow or go black
+
+From [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf).
+
 ## Targets and checks
 
 Run three checks. White furnace: render spheres with base color 1, metallic 1 and roughness 0, 0.25, 0.5, 0.75 and 1 in a uniform white environment with tone mapping off, and print each sphere's mean; with compensation every mean should be within 3 percent of 1.0, and without it the roughness 1 sphere should read well below 1 (Kulla and Conty report close to 60 percent missing). Normalization: integrate D(h) * cos(theta_h) over the hemisphere numerically for alpha 0.1, 0.5 and 1; each should come out within 1 percent of 1. Sparkle: rotate a roughness 0.15 sphere with a high-frequency normal map for 120 frames and record the per-pixel standard deviation of highlight luminance; specular AA should cut it by at least half while the mean highlight brightness moves less than 10 percent (starting thresholds). Runnable recipes: [visual](../../game-verify/visual.md).

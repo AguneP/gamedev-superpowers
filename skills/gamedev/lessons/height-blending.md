@@ -30,6 +30,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Blend window: how hard the edge is. Very small values shimmer at distance.
 - Which channels use the weights: if normals or roughness still cross-fade, the edge looks blurred.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Near the camera the layers blend by their height maps and painted weight with an adjustable sharpness, so one material fills the low spots of the other, and with distance the blend eases into a plain linear one because the small mips of the height maps make height blending blocky.
+
+Signs of the first-try version, to look for in a render or a run:
+- Transitions look like a soft cross-fade up close
+- The same blend turns blocky or speckled in the distance
+- Raising the sharpness leaves hard aliased edges
+
+From [Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile](https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf).
+
 ## Targets and checks
 
 Render the debug view that shows the winning layer as a flat color next to the normal output, and check at a sand-to-rock border that the border follows the stone shapes and not a straight soft line. Check that a pixel painted at weight 1 for one layer shows only that layer (the other three w_i must be exactly 0). Try a high unpainted layer beside three painted layers, empty paint and zero width. Require finite nonnegative weights summing to one and the specified fallback. Measure packed and separate height inputs against plain blending on the target GPU. Runnable recipes: [visual](../../game-verify/visual.md).

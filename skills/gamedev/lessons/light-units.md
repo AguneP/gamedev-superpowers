@@ -20,6 +20,29 @@ Use physical units for realistic or mixed indoor and outdoor games, day and nigh
 
 Do not move a finished stylized or single-condition game to physical units only because it is more correct: a fixed exposure and a short table of ratios is simpler and less risky. Do not use physical units to fix flat or ugly lighting; they only make lights consistent. Check color maps, normal maps and tone mapping, then use the image-based lighting lesson for reflections and indirect fill. Skip auto exposure when brightness is gameplay (competitive shooters, puzzle games with fixed palettes) and use a fixed EV100. If you use an engine without physical units for the render pipeline (Unity URP), keep a table of relative intensities and do not invent lux.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- light intensity and its unit: whether values compare across light types
+- exposure value: what reads as bright
+- pre-exposure and buffer format: banding and clipping
+- sky and emissive values: whether they agree with the lights
+- attenuation window radius: cost against physical falloff
+- bloom and eye adaptation: how intensity is perceived
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Lights are authored in physical units, the camera's exposure is set in EV100, pre-exposed values keep precision, results are checked against measurements and the Sunny 16 rule, and a debug view shows incident illuminance for lighting artists.
+
+Signs of the first-try version, to look for in a render or a run:
+- Intensities are unitless numbers tuned per scene
+- A light that works by day is invisible or blinding by night
+- Banding or clipping when real sun values are used
+- Nobody can read how much light reaches a surface
+
+From [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf).
+
 ## Targets and checks
 
 Print EV100, the exposure scale and the luminance at screen center every frame. Use the worked example’s exposure scale of 1 / (1.2 × 2^EV100) with adaptation disabled. Check that a 0.18-albedo card facing a 100,000 lux sun at f/16, 1/100 s, ISO 100 (EV100 14.64) gives a linear pixel of 0.19 plus or minus 0.02 before the tone curve; the same card under 500 lux gives about 0.001, so use EV100 near 7.05 for a linear 0.18. EV100 8.5 applies to the 0.5-albedo wall. Change aperture by one stop: the pixel value must double or halve. Convert an 800 lm point light to candela (63.7 cd) and measure illuminance on a facing wall: 63.7 lux at 1 m and 15.9 lux at 2 m. For color temperature, 6500 K must output (1, 1, 1) within 0.02 and 2700 K must have R > G > B with B/R below 0.25. Log the maximum scene luminance after pre-exposure; it must stay below 65504 in half-float buffers. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

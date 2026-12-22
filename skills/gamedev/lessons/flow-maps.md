@@ -20,6 +20,32 @@ Use it where the direction of motion matters and varies: rivers around rocks, st
 
 Do not use a flow map for open sea (use real wave geometry), for a uniform current (scroll the UV), for water the player disturbs (a baked map cannot react: use a render-to-texture ripple or a wake simulation on top), or when the surface is seen from so far away that scrolling normals look identical. A single scrolled normal map is the smaller thing to try first; reach for flow when the direction changes across the surface and the player notices it.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- flow direction field: whether water goes around obstacles and follows the banks
+- distortion strength: how far the texture stretches before it resets
+- cycle speed: how fast the reset comes around
+- two-layer phase offset and per-layer UV offset: hiding the reset and the repeat
+- phase noise: breaking up a pulse that hits the whole surface at once
+- normal strength by speed: calm water against fast water
+- flow map and normal map resolution and tiling: detail against repetition
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: A hand-authored or baked low-resolution flow map drives two layers half a cycle apart, each with its own UV offset so the repeat does not show, with noise on the phase to remove pulsing and normal strength scaled by flow speed, so slow water lies flat and fast water is rough.
+
+Signs of the first-try version, to look for in a render or a run:
+- The whole surface brightens or sharpens on a beat
+- The texture smears into streaks before it resets
+- The same ripple shape returns every cycle
+- Water at the bank moves as fast and as rough as in midstream
+
+Measured cost: In Left 4 Dead 2 and Portal 2, compared with two scrolling normal maps: 2 more texture fetches and 21 more arithmetic instructions.
+
+From [Water Flow in Portal 2](https://cdn.cloudflare.steamstatic.com/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf).
+
 ## Targets and checks
 
 Set the flow strength to 0 and the surface must show a static, non-popping texture. Log wA + wB for 1,000 random times and check they stay within 0.001 of 1. Capture frames just before and after a reset, with noise off: the mean absolute difference should be under 2 percent of the full range. With the noise off, all pixels reset together, so a plot of the image's contrast over time should show a beat at 2 / cycle (it dips each time both layers weigh one half); with noise on, that beat should flatten. Draw the flow vectors as arrows over the surface and check they follow the banks and go around obstacles. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

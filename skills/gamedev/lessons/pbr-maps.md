@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Exposure and tone mapping: make correct materials look flat or burnt.
 - Smoothness or roughness: an inverted map swaps shiny and dull.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Every material fills the same few attributes, base color, smoothness, metal mask, reflectance and normal, chosen so decals can blend them, fine crevices come from a baked micro-occlusion applied to direct and indirect light, and debug views flag texture values outside their valid range for artists.
+
+Signs of the first-try version, to look for in a render or a run:
+- Materials that look right in one lighting and wrong in another
+- Base color maps with shadows or near-black and near-white values
+- Nobody can tell which texture is out of range without opening it
+- Crevices lit as brightly as the surface
+
+From [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf).
+
 ## Targets and checks
 
 Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check that base color has no pixel below about 40 or above about 240 in sRGB (2% to 87% of light), apart from metals. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses. Runnable recipes: [visual](../../game-verify/visual.md).

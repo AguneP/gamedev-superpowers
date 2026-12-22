@@ -20,6 +20,29 @@ Use Hi-Z culling in scenes with heavy occlusion: cities, interiors, forests, ter
 
 Skip it for open, flat scenes with little occlusion and for small object counts where frustum culling suffices. For static levels that never change, baked visibility (PVS, portals) is cheaper at runtime.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- which depth builds the pyramid: how stale the occluders are
+- second test pass: whether newly visible objects pop
+- reduction rule and depth convention: false culling against weak culling
+- bounds tightness: how often an object passes that could be rejected
+- object against cluster tests: granularity
+- views covered, main and shadow: where the saving shows
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Culling runs in two phases: objects and clusters are tested against the depth pyramid of the last frame and the survivors drawn, the pyramid is rebuilt, and only what was rejected is tested again and drawn if it is now visible, with no separate low-poly occluder pass.
+
+Signs of the first-try version, to look for in a render or a run:
+- Objects blink or arrive a frame late after a camera turn
+- A hand-made occluder mesh has to be maintained
+- Things visible through a gap vanish
+- Nothing extra is culled indoors
+
+From [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf).
+
 ## Targets and checks
 
 Render a debug view coloring culled objects; walk behind a large wall and check most objects behind it are culled. Spin the camera 180 degrees in one frame and confirm no object appears a frame late (phase 2 catches it). Count tests, culls and draws per frame and log the compute pass time; it should be a small fraction of the draw time it saves. Check objects crossing the near plane are always visible. Runnable recipes: [performance](../../game-verify/performance.md).

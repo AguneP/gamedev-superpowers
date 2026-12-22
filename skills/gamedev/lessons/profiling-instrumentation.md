@@ -20,6 +20,29 @@ Always, before optimizing anything, and continuously in CI or nightly builds on 
 
 For a stated scale target, count work at that scale before settling on one bottleneck. Check simulation, animation and rendering independently. A grid can cut proximity tests while leaving a pose update and several draws per character. Read the draw calls lesson for animated crowds. Implement the changes the counts justify, even when you cannot run a capture. Mark estimates as estimates and give a way to test them. Do not spend hours building a custom marker and counter system before you have one real capture; start with a single capture and add scopes only where it shows an unexplained block. Do not put a marker inside a per-entity or per-pixel inner loop: the marker costs more than the code and distorts the result. Numbers taken in the editor, with vsync on, or in a build with verbose logging say nothing about the shipped game, so do not optimize from them. If frames already hold the target with no visible hitch, add top-level scopes per system and stop.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- markers and counters: what a slow frame can be traced to
+- test route and locations: whether the worst places are measured
+- how often it runs: how close to the change a regression is caught
+- percentage of time on target against average: whether spikes show
+- stored history: comparison with last week
+- screenshots beside numbers: whether the build drew what it should
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Every check-in is built and run with a screenshot and stats tied to it, and each night the game is teleported to the known worst places in every level, stays a while, and records the share of time at target frame rate with CPU and GPU times, shown against the night before so a regression leads to its change.
+
+Signs of the first-try version, to look for in a render or a run:
+- Performance is measured by hand near the end
+- Only an average frame rate is kept
+- A slowdown cannot be traced to a change
+- A build that renders nothing still reports good numbers
+
+From [Automated Testing and Profiling for Call of Duty](https://www.youtube.com/watch?v=8d0wzyiikXM).
+
 ## Targets and checks
 
 Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. For a single hitch compare the worst frame and the affected scope too. For memory growth, compare live allocations after repeated runs return to the same state. Runnable recipes: [performance](../../game-verify/performance.md).

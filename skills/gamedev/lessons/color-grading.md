@@ -32,6 +32,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Blend weight between areas: how sudden the mood change is.
 - Sliders: saturation or contrast alone need no texture.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Grades are authored in a standard grading tool on the HDR image and stored as a 33-point 3D lookup table in a perceptual HDR encoding with 10 bits, sampled before the display mapping, so one grade serves SDR and HDR screens.
+
+Signs of the first-try version, to look for in a render or a run:
+- Banding or hue shifts in gradients after grading
+- Highlights clip at white because the table only takes values up to one
+- SDR and HDR outputs need separate grades
+- Effects change hue when the tone mapper changes
+
+From [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite).
+
 ## Targets and checks
 
 Feed a neutral LUT through the pipeline and compare the output with the input on a gradient and a gray ramp: the maximum difference per channel should be at most 1 of 255 (one 8-bit level). Then grade one screenshot in the photo editor, bake the same change into the LUT and compare the game with the edited screenshot: they should agree within 2 of 255, also in the darks. Render a dark ramp from 0 to 0.1 through the real LUT and count distinct output levels; a 16-point LUT or an 8-bit LUT on HDR input shows steps that a 32-point LUT does not. Compare screenshots with intensity 0 against the ungraded baseline and they must be identical. Confirm the LUT texture import settings (sRGB off, no compression, no mipmaps, clamp) by re-running the neutral test after every reimport. Runnable recipes: [visual](../../game-verify/visual.md).

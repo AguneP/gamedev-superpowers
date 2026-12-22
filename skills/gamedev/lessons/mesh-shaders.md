@@ -20,6 +20,28 @@ Use mesh shaders for dense static geometry, GPU-driven renderers and procedural 
 
 Skip mesh shaders for low-poly or stylized games, mobile targets without support, and teams without a GPU-driven renderer to plug them into. They do not reduce pixel shading cost, which is the usual bottleneck.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- meshlet size: culling precision against per-meshlet cost
+- per-meshlet frustum, cone and occlusion tests: how much is rejected
+- task stage amplification: whether it saves more than it costs
+- payload and vertex output size: bandwidth between stages
+- level of detail selection: tiny triangles
+- fallback path: hardware without mesh shaders
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: A GPU-driven pipeline culls whole meshes and then their meshlets, tests occlusion with everything in the scene able to occlude, down to single-pixel precision, and draws only what survives.
+
+Signs of the first-try version, to look for in a render or a run:
+- A whole mesh is submitted when a corner of it shows
+- Only hand-picked occluders hide anything
+- Meshlet bounds are never tested
+
+From [How Northlight makes Alan Wake 2 shine](https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine).
+
 ## Targets and checks
 
 Count meshlets tested and culled per test per frame; on a closed mesh about half of the triangles face away, so that is the ceiling for cone culling; the culled share must rise when meshlets get smaller. Zero means a wrong sign or cutoff. Then fly close along the surface and compare with cone culling off: any hole means the test is too aggressive. Compare vertex shader invocations (pipeline statistics query) between the classic and mesh path. Profile the task shader pass; it should cost far less than the vertex work it saves. Check the fallback path renders identically. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -54,6 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Advanced API Performance: Mesh Shaders](https://developer.nvidia.com/blog/advanced-api-performance-mesh-shaders/) (NVIDIA, 2021). Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster.
 - [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar (Ubisoft Montreal), Sebastian Aaltonen (RedLynx), 2015). Culling small triangle clusters on the GPU with compute, before mesh shaders existed: the route left when the hardware lacks them.
 - [Performance Comparison of Meshlet Generation Strategies](https://jcgt.org/published/0012/02/01/paper-lowres.pdf) (Mark Bo Jensen, Jeppe Revall Frisvad, J. Andreas Bærentzen, 2023). Measures how the way a mesh is cut into meshlets changes render time, from 70 thousand to 39 million triangles; local, greedy builders come out ahead on the NVIDIA hardware tested.
+- [How Northlight makes Alan Wake 2 shine](https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine) (Remedy Entertainment, 2023). A shipped game's short account of its mesh shader pipeline with mesh and meshlet culling.
 
 Shipped games:
 

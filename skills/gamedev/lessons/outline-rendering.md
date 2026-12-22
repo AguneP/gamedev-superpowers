@@ -33,6 +33,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Contrast with the background: rim light or a brighter backdrop can replace the line.
 - Normal maps in the buffer: noise on flat surfaces.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Arc System Works draws its Guilty Gear outlines as an inverted hull whose width follows camera distance and field of view, is scaled per vertex from a vertex color channel, can be pushed back in depth to hide lines, and is extruded along a second set of smooth normals (stored in the unused tangent) so lighting normals stay free to be hard or hand-edited.
+
+Signs of the first-try version, to look for in a render or a run:
+- Gaps in the outline at hard edges or where normals were edited for lighting
+- Lines heavy in close-ups and lost in long shots, or changing weight when the camera zooms its field of view
+- One width everywhere, with no places thinned or switched off
+
+From [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng).
+
 ## Targets and checks
 
 Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer: doubling the width should add one pass. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change. Runnable recipes: [visual](../../game-verify/visual.md).

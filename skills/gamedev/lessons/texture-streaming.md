@@ -27,6 +27,20 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Level of detail bias and quality settings: can cap the resolution below what streaming delivers.
 - Disk and decompression: the real limit on slow drives.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Small mips stay resident, larger ones are added and dropped one at a time and ranked by how many screen pixels each would actually cover, not just by visibility, using coverage precomputed offline for static geometry, with a memory budget, a cap on uploads per frame and debug views that show wanted against loaded mips.
+
+Signs of the first-try version, to look for in a render or a run:
+- A surface behind a doorway loads sharp while the wall around it stays blurry
+- Textures pop or stay soft after a fast turn or spawn
+- Memory keeps growing with content
+- No view shows which mip is missing
+
+Measured cost: Titanfall 2: under a millisecond of CPU time in a typical busy scene, about half of it gathering coverage.
+
+From [Efficient Texture Streaming in Titanfall 2](https://www.youtube.com/watch?v=4BuvKotqpWo).
+
 ## Targets and checks
 
 Replay a camera cut cold and warm. Record frames to sharpness, peak bytes and repeated uploads. Runnable recipes: [visual](../../game-verify/visual.md).

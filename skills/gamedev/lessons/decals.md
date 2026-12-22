@@ -32,6 +32,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Pixels covered and overlap: GPU time follows these more than the number of decals.
 - Layers or cull mask: which objects can be marked at all.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Each decal is a thin box that rebuilds the surface position from depth and discards what falls outside, stretched sides are removed by comparing the box direction with the surface normal in the G-buffer (60 degrees worked), and the boxes are kept thin so early depth testing rejects most pixels; artists use them for decoration as well as effects.
+
+Signs of the first-try version, to look for in a render or a run:
+- Streaks smear down the sides of steps and pipes
+- A decal vanishes when the camera moves inside its box
+- Large overlapping marks after explosions drop the frame rate
+- Decals appear on only a few surfaces and only as bullet holes
+
+From [Screen Space Decals in Warhammer 40,000: Space Marine](https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854).
+
 ## Targets and checks
 
 Draw the decal boxes in wireframe and an overdraw heat map. Check that a decal that touches no surface produces zero pixels, and that moving the box by 1 meter moves the mark without a seam. Print the number of active decals per frame (should be at or under the cap) and the screen fraction covered by the largest box; under about 25 percent is a good starting target. Put a decal on a wall that meets a floor at 90 degrees and confirm the angle fade removes the stretched part on the floor. Capture GPU time with 0, 64 and 256 decals; expect it to grow roughly with covered pixels, not with the count. Runnable recipes: [visual](../../game-verify/visual.md).

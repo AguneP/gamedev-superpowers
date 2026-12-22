@@ -20,6 +20,31 @@ Use it when the time of day changes, the player can see the horizon at dawn or d
 
 Do not build a physical atmosphere for a game with a fixed time of day, a stylized palette, or a ceiling the player never looks past; paint or bake a sky and match the light color to it. Do not run a nested per-pixel march at full resolution every frame; precompute transmittance and a sky-view texture. If you only need a sunset mood, key a few colors to sun elevation first and see whether that is already enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Rayleigh, Mie and ozone coefficients and scale heights: sky color and haze
+- multiple scattering: brightness of thick atmosphere and the horizon
+- step counts and LUT resolutions: banding against cost
+- sun transmittance on scene lights: whether geometry matches the sky at sunset
+- aerial perspective range and resolution: depth of distant geometry
+- exposure and tone mapping: whether the sun-facing sky clips
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Small lookup tables for transmittance, multiple scattering, the sky view and aerial perspective replace per-pixel ray marching, include multiple scattering, update as the sun moves, and apply the same atmosphere to distant geometry as to the sky.
+
+Signs of the first-try version, to look for in a render or a run:
+- Distant mountains keep their full contrast against a hazy sky
+- The sky goes too dark in a dense atmosphere or near the horizon at sunset
+- Bands show near the horizon
+- The sky changes with the time of day while the light on geometry does not
+
+Measured cost: 0.31 ms at 1280x720 on an NVIDIA 1080 with all tables updated; about 1 ms for the sky in Fortnite on an iPhone 6s.
+
+From [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf).
+
 ## Targets and checks
 
 Render the sky at sun elevations of 90, 30, 10, 0 and -6 degrees and log the zenith and horizon colors: at noon the zenith should have blue greater than green greater than red; near 0 degrees the horizon toward the sun should be orange or red and the zenith darker. For Earth coefficients, the sun-to-ground transmittance at the zenith without ozone should be near (0.95, 0.89, 0.76). Render a gray ramp from zenith to horizon and look for banding. Time the sky and any lookup-texture updates with a GPU timer; on a desktop GPU the sky should cost well under 0.5 ms. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

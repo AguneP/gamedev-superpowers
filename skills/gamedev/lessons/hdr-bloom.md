@@ -33,6 +33,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - First-level weighting and anti-aliasing: flicker from single hot pixels.
 - Tone curve: how white the core of the lamp looks.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Call of Duty: Advanced Warfare feeds bloom the unthresholded HDR color, downsamples with a 13-fetch filter (36 texels) instead of a single bilinear fetch, weights bright samples down by luma only on the first downsample and in separate blocks of four (a partial Karis average), then upsamples one level at a time with a 3x3 tent filter, summing as it goes, over 6 R11G11B10 mips.
+
+Signs of the first-try version, to look for in a render or a run:
+- A small bright object that moves makes the glow pulse or flicker from frame to frame: compare consecutive frames of a slow pan
+- Only pixels above a hard cutoff glow, so a surface that crosses the cutoff switches its halo on and off
+- The wide glow is blocky or shows the grid of a low level, the sign of upsampling a small mip straight to full size
+
+Measured cost: 0.35 ms for bloom on Xbox One, as reported in the 2014 talk.
+
+From [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare).
+
 ## Targets and checks
 
 Read back the HDR buffer (or a 1x1 downsample) and log the maximum luminance and the fraction of pixels above 1.0; a scene with a visible sun should have a maximum far above 1, otherwise bloom has nothing to work with. Compare screenshots with bloom on and off: with intensity 0 the output must equal the baseline exactly, and with the mix blend a flat gray image must not change and the mean of a real frame should change by less than about 2 percent. Blink a single pixel of value 10000 on and off and log the brightest bloom pixel: the weighting should cut that peak to about a third. Time the pass with a GPU timer and compare it with your budget. For scale: 0.35 ms on Xbox One in Call of Duty: Advanced Warfare (2014). Runnable recipes: [visual](../../game-verify/visual.md).

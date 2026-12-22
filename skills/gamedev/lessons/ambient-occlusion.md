@@ -20,6 +20,30 @@ Almost every 3D game with ambient or probe lighting benefits. Bake AO into textu
 
 Don't add screen-space AO to flat-shaded or heavily stylized scenes, or on top of baked AO, because corners get double dark. On mobile and standalone VR it is often too expensive; bake it. Don't turn on ray-traced AO when ray-traced GI or Lumen is already in the frame. If the picture looks flat, look at the lighting and the contrast before adding AO.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Radius in world units: sets whether the effect reads as contact shading or as a gray halo.
+- Resolution and upsampling filter: most of the cost, and halos on depth edges when the filter ignores depth.
+- Samples spread over neighbors and frames: noise against cost.
+- Where it is applied: indirect light only, or direct light gets dirtied.
+- Albedo: pale surfaces bounce light back into creases, so plain occlusion over-darkens them.
+- Thin geometry: leaves and poles cast too much occlusion in screen space.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Activision's GTAO computes occlusion at half resolution from one direction per pixel (12 steps, both sides), filters over a 4 by 4 neighborhood, rotates the directions over 6 frames with reprojection for 96 effective directions, upsamples bilaterally, limits the occlusion cast by thin objects and remaps it by albedo to stand in for multiple bounces.
+
+Signs of the first-try version, to look for in a render or a run:
+- Dark halos around leaves, railings and other thin objects that shift as the camera moves
+- Creases on white or brightly colored surfaces turn flat gray or black
+- A fixed noise or dot pattern visible on open walls
+
+Measured cost: 0.5 ms on PS4 for a game at 1080p with a half-resolution occlusion buffer.
+
+From [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://research.activision.com/publications/archives/practical-real-time-strategies-for-accurate-indirect-occlusion).
+
 ## Targets and checks
 
 Switch to the AO-only debug view and check the values: white on open surfaces, dark only in creases. Compare the direct-only buffer with AO on and off. It should be unchanged. Check that the indirect-only view darkens at contact. Take screenshots at 1 m and 5 m from the same crease to confirm the radius is in world units, and measure the AO pass at 1080p on the target GPU (aim for 1 ms or less). Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

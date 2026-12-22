@@ -20,6 +20,30 @@ Use impostors for forests, rocks and buildings far from the camera in open world
 
 Do not use impostors for objects near the camera or ones that deform (wind-swept branches up close, destructible props). For a few unique distant landmarks a low-poly LOD mesh is simpler. If memory is tighter than triangle budget, prefer low-poly LODs.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- switch distance and mesh LODs before it: visible popping against triangle count
+- view count and angle layout: how the shape jumps as the camera circles
+- stored channels: whether impostors take scene lighting like the mesh
+- depth per texel: side lighting and intersecting cards
+- motion on the impostor: whether the far forest freezes
+- alpha coverage and mips: whether crowns thin with distance
+- atlas resolution and memory: sharpness
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Trees step through mesh levels before the impostor, which stores albedo, normals and material from views around and above, is pushed into relief by a depth value on a tessellated card so side light and overlapping trees hold up, and keeps a little branch and leaf motion.
+
+Signs of the first-try version, to look for in a render or a run:
+- The distant forest is lit differently from the near one or stands perfectly still
+- Crowns look like flat cards under a low sun
+- Trees cut each other along straight lines
+- The shape jumps when circling or a line shows where mesh turns to card
+
+From [Rendering the World of Far Cry 4](https://www.youtube.com/watch?v=rD6KcxcCl_8).
+
 ## Targets and checks
 
 Orbit a lone impostor tree 360 degrees and from above: it must keep showing the matching side with no visible jumps between cells. Compare a screenshot of mesh and impostor at the switch distance: silhouette, color and lighting should match. Log triangles and draw calls for the forest with impostors on and off, and the atlas memory per species. Fly through and confirm there is no ring of popping where the switch happens. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

@@ -20,6 +20,29 @@ Probes always, as the fallback. SSR for wet floors, water and polished surfaces 
 
 Don't turn on screen-space or ray-traced reflections everywhere. Matte surfaces (roughness above about 0.4) look the same with a probe, and mobile and VR usually can't afford more than probes. Use planar reflections only for a single flat mirror or water surface, since each one costs a second render. In a mostly matte level, well-placed box-projected probes are enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- source, probe, screen space, planar or ray traced: what can appear in the reflection
+- probe placement and proxy shape: whether it lines up with the room
+- blend weights and volumes: popping and seams
+- roughness filtering: sharpness against material
+- screen space ray steps and fallback: holes and edge fade
+- occlusion of reflections: glow in closed corners
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Local cubemaps placed per room are corrected for parallax against a proxy shape and blended by influence volumes, with smaller volumes taking priority and weights that reach full and zero at their boundaries, so reflections line up with the room and never pop.
+
+Signs of the first-try version, to look for in a render or a run:
+- Reflections of windows and doors slide or sit in the wrong place as the camera moves
+- Lighting seams on the floor between neighboring objects
+- A visible pop when crossing into another room
+- The outdoor sky reflected indoors
+
+From [Image-based Lighting approaches and parallax-corrected cubemap](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/).
+
 ## Targets and checks
 
 Set up a reflective floor with an object just off screen and compare SSR on and off: force a miss with ray tracing off. Compare the result against the probe-only view at the same pixels. Rotate the camera and check that the reflected walls stay aligned. Pitch the camera down and sweep objects across the screen edge to check the reflection fades instead of cutting. Measure each technique's GPU time separately, and compare a probe's average brightness with the room's lighting; they should be within about 2x. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

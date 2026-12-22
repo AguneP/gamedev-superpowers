@@ -28,6 +28,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Texture density and phase: bricks that jump at the joint; use world-aligned or tiling textures.
 - Walls without thickness: light and shadow leak through although nothing is open.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Each kit starts as untextured proof pieces that fix the footprint, pivots and names, moves to graybox of the most used pieces before any final art, and is stress-tested in the editor the whole way by looping halls back on themselves and stacking pieces; sub-kits use footprints that are multiples of each other, and variants and lightweight unique props delay the eye noticing reuse.
+
+Signs of the first-try version, to look for in a render or a run:
+- A hallway looped back to its start misses by a gap or overlaps
+- Walls of adjacent pieces are coplanar and flicker
+- Stacked floors intersect
+- The same piece and clutter arrangement recurs in one view
+
+From [Skyrim's Modular Approach to Level Design](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html).
+
 ## Targets and checks
 
 Write a script that loads every kit mesh and prints its bounds in world units, flagging any size that is not a whole multiple of the grid unit (tolerance 0.001) or any pivot that is not at the agreed corner. Build a test room with a straight run of 20 pieces and every corner type, and assert the gap between neighbouring bounds is 0 ± 0.001. Put a bright unlit colour behind the walls and take a screenshot to expose gaps and light leaks. Import a 1 m reference piece and confirm it measures 1 m after export scale. Runnable recipes: [visual](../../game-verify/visual.md).

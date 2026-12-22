@@ -33,6 +33,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Render resolution: a low upscaler input looks blurry whatever the AA.
 - Dynamic lights and shadows: their own shimmer is not an edge problem.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: The projection is jittered in a short repeating pattern, history is reprojected with a velocity buffer that samples the closest depth in a 3x3 neighborhood, the history color is clipped to what the current neighborhood allows, the blend keeps as much history as it can, and a little motion blur covers fast-moving places where the history is rejected.
+
+Signs of the first-try version, to look for in a render or a run:
+- Trails behind moving objects
+- Edges of moving silhouettes stay jagged
+- A shimmering or swimming still image
+- Fast turns that turn suddenly aliased
+- A soft picture with jitter visible in a still frame
+
+From [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.youtube.com/watch?v=2XXS5UyNjjU).
+
 ## Targets and checks
 
 Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -77,6 +90,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) (Chris Green, 2007). Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows.
 - [Filtering Approaches for Real-Time Anti-Aliasing](http://www.iryoku.com/aacourse/) (Jorge Jimenez, Diego Gutierrez, Jason Yang, Alexander Reshetov, Timothy Lottes, Tiago Sousa et al., 2011). Slides from the authors of MLAA, FXAA, SMAA, DLAA and the console AA variants, side by side with costs.
 - [Nvidia DLSS 2.0 vs. TAA In Unreal Engine 4](https://www.youtube.com/watch?v=JSub3PQz76M) (Tom Looman, 2021). Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article.
+- [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.youtube.com/watch?v=2XXS5UyNjjU) (Lasse Jon Fuglsang Pedersen, 2016). A shipped temporal anti-aliasing pass explained step by step, with its artifacts and what was done about each.
 
 Shipped games:
 

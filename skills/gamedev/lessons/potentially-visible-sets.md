@@ -20,6 +20,29 @@ Indoor or occluder-heavy static levels where the CPU or GPU cannot afford runtim
 
 Don't bake a PVS for open worlds, procedural or destructible levels, or levels with moving walls, and don't bother when the engine's runtime occlusion already keeps frame time in budget. Desktop and console targets with GPU occlusion culling rarely need it; it matters for mobile, standalone VR and old hardware. First measure how much hidden geometry you actually draw. Never use a PVS as exact line of sight for gameplay.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- cell size and placement: set tightness against memory
+- sealing and portals in the level: what the builder can prove hidden
+- compression: storage per level
+- bake time: how often it is rebuilt during work
+- runtime tests after the set: overdraw that remains
+- dynamic objects and doors: what a static set cannot know
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Visibility from each leaf is computed offline and stored as compressed bit vectors, levels are sealed and split with leaf count in mind to keep the sets small, and at run time only the leaves in the set of the camera's leaf are considered before frustum culling.
+
+Signs of the first-try version, to look for in a render or a run:
+- Frame time swings widely between open and closed views
+- Data grows with the square of the room count
+- Rooms vanish or appear at cell borders
+- Geometry outside the sealed level is still processed
+
+From [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md).
+
 ## Targets and checks
 
 Log draw calls and triangle counts at 20 fixed camera positions with the PVS on and off: they should drop clearly at indoor positions and stay about the same in open spots. At each position compare a render with culling on against one with culling off; any object present only in the unculled image is a leak. Put the camera outside every cell (noclip, cutscene) and check it falls back to drawing everything. Record bake time and data size and compare them with your budget. Runnable recipes: [performance](../../game-verify/performance.md).

@@ -20,6 +20,32 @@ Use it when light and shadow in the air are part of the look and the lights can 
 
 Do not use froxel fog for plain distance haze; exponential height fog costs almost nothing. Do not enable shadows for many point lights inside the volume. For one fixed shaft through a window, a soft additive cone or card is cheaper and easier to control. If the sun is always on screen, a screen-space radial blur may be all you need. On weak hardware, plan to bake or fake the fog.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- density and its falloff with height: how thick the air reads
+- froxel resolution, depth distribution and range: blockiness and leaking against cost
+- shadow lookup resolution and filtering: shaft detail against flicker
+- ambient and sky light in the fog: whether shadowed fog goes black
+- phase function: brightness toward the light
+- jitter and temporal blend: noise against ghosting
+- application to transparents and particles: whether they sit inside the fog
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Light and density go into a low-resolution volume aligned to the camera with more slices nearby, sun shadows are read from a downsampled and filtered copy of the shadow maps so shafts do not flicker, transparent objects take the same fog, and fog in shadow is lit by the sky.
+
+Signs of the first-try version, to look for in a render or a run:
+- Shafts flicker or crawl when leaves move or the camera turns
+- Glass and particles stand out sharp from the fog
+- Shadowed areas in fog turn much darker than without it
+- Depth slices show as bands
+
+Measured cost: Assassin's Creed IV: about 1.1 ms for a 160x90x64 volume or its 128-slice variant depending on the platform, 1.6 ms at double resolution.
+
+From [Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering](https://advances.realtimerendering.com/s2014/wronski/bwronski_volumetric_fog_siggraph2014.pdf).
+
 ## Targets and checks
 
 Test the extinction first: with a uniform density of 0.05 per meter and no lights, a white surface 10 meters away should show a transmittance of exp(-0.5), about 0.607, so its pixel value should be within 2 percent of 0.607 times the unfogged value. Raise the density to 10 per meter and confirm no pixel exceeds the light radiance times albedo (energy conservation). Freeze the camera and measure frame-to-frame brightness noise with jitter on: it should be under about 1 percent after the temporal blend. Time the passes with a GPU timer at 1080p and compare 8 and 16 pixel tiles; plan for about 1 to 3 ms at 8 pixels on a desktop GPU. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

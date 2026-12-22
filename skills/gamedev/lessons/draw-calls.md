@@ -19,6 +19,28 @@ Use it when the CPU side of rendering is slow: forests, crowds, bullets, modular
 
 For an unexplained slowdown, look for CPU submission cost in a capture. For a scale target, first count how many draws each object adds across all passes and project that cost to the target. Quick test: lower the resolution. If frame time drops a lot you are pixel-bound (see overdraw and render scale), and if the GPU bar is the long one, fewer calls alone may not help. Check which draws the engine actually combines. The Unity SRP Batcher reduces setup work and can still issue a draw for each mesh. Inspect the Frame Debugger or use `stat scenerendering` in Unreal. Do not merge a whole level into one mesh to cut calls, because that defeats culling.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- instancing and merging: how many calls remain for the same objects
+- material and pipeline variety: what can be merged at all
+- batch size against culling granularity: a merged mesh is drawn whole
+- shadow and depth passes: the same objects submitted again
+- API and submission threading: cost of each call
+- triangle and bounds culling: work sent to the vertex stage
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Instances are batched into single draws, a compute pass removes back-facing, off-screen and tiny triangles and writes the survivors of different meshes that share pipeline state into one index buffer drawn with one indirect call, so opaque and depth draws almost disappear.
+
+Signs of the first-try version, to look for in a render or a run:
+- Draw count tracks the number of different meshes on screen
+- Shadow passes cost as many calls as the main view
+- Vertex work is spent on triangles smaller than a pixel
+
+From [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf).
+
 ## Targets and checks
 
 Read the call count at one fixed camera spot before and after: Unity Frame Debugger event count or the Stats window Batches, Unreal `stat scenerendering` (mesh draw calls), Godot Debugger > Monitors > Draw Calls. Assert it fell by the expected factor (for 400 identical crates, from about 400 to a handful). Then check the render-thread or CPU frame time on the same camera path improved; if the count fell but ms did not, calls were not the bottleneck. Compare a screenshot to confirm per-object tint, scale and rotation survived instancing. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -56,6 +78,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §18.4 Optimization (API calls, batching, instancing)). Where draw-call cost comes from and the ordering of fixes.
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 3 Inside Geometry Instancing). The instancing methods (and their trade-offs) that cut per-object draw cost for repeated meshes.
 - [Optimizing the Graphics Pipeline With Compute](https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost.
+- [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) (Jean Geffroy, Yixin Wang and Axel Gneiting, 2020). How a shipped 60 fps shooter merged geometry and culled triangles on the GPU to get rid of most opaque draw calls.
 
 Shipped games:
 

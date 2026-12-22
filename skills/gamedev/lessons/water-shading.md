@@ -20,6 +20,30 @@ Use it for water you can see into: ponds, shores, rivers, shallow bays, pools. T
 
 Do not read the scene color and depth for deep ocean seen from far away, for opaque murky water, or for stylized water that is meant to be flat: a depth-fade alpha or a color gradient gives the shoreline for the price of one texture fetch. Skip refraction first when you must cut cost, since it needs a color copy of the whole frame; keep the depth tint, which is nearly free. Use the engine's own water (HDRP Water, Unreal Single Layer Water) rather than rebuilding it, unless you need a look it cannot do.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- absorption and scattering coefficients: the color and how fast depth hides the bed
+- Fresnel and reflection source: what the surface mirrors at grazing angles
+- normal detail near and far: ripple scale, repetition and distant sparkle
+- roughness filtering by normal variance: specular aliasing
+- refraction offset and its foreground mask: bending without smearing objects above water
+- foam sources and animation: shore, obstacles and splashes
+- flow direction: whether the surface moves the way the water would
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Ripples come from layered noise with fewer layers in the distance instead of one repeating painted normal map, rivers follow baked flow maps, specular is filtered by normal variance, artists set scattering coefficients and turbidity instead of picking a color, and foam from two phase-offset samples gathers at shores, rocks and splashes.
+
+Signs of the first-try version, to look for in a render or a run:
+- A tiling normal pattern is visible from above
+- The distance sparkles and crawls
+- Rocks and shorelines have no foam, or foam that pulses in place
+- A river's ripples ignore its bends
+
+From [Water Rendering in Far Cry 5](https://www.youtube.com/watch?v=4oDtGnQNCx4).
+
 ## Targets and checks
 
 Add a debug view of thickness in meters. Submerge a 1 m cube so its top is 0.5 m below the surface: the top face should print 0.5 ± 0.05 when looking straight down. Place a pole in front of the water, turn the depth fix off and on, and count the pole-colored pixels outside its silhouette in a screenshot: with the fix on that count should be 0. Print Fresnel at 0° (0.02 ± 0.005) and at 85° (above 0.5). With absorb = (0.4, 0.08, 0.03), the red channel of the transmitted color at 5 m should be under 15 percent of its surface value and blue above 85 percent. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

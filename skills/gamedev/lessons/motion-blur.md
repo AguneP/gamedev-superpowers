@@ -33,6 +33,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Camera and objects apart: many players dislike only the camera part.
 - Order: before bloom and the curve, so bright lights streak brightly.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Call of Duty: Advanced Warfare takes the largest velocity in 20x20 pixel tiles and in each tile's 3x3 neighborhood, blurs along it, weights every sample by depth order and by whether its blur reaches the pixel, rebuilds the background revealed inside a moving silhouette from mirrored samples, and runs a plain color average in tiles whose velocities barely differ.
+
+Signs of the first-try version, to look for in a render or a run:
+- A moving object keeps a sharp edge at its silhouette because the blur length comes from the pixel's own velocity
+- A visible step between the blur outside the silhouette and the blur inside it
+- Detailed background behind a moving object breaks into patches or ghost copies
+
+Measured cost: 0.52 ms on Xbox One for a running scene, as reported in the 2014 talk.
+
+From [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare).
+
 ## Targets and checks
 
 Spin an object in front of a static background and check the blur extends past its silhouette onto the background. Walk a character on the spot and check the body does not blur while the limbs do. Cut the camera and check no frame shows a full-screen smear. Read the velocity buffer in a capture: a static scene must be zero everywhere. Move a bar 20 px per frame at a 180 degree shutter: the blur must reach 5 px past each edge. Time TileMax, NeighborMax and reconstruction against your budget. For scale: 0.52 ms on Xbox One while running in Call of Duty: Advanced Warfare (2014). Runnable recipes: [visual](../../game-verify/visual.md).

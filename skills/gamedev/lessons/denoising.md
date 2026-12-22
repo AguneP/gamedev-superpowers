@@ -20,6 +20,28 @@ Any time you trace fewer than a few rays per pixel: RT shadows, AO, reflections,
 
 Don't denoise images that already have plenty of samples (offline renders, baked lighting), and don't hand-write a denoiser when the engine or a vendor library (NRD, DLSS Ray Reconstruction, OIDN) is available; write your own only for simple signals such as shadows or AO. In VR, temporal denoising causes ghosting and eye differences, so prefer low-noise sources. Don't run TAA or an upscaler on the noisy image before the denoiser.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Rays per pixel and how they are distributed: the noise the filter starts from.
+- Edge weights on depth and normal: detail kept against noise left.
+- Filter radius from distance, variance and occlusion.
+- History length: stability against ghosting and lag.
+- Demodulating albedo, so the filter does not blur textures.
+- Resolution of the traced signal and of the filter.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Metro Exodus denoises with a spatial and a temporal part: a wide kernel gathered in world space, rotated per frame, weighted by distance from the tangent plane and by a linear normal term, with a radius that shrinks for low variance, strong direct light and occluded corners, over temporally accumulated history.
+
+Signs of the first-try version, to look for in a render or a run:
+- Thin objects and surfaces seen at grazing angles stay noisy because the kernel is a fixed circle on screen
+- Rounded objects keep their noise while flat walls come out clean
+- Contact shadows and corners are blurred as widely as open floor
+
+From [Exploring Raytraced Future in Metro Exodus](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf).
+
 ## Targets and checks
 
 Render a 1-sample frame, the same frame denoised, and a 1024-sample reference. Against the reference, look for lower RMSE or higher SSIM after denoising. Keep exposure and framing fixed. Move a light at constant speed and count the frames until a pixel's brightness is within 10% of its target, to measure lag and trails. Check texture detail is unchanged (compare sharpness in a textured area before and after) and measure the pass against the target GPU budget. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -62,6 +84,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [NVIDIA Real-time Denoising (NRD) library](https://github.com/NVIDIA-RTX/NRD) (NVIDIA, 2024). Production denoisers: REBLUR (recurrent blur), RELAX (à-trous, designed for RTXDI) and SIGMA (shadows), with integration notes on inputs and motion vectors.
 - [Generate Groundbreaking Ray-Traced Images with Next-Generation NVIDIA DLSS](https://developer.nvidia.com/blog/?p=69920) (NVIDIA, 2023). DLSS 3.5 Ray Reconstruction: a single network replacing hand-tuned denoisers, and what inputs it needs.
 - [Q2RTX](https://github.com/NVIDIA/Q2RTX) (NVIDIA, 2019). NVIDIA's Quake II RTX source: path tracing plus denoising in a complete, playable game.
+- [Exploring Raytraced Future in Metro Exodus](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf) (Oles Shyshkovtsov, Sergei Karmalsky, Benjamin Archard (4A Games) and Dmitry Zhdan (NVIDIA), 2019). A shipped game's hand-built denoiser, choice by choice: sample weights, radius and temporal accumulation.
 
 Shipped games:
 
