@@ -17,8 +17,8 @@
     if (kind === 'bell') return { kind, light, safe: other(side), long: 4.6, lines: [{ at: 0.5, sound: 1, side, text: 'cat bell jingles' }], missed: `a cat bell on the ${side}` };
     if (kind === 'steps') return { kind, light, safe: 'hide', long: 4.6, lines: [{ at: 0.5, sound: 1, side: 'up', text: 'footsteps, getting closer' }], missed: 'footsteps. A person: hide' };
     if (kind === 'talk') { const text = SAME[n % SAME.length], a = { at: 0.4, who: PIP, side, text }, b = { at: 1.5, who: ROOK, side: other(side), text }; if (n % 2) [a.at, b.at] = [b.at, a.at]; return { kind, light, safe: side, long: 5.4, lines: [a, b], missed: `Pip was on the ${side}. Rook lies` }; }
-    const trap = side, parts = ['Listen. I went over this whole', 'counter last night, twice.', 'Somebody set a trap back there', 'with fresh cheese in it, so please', `do not go ${trap}. Go ${other(trap)}.`];
-    return { kind: 'speech', light, safe: other(trap), long: 8.4, trap, lines: [{ at: 0.4, who: PIP, side: other(trap), speech: [[parts[0], parts[1]], [parts[2], parts[3]], [parts[4]]], each: 2.2, text: parts.join(' ') }], missed: `"do not go ${trap}", at the very end` };
+    const trap = side, parts = ['Listen. I went over this', 'counter last night.', 'Somebody set a trap there,', 'with cheese. So please,', `do not go ${trap}. Go ${other(trap)}.`];
+    return { kind: 'speech', light, safe: other(trap), long: 10.4, trap, lines: [{ at: 0.4, who: PIP, side: other(trap), speech: [[parts[0], parts[1]], [parts[2], parts[3]], [parts[4]]], each: 3, text: parts.join(' ') }], missed: `"do not go ${trap}", at the very end` };
   }
   // The parts of a caption that this moment cannot do without.
   const NEEDS = { bell: ['sounds', 'arrows'], steps: ['sounds'], talk: ['arrows', 'names'], speech: ['short'] };
@@ -179,7 +179,7 @@
   }
 
   // ---------------------------------------------------------------- the captions themselves
-  const SIZE = 24, WALL = 15;
+  const SIZE = 24, WALL = 15, TIMER = 3; // the wall gets a fixed time, whatever its length
   // What the current switches let through, as rows of text. This is all the visitor gets.
   function captions(S) {
     const rows = [], { on, beat, clock } = S; if (S.phase !== 'listen' || S.intro) return rows;
@@ -189,7 +189,7 @@
       if (line.sound) rows.push({ text: `[${line.text}]`, side, size: SIZE, sound: true });
       else if (!line.speech) rows.push({ name, text: line.text, side, size: SIZE });
       else if (on.short) { const k = Math.min(line.speech.length - 1, Math.floor(age / line.each)); line.speech[k].forEach((text, i) => rows.push({ name: i || k ? '' : name, text, side: i ? '' : side, size: SIZE, group: 1 })); }
-      else { const words = line.text.split(' '), out = ['']; for (const w of words) { if ((out[out.length - 1] + ' ' + w).length > 27) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); } if (age < line.each * line.speech.length) out.forEach((text, i) => rows.push({ name: i ? '' : name, text, side: i ? '' : side, size: WALL, group: 1 })); }
+      else { const words = line.text.split(' '), out = ['']; for (const w of words) { if ((out[out.length - 1] + ' ' + w).length > 27) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); } if (age < TIMER) out.forEach((text, i) => rows.push({ name: i ? '' : name, text, side: i ? '' : side, size: WALL, group: 1 })); }
     }
     return rows;
   }
@@ -269,7 +269,7 @@
 
   function selfPlay(S, dt) {
     const step = PLOT[(S.step - 1) % PLOT.length], bot = (S.bot ||= { x: W * 0.62, y: H + 20 }); S.hand = null;
-    if (S.phase === 'listen') { const gone = lacking(S), last = S.beat.lines[S.beat.lines.length - 1], ready = S.beat.kind === 'speech' ? 6.2 : last.at + 1.7; if (S.clock > (gone.length ? ready + 0.3 : ready)) choose(S, gone.length ? (S.beat.kind === 'steps' ? 'left' : other(S.beat.safe)) : S.beat.safe); }
+    if (S.phase === 'listen') { const gone = lacking(S), last = S.beat.lines[S.beat.lines.length - 1], ready = S.beat.kind === 'speech' ? 7.6 : last.at + 1.7; if (S.clock > (gone.length ? ready + 0.3 : ready)) choose(S, gone.length ? (S.beat.kind === 'steps' ? 'left' : other(S.beat.safe)) : S.beat.safe); }
     if (S.phase === 'act' && !S.right && step[2]) { const k = SWITCHES.findIndex(([key]) => key === step[2]), b = chipBox(k); S.hand = bot; if (S.clock > 1.2) { S.want = S.on[step[2]] ? '' : step[2]; bot.x = toward(bot.x, b.x + b.w / 2 + 6, 8, dt); bot.y = toward(bot.y, b.y + b.h / 2 + 4, 8, dt); } if (S.clock > 2.2 && !S.on[step[2]]) flip(S, k); }
   }
   function yourTurn(S, I) {
@@ -280,7 +280,7 @@
 
   define('subtitles-and-captions', {
     h: H, fidelity: 'playable',
-    modelNote: 'The kitchen is a small game made for this lesson. The two-line limit and the pace of the speech follow the Xbox and BBC guidance named in the sources: no row here is longer than 40 characters and the split speech runs at about 180 words a minute.',
+    modelNote: 'The kitchen is a small game made for this lesson. The two-line limit and the pace of the speech follow the Xbox and BBC guidance named in the sources: no row here is longer than 40 characters and the split speech runs at 160 to 180 words a minute, except its last, shorter part. The wall of text stays for a fixed three seconds, as it would on a timer that ignores the voice.',
     play: { controls: 'run, or hide in the cup', tap: 'Tap' },
     hint: 'The mouse hears things you cannot. A cat bell means run the other way. Pip tells the truth, and Rook says the same words and lies. Footsteps are a person: hide under the cup, which does not fool the cat. Switch on what the captions are missing: sounds, arrows, speaker names, a box behind the text, short parts in place of one wall of text. Five pieces of cheese and you are done. Keys: arrows run, down hides, 1 to 5 flip the switches.',
     params: [
