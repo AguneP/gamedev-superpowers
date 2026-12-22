@@ -714,10 +714,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:TurboDuo-Console-Set.png"
  },
  "sega-cd": {
-  "file": "Sega-CD-Model1-Set.jpg",
+  "file": "Sega-Genesis-CD-Model-1-Bare.jpg",
   "author": "Evan-Amos",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-CD-Model-1-Bare.jpg"
  },
  "genesis-model-2": {
   "file": "Sega-Genesis-Mod2-Set.png",
@@ -726,10 +726,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod2-Set.png"
  },
  "32x": {
-  "file": "Sega-Genesis-Model2-32X.png",
+  "file": "Sega-Genesis-32X-01.jpg",
   "author": "Evan-Amos",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.png"
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-01.jpg"
  },
  "game-boy-pocket": {
   "file": "Game-Boy-Pocket-FL.jpg",
@@ -1335,5 +1335,633 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg"
+ },
+ "famicom-disk-system": {
+  "file": "Nintendo-Famicom-Disk-System.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Disk-System.jpg"
+ },
+ "satellaview": {
+  "file": "Satellaview with Super Famicom.jpg",
+  "author": "Muband",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Satellaview_with_Super_Famicom.jpg"
+ },
+ "nintendo-64dd": {
+  "file": "64DD-Attached.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:64DD-Attached.jpg"
+ },
+ "coleco-telstar": {
+  "file": "Coleco Telstar (1976) 1.jpg",
+  "outline": [
+   [
+    0.1781,
+    0.0469
+   ],
+   [
+    0.2047,
+    0.0292
+   ],
+   [
+    0.3906,
+    0.0156
+   ],
+   [
+    0.7812,
+    0.0167
+   ],
+   [
+    0.8656,
+    0.0354
+   ],
+   [
+    0.9094,
+    0.0625
+   ],
+   [
+    0.9266,
+    0.1042
+   ],
+   [
+    0.9539,
+    0.25
+   ],
+   [
+    0.9516,
+    0.3771
+   ],
+   [
+    0.9406,
+    0.4385
+   ],
+   [
+    0.9203,
+    0.4698
+   ],
+   [
+    0.8734,
+    0.4906
+   ],
+   [
+    0.5469,
+    0.5042
+   ],
+   [
+    0.2344,
+    0.4948
+   ],
+   [
+    0.1656,
+    0.4844
+   ],
+   [
+    0.1297,
+    0.4594
+   ],
+   [
+    0.1172,
+    0.4062
+   ],
+   [
+    0.1141,
+    0.3125
+   ],
+   [
+    0.1391,
+    0.1562
+   ],
+   [
+    0.1562,
+    0.0938
+   ]
+  ],
+  "author": "Jzh2074",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coleco_Telstar_(1976)_1.jpg"
+ },
+ "coleco-telstar-arcade": {
+  "file": "Coleco-Telstar-Arcade-Pongside-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Coleco-Telstar-Arcade-Pongside-L.jpg"
+ },
+ "bally-astrocade": {
+  "file": "Bally-Professional-Arcade-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bally-Professional-Arcade-Console-FL.jpg"
+ },
+ "epoch-cassette-vision": {
+  "file": "Epoch-Cassette-Vision-Console.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Epoch-Cassette-Vision-Console.jpg"
+ },
+ "super-cassette-vision": {
+  "file": "Super-Cassette-Vision-Console-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Super-Cassette-Vision-Console-L.jpg"
+ },
+ "watara-supervision": {
+  "file": "Watara-Supervision-Tilted.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg"
+ },
+ "casio-loopy": {
+  "file": "Casio-Loopy-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Casio-Loopy-Console-Set.jpg"
+ },
+ "playdia": {
+  "file": "Playdia-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playdia-Console-Set.jpg"
+ },
+ "zeebo": {
+  "file": "Zeebo-Real Console.jpg",
+  "outline": [
+   [
+    0.0923,
+    0.1116
+   ],
+   [
+    0.2198,
+    0.1016
+   ],
+   [
+    0.4945,
+    0.0987
+   ],
+   [
+    0.6231,
+    0.1073
+   ],
+   [
+    0.6286,
+    0.2861
+   ],
+   [
+    0.6231,
+    0.4578
+   ],
+   [
+    0.633,
+    0.7153
+   ],
+   [
+    0.6418,
+    0.8956
+   ],
+   [
+    0.6352,
+    0.9027
+   ],
+   [
+    0.4396,
+    0.9027
+   ],
+   [
+    0.0879,
+    0.9027
+   ],
+   [
+    0.0747,
+    0.7153
+   ],
+   [
+    0.0802,
+    0.5007
+   ],
+   [
+    0.0923,
+    0.2861
+   ]
+  ],
+  "author": "CrazySpy (talk)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg"
+ },
+ "legion-go": {
+  "file": "Lenovo Legion Go.jpg",
+  "outline": [
+   [
+    0.0445,
+    0.2728
+   ],
+   [
+    0.0781,
+    0.2325
+   ],
+   [
+    0.1703,
+    0.204
+   ],
+   [
+    0.1781,
+    0.2135
+   ],
+   [
+    0.4297,
+    0.2017
+   ],
+   [
+    0.4305,
+    0.1886
+   ],
+   [
+    0.5484,
+    0.1886
+   ],
+   [
+    0.5492,
+    0.2028
+   ],
+   [
+    0.8164,
+    0.2159
+   ],
+   [
+    0.8594,
+    0.2254
+   ],
+   [
+    0.9086,
+    0.2586
+   ],
+   [
+    0.9375,
+    0.2847
+   ],
+   [
+    0.9484,
+    0.3179
+   ],
+   [
+    0.9477,
+    0.3796
+   ],
+   [
+    0.9398,
+    0.4745
+   ],
+   [
+    0.932,
+    0.5931
+   ],
+   [
+    0.9273,
+    0.6726
+   ],
+   [
+    0.9203,
+    0.7141
+   ],
+   [
+    0.8828,
+    0.7497
+   ],
+   [
+    0.7891,
+    0.7924
+   ],
+   [
+    0.7414,
+    0.7853
+   ],
+   [
+    0.7391,
+    0.7592
+   ],
+   [
+    0.2437,
+    0.7497
+   ],
+   [
+    0.1953,
+    0.7734
+   ],
+   [
+    0.125,
+    0.7355
+   ],
+   [
+    0.0781,
+    0.7082
+   ],
+   [
+    0.0609,
+    0.6643
+   ],
+   [
+    0.0563,
+    0.5931
+   ],
+   [
+    0.043,
+    0.395
+   ],
+   [
+    0.0375,
+    0.3084
+   ]
+  ],
+  "author": "TaurusEmerald",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Go.jpg"
+ },
+ "msi-claw": {
+  "file": "MSI Claw Takes On Asus Rog Ally; Intel Vs AMD Showdown (2160p 60fps AV1-128kbit AAC)-00.07.36.354.png",
+  "outline": [
+   [
+    0.1328,
+    0.1903
+   ],
+   [
+    0.1562,
+    0.1611
+   ],
+   [
+    0.2094,
+    0.1375
+   ],
+   [
+    0.2234,
+    0.1389
+   ],
+   [
+    0.2313,
+    0.1569
+   ],
+   [
+    0.8156,
+    0.15
+   ],
+   [
+    0.825,
+    0.1417
+   ],
+   [
+    0.8734,
+    0.1528
+   ],
+   [
+    0.9094,
+    0.1861
+   ],
+   [
+    0.9164,
+    0.2083
+   ],
+   [
+    0.9281,
+    0.3472
+   ],
+   [
+    0.9359,
+    0.6111
+   ],
+   [
+    0.9313,
+    0.6806
+   ],
+   [
+    0.9141,
+    0.7306
+   ],
+   [
+    0.8766,
+    0.7778
+   ],
+   [
+    0.85,
+    0.7819
+   ],
+   [
+    0.7617,
+    0.7514
+   ],
+   [
+    0.5469,
+    0.7611
+   ],
+   [
+    0.2734,
+    0.7653
+   ],
+   [
+    0.1953,
+    0.7611
+   ],
+   [
+    0.1547,
+    0.7681
+   ],
+   [
+    0.125,
+    0.7514
+   ],
+   [
+    0.107,
+    0.7014
+   ],
+   [
+    0.1039,
+    0.5833
+   ],
+   [
+    0.1156,
+    0.3472
+   ],
+   [
+    0.1234,
+    0.2111
+   ]
+  ],
+  "author": "Booredatwork.com",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MSI_Claw_Takes_On_Asus_Rog_Ally;_Intel_Vs_AMD_Showdown_(2160p_60fps_AV1-128kbit_AAC)-00.07.36.354.png"
+ },
+ "ayaneo-3": {
+  "file": "Tokyo-Game-Show-2025 0728.jpg",
+  "outline": [
+   [
+    0.6078,
+    0.1271
+   ],
+   [
+    0.6312,
+    0.1052
+   ],
+   [
+    0.6953,
+    0.0979
+   ],
+   [
+    0.7484,
+    0.1333
+   ],
+   [
+    0.8266,
+    0.2167
+   ],
+   [
+    0.875,
+    0.2812
+   ],
+   [
+    0.8898,
+    0.3333
+   ],
+   [
+    0.8875,
+    0.3698
+   ],
+   [
+    0.8633,
+    0.401
+   ],
+   [
+    0.8359,
+    0.4156
+   ],
+   [
+    0.8172,
+    0.4167
+   ],
+   [
+    0.7812,
+    0.4646
+   ],
+   [
+    0.7227,
+    0.5292
+   ],
+   [
+    0.6641,
+    0.6073
+   ],
+   [
+    0.5859,
+    0.7115
+   ],
+   [
+    0.5273,
+    0.774
+   ],
+   [
+    0.4883,
+    0.8229
+   ],
+   [
+    0.475,
+    0.8594
+   ],
+   [
+    0.4609,
+    0.9083
+   ],
+   [
+    0.4219,
+    0.9458
+   ],
+   [
+    0.3734,
+    0.9708
+   ],
+   [
+    0.3281,
+    0.9844
+   ],
+   [
+    0.2734,
+    0.975
+   ],
+   [
+    0.2344,
+    0.9385
+   ],
+   [
+    0.1812,
+    0.8562
+   ],
+   [
+    0.1391,
+    0.7708
+   ],
+   [
+    0.1156,
+    0.6875
+   ],
+   [
+    0.1086,
+    0.6354
+   ],
+   [
+    0.1133,
+    0.5833
+   ],
+   [
+    0.1328,
+    0.5417
+   ],
+   [
+    0.1672,
+    0.501
+   ],
+   [
+    0.2109,
+    0.4823
+   ],
+   [
+    0.2344,
+    0.4667
+   ],
+   [
+    0.275,
+    0.4375
+   ],
+   [
+    0.3906,
+    0.3333
+   ],
+   [
+    0.5,
+    0.2229
+   ],
+   [
+    0.5469,
+    0.1812
+   ]
+  ],
+  "author": "RuinDig/Yuki Uchida",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo-Game-Show-2025_0728.jpg"
+ },
+ "genesis-sega-cd": {
+  "file": "Sega-CD-Model1-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg"
+ },
+ "genesis-32x": {
+  "file": "Sega-Genesis-Model2-32X.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.png"
  }
 }

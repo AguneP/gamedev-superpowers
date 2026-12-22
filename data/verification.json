@@ -20062,5 +20062,305 @@
   "final": "https://www.nintendo.co.jp/corporate/release/en/2025/250402.html",
   "blocked": false,
   "page_title": "News Release : April. 2, 2025 &quot;Nintendo Switch 2 to be released on June 5, 2025&quot;"
+ },
+ "https://www.newsweek.com/get-out-your-earplugs-196732": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.newsweek.com/get-out-your-earplugs-196732",
+  "blocked": false,
+  "page_title": "Get Out Your Earplugs! - Newsweek"
+ },
+ "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://n64brew.dev/wiki/64DD": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://n64brew.dev/wiki/64DD",
+  "blocked": true
+ },
+ "https://www.nintendo.com/jp/famicom/hardware/disksystem.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/jp/famicom/hardware/disksystem.html",
+  "blocked": false,
+  "page_title": "ファミリーコンピュータ ディスクシステムとは？ | ファミリーコンピュータ | 任天堂"
+ },
+ "https://krokodyl.github.io/post/2023/11/satellaview-article": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://krokodyl.github.io/post/2023/11/satellaview-article/",
+  "blocked": false,
+  "page_title": "NEXT Generation - May 1995 - This is a blog."
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html",
+  "blocked": false,
+  "page_title": "j[X[XF1999N1020 - hlbgDDT[rXJn̂m点"
+ },
+ "https://sega.jp/history/hard/mega-cd/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/mega-cd/index.html",
+  "blocked": true
+ },
+ "https://sega.jp/history/hard/super32x/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/super32x/index.html",
+  "blocked": true
+ },
+ "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/",
+  "blocked": false,
+  "page_title": "Coleco Telstar"
+ },
+ "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of/",
+  "blocked": false,
+  "page_title": "The Japanese Console You Maybe Haven&#8217;t Heard Of | Hackaday"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm",
+  "blocked": false,
+  "page_title": "月額3,300円のネット接続／ゲームサービスで「NINTENDO64」無償提供"
+ },
+ "https://www.famitsu.com/article/202504/40259": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/article/202504/40259",
+  "blocked": false,
+  "page_title": "『スーパーファミコンアワー』放送開始から30周年。サテラビューを使って受信する、世界初のパーソナリティといっしょにゲームを楽しむエンタメ番組【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.famitsu.com/news/202002/21193097.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202002/21193097.html",
+  "blocked": false,
+  "page_title": "【今日は何の日？】ファミコン ディスクシステムが発売された日。500円の書き換えサービスが安価で便利だった | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/amp/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/",
+  "blocked": false,
+  "page_title": "Relembre a história do Zeebo, console brasileiro que uniu TecToy e Qualcomm"
+ },
+ "https://www.engadget.com/2008/11/16/more-details-of-tectoys-zeebo-3g-gaming-console-emerge/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2008-11-16-more-details-of-tectoys-zeebo-3g-gaming-console-emerge.html",
+  "blocked": false,
+  "page_title": "More details of Tectoy's Zeebo 3G gaming console emerge"
+ },
+ "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-",
+  "blocked": false,
+  "page_title": "GDC: Zeebo Announces Console Launch, 'Gaming for the Next Billion'"
+ },
+ "https://www.famitsu.com/news/202207/30269978.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202207/30269978.html",
+  "blocked": false,
+  "page_title": "カセットビジョンが発売された日。LSIゲーム全盛の時代に登場し、驚異の低価格を実現したマシン。ハード＆ソフトが日本開発なのも珍しい時代だった【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.computinghistory.org.uk/det/46785/Casio-Loopy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/46785/Casio-Loopy",
+  "blocked": false,
+  "page_title": "Casio Loopy - Game Console  - Computing History"
+ },
+ "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html",
+  "blocked": false,
+  "page_title": "Lenovo Legion Go hands-on: A more Switch-like handheld gaming PC"
+ },
+ "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/",
+  "blocked": true
+ },
+ "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console",
+  "blocked": false,
+  "page_title": "In the Loopy: the story of Casio&#39;s crazy 90s console | Eurogamer.net"
+ },
+ "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/",
+  "blocked": false,
+  "page_title": "Bandai Playdia - Game Console  - Computing History"
+ },
+ "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/",
+  "blocked": false,
+  "page_title": "Gaming on the Go: Lenovo Unveils a New Legion Gaming Handheld Device and Accessories that Untether PC Gaming - Lenovo St"
+ },
+ "https://computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System",
+  "blocked": false,
+  "page_title": "Nintendo Famicom Disk System - Game Console  - Computing History"
+ },
+ "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814",
+  "blocked": false,
+  "page_title": "Switch-Like AYA NEO Handheld Gaming PC Surpasses Crowdfunding Goal In Just Hours | IBTimes"
+ },
+ "https://pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700/",
+  "blocked": false,
+  "page_title": "MSI's new Claw handheld goes head to head with Lenovo and Asus at $700 | PC Gamer"
+ },
+ "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/",
+  "blocked": false,
+  "page_title": "Zeebo, console da Tectoy, é lançado no Rio de Janeiro - TELA VIVA News"
+ },
+ "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you",
+  "blocked": false,
+  "page_title": "The Ayaneo 3 portable is here with the first modular control - here's how much it'll cost you | TechRadar"
+ },
+ "https://computinghistory.org.uk/det/67123/Super-Cassette-Vision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/67123/Super-Cassette-Vision",
+  "blocked": false,
+  "page_title": "Super Cassette Vision - Game Console  - Computing History"
+ },
+ "https://game.watch.impress.co.jp/docs/kikaku/2086758.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/kikaku/2086758.html",
+  "blocked": false,
+  "page_title": "「ゼルダの伝説」発売40周年。気鋭の拡張デバイス「ファミリーコンピュータ ディスクシステム」とともに生まれたアクションRPGを振り返る - GAME Watch"
+ },
+ "https://techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa",
+  "blocked": false,
+  "page_title": "MSI Claw A1M Lands at Retail in USA | TechPowerUp"
+ },
+ "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699",
+  "blocked": false,
+  "page_title": "Zen 5-powered gaming handheld launches with modular controller design — Ayaneo 3 starts at $699 | Tom's Hardware"
+ },
+ "https://retrohandhelds.gg/game-over-playdia/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://retrohandhelds.gg/game-over-playdia/",
+  "blocked": false,
+  "page_title": "Game Over: Playdia | Retro Handhelds"
+ },
+ "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205/",
+  "blocked": false,
+  "page_title": "Watara Supervision"
+ },
+ "https://www.nippon.com/ja/views/b00108/?pnum=2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nippon.com/ja/articles/-/348?pnum=2",
+  "blocked": false,
+  "page_title": "ニッポンのゲーム37年史を学ぼう！ | nippon.com"
  }
 }

@@ -1521,7 +1521,7 @@
     "name": "Sega CD add-on",
     "year": 1991,
     "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.",
-    "photo": "sega-cd"
+    "photo": "genesis-sega-cd"
    },
    {
     "name": "Genesis Model 2",
@@ -1533,7 +1533,7 @@
     "name": "32X add-on",
     "year": 1994,
     "note": "Adds two 32-bit SH-2 processors.",
-    "photo": "32x"
+    "photo": "genesis-32x"
    }
   ],
   "lessons": [
@@ -5381,6 +5381,743 @@
     "title": "Steam Controller (second generation)",
     "url": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)",
     "by": "Wikipedia"
+   }
+  ]
+ },
+ {
+  "slug": "famicom-disk-system",
+  "name": "Famicom Disk System",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "nes",
+  "generation": 3,
+  "tagline": "A disk drive that made games bigger, saveable and rewritable.",
+  "text": "Cartridge memory was small and expensive. The Disk System loaded games from magnetic ==disk cards== that held about three times as much as a typical cartridge of its day, kept the player's saves, and could be rewritten with another game at a shop for 500 yen. The cost came in loading time and in turning the card over halfway through some games. The Legend of Zelda started here.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1986-02-21"
+   }
+  ],
+  "price": "¥15,000",
+  "sold": {
+   "millions": 4.44,
+   "note": "from 1986 to 2003, as a museum records it"
+  },
+  "specs": {
+   "media": "Disk Card, two sides",
+   "sound": "Adds a sound source of its own",
+   "storage": "Saves written to the disk"
+  },
+  "lessons": [
+   "save-games",
+   "async-asset-loading",
+   "creative-constraints"
+  ],
+  "refs": [
+   {
+    "title": "Disk System",
+    "url": "https://www.nintendo.com/jp/famicom/hardware/disksystem.html",
+    "by": "Nintendo"
+   },
+   {
+    "title": "「ゼルダの伝説」発売40周年: the Disk System remembered",
+    "url": "https://game.watch.impress.co.jp/docs/kikaku/2086758.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "【今日は何の日？】ファミコン ディスクシステムが発売された日",
+    "url": "https://www.famitsu.com/news/202002/21193097.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "Nintendo Famicom Disk System",
+    "url": "https://computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System",
+    "by": "The Centre for Computing History"
+   }
+  ]
+ },
+ {
+  "slug": "sega-cd",
+  "name": "Sega CD",
+  "alsoCalled": "Mega-CD",
+  "maker": "Sega",
+  "kind": "addon",
+  "plugsInto": "genesis",
+  "generation": 4,
+  "tagline": "A CD drive with a processor of its own for the Genesis.",
+  "text": "Cartridges had little room for video or recorded music. The Sega CD added a ==CD drive== and, unlike a plain drive, a second processor and hardware that could scale and rotate pictures, which the Genesis lacked. Developers got space for animated openings and long adventures, and had to plan around a disc that is slow to seek.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1991-12-12"
+   },
+   {
+    "region": "North America",
+    "date": "1992"
+   }
+  ],
+  "price": "¥49,800 / $300",
+  "specs": {
+   "cpu": "A second Motorola 68000 at 12.5 MHz",
+   "graphics": "Adds hardware scaling and rotation",
+   "memory": "768 KB for programs, pictures and sound, and 64 KB for samples",
+   "sound": "Eight-channel stereo sample playback and CD audio",
+   "media": "CD-ROM"
+  },
+  "lessons": [
+   "async-asset-loading",
+   "mode-7",
+   "chunk-streaming"
+  ],
+  "refs": [
+   {
+    "title": "メガCD (Mega-CD)",
+    "url": "https://sega.jp/history/hard/mega-cd/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Get Out Your Earplugs!",
+    "url": "https://www.newsweek.com/get-out-your-earplugs-196732",
+    "by": "Newsweek"
+   }
+  ]
+ },
+ {
+  "slug": "32x",
+  "name": "32X",
+  "alsoCalled": "Super 32X",
+  "maker": "Sega",
+  "kind": "addon",
+  "plugsInto": "genesis",
+  "generation": 4,
+  "tagline": "Two 32-bit processors plugged into the Genesis cartridge slot.",
+  "text": "Sega wanted 3D from the machine people already owned. The 32X sat in the cartridge slot and added two ==SH2 processors==, its own picture memory and 32,768 colors, enough for polygon graphics with no special chip in the cartridge. It reached shops in the same weeks as the Saturn in Japan, and studios got a new target with a short life.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1994-11-21"
+   },
+   {
+    "region": "Japan",
+    "date": "1994-12-03"
+   }
+  ],
+  "price": "¥16,800 / under $160",
+  "specs": {
+   "cpu": "Two Hitachi SH2 at 23 MHz",
+   "graphics": "32,768 colors and software polygons",
+   "memory": "256 KB",
+   "video": "256 KB",
+   "sound": "PWM channels",
+   "media": "Cartridge, on top of the Genesis"
+  },
+  "lessons": [
+   "rasterization",
+   "hardware-generations",
+   "frame-budget"
+  ],
+  "refs": [
+   {
+    "title": "スーパー32X (Super 32X)",
+    "url": "https://sega.jp/history/hard/super32x/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Sega unleashes arcade power for the home, 21 November 1994",
+    "url": "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home",
+    "by": "Sega press release, at Sega Retro"
+   }
+  ]
+ },
+ {
+  "slug": "satellaview",
+  "name": "Satellaview",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "snes",
+  "generation": 4,
+  "tagline": "Games sent by satellite, some playable only while the show was on air.",
+  "text": "A cartridge is fixed the day it is made. The Satellaview let a Super Famicom receive games and magazine shows from a ==satellite broadcast==, with a radio station as the partner. Some games followed a live voice track and could be played only during their time slot, so designers built events that everyone shared and that could not be replayed later.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1995-04"
+   }
+  ],
+  "price": "About ¥14,000 announced; ¥18,000 with shipping",
+  "specs": {
+   "memory": "512 KB of added RAM",
+   "media": "Satellite broadcast, saved to a memory pack",
+   "storage": "Memory pack in the BS-X cartridge"
+  },
+  "lessons": [
+   "reward-schedules",
+   "narrative-pacing-and-framing",
+   "save-games"
+  ],
+  "refs": [
+   {
+    "title": "『スーパーファミコンアワー』放送開始から30周年",
+    "url": "https://www.famitsu.com/article/202504/40259",
+    "by": "Famitsu"
+   },
+   {
+    "title": "NEXT Generation, May 1995: a preview of the Satellaview",
+    "url": "https://krokodyl.github.io/post/2023/11/satellaview-article",
+    "by": "Krokodyl, reprinting the article"
+   }
+  ]
+ },
+ {
+  "slug": "nintendo-64dd",
+  "name": "64DD",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "nintendo-64",
+  "generation": 5,
+  "tagline": "A writable disk drive under the Nintendo 64, sold in Japan by subscription.",
+  "text": "A cartridge could save only a little, and a CD could save nothing. The 64DD read magnetic disks of about ==64 MB== that games could also write to, which suits tools for drawing and building. In Japan it came as part of the Randnet online service, paid monthly. It arrived after numerous delays.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1999-12-01"
+   }
+  ],
+  "price": "¥3,300 a month with a Nintendo 64, through Randnet",
+  "specs": {
+   "media": "Magnetic disk of about 64 MB",
+   "storage": "Part of each disk is writable"
+  },
+  "lessons": [
+   "save-games",
+   "chunk-streaming",
+   "scope-and-cutting"
+  ],
+  "refs": [
+   {
+    "title": "ランドネットDDサービス開始のお知らせ, 20 October 1999",
+    "url": "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html",
+    "by": "Randnet DD, at Nintendo"
+   },
+   {
+    "title": "月額3,300円のネット接続／ゲームサービスで「NINTENDO64」無償提供",
+    "url": "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm",
+    "by": "INTERNET Watch"
+   },
+   {
+    "title": "64DD",
+    "url": "https://n64brew.dev/wiki/64DD",
+    "by": "N64brew Wiki"
+   }
+  ]
+ },
+ {
+  "slug": "coleco-telstar",
+  "name": "Coleco Telstar",
+  "maker": "Coleco",
+  "kind": "home",
+  "generation": 1,
+  "tagline": "A cheap Pong box that a toy company sold by the million.",
+  "text": "Coleco built the Telstar around one ==off-the-shelf game chip== that already played tennis, hockey and handball, added two dials and difficulty switches, and sold it cheaply. Buying the chip made production quick and simple. It also tied Coleco to its supplier, and that chip ran short in 1977.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1976"
+   }
+  ],
+  "price": "$70 to $80 announced; about $50 in shops by July 1976",
+  "sold": {
+   "millions": 1.0,
+   "note": "black-and-white units shipped May to December 1976, from Coleco's annual report"
+  },
+  "specs": {
+   "cpu": "None. General Instrument AY-3-8500 game chip",
+   "graphics": "Paddles, ball and on-screen score",
+   "sound": "Three ball sounds",
+   "media": "Built-in games",
+   "controls": "Two paddle dials, with switches for game and skill"
+  },
+  "models": [
+   {
+    "name": "Telstar Arcade",
+    "year": 1977,
+    "note": "A triangular programmable version at a $99 list price. One cartridge held tennis, a pistol quick draw and a road race.",
+    "photo": "coleco-telstar-arcade"
+   }
+  ],
+  "lessons": [
+   "first-video-games",
+   "arcade-hardware",
+   "core-loop-and-verbs"
+  ],
+  "refs": [
+   {
+    "title": "Television Digest, 1976 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1976%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1976"
+   },
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
+    "title": "Coleco Telstar",
+    "url": "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/",
+    "by": "HomeComputerMuseum"
+   }
+  ]
+ },
+ {
+  "slug": "bally-astrocade",
+  "name": "Bally Professional Arcade",
+  "alsoCalled": "Astrocade, Bally Home Library Computer",
+  "maker": "Bally",
+  "kind": "home",
+  "generation": 2,
+  "tagline": "A console with a keypad, sold as the start of a home computer.",
+  "text": "In 1977 the line between a game console and a computer was open. Bally built a console with pistol-grip controls and a ==built-in keypad== that worked as a calculator, and promised an upgrade into a computer. A BASIC cartridge followed, so owners could write their own programs in a machine with very little memory, all of it shared with the picture.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1978"
+   }
+  ],
+  "price": "$299",
+  "specs": {
+   "cpu": "Zilog Z80 at 1.79 MHz",
+   "memory": "4 KB of RAM, which also holds the picture",
+   "media": "ROM cartridge of up to 8 KB",
+   "controls": "Four pistol-grip controls and a keypad on the console"
+  },
+  "ramBytes": 4096,
+  "lessons": [
+   "hardware-generations",
+   "creative-constraints"
+  ],
+  "refs": [
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
+    "title": "Television Digest, 1978 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1978"
+   },
+   {
+    "title": "Bally Astrocade home driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "epoch-cassette-vision",
+  "name": "Cassette Vision",
+  "maker": "Epoch",
+  "kind": "home",
+  "generation": 2,
+  "tagline": "Japan's early cartridge leader, with the processor inside each cartridge.",
+  "text": "Imported consoles were expensive in Japan. Epoch sold a machine for 13,500 yen whose ==cartridges carried a programmed microcontroller==, so the console itself had little to do and each game brought its own brain. The knobs and buttons were fixed to the body. It led the Japanese market until the Famicom arrived.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1981-07-30"
+   }
+  ],
+  "price": "¥13,500",
+  "sold": {
+   "millions": 0.4,
+   "note": "in its first year"
+  },
+  "specs": {
+   "cpu": "In the cartridge: each game has its own microcontroller",
+   "media": "Cartridge with a programmed microcontroller",
+   "controls": "Knobs and buttons built into the console"
+  },
+  "lessons": [
+   "arcade-hardware",
+   "hardware-generations",
+   "tiles-and-sprites"
+  ],
+  "refs": [
+   {
+    "title": "【今日は何の日？】カセットビジョンが発売された日 (2022)",
+    "url": "https://www.famitsu.com/news/202207/30269978.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "ニッポンのゲーム37年史を学ぼう！",
+    "url": "https://www.nippon.com/ja/views/b00108/?pnum=2",
+    "by": "nippon.com"
+   },
+   {
+    "title": "The Japanese Console You Maybe Haven't Heard Of",
+    "url": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of",
+    "by": "Hackaday"
+   }
+  ]
+ },
+ {
+  "slug": "super-cassette-vision",
+  "name": "Super Cassette Vision",
+  "maker": "Epoch",
+  "kind": "home",
+  "generation": 3,
+  "tagline": "Epoch's answer to the Famicom, with sprites and saves on cartridge.",
+  "text": "The Famicom raised what players expected. Epoch moved to a conventional ==8-bit processor== with up to 128 sprites and controllers that had a joystick. Some cartridges added memory, and a battery to keep saves. Its sound and background graphics stayed behind its rivals.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1984-07-17"
+   }
+  ],
+  "sold": {
+   "millions": 0.3,
+   "note": "about, as a museum records it"
+  },
+  "specs": {
+   "cpu": "NEC 8-bit microcontroller",
+   "graphics": "Up to 128 sprites",
+   "memory": "4 KB, more on some cartridges",
+   "media": "ROM cartridge, some with battery saves",
+   "controls": "Two wired controllers and a number pad on the console"
+  },
+  "ramBytes": 4096,
+  "lessons": [
+   "tiles-and-sprites",
+   "hardware-generations",
+   "save-games"
+  ],
+  "refs": [
+   {
+    "title": "Super Cassette Vision",
+    "url": "https://computinghistory.org.uk/det/67123/Super-Cassette-Vision",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "【今日は何の日？】カセットビジョンが発売された日 (2022)",
+    "url": "https://www.famitsu.com/news/202207/30269978.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "The Japanese Console You Maybe Haven't Heard Of",
+    "url": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of",
+    "by": "Hackaday"
+   }
+  ]
+ },
+ {
+  "slug": "watara-supervision",
+  "name": "Watara Supervision",
+  "maker": "Watara",
+  "kind": "handheld",
+  "generation": 4,
+  "tagline": "A budget handheld aimed straight at the Game Boy.",
+  "text": "The Game Boy set the price of playing on the move, and Watara set out to beat it on ==price==. The Supervision had a monochrome screen of 160 by 160, as wide as its rival's and a little taller, and a body that tilts in the middle. It did not catch the Game Boy: a low price is only one of the things players weigh.",
+  "released": [
+   {
+    "region": "First release",
+    "date": "1992"
+   }
+  ],
+  "specs": {
+   "cpu": "WDC 65C02 at 4 MHz",
+   "memory": "8 KB",
+   "video": "8 KB",
+   "display": "160×160 monochrome LCD",
+   "media": "Cartridge"
+  },
+  "ramBytes": 8192,
+  "lessons": [
+   "hardware-limits-as-creative-catalysts",
+   "value-grouping"
+  ],
+  "refs": [
+   {
+    "title": "Watara Supervision",
+    "url": "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205",
+    "by": "HomeComputerMuseum"
+   },
+   {
+    "title": "Supervision driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "casio-loopy",
+  "name": "Casio Loopy",
+  "alsoCalled": "My Seal Computer SV-100",
+  "maker": "Casio",
+  "kind": "home",
+  "generation": 5,
+  "tagline": "A 32-bit console with a sticker printer, made for girls.",
+  "text": "Casio looked for players the big 3D machines were not courting. The Loopy was marketed to girls and built a ==color sticker printer== into the console, so a session ended with something to keep. An extra unit, the Magical Shop, printed stickers from video. The reward could leave the screen, but the console was judged a failure: guessing what an audience wants is risky.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1995-10"
+   }
+  ],
+  "price": "¥25,000",
+  "specs": {
+   "cpu": "Hitachi SH-1, 32-bit, 16 MHz",
+   "memory": "512 KB",
+   "video": "128 KB",
+   "sound": "Sample playback",
+   "media": "ROM cartridge",
+   "controls": "One port, for a pad or a mouse"
+  },
+  "ramBytes": 524288,
+  "lessons": [
+   "player-motivation-sdt",
+   "reward-schedules",
+   "hardware-generations"
+  ],
+  "refs": [
+   {
+    "title": "Casio Loopy",
+    "url": "https://www.computinghistory.org.uk/det/46785/Casio-Loopy",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "In the Loopy: the story of Casio's crazy 90s console",
+    "url": "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console",
+    "by": "Eurogamer"
+   },
+   {
+    "title": "Casio Loopy driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "playdia",
+  "name": "Playdia",
+  "maker": "Bandai",
+  "kind": "home",
+  "generation": 5,
+  "tagline": "A CD player for children, with a wireless pad and interactive anime.",
+  "text": "Young children do not need fast 3D. Bandai sold a CD machine for ==interactive video==: quizzes, picture books and stories with characters from popular anime and hero shows, controlled with one infrared pad that stores in the console. Choosing between video clips is easy to learn, and offers little to master.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1994-09-23"
+   }
+  ],
+  "specs": {
+   "media": "CD-ROM",
+   "controls": "One infrared wireless pad"
+  },
+  "lessons": [
+   "branching-structures",
+   "onboarding-tutorials"
+  ],
+  "refs": [
+   {
+    "title": "Bandai Playdia",
+    "url": "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "Game Over: Playdia",
+    "url": "https://retrohandhelds.gg/game-over-playdia/",
+    "by": "Retro Handhelds"
+   }
+  ]
+ },
+ {
+  "slug": "zeebo",
+  "name": "Zeebo",
+  "maker": "Tectoy and Qualcomm",
+  "kind": "home",
+  "generation": 7,
+  "tagline": "A Brazilian console with no discs: games came over the phone network.",
+  "text": "Where piracy was common and imported consoles were very expensive, Tectoy sold a box built from ==mobile phone parts== that downloaded games over 3G and kept them on the machine. The team designed it around a chip that was not ready in time and shipped with a weaker one, which a former Tectoy manager says left 3D games short. Plan for the hardware you will ship.",
+  "released": [
+   {
+    "region": "Brazil",
+    "date": "2009-05-25"
+   }
+  ],
+  "price": "R$499",
+  "specs": {
+   "cpu": "Qualcomm mobile-phone chip with an ARM core at 528 MHz, as reported before launch",
+   "memory": "160 MB, as reported before launch",
+   "media": "Downloads over 3G",
+   "storage": "1 GB inside the console"
+  },
+  "lessons": [
+   "frame-budget",
+   "cpu-vs-gpu-bound",
+   "scope-and-cutting"
+  ],
+  "refs": [
+   {
+    "title": "Zeebo, console da Tectoy, é lançado no Rio de Janeiro",
+    "url": "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/",
+    "by": "Tela Viva"
+   },
+   {
+    "title": "Relembre a história do Zeebo",
+    "url": "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/amp/",
+    "by": "Hardware.com.br"
+   },
+   {
+    "title": "More details of Tectoy's Zeebo 3G gaming console emerge",
+    "url": "https://www.engadget.com/2008/11/16/more-details-of-tectoys-zeebo-3g-gaming-console-emerge/",
+    "by": "Engadget, 2008"
+   },
+   {
+    "title": "GDC: Zeebo announces console launch",
+    "url": "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-",
+    "by": "Game Developer"
+   }
+  ]
+ },
+ {
+  "slug": "legion-go",
+  "name": "Lenovo Legion Go",
+  "maker": "Lenovo",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "A Windows handheld with an 8.8-inch screen and controllers that come off.",
+  "text": "A handheld PC runs games made for a desk. Lenovo gave the Legion Go a large ==144 Hz screen== and controllers that detach, one of which can act like a mouse for shooters. The same panel runs from 1600p down to 800p, so text and menus have to stay readable across that whole range on an 8.8-inch screen.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "2023-10"
+   },
+   {
+    "region": "Europe",
+    "date": "2023-11"
+   }
+  ],
+  "price": "From $699",
+  "specs": {
+   "cpu": "AMD Ryzen Z1 series, up to Z1 Extreme",
+   "graphics": "AMD Radeon",
+   "memory": "Up to 16 GB",
+   "display": "8.8-inch 2560×1600 touch screen, 144 Hz",
+   "storage": "Up to 1 TB and a microSD slot",
+   "controls": "Detachable controllers and a touchpad"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "remappable-controls",
+   "render-scale",
+   "readable-text"
+  ],
+  "refs": [
+   {
+    "title": "Lenovo unveils a new Legion gaming handheld",
+    "url": "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/",
+    "by": "Lenovo"
+   },
+   {
+    "title": "Lenovo Legion Go hands-on",
+    "url": "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html",
+    "by": "Engadget"
+   }
+  ]
+ },
+ {
+  "slug": "msi-claw",
+  "name": "MSI Claw",
+  "maker": "MSI",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "The first Windows gaming handheld built on an Intel Core Ultra chip.",
+  "text": "Its main rivals ran on AMD chips. MSI put an ==Intel Core Ultra== processor and Arc graphics behind a 7-inch 120 Hz screen. For developers it is one more reason not to assume a single GPU vendor on a handheld: test upscalers, shader compilation and controller input on both.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "2024-03-08"
+   }
+  ],
+  "price": "From $699",
+  "specs": {
+   "cpu": "Intel Core Ultra 5 135H or Core Ultra 7 155H",
+   "graphics": "Intel Arc",
+   "memory": "16 GB",
+   "display": "7-inch 1920×1080 touch screen, 120 Hz",
+   "storage": "512 GB or 1 TB",
+   "controls": "Built-in gamepad and touch screen"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "upscaling",
+   "shader-compilation-hitches",
+   "frame-pacing"
+  ],
+  "refs": [
+   {
+    "title": "MSI's new Steam Deck challenger",
+    "url": "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/",
+    "by": "GameSpot"
+   },
+   {
+    "title": "MSI's new Claw handheld goes head to head with Lenovo and Asus",
+    "url": "https://pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700",
+    "by": "PC Gamer"
+   },
+   {
+    "title": "MSI Claw A1M lands at retail in USA",
+    "url": "https://techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa",
+    "by": "TechPowerUp"
+   }
+  ]
+ },
+ {
+  "slug": "ayaneo-3",
+  "name": "AYANEO 3",
+  "maker": "AYANEO",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "A crowdfunded handheld PC whose controls can be swapped.",
+  "text": "AYANEO sold its first Windows handheld through crowdfunding in 2021. The AYANEO 3 lets the player ==swap the control modules==, including a six-button set and a touchpad, or mount them upside down. A game on it cannot assume where the stick or the buttons are.",
+  "released": [
+   {
+    "region": "Crowdfunding, worldwide",
+    "date": "2025"
+   }
+  ],
+  "price": "From $899 ($699 for early backers)",
+  "specs": {
+   "cpu": "AMD Ryzen 7 8840U or Ryzen AI 9 HX 370",
+   "graphics": "AMD Radeon",
+   "memory": "16 to 64 GB",
+   "display": "7-inch OLED at 144 Hz or LCD at 120 Hz",
+   "storage": "512 GB and up",
+   "controls": "Swappable modules: sticks, D-pad, touchpad or six buttons"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "remappable-controls",
+   "input-actions",
+   "upscaling"
+  ],
+  "refs": [
+   {
+    "title": "Ayaneo 3 starts at $699",
+    "url": "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699",
+    "by": "Tom's Hardware"
+   },
+   {
+    "title": "The Ayaneo 3 portable is here with the first modular control",
+    "url": "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you",
+    "by": "TechRadar"
+   },
+   {
+    "title": "AYA NEO surpasses its crowdfunding goal",
+    "url": "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814",
+    "by": "International Business Times"
    }
   ]
  }
