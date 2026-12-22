@@ -345,7 +345,27 @@
    "Ragdoll Wizard",
    "ConfigurableJoint",
    "PD controller"
-  ]
+  ],
+  "levers": [
+   "Handover: which frame it starts on and the velocities the bodies inherit",
+   "Start position: overlap with the world removed before the first step",
+   "Impulse: direction, point of application and size, timed to the contact",
+   "Body and joint design: which bones have bodies, shape thickness, mass spread, angle limits",
+   "Collision filtering between parts of the same body and between corpses",
+   "Solver: step size, iterations and sleep",
+   "What animation still drives: leaf bones, dismemberment, a delay before going limp"
+  ],
+  "bar": {
+   "shipped": "Diablo III spawns the bodies where the bones are and gives them the linear and angular velocity of the death animation, taken from two frames. Before simulating, it casts rays along the bones from the pelvis and shifts the whole ragdoll out of the terrain. It drops hand and foot collision, overlaps and fattens shapes, keeps heavy parts off light ones, and fires a directed explosion on the attack's contact frame, applied at the closest point of each shape so the body spins. The culling sphere is rebuilt from the bones, and animation triggers choose when the ragdoll starts and which joints break for dismemberment.",
+   "tells": [
+    "The body stops dead or snaps as it turns into a ragdoll, losing the motion it had",
+    "A corpse twitches or crawls on the ground with a limb caught under the terrain",
+    "Every death falls the same way, whatever hit it and from where",
+    "The corpse vanishes or loses its lighting when it is thrown far from where it died",
+    "A ragdoll with thin or tiny parts jitters, spins and never sleeps"
+   ],
+   "source": "Diablo 3 Ragdolls"
+  }
  },
  "active-ragdolls": {
   "prompt": "Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Set the gains from a frequency and a damping ratio rather than by hand: kp = I * (2πf)² and kd = 2 * ζ * I * 2πf, with I the inertia the joint has to turn. Start at f = 8 Hz and ζ = 1 for a body that yields. At 60 steps per second 20 Hz is already stiff, and above half the step rate the motor is unstable. Lower the inertia ratio between linked bodies before you raise the gains. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.",

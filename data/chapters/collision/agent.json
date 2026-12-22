@@ -35,7 +35,17 @@
    "Hitbox and hurtbox size: attacks slightly larger than the picture, the player slightly smaller",
    "Sweep from the last position: the fix when fast swings pass through",
    "Layers and teams: a hitbox that finds nothing is often on the wrong mask"
-  ]
+  ],
+  "bar": {
+   "shipped": "Dreamscaper is not symmetric: the player's attacks get very generous hitboxes and enemies get precise ones, so a near miss by the player can still count. One attack can carry several shapes; a projectile tests enemies, the environment and breakables with separate ones, so it is kind to enemies without catching on the scenery.",
+   "tells": [
+    "An attack that visibly grazes the target does nothing",
+    "The player is damaged by a swing that visibly passed beside them",
+    "A projectile made easy to land explodes on walls and props it only passed near",
+    "Player and enemy attacks use the same box sizes"
+   ],
+   "source": "Dreamscaper: Killer Combat on an Indie Budget"
+  }
  },
  "raycasting": {
   "prompt": "Cast from the origin along a normalized direction with a maximum distance and a filter that lists which layers count. Include solid blockers in that filter, not only the targets. Exclude the object that fires, with all its child colliders. Take the nearest hit and handle the case where there is none. For a third-person gun, cast from the camera to find the aim point, then from the muzzle to that point to find what is in the way. If the muzzle may be inside a wall, test for an overlap there first. For anything wider than a point, cast a sphere or a capsule.",
