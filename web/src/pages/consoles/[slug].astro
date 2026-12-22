@@ -2,7 +2,7 @@
 import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
-import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear, sceneConsoles } from '../../lib/consoles';
+import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, isConsole, releaseYear, sceneConsoles } from '../../lib/consoles';
 import { caseSlug, cases, consoles, getCase, getConsole, getLesson, type ConsoleRecord } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { casePageUrl, consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
@@ -22,7 +22,8 @@ interface Props {
 
 const { item, previous, next } = Astro.props;
 const year = releaseYear(item);
-const generation = generations.find(({ number }) => number === item.generation)!;
+const generation = generations.find(({ number }) => number === item.generation);
+const compared = isConsole(item) || item.kind === 'addon' ? 'another console' : 'another machine';
 const specs = (Object.keys(SPEC_LABEL) as (keyof typeof SPEC_LABEL)[]).filter((key) => item.specs[key]);
 const studies = cases.filter((study) => study.console === item.slug);
 const models = item.models ?? [];
@@ -34,7 +35,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
 
 <Base
   title={`${item.name} (${year}): specs, release and hardware | GameDev Superpowers`}
-  description={`${item.name} by ${item.maker}, ${year}. ${item.tagline} Release dates, processor, graphics, memory and sales, with sources.`}
+  description={`${item.name} by ${item.maker}, ${year}. ${item.tagline} Release dates, processor, graphics${item.sold ? ', memory and sales' : ' and memory'}, with sources.`}
 >
   <article class="container console">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -49,7 +50,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
         <figcaption><PhotoCredit photo={item.photo} /></figcaption>
       </figure>
       <div class="intro">
-        <p class="kicker">{KIND_LABEL[item.kind]} · {generation.name}</p>
+        <p class="kicker">{[KIND_LABEL[item.kind], generation?.name].filter(Boolean).join(' · ')}</p>
         <h1 class="page-title">{item.name}</h1>
         {item.alsoCalled && <p class="also">Also sold as {item.alsoCalled}</p>}
         <p class="lead">{item.tagline}</p>
@@ -83,7 +84,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
             )
           }
         </dl>
-        <p class="compare-link"><a href={url(`consoles/compare/?c=${item.slug}`)}>Compare it with another console →</a></p>
+        <p class="compare-link"><a href={url(`consoles/compare/?c=${item.slug}`)}>Compare it with {compared} →</a></p>
         {sceneConsoles.includes(item) && <p class="compare-link"><a href={url(`consoles/one-scene/#${item.slug}`)}>Play a scene drawn within its limits →</a></p>}
       </div>
     </header>
@@ -239,7 +240,7 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
       )
     }
 
-    <nav class="turn" aria-label="More consoles">
+    <nav class="turn" aria-label="More machines">
       {previous && <a href={consolePageUrl(previous.slug)} rel="prev"><span>← {releaseYear(previous)}</span>{previous.name}</a>}
       {next && <a href={consolePageUrl(next.slug)} rel="next"><span>{releaseYear(next)} →</span>{next.name}</a>}
     </nav>

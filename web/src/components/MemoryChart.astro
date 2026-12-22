@@ -1,12 +1,14 @@
 ---
-// Memory against release year, one mark per console, on a logarithmic scale. The page that
+// Memory against release year, one mark per machine, on a logarithmic scale. The page that
 // holds it marks the chosen consoles with `data-chosen` and calls `labelChosen` to name them.
 import { KIND_LABEL, firstRelease, formatBytes, releaseYear } from '../lib/consoles';
 import { consoles, type ConsoleKind } from '../lib/handbook';
 import { consolePageUrl, url } from '../lib/site';
 
-// An add-on's memory is only what it adds, so add-ons stay off the chart.
-const systems = consoles.filter((item) => item.kind !== 'addon');
+// An add-on's memory is only what it adds, and a board's is sized for one cabinet's game,
+// so both stay off the chart.
+const OFF: ConsoleKind[] = ['addon', 'arcade'];
+const systems = consoles.filter((item) => !OFF.includes(item.kind));
 const known = systems.filter((item) => item.ramBytes);
 const missing = systems.filter((item) => !item.ramBytes);
 
@@ -29,7 +31,7 @@ const yearTicks = Array.from({ length: (to - from) / 10 + 1 }, (_, index) => Mat
   (year) => year < to,
 );
 
-const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !== 'addon');
+const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => !OFF.includes(kind));
 ---
 
 <figure class="memory" data-memory>
@@ -44,7 +46,7 @@ const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !
     </div>
     <div class="plot">
       {sizeTicks.map((bits) => <i class="line" style={`--y: ${y(bits)}`} aria-hidden="true" />)}
-      <ul aria-label="Memory by release year. Use the arrow keys to move between consoles.">
+      <ul aria-label="Memory by release year. Use the arrow keys to move between machines.">
         {known.map((item) => (
           <li style={`--x: ${x(time(firstRelease(item)))}; --y: ${y(Math.log2(item.ramBytes!))}`}>
             <a
@@ -70,7 +72,7 @@ const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !
   <figcaption>
     <p>
       Main memory against the first release, on a logarithmic scale: each line holds {2 ** STEP} times as much as the one
-      below. The figures are also in the <a href={url('consoles/#compare')}>sortable table</a>.
+      below. Arcade boards are left out. The figures are also in the <a href={url('consoles/#compare')}>sortable table</a>.
     </p>
     {missing.length > 0 && (
       <p>
@@ -290,6 +292,12 @@ const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !
     rotate: 45deg;
   }
 
+  .mark[data-mark='computer'] {
+    border: var(--size-focus) solid currentColor;
+    border-radius: var(--radius-none);
+    background: var(--color-surface);
+  }
+
   [data-chosen] .mark,
   .mark[data-chosen] {
     background: var(--signal);
@@ -297,7 +305,7 @@ const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !
     scale: 1.4;
   }
 
-  [data-chosen] .mark[data-mark='handheld'] {
+  [data-chosen] .mark:is([data-mark='handheld'], [data-mark='computer']) {
     background: var(--color-surface);
   }
 

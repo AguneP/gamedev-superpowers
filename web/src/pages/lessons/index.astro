@@ -31,8 +31,8 @@ const numberOf = new Map(courseOrder.map((lesson, index) => [lesson, index + 1])
         <span class="learn-meta" data-progress-count={courseOrder.map(({ slug }) => slug).join(' ')}></span>
         <div class="list-tools" role="search">
           <label class="list-search">
-            <span class="visually-hidden">Search lessons and consoles</span>
-            <input id="search" type="search" placeholder="Search lessons and consoles" autocomplete="off" data-list-search />
+            <span class="visually-hidden">Search lessons and machines</span>
+            <input id="search" type="search" placeholder="Search lessons and machines" autocomplete="off" data-list-search />
           </label>
           <label class="list-jump">
             <span class="visually-hidden">Jump to a chapter</span>
@@ -95,7 +95,7 @@ const numberOf = new Map(courseOrder.map((lesson, index) => [lesson, index + 1])
         </p>
 
         <section class="list-consoles" data-list-consoles aria-labelledby="console-results" hidden>
-          <h2 id="console-results">Consoles</h2>
+          <h2 id="console-results">Consoles, arcade boards and computers</h2>
           <ul>
             {consoles.map((item) => (
               <li data-search={[item.name, item.alsoCalled, item.maker, releaseYear(item), ...(item.models ?? []).map((model) => model.name)].filter(Boolean).join(' ').toLowerCase()}>
