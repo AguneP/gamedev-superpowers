@@ -482,7 +482,31 @@
    "proximity map",
    "spatial reasoning",
    "tactical analysis"
-  ]
+  ],
+  "levers": [
+   "cell size: positioning precision against stamping time",
+   "refresh interval: how stale the picture is",
+   "template curve and radius: how far a unit's presence reaches",
+   "map weights: which danger or goal wins",
+   "interest falloff: how far a character will travel for a better cell",
+   "path distance or straight line: whether walls block influence",
+   "query rate and re-pick margin: how often a character changes its mind"
+  ],
+  "bar": {
+   "shipped": [
+    "Base maps are zeroed and stamped again about once a second, not faster than every 0.5 s and not slower than every 2 s.",
+    "The cell size is the finest distance at which a character should choose where to stand, such as 1 m.",
+    "Stamps come from precomputed templates picked by each agent's speed or threat range, with different curves for where a unit can get to and what it can hit.",
+    "Each decision combines maps in a temporary working map around the asking agent, reused between queries, and weighs the result by distance so a near good cell beats a far better one."
+   ],
+   "tells": [
+    "Characters act on positions that are several seconds old.",
+    "The maps are rebuilt every frame and stamping shows in the profile.",
+    "A character crosses the level to reach a slightly better cell.",
+    "A melee unit and a ranged unit project the same threat shape."
+   ],
+   "source": "Modular Tactical Influence Maps"
+  }
  },
  "htn-planning": {
   "prompt": "Implement a total-order forward-decomposition HTN planner. Data: a domain of compound tasks, each with an ordered list of methods {condition on the world, subtasks}, and primitive tasks {precondition, effects, operator}. World state is a small struct of booleans or numbers. plan(root, world): copy the world into a working state, push the root on a stack, then repeat until the stack is empty: pop a task. If it is compound, pick the first method (starting at the task's resume index) whose condition is true in the working state, record a snapshot of the stack, the plan length and the working state, and push the method's subtasks so the first one is on top. If it is primitive, check its precondition against the working state, append it to the plan and apply its effects. On a failed precondition or no valid method, restore the most recent snapshot and resume that compound task from its next method; if there is no snapshot, return no plan. Run the plan one primitive operator at a time, re-checking each remaining task's precondition against a working copy, and plan again when the plan finishes, fails, or a sensor changes a fact the plan depends on. Add a debug view that lists each decomposition, rejected methods and rollbacks.",
@@ -512,7 +536,30 @@
    "total-order forward decomposition",
    "domain",
    "world state"
-  ]
+  ],
+  "levers": [
+   "method order: which behavior wins when several are valid",
+   "world state facts and sensors: what the planner can tell apart",
+   "expected effects: how far past a sensor result a plan can reach",
+   "replan triggers: how fast a character reacts and whether it thrashes",
+   "preconditions on primitive tasks: when a running plan is abandoned",
+   "domain depth and partial plans: planning time",
+   "operators: how each step looks on screen"
+  ],
+  "bar": {
+   "shipped": [
+    "Primitive tasks carry expected effects, applied only while planning and validating, so the plan can continue past a result that only running the task will produce, such as seeing the enemy again after moving.",
+    "The plan runner keeps checking the conditions of the current and remaining tasks and replans when one stops holding or an operator fails.",
+    "A change made by a finished task's own effects does not start a new plan.",
+    "A higher-priority behavior can take over: the planner records which method it chose in each compound task and compares a new plan with the running one by that record."
+   ],
+   "tells": [
+    "A character drops a follow-up action, such as the recovery after an attack, because its own effects made it replan.",
+    "A step that the plan assumes will help (move there, then see the enemy) can never be planned, because nothing in the domain states the expected result.",
+    "A character keeps patrolling or repeating a low-priority plan while a higher-priority method has become valid."
+   ],
+   "source": "Exploring HTN Planners through Example"
+  }
  },
  "mcts": {
   "prompt": "Put the rules behind a headless state with clone(), legalMoves(), playerToMove(), apply(move), over() and reward(player) in 0..1, with no rendering, events or shared random source. Implement UCT: each pass selects with mean + C * sqrt(ln(parent visits) / visits) (C near 1.4 for rewards in 0..1, then tune), expands one untried move, plays out to the end or to a fixed horizon scored by a normalized evaluation, and backs the reward up from the point of view of whoever made each move. Return the most visited root move. For hidden information, redeal the unseen facts on every pass from what the AI is allowed to know, keep one tree, and count how often each child was legal in place of the parent's visits. Budget by time with a pass cap, run it off the main thread on its own copy of the state, and take a seed so a decision can be replayed. Add game knowledge as a bias on early rewards that fades as visits grow, or as a playout rule.",
