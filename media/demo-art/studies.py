@@ -1,0 +1,216 @@
+"""The sets of the picture-making demos (composition, areas of rest, scale, light), as small mesh files.
+
+blender -b --factory-startup -t 4 -P media/demo-art/studies.py -- SET web/public/handbook/assets/levels [--samples 64]
+
+SET is alley (composition). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
+"""
+import math
+import random
+import sys
+from pathlib import Path
+
+from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).parent))
+import levels  # noqa: E402
+from dive import C, Part, at, bezier, dome, turn  # noqa: E402
+from levels import CLOTH, GLOW, MATTE, METAL, STONE, worn  # noqa: E402
+
+GLASS, BRICK = 8, 7
+C.update(plaster="#7d7f94", plaster2="#6a6d86", brick="#86604f", trim="#4a4c60", iron="#3c404e", steel="#8b93a3", pale="#b9bccb", glass="#20283a", shutter="#7c8496", red="#c2362c",
+         red2="#8c241f", brass="#e2ac4c", timber="#6b4732", timber2="#4f3426", cloth1="#c9d4e6", cloth2="#d9775c", cloth3="#5e93a8", crate="#93683f", leafy="#5f8f5a", clay="#a8603f", bulb="#ffd9a0", rubber2="#23252f")
+
+
+def maker(parts):
+    def new(name, distance=0.6, floor=False, joint=(0, 0, 0)):
+        part = Part(name, joint)
+        parts.append((part, distance, floor))
+        return part
+    return new
+
+
+# ---------------------------------------------------------------- a back yard between tall houses. The front of each part faces -y.
+DOORS = (-5.6, -2.8, 0.0, 2.8, 5.6)
+
+
+def window(part, x, y, z, w=1.15, h=1.45, seed=0, m=None):
+    m = (m or Matrix()) @ at(x, y, z)
+    part.box((w, 0.05, h), "glass", GLASS, m @ at(0, -0.02, 0), 0)
+    for s in (-1, 1):
+        part.box((0.10, 0.20, h + 0.2), "trim", MATTE, m @ at(s * (w / 2 + 0.04), -0.06, 0), 0.015)
+        part.box((w + 0.26, 0.24 if s < 0 else 0.20, 0.11), "trim", MATTE, m @ at(0, -0.09, s * (h / 2 + 0.05)), 0.015)
+    part.box((0.045, 0.08, h), "trim", MATTE, m @ at(0, -0.05, 0), 0)
+    part.box((w, 0.08, 0.045), "trim", MATTE, m @ at(0, -0.05, h * 0.18), 0)
+
+
+def cooler(part, x, y, z, m=None):
+    m = (m or Matrix()) @ at(x, y, z)
+    part.box((0.92, 0.36, 0.66), "pale", MATTE, m @ at(0, -0.24, 0), 0.04)
+    part.lathe([(0.001, 0.02), (0.05, 0.025), (0.06, 0.0), (0.22, 0.0), (0.245, 0.03), (0.27, 0.0)], "iron", METAL, m @ at(-0.14, -0.42, 0) @ turn("X", 90), 16)
+    for k in range(3):
+        part.box((0.50, 0.02, 0.018), "iron", METAL, m @ at(-0.14, -0.44, -0.13 + k * 0.13), 0)
+    for s in (-1, 1):
+        part.box((0.05, 0.40, 0.05), "iron", METAL, m @ at(s * 0.34, -0.20, -0.37), 0)
+    part.tube([(0.36, -0.2, -0.3), (0.42, -0.12, -0.6), (0.42, -0.08, -1.6)], 0.025, "pale", MATTE, 6, m)
+
+
+def balcony(part, x, y, z, w, m=None):
+    m = (m or Matrix()) @ at(x, y, z)
+    part.box((w, 0.95, 0.14), "trim", MATTE, m @ at(0, -0.47, 0), 0.02)
+    for k in range(int(w / 0.16) + 1):
+        part.tube([(-w / 2 + 0.04 + k * 0.16, -0.90, 0.05), (-w / 2 + 0.04 + k * 0.16, -0.90, 0.95)], 0.014, "iron", METAL, 4, m, caps=False)
+    part.tube([(-w / 2 + 0.03, 0, 0.95), (-w / 2 + 0.03, -0.90, 0.95), (w / 2 - 0.03, -0.90, 0.95), (w / 2 - 0.03, 0, 0.95)], 0.028, "iron", METAL, 6, m)
+    for s in (-1, 1):
+        part.tube([(s * w * 0.42, 0, -0.65), (s * w * 0.42, -0.75, -0.08)], 0.03, "iron", METAL, 5, m)
+
+
+def plant(part, x, y, z, s, seed, m=None):
+    rng, m = random.Random(seed), (m or Matrix()) @ at(x, y, z)
+    part.lathe([(0.001, 0), (0.12 * s, 0), (0.17 * s, 0.26 * s), (0.19 * s, 0.27 * s), (0.19 * s, 0.31 * s), (0.001, 0.28 * s)], "clay", MATTE, m, 10)
+    for k in range(9):
+        a, r, h = rng.uniform(0, 6.28), rng.uniform(0.15, 0.42) * s, rng.uniform(0.3, 0.75) * s
+        tip = Vector((math.cos(a) * r, math.sin(a) * r, 0.28 * s + h))
+        line = bezier((0, 0, 0.26 * s), (tip.x * 0.2, tip.y * 0.2, tip.z * 0.8), (tip.x * 0.7, tip.y * 0.7, tip.z * 1.1), tip, 5)
+        part.tube(line, lambda u: 0.045 * s * math.sin(math.pi * (0.12 + 0.86 * u)), "leafy", MATTE, 4, m)
+
+
+def line_of_clothes(part, a, b, seed):
+    rng, a, b = random.Random(seed), Vector(a), Vector(b)
+    where = lambda t: a.lerp(b, t) - Vector((0, 0, 1.2 * t * (1 - t)))  # noqa: E731
+    part.tube([where(k / 12) for k in range(13)], 0.012, "iron", MATTE, 4)
+    t = 0.10
+    while t < 0.88:
+        w, h, color = rng.uniform(0.45, 0.9), rng.uniform(0.5, 1.0), rng.choice(["cloth1", "cloth2", "cloth3", "pale"])
+        ahead, n = (b - a).normalized(), 4
+        verts, more = [], []
+        for j in range(n + 1):
+            for i in range(n + 1):
+                verts.append(where(t) + ahead * (w * i / n) - Vector((0, 0, h * j / n)) + Vector((-ahead.y, ahead.x, 0)) * 0.05 * math.sin(i * 1.9 + j))
+                more.append(0.10 * j / n)
+        part.add(verts, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)], color, CLOTH, extra=more)
+        t += (w + rng.uniform(0.12, 0.4)) / (b - a).length
+
+
+def alley():
+    parts = []
+    new = maker(parts)
+    rng = random.Random(4)
+    face = new("face", 1.0, True)
+    edges = [-7.6] + [e for x in DOORS for e in (x - 0.95, x + 0.95)] + [7.6]
+    for a, b in zip(edges[::2], edges[1::2]):
+        face.box((b - a, 0.6, 2.75), "brick", BRICK, at((a + b) / 2, 0.3, 1.375), 0.02)
+        face.box((b - a + 0.08, 0.7, 0.35), "trim", STONE, at((a + b) / 2, 0.28, 0.17), 0.03)
+    face.box((15.2, 0.7, 0.62), "trim", MATTE, at(0, 0.27, 3.02), 0.03)
+    face.box((15.2, 0.9, 0.12), "plaster2", MATTE, at(0, 0.24, 3.40), 0.03)
+    face.box((15.2, 0.5, 7.4), "plaster", BRICK, at(0, 0.33, 7.1), 0.02)
+    for row, z in enumerate((4.75, 7.6)):
+        face.box((15.2, 0.62, 0.14), "trim", MATTE, at(0, 0.27, z + 1.45), 0.02)
+        for k in range(6):
+            x = -6.25 + k * 2.5
+            window(face, x, 0.06, z, seed=k)
+            if (k + row) % 3 == 0:
+                balcony(face, x, 0.06, z - 1.05, 1.9)
+                plant(face, x + 0.55, -0.55, z - 0.98, 0.75, k + row * 7)
+            elif (k * 5 + row) % 4 == 1:
+                cooler(face, x, 0.06, z - 1.22)
+    for x, r in ((-7.2, 0.07), (-4.2, 0.055), (4.25, 0.055), (7.25, 0.07), (1.45, 0.045)):
+        face.tube([(x, -0.10, 0.1), (x, -0.10, 10.6)], r, "steel", METAL, 8)
+        for z in (1.4, 3.8, 6.2, 8.6):
+            face.lathe([(r, -0.05), (r + 0.03, -0.045), (r + 0.03, 0.045), (r, 0.05)], "iron", METAL, at(x, -0.10, z), 8)
+    for k in range(7):   # cables that sag along the wall
+        a, z = rng.uniform(-7.4, 1), rng.uniform(3.5, 9.5)
+        b = a + rng.uniform(3, 7)
+        face.tube(bezier((a, -0.1, z), (a + 1, -0.22, z - rng.uniform(0.4, 1)), (b - 1, -0.22, z - rng.uniform(0.3, 0.8)), (b, -0.1, z + rng.uniform(-0.3, 0.4)), 12), 0.018, "rubber2", MATTE, 5)
+
+    side = new("side", 1.0, True)   # the wall on the left. Its far end is at y = 0.
+    m = turn("Z", 90)
+    # the wall in its own frame: x along the yard, front towards -y
+    side.box((13.0, 0.6, 10.8), "brick", BRICK, m @ at(-6.5, 0.3, 5.4) @ Matrix(), 0.02)
+    side.box((13.0, 0.74, 0.5), "trim", STONE, m @ at(-6.5, 0.28, 0.25), 0.03)
+    side.box((13.0, 0.74, 0.16), "trim", MATTE, m @ at(-6.5, 0.26, 3.4), 0.03)
+    for row, z in enumerate((1.75, 4.75, 7.6)):
+        for k in range(4):
+            x = -1.8 - k * 2.9
+            window(side, x, 0.0, z, 1.25, 1.5, k, m)
+            if (k + row) % 3 == 1 and row:
+                balcony(side, x, 0.0, z - 1.05, 1.9, m)
+            elif (k + row) % 2 == 0 and row:
+                cooler(side, x, 0.0, z - 1.22, m)
+    for x in (-0.5, -6.2):
+        side.tube([(x, -0.12, 0.1), (x, -0.12, 10.6)], 0.07, "steel", METAL, 8, m)
+
+    moon = new("moon", 0.7, True)   # the door that matters: round, red, with a crescent of brass
+    moon.box((1.9, 0.30, 2.75), "trim", STONE, at(0, 0.42, 1.375), 0)
+    moon.lathe([(0.90, 0.0), (0.90, 0.10), (0.96, 0.15), (1.06, 0.15), (1.12, 0.08), (1.12, -0.1)], "timber2", MATTE, at(0, 0.24, 1.32) @ turn("X", 90), 40)
+    for k in range(6):
+        x = -0.75 + k * 0.30
+        h = 2 * math.sqrt(max(0.05, 0.92 ** 2 - (abs(x) + 0.05) ** 2))
+        moon.box((0.29, 0.08, h), "red" if k % 2 else "red2", MATTE, at(x, 0.20, 1.32), 0.012)
+    n, r = 22, 0.50
+    outer = [(math.cos(a) * r, math.sin(a) * r) for a in (math.radians(55 + 250 * k / n) for k in range(n + 1))]
+    inner = [(0.17 + math.cos(a) * 0.40, math.sin(a) * 0.40) for a in (math.radians(78 + 204 * k / n) for k in range(n + 1))]
+    verts = [(x, 0.13, 1.32 + z) for x, z in outer + inner] + [(x, 0.17, 1.32 + z) for x, z in outer + inner]
+    q = n + 1
+    faces = [(k, k + 1, q + k + 1, q + k) for k in range(n)] + [(k + 1, k, 2 * q + k, 2 * q + k + 1) for k in range(n)] + [(q + k, q + k + 1, 3 * q + k + 1, 3 * q + k) for k in range(n)]
+    moon.add(verts, faces, "brass", METAL)
+    moon.lathe([(0.05, 0), (0.05, 0.03), (0.075, 0.035), (0.075, 0.0)], "brass", METAL, at(0.62, 0.15, 1.25) @ turn("X", 90), 12)
+    worn((1.7, 0.7, 0.18), "pale", 3, part=moon, matrix=at(0, -0.12, 0.09), faces=60, chip=0.01)
+    for s in (-1, 1):
+        plant(moon, s * 0.93, -0.18, 0, 0.8, 30 + s)
+
+    lamp = new("lamp", 0.3)
+    lamp.tube(bezier((0, 0.05, 0.25), (0, -0.35, 0.62), (0, -0.62, 0.45), (0, -0.62, 0.12), 10), 0.022, "iron", METAL, 6)
+    lamp.lathe([(0.03, 0.14), (0.06, 0.10), (0.10, 0.04), (0.27, -0.06), (0.28, -0.08), (0.25, -0.07), (0.05, 0.03)], "iron", METAL, at(0, -0.62, 0), 18)
+    lamp.ball(0.075, "bulb", GLOW, at(0, -0.62, -0.045), 10, 7)
+
+    shutter = new("shutter", 0.6, True)
+    for k in range(17):
+        shutter.box((1.78, 0.06, 0.135), "shutter", METAL, at(0, 0.22, 0.26 + k * 0.14), 0.028, 2)
+    for s in (-1, 1):
+        shutter.box((0.12, 0.22, 2.75), "iron", METAL, at(s * 0.89, 0.18, 1.375), 0.015)
+    shutter.box((1.9, 0.30, 0.34), "iron", METAL, at(0, 0.14, 2.58), 0.03)
+    shutter.box((1.8, 0.14, 0.14), "iron", METAL, at(0, 0.18, 0.13), 0.02)
+
+    gate = new("gate", 0.6, True)   # a timber frame to look through. Its opening is 2.3 m wide.
+    for s in (-1, 1):
+        gate.box((0.26, 0.26, 3.3), "timber", MATTE, at(s * 1.30, 0, 1.65), 0.03)
+        worn((0.42, 0.42, 0.34), "trim", 9 + s, part=gate, matrix=at(s * 1.30, 0, 0.17), faces=40, chip=0.012)
+        gate.box((0.16, 0.16, 1.0), "timber2", MATTE, at(s * 0.98, 0, 2.72) @ turn("Y", s * 45), 0.02)
+    gate.box((3.7, 0.30, 0.28), "timber", MATTE, at(0, 0, 3.36), 0.03)
+    gate.box((3.1, 0.20, 0.20), "timber2", MATTE, at(0, 0, 2.92), 0.03)
+    for k in range(5):   # a cloth in five strips
+        x, verts, more = -0.94 + k * 0.47, [], []
+        for j in range(6):
+            for i in range(4):
+                verts.append((x - 0.215 + 0.43 * i / 3, -0.02 + 0.03 * math.sin(i * 2.1 + k), 2.84 - 0.30 * j / 5))
+                more.append(0.07 * j / 5)
+        gate.add(verts, [(j * 4 + i, j * 4 + i + 1, j * 4 + i + 5, j * 4 + i + 4) for j in range(5) for i in range(3)], "cloth3", CLOTH, extra=more)
+
+    bulb = new("bulb", 0.2)
+    bulb.lathe([(0.001, 0.05), (0.022, 0.045), (0.024, 0.0), (0.001, 0.0)], "iron", METAL, steps=6)
+    bulb.ball(0.055, "bulb", GLOW, at(0, 0, -0.045), 8, 6, (1, 1, 1.25))
+
+    heap = new("heap", 0.6, True)
+    for x, y, z, s, a in ((0, 0, 0, 0.62, 8), (0.72, 0.1, 0, 0.55, -14), (0.2, 0.05, 0.62, 0.48, 24)):
+        c = at(x, y, z + s * 0.45) @ turn("Z", a)
+        heap.box((s, s, s * 0.88), "timber2", MATTE, c, 0)
+        for j in range(4):
+            for g in range(4):
+                heap.box((s * 1.04, 0.025, s * 0.19), "crate", MATTE, c @ turn("Z", 90 * g) @ at(0, -s / 2 - 0.012, -s * 0.33 + j * s * 0.22), 0.006, 1)
+            heap.box((s * 0.22, s * 1.04, 0.025), "crate", MATTE, c @ at(-s * 0.39 + j * s * 0.26, 0, s * 0.45), 0.006, 1)
+    can = new("can", 0.6, True)
+    can.lathe([(0.001, 0.02), (0.24, 0.02), (0.29, 0.75), (0.31, 0.76), (0.31, 0.80), (0.001, 0.80)], "steel", METAL, steps=18)
+    can.lathe([(0.33, 0.79), (0.33, 0.83), (0.26, 0.90), (0.05, 0.94), (0.001, 0.94)], "steel", METAL, at(0.02, 0, 0) @ turn("Y", 4), 18)
+    for k in range(9):
+        a = k * 0.698
+        can.box((0.02, 0.02, 0.66), "iron", METAL, at(0.275 * math.cos(a), 0.275 * math.sin(a), 0.40), 0)
+    washing = new("washing", 0.4)
+    line_of_clothes(washing, (-7.5, -3.6, 7.6), (7.5, -2.4, 8.1), 5)
+    line_of_clothes(washing, (-7.5, -6.6, 8.8), (7.5, -6.0, 8.3), 9)
+    return parts
+
+
+levels.SETS.clear()
+levels.SETS.update(alley=alley)
+if __name__ == "__main__":
+    levels.main()
