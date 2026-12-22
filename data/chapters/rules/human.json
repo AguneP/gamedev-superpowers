@@ -1,0 +1,228 @@
+[
+ {
+  "slug": "rules-state-and-formal-systems",
+  "num": "460",
+  "name": "Rules and game state",
+  "level": "intro",
+  "tagline": "What the game remembers, and what is allowed to change it",
+  "text": "Walk up to a chess game halfway through and ask: may White castle? The pieces do not tell you. It depends on whether the king or the rook has moved before. The ==game state== is everything a game has to remember to decide what can happen next, and it is often more than you can see. The standard one-line format for a chess position, FEN, records where the pieces are and also whose turn it is, who may still castle, whether a pawn can be taken en passant, and two move counters.\n\nThe ==rules== do the other half. They say which moves are legal, what each one changes, when the game ends and who won. A language built to describe games to AI players, GDL, is made of those parts: facts about the start, legal moves, the next state, the end and the goal. A game written that way is a ==formal system==. Something has to hold the state and something has to apply the rules: in chess, the pieces and the players' heads; on a computer, memory and the processor, as Jesper Juul points out.\n\nA ==goal== makes some outcomes better than others. Juul counts a game without one, such as SimCity, as a borderline case. Strategy is written in neither rules nor goal; it follows from them. No rule of tic-tac-toe says to answer a center opening in a corner, yet if you don't, a decent opponent beats you. Change one rule and every possible game changes. Baba Is You makes that the game: some blocks are words, lining up ROCK IS PUSH creates a rule at once, and pushing a word out of line removes it.\n\nSo before you build, write down the things, what is true about each, how they relate, and every change with its condition. Gaps show on paper. Can two things share one square? Arvi Teikari built Baba Is You assuming there was only ever one word on a square, and reworking the rules for stacked words became one of the larger jobs in development. A table of rules still cannot tell you whether the game is fun. For that, somebody has to play it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it before writing a new mechanic, when a bug report says something impossible happened, when you add save games, undo or multiplayer (each needs the whole state), and when two people on the team describe one rule differently. For a toy with one button, a few notes are enough."
+   ],
+   [
+    "Implementation example",
+    "```\nState:  cells[9] = empty | X | O\n        turn     = X | O\nLegal:  mark(i)  if cells[i] is empty and nobody has won\nNext:   cells[i] = turn, then turn = the other player\nEnd:    three in a line, or no empty cell\nGoal:   the player with the line wins; a full board is a draw\n```"
+   ],
+   [
+    "Common mistakes",
+    "Keeping part of the state only in an animation or a timer on screen, so that reloading changes what happens. Forgetting history that a rule reads, such as castling rights or a repeated position. Checking one rule in two places that drift apart. Assuming two things can never share a square until a player manages it. Judging the game from its rule list without playing it."
+   ]
+  ],
+  "related": [
+   [
+    "state-machine",
+    "Finite state machine"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "emergent-play-systems",
+    "Systemic toys & emergence"
+   ],
+   [
+    "mda-framework",
+    "The MDA framework"
+   ]
+  ]
+ },
+ {
+  "slug": "agency-and-meaningful-choices",
+  "num": "461",
+  "name": "Agency and meaningful choices",
+  "level": "intro",
+  "tagline": "A choice counts when you can weigh the options and see what yours changed",
+  "text": "A character asks for help and you can answer \"Yes\", \"Sure\" or \"I will\". All three start the same quest. After the second time, you stop reading. What is missing is ==agency==, which Janet Murray describes as \"the satisfying power to take meaningful action and see the results of our decisions and choices\". Being busy is not enough: in a board game of pure chance you may spin, move pieces and pay money, and choose nothing.\n\nSid Meier calls a game a series of interesting decisions, and says it is easier to spot the dull ones: if players always take the first of three options, or might as well pick at random, there is no real decision. Interesting ones tend to involve a ==trade-off== (the bigger sword costs gold, the fastest car handles worse), to depend on the situation, or to let you play your own way. An option that is best in every situation is a ==dominant strategy==, and it turns a menu of three into a menu of one.\n\nYou need information on both sides of the choice. Before it, enough to compare: Meier advises erring toward telling too much. After it, an answer: at least a sound that says the game heard you. Doug Church named the pair ==intention==, a plan of your own, and ==perceivable consequence==, a clear reaction to what you did. In Super Mario 64, he argues, a simple and consistent world lets you plan a jump and understand why it failed.\n\nThen players optimize. In Civilization III a forest could be chopped for production and replanted, over and over. It was tedious and it paid, so people did it. Soren Johnson's summary is that players, given the chance, will \"optimize the fun out of a game\". Mega Crit watched for this in Slay the Spire with data: how often each card was picked when offered, and how often it turned up in winning decks. Every real branch costs building, balancing and explaining, so spend that on a few that matter.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when players stop reading options, when one build or weapon takes over, and before adding a branch, a skill tree or a dialogue wheel. Choices made to express yourself, such as a name or a color, have their own value and need no better or worse answer."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each choice point, record: options offered, option picked, situation, result\n\npickRate(option) = times picked / times offered\nnear 0%    -> a dead option: what would make anyone want it?\nnear 100%  -> a dominant option: the others are decoration\nsame rate in every situation -> the situation does not matter to the choice\n```"
+   ],
+   [
+    "Common mistakes",
+    "Options that differ only in wording while claiming to matter. One option that is best everywhere. A consequence that arrives hours later with nothing linking it back. Hiding what an option does, so that picking is a coin toss. Punishing an early, uninformed pick for the rest of the game. Adding branches instead of making the existing ones differ."
+   ]
+  ],
+  "related": [
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "hicks-law-choice",
+    "Hick's law and choices"
+   ],
+   [
+    "player-motivation-sdt",
+    "Player motivation and self-determination theory"
+   ],
+   [
+    "balancing-with-simulation",
+    "Balancing with spreadsheets and simulation"
+   ]
+  ],
+  "brain": {
+   "fact": "A meta-analysis of 41 studies with children and adults found that being given a choice raised intrinsic motivation, effort, task performance and perceived competence. The effect on motivation was stronger for choices beside the task itself than for choices between tasks or versions of one, and when 2 to 4 choices came in a row.",
+   "source": {
+    "kind": "paper",
+    "title": "The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings",
+    "by": "Erika A. Patall, Harris Cooper, Jorgianne Civey Robinson",
+    "year": 2008,
+    "venue": "Psychological Bulletin 134(2)",
+    "doi": "10.1037/0033-2909.134.2.270",
+    "why": "Choice raises intrinsic motivation, effort and performance across 41 studies."
+   },
+   "caveat": "These were not studies of games, and a choice players cannot make sense of is a different thing from a small one they understand."
+  }
+ },
+ {
+  "slug": "affordances-signifiers-and-mental-models",
+  "num": "462",
+  "name": "Affordances and signifiers",
+  "level": "intro",
+  "tagline": "Players guess what works before they touch it. Help them guess right",
+  "text": "A corridor has six doors painted alike, and one of them opens. Players try one, try another, then stop trying doors. An ==affordance== is something you can actually do with a thing; the word comes from the psychologist J. J. Gibson, and it holds whether or not anyone notices. A ==signifier== is the clue you can perceive: a handle, a crack, a color, a sound. Don Norman, who brought affordances into design, later asked designers to think about signifiers, because the clue is what a person has to go on.\n\nPlayers fill the gaps from a ==mental model==, what they believe about how things work, drawn from life and from other games. It is a belief, not a fact, and one wrong one can spoil a whole session. A game can also teach one. Mirror's Edge turns the things its runner can use red, and its producer said it needs no mini-map because that view guides you. Borrowed meanings can work against you: Elisabetta Silli, a level designer on the game, told a GDC panel that red reads as danger or stop, and that on first playing it they reached a red door and stopped, though they came to think it right for the heroine.\n\nShape speaks too. You must size up an enemy in Team Fortress 2 at a glance, so Valve designed the nine classes to be told apart by silhouette alone, before any color or detail.\n\nA signifier can replace a tutorial only if it keeps its promise: the same look, the same behavior, every time. Church makes the same point about Super Mario 64: a consistent world lets players plan. The price is discipline. The artist may not paint a decorative wall in the climbable color, and a strong marker can feel like a trail of breadcrumbs.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when building anything the player can touch, climb, break or open, when testers walk past what they need or hammer on scenery, and before writing tutorial text that an object could say by its look. In hidden-object and secret hunting, hiding the clue is the game."
+   ],
+   [
+    "Implementation example",
+    "```\none family per action: a look, a place and a behavior\n\nclimbable   -> yellow lip on the ledge     always grabbable\nbreakable   -> cracked surface             always breaks under the hammer\nopenable    -> handle at hand height       opens, or answers 'locked'\ndecoration  -> none of the above           never reacts as if it might\n```"
+   ],
+   [
+    "Common mistakes",
+    "Decoration wearing the interactive look, or a usable object that looks like decoration. A rule that works once, such as a cracked wall that breaks only in one cutscene. A button prompt as the only clue, visible when you already stand next to the thing. Color as the only difference, which some players cannot see. Text that explains what a shape could have shown."
+   ]
+  ],
+  "related": [
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "shape-language",
+    "Shape language"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ]
+  ],
+  "brain": {
+   "fact": "Seeing an object can ready the actions it invites. In three experiments, people judged whether photographed everyday objects were upright or inverted; which way each object was turned for grasping, though irrelevant to the question, still shaped how their hands and wrists responded.",
+   "source": {
+    "kind": "paper",
+    "title": "On the relations between seen objects and components of potential actions",
+    "by": "Mike Tucker, Rob Ellis",
+    "year": 1998,
+    "venue": "Journal of Experimental Psychology: Human Perception and Performance 24(3)",
+    "doi": "10.1037/0096-1523.24.3.830",
+    "why": "Seen objects automatically potentiate parts of the actions they afford."
+   },
+   "caveat": "Photographs and key presses in a laboratory, not play."
+  }
+ },
+ {
+  "slug": "information-uncertainty-and-randomness",
+  "num": "463",
+  "name": "Information and randomness",
+  "level": "core",
+  "tagline": "What the player can know, and whether the dice fall before or after the decision",
+  "text": "Chess has no dice, yet you cannot say how a game will go: there is too much to think through. ==Uncertainty== keeps a game worth playing, and chance is only one source of it. Complexity, hidden information, another player's mind and your own unreliable hands all leave the result open.\n\nIn a game of ==perfect information==, whoever is deciding knows everything that has happened, as in chess. Poker's hidden hands and the fog of war of a strategy game are ==imperfect information==, and they turn guessing and scouting into decisions. Choosing at the same moment hides something too: you do not know what the other side is picking.\n\nChance can sit in two places. ==Input randomness== comes before you decide: the map in Rogue, the face-up tiles in Agricola. ==Output randomness== comes between your decision and its result: the combat dice in Risk, the shots in XCOM. Keith Burgun argues that output randomness does not belong in a strategy game, because a good plan can fail and the player learns the wrong lesson. They also note that a surprise arriving too late to plan around works much the same way. It is one designer's view, and many games want exactly that gamble.\n\nFeelings do not follow the odds. XCOM 2's lead designer Jake Solomon said players see 85% and think it should basically not miss, so at lower difficulties the game tilts its calculation, and that 85% is often closer to 95%. Sid Meier warned that when something random happens to players, suspicion sets in. Into the Breach went the other way: enemies show their attacks before you act, and your own attacks have no chance in them, so a death feels like your fault. The price was that it plays like a puzzle, where one extra enemy could make a fight impossible.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when players call a game rigged or solved, when you decide what to show on screen, and before adding a hit chance, a critical hit or fog. Push-your-luck and dice games live on output rolls; a tight tactics or puzzle game may want none."
+   ],
+   [
+    "Implementation example",
+    "```\n// input: draw, show, then let the player decide\nhand = deck.draw(5)\nshow(hand)\nmove = waitForPlayer()\nresolve(move)                       // no dice here\n\n// output: decide, then roll\nshow(hitChance)                     // the chance that will be used\nmove = waitForPlayer()\nif (combatRandom.next() < hitChance) resolve(move)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Showing a number that is not the one rolled without having decided to. Hiding information the player needs and has no way to find. Letting one roll end a long run. Sharing one random stream between gameplay and effects, so that a cosmetic change alters outcomes. Ignoring reloads: Civilization III saved its random seed so combat could not be rerolled, some players felt cheated, and it became an option."
+   ]
+  ],
+  "related": [
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity systems"
+   ],
+   [
+    "risk-reward",
+    "Risk and reward"
+   ],
+   [
+    "interest-management",
+    "Interest management"
+   ]
+  ]
+ },
+ {
+  "slug": "time-space-and-game-logic",
+  "num": "464",
+  "name": "Turns, real time and hybrids",
+  "level": "core",
+  "tagline": "When things happen decides what the player has time to think about",
+  "text": "Take one skirmish and give it two clocks. In ==turns== you can study the board for five minutes. In ==real time== the same call has to be made in a second. The units did not change, yet the game now tests something else. Sid Meier first prototyped Civilization in real time; players were overwhelmed by all the new systems and, Meier said, felt like observers. In turns they felt like the star. Soren Johnson sums up the trade: turns favor strategic, readable play, while real time is more immersive and suits multiplayer, since nobody waits.\n\nBetween the two is a range. Larian made Baldur's Gate 3 turn-based: Dungeons & Dragons is played that way, the studio knew it well, and everyone understands my turn, your turn. Diplomacy uses ==simultaneous turns==: everyone writes orders in secret, reveals them together, and guessing the others is the game. That needs rules for collisions, such as two equal armies entering one province, where neither gets in. FTL runs in real time and lets you ==pause== to look the fight over and give orders. In SUPERHOT, time moves when you do.\n\nSpace works with time. A grid makes positions few and countable, so you can plan exactly; open space rewards aim and timing. Johnson points out that Plants vs. Zombies runs in real time, yet with five lanes of nine squares and predictable zombies it plays much like a turn-based game with a clock pressing on you. The label matters less than what the player has to do.\n\nIn code, a turn-based game still runs a loop, because animation and music continue while it waits. What waits is the simulation. Robert Nystrom's roguelike gives each creature energy as the loop goes round, so faster ones act more often, and the loop steps aside when the hero has no command yet.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it at the start of a project, and again when playtests say combat is too frantic to read or too slow to sit through. Before changing genre, try a middle road: a slower clock, a pause with queued orders, a shorter turn, or choosing at the same time."
+   ],
+   [
+    "Implementation example",
+    "```\n// turns with speeds: the simulation moves only when someone can act\nprocess():\n  actor = actors[current]\n  if actor.energy < cost:\n    actor.energy += actor.speed; advance(); return\n  action = actor.getAction()\n  if action is none: return           // waiting for the player; drawing goes on\n  action.perform(); actor.energy -= cost; advance()\n```"
+   ],
+   [
+    "Common mistakes",
+    "Halting the whole program to wait for the player, so animations and menus freeze. Resolving simultaneous orders in list order, which quietly favors player one. A pause in which you cannot inspect or order anything. Time pressure on a game with more systems than a new player can juggle. Turns that make others wait with nothing to do."
+   ]
+  ],
+  "related": [
+   [
+    "game-state-stack",
+    "Game state stack"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ]
+  ]
+ }
+]

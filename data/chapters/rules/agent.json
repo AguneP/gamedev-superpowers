@@ -1,0 +1,223 @@
+{
+ "rules-state-and-formal-systems": {
+  "prompt": "Before writing game logic, write the state and the rules: every object, its attributes, its relations to other objects, each action with its condition and effect, what happens without input, the end conditions and the goal. Keep that state in one plain data structure that rendering and UI only read, and change it only through functions that check legality first. Derive what can be derived, and store history only where a rule reads it (a castling right, a repetition count, a cooldown). Make the transition functions run without a display so tests and bots can play.",
+  "symptoms": [
+   "a saved game behaves differently after loading",
+   "players find a move that should be impossible",
+   "the same rule gives different results in different places",
+   "a rule change breaks something unrelated",
+   "undo leaves something behind",
+   "two clients disagree about what happened"
+  ],
+  "engines": {
+   "unity": "Put authored pieces and tuning in ScriptableObject assets and keep the changing match state in plain serializable C# classes, so a Unity Test Framework test can step the rules in Edit Mode without a scene.",
+   "unreal": "Put match state that clients need on an AGameStateBase subclass and keep the rules on the Game Mode, which exists only on the server; test transitions with the Automation Test Framework.",
+   "godot": "Define pieces and rules as custom Resource scripts and keep match state in one object that nodes only read; Resource.duplicate_deep() gives a copy for lookahead or undo."
+  },
+  "vr": "Hands can put objects where no rule listed them: a piece held in the air, two pieces in one slot, a key thrown behind a wall. Decide for each whether the state snaps back, waits or accepts it.",
+  "avoid": "Don't build a rules engine or a rule language for a toy, a walking game or a physics playground whose fun is in continuous motion. Don't force continuous simulation into a transition table, and don't rearchitect a working game to fix one rule.",
+  "verify": "Write the transition table and check that each row has a test. Run thousands of random legal games without a display and assert the invariants (piece counts, one owner per item, every game ends or reaches a move limit). Save, reload and compare the state, then play one move list twice and assert the same final state.",
+  "terms": [
+   "game state",
+   "rules",
+   "formal system",
+   "state transition",
+   "legal moves",
+   "win condition",
+   "classic game model",
+   "state space",
+   "game definition",
+   "rules engine",
+   "formal elements"
+  ],
+  "levers": [
+   "state: what is remembered, and so which rules can be written at all",
+   "legal actions: what a player may do now, and how much there is to consider",
+   "transitions: what each action changes, where depth and bugs both come from",
+   "goal and end condition: which outcomes are better, and whether play ends",
+   "information: which parts of the state each player can see",
+   "timing: when actions resolve and in what order"
+  ]
+ },
+ "agency-and-meaningful-choices": {
+  "prompt": "For each decision the player makes often, write what they know at that moment, what each option gives and costs, which situations make each option the better one, and how the game shows the result. Change rules or numbers so no option wins in every situation, record offered and picked options, and answer the choice at once with feedback that names what it did. Where an option is for expression, present it as that and don't imply it changes the outcome.",
+  "symptoms": [
+   "players always pick the same option",
+   "choices feel like they don't matter",
+   "every dialogue option leads to the same line",
+   "players stop reading the options",
+   "one build or weapon dominates",
+   "players reload to undo a choice they didn't understand"
+  ],
+  "engines": {
+   "unity": "Keep option costs and effects in ScriptableObject assets so a Unity Test Framework test can score every option in a set of situations; log offered and picked ids.",
+   "unreal": "Keep option data in Data Tables and run an Automation Test Framework test that scores each option across scripted situations; log offers and picks.",
+   "godot": "Put options in custom Resource files, run a scoring script with godot --headless --script, and write offers and picks to a file in user://."
+  },
+  "vr": "A choice made with the body (which door to walk through, which hand takes the item) reads as deliberate, so make sure a stray reach or glance cannot commit an irreversible one.",
+  "avoid": "Don't attach consequences to choices meant for expression, and don't flatten every option to the same value. A linear puzzle, a rhythm game or a straight story needs clear execution more than branches, and in a game about finding the one best line a dominant answer is what the player is there to find.",
+  "verify": "Script representative situations, play each option in each, and report which wins where: an option that wins everywhere or nowhere fails. In playtests record offered and picked at each choice point, and ask players right after a choice what they expected and what changed.",
+  "terms": [
+   "agency",
+   "meaningful choice",
+   "interesting decisions",
+   "dominant strategy",
+   "trade-off",
+   "perceivable consequence",
+   "intention",
+   "fake choice",
+   "illusion of choice",
+   "player choice",
+   "dialogue choices",
+   "branching"
+  ],
+  "levers": [
+   "information before: whether the player can compare the options",
+   "cost and trade-off: what is given up",
+   "situation: whether the best option changes with the state",
+   "feedback after: whether the result is noticed and traced to the choice",
+   "persistence: how long the result lasts and whether it can be undone",
+   "number and pace of choices: decision load"
+  ],
+  "bar": {
+   "shipped": "Mega Crit recorded the decisions players made in Slay the Spire on a metrics server from the prototype on: how often each card was picked when offered and over what, how often it appeared in winning decks, and the damage taken by players who used it. A card almost never picked counts as not being in the game, and one that wins too often as overpowered.",
+   "tells": [
+    "Only what was used is recorded, not what was offered and passed over",
+    "An option nobody picks has survived several builds",
+    "Balance is argued from the designers' own playstyle"
+   ],
+   "source": "How Slay the Spire's devs use data to balance their roguelike deck-builder"
+  }
+ },
+ "affordances-signifiers-and-mental-models": {
+  "prompt": "List each player verb and each object class it applies to. Give every class one signifier (silhouette, material, color accent, idle motion or sound) that appears on all of its members and nothing else, readable from the distance at which the player decides. Make every object carrying it respond to the verb, even if only to say why not. Follow genre and platform conventions unless breaking one is worth teaching.",
+  "symptoms": [
+   "players walk past the thing they need",
+   "players try to interact with scenery",
+   "playtesters ask which doors open",
+   "players never discover that a move works on an object",
+   "players only find things through the button prompt"
+  ],
+  "engines": {
+   "unity": "Put the interaction component and its signifier material on a prefab so that Prefab Variants inherit both, and add a test that flags an object with one and not the other.",
+   "unreal": "Define the interaction as a Blueprint Interface; for a focus outline, enable Render Custom Depth on the mesh and draw the outline in a post-process material.",
+   "godot": "Put interactable scenes in a group, and show focus with GeometryInstance3D.material_overlay, which draws a material over the whole mesh."
+  },
+  "vr": "Hands raise expectations that screens don't: what looks graspable will be grabbed, pulled and thrown. Put handles where hands should go, answer every grab, and show the grab point before contact.",
+  "avoid": "Don't mark every usable thing in a game whose point is finding hidden ones, and don't add glows or icons where shape and convention already read. Don't let color alone carry the difference.",
+  "verify": "Show a screenshot from the player's camera to someone who hasn't played and have them mark what they could use, climb or break; fix both false hits and misses. Script a pass over the level that asserts every object with a signifier answers its verb, and repeat the screenshot test in grayscale.",
+  "terms": [
+   "affordance",
+   "signifier",
+   "mental model",
+   "signposting",
+   "readability",
+   "interactable",
+   "discoverability",
+   "yellow paint",
+   "convention",
+   "conceptual model",
+   "wayfinding"
+  ],
+  "levers": [
+   "signifier: shape, material, color, motion and sound that announce the use",
+   "convention: what players bring from life and from other games",
+   "consistency: whether the promise holds every time",
+   "placement and sightline: whether the cue is on screen when the player decides",
+   "feedback on attempt: what happens when the guess is wrong",
+   "prompt or text: the fallback when the object cannot say it"
+  ]
+ },
+ "information-uncertainty-and-randomness": {
+  "prompt": "For each piece of state write who can see it and when; for each random draw write whether it happens before the decision (shown, then planned around) or between the decision and its result. Move a draw ahead of the decision when players can't plan or call outcomes unfair; keep an output roll where the tension is wanted, show the chance actually used, and give a way to reduce or recover from a miss. Draw gameplay randomness from its own seeded generator, and in multiplayer send each client only the hidden state it is allowed to know.",
+  "symptoms": [
+   "players say the dice are rigged",
+   "a 90% shot misses and the player quits",
+   "good plans lose to one unlucky roll",
+   "the opening is the same every game",
+   "players can't tell why they lost",
+   "cheaters see through walls or read the opponent's cards"
+  ],
+  "engines": {
+   "unity": "Keep a separate generator, or a saved UnityEngine.Random.state, per gameplay system; with Netcode for GameObjects limit who receives an object with NetworkObject.CheckObjectVisibility, NetworkShow and NetworkHide.",
+   "unreal": "Use a Random Stream (FRandomStream) with its own seed per system, and limit what reaches a client through network relevancy by overriding AActor::IsNetRelevantFor.",
+   "godot": "Give each system its own RandomNumberGenerator and save its state with the game; in multiplayer limit sync with MultiplayerSynchronizer.set_visibility_for or add_visibility_filter."
+  },
+  "vr": "Looking is physical, so hidden state can leak through it: check that a player can't lean through a wall, peek under a card or read a reflection to learn what the rules hide.",
+  "avoid": "Don't strip output rolls from a game whose tension is the gamble (push-your-luck, dice and party games), and don't add fog or chance to a puzzle meant to be reasoned out. Never tilt odds secretly where players wager or pay.",
+  "verify": "Sample each shown probability many thousands of times and check that the rolled frequency matches, or write down the intended difference. Replay one seed with the same inputs and assert identical outcomes. With a second client, log what is replicated and assert that hidden state never arrives.",
+  "terms": [
+   "input randomness",
+   "output randomness",
+   "perfect information",
+   "imperfect information",
+   "hidden information",
+   "fog of war",
+   "uncertainty",
+   "hit chance",
+   "RNG",
+   "luck vs skill",
+   "wallhack",
+   "telegraphed intent"
+  ],
+  "levers": [
+   "timing of the draw: before the decision or between it and the result",
+   "variance: how far results spread around the average",
+   "visibility: which state and which odds each player sees",
+   "recovery: what a bad result costs and how it can be made up",
+   "number of draws per match: whether luck averages out",
+   "other sources: complexity, execution and opponents keep outcomes open without dice"
+  ],
+  "bar": {
+   "shipped": "For hidden positions in a competitive server game, VALORANT's Fog of War stops the server from sending an enemy a player cannot see, sends it just ahead of time by expanding the check along the enemy's movement by more than the expected ping, and answers visibility from precomputed sets instead of many raycasts.",
+   "tells": [
+    "The client holds positions or cards its player is not allowed to see",
+    "Enemies pop into view late around corners",
+    "Visibility checks take a large share of server frame time"
+   ],
+   "cost": "Riot reports under 2% of server frame time, down from 50% in the first prototype, on servers meant to run at 128 ticks; the article names no hardware.",
+   "source": "Demolishing Wallhacks with VALORANT's Fog of War"
+  }
+ },
+ "time-space-and-game-logic": {
+  "prompt": "Write down what advances the clock (the player's action, a turn order, everyone's committed orders or real time) and what that is meant to test: planning, prediction or reaction. Keep the simulation step apart from the render loop, so that a waiting turn still animates and takes input. Make actions data that is chosen first and resolved second, resolve simultaneous orders from one snapshot with written collision and tie rules, and in pause modes let the player inspect and give orders while time is stopped.",
+  "symptoms": [
+   "combat is too frantic to read",
+   "players wait too long between their turns",
+   "the game freezes while it waits for input",
+   "pausing does not let players give orders",
+   "simultaneous moves favor the first player",
+   "turns drag late in a match"
+  ],
+  "engines": {
+   "unity": "Time.timeScale = 0 pauses work that is frame-rate independent; time menus and previews with Time.unscaledDeltaTime. For turns keep your own turn queue instead of scaling time.",
+   "unreal": "Set Game Paused stops play and Set Global Time Dilation slows it for a tactical mode; keep turn order in your own manager rather than deriving it from frame timing.",
+   "godot": "get_tree().paused = true pauses the tree; set process_mode on command UI so it keeps running. Engine.time_scale slows play."
+  },
+  "vr": "Time effects are comfortable only while the view stays live: never freeze or slow head or hand tracking when the world pauses, and keep rendering at full rate.",
+  "avoid": "Don't convert a game between turns and real time to fix one complaint; try slowing, pausing, queueing or a smaller decision first. Don't put turns into play whose pleasure is movement, or real time into play that needs several systems read at once.",
+  "verify": "Play one encounter and record the time and the number of actions for each decision. Submit the same simultaneous orders in a different order and assert the same result. Pause in the middle of an action and check that input, UI and previews respond and that no simulation state changes.",
+  "terms": [
+   "turn-based",
+   "real-time",
+   "real-time with pause",
+   "active pause",
+   "simultaneous turns",
+   "simultaneous resolution",
+   "turn order",
+   "energy system",
+   "action points",
+   "time pressure",
+   "grid-based",
+   "tactics"
+  ],
+  "levers": [
+   "clock: player, turn order, committed orders or real time",
+   "time pressure: how long a decision may take",
+   "load: how many things must be controlled and read at once",
+   "pause and preview: what can be inspected and queued",
+   "space: grid or continuous, and so how exactly a player can plan",
+   "waiting: what the others do during a turn"
+  ]
+ }
+}

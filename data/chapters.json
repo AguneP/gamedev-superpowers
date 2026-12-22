@@ -136,6 +136,17 @@
      "cursed-design-problems",
      "skill-based-matchmaking"
     ]
+   },
+   "rules": {
+    "title": "What a game is made of",
+    "description": "Start with rules and state, then the choices they offer, the cues that tell a player what works, what stays hidden or left to chance, and when things happen.",
+    "lessons": [
+     "rules-state-and-formal-systems",
+     "agency-and-meaningful-choices",
+     "affordances-signifiers-and-mental-models",
+     "information-uncertainty-and-randomness",
+     "time-space-and-game-logic"
+    ]
    }
   }
  },
