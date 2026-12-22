@@ -16133,5 +16133,238 @@
   "final": "https://jcgt.org/published/0012/02/01/paper-lowres.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/composition-in-level-design": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/composition-in-level-design",
+  "blocked": false,
+  "page_title": "Composition in Level Design"
+ },
+ "https://book.leveldesignbook.com/process/env-art": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/env-art",
+  "blocked": false,
+  "page_title": "Environment Art | The Level Design Book"
+ },
+ "10.1167/11.5.5": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Eye guidance in natural vision: Reinterpreting salience",
+  "found_year": 2011,
+  "score": 1.0
+ },
+ "https://technology.riotgames.com/news/valorant-shaders-and-gameplay-clarity": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity",
+  "blocked": false,
+  "page_title": "VALORANT Shaders and Gameplay Clarity | Riot Games"
+ },
+ "https://gurneyjourney.blogspot.com/2010/11/tangencies-in-real-life.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gurneyjourney.blogspot.com/2010/11/tangencies-in-real-life.html",
+  "blocked": false,
+  "page_title": "Gurney Journey: Tangencies in Real Life"
+ },
+ "https://gurneyjourney.blogspot.com/2009/05/tangencies.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gurneyjourney.blogspot.com/2009/05/tangencies.html",
+  "blocked": false,
+  "page_title": "Gurney Journey: Tangencies"
+ },
+ "10.1167/7.2.17": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Measuring visual clutter",
+  "found_year": 2007,
+  "score": 1.0
+ },
+ "http://www.davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html",
+  "blocked": false,
+  "page_title": "Introduction to 3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://80.lv/articles/environment-design-modularity-color-composition/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://80.lv/articles/environment-design-modularity-color-composition",
+  "blocked": false,
+  "page_title": "Environment Design: Modularity, Color &amp; Composition"
+ },
+ "10.1145/1141911.1142016": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Image enhancement by unsharp masking the depth buffer",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1025179/Level-Design-Workshop-Invisible-Intuition": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025179/Level-Design-Workshop-Invisible-Intuition",
+  "blocked": false,
+  "page_title": "GDC Vault - Level Design Workshop: Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Units of Measurement in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://80.lv/articles/environment-done-right-geometry-space-light/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://80.lv/articles/environment-done-right-geometry-space-light",
+  "blocked": false,
+  "page_title": "Environment Done Right: Geometry, Space, Light!"
+ },
+ "10.1038/331163a0": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Perception of shape from shading",
+  "found_year": 1988,
+  "score": 1.0
+ },
+ "https://www.worldofleveldesign.com/categories/ue5/guide-to-scale-dimensions-proportions.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.worldofleveldesign.com/categories/ue5/guide-to-scale-dimensions-proportions.php",
+  "blocked": false,
+  "page_title": "UE5: Complete Guide to Player Scale, Environment Dimensions and Creating to Proportions"
+ },
+ "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+  "blocked": false,
+  "page_title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
+ },
+ "https://www.3drender.com/light/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.3drender.com/light/",
+  "blocked": false,
+  "page_title": "Digital Lighting & Rendering 3nd Edition"
+ },
+ "https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/GDC+2022/Speaker+Slides/VFXasagamedesignlanguage_Nguyen_An-Tim.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2017/Presentations/VFXBootcamp_RapidTalks.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2017/Presentations/VFXBootcamp_RapidTalks.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 118 - Microsoft Game Dev | Microsoft Learn"
+ },
+ "https://www.riotgames.com/en/artedu/visual-effects": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/artedu/visual-effects",
+  "blocked": false,
+  "page_title": "Visual Effects | Riot Games"
+ },
+ "http://www.klemenlozar.com/frame-blending-with-motion-vectors/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.klemenlozar.com/frame-blending-with-motion-vectors/",
+  "blocked": false,
+  "page_title": "Klemen Lozar's Online Portfolio"
+ },
+ "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids",
+  "blocked": false,
+  "page_title": "Chapter 30. Real-Time Simulation and Rendering of 3D Fluids | NVIDIA Developer"
+ },
+ "https://www.gamesradar.com/why-are-the-doors-so-big-in-video-games-some-developers-explain": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamesradar.com/why-are-the-doors-so-big-in-video-games-some-developers-explain/",
+  "blocked": false,
+  "page_title": "Why are the doors so big in video games? Some developers explain | GamesRadar+"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/models-preparing.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/asset-types/models/creating-dccassets/preparing",
+  "blocked": false,
+  "page_title": "Preparing your model files for export • Creating models outside of Unity • 6000.0 • Unity Editor"
+ },
+ "http://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://designstudiopress.com/products/framed-ink": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://designstudiopress.com/products/framed-ink",
+  "blocked": true
+ },
+ "https://designstudiopress.com/products/how-to-draw": {
+  "ok": false,
+  "how": "http",
+  "status": 429,
+  "final": "https://designstudiopress.com/products/how-to-draw",
+  "blocked": true
+ },
+ "10.1523/JNEUROSCI.20-17-06594.2000": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Coding of Border Ownership in Monkey Visual Cortex",
+  "found_year": 2000,
+  "score": 1.0
  }
 }

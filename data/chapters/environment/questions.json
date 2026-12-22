@@ -196,5 +196,34 @@
    "Increase vertex density across every ring until adjacent clipmap levels share cell width"
   ],
   "why": "A fine ring's edge has a vertex between every pair of coarse vertices. That vertex's true height differs from the coarse triangle's interpolated height, opening a T-junction crack. The transition blend moves it onto the coarse edge. Snapping to one cell instead of two makes the rings' edges miss the coarse vertices, which is worse."
+ },
+ "explosions-fire-and-smoke": {
+  "question": "A grenade effect has good textures, but testers call it weak. All its parts appear together and fade out together over one second. What should you change first?",
+  "answers": [
+   "Give each layer its own timing: an instant flash, quick fire, slow smoke",
+   "Double the particle count so that the fireball covers more of the screen",
+   "Add stronger camera shake so that the player can feel the blast arrive"
+  ],
+  "why": "Weight comes from contrast in time: something instant, then something that lingers. More particles make a bigger version of the same puff, and shake cannot fix an effect with no hit in it.",
+  "practice": [
+   {
+    "question": "Smoke from your explosion shows a sharp straight line wherever it meets the floor. Which fix addresses the cause?",
+    "answers": [
+     "Fade each sprite by how close it is to the surface behind it",
+     "Raise the emitter so that the smoke spawns well above the floor",
+     "Soften the outer alpha of the smoke texture with a wider falloff"
+    ],
+    "why": "The line is the quad passing through the floor, so fade by depth. Raising the emitter breaks the contact with the ground and fails beside walls, and a softer texture border does nothing where the middle of the quad is cut."
+   },
+   {
+    "question": "One explosion runs well, but a chain of barrels drops the frame rate when the player stands next to them. What is the best first step?",
+    "answers": [
+     "Cut large overlapping smoke quads and measure the overdraw again",
+     "Halve the spark and debris counts in every one of the explosions",
+     "Move the debris collision from the particle system to real physics"
+    ],
+    "why": "Close to the camera the cost is pixels drawn many times over, which big smoke and fire quads cause. Sparks cover few pixels, and rigid-body debris adds work."
+   }
+  ]
  }
 }

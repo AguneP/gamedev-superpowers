@@ -170,9 +170,14 @@
      "shape-language",
      "silhouette-readability",
      "squash-and-stretch",
-     "value-grouping",
      "color-harmony-and-saturation-budgets",
+     "composition-and-focal-point",
+     "areas-of-rest-and-detail-density",
+     "value-grouping",
      "timing-and-spacing",
+     "tangents-and-depth-clarity",
+     "scale-proportion-and-consistency",
+     "lighting-for-readability-and-mood",
      "color-value-hierarchy"
     ]
    },
@@ -516,6 +521,7 @@
      "vegetation-impostors",
      "atmospheric-scattering",
      "volumetric-fog",
+     "explosions-fire-and-smoke",
      "ocean-waves",
      "volumetric-clouds",
      "terrain-clipmaps"

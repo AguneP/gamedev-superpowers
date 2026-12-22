@@ -286,5 +286,253 @@
     "Silhouette readability"
    ]
   ]
+ },
+ {
+  "slug": "composition-and-focal-point",
+  "num": "469",
+  "name": "Composition and focal points",
+  "level": "intro",
+  "tagline": "Make the goal the first thing the eye finds, before you reach for an arrow",
+  "text": "You build a courtyard with one door that matters. Playtesters walk in, turn left and spend a minute trying a fence. The door is right there. Nothing in the picture told them so.\n\n==Composition== is how you arrange what is on screen so that one thing wins. That thing is the ==focal point==, and a few tools build it. Contrast: the goal is lit when its surroundings are not, or warm when they are cool. Framing: an arch or two trees hide the rest of the view and leave a window onto the target. ==Leading lines==: pipes, cables, a rug or a row of rocks run from the player's feet towards it. Rest: the area around it stays plain, so the detail on it counts.\n\nNaughty Dog does this on purpose. In one street in The Last of Us, buses and cars are angled so that walking forward squeezes you to a spot where the hospital you are heading for sits in view. The catch is that a game camera moves. A shot that works from the doorway can fall apart two steps to the side. So you pick the few places that matter, usually an entrance, a lookout and a fork, and compose for those. Then you watch someone play, because only that tells you where they looked.",
+  "sections": [
+   [
+    "When to use it",
+    "When playtesters miss an exit, an objective or a pickup that is in plain view, or when you are about to add an arrow or a quest marker. Also at every entrance to a new space, because that first view is the one you control best. Fix the layout first: composition cannot rescue a goal that is behind a wall."
+   ],
+   [
+    "Implementation example",
+    "```\n# One pass per entrance, lookout and fork\n1. Stand where the player stands, at gameplay height and field of view.\n2. Write down the one thing they should notice.\n3. Take a screenshot. Blur it until only big shapes are left.\n4. That thing should still be the first you find. If it is not:\n     take contrast away from whatever beats it   (do this first)\n     then add it to the target: light, warm or cool, motion\n     point lines at it: edges, cables, paths, a character's gaze\n     block the views that lead away\n5. Step aside, turn a little, and check again.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lighting everything that matters, so nothing stands out. Composing one screenshot and never walking the route. Leading lines that end at a wall. Putting the brightest, busiest prop next to the objective. Relying on color alone. Dismissing the tester who walked the wrong way as careless."
+   ]
+  ],
+  "related": [
+   [
+    "areas-of-rest-and-detail-density",
+    "Areas of rest and detail density"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "lighting-for-readability-and-mood",
+    "Lighting for readability and mood"
+   ],
+   [
+    "camera-look-ahead",
+    "Camera look-ahead and forward focus"
+   ]
+  ],
+  "brain": {
+   "fact": "In a virtual walking task, people had to walk into some objects and avoid others. Only 15% of their fixations went to the background, where a model that predicts gaze from image salience alone put more than 70%. Composition shapes a first look. What the player is trying to do decides much of the rest.",
+   "source": {
+    "kind": "paper",
+    "title": "Eye guidance in natural vision: Reinterpreting salience",
+    "by": "Benjamin W. Tatler, Mary M. Hayhoe, Michael F. Land, Dana H. Ballard",
+    "year": 2011,
+    "venue": "Journal of Vision 11(5)",
+    "doi": "10.1167/11.5.5",
+    "why": "A review of where salience models fail once people are doing something. It reports the walking result from Rothkopf, Ballard and Hayhoe (2007)."
+   }
+  }
+ },
+ {
+  "slug": "areas-of-rest-and-detail-density",
+  "num": "470",
+  "name": "Areas of rest and detail density",
+  "level": "intro",
+  "tagline": "Detail stands out only when something next to it stays quiet",
+  "text": "Your first art pass is done. Every wall has bricks, cracks and moss, every floor has pebbles, and the level looks rich in screenshots. Then you play it and cannot find the enemy. The eye has nowhere to stop.\n\nThe fix is to ration ==detail density==. Some surfaces stay calm: broad, plain and close in value. These ==areas of rest== are what make the busy places count. One environment artist's rule of thumb is that 30% of a space holds 70% of the detail. Put it where you want eyes and where the player stands close. Group it, a rock with two smaller rocks beside it, instead of sprinkling it evenly. Keep the wall behind a fight plain.\n\nTeam Fortress 2 is built this way. Its artists left out fine texture detail where they could, kept repeating structures such as bridge trusses and telephone poles to a minimum, and modeled the unreachable distant scenery with less detail so that it would not distract players. The cost is that a calm wall looks unfinished while you are making it, and someone will want to fill it.",
+  "sections": [
+   [
+    "When to use it",
+    "When players lose enemies, pickups or their own character against the scenery, when an art pass has made a readable blockout confusing, and when a screenshot turns to noise at thumbnail size."
+   ],
+   [
+    "Implementation example",
+    "```\n# A rough clutter map from one gameplay screenshot\ngray  = to_grayscale(screenshot)\nedges = sobel(gray) > THRESHOLD      # same threshold for every shot\nfor tile in grid(edges, 16, 9):\n    density[tile] = mean(tile)\n\n# Read the heat map, not one number:\n#   quiet tiles should surround the player, threats and goals\n#   if the whole frame is equally busy, calm walls and floors first,\n#   then thin out props\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding detail evenly because each surface looks empty up close in the editor. Calming the color while normal maps and shadow patterns still sparkle. Clearing so much that no landmark or material is left. Putting the busiest decal or bush behind a doorway, a pickup or the line of fire."
+   ]
+  ],
+  "related": [
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "composition-and-focal-point",
+    "Composition and focal points"
+   ],
+   [
+    "texel-density",
+    "Texel density"
+   ],
+   [
+    "modular-kits",
+    "Modular environment kits"
+   ]
+  ],
+  "brain": {
+   "fact": "Finding things gets harder as a picture gets more cluttered. Rosenholtz and colleagues measured clutter from images alone, and their measures tracked how well people searched complex pictures. Their working idea: the more cluttered a scene, the harder it is to add something that reliably draws attention.",
+   "source": {
+    "kind": "paper",
+    "title": "Measuring visual clutter",
+    "by": "Ruth Rosenholtz, Yuanzhen Li, Lisa Nakano",
+    "year": 2007,
+    "venue": "Journal of Vision 7(2)",
+    "doi": "10.1167/7.2.17",
+    "why": "Tests three measures of clutter against visual search performance."
+   }
+  }
+ },
+ {
+  "slug": "tangents-and-depth-clarity",
+  "num": "471",
+  "name": "Tangents and depth clarity",
+  "level": "core",
+  "tagline": "When two edges only just touch, the picture goes flat",
+  "text": "A crate stands in front of a wall, and its top edge lines up exactly with the sill of a window behind it. For a moment you cannot tell which is nearer, or whether they are one odd object. Nothing is broken. The two shapes just kiss.\n\nPainters call that a ==tangent==: outlines that touch, or run together, without clearly overlapping, either between two objects or with the edge of the frame. Your eye reads depth from what covers what, so a clear ==overlap== settles the question and a tangent leaves it open. Fix one by committing: move a shape until there is a real gap or a real overlap. Then back it up with other depth cues, such as a step in value between near and far, haze that pales distant shapes, and less contrast and detail the farther away something is.\n\nTeam Fortress 2 looks after the same boundary between figure and background: rim highlights pick out the silhouettes of its characters. The cost in a game is that the camera never holds still. You cannot hand-fix every angle, so you fix the views players sit in and let value, haze and rim light carry the rest.",
+  "sections": [
+   [
+    "When to use it",
+    "When playtesters misjudge a jump or a distance, when a prop seems glued to the background, in key art and store screenshots, and above all in side views, top-down views and fixed cameras, where you control the frame and little parallax comes to the rescue."
+   ],
+   [
+    "Implementation example",
+    "```\n# For each fixed or common camera view\nfor near, far in visible_pairs(objects):\n    a = screen_outline(near)\n    b = screen_outline(far)\n    gap = signed_distance(a, b)        # negative means they overlap\n    if abs(gap) < MARGIN:              # a few pixels, tuned by eye\n        flag(near, far)                # open a gap or overlap clearly\n\n# Also flag outlines that end on the screen edge or run along\n# a horizon, a ledge or the top of a character's head.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Nudging by a pixel instead of committing to a gap or an overlap. Lining a horizon or a ledge up with a character's head. Letting the far edge of a jump merge with a background line of the same value. Putting rim light on everything, so nothing separates. Fixing the screenshot camera and never walking the level."
+   ]
+  ],
+  "related": [
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "parallax-layers",
+    "Parallax layers"
+   ],
+   [
+    "outline-rendering",
+    "Outlines"
+   ]
+  ],
+  "brain": {
+   "fact": "Many cells in early visual cortex respond differently to the same edge depending on which side the shape that owns it lies: more than half of those recorded in areas V2 and V4 of monkeys. The difference appears within about 25 ms of the response starting, and where two figures overlap, the shared border goes to the one on top. The study did not test tangents, but it shows how early the brain decides which shape an edge belongs to.",
+   "source": {
+    "kind": "paper",
+    "title": "Coding of Border Ownership in Monkey Visual Cortex",
+    "by": "Hong Zhou, Howard S. Friedman, Rüdiger von der Heydt",
+    "year": 2000,
+    "venue": "Journal of Neuroscience 20(17)",
+    "doi": "10.1523/JNEUROSCI.20-17-06594.2000",
+    "why": "Single-cell recordings of how the visual system assigns a contour to a figure or to the ground."
+   }
+  }
+ },
+ {
+  "slug": "scale-proportion-and-consistency",
+  "num": "472",
+  "name": "Scale, proportion and consistency",
+  "level": "core",
+  "tagline": "Real sizes can look wrong through a game camera, so pick your own and keep them",
+  "text": "Model a room from a tape measure, drop your character in and look through the game camera. It can look tiny around them. A former Naughty Dog technical designer tells exactly that story: a meeting room modeled to scale, with Drake dropped into it, made him look huge.\n\nA game camera is not an eye. Its field of view and the space it needs behind the player change how big things feel, and the capsule that collides is rounder and roomier than the body inside it. So games cheat ==scale==: doors wider and taller than real ones, corridors roomy enough to turn in. Characters seen from far away may need their ==proportions== pushed too. If a weapon or a hand vanishes at gameplay size, make it bigger.\n\nThe cheat works only if it is ==consistent==. One true-size chair in an oversized room reads as a toy. Decide the player's height first, then write down door, ceiling, step and cover sizes, plus how much texture and how wide a bevel a meter gets, and check every new asset against that list. The cost is dull work up front, and changing the numbers late means rebuilding.",
+  "sections": [
+   [
+    "When to use it",
+    "At the start of production, before anyone builds the art; when testers say a character looks like a giant or a child, or a room feels cramped; and when assets from different packs or artists look as if they belong to different games."
+   ],
+   [
+    "Implementation example",
+    "```\n# Write it down once and check assets against it\nunit      Unity and Godot: 1 = 1 m.  Unreal: 1 = 1 cm.\nplayer    height 180 cm, plus capsule radius and eye height\ndoor      110-140 cm wide, 210-230 cm high\nwalls     300-400 cm\nhallway   at least twice the player's width\nper metre one texel density, one bevel width\n\n# Door and wall figures are a UE5 starting set for a 180 cm\n# character. Walk them through your own camera and adjust.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Building from real measurements and never looking through the game camera. Changing camera distance or field of view after the rooms are built. Scaling one asset by hand until it feels right, so its texture and bevels no longer match its neighbors. Mixing asset packs without checking units. Enlarging doors but leaving steps, handles and switches behind."
+   ]
+  ],
+  "related": [
+   [
+    "shape-language",
+    "Shape language"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "texel-density",
+    "Texel density"
+   ],
+   [
+    "beveled-edges",
+    "Beveled edges"
+   ]
+  ]
+ },
+ {
+  "slug": "lighting-for-readability-and-mood",
+  "num": "473",
+  "name": "Lighting for readability and mood",
+  "level": "core",
+  "tagline": "Light the shape and the route first, then the feeling",
+  "text": "A corridor is lit by one flat ambient value. Every surface is correct and nothing has a shape: the guard at the far end is a patch of the same gray as the door behind them. Turning it up only washes it out.\n\nFilm and photography solve this with a small set of jobs. The ==key light== is the main one and gives a form its light side and shadow side. The ==fill light== lifts the shadows so they keep detail. The ==rim light== catches an edge from behind and peels the figure off the background. Bounced light ties a character to the floor they stand on. In a game, give each strong light a source in the world, a lamp, a window, a fire, and use brightness and color to rank places, so that the way forward beats the rest. Mood comes last, from color temperature and from how deep you let the shadows go.\n\nTeam Fortress 2 shades its characters from warm to cool instead of to black, adds rim highlights and lets light from the surroundings ground them. The catch is the camera. A rim light is only a rim from one side; walk round it and it is a key light. Anything a light tells the player has to hold from every direction they can come from.",
+  "sections": [
+   [
+    "When to use it",
+    "When characters sink into backgrounds, when players miss the route in a dark level, when a scene has the right assets and still feels flat, and during blockout, before final materials, when the shapes light makes are easiest to judge on gray."
+   ],
+   [
+    "Implementation example",
+    "```\n# Light in passes, on gray materials, from the game camera\n1. global     sun or sky, ambient level, one key direction\n2. route      exits and the critical path, ranked by brightness or warmth\n3. gameplay   cover, enemies, hazards: back and side light across the path\n4. mood       visible fixtures, color, shadow depth\n5. materials  check that albedo is not swallowing the light\n\n# After every pass: walk it, look in grayscale, turn round at each door.\n```"
+   ],
+   [
+    "Common mistakes",
+    "Raising ambient until shadows disappear, which removes the shape you wanted. Rim light on everything, so nothing stands out. Tuning on pale skin only, so that characters with dark skin lose their faces. Very dark albedo that no light can lift. Judging in the editor view instead of through the game camera with its post effects."
+   ]
+  ],
+  "related": [
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "color-value-hierarchy",
+    "Color and value hierarchy"
+   ],
+   [
+    "composition-and-focal-point",
+    "Composition and focal points"
+   ],
+   [
+    "ambient-occlusion",
+    "Ambient occlusion"
+   ]
+  ],
+  "brain": {
+   "fact": "People work out shape from shading as if a single light lit the whole picture. When two identical objects are lit from different angles and seen together, only one of them reads in three dimensions at a time. It is a good reason to keep one clear key direction in a space.",
+   "source": {
+    "kind": "paper",
+    "title": "Perception of shape from shading",
+    "by": "Vilayanur S. Ramachandran",
+    "year": 1988,
+    "venue": "Nature 331",
+    "doi": "10.1038/331163a0",
+    "why": "Shows that the visual system assumes one light source when it turns shading into shape."
+   }
+  }
  }
 ]
