@@ -132,6 +132,15 @@
    "book": "gameaudio",
    "where": "Mixing",
    "why": "Bus structure and priority in game mixes."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch: The Elusive Goal: Play by Sound",
+   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "why": "How a team shooter replaces loudest-wins mixing with a threat ranking that sets gain and filters for each enemy."
   }
  ],
  "sound-occlusion": [
@@ -194,6 +203,15 @@
    "book": "gameaudio",
    "where": "Chapters on Geometry Occlusion & Obstruction",
    "why": "Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch: The Elusive Goal: Play by Sound",
+   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "why": "A shipped shooter's answer to on-off ray occlusion: muffle by how much longer the walkable path is, with a curve per sound category."
   }
  ],
  "voice-limiting": [
