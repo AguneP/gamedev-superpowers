@@ -58,4 +58,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 5, Shading Basics). Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged.
 - [Foundations of Game Engine Development, Volume 2: Rendering](https://foundationsofgameenginedev.com/) (Eric Lengyel, 2019, Chapter 7, Shaders). How a shader turns the surface normal into matte and shiny light, and how normal maps change it.
 - [Illumination for computer generated pictures](https://doi.org/10.1145/360825.360839) (Bui Tuong Phong, 1975). Interpolating normals, not colors, across each polygon.
-- [Normals](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html) (Blender, manual). How Blender stores normals, and how to edit them by hand on hard-surface models.
+- [Editing Normals](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html) (Blender Foundation). How Blender stores normals, and how to edit them by hand on hard-surface models.

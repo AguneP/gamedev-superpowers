@@ -52,7 +52,7 @@ Column raycasting cannot look up or down correctly, so it breaks in a headset. V
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Raycasting](https://lodev.org/cgtutor/raycasting.html) (Lode Vandevenne, DDA and perpendicular wall distance). Derives the camera-plane form used in the demo.
-- [WL_DR_A.ASM](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM) (id Software, AsmRefresh, vertentry and horizentry). Follow alternating grid intercepts and tile lookups in the original assembly.
+- [WL_DR_A.ASM](https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM) (id Software, AsmRefresh, vertentry and horizentry). Follow alternating grid intercepts and tile lookups in the original assembly.
 - [WL_DRAW.C](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DRAW.C) (id Software, CalcHeight and HitVertWall). Find the forward projection and the offset into the texture.
 - [Game Engine Black Book: Wolfenstein 3D, 2nd ed.](https://fabiensanglard.net/gebbwolf3d/) (Fabien Sanglard, 2018, The software chapter, on the renderer). How id Software made raycasting fast on a 386 with fixed-point math.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software renderer). Places the 1993 move to sectors and wall segments in context.

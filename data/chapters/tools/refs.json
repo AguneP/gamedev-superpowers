@@ -113,11 +113,7 @@
    "why": "The simplest debug draw: a line in world space with color, duration and depth test, shown in the Scene view and in the Game view when gizmo drawing is on."
   },
   {
-   "kind": "docs",
-   "title": "Overview of debugging tools",
-   "by": "Godot Engine contributors",
-   "year": 2026,
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+   "source": "godot-overview-of-debugging-tools",
    "why": "Godot's Debug menu toggles for a running project: visible collision shapes, paths, navigation and avoidance."
   },
   {
@@ -178,32 +174,19 @@
    "why": "What Unity can reload on entering Play mode (scripts and scene), which one it skips by default since 6.6, and what you must reset by hand when it does."
   },
   {
-   "kind": "docs",
-   "title": "Overview of debugging tools (Debug menu, Synchronize Script Changes)",
-   "by": "Godot Engine contributors",
-   "year": 2026,
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+   "source": "godot-overview-of-debugging-tools",
+   "where": "Debug menu, Synchronize Script Changes",
    "why": "Godot's Debug menu options for a running project, including reloading edited scripts in the running game."
   }
  ],
  "asset-pipeline": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Asset Systems and Scalability",
-   "by": "Chris Butcher (Bungie), with Casey Muratori",
-   "year": 2016,
-   "venue": "Handmade Con 2016",
-   "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+   "source": "asset-systems-and-scalability",
    "why": "A Destiny engine lead explains why a development format and a retail format are separate, and how Bungie reconciled fast iteration with fast loading. The indexed episode guide lets you jump to the part you need."
   },
   {
-   "kind": "talk",
-   "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
-   "by": "Bungie",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+   "source": "destiny-2-asset-pipeline",
    "why": "A dependency-graph pipeline used for local iteration by hundreds of creators and for shipping builds and patches. The GDC Vault page has the overview; the recording may need a Vault membership."
   },
   {
@@ -215,11 +198,7 @@
    "why": "How Unity turned a list of build steps into a graph of inputs and outputs so a second build with no changes is close to instant."
   },
   {
-   "kind": "docs",
-   "title": "Using Derived Data Cache in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2026,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+   "source": "unreal-using-derived-data-cache",
    "why": "Epic's disposable, shareable cache of compiled shaders, compressed textures and other derived data, and how a team shares it over a network."
   },
   {
@@ -247,19 +226,11 @@
    "why": "How Unity keeps source assets and their imported counterparts in sync, and what a refresh does."
   },
   {
-   "kind": "code",
-   "title": "meshoptimizer",
-   "by": "Arseny Kapoulkine",
-   "year": 2026,
-   "url": "https://github.com/zeux/meshoptimizer",
+   "source": "meshoptimizer",
    "why": "The library many pipelines use as a mesh step: indexing, vertex cache and overdraw ordering, quantization and simplification. The README gives the order the passes should run in."
   },
   {
-   "kind": "article",
-   "title": "Understanding BCn Texture Compression Formats",
-   "by": "Nathan Reed",
-   "year": 2012,
-   "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/",
+   "source": "understanding-bcn-texture-compression-formats",
    "why": "What BC1 to BC7 store and which one to pick for color, normals and masks, the most common texture step in a pipeline."
   },
   {
@@ -335,11 +306,7 @@
    "why": "EA SEED's agents that explore levels to find unreachable areas, exploits and stuck spots that scripted bots miss."
   },
   {
-   "kind": "docs",
-   "title": "Automation Test Framework in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2024,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+   "source": "unreal-automation-test-framework",
    "why": "Unreal's unit, feature and functional tests, run from the editor or headless on a build machine."
   },
   {
@@ -353,11 +320,7 @@
  ],
  "replay-systems": [
   {
-   "kind": "article",
-   "title": "Determinism in League of Legends: Fixing Divergences",
-   "by": "Rick Hoskinson",
-   "year": 2018,
-   "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+   "source": "determinism-in-league-of-legends",
    "why": "Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging.",
    "first": true
   },
@@ -379,11 +342,7 @@
    "why": "Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin."
   },
   {
-   "kind": "article",
-   "title": "Developing Your Own Replay System",
-   "by": "Cyrille Wagner",
-   "year": 2004,
-   "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+   "source": "developing-your-own-replay-system",
    "why": "A practical overview of input versus state recording, file formats and pitfalls."
   },
   {
@@ -395,12 +354,7 @@
    "why": "Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system."
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   }
  ],
@@ -482,21 +436,11 @@
    "why": "A content database over the built world: how it was made, what it found and what the author would change."
   },
   {
-   "kind": "talk",
-   "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
-   "by": "Brandon Moro",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+   "source": "destiny-2-asset-pipeline",
    "why": "A dependency-graph pipeline for several studios, and where it bends the rules for iteration. The page gives a summary."
   },
   {
-   "kind": "talk",
-   "title": "Asset Systems and Scalability",
-   "by": "Chris Butcher",
-   "year": 2016,
-   "venue": "HandmadeCon 2016",
-   "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+   "source": "asset-systems-and-scalability",
    "why": "How and why the Destiny 1 pipeline was built. The timestamped episode guide shows where each problem is discussed."
   },
   {
@@ -509,12 +453,7 @@
    "why": "What branches ask of build and data caching and of content merging. The page gives a summary."
   },
   {
-   "kind": "docs",
-   "title": "Using Derived Data Cache in Unreal Engine",
-   "by": "Epic Games",
-   "year": "UE 5",
-   "venue": "Unreal Engine Documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+   "source": "unreal-using-derived-data-cache",
    "why": "A hierarchy of caches from local to shared, and why derived data stays out of source control."
   },
   {

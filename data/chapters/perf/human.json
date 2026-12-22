@@ -217,12 +217,7 @@
      "good": "simple, predictable, works everywhere, and also cuts bones, materials and animation cost",
      "bad": "visible pops at the switch; every LOD is another asset to make and keep",
      "src": {
-      "kind": "paper",
-      "title": "Hierarchical geometric models for visible surface algorithms",
-      "by": "James H. Clark",
-      "year": 1976,
-      "venue": "Communications of the ACM",
-      "doi": "10.1145/360349.360354"
+      "source": "clark-hierarchical-geometric-models"
      }
     },
     {
@@ -292,7 +287,7 @@
      "good": "no LOD authoring and no pops, film-detail meshes, and detail scales with the screen",
      "bad": "supports a limited set of mesh and material types, so keep another LOD path for the rest; large data; a baseline cost on low-end GPUs",
      "src": {
-      "ref": "Nanite: A Deep Dive"
+      "source": "nanite-a-deep-dive"
      }
     }
    ]
@@ -721,7 +716,7 @@
      "good": "tells you which hardware unit limits a range, using the peak-performance method",
      "bad": "NVIDIA only, and the metrics need some hardware knowledge",
      "src": {
-      "ref": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload"
+      "source": "peak-performance-percentage-method"
      }
     },
     {
@@ -847,7 +842,7 @@
      "good": "perfectly stable on still images",
      "bad": "any wrong vector, disocclusion or lighting change leaves a long trail",
      "src": {
-      "ref": "High Quality Temporal Supersampling"
+      "source": "high-quality-temporal-supersampling"
      }
     },
     {
@@ -858,7 +853,7 @@
      "good": "kills most ghosts cheaply",
      "bad": "colors pile up in box corners and show 3x3 artifacts; thin features flicker",
      "src": {
-      "ref": "High Quality Temporal Supersampling"
+      "source": "high-quality-temporal-supersampling"
      }
     },
     {
@@ -869,7 +864,7 @@
      "good": "no corner buildup, cleaner chroma, shipped in UE4",
      "bad": "still resets on frames where a thin feature misses the neighborhood, so it flickers",
      "src": {
-      "ref": "High Quality Temporal Supersampling"
+      "source": "high-quality-temporal-supersampling"
      }
     },
     {

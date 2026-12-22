@@ -204,12 +204,7 @@
      "good": "very large counts with almost no CPU work, and depth-buffer collision",
      "bad": "the CPU cannot easily read the state back for gameplay; the world is only seen through depth; sorting for blending costs",
      "src": {
-      "kind": "talk",
-      "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
-      "by": "Gareth Thomas (AMD)",
-      "year": 2014,
-      "venue": "GDC 2014",
-      "url": "https://gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX"
+      "source": "compute-based-gpu-particle-systems"
      }
     },
     {
@@ -220,12 +215,7 @@
      "good": "smoke and fog meet walls and floors without visible quad edges",
      "bad": "needs readable scene depth (often a copy); does not reduce overdraw; large sprites that intersect each other still show lines",
      "src": {
-      "kind": "paper",
-      "title": "Soft Particles",
-      "by": "Tristan Lorach (NVIDIA)",
-      "year": 2007,
-      "venue": "NVIDIA DirectX 10 SDK white paper",
-      "url": "https://developer.download.nvidia.com/whitepapers/2007/SDK10/SoftParticles_hi.pdf"
+      "source": "soft-particles"
      }
     },
     {
@@ -268,12 +258,7 @@
      "good": "smoke, dust and clouds react to lights from any side without simulating a volume",
      "bad": "diffuse only (reflection probes do not affect it); a bake per effect; not real shadowing",
      "src": {
-      "kind": "article",
-      "title": "Realistic smoke lighting with 6-way lighting in VFX Graph",
-      "by": "Mathieu Muller (Unity)",
-      "year": 2023,
-      "venue": "Unity blog",
-      "url": "https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph"
+      "source": "unity-6-way-smoke-lighting"
      }
     }
    ]

@@ -47,10 +47,10 @@ VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [ECS FAQ: Frequently asked questions about Entity Component Systems](https://github.com/SanderMertens/ecs-faq) (Sander Mertens, 2019). Clear definitions plus the archetype vs sparse-set vs bitset storage comparison, listing which engines use which.
-- [Overwatch Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together.
-- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (GDC), 2017). Free recording of the same talk.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together.
+- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (Blizzard), 2017). Free recording of the same talk.
 - [Archetypes concepts](https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-archetypes.html) (Unity Technologies, 2024). How Unity stores entities with the same component set in 16 KiB chunks, and why structural changes cost a move.
-- [Overview of Mass Entity in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) (Epic Games, 2024). Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic.
+- [Overview of Mass Entity in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) (Epic Games). Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic.
 - [ECS](https://bevy.org/learn/quick-start/getting-started/ecs/) (Bevy contributors, 2024). Short, readable introduction to entities, components, systems and queries in an engine that is ECS all the way down.
 - [Data Locality](https://gameprogrammingpatterns.com/data-locality.html) (Robert Nystrom, 2014). Why contiguous arrays beat pointer chasing; the cache argument behind ECS.
 

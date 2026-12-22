@@ -52,7 +52,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [NES Graphics Explained](https://www.youtube.com/watch?v=7Co_8dC2zb8) (NesHacker, 2021). Tiles, palettes, the nametable and the sprite list in one go, put together at the end in a frame of Mega Man.
 - [NesPpu.cpp](https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp) (Mesen 2 contributors, ProcessSpriteEvaluation). Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.
-- [NES / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
+- [NES / Famicom Architecture](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
 - [Nintendo Entertainment System Documentation](https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt) (NES documentation contributors, PPU, Name Tables and Attribute Tables). Check the background layout against the sprite storage.
 - [NES Sprites, OAM, and the Battle for Priority - Behind the Code](https://www.youtube.com/watch?v=8M2V5Pv6_1A) (Displaced Gamers, 2023). How the chip picks its eight sprites for a line, and where the flicker comes from.
 

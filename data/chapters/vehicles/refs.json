@@ -2,19 +2,11 @@
  "car-weight-transfer": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Car Physics for Games",
-   "by": "Marco Monster",
-   "year": 2003,
-   "url": "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html",
+   "source": "car-physics-for-games",
    "why": "The section on weight transfer has the two formulas in this lesson with a drawing, and the next one shows how the result limits what each tire can do."
   },
   {
-   "kind": "article",
-   "title": "The stabilizer bars: creating physically realistic, stable vehicles",
-   "by": "Edy (Vehicle Physics)",
-   "year": 2011,
-   "url": "https://www.edy.es/dev/2011/10/the-stabilizer-bars-creating-physically-realistic-stable-vehicles/",
+   "source": "stabilizer-bars",
    "why": "Why a car built from default parts rolls over in the first corner, and what a real car has that prevents it."
   },
   {
@@ -27,54 +19,33 @@
    "why": "A game that chose arcade handling on purpose, explained by the people who built it. The public page has only the summary."
   },
   {
-   "kind": "article",
-   "title": "Springs & Dampers, Part One",
-   "by": "Matt Giaraffa (OptimumG)",
-   "url": "http://downloads.optimumg.com/Technical_Papers/Springs&Dampers_Tech_Tip_1.pdf",
+   "source": "springs-dampers-part-one",
    "why": "How the springs that carry this weight are chosen on a real race car."
   }
  ],
  "car-suspension": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Springs & Dampers, Part One",
-   "by": "Matt Giaraffa (OptimumG)",
-   "url": "http://downloads.optimumg.com/Technical_Papers/Springs&Dampers_Tech_Tip_1.pdf",
+   "source": "springs-dampers-part-one",
    "why": "Two pages on choosing springs by frequency, with the ranges for passenger cars, race cars and cars with downforce, and the formula with a worked example."
   },
   {
-   "kind": "article",
-   "title": "The stabilizer bars: creating physically realistic, stable vehicles",
-   "by": "Edy (Vehicle Physics)",
-   "year": 2011,
-   "url": "https://www.edy.es/dev/2011/10/the-stabilizer-bars-creating-physically-realistic-stable-vehicles/",
+   "source": "stabilizer-bars",
    "why": "Roll bars in a few lines of code, with the reason a game car falls over without them."
   },
   {
-   "kind": "docs",
-   "title": "PhysX 5.4.1: Vehicles",
-   "by": "NVIDIA",
-   "year": 2024,
-   "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html",
+   "source": "physx-5-4-1-vehicles",
    "why": "How a production vehicle library splits a car into parts, and how it runs small steps for the stiff ones."
   },
   {
-   "kind": "docs",
-   "title": "Godot: VehicleWheel3D",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html",
+   "source": "godot-vehiclewheel3d",
    "why": "The values one engine exposes, with suggested ranges and an honest note on their limits."
   }
  ],
  "tire-grip": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Car Physics for Games",
-   "by": "Marco Monster",
-   "year": 2003,
-   "url": "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html",
+   "source": "car-physics-for-games",
    "why": "The most used starting point for game cars: slip ratio, slip angle, the force curves, and how load limits them, with formulas you can type in."
   },
   {
@@ -102,37 +73,22 @@
    "why": "The two points of Unity's curve explained with a picture, and why force drops once a wheel slides."
   },
   {
-   "kind": "docs",
-   "title": "PhysX 5.4.1: Vehicles",
-   "by": "NVIDIA",
-   "year": 2024,
-   "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html",
+   "source": "physx-5-4-1-vehicles",
    "why": "Why tire models shake near a standstill, and the two usual cures: small steps or a special low-speed state."
   },
   {
-   "kind": "docs",
-   "title": "Godot: VehicleWheel3D",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html",
+   "source": "godot-vehiclewheel3d",
    "why": "Shows a default friction ten times higher than the value its own docs tell you to start from."
   }
  ],
  "car-drivetrain": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Car Physics for Games",
-   "by": "Marco Monster",
-   "year": 2003,
-   "url": "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html",
+   "source": "car-physics-for-games",
    "why": "Goes from engine torque through the gears to force at the wheels, with a real sports car's ratios as the example, and shows how top speed comes out of drag."
   },
   {
-   "kind": "docs",
-   "title": "PhysX 5.4.1: Vehicles",
-   "by": "NVIDIA",
-   "year": 2024,
-   "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html",
+   "source": "physx-5-4-1-vehicles",
    "why": "The parts of a drivetrain in a production library: engine, clutch, gears, differential, and how they pass torque on."
   }
  ],
@@ -182,11 +138,7 @@
    "why": "How one artist builds cars that come apart: wheels first at real measurements, the full shell, then panels a few millimeters apart."
   },
   {
-   "kind": "paper",
-   "title": "Efficient Acquisition and Realistic Rendering of Car Paint",
-   "by": "Johannes Günther, Tongbo Chen, Michael Goesele, Ingo Wald, Hans-Peter Seidel",
-   "year": 2005,
-   "url": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf",
+   "source": "realistic-rendering-of-car-paint",
    "why": "Measured car paint: why it takes several highlights and a clear coat on top, and how flakes sparkle up close and blend with distance."
   }
  ],
@@ -211,11 +163,7 @@
    "why": "A short survey of ways to make things look used: dust, scratches, peeling paint and corrosion, with where each one gathers."
   },
   {
-   "kind": "paper",
-   "title": "Efficient Acquisition and Realistic Rendering of Car Paint",
-   "by": "Johannes Günther, Tongbo Chen, Michael Goesele, Ingo Wald, Hans-Peter Seidel",
-   "year": 2005,
-   "url": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf",
+   "source": "realistic-rendering-of-car-paint",
    "why": "What the rust takes away: the layers of car paint, with the clear coat on top."
   }
  ],

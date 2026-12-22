@@ -116,11 +116,7 @@
      "good": "Second order, symplectic, and constraints become position projections.",
      "bad": "Velocity is implied, so velocity-based friction and damping need care.",
      "src": {
-      "kind": "paper",
-      "title": "Advanced Character Physics",
-      "by": "Thomas Jakobsen",
-      "year": 2001,
-      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+      "source": "advanced-character-physics"
      }
     },
     {
@@ -146,11 +142,7 @@
      "good": "Very accurate at small steps on smooth motion.",
      "bad": "Slowly loses energy, costs four times as much, and does not mix well with contacts.",
      "src": {
-      "kind": "article",
-      "title": "Integration Basics",
-      "by": "Glenn Fiedler",
-      "year": 2004,
-      "url": "https://gafferongames.com/post/integration_basics/"
+      "source": "integration-basics"
      }
     },
     {
@@ -249,11 +241,7 @@
      "good": "Tiny code and it does not blow up.",
      "bad": "Stiffness depends on the iteration count, and rigid bodies need extra care.",
      "src": {
-      "kind": "paper",
-      "title": "Advanced Character Physics",
-      "by": "Thomas Jakobsen",
-      "year": 2001,
-      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+      "source": "advanced-character-physics"
      }
     },
     {
@@ -264,11 +252,7 @@
      "good": "Stable stacks and good friction; the standard in Box2D, Bullet and PhysX.",
      "bad": "Needs many iterations for high mass ratios and long chains.",
      "src": {
-      "kind": "talk",
-      "title": "Fast and Simple Physics using Sequential Impulses",
-      "by": "Erin Catto",
-      "year": 2006,
-      "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf"
+      "source": "fast-and-simple-physics-using-sequential-impulses"
      }
     },
     {
@@ -279,11 +263,7 @@
      "good": "Unconditionally stable and easy to extend to cloth, soft bodies and fluids.",
      "bad": "Stiffness changes with iteration count and time step.",
      "src": {
-      "kind": "paper",
-      "title": "Position Based Dynamics",
-      "by": "Matthias Muller et al.",
-      "year": 2007,
-      "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
+      "source": "position-based-dynamics"
      }
     },
     {
@@ -294,11 +274,7 @@
      "good": "Stiffness in physical units that does not depend on step or iterations, and constraint forces.",
      "bad": "Still converges slowly with large mass ratios unless substepped.",
      "src": {
-      "kind": "paper",
-      "title": "XPBD",
-      "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
-      "year": 2016,
-      "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf"
+      "source": "xpbd"
      }
     },
     {
@@ -309,11 +285,7 @@
      "good": "Less stretch, less damping and better stability at the same cost.",
      "bad": "Collision detection usually runs once per frame, so fast bodies still need care.",
      "src": {
-      "kind": "paper",
-      "title": "Small Steps in Physics Simulation",
-      "by": "Miles Macklin et al.",
-      "year": 2019,
-      "url": "https://mmacklin.com/smallsteps.pdf"
+      "source": "small-steps-in-physics-simulation"
      }
     },
     {
@@ -324,11 +296,7 @@
      "good": "Stiff joints and stable stacks without Baumgarte jitter.",
      "bad": "More stages to understand than plain PGS.",
      "src": {
-      "kind": "article",
-      "title": "Solver2D",
-      "by": "Erin Catto",
-      "year": 2024,
-      "url": "https://box2d.org/posts/2024/02/solver2d/"
+      "source": "solver2d"
      }
     }
    ]
@@ -440,7 +408,7 @@
      "good": "Smallest solver that stacks.",
      "bad": "The bias adds energy and can jitter.",
      "src": {
-      "ref": "Solver2D"
+      "source": "solver2d"
      }
     },
     {
@@ -451,7 +419,7 @@
      "good": "Overlapping bodies separate gently.",
      "bad": "Position pass behavior depends on the time step.",
      "src": {
-      "ref": "Solver2D"
+      "source": "solver2d"
      }
     },
     {
@@ -462,7 +430,7 @@
      "good": "Small steps with no spring to tune.",
      "bad": "Position pass still adds loops.",
      "src": {
-      "ref": "Solver2D"
+      "source": "solver2d"
      }
     },
     {
@@ -473,7 +441,7 @@
      "good": "Handles mass ratios, chains and large stacks well.",
      "bad": "Slightly behind a block solver on tall vertical stacks.",
      "src": {
-      "ref": "Releasing Box2D 3.0"
+      "source": "releasing-box2d-3-0"
      }
     },
     {
@@ -484,7 +452,7 @@
      "good": "Uses the current contact geometry and physical stiffness units.",
      "bad": "Catto had trouble getting friction to behave, and precision needs care.",
      "src": {
-      "ref": "Detailed Rigid Body Simulation with Extended Position Based Dynamics"
+      "source": "rigid-bodies-with-xpbd"
      }
     }
    ]

@@ -56,4 +56,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [SEGMENT.H](https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H) (Parallax Software, 1995, side and segment structures). Six sides, six neighbors and eight vertices per block.
 - [GAMESEG.C](https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C) (Parallax Software, 1995, get_seg_masks, trace_segs and find_point_seg). How the game finds which segment a point is in by crossing sides.
 - [Descent (video game)](https://en.wikipedia.org/wiki/Descent_(video_game)) (Wikipedia contributors, Development). Release dates and why levels are built from deformable cubes.
-- [Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, Portals). Where portal clipping sat among the options id weighed for Quake.
+- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997, Portals). Where portal clipping sat among the options id weighed for Quake.

@@ -12,22 +12,12 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "The Origin of Spacewar!",
-   "by": "J. M. Graetz",
-   "year": 1981,
-   "venue": "www.masswerk.at",
-   "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+   "source": "the-origin-of-spacewar",
    "where": "Spacewar! Complete",
    "why": "One of the designers recalls the computational cost of adding a star that pulls on the ships."
   },
   {
-   "kind": "article",
-   "title": "Spacewar!",
-   "by": "Computer History Museum",
-   "year": "",
-   "venue": "PDP-1 Restoration Project",
-   "url": "https://www.computerhistory.org/pdp-1/spacewar/",
+   "source": "computer-history-museum-spacewar",
    "where": "Whole page",
    "why": "Who wrote Spacewar!, when, and how much computation it needed on the PDP-1."
   }
@@ -44,12 +34,7 @@
    "why": "The contemporary paper spells out which objects the star pulls and what happens near its center."
   },
   {
-   "kind": "article",
-   "title": "The Origin of Spacewar!",
-   "by": "J. M. Graetz",
-   "year": 1981,
-   "venue": "www.masswerk.at",
-   "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+   "source": "the-origin-of-spacewar",
    "where": "Spacewar! Complete",
    "why": "One of the designers tells how the star made the display flicker, how that was fixed, and why the torpedoes fly straight through it.",
    "first": true
@@ -65,12 +50,7 @@
    "why": "Traces the original arithmetic, collision radius and later hardware changes."
   },
   {
-   "kind": "article",
-   "title": "Spacewar!",
-   "by": "Computer History Museum",
-   "year": "",
-   "venue": "PDP-1 Restoration Project",
-   "url": "https://www.computerhistory.org/pdp-1/spacewar/",
+   "source": "computer-history-museum-spacewar",
    "where": "Whole page",
    "why": "Who wrote Spacewar!, when, and how much computation it needed on the PDP-1."
   }
@@ -130,53 +110,28 @@
    "why": "Lists system memory separately from storage capacity."
   },
   {
-   "kind": "article",
-   "title": "Atari Video Computer System 2600",
-   "by": "Marko Mäkelä",
-   "year": "",
-   "venue": "www.ktverkko.fi",
-   "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
+   "source": "atari-video-computer-system-2600",
    "where": "Internal memory",
    "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
   },
   {
-   "kind": "article",
-   "title": "NES / Famicom Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/nes/",
+   "source": "copetti-nes-architecture",
    "where": "Model, memory and graphics",
    "why": "Covers the Famicom launch, work RAM, background tiles and limits on sprites."
   },
   {
-   "kind": "article",
-   "title": "Super Nintendo / Famicom Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+   "source": "super-nintendo-famicom-architecture-a-practical-analysis",
    "where": "Model, WRAM and graphics",
    "why": "Dates the Super Famicom, documents its work RAM and breaks down the F-Zero track effect."
   },
   {
-   "kind": "article",
-   "title": "PlayStation Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/playstation/",
+   "source": "playstation-architecture-a-practical-analysis",
    "where": "Model, memory and graphics",
    "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion.",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Nintendo 64 Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+   "source": "nintendo-64-architecture-a-practical-analysis",
    "where": "Model and memory layout",
    "why": "Distinguishes the base CPU-addressable memory from the extra bits used by the graphics hardware."
   },
@@ -203,12 +158,7 @@
    "why": "Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records."
   },
   {
-   "kind": "article",
-   "title": "NES / Famicom Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/nes/",
+   "source": "copetti-nes-architecture",
    "where": "Model, memory and graphics",
    "why": "Covers the Famicom launch, work RAM, background tiles and limits on sprites."
   },
@@ -262,12 +212,7 @@
    "why": "Shows how per-line matrix entries combine heading with distance."
   },
   {
-   "kind": "article",
-   "title": "Super Nintendo / Famicom Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+   "source": "super-nintendo-famicom-architecture-a-practical-analysis",
    "where": "Model, WRAM and graphics",
    "why": "Dates the Super Famicom, documents its work RAM and breaks down the F-Zero track effect."
   },
@@ -308,12 +253,7 @@
    "why": "Works through the three color clocks per CPU cycle and synchronization with WSYNC."
   },
   {
-   "kind": "article",
-   "title": "Atari Video Computer System 2600",
-   "by": "Marko Mäkelä",
-   "year": "",
-   "venue": "www.ktverkko.fi",
-   "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
+   "source": "atari-video-computer-system-2600",
    "where": "Internal memory",
    "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
   },
@@ -465,12 +405,7 @@
  ],
  "elite-procedural-galaxy": [
   {
-   "kind": "article",
-   "title": "Twisting the system seeds",
-   "by": "Mark Moxon",
-   "year": "",
-   "venue": "elite.bbcelite.com",
-   "url": "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html",
+   "source": "twisting-the-system-seeds",
    "where": "Whole page",
    "why": "The recurrence, the starting seeds and how galaxies are derived.",
    "first": true

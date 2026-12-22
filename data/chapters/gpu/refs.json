@@ -26,11 +26,7 @@
    "why": "AMD's compute unit in detail: wave32 and wave64, SIMD units, schedulers and caches."
   },
   {
-   "kind": "article",
-   "title": "A trip through the Graphics Pipeline 2011",
-   "by": "Fabian Giesen",
-   "year": 2011,
-   "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+   "source": "a-trip-through-the-graphics-pipeline-2011",
    "why": "Shader cores, warps and latency hiding explained from a programmer's point of view, inside a walk through the whole pipeline."
   },
   {
@@ -90,11 +86,7 @@
    "why": "A hands-on first kernel. Explains workgroup size (the general advice is 64), why plain writes from many threads race, and the copy-to-a-mappable-buffer dance needed to read a result."
   },
   {
-   "kind": "article",
-   "title": "RDNA Performance Guide",
-   "by": "AMD GPUOpen",
-   "year": 2023,
-   "url": "https://gpuopen.com/learn/rdna-performance-guide/",
+   "source": "rdna-performance-guide",
    "why": "Vendor advice for compute: waves are 32 or 64 lanes wide, use a workgroup size that is a multiple of 64, shared memory has 32 banks, and shape thread groups so a wave reads a contiguous block of memory."
   },
   {
@@ -226,12 +218,7 @@
  "gpu-particles": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
-   "by": "Gareth Thomas (AMD)",
-   "year": 2014,
-   "venue": "GDC 2014",
-   "url": "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX",
+   "source": "compute-based-gpu-particle-systems",
    "why": "The compute-shader design used since: particle pool, dead list, depth-buffer collisions, sorting and tiled rendering."
   },
   {
@@ -243,11 +230,7 @@
    "why": "The full source of that talk's system: emit, simulate, depth collision, bitonic sort and the tiled renderer."
   },
   {
-   "kind": "book-chapter",
-   "title": "High-Speed, Off-Screen Particles, GPU Gems 3 chapter 23",
-   "by": "Iain Cantlay (NVIDIA)",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "source": "high-speed-off-screen-particles-gpu-gems-3-ch-23",
    "why": "The other half of the cost: rendering large particle effects to a low-resolution target to cut fill rate and overdraw."
   },
   {
@@ -278,11 +261,7 @@
  "parallel-prefix-sum": [
   {
    "first": true,
-   "kind": "book-chapter",
-   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
-   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "source": "parallel-prefix-sum-scan-with-cuda-gpu-gems-3-chapter-39",
    "why": "Naive and work-efficient scan in shared memory with code, bank-conflict avoidance, arrays of arbitrary size, and stream compaction and radix sort built on it."
   },
   {
@@ -295,20 +274,11 @@
    "why": "The work-efficient up-sweep and down-sweep scan and a catalogue of algorithms built from it."
   },
   {
-   "kind": "paper",
-   "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
-   "by": "Duane Merrill, Michael Garland (NVIDIA)",
-   "year": 2016,
-   "venue": "NVIDIA Technical Report NVR-2016-002",
-   "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back",
+   "source": "decoupled-look-back-prefix-scan",
    "why": "Scan in one pass over memory: each tile looks back at its predecessors' published sums, reaching nearly memcpy speed."
   },
   {
-   "kind": "article",
-   "title": "Prefix sum on portable compute shaders",
-   "by": "Raph Levien",
-   "year": 2021,
-   "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+   "source": "prefix-sum-on-portable-compute-shaders",
    "why": "What it takes to run decoupled look-back on Vulkan, Metal and WebGPU, and where forward-progress guarantees break it."
   }
  ],
@@ -360,32 +330,18 @@
    "why": "A runnable Vulkan sample that moves a compute post pass to a second queue beside fragment work, with queue family ownership transfers, and reports a modest measured win (21.8 ms against 22.9 ms)."
   },
   {
-   "kind": "talk",
-   "title": "Strand-based hair and fur in Indiana Jones and the Great Circle",
-   "by": "Sergei Kulikov",
-   "year": 2025,
-   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
-   "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+   "source": "indiana-jones-strand-hair",
    "why": "A shipped feature split between the graphics and compute queues, with its timings with async compute off."
   }
  ],
  "gpu-radix-sort": [
   {
    "first": true,
-   "kind": "paper",
-   "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
-   "by": "Andy Adinets, Duane Merrill (NVIDIA)",
-   "year": 2022,
-   "venue": "arXiv 2206.01784",
-   "url": "https://arxiv.org/abs/2206.01784",
+   "source": "onesweep",
    "why": "The current state of the art: single-pass digit binning with decoupled look-back, about 2n instead of 3n memory operations per pass, 29.4 GKey/s on an A100."
   },
   {
-   "kind": "book-chapter",
-   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
-   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "source": "parallel-prefix-sum-scan-with-cuda-gpu-gems-3-chapter-39",
    "why": "Radix sort built from scan step by step, the classic GPU formulation."
   },
   {
@@ -408,30 +364,15 @@
  "gpu-driven-rendering": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "GPU-Driven Rendering Pipelines",
-   "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "source": "gpu-driven-rendering-pipelines",
    "why": "The talk that named the approach: 64-triangle clusters, object then cluster culling in compute, two-phase Hi-Z occlusion. Read the results slides for honest numbers: 20 to 40% of triangles culled, 1 to 2 orders of magnitude fewer draw calls, and a 250,000-object stress test at 2.3 ms GPU and 0.2 ms CPU on Xbox One."
   },
   {
-   "kind": "talk",
-   "title": "A Deep Dive into Nanite Virtualized Geometry",
-   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
-   "year": 2021,
-   "venue": "SIGGRAPH 2021, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "source": "nanite-a-deep-dive",
    "why": "What GPU-driven becomes at the far end: clusters of 128 triangles in a hierarchy of detail levels, two-pass HZB occlusion, a visibility buffer, and a software rasterizer for tiny triangles because hardware setup handles about 4 triangles per clock."
   },
   {
-   "kind": "talk",
-   "title": "Rendering the Hellscape of Doom Eternal",
-   "by": "Jean Geffroy, Axel Gneiting, Yixin Wang (id Software)",
-   "year": 2020,
-   "venue": "SIGGRAPH 2020, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+   "source": "rendering-the-hellscape-of-doom-eternal",
    "why": "A shipped, modest version: a compute prepass culls triangles (backface, frustum, tiny, occlusion), then merges survivors into one indirect index buffer per pipeline state. About 70% of submitted triangles are removed and dense scenes save up to 5 ms. It works because the game keeps few shader variants and is fully bindless."
   },
   {
@@ -451,27 +392,15 @@
    "why": "A step-by-step Vulkan build of indirect draws, atomicAdd in a compute culling shader, and a depth pyramid from the previous frame. The author marks it legacy, but the structure is the one to copy."
   },
   {
-   "kind": "article",
-   "title": "Hierarchical-Z map based occlusion culling",
-   "by": "Daniel Rakos (RasterGrid)",
-   "year": 2010,
-   "url": "https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/",
+   "source": "hierarchical-z-map-based-occlusion-culling",
    "why": "The original recipe: build the depth mip chain with max reduction, pick the mip so the object's screen rectangle covers about 2x2 texels, compare the nearest depth. Took about 0.2 ms to build on a 2010 GPU. A migrated post, so double-check small details."
   },
   {
-   "kind": "article",
-   "title": "Introduction to Turing Mesh Shaders",
-   "by": "Christoph Kubisch (NVIDIA)",
-   "year": 2018,
-   "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "source": "introduction-to-turing-mesh-shaders",
    "why": "Meshlets in hardware: up to 64 vertices and 126 primitives each, and a task shader that culls whole meshlets before the mesh shader runs. Explains why those numbers fit the index packing."
   },
   {
-   "kind": "code",
-   "title": "meshoptimizer",
-   "by": "Arseny Kapoulkine",
-   "year": 2026,
-   "url": "https://github.com/zeux/meshoptimizer",
+   "source": "meshoptimizer",
    "why": "Open-source builder of meshlets with bounding cones for backface cluster culling, and the recommended sizes. Build clusters offline with it instead of writing your own."
   },
   {
@@ -483,11 +412,7 @@
    "why": "What Unity 6 does for you: Mesh Renderers go through BatchRendererGroup as instanced batches, with optional GPU occlusion culling. Lists the requirements and the platforms that are left out."
   },
   {
-   "kind": "docs",
-   "title": "Nanite Virtualized Geometry",
-   "by": "Epic Games",
-   "year": 2026,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+   "source": "unreal-nanite-virtualized-geometry",
    "why": "What Nanite supports and what it does not (materials, skeletal meshes, world position offset, rendering features), plus the viewport visualization modes for clusters and overdraw."
   }
  ],
@@ -559,20 +484,11 @@
  "decoupled-lookback-scan": [
   {
    "first": true,
-   "kind": "paper",
-   "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
-   "by": "Duane Merrill, Michael Garland (NVIDIA)",
-   "year": 2016,
-   "venue": "NVIDIA Technical Report NVR-2016-002",
-   "url": "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf",
+   "source": "decoupled-look-back-prefix-scan",
    "why": "The protocol, the latency argument with numbers, and the deadlock fix for virtual processors."
   },
   {
-   "kind": "article",
-   "title": "Prefix sum on portable compute shaders",
-   "by": "Raph Levien",
-   "year": 2021,
-   "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html",
+   "source": "prefix-sum-on-portable-compute-shaders",
    "why": "Where the method failed across Vulkan, DX12, Metal and WebGPU, and why, as of late 2021."
   },
   {
@@ -594,20 +510,11 @@
    "why": "The published form of the fallback for GPUs without forward-progress guarantees."
   },
   {
-   "kind": "book-chapter",
-   "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
-   "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+   "source": "parallel-prefix-sum-scan-with-cuda-gpu-gems-3-chapter-39",
    "why": "The multi-pass scan this method replaces."
   },
   {
-   "kind": "paper",
-   "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
-   "by": "Andy Adinets, Duane Merrill",
-   "year": 2022,
-   "venue": "NVIDIA Research",
-   "url": "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus",
+   "source": "onesweep",
    "why": "The same single-pass idea applied to sorting."
   }
  ]

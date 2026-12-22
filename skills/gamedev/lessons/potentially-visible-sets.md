@@ -41,7 +41,7 @@ Signs of the first-try version, to look for in a render or a run:
 - Rooms vanish or appear at cell borders
 - Geometry outside the sealed level is still processed
 
-From [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md).
+From [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html).
 
 ## Targets and checks
 
@@ -70,7 +70,7 @@ A baked PVS is one of the cheapest culling tools on standalone headsets like Que
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Visibility preprocessing for interactive walkthroughs](https://doi.org/10.1145/127719.122725) (Seth J. Teller, Carlo H. Séquin, 1991). Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.
-- [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md) (Michael Abrash, 1997). Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there.
+- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997). Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there.
 - [Quake Source Code Review: rendition](https://fabiensanglard.net/quakeSource/quakeSourceRendition.php) (Fabien Sanglard, 2009). Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory.
 - [PVS](https://developer.valvesoftware.com/wiki/PVS) (Valve, 2026). Defines the PVS in Source as a pre-compiled, approximate list of visleaves that might be visible from a location, with the console commands to inspect it.
 - [Occlusion culling](https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html) (Unity Technologies, 2024). Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime. Also says that it is deprecated since 6.7 and points to GPU occlusion culling.

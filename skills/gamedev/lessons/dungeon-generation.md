@@ -64,7 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Basic BSP Dungeon generation](https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation) (RogueBasin). The binary space partition method step by step, with the choice of split and the way rooms get joined.
 - [Cellular Automata Method for Generating Random Cave-Like Levels](https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels) (RogueBasin). The 4-5 rule for caves, and a section on the isolated cave problem with flood fill as the fix.
 - [Random Walk Cave Generation](https://www.roguebasin.com/index.php?title=Random_Walk_Cave_Generation) (RogueBasin, 2014). The drunkard walk: how long to walk and how to stop, and what the shapes look like.
-- [Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels](https://pcgbook.com/) (Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra, 2016). A free textbook chapter that compares the carving methods and shows how to combine them.
+- [Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels](https://www.pcgbook.com/chapter03.pdf) (Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra, 2016). A free textbook chapter that compares the carving methods and shows how to combine them.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, the chapters on prototyping and procedural room design). Derek Yu on how room templates, a guaranteed path and systemic traps made the levels both readable and surprising.
 
 Shipped games:

@@ -331,7 +331,7 @@
      "good": "Player control; easy to debug.",
      "bad": "Too many options read as a chore list.",
      "src": {
-      "ref": "Sketching a Map of the Storylets Design Space"
+      "source": "sketching-a-map-of-the-storylets-design-space"
      }
     },
     {
@@ -342,7 +342,7 @@
      "good": "Surprise with little code.",
      "bad": "Streaks and order that feels arbitrary.",
      "src": {
-      "ref": "Sketching a Map of the Storylets Design Space"
+      "source": "sketching-a-map-of-the-storylets-design-space"
      }
     },
     {
@@ -353,7 +353,7 @@
      "good": "Add a general case, then special ones.",
      "bad": "The same winner repeats unless you track use.",
      "src": {
-      "ref": "Sketching a Map of the Storylets Design Space"
+      "source": "sketching-a-map-of-the-storylets-design-space"
      }
     },
     {
@@ -364,7 +364,7 @@
      "good": "Shape without fixed links.",
      "bad": "Harder to predict and to debug.",
      "src": {
-      "ref": "Sketching a Map of the Storylets Design Space"
+      "source": "sketching-a-map-of-the-storylets-design-space"
      }
     }
    ]

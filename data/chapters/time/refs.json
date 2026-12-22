@@ -1,26 +1,16 @@
 {
  "anatomy-of-a-frame": [
   {
-   "title": "Game Loop",
-   "by": "Robert Nystrom",
+   "source": "gpp-game-loop",
    "why": "Follow the input, simulation and rendering calls through one iteration.",
-   "kind": "docs",
-   "url": "https://gameprogrammingpatterns.com/game-loop.html",
    "first": true
   },
   {
-   "title": "Idle and Physics Processing",
-   "by": "Godot Engine",
-   "why": "Compare per-frame callbacks with the separate physics clock.",
-   "kind": "docs",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+   "source": "godot-idle-and-physics-processing",
+   "why": "Compare per-frame callbacks with the separate physics clock."
   },
   {
-   "kind": "article",
-   "title": "Fix Your Timestep!",
-   "by": "Glenn Fiedler",
-   "year": 2004,
-   "url": "https://gafferongames.com/post/fix_your_timestep/",
+   "source": "fix-your-timestep",
    "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
    "facts": [
     "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
@@ -62,11 +52,7 @@
    "why": "Written version of the same derivation, with the 'fraction remaining after one second' parameterisation designers like."
   },
   {
-   "kind": "article",
-   "title": "Fix Your Timestep!",
-   "by": "Glenn Fiedler",
-   "year": 2004,
-   "url": "https://gafferongames.com/post/fix_your_timestep/",
+   "source": "fix-your-timestep",
    "why": "Explains why variable dt is fine for rendering and simple motion but not for physics, and leads into the fixed timestep."
   },
   {
@@ -75,21 +61,13 @@
    "why": "How engines measure frame time, why dt is clamped after breakpoints and hitches, and time scaling."
   },
   {
-   "title": "Idle and Physics Processing",
-   "by": "Godot Engine",
-   "why": "Compare per-frame callbacks with the separate physics clock.",
-   "kind": "docs",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+   "source": "godot-idle-and-physics-processing",
+   "why": "Compare per-frame callbacks with the separate physics clock."
   }
  ],
  "frame-budget": [
   {
-   "kind": "talk",
-   "title": "Myths and Misconceptions of Frame Pacing",
-   "by": "Alen Ladavac (Croteam)",
-   "year": 2019,
-   "venue": "Reboot Develop Blue 2019",
-   "url": "https://www.youtube.com/watch?v=n0zT8YSSFzw",
+   "source": "myths-and-misconceptions-of-frame-pacing",
    "why": "Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth."
   },
   {
@@ -98,11 +76,7 @@
    "why": "How a real engine splits a frame, measures it and budgets each subsystem."
   },
   {
-   "kind": "tool",
-   "title": "Tracy Profiler",
-   "by": "Bartosz Taudul",
-   "year": 2025,
-   "url": "https://github.com/wolfpld/tracy",
+   "source": "tracy-profiler",
    "why": "Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame."
   },
   {
@@ -114,21 +88,11 @@
    "why": "Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code."
   },
   {
-   "kind": "article",
-   "title": "Unreal Engine Game Optimization on a Budget",
-   "by": "Tom Looman",
-   "year": 2022,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "source": "unreal-engine-game-optimization-on-a-budget",
    "why": "Write-up of his JetBrains GameDev Day talk. Covers profiling setup (packaged build, vsync off, lighting built), finding the bottleneck thread, Unreal Insights trace channels and bookmarks, and `DumpTicks` / `memreport -full` for game-thread and memory cost."
   },
   {
-   "kind": "article",
-   "title": "Adding Counters & Traces to Unreal Insights & Stats System",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-profiling-stat-commands/",
+   "source": "adding-counters-traces-to-unreal-insights-stats-system",
    "why": "How to make your own code show up in the budget: `DECLARE_CYCLE_STAT` + `SCOPE_CYCLE_COUNTER` for timings, `TRACE_COUNTER_SET` for counts (needs `-trace=counters`), and `SCOPED_NAMED_EVENT` to see which class ran the code."
   },
   {
@@ -146,17 +110,11 @@
    "why": "A step-by-step method to find which pipeline stage is the bottleneck before optimizing."
   },
   {
-   "title": "Frame Pacing library",
-   "by": "Android Developers",
-   "why": "See how presentation timestamps and fences address uneven delivery and queue buildup.",
-   "kind": "docs",
-   "url": "https://developer.android.com/games/sdk/frame-pacing"
+   "source": "frame-pacing-library",
+   "why": "See how presentation timestamps and fences address uneven delivery and queue buildup."
   },
   {
-   "kind": "article",
-   "title": "Best practices for profiling game performance",
-   "by": "Unity",
-   "url": "https://unity.com/how-to/best-practices-for-profiling-game-performance",
+   "source": "best-practices-for-profiling-game-performance",
    "why": "Starts with the frame budget: why milliseconds beat frames per second, how to tell which side is late, and how much room a phone needs to stay cool.",
    "first": true
   }
@@ -164,11 +122,7 @@
  "fixed-timestep": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Fix Your Timestep!",
-   "by": "Glenn Fiedler",
-   "year": 2004,
-   "url": "https://gafferongames.com/post/fix_your_timestep/",
+   "source": "fix-your-timestep",
    "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
    "facts": [
     "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
@@ -182,11 +136,7 @@
    "why": "Compares the loop variants (variable, fixed, fixed update + variable render) with their trade-offs."
   },
   {
-   "kind": "article",
-   "title": "Integration Basics",
-   "by": "Glenn Fiedler",
-   "year": 2004,
-   "url": "https://gafferongames.com/post/integration_basics/",
+   "source": "integration-basics",
    "why": "Why the integrator (Euler vs semi-implicit vs RK4) matters, and why a fixed step makes it predictable."
   },
   {
@@ -198,21 +148,12 @@
    "why": "Clear engine-side explanation of tick vs frame with diagrams."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: g_game.c — demo record/playback",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c",
+   "source": "doom-source-g-game-c",
+   "where": "Demo record and playback",
    "why": "Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: d_net.c — lockstep netplay",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/d_net.c",
+   "source": "doom-source-d-net-c-lockstep-netplay",
    "why": "Peers swap only ticcmds; no game tic runs until every player's input for it has arrived."
   },
   {
@@ -226,11 +167,8 @@
    "why": "DOOM's 35 Hz game tic: why it made demos and netplay deterministic and what it cost."
   },
   {
-   "title": "Determinism",
-   "by": "Erin Catto",
-   "why": "See why parallel creation order and floating-point contraction affect repeatability.",
-   "kind": "docs",
-   "url": "https://box2d.org/posts/2024/08/determinism/"
+   "source": "box2d-determinism",
+   "why": "See why parallel creation order and floating-point contraction affect repeatability."
   },
   {
    "kind": "docs",
@@ -253,12 +191,7 @@
    ]
   },
   {
-   "kind": "talk",
-   "title": "It IS Rocket Science! The Physics of Rocket League Detailed",
-   "by": "Jared Cone (Psyonix)",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+   "source": "rocket-league-physics",
    "why": "A tick rate chosen in a shipped game: 120 Hz physics for consistent ball hits, what it made more expensive, and why a lagging client has to rerun many ticks at once. The speaker says they wish they had found another fix.",
    "where": "Minutes 5 to 8, and the client cost at minute 42"
   }
@@ -273,11 +206,7 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Fix Your Timestep!",
-   "by": "Glenn Fiedler",
-   "year": 2004,
-   "url": "https://gafferongames.com/post/fix_your_timestep/",
+   "source": "fix-your-timestep",
    "why": "The canonical article: accumulator loop, spiral of death, and interpolation between the last two states for smooth rendering.",
    "facts": [
     "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
@@ -292,12 +221,7 @@
    "url": "https://docs.unity3d.com/Manual/rigidbody-interpolation.html"
   },
   {
-   "kind": "talk",
-   "title": "The Great Divide: Unique Visuals and Deterministic Gameplay in Deserts of Kharak",
-   "by": "Yossarian King (Blackbird Interactive)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+   "source": "deserts-of-kharak-determinism",
    "why": "A strategy game that keeps the simulation apart from what is drawn: the drawing side holds the state of one tick and the next, interpolates between them, and queues events by the tick they happen on.",
    "where": "Around minute 30"
   }
@@ -332,12 +256,7 @@
    "why": "Global per-frame AI budget with priority allocation across agents."
   },
   {
-   "kind": "article",
-   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "source": "project-orion",
    "why": "The sample's performance section shows several throttling tools in working C++: Significance Manager buckets, the Animation Budget Allocator (`a.Budget.BudgetMs`), deferred tasks for frame pacing, and `AsyncSweepByChannel` traces whose results arrive next frame."
   },
   {
@@ -368,19 +287,11 @@
    "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html"
   },
   {
-   "title": "Frame Pacing library",
-   "by": "Android Developers",
-   "why": "See how presentation timestamps and fences address uneven delivery and queue buildup.",
-   "kind": "docs",
-   "url": "https://developer.android.com/games/sdk/frame-pacing"
+   "source": "frame-pacing-library",
+   "why": "See how presentation timestamps and fences address uneven delivery and queue buildup."
   },
   {
-   "kind": "talk",
-   "title": "Myths and Misconceptions of Frame Pacing",
-   "by": "Alen Ladavac (Croteam)",
-   "year": 2019,
-   "venue": "Reboot Develop Blue 2019",
-   "url": "https://www.youtube.com/watch?v=n0zT8YSSFzw",
+   "source": "myths-and-misconceptions-of-frame-pacing",
    "why": "Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth."
   },
   {
@@ -417,45 +328,27 @@
    "first": true
   },
   {
-   "title": "Reflex SDK",
-   "by": "NVIDIA",
-   "why": "Check which timing markers and low-latency controls an integration can expose.",
-   "kind": "docs",
-   "url": "https://developer.nvidia.com/performance-rendering-tools/reflex"
+   "source": "nvidia-reflex-sdk",
+   "why": "Check which timing markers and low-latency controls an integration can expose."
   }
  ],
  "simulation-determinism": [
   {
-   "title": "Determinism",
-   "by": "Erin Catto",
+   "source": "box2d-determinism",
    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
-   "kind": "docs",
-   "url": "https://box2d.org/posts/2024/08/determinism/",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Floating Point Determinism",
-   "by": "Glenn Fiedler (Gaffer On Games)",
-   "year": 2010,
-   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "source": "floating-point-determinism",
    "why": "What decides whether a fixed step and a clean integrator give the same result on two machines: compilers, instruction sets and operation order. Read it before promising determinism."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: g_game.c — demo record/playback",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/g_game.c",
+   "source": "doom-source-g-game-c",
+   "where": "Demo record and playback",
    "why": "Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop."
   },
   {
-   "kind": "article",
-   "title": "Determinism in League of Legends: Fixing Divergences",
-   "by": "Rick Hoskinson",
-   "year": 2018,
-   "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences",
+   "source": "determinism-in-league-of-legends",
    "why": "Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging."
   },
   {

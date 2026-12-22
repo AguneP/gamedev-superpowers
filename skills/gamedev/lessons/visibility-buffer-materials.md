@@ -38,7 +38,7 @@ Signs of the first-try version, to look for in a render or a run:
 - A full-screen pass for every material
 - Mip selection that differs from the rasterized path at triangle edges
 
-From [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf).
+From [Nanite: A Deep Dive](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf).
 
 ## Targets and checks
 
@@ -67,8 +67,8 @@ The fixed classification cost and vertex fetches are paid at high resolution and
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Visibility Buffer Rendering with Material Graphs](http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/) (John Hable). Classification, analytic derivatives through material graphs, quad utilization and timings at three triangle densities.
-- [The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading](https://jcgt.org/published/0002/02/04/) (Christopher Burns, Warren Hunt, 2013). The original: triangle IDs instead of a G-buffer, with a worklist of screen tiles for each material.
-- [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf) (Brian Karis, Rune Stubbe, Graham Wihlidal, 2021). Material depth and tile culling in a shipping engine.
+- [The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading](https://jcgt.org/published/0002/02/04/) (Christopher A. Burns, Warren A. Hunt, 2013). The original: triangle IDs instead of a G-buffer, with a worklist of screen tiles for each material.
+- [Nanite: A Deep Dive](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf) (Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games), 2021). Material depth and tile culling in a shipping engine.
 - [Take a deep dive into Nanite GPU-driven materials](https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials) (Epic Games, 2024). Points to the GDC 2024 slides on how the material pipeline changed.
 - [Triangle Visibility Buffer](http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html) (Wolfgang Engel, 2018). A second design, with bindless textures and indirect draws, compared with a G-buffer.
 - [SampleGrad (DirectX HLSL Texture Object)](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad) (Microsoft). The sampling call that takes the derivatives you computed.

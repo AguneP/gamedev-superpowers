@@ -229,12 +229,7 @@
   "brain": {
    "fact": "Even the simplest visual reaction (press a button when a light appears) averages about 213 ms in healthy adults once hardware delay is removed, and it slows with age. Choosing between dodge directions adds more time. A tell shorter than about 250 ms is therefore close to unreactable for most people.",
    "source": {
-    "kind": "paper",
-    "title": "Factors influencing the latency of simple reaction time",
-    "by": "David L. Woods, John M. Wyma, E. William Yund, Timothy J. Herron, Bruce Reed",
-    "year": 2015,
-    "venue": "Frontiers in Human Neuroscience 9",
-    "doi": "10.3389/fnhum.2015.00131",
+    "source": "factors-influencing-the-latency-of-simple-reaction-time",
     "why": "Calibrated reaction-time test on 1,469 adults: mean visual simple RT of 213 ms after correcting for hardware delay, slower with age."
    }
   }

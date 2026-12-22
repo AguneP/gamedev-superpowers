@@ -69,7 +69,7 @@ Standalone headsets are tilers with a tight budget. Use multiview, resolve in th
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering) (Peter Harris, Whole post). The model of tiles and local memory, what it saves and what geometry costs in return.
+- [The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering) (Peter Harris (Arm), 2014, Whole post). The model of tiles and local memory, what it saves and what geometry costs in return.
 - [Appropriate use of render pass attachments](https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html) (Khronos Vulkan Samples, Load and store operations, best practice summary). Measured bandwidth for right and wrong load and store choices.
 - [Enabling AFBC and MSAA resolve (MSAA sample)](https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html) (Khronos Vulkan Samples, Color and depth resolve). What a separate resolve costs on a phone, with counters.
 - [Advanced GPU Pipelines and Loads, Stores, and Passes](https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/) (Meta, Load and store operations). The same ideas on Quest, with a profiler output that shows the wasted stages.

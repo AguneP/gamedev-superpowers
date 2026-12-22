@@ -92,7 +92,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Automatic Exposure Using a Luminance Histogram](https://bruop.github.io/exposure/) (Bruno Opsenica, 2019). A full compute-shader implementation: a 256-bin log2 histogram, the EV100 formulas, and time-smoothed adaptation.
 - [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) (Epic Games, 2025). Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because the ACES color space turns electric blues violet.
 - [Tonemapping in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping) (Unity Technologies, 2025). The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options.
-- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
+- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
 - [Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima](https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf) (Jasmin Patry, 2021). A shipped game's exposure, local tone mapping and tone mapping color space, each with the problem it fixed.
 
 Shipped games:

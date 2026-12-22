@@ -57,9 +57,9 @@ Framing cannot force where a head turns. Put the cue where the player already fa
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood (Director's Cut)](http://www.davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf) (David Shaver (Naughty Dog), 2018). Leading lines, pinching, framing and breadcrumbs, each shown in shipped Naughty Dog levels and in blockmesh.
+- [Invisible Intuition: Blockmesh and Lighting Tips to Guide Players](http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf) (David Shaver, 2018). Leading lines, pinching, framing and breadcrumbs, each shown in shipped Naughty Dog levels and in blockmesh.
 - [Level Design Workshop: Invisible Intuition](https://www.gdcvault.com/play/1025179/Level-Design-Workshop-Invisible-Intuition) (David Shaver, Robert Yang, GDC 2018). The talk that pairs layout and lighting as ways to guide players without telling them.
-- [Wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding) (The Level Design Book, online book). What players actually look at, which landmarks and framing help them, and why it has to be playtested.
+- [The Level Design Book: Wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding) (The Level Design Book). What players actually look at, which landmarks and framing help them, and why it has to be playtested.
 - [Composition in Level Design](https://www.gamedeveloper.com/design/composition-in-level-design) (Mateusz Piaskiewicz, blog post). Painting ideas carried into levels: foreground and background layers, a dominant element, balance and leading lines.
 - [Framed Ink](https://designstudiopress.com/products/framed-ink) (Marcos Mateu-Mestre, 2010). Drawn examples of composing single images that tell a story, from a layout artist.
 - [Eye guidance in natural vision: Reinterpreting salience](https://doi.org/10.1167/11.5.5) (Benjamin W. Tatler, Mary M. Hayhoe, Michael F. Land, Dana H. Ballard, 2011). The limit of composition: once someone has a task, the task steers the eye more than the picture does.

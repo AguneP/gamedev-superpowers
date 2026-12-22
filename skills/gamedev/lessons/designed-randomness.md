@@ -48,7 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Practical Procedural Generation for Everyone](https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for) (Kate Compton, 2017). A tour of generators as authored possibility spaces: what to make by hand, what to leave to chance and how to judge the output.
 - [So you want to build a generator…](https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator) (Kate Compton, 2016). Start from examples of what you want, list the parts and constraints, then pick a method. The best short guide to designing a generator rather than coding one.
-- [Spelunky Generator Lessons](http://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive walk through Spelunky's level code: the room path, the hand-made room templates and the random tweaks on top.
+- [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive walk through Spelunky's level code: the room path, the hand-made room templates and the random tweaks on top.
 - [Procedural Content Generation in Games](https://pcgbook.com/) (Noor Shaker, Julian Togelius, Mark J. Nelson, 2016). The textbook: chapter 1 frames generators by what they guarantee, chapter 3 covers constructive generation with chunks.
 
 Shipped games:

@@ -46,7 +46,7 @@ In VR, interrupts the player causes physically (grabbing, shoving, hitting with 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Statecharts: a visual formalism for complex systems](https://doi.org/10.1016/0167-6423(87)90035-9) (David Harel, 1987). The paper that added depth (nested states), history and orthogonal regions to state machines. Every HFSM descends from it.
+- [Statecharts: A Visual Formalism for Complex Systems](https://doi.org/10.1016/0167-6423(87)90035-9) (David Harel, 1987). The paper that added depth (nested states), history and orthogonal regions to state machines. Every HFSM descends from it.
 - [State](https://gameprogrammingpatterns.com/state.html) (Robert Nystrom, 2014). A game-focused walk from flags to a state machine, then hierarchical and pushdown machines, with the heroine's jump and duck states.
 - [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai) (Damian Isla, 2005). Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.
 - [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf) (Jeff Orkin, 2006). Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game.

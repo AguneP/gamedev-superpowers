@@ -55,10 +55,10 @@ Check the pose from both eyes at typical encounter distance.
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Dota 2 Workshop — Character Art Guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935) (Valve, Silhouette). See how large shapes distinguish characters at game scale.
-- [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007, Section 4.1, Character Modeling). How Valve designed every class silhouette to read instantly across the map before color or detail.
+- [Illustrative Rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007, Section 4.1, Character Modeling). How Valve designed every class silhouette to read instantly across the map before color or detail.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Chapter 3, Staging). Disney's classic rule of staging actions in clear silhouette so the eye reads intent in a fraction of a second.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Poses & Silhouettes). Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action.
-- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games, dev blog). Silhouettes as the first test of champion readability in a fast game.
+- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games). Silhouettes as the first test of champion readability in a fast game.
 
 Shipped games:
 

@@ -69,7 +69,7 @@ Artificial jumping is a strong comfort risk in VR. If you must have it, keep it 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Math for Game Programmers: Building a Better Jump](https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building) (Kyle Pittman (Minor Key Games), 2016). Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here.
+- [Math for Game Programmers: Building a Better Jump](https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building) (Kyle Pittman (Minor Key Games), 2016). Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here.
   - Verified fact: Given target apex height h and time to apex t_h: initial vertical velocity v0 = 2 * h / t_h and rising gravity g = 2 * h / (t_h^2).
   - Verified fact: For horizontal-distance parameterization (apex at horizontal distance x_h at run speed v_x): v0 = 2 * h * v_x / x_h and g = 2 * h * (v_x^2) / (x_h^2).
 - [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) (Maddy Thorson, 2020). Celeste's jump details: variable height, halved gravity near the apex while the button is held, and other forgiveness rules around the jump.

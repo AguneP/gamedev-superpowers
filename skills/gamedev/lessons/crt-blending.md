@@ -45,7 +45,7 @@ CRT filters on in-world screens in VR are a good touch; keep scanlines subtle be
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Transparency (A Guide to the Graphics of the Sega Mega Drive / Genesis)](https://rasterscroll.com/mdgraphics/graphical-effects/transparency/) (Raster Scroll, ongoing). How Mega Drive games faked transparency with dithering that composite video blended.
-- [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database, ongoing). Quotes from artists of the era on drawing for televisions.
+- [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database). Quotes from artists of the era on drawing for televisions.
 - [CRT shaders](https://docs.libretro.com/shader/crt/) (Libretro, docs). The shader families emulators use to model CRT blur, scanlines and masks.
 - [slang-shaders](https://github.com/libretro/slang-shaders) (Libretro, GitHub). Source of widely used CRT and NTSC shaders to study or adapt.
 

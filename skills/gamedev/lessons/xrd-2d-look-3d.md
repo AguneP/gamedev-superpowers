@@ -43,7 +43,7 @@ Signs of the first-try version, to look for in a render or a run:
 
 Measured cost: Motomura gave about 40,000 triangles and 500 bones per character, 60 fps on PS4 with two characters on screen, and about two months of modeling plus an estimated two of animation per character.
 
-From [GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)](https://www.youtube.com/watch?v=yhGjCzxJV3E).
+From [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E).
 
 ## Targets and checks
 
@@ -71,10 +71,10 @@ Held poses and broken perspective are visible as such in stereo and at close ran
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)](https://www.youtube.com/watch?v=yhGjCzxJV3E) (Junya C. Motomura, 2015, 15:28 shading, 24:17 inner lines, 29:03 limited animation, Q&A from 36:53). The talk itself, with live edits of normals and UVs and the animation compared with and without in-betweens.
+- [GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D](https://www.youtube.com/watch?v=yhGjCzxJV3E) (Junya Christopher Motomura (Arc System Works), 2015, 15:28 shading, 24:17 inner lines, 29:03 limited animation, Q&A from 36:53). The talk itself, with live edits of normals and UVs and the animation compared with and without in-betweens.
 - [GuiltyGearXrd's Art Style (slides and notes)](https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf) (Junya C. Motomura, 2015, Models, shading, lines and animation). The speaker's notes, easier to search than the video.
 - [GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (session page)](https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The) (Junya C. Motomura, 2015, Overview). The team's goal in their own summary.
-- [Guilty Gear Toon Line Control Techniques](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Junya C. Motomura, 2025, Whole deck). A later, detailed account of how the studio controls its outlines.
+- [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Junya C. Motomura (Arc System Works), 2025, Whole deck). A later, detailed account of how the studio controls its outlines.
 - [Animation](https://docs.godotengine.org/en/stable/classes/class_animation.html) (Godot Engine contributors, InterpolationType and UpdateMode). The settings that hold a value until the next key.
 - [AnimationUtility.TangentMode](https://docs.unity3d.com/ScriptReference/AnimationUtility.TangentMode.html) (Unity, Constant). The tangent mode that makes a curve step.
 

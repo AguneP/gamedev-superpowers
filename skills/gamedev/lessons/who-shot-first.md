@@ -45,7 +45,7 @@ Signs of the first-try version, to look for in a render or a run:
 
 Measured cost: Halo: Reach reported a 16-player game without perceived lag at 250 kbit/s total, and about 1.8 ms of one Xbox 360 hardware thread for prioritization on the host at maximum bandwidth.
 
-From [I Shot You First: Networking the Gameplay of Halo: Reach](https://www.youtube.com/watch?v=h47zZrqjgLc).
+From [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc).
 
 ## Targets and checks
 
@@ -73,10 +73,10 @@ A hand or head action must show at once on the person doing it. Hide the round t
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [I Shot You First: Networking the Gameplay of Halo: Reach](https://www.youtube.com/watch?v=h47zZrqjgLc) (David Aldridge, 2011). The source of this lesson. Protocols from minute 15, priority from 21, grenade, armor lock and assassinations from 26, the four design rules from 52, tools and savings from 57.
-- [I Shot You First (GDC Vault page)](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking) (David Aldridge, 2011). The session's own page, with the official summary.
-- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford, 2017). The dedicated-server contrast: it predicts abilities and hits and takes mispredictions back.
-- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve, 2024). Prediction, interpolation and lag compensation in another shipped engine, and the oddities each one causes.
+- [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc) (David Aldridge (Bungie), 2011). The source of this lesson. Protocols from minute 15, priority from 21, grenade, armor lock and assassinations from 26, the four design rules from 52, tools and savings from 57.
+- [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking) (David Aldridge (Bungie), 2011). The session's own page, with the official summary.
+- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (Blizzard), 2017). The dedicated-server contrast: it predicts abilities and hits and takes mispredictions back.
+- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve). Prediction, interpolation and lag compensation in another shipped engine, and the oddities each one causes.
 - [State Synchronization](https://gafferongames.com/post/state_synchronization/) (Glenn Fiedler, 2015). A small, complete version of ranking state updates into a packet.
 
 Shipped games:

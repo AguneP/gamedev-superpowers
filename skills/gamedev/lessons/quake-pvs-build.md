@@ -59,7 +59,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [OUTSIDE.C](https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C) (id Software, 1996, FillOutside). How a leak is found and traced.
 - [model.c](https://github.com/id-Software/Quake/blob/master/WinQuake/model.c) (id Software, 1996, Mod_DecompressVis and Mod_LeafPVS). Reading a compressed row at run time.
 - [sv_main.c](https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c) (id Software, 1996, SV_FatPVS and SV_WriteEntitiesToClient). The server uses the same data to pick entities to send.
-- [Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, Precalculating potential visibility). Why id chose a precomputed set, its size and its overdraw.
+- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997, Precalculating potential visibility). Why id chose a precomputed set, its size and its overdraw.
 
 Shipped games:
 

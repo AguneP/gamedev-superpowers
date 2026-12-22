@@ -75,7 +75,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Making Crash Bandicoot – part 5](https://all-things-andy-gavin.com/2011/02/06/making-crash-bandicoot-part-5/) (Andy Gavin, 2011). Empty levels, too few enemies, and the crates that fixed both.
 - [New Super Mario Bros.: Volume 1, why Mario wears overalls](https://iwataasks.nintendo.com/interviews/wii/nsmb/0/1) (Satoru Iwata, Shigeru Miyamoto). Mario's look explained pixel by pixel.
 - [The Pitfalls Of Atari Development: The Industry's First Platformer](https://gameinformer.com/b/features/archive/2013/08/02/the-pitfalls-of-atari-development-a-retrospective-on-the-industry-s-first-platformer) (Game Informer, 2013). David Crane's screens computed from numbers inside 4 KB.
-- [Twisting the system seeds](https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html) (bbcelite.com). How Elite's source code grows its galaxies from three numbers.
+- [Twisting the system seeds](https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html) (Mark Moxon). How Elite's source code grows its galaxies from three numbers.
 - [Turok: Dinosaur Hunter, the N64's other must-have FPS](https://www.timeextension.com/features/the-making-of-turok-dinosaur-hunter-the-n64s-other-must-have-fps) (Time Extension). A team member on fog as the way to get the frame rate up.
 - [E3 2001: Interview with Akira Yamaoka, Takayoshi Sato and Akihiro Imamura](https://www.silenthillmemories.net/creators/interviews/2001.05.17_yamaoka_sato_imamura_ign_en.htm) (IGN, 2001). The Silent Hill team on fog and darkness as fear of the unseen.
 - [Silent Hill](https://en.wikipedia.org/wiki/Silent_Hill_(video_game)) (Wikipedia contributors). Fog and darkness as cover for hardware limits and pop-in.

@@ -16,11 +16,8 @@
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
   },
   {
-   "title": "InputMap",
-   "by": "Godot Engine",
-   "why": "Inspect bindings, action deadzones and runtime rebinding.",
-   "kind": "docs",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
+   "source": "godot-inputmap",
+   "why": "Inspect bindings, action deadzones and runtime rebinding."
   },
   {
    "kind": "talk",
@@ -35,12 +32,7 @@
  ],
  "state-machine": [
   {
-   "kind": "paper",
-   "title": "Statecharts: A Visual Formalism for Complex Systems",
-   "by": "David Harel",
-   "year": 1987,
-   "venue": "Science of Computer Programming 8(3)",
-   "doi": "10.1016/0167-6423(87)90035-9",
+   "source": "statecharts-a-visual-formalism-for-complex-systems",
    "why": "Hierarchical and parallel states, the answer when a flat FSM explodes in transitions.",
    "first": true
   },
@@ -56,21 +48,11 @@
    "why": "Enter/Execute/Exit states, global states and messaging in C++."
   },
   {
-   "kind": "paper",
-   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
-   "by": "Jeff Orkin",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "source": "fear-three-states-and-a-plan",
    "why": "Shows where a small FSM stops scaling and planning (GOAP) takes over; good for deciding what NOT to put in an FSM."
   },
   {
-   "kind": "code",
-   "title": "Half-Life SDK: schedule.cpp",
-   "by": "Valve",
-   "year": 1999,
-   "venue": "GitHub (ValveSoftware/halflife)",
-   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+   "source": "half-life-sdk-schedule-cpp",
    "why": "Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one."
   }
  ],
@@ -120,11 +102,7 @@
    "why": "The original paper (Star Trek II Genesis effect): emitters, randomized initial attributes, lifetime, and the vocabulary every engine still uses."
   },
   {
-   "kind": "book-chapter",
-   "title": "High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)",
-   "by": "Iain Cantlay (NVIDIA)",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "source": "high-speed-off-screen-particles-gpu-gems-3-ch-23",
    "why": "Rendering particles at reduced resolution to cut fill cost, and how to upsample without halos."
   },
   {
@@ -164,21 +142,11 @@
    "why": "Engine-level pool allocators and why fixed-size blocks avoid fragmentation."
   },
   {
-   "kind": "article",
-   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "source": "project-orion",
    "why": "Working actor pool: monster corpses (`ARogueMonsterCorpse`) are pre-spawned during the load screen and parked, and game code asks the pool for one instead of spawning."
   },
   {
-   "kind": "article",
-   "title": "Taking back control of Garbage Collection in Unreal Engine",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
+   "source": "unreal-taking-back-control-of-gc",
    "why": "Explains why pooling matters in Unreal beyond spawn cost: every destroyed actor or temporary UObject is garbage the collector must later process, which shows up as a GC hitch."
   },
   {
@@ -203,21 +171,11 @@
    "why": "Why stateless hash/noise functions beat stateful RNGs for procedural content (random access, order independence, reproducibility)."
   },
   {
-   "kind": "paper",
-   "title": "Improving Noise",
-   "by": "Ken Perlin",
-   "year": 2002,
-   "venue": "SIGGRAPH 2002",
-   "doi": "10.1145/566654.566636",
+   "source": "improving-noise",
    "why": "The fixed version of Perlin noise (quintic fade, gradient set) that libraries implement today."
   },
   {
-   "kind": "paper",
-   "title": "An Image Synthesizer",
-   "by": "Ken Perlin",
-   "year": 1985,
-   "venue": "SIGGRAPH 1985",
-   "doi": "10.1145/325165.325247",
+   "source": "an-image-synthesizer",
    "why": "Original noise and the idea of summing octaves (fractal sums)."
   },
   {
@@ -228,11 +186,7 @@
    "why": "Follow lattice selection and gradient contributions in the reference implementation."
   },
   {
-   "kind": "interactive",
-   "title": "Making maps with noise functions",
-   "by": "Amit Patel (Red Blob Games)",
-   "year": 2015,
-   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "source": "making-maps-with-noise-functions",
    "why": "Octaves, redistribution, elevation + moisture biomes, interactive."
   },
   {
@@ -281,21 +235,11 @@
    "why": "The community's detailed reference for GAS, including prediction, effect stacking and common pitfalls, with a multiplayer sample."
   },
   {
-   "kind": "book-chapter",
-   "title": "Type Object",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns",
-   "url": "https://gameprogrammingpatterns.com/type-object.html",
+   "source": "gpp-type-object",
    "why": "The engine-neutral pattern under data-driven abilities: define kinds of things as data instead of as classes."
   },
   {
-   "kind": "article",
-   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "source": "project-orion",
    "why": "A simpler custom 'Action System' (actions, action effects, attributes, gameplay tags) in readable C++: a good middle ground when full GAS is too heavy."
   },
   {
@@ -320,31 +264,16 @@
  ],
  "animation-blending-ik": [
   {
-   "kind": "paper",
-   "title": "FABRIK: A fast, iterative solver for the Inverse Kinematics problem",
-   "by": "Andreas Aristidou, Joan Lasenby",
-   "year": 2011,
-   "venue": "Graphical Models",
-   "doi": "10.1016/j.gmod.2011.05.003",
+   "source": "fabrik-paper",
    "why": "A simple, fast IK solver for chains, widely used for feet, hands and spines in games.",
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Motion Graphs",
-   "by": "Lucas Kovar, Michael Gleicher, Frédéric Pighin",
-   "year": 2002,
-   "venue": "ACM Transactions on Graphics (SIGGRAPH 2002)",
-   "doi": "10.1145/566654.566605",
+   "source": "motion-graphs",
    "why": "Blending and transitioning between captured clips; the groundwork for blend trees and motion matching."
   },
   {
-   "kind": "talk",
-   "title": "Motion Matching and The Road to Next-Gen Animation",
-   "by": "Simon Clavet (Ubisoft)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023280/Motion-Matching-and-The-Road",
+   "source": "motion-matching-and-the-road-to-next-gen-animation",
    "why": "Where blend trees run out and how searching a pose database replaces them."
   },
   {
@@ -375,28 +304,15 @@
    "why": "Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions."
   },
   {
-   "title": "FABRIK Animation Blueprint in Unreal Engine",
-   "by": "Epic Games",
-   "why": "Compare precision, chain roots and iteration caps.",
-   "kind": "docs",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
+   "source": "unreal-fabrik-animation-blueprint",
+   "why": "Compare precision, chain roots and iteration caps."
   },
   {
-   "kind": "talk",
-   "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
-   "by": "David Bollo (The Coalition)",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://gdcvault.com/play/1025331/Inertialization-High-Performance-Animation-Transitions",
+   "source": "gears-of-war-inertialization",
    "why": "Why a transition does not need two sets of clips, and the curve that carries the old motion into the new pose. The method in the long read."
   },
   {
-   "kind": "paper",
-   "title": "Skinning with Dual Quaternions",
-   "by": "Ladislav Kavan, Steven Collins, Jiří Žára, Carol O'Sullivan",
-   "year": 2007,
-   "venue": "I3D 2007",
-   "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+   "source": "skinning-with-dual-quaternions",
    "why": "The skinning method that keeps a twisted wrist from collapsing, with the paper and sample code."
   }
  ],
@@ -412,10 +328,7 @@
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "Resources.LoadAsync",
-   "by": "Unity",
-   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+   "source": "unity-resources-loadasync",
    "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
   },
   {
@@ -462,10 +375,7 @@
    "why": "Background on files and resource management. Choose loading distances and frame budgets from the game's own measurements."
   },
   {
-   "kind": "docs",
-   "title": "Resources.LoadAsync",
-   "by": "Unity",
-   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html",
+   "source": "unity-resources-loadasync",
    "why": "Request a Resources asset asynchronously and retrieve it from the completed ResourceRequest."
   },
   {
@@ -500,12 +410,7 @@
    ]
   },
   {
-   "kind": "article",
-   "title": "Unreal Engine Game Optimization on a Budget",
-   "by": "Tom Looman",
-   "year": 2022,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "source": "unreal-engine-game-optimization-on-a-budget",
    "why": "The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering."
   },
   {
@@ -539,12 +444,7 @@
    "why": "The USaveGame object and the sync and async save/load functions."
   },
   {
-   "kind": "docs",
-   "title": "Saving games",
-   "by": "Godot Engine",
-   "year": 2026,
-   "venue": "Godot Engine (stable) documentation",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+   "source": "godot-saving-games",
    "why": "Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary."
   },
   {
@@ -557,11 +457,8 @@
    "why": "JsonUtility for turning save-data classes into JSON and back, with its limits."
   },
   {
-   "title": "Evolution",
-   "by": "FlatBuffers",
-   "why": "Compare appending, deprecating and assigning stable field IDs.",
-   "kind": "docs",
-   "url": "https://flatbuffers.dev/evolution/"
+   "source": "flatbuffers-evolution",
+   "why": "Compare appending, deprecating and assigning stable field IDs."
   },
   {
    "kind": "paper",
@@ -575,11 +472,8 @@
  ],
  "save-migrations": [
   {
-   "title": "Evolution",
-   "by": "FlatBuffers",
+   "source": "flatbuffers-evolution",
    "why": "Compare appending, deprecating and assigning stable field IDs.",
-   "kind": "docs",
-   "url": "https://flatbuffers.dev/evolution/",
    "first": true
   },
   {
@@ -590,12 +484,7 @@
    "url": "https://protobuf.dev/programming-guides/proto3/"
   },
   {
-   "kind": "docs",
-   "title": "Saving games",
-   "by": "Godot Engine",
-   "year": 2026,
-   "venue": "Godot Engine (stable) documentation",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+   "source": "godot-saving-games",
    "why": "Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary."
   },
   {
@@ -679,12 +568,7 @@
    "why": "Why 3D programmers used fixed point up through the 486, and why the Pentium's pipelined FPU made floating point the better choice for Quake."
   },
   {
-   "kind": "article",
-   "title": "Floating Point Determinism",
-   "by": "Glenn Fiedler",
-   "year": 2010,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "source": "floating-point-determinism",
    "why": "Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point."
   },
   {
@@ -697,19 +581,11 @@
    "why": "A widely used embedded DSP library with q7, q15 and q31 fixed-point versions of filters and transforms, the format family used in audio on chips without a fast FPU."
   },
   {
-   "title": "Determinism",
-   "by": "Erin Catto",
-   "why": "See why parallel creation order and floating-point contraction affect repeatability.",
-   "kind": "docs",
-   "url": "https://box2d.org/posts/2024/08/determinism/"
+   "source": "box2d-determinism",
+   "why": "See why parallel creation order and floating-point contraction affect repeatability."
   },
   {
-   "kind": "talk",
-   "title": "The Great Divide: Unique Visuals and Deterministic Gameplay in Deserts of Kharak",
-   "by": "Yossarian King (Blackbird Interactive)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+   "source": "deserts-of-kharak-determinism",
    "why": "Why a shipped strategy game wrote its own fixed-point library, what the operators have to handle, and how a 32.32 format still overflowed on squared distances across large maps.",
    "where": "Minutes 33 to 37"
   }
@@ -748,20 +624,11 @@
    "why": "SpringArm3D sweeps a shape each physics frame; why a plain ray is not enough."
   },
   {
-   "kind": "article",
-   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
-   "by": "Itay Keren",
-   "year": 2015,
-   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "source": "scroll-back-side-scroller-cameras",
    "why": "The 2D counterpart: what to show and when to move."
   },
   {
-   "kind": "book",
-   "title": "Real-Time Cameras",
-   "by": "Mark Haigh-Hutchinson",
-   "year": 2009,
-   "venue": "Morgan Kaufmann",
-   "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+   "source": "real-time-cameras",
    "why": "The book-length treatment of game cameras, which the talk names."
   }
  ]

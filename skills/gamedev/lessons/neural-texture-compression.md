@@ -63,4 +63,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [LibNTC](https://github.com/NVIDIA-RTX/RTXNTC-Library) (NVIDIA). The library and the knobs for the decoder network.
 - [Hardware Accelerated Neural Block Texture Compression with Cooperative Vectors](https://arxiv.org/pdf/2506.06040) (Laurent Belcour, Anis Benyoub, 2025). A variant that keeps latents in block-compressed textures so the hardware still filters.
 - [Neural Texture Block Compression](https://arxiv.org/pdf/2407.09543) (Shin Fujieda, Takahiro Harada, 2024). The disk-only route: a network that outputs block-compressed data at load time.
-- [Stochastic Texture Filtering](https://arxiv.org/pdf/2305.05810) (Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr, 2023). How to filter a format that yields one texel per decode.
+- [Stochastic Texture Filtering](https://arxiv.org/abs/2305.05810) (Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr, 2023). How to filter a format that yields one texel per decode.

@@ -47,8 +47,8 @@ Noise terrain seen in VR at human scale needs octaves down to roughly 10–50 cm
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel, 2015). Interactive: octaves, redistribution with a power curve, and biomes from two noise maps.
-- [An image synthesizer](https://doi.org/10.1145/325165.325247) (Ken Perlin, 1985). The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves).
-- [Improving noise](https://doi.org/10.1145/566654.566636) (Ken Perlin, 2002). Two fixes to the 1985 function: the quintic fade curve and a fixed gradient set. Two pages, worth reading whole.
+- [An Image Synthesizer](https://doi.org/10.1145/325165.325247) (Ken Perlin, 1985). The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves).
+- [Improving Noise](https://doi.org/10.1145/566654.566636) (Ken Perlin, 2002). Two fixes to the 1985 function: the quintic fade curve and a fixed gradient set. Two pages, worth reading whole.
 - [Improved Noise reference implementation](https://mrl.cs.nyu.edu/~perlin/noise/) (Ken Perlin, 2002). The Java reference code for the 2002 paper, about 40 lines. The permutation table and gradient hash are copied in most engines.
 - [Simplex noise demystified](https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/simplexnoise.pdf) (Stefan Gustavson, 2005). Explains classic and simplex noise step by step with code, and why simplex grows cheaper in higher dimensions.
 - [Efficient computational noise in GLSL](https://arxiv.org/abs/1204.1461) (Ian McEwan, David Sheets, Stefan Gustavson, Mark Richardson, 2012). Noise computed in a shader without lookup textures, with timings. Use it when noise must run on the GPU.

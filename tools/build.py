@@ -1,4 +1,4 @@
-"""Compile chapter-organized human, agent, refs, questions, library, cases, and people records
+"""Compile chapter-organized human, agent, refs, questions, library, sources, cases, and people records
 into the build-time relational graph (web/src/generated/handbook.json), and the public
 Markdown export (web/public/gamedev-superpowers.md).
 
@@ -6,6 +6,7 @@ Usage: python tools/build.py"""
 import datetime
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,8 +20,23 @@ FREE_BOOK_RE = re.compile(
 )
 
 
+def unique_keys(pairs):
+    record = dict(pairs)
+    assert len(record) == len(pairs), f"Doubled key: {sorted(k for k, n in Counter(k for k, _ in pairs).items() if n > 1)}"
+    return record
+
+
 def load(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+
+def addresses(r):
+    """A source's DOI and URL, without the differences that still lead to the same page."""
+    found = set()
+    for a in filter(None, (r.get("doi"), r.get("url"))):
+        a = re.sub(r"^(https?://)?(www\.)?((dx\.)?doi\.org/)?", "", a.strip()).rstrip("/")
+        found.add(a.lower() if a.startswith("10.") else a)
+    return found
 
 
 def slugify(text):
@@ -33,6 +49,43 @@ def normalize_book_key(title):
 
 curriculum = load(D / "chapters.json")
 library = load(D / "library.json")
+# Sources that two or more lessons cite. A lesson cites one as {"source": id} and adds what is about it.
+sources = load(D / "sources.json")
+LESSON_FIELDS = ("where", "why", "first", "facts")
+FAMILY_FIELDS = ("kind", "title", "by", "year", "venue", "url", "check")
+cited, written = set(), []
+
+
+def resolve(r, slug, place):
+    """A lesson's source as a whole record, whether it is cited by id or written out."""
+    if "book" in r:
+        b = library[r["book"]]
+        return {
+            "kind": "book",
+            "title": b["title"],
+            "by": b["by"],
+            "year": b["year"],
+            "venue": f'{b["publisher"]}' + (f', ISBN {b["isbn"]}' if b.get("isbn") else ""),
+            "url": r.get("url", b["url"]),
+            "bookId": r["book"],
+            **{k: v for k, v in r.items() if k in LESSON_FIELDS},
+        }
+    if "source" not in r:
+        written.append((slug, place, r))
+        return dict(r)
+    sid = r["source"]
+    assert sid in sources, f"{place}: no source {sid!r} in data/sources.json"
+    extra = set(r) - {"source", *LESSON_FIELDS}
+    assert not extra, f"{place}: {sorted(extra)} belong in data/sources.json, under {sid!r}"
+    cited.add(sid)
+    return {**sources[sid], **{k: v for k, v in r.items() if k != "source"}}
+
+
+def complete(r):
+    if r.get("doi") and not r.get("url"):
+        r["url"] = "https://doi.org/" + r["doi"]
+    r["check"] = status(r.get("doi") or r.get("url"))
+    return r
 verif_path = D / "verification.json"
 verif = load(verif_path) if verif_path.exists() else {}
 
@@ -77,37 +130,15 @@ for stage in curriculum:
             a = agent_map[slug]
             raw_refs = refs_map[slug]
 
-            refs = []
-            for r in raw_refs:
-                if "book" in r:
-                    b = library[r["book"]]
-                    r = {
-                        "kind": "book",
-                        "title": b["title"],
-                        "by": b["by"],
-                        "year": b["year"],
-                        "venue": f'{b["publisher"]}' + (f', ISBN {b["isbn"]}' if b.get("isbn") else ""),
-                        "url": r.get("url", b["url"]),
-                        "bookId": r["book"],
-                        **{k: v for k, v in r.items() if k in ("where", "why", "first", "facts")},
-                    }
-                else:
-                    r = dict(r)
-                if r.get("doi") and not r.get("url"):
-                    r["url"] = "https://doi.org/" + r["doi"]
-                r["check"] = status(r.get("doi") or r.get("url"))
-                refs.append(r)
+            refs = [complete(resolve(r, slug, f"{key}/refs.json {slug}")) for r in raw_refs]
             refs.sort(key=lambda r: not r.get("first"))
 
             tagline = h["tagline"][0].upper() + h["tagline"][1:]
             h["tagline"] = tagline if ". " in tagline else tagline.rstrip(".")
 
             if h.get("brain"):
-                src = dict(h["brain"]["source"])
-                if src.get("doi") and not src.get("url"):
-                    src["url"] = "https://doi.org/" + src["doi"]
-                src["check"] = status(src.get("doi") or src.get("url"))
-                h["brain"] = {**h["brain"], "source": src}
+                src = resolve(h["brain"]["source"], slug, f"{key}/human.json {slug} brain")
+                h["brain"] = {**h["brain"], "source": complete(src)}
 
             concept = {
                 **h,
@@ -149,17 +180,32 @@ for c in concepts:
         continue
     for row in f["rows"]:
         src = row.get("src")
+        place = f"family {c['slug']}/{row['name']}"
         if src and "ref" in src:
-            assert src["ref"] in by_title, f"family {c['slug']}/{row['name']}: no ref titled {src['ref']!r}"
-            row["src"] = {
-                k: by_title[src["ref"]][k]
-                for k in ("kind", "title", "by", "year", "venue", "url", "check")
-                if k in by_title[src["ref"]]
-            }
+            assert src["ref"] in by_title, f"{place}: no ref titled {src['ref']!r}"
+            row["src"] = {k: by_title[src["ref"]][k] for k in FAMILY_FIELDS if k in by_title[src["ref"]]}
         elif src:
-            if src.get("doi") and not src.get("url"):
-                src["url"] = "https://doi.org/" + src["doi"]
-            src["check"] = status(src.get("doi") or src.get("url"))
+            row["src"] = complete(resolve(src, c["slug"], place))
+
+# One address, one place: a second lesson that writes it out would let the copies drift apart
+holder, problems = {}, []
+for bid, b in library.items():
+    holder.update({a: f'{{"book": "{bid}"}}' for a in addresses(b)})
+for sid, r in sources.items():
+    for a in addresses(r):
+        if a in holder:
+            problems.append(f"data/sources.json {sid}: {a} is already {holder[a]}")
+        holder[a] = f'{{"source": "{sid}"}}'
+writers = {}
+for slug, place, r in written:
+    for a in addresses(r):
+        if a in holder:
+            problems.append(f"{place}: {a} is written out. Cite it as {holder[a]}")
+        elif writers.setdefault(a, slug) != slug:
+            problems.append(f"{place}: {a} is also written out in {writers[a]}. "
+                            "Move it to data/sources.json and cite it by id in both")
+problems += [f"data/sources.json {sid}: no lesson cites it" for sid in sorted(set(sources) - cited)]
+assert not problems, "\n".join(sorted(set(problems)))
 
 # Library book citations
 for bid, b in library.items():

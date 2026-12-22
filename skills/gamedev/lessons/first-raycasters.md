@@ -55,6 +55,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [HOVDRAW.C](https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C) (id Software, 1991, NewScene, TraceRay, DrawWall and DrawWallList). Shows the two edge rays, the solid-color walls and the depth list for sprites.
 - [C3_DRAW.C](https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_DRAW.C) (id Software, 1991, DrawVWall). The step that turns a wall between two corners into textured columns.
 - [C3_SCALE.C](https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_SCALE.C) (id Software, 1991, BuildCompScale). Machine code generated ahead of time to stretch a texture strip to each height.
-- [WL_DR_A.ASM](https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM) (id Software, 1992, pixxloop). The next step: a ray for every screen column.
+- [WL_DR_A.ASM](https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM) (id Software, pixxloop). The next step: a ray for every screen column.
 - [Hovertank One](https://en.wikipedia.org/wiki/Hovertank_3D) (Wikipedia contributors, Development). Why the team chose walls only, and when the game shipped.
 - [Catacomb 3-D](https://en.wikipedia.org/wiki/Catacomb_3-D) (Wikipedia contributors, Introduction). Release date, textures and the 2014 source release.

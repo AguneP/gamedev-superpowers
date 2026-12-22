@@ -52,7 +52,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [How fast is fast enough?](https://doi.org/10.1145/2470654.2481317) (Ricardo Jota, Albert Ng, Paul Dietz, Daniel Wigdor, 2013). Performance in touch dragging drops as latency rises, worse for small and distant targets; perception differs by task phase.
 - [Designing for low-latency direct-touch input](https://doi.org/10.1145/2380116.2380174) (Albert Ng, Julian Lepinski, Daniel Wigdor, Steven Sanders, Paul Dietz, 2012). A ~1 ms touch prototype used to show that people notice dragging latency far below the usual 50-100 ms of shipped devices.
 - [Voluntary action and conscious awareness](https://doi.org/10.1038/nn827) (Patrick Haggard, Sam Clark, Jeri Kalogeras, 2002). Intentional binding: a voluntary action and its effect are perceived as closer together in time than they really are.
-- [Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex) (NVIDIA, 2020). Low Latency mode syncs CPU and GPU for just-in-time rendering so the frame queue does not add delay; Frame Warp re-samples the mouse late. Also has tools to measure click-to-photon latency.
+- [Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex) (NVIDIA). Low Latency mode syncs CPU and GPU for just-in-time rendering so the frame queue does not add delay; Frame Warp re-samples the mouse late. Also has tools to measure click-to-photon latency.
 
 Shipped games:
 

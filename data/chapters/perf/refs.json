@@ -1,19 +1,11 @@
 {
  "cpu-vs-gpu-bound": [
   {
-   "kind": "article",
-   "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload",
-   "by": "Louis Bavoil (NVIDIA)",
-   "year": 2019,
-   "url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
+   "source": "peak-performance-percentage-method",
    "why": "How to tell from GPU counters whether a frame is limited by the GPU at all, and which unit inside it is the limiter."
   },
   {
-   "kind": "article",
-   "title": "A trip through the Graphics Pipeline 2011",
-   "by": "Fabian Giesen",
-   "year": 2011,
-   "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/",
+   "source": "a-trip-through-the-graphics-pipeline-2011",
    "why": "What happens between your draw call and the GPU: the driver, the command buffer and the queues that let CPU and GPU run frames apart."
   },
   {
@@ -41,20 +33,12 @@
    "why": "Where to find the Profiler and Visual Profiler and which times each measures."
   },
   {
-   "kind": "code",
-   "title": "Tracy Profiler",
-   "by": "Bartosz Taudul",
-   "year": 2025,
-   "url": "https://github.com/wolfpld/tracy",
+   "source": "tracy-profiler",
    "why": "An open-source frame profiler that draws CPU threads and GPU zones on one timeline, the same picture as the demo."
   },
   {
    "first": true,
-   "kind": "article",
-   "title": "Best practices for profiling game performance",
-   "by": "Unity Technologies",
-   "year": 2025,
-   "url": "https://unity.com/how-to/best-practices-for-profiling-game-performance",
+   "source": "best-practices-for-profiling-game-performance",
    "why": "A flowchart from \"over budget\" to the late stage, with examples for a late main thread, render thread, worker thread and GPU. The reasoning holds in any engine."
   },
   {
@@ -97,12 +81,7 @@
    "why": "Multi-draw indirect, persistent buffers and bindless: how modern APIs remove per-draw overhead."
   },
   {
-   "kind": "slides",
-   "title": "GPU-Driven Rendering Pipelines",
-   "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "source": "gpu-driven-rendering-pipelines",
    "why": "Moving culling and draw submission to the GPU, the approach behind Unity's GPU Resident Drawer and Nanite."
   },
   {
@@ -116,21 +95,11 @@
    "why": "The instancing methods (and their trade-offs) that cut per-object draw cost for repeated meshes."
   },
   {
-   "kind": "talk",
-   "title": "Optimizing the Graphics Pipeline With Compute",
-   "by": "Graham Wihlidal (Frostbite / EA)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
+   "source": "optimizing-the-graphics-pipeline-with-compute",
    "why": "Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost."
   },
   {
-   "kind": "talk",
-   "title": "Rendering the Hellscape of Doom Eternal",
-   "by": "Jean Geffroy, Yixin Wang and Axel Gneiting",
-   "year": 2020,
-   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+   "source": "rendering-the-hellscape-of-doom-eternal",
    "why": "How a shipped 60 fps shooter merged geometry and culled triangles on the GPU to get rid of most opaque draw calls."
   }
  ],
@@ -145,12 +114,7 @@
    "why": "Short and precise: plane tests for spheres and boxes, the 'p-vertex' trick, and what to optimize."
   },
   {
-   "kind": "paper",
-   "title": "Hierarchical Geometric Models for Visible Surface Algorithms",
-   "by": "James H. Clark",
-   "year": 1976,
-   "venue": "Communications of the ACM 19(10)",
-   "doi": "10.1145/360349.360354",
+   "source": "clark-hierarchical-geometric-models",
    "why": "Introduced bounding-volume hierarchies for culling and the idea of level of detail."
   },
   {
@@ -189,11 +153,7 @@
  "overdraw": [
   {
    "first": true,
-   "kind": "book-chapter",
-   "title": "High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)",
-   "by": "Iain Cantlay (NVIDIA)",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "source": "high-speed-off-screen-particles-gpu-gems-3-ch-23",
    "why": "Render translucent effects at half or quarter resolution and composite, cutting fill cost by 4–16x."
   },
   {
@@ -216,12 +176,7 @@
    "why": "How Quake's software renderer avoided drawing pixels twice using sorted spans, a direct look at fighting overdraw."
   },
   {
-   "kind": "article",
-   "title": "Doom Engine source code review",
-   "by": "Fabien Sanglard",
-   "year": 2010,
-   "venue": "fabiensanglard.net",
-   "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+   "source": "doom-engine-source-code-review",
    "why": "Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes."
   },
   {
@@ -266,29 +221,15 @@
    "why": "Continuous LOD via reversible edge collapses and geomorphing between levels."
   },
   {
-   "kind": "slides",
-   "title": "Nanite: A Deep Dive",
-   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
-   "year": 2021,
-   "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "source": "nanite-a-deep-dive",
    "why": "How cluster-based, screen-space-error LOD removes discrete LOD switching entirely."
   },
   {
-   "kind": "code",
-   "title": "meshoptimizer",
-   "by": "Arseny Kapoulkine",
-   "year": 2025,
-   "url": "https://github.com/zeux/meshoptimizer",
+   "source": "meshoptimizer",
    "why": "Fast production-quality simplifier and vertex cache optimizer for generating LODs."
   },
   {
-   "kind": "article",
-   "title": "Unreal Engine Game Optimization on a Budget",
-   "by": "Tom Looman",
-   "year": 2022,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "source": "unreal-engine-game-optimization-on-a-budget",
    "why": "The animation section covers LOD for skeletal meshes, the part static-mesh LOD guides skip: Update Rate Optimization (URO) for distant characters, VisibilityBasedAnimTickOption, OnlyTickPoseWhenRendered, and the Animation Compression Library."
   },
   {
@@ -297,12 +238,7 @@
    "why": "Nested rings of terrain detail around the camera, updated incrementally, as used for large height-map terrain."
   },
   {
-   "kind": "article",
-   "title": "Introduction to Turing Mesh Shaders",
-   "by": "Christoph Kubisch (NVIDIA)",
-   "year": 2018,
-   "venue": "NVIDIA Technical Blog",
-   "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "source": "introduction-to-turing-mesh-shaders",
    "why": "Meshlets and task/mesh shaders: per-cluster culling and LOD selection on the GPU, the model Nanite-style renderers build on."
   }
  ],
@@ -336,30 +272,15 @@
    "why": "Godot's built-in profiler: frame, physics and script function times, and how to read them."
   },
   {
-   "kind": "tool",
-   "title": "Tracy: Frame profiler",
-   "by": "Bartosz Taudul",
-   "year": 2026,
-   "venue": "GitHub",
-   "url": "https://github.com/wolfpld/tracy",
+   "source": "tracy-profiler",
    "why": "Engine-agnostic open-source frame profiler with CPU/GPU zones, locks and memory; the usual choice for custom engines, with community integrations for Godot and Unity."
   },
   {
-   "kind": "article",
-   "title": "Adding Counters & Traces to Unreal Insights & Stats System",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-profiling-stat-commands/",
+   "source": "adding-counters-traces-to-unreal-insights-stats-system",
    "why": "Concrete macros for instrumenting game code in Unreal: SCOPE_CYCLE_COUNTER, TRACE_COUNTER_SET, SCOPED_NAMED_EVENT, and custom `stat` groups shown in the viewport."
   },
   {
-   "kind": "article",
-   "title": "Unreal Engine Game Optimization on a Budget",
-   "by": "Tom Looman",
-   "year": 2022,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "source": "unreal-engine-game-optimization-on-a-budget",
    "why": "Profiling checklist (packaged build, vsync off, lighting built), finding the bottleneck, Insights trace channels and bookmarks, `memreport -full` and `DumpTicks`."
   },
   {
@@ -441,12 +362,7 @@
  ],
  "occlusion-culling": [
   {
-   "kind": "paper",
-   "title": "Hierarchical Z-Buffer Visibility",
-   "by": "Ned Greene, Michael Kass, Gavin Miller",
-   "year": 1993,
-   "venue": "SIGGRAPH 1993",
-   "doi": "10.1145/166117.166147",
+   "source": "hierarchical-z-buffer-visibility",
    "why": "The depth pyramid used by most GPU occlusion culling today.",
    "first": true
   },
@@ -483,40 +399,19 @@
    "why": "Occlusion queries, HZB and portal systems."
   },
   {
-   "kind": "article",
-   "title": "Unreal Engine Game Optimization on a Budget",
-   "by": "Tom Looman",
-   "year": 2022,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
+   "source": "unreal-engine-game-optimization-on-a-budget",
    "why": "Occlusion and distance culling in practice: reduce the number of primitives considered (level streaming, HLOD, distance culling), find wasteful queries on tiny or far objects in RenderDoc, and note that Nanite uses a two-pass HZB on the GPU instead of per-object queries."
   },
   {
-   "kind": "article",
-   "title": "Doom Engine source code review",
-   "by": "Fabien Sanglard",
-   "year": 2010,
-   "venue": "fabiensanglard.net",
-   "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+   "source": "doom-engine-source-code-review",
    "why": "Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: r_bsp.c — BSP walk and solidsegs",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c",
+   "source": "doom-source-r-bsp-c-bsp-walk-and-solidsegs",
    "why": "R_RenderBSPNode walks the tree front to back; the solidsegs array records screen columns already covered so hidden walls are skipped."
   },
   {
-   "kind": "paper",
-   "title": "Visibility preprocessing for interactive walkthroughs",
-   "by": "Seth J. Teller, Carlo H. Séquin",
-   "year": 1991,
-   "venue": "ACM SIGGRAPH Computer Graphics (SIGGRAPH '91)",
-   "url": "https://doi.org/10.1145/127719.122725",
-   "doi": "10.1145/127719.122725",
+   "source": "visibility-preprocessing-for-interactive-walkthroughs",
    "why": "The cell-and-portal visibility precomputation that Quake's PVS builds on: work out offline which cells can ever see which."
   },
   {
@@ -526,21 +421,11 @@
    "why": "Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there."
   },
   {
-   "kind": "article",
-   "title": "Quake Source Code Review: rendition",
-   "by": "Fabien Sanglard",
-   "year": 2009,
-   "venue": "fabiensanglard.net",
-   "url": "https://fabiensanglard.net/quakeSource/quakeSourceRendition.php",
+   "source": "quake-source-code-review-rendition",
    "why": "Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory."
   },
   {
-   "kind": "docs",
-   "title": "PVS",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/PVS",
+   "source": "valve-pvs",
    "why": "What the potentially visible set is in GoldSrc/Source maps and how the map compiler computes it; useful for level designers controlling what draws."
   },
   {
@@ -570,41 +455,20 @@
  ],
  "potentially-visible-sets": [
   {
-   "kind": "paper",
-   "title": "Visibility preprocessing for interactive walkthroughs",
-   "by": "Seth J. Teller, Carlo H. Séquin",
-   "year": 1991,
-   "venue": "ACM SIGGRAPH Computer Graphics 25(4) (SIGGRAPH '91)",
-   "url": "https://doi.org/10.1145/127719.122725",
-   "doi": "10.1145/127719.122725",
+   "source": "visibility-preprocessing-for-interactive-walkthroughs",
    "why": "Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines.",
    "first": true
   },
   {
-   "kind": "book",
-   "title": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination",
-   "by": "Michael Abrash",
-   "year": 1997,
-   "venue": "Coriolis (free Markdown edition on GitHub)",
-   "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md",
+   "source": "inside-quake-visible-surface-determination",
    "why": "Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there."
   },
   {
-   "kind": "article",
-   "title": "Quake Source Code Review: rendition",
-   "by": "Fabien Sanglard",
-   "year": 2009,
-   "venue": "fabiensanglard.net",
-   "url": "https://fabiensanglard.net/quakeSource/quakeSourceRendition.php",
+   "source": "quake-source-code-review-rendition",
    "why": "Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory."
   },
   {
-   "kind": "docs",
-   "title": "PVS",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/PVS",
+   "source": "valve-pvs",
    "why": "Defines the PVS in Source as a pre-compiled, approximate list of visleaves that might be visible from a location, with the console commands to inspect it."
   },
   {
@@ -639,22 +503,11 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Visibility preprocessing for interactive walkthroughs",
-   "by": "Seth J. Teller, Carlo H. Séquin",
-   "year": 1991,
-   "venue": "ACM SIGGRAPH Computer Graphics 25(4) (SIGGRAPH '91)",
-   "url": "https://doi.org/10.1145/127719.122725",
-   "doi": "10.1145/127719.122725",
+   "source": "visibility-preprocessing-for-interactive-walkthroughs",
    "why": "Splits a building model into cells joined by portals and works out offline which cells can ever see which; the basis of PVS in Quake-era engines."
   },
   {
-   "kind": "paper",
-   "title": "Oblique View Frustum Depth Projection and Clipping",
-   "by": "Eric Lengyel",
-   "year": 2005,
-   "venue": "Journal of Game Development 1(2), March 2005",
-   "url": "https://terathon.com/lengyel/Lengyel-Oblique.pdf",
+   "source": "oblique-view-frustum-depth-projection-and-clipping",
    "why": "Turns the near plane into the portal or mirror plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost."
   },
   {
@@ -678,12 +531,7 @@
  ],
  "garbage-collection-hitches": [
   {
-   "kind": "article",
-   "title": "Taking back control of Garbage Collection in Unreal Engine",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
+   "source": "unreal-taking-back-control-of-gc",
    "why": "Ties GC to game state: pause collection during combat with GEngine->PauseGarbageCollection() and resume when calm (UE 5.8), with a working subsystem from Project Orion and the built-in safety limits.",
    "first": true
   },
@@ -801,14 +649,9 @@
  ],
  "multithreading": [
   {
-   "kind": "talk",
-   "title": "Parallelizing the Naughty Dog Engine Using Fibers",
-   "by": "Christian Gyrling",
-   "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+   "source": "parallelizing-the-naughty-dog-engine-using-fibers",
    "why": "How The Last of Us Remastered divided a frame into jobs on PS4, and how Naughty Dog dealt with locks and memory allocation.",
-   "first": true,
-   "year": 2015,
-   "venue": "GDC 2015"
+   "first": true
   },
   {
    "kind": "book-chapter",
@@ -906,12 +749,7 @@
    "why": "Direct3D 12 GPU captures: the Events view, Collect Timing Data (replays the capture several times and averages), start-of-pipe and end-of-pipe durations, the timeline lanes, counters and the pixel cost visualizer."
   },
   {
-   "kind": "article",
-   "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload",
-   "by": "Louis Bavoil (NVIDIA)",
-   "year": 2019,
-   "venue": "NVIDIA Technical Blog",
-   "url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
+   "source": "peak-performance-percentage-method",
    "why": "A decision procedure for any capture: list GPU units by percent of peak, keep the top few, remove work from a unit above about 80 percent, and look for idle or stalls when nothing is above 60 percent."
   },
   {
@@ -968,21 +806,11 @@
  "memory-bandwidth": [
   {
    "first": true,
-   "kind": "paper",
-   "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
-   "by": "Christopher A. Burns and Warren A. Hunt",
-   "year": 2013,
-   "venue": "Journal of Computer Graphics Techniques (JCGT), vol. 2, no. 2",
-   "url": "https://jcgt.org/published/0002/02/04/",
+   "source": "visibility-buffer",
    "why": "Counts the bytes of a deferred G-buffer (16 to 32 bytes per sample, tens of GB/s at 60 Hz with MSAA) and replaces it with a buffer of triangle and instance IDs, shading later from cache. The idea behind Nanite-style visibility buffers."
   },
   {
-   "kind": "article",
-   "title": "The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering",
-   "by": "Peter Harris (Arm)",
-   "year": 2014,
-   "venue": "Arm Community blog",
-   "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering",
+   "source": "mali-tile-based-rendering",
    "why": "Why mobile GPUs render in 16x16 tiles: external DRAM costs around 120 mW per GB/s, a 1080p framebuffer working set is 16 MB and 4K is 64 MB, and keeping a tile on chip avoids most of that traffic."
   },
   {
@@ -995,12 +823,7 @@
    "why": "How fast clear colors, resource flags and formats affect compression and bandwidth on AMD hardware."
   },
   {
-   "kind": "docs",
-   "title": "RDNA Performance Guide",
-   "by": "AMD GPUOpen",
-   "year": 2023,
-   "venue": "AMD GPUOpen",
-   "url": "https://gpuopen.com/learn/rdna-performance-guide/",
+   "source": "rdna-performance-guide",
    "why": "Current render-target advice: avoid storage usage and typeless or mutable formats on render targets, write all channels because partial writes disable compression, and keep mipmapped render-target arrays in mind."
   },
   {
@@ -1032,12 +855,7 @@
  "temporal-reprojection": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "High Quality Temporal Supersampling",
-   "by": "Brian Karis (Epic Games)",
-   "year": 2014,
-   "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2014/epic/TemporalAA.pptx",
+   "source": "high-quality-temporal-supersampling",
    "why": "The talk that defined production TAA: jitter with Halton (2,3), a Blackman-Harris-like reconstruction filter, velocity dilation, YCoCg neighborhood clipping and the anti-flicker and translucency problems."
   },
   {
@@ -1068,12 +886,7 @@
    "why": "Slides with speaker notes on why history must be rejected, neighborhood clipping, and variance clipping (an AABB built from the local mean and standard deviation, scale about 1). Also shows how a wider window helps stochastic noise at the price of ghosting."
   },
   {
-   "kind": "paper",
-   "title": "A Survey of Temporal Antialiasing Techniques",
-   "by": "Lei Yang, Shiqiu Liu, Marco Salvi",
-   "year": 2020,
-   "venue": "Eurographics 2020 (STAR), Computer Graphics Forum",
-   "doi": "10.1111/cgf.14018",
+   "source": "a-survey-of-temporal-antialiasing-techniques",
    "why": "The one survey that covers the whole pipeline: sampling, history reprojection, history rectification and the artifacts each step causes. Read it to see the options behind every choice in this lesson."
   },
   {
@@ -1086,21 +899,11 @@
    "why": "A practical walk through the causes of ghosting and the fixes in the order you would add them: camera reprojection, unjittered velocity, color clamping, dilation, rejection, transparency, camera cuts."
   },
   {
-   "kind": "docs",
-   "title": "FidelityFX Super Resolution 2 (FSR2) technique guide",
-   "by": "AMD GPUOpen",
-   "year": 2026,
-   "venue": "FidelityFX SDK manual",
-   "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+   "source": "fidelityfx-super-resolution-2-fsr2-technique-guide",
    "why": "What a modern temporal upscaler requires from your engine: Halton (2,3) jitter with a phase count tied to the upscale ratio, motion vectors at render resolution, a reactive mask for particles and alpha-blended objects, and a reset flag for camera jump cuts."
   },
   {
-   "kind": "docs",
-   "title": "Temporal Super Resolution in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2026,
-   "venue": "Unreal Engine documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+   "source": "unreal-temporal-super-resolution",
    "why": "Epic's current temporal pipeline: velocity requirements (vertex deformation, translucency), the r.TSR.History.* and r.TSR.Resurrection.* settings, and the r.TSR.Visualize debug views."
   },
   {
@@ -1139,21 +942,11 @@
    "why": "FSR 1 spatial upsampling and sharpening, including requirements for the input image."
   },
   {
-   "kind": "slides",
-   "title": "High Quality Temporal Supersampling",
-   "by": "Brian Karis (Epic Games)",
-   "year": 2014,
-   "venue": "SIGGRAPH 2014 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2014/epic/TemporalAA.pptx",
+   "source": "high-quality-temporal-supersampling",
    "why": "The temporal accumulation every upscaler builds on: jitter, history reprojection and neighborhood clamping against ghosting."
   },
   {
-   "kind": "docs",
-   "title": "Temporal Super Resolution",
-   "by": "Epic Games",
-   "year": 2024,
-   "venue": "Unreal Engine documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+   "source": "unreal-temporal-super-resolution",
    "why": "TSR settings and screen percentage in Unreal."
   },
   {
@@ -1175,50 +968,26 @@
    "why": "Side-by-side quality and GPU-time measurements of DLSS against Unreal's TAA at several internal resolutions, with the render-pass cost of DLSS itself. Dated (DLSS 2.0, UE4) but a good model of how to evaluate an upscaler."
   },
   {
-   "kind": "docs",
-   "title": "FidelityFX Super Resolution 2 (FSR2) technique guide",
-   "by": "AMD GPUOpen",
-   "year": 2026,
-   "venue": "FidelityFX SDK manual",
-   "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+   "source": "fidelityfx-super-resolution-2-fsr2-technique-guide",
    "why": "What a modern temporal upscaler requires from your engine: Halton (2,3) jitter with a phase count tied to the upscale ratio, motion vectors at render resolution, a reactive mask for particles and alpha-blended objects, and a reset flag for camera jump cuts."
   }
  ],
  "hi-z-occlusion-culling": [
   {
    "first": true,
-   "kind": "paper",
-   "title": "Hierarchical Z-Buffer Visibility",
-   "by": "Ned Greene, Michael Kass, Gavin Miller",
-   "year": 1993,
-   "venue": "SIGGRAPH 1993",
-   "doi": "10.1145/166117.166147",
+   "source": "hierarchical-z-buffer-visibility",
    "why": "The original Z-pyramid: a hierarchy of depth values that rejects hidden geometry with a few comparisons."
   },
   {
-   "kind": "talk",
-   "title": "GPU-Driven Rendering Pipelines",
-   "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "source": "gpu-driven-rendering-pipelines",
    "why": "The talk covers Assassin's Creed Unity cluster culling and separately demonstrates two-phase culling with a refreshed depth pyramid."
   },
   {
-   "kind": "article",
-   "title": "Hierarchical-Z map based occlusion culling",
-   "by": "Daniel Rákos (RasterGrid)",
-   "year": 2010,
-   "url": "https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/",
+   "source": "hierarchical-z-map-based-occlusion-culling",
    "why": "A clear walkthrough with shaders: building the max-depth mip chain, handling odd sizes, choosing the level and the four-texel test."
   },
   {
-   "kind": "talk",
-   "title": "Optimizing the Graphics Pipeline With Compute",
-   "by": "Graham Wihlidal (Frostbite, EA)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
+   "source": "optimizing-the-graphics-pipeline-with-compute",
    "why": "Compute culling of clusters and triangles in Frostbite, including depth-pyramid tests and their cost."
   },
   {
@@ -1249,11 +1018,7 @@
    "why": "How DLSS Frame Generation combines motion vectors with the optical flow accelerator, and why Reflex is part of the package."
   },
   {
-   "kind": "docs",
-   "title": "Reflex SDK",
-   "by": "NVIDIA",
-   "year": 2025,
-   "url": "https://developer.nvidia.com/performance-rendering-tools/reflex",
+   "source": "nvidia-reflex-sdk",
    "why": "The latency side: removing the render queue so the CPU starts each frame just in time, and measuring input-to-photon latency."
   },
   {
@@ -1354,11 +1119,7 @@
  ],
  "mesh-shaders": [
   {
-   "kind": "article",
-   "title": "Introduction to Turing Mesh Shaders",
-   "by": "Christoph Kubisch (NVIDIA)",
-   "year": 2018,
-   "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "source": "introduction-to-turing-mesh-shaders",
    "first": true,
    "why": "The introduction of mesh and task shaders: meshlets of up to 64 vertices and 126 primitives, cone culling in the task shader, and why the classic pipeline wastes work."
   },
@@ -1379,11 +1140,7 @@
    "why": "Measured advice for RDNA: meshlets of up to 128 vertices and 256 triangles, 128 threads per group, and which thread should write which output."
   },
   {
-   "kind": "code",
-   "title": "meshoptimizer",
-   "by": "Arseny Kapoulkine",
-   "year": 2025,
-   "url": "https://github.com/zeux/meshoptimizer",
+   "source": "meshoptimizer",
    "why": "meshopt_buildMeshlets and meshopt_computeMeshletBounds: a widely used open-source meshlet builder, with the exact cone-culling formulas in the header and size advice per GPU maker."
   },
   {
@@ -1403,12 +1160,7 @@
    "why": "Short do and don't list for mesh shader performance: meshlet sizes, output counts and when the classic pipeline is faster."
   },
   {
-   "kind": "talk",
-   "title": "GPU-Driven Rendering Pipelines",
-   "by": "Ulrich Haar (Ubisoft Montreal), Sebastian Aaltonen (RedLynx)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "source": "gpu-driven-rendering-pipelines",
    "why": "Culling small triangle clusters on the GPU with compute, before mesh shaders existed: the route left when the hardware lacks them."
   },
   {
@@ -1432,29 +1184,16 @@
  ],
  "virtualized-geometry": [
   {
-   "kind": "talk",
-   "title": "Nanite: A Deep Dive",
-   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
-   "year": 2021,
-   "venue": "SIGGRAPH 2021, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "source": "nanite-a-deep-dive",
    "first": true,
    "why": "The full design: 128-triangle clusters, the group-simplify-split DAG with locked boundaries, error-based cut, two-pass occlusion culling, software rasterization of small triangles, the visibility buffer and streaming."
   },
   {
-   "kind": "docs",
-   "title": "Nanite Virtualized Geometry in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2025,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+   "source": "unreal-nanite-virtualized-geometry",
    "why": "What Nanite supports and what it does not, its visualization modes, fallback meshes and performance advice."
   },
   {
-   "kind": "code",
-   "title": "meshoptimizer",
-   "by": "Arseny Kapoulkine",
-   "year": 2025,
-   "url": "https://github.com/zeux/meshoptimizer",
+   "source": "meshoptimizer",
    "why": "Open-source cluster building, grouping and border-locked simplification, plus clusterlod.h, a single-header builder for a Nanite-style hierarchy."
   },
   {
@@ -1466,23 +1205,13 @@
    "why": "A from-scratch reimplementation in an open-source engine, explaining each step and what went wrong along the way."
   },
   {
-   "kind": "talk",
-   "title": "GPU-Driven Rendering Pipelines",
-   "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
+   "source": "gpu-driven-rendering-pipelines",
    "why": "The earlier cluster-based GPU-driven pipeline (64-triangle clusters culled in compute) that Nanite builds on."
   }
  ],
  "tile-based-gpus": [
   {
-   "kind": "article",
-   "title": "The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering",
-   "by": "Peter Harris",
-   "year": "",
-   "venue": "Arm Community",
-   "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering",
+   "source": "mali-tile-based-rendering",
    "where": "Whole post",
    "why": "The model of tiles and local memory, what it saves and what geometry costs in return.",
    "first": true
@@ -1549,21 +1278,11 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
-   "by": "Christopher Burns, Warren Hunt",
-   "year": 2013,
-   "venue": "Journal of Computer Graphics Techniques",
-   "url": "https://jcgt.org/published/0002/02/04/",
+   "source": "visibility-buffer",
    "why": "The original: triangle IDs instead of a G-buffer, with a worklist of screen tiles for each material."
   },
   {
-   "kind": "talk",
-   "title": "A Deep Dive into Nanite Virtualized Geometry",
-   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal",
-   "year": 2021,
-   "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "source": "nanite-a-deep-dive",
    "why": "Material depth and tile culling in a shipping engine."
   },
   {

@@ -359,7 +359,7 @@
     "Rooms vanish or appear at cell borders",
     "Geometry outside the sealed level is still processed"
    ],
-   "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
+   "source": "Inside Quake: Visible-Surface Determination"
   }
  },
  "portal-rendering": {
@@ -961,7 +961,7 @@
     "A full-screen pass for every material",
     "Mip selection that differs from the rasterized path at triangle edges"
    ],
-   "source": "A Deep Dive into Nanite Virtualized Geometry"
+   "source": "Nanite: A Deep Dive"
   }
  }
 }

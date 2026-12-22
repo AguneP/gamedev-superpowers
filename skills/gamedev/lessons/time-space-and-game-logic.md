@@ -60,7 +60,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [GD Column 8: Turn-Based vs. Real-Time](https://www.designer-notes.com/game-developer-column-8-turn-based-vs-real-time/) (Soren Johnson, 2009). The trade-offs side by side, Civilization's real-time prototype, and the hybrids between the two.
 - [A Turn-Based Game Loop](https://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/) (Robert Nystrom, 2014). Actions as objects, speed through energy, and a loop that waits for the player without blocking.
-- [Game Programming Patterns: Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). Why even a turn-based game needs a loop that does not block on input.
+- [Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). Why even a turn-based game needs a loop that does not block on input.
 - [Diplomacy rules](https://media.wizards.com/2015/rules/diplomacy_rules.pdf) (Wizards of the Coast, 2015). A complete simultaneous-turn system: secret orders, joint reveal and written rules for standoffs.
 - [FTL: Faster Than Light](https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light) (Wikipedia contributors, 2026). A shipped real-time game whose pause lets the player assess the fight and give orders.
 - [The origin and future of frozen time FPS hit SUPERHOT, and the positive crunching behind it](https://www.gamedeveloper.com/disciplines/the-origin-and-future-of-frozen-time-fps-hit-superhot-and-the-positive-crunching-behind-it) (John Polson, 2013). Time that moves only when the player does, as a way to reward spatial awareness.

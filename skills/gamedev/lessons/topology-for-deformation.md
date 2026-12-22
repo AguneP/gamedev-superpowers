@@ -58,7 +58,7 @@ Players look closely at their own hands and forearms in VR; spend loops on wrist
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Skinning: Real-time Shape Deformation](https://skinning.org/) (Alec Jacobson, Zhigang Deng, Ladislav Kavan, JP Lewis, 2014). Free course notes with pictures of the collapsing joint, why weights cannot fix it, and what can.
-- [Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation](https://doi.org/10.1145/344779.344862) (Lewis, Cordner, Fong, 2000). Shows the collapse and candy-wrapper artifacts of linear blend skinning and corrective shapes that fix them.
-- [Skinning with Dual Quaternions](https://doi.org/10.1145/1230100.1230107) (Kavan, Collins, Žára, O'Sullivan, 2007). A skinning method that keeps volume at twisting joints.
+- [Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation](https://doi.org/10.1145/344779.344862) (J.P. Lewis, Matt Cordner, Nickson Fong, 2000). Shows the collapse and candy-wrapper artifacts of linear blend skinning and corrective shapes that fix them.
+- [Skinning with Dual Quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) (Ladislav Kavan, Steven Collins, Jiří Žára, Carol O'Sullivan, 2007). A skinning method that keeps volume at twisting joints.
 - [Skinning](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html) (Blender, manual). Armature deformation, weights and the preserve-volume (dual quaternion) option.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Section 4.4, Vertex Blending). How engines skin vertices and why joints collapse.

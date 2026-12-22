@@ -42,7 +42,7 @@ Signs of the first-try version, to look for in a render or a run:
 - Prediction runs on a variable time step, so replaying the same inputs gives another result
 - Correction cost at high ping was never measured
 
-From [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE).
+From [It IS Rocket Science! The Physics of Rocket League Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE).
 
 ## Targets and checks
 
@@ -74,17 +74,17 @@ This page is a summary. Open a source when a number, a limit or a failure case d
   - Verified fact: Tag every client input with a monotonic sequence number and keep a ring buffer of unacknowledged inputs.
   - Verified fact: On authoritative snapshot ack N: reset local state to server state at N, discard inputs <= N, and replay buffered inputs > N using the exact same deterministic movement step.
 - [Lag Compensation](https://www.gabrielgambetta.com/lag-compensation.html) (Gabriel Gambetta, 2017). Why the server rewinds other players to what the shooter saw, and the 'shot behind cover' trade-off that comes with it.
-- ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Deterministic fixed-tick simulation, input prediction, rollback and resimulation in a shipped competitive shooter.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Deterministic fixed-tick simulation, input prediction, rollback and resimulation in a shipped competitive shooter.
 - [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking) (David Aldridge (Bungie), 2011). How a console shooter decides what to predict, what to make authoritative and how to prioritize replication on limited bandwidth.
 - [What Every Programmer Needs To Know About Game Networking](https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/) (Glenn Fiedler, 2010). The history from peer-to-peer lockstep to client/server with prediction, and why each model was adopted.
 - [Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization](https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization) (Yahn W. Bernier (Valve), 2001). The classic Half-Life netcode paper: client-side prediction of your own movement plus server-side lag compensation that rewinds other players when you shoot.
-- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve, 2009). How Source sends snapshots at a tick rate, interpolates entities about 100 ms in the past, predicts the local player, and rewinds for hit checks.
+- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve). How Source sends snapshots at a tick rate, interpolates entities about 100 ms in the past, predicts the local player, and rewinds for hit checks.
 - [Quake Source Code Review: network](https://fabiensanglard.net/quakeSource/quakeSourceNetWork.php) (Fabien Sanglard, 2009). Quake's client/server split and its prediction section, the lineage Half-Life's netcode came from.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Ch. 8 Improved Latency Handling: Client Side Prediction; Server Side Rewind). Predicting the local player, reconciling with the server, and rewinding to judge hits.
 - [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), 2018). Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.
   - Verified fact: Decouple simulation state from rendering/audio so resimulating N rollback frames skips draw/audio submission until the final confirmed frame.
   - Verified fact: Keep a fixed-size ring buffer of full serializable simulation snapshots (at least max_rollback_frames + 1) and deterministic integer/fixed-point or identical-order stepping with per-frame state checksums.
-- [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE) (Jared Cone (Psyonix), 2018). A shipped physics game predicts every car and the ball on the client, buffers input on the server and reruns the whole scene on correction.
+- [It IS Rocket Science! The Physics of Rocket League Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE) (Jared Cone (Psyonix), 2018). A shipped physics game predicts every car and the ball on the client, buffers input on the server and reruns the whole scene on correction.
 
 Shipped games:
 

@@ -46,8 +46,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Superauthenticity: NES aspect ratios](https://datadrivengamer.blogspot.com/2025/11/superauthenticity-nes-aspect-ratios.html) (Data Driven Gamer, 2025). Comparisons of NES games at square and 8:7 pixels, and whether artists drew for the stretch.
 - [Overscan](https://www.nesdev.org/wiki/Overscan) (NESdev Wiki, wiki). NES output geometry and the pixel aspect ratio of NTSC and PAL machines.
-- [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database, ongoing). What artists of the era say about drawing for televisions.
-- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine, stable). Aspect handling and stretch modes for low-resolution games.
+- [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database). What artists of the era say about drawing for televisions.
+- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine). Aspect handling and stretch modes for low-resolution games.
 
 Shipped games:
 

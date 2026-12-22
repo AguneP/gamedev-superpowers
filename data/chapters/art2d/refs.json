@@ -77,23 +77,13 @@
  ],
  "pixel-scaling": [
   {
-   "kind": "docs",
-   "title": "Multiple resolutions",
-   "by": "Godot contributors",
-   "year": "",
-   "venue": "Godot manual",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html",
+   "source": "godot-multiple-resolutions",
    "where": "Integer scaling",
    "why": "See examples of uneven pixel sizes and integer scaling.",
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "Pixel Perfect Camera component reference for URP",
-   "by": "Unity Technologies",
-   "year": "",
-   "venue": "Unity manual",
-   "url": "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html",
+   "source": "unity-pixel-perfect-camera-component-reference-for-urp",
    "where": "Reference Resolution, Grid Snapping and Crop Frame",
    "why": "Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer."
   },
@@ -122,12 +112,8 @@
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "8 Bit & '8 Bitish' Graphics-Outside the Box",
-   "by": "Mark Ferrari",
-   "year": "GDC 2016",
-   "why": "How a professional pixel artist plans palettes and ramps for limited hardware.",
-   "url": "https://www.youtube.com/watch?v=aMcJ1Jvtef0"
+   "source": "8-bit-8-bitish-graphics-outside-the-box",
+   "why": "How a professional pixel artist plans palettes and ramps for limited hardware."
   },
   {
    "kind": "docs",
@@ -138,12 +124,8 @@
    "url": "https://lospec.com/palette-list"
   },
   {
-   "kind": "docs",
-   "title": "Pixel Art Tutorials",
-   "by": "Lospec",
-   "year": "ongoing",
-   "why": "Index of ramp, shading and palette tutorials by working pixel artists.",
-   "url": "https://lospec.com/pixel-art-tutorials"
+   "source": "pixel-art-tutorials",
+   "why": "Index of ramp, shading and palette tutorials by working pixel artists."
   },
   {
    "book": "colorandlight",
@@ -153,12 +135,8 @@
  ],
  "subpixel-animation": [
   {
-   "kind": "docs",
-   "title": "Pixel Perfect Camera component reference for URP",
-   "by": "Unity",
-   "year": "manual",
-   "why": "Why positions must snap to the art grid, and how the camera does it.",
-   "url": "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html"
+   "source": "unity-pixel-perfect-camera-component-reference-for-urp",
+   "why": "Why positions must snap to the art grid, and how the camera does it."
   },
   {
    "kind": "article",
@@ -169,20 +147,12 @@
    "url": "https://www.slynyrd.com/pixelblog-catalogue"
   },
   {
-   "kind": "docs",
-   "title": "Pixel Art Tutorials",
-   "by": "Lospec",
-   "year": "ongoing",
-   "why": "Collected tutorials on anti-aliasing and sub-pixel animation.",
-   "url": "https://lospec.com/pixel-art-tutorials"
+   "source": "pixel-art-tutorials",
+   "why": "Collected tutorials on anti-aliasing and sub-pixel animation."
   },
   {
-   "kind": "docs",
-   "title": "Multiple resolutions",
-   "by": "Godot Engine",
-   "year": "stable",
-   "why": "Pixel snapping and native-resolution viewports for pixel art.",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+   "source": "godot-multiple-resolutions",
+   "why": "Pixel snapping and native-resolution viewports for pixel art."
   },
   {
    "kind": "article",

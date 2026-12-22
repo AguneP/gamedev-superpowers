@@ -60,7 +60,7 @@ Keep screen history separate per eye and check binocular noise.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting](https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct) (Bitterli et al., 2020). Check reservoir normalization, reuse and bias in direct lighting.
+- [Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting](https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct) (Benedikt Bitterli, Chris Wyman, Matt Pharr, Peter Shirley, Aaron Lefohn, Wojciech Jarosz, 2020). Check reservoir normalization, reuse and bias in direct lighting.
 - [RTXDI](https://github.com/NVIDIA-RTX/RTXDI) (NVIDIA). Trace the initial, temporal and spatial passes in a real implementation.
 - [ReSTIR GI: Path Resampling for Real-Time Path Tracing](https://doi.org/10.1111/cgf.14378) (Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni, 2021). Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples.
 - [Cyberpunk 2077 - Ray Tracing: Overdrive, ReSTIR Integration](https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Cyberpunk_2077_Integration.pdf) (Pawel Kozlowski (NVIDIA) and Giovanni De Francesco (CD Projekt Red), 2023). How reuse behaves in a shipped game: the feedback loops, disocclusion and what the denoiser has to stop doing.

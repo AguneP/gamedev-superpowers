@@ -281,12 +281,7 @@
   "brain": {
    "fact": "People tend to predict that they will finish their own work sooner than they do. Psychology students predicted their honors theses would take 34 days on average; they took 56, and under a third finished by the date they gave.",
    "source": {
-    "kind": "paper",
-    "title": "Exploring the \"Planning Fallacy\": Why People Underestimate Their Task Completion Times",
-    "by": "Roger Buehler, Dale Griffin and Michael Ross",
-    "year": 1994,
-    "venue": "Journal of Personality and Social Psychology 67(3)",
-    "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+    "source": "exploring-the-planning-fallacy",
     "why": "Measures how far off people are when they predict their own finish dates, and tests why."
    },
    "caveat": "These were students and their own coursework, not game teams, and the study measures predictions, not what a fixed deadline does to the result."
@@ -334,12 +329,7 @@
   "brain": {
    "fact": "People predict their own finishing times too kindly. Students close to done with their theses expected to need 33.9 more days and took 55.5, and only about 30% met their own date. They planned from how the work should go, and made little use of how long similar work had taken before.",
    "source": {
-    "kind": "paper",
-    "title": "Exploring the \"planning fallacy\": Why people underestimate their task completion times",
-    "by": "Roger Buehler, Dale Griffin, Michael Ross",
-    "year": 1994,
-    "venue": "Journal of Personality and Social Psychology 67(3)",
-    "doi": "10.1037/0022-3514.67.3.366",
+    "source": "exploring-the-planning-fallacy",
     "why": "Compares people's predictions with when they actually finished, across five studies."
    },
    "caveat": "Measured on university students and their own tasks, not on game teams."

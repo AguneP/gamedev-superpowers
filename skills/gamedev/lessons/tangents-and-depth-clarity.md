@@ -60,8 +60,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Tangencies](https://gurneyjourney.blogspot.com/2009/05/tangencies.html) (James Gurney, 2009). A painter shows what a tangent is and why it cancels the illusion of depth.
 - [Tangencies in Real Life](https://gurneyjourney.blogspot.com/2010/11/tangencies-in-real-life.html) (James Gurney, 2010). The same accident in photographs, fixed by moving the viewpoint or the objects.
-- [Illustrative rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007). Rim highlights and restrained backgrounds that keep character edges distinct.
+- [Illustrative Rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007). Rim highlights and restrained backgrounds that keep character edges distinct.
 - [Coding of Border Ownership in Monkey Visual Cortex](https://doi.org/10.1523/JNEUROSCI.20-17-06594.2000) (Hong Zhou, Howard S. Friedman, Rüdiger von der Heydt, 2000). How early the visual system decides which side of an edge is the object.
 - [Image enhancement by unsharp masking the depth buffer](https://doi.org/10.1145/1141911.1142016) (Thomas Luft, Carsten Colditz, Oliver Deussen, 2006). A post process that uses the depth buffer to find depth steps and adds local contrast there.
-- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine, docs). Engine controls for depth fog, aerial perspective and depth of field.
+- [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine). Engine controls for depth fog, aerial perspective and depth of field.
 - [How To Draw](https://designstudiopress.com/products/how-to-draw) (Scott Robertson, Thomas Bertling, 2013). Perspective and form drawing from the ground up, the base under any judgement about depth.

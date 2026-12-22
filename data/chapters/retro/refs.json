@@ -18,20 +18,12 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Developers Speak on Designing Game Artwork for CRTs",
-   "by": "CRT Database",
-   "year": "ongoing",
-   "why": "What artists of the era say about drawing for televisions.",
-   "url": "https://crtdatabase.com/articles/art-design"
+   "source": "developers-speak-on-designing-game-artwork-for-crts",
+   "why": "What artists of the era say about drawing for televisions."
   },
   {
-   "kind": "docs",
-   "title": "Multiple resolutions",
-   "by": "Godot Engine",
-   "year": "stable",
-   "why": "Aspect handling and stretch modes for low-resolution games.",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+   "source": "godot-multiple-resolutions",
+   "why": "Aspect handling and stretch modes for low-resolution games."
   }
  ],
  "crt-blending": [
@@ -45,12 +37,8 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Developers Speak on Designing Game Artwork for CRTs",
-   "by": "CRT Database",
-   "year": "ongoing",
-   "why": "Quotes from artists of the era on drawing for televisions.",
-   "url": "https://crtdatabase.com/articles/art-design"
+   "source": "developers-speak-on-designing-game-artwork-for-crts",
+   "why": "Quotes from artists of the era on drawing for televisions."
   },
   {
    "kind": "docs",
@@ -72,12 +60,7 @@
  "palette-tricks": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "8 Bit & '8 Bitish' Graphics-Outside the Box",
-   "by": "Mark Ferrari",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.youtube.com/watch?v=aMcJ1Jvtef0",
+   "source": "8-bit-8-bitish-graphics-outside-the-box",
    "why": "The artist who made color cycling a craft shows how he drew waterfalls, rain and clouds as one still image with one palette, and how to plan the cycled ranges."
   },
   {
@@ -119,12 +102,7 @@
    "why": "Why the NES colors the background in 16x16 pixel blocks: one 2-bit palette choice per quadrant, packed 4 to a byte for each 32x32 area."
   },
   {
-   "kind": "docs",
-   "title": "MMC5",
-   "by": "NESdev Wiki contributors",
-   "year": "",
-   "venue": "NESdev Wiki",
-   "url": "https://www.nesdev.org/wiki/MMC5",
+   "source": "nesdev-mmc5",
    "where": "Extended attribute mode (ExRAM mode 1)",
    "why": "The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number."
   },
@@ -138,22 +116,12 @@
    "why": "A working shader version: prepare a grayscale index image, store palettes as rows of a texture and swap them at runtime."
   },
   {
-   "kind": "article",
-   "title": "BX3D Engine for NES",
-   "by": "Benj Edwards",
-   "year": 2026,
-   "venue": "BX Foundry",
-   "url": "https://www.bxfoundry.com/bx3d/",
+   "source": "bx3d-engine-for-nes",
    "where": "How BX3D draws River Fork",
    "why": "A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes."
   },
   {
-   "kind": "talk",
-   "title": "'Diablo': A Classic Game Postmortem",
-   "by": "David Brevik",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+   "source": "diablo-a-classic-game-postmortem",
    "why": "A shipped game that lights its world with palette lookups: ramps by hue and a light level per tile."
   }
  ],
@@ -228,18 +196,13 @@
    "by": "Godot contributors",
    "year": 2025,
    "venue": "Godot docs",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#transparency",
    "why": "Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows."
   }
  ],
  "tile-reuse": [
   {
-   "kind": "article",
-   "title": "BX3D Engine for NES",
-   "by": "Benj Edwards",
-   "year": 2026,
-   "venue": "BX Foundry",
-   "url": "https://www.bxfoundry.com/bx3d/",
+   "source": "bx3d-engine-for-nes",
    "where": "How BX3D draws River Fork",
    "why": "A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.",
    "first": true
@@ -265,12 +228,7 @@
    "why": "How a tile is stored (16 bytes, 2 bits per pixel) and why one table holds exactly 256 of them, which is the budget retro artists fit to."
   },
   {
-   "kind": "docs",
-   "title": "MMC5",
-   "by": "NESdev Wiki contributors",
-   "year": "",
-   "venue": "NESdev Wiki",
-   "url": "https://www.nesdev.org/wiki/MMC5",
+   "source": "nesdev-mmc5",
    "where": "Extended attribute mode (ExRAM mode 1)",
    "why": "The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number."
   },
@@ -304,12 +262,7 @@
    "why": "The 1990s video codec BX3D credits as inspiration: it stores small blocks as indices into a codebook of up to 256 entries, which is tile merging under a budget."
   },
   {
-   "kind": "talk",
-   "title": "Sparse Virtual Textures",
-   "by": "Sean Barrett",
-   "year": 2008,
-   "venue": "GDC 2008",
-   "url": "https://silverspaceship.com/src/svt/",
+   "source": "sparse-virtual-textures",
    "why": "The modern descendant: a huge texture is split into pages, a page table maps the view to the pages actually resident, and a shader does the lookup."
   },
   {
@@ -341,22 +294,12 @@
    "why": "A shipping pipeline in plain words: full-sphere and hemisphere impostors, a 12 x 12 frame grid for distant foliage, three-frame blending and the cost compared with billboard cards."
   },
   {
-   "kind": "article",
-   "title": "BX3D Engine for NES",
-   "by": "Benj Edwards",
-   "year": 2026,
-   "venue": "BX Foundry",
-   "url": "https://www.bxfoundry.com/bx3d/",
+   "source": "bx3d-engine-for-nes",
    "where": "How BX3D draws River Fork",
    "why": "River Fork on the NES uses 32 camera angles that share a library of dithered 8 by 8 tiles. Reuse that idea on tile hardware, checking which palette and flip features the target supports."
   },
   {
-   "kind": "article",
-   "title": "Octahedral Impostors",
-   "by": "Ryan Brucks",
-   "year": 2018,
-   "venue": "Shader Bits",
-   "url": "https://shaderbits.com/blog/octahedral-impostors",
+   "source": "octahedral-impostors",
    "why": "The article that popularized the octahedral layout in games: mapping a direction to a frame grid, blending nearby frames, and baking depth and normals so impostors can be lit and parallaxed."
   },
   {

@@ -69,8 +69,8 @@ Head and hand poses update at display rate locally but can be sent at 20–30 Hz
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve, wiki). Tick rate, update rate, rate limits and the default 100 ms interpolation.
-- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, GDC 2017). A fixed-tick simulation and how the game sends and predicts state.
+- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve). Tick rate, update rate, rate limits and the default 100 ms interpolation.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). A fixed-tick simulation and how the game sends and predicts state.
 - [VALORANT's 128-Tick Servers](https://technology.riotgames.com/news/valorants-128-tick-servers) (Riot Games, tech blog). What it took to run 128 Hz servers at scale: CPU per tick and server cost.
 - [Overwatch's high bandwidth update is live, here's a rundown of what it means](https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/) (PC Gamer, 2016). The move from 21 to 63 updates a second in a shipped shooter, and why players asked for it.
 - [Tickrate](https://developer.valvesoftware.com/wiki/Tickrate) (Valve, wiki). How the Source engine tick rate relates to update and command rates.
