@@ -39,7 +39,6 @@ Signs of the first-try version, to look for in a render or a run:
 - Bytes per second stay the same when nothing on screen changes.
 - After a dropped packet an old value overwrites a newer one, or a changed field never arrives.
 - Traffic to one client grows with every object in the world, seen or not.
-- Under packet loss each packet grows because it carries everything not yet confirmed.
 
 Measured cost: At 10 packets per second of 200 bytes, about 2 KB per second to a client on a 28.8 kbps modem.
 

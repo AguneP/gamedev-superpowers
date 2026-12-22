@@ -39,7 +39,7 @@ Signs of the first-try version, to look for in a render or a run:
 - Enemies already killed come back, or the mission stops advancing
 - Migration is only ever tried by quitting cleanly, never by pulling the cable
 
-Measured cost: A cloud mission-state process of about 45 MB (29:57).
+Measured cost: A cloud mission-state process of about 45 MB.
 
 From [Shared World Shooter: Destiny's Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s).
 

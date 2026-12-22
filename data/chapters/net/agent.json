@@ -405,8 +405,7 @@
    "tells": [
     "Bytes per second stay the same when nothing on screen changes.",
     "After a dropped packet an old value overwrites a newer one, or a changed field never arrives.",
-    "Traffic to one client grows with every object in the world, seen or not.",
-    "Under packet loss each packet grows because it carries everything not yet confirmed."
+    "Traffic to one client grows with every object in the world, seen or not."
    ],
    "cost": "At 10 packets per second of 200 bytes, about 2 KB per second to a client on a 28.8 kbps modem.",
    "source": "The TRIBES Engine Networking Model"
@@ -597,7 +596,7 @@
     "Enemies already killed come back, or the mission stops advancing",
     "Migration is only ever tried by quitting cleanly, never by pulling the cable"
    ],
-   "cost": "A cloud mission-state process of about 45 MB (29:57).",
+   "cost": "A cloud mission-state process of about 45 MB.",
    "source": "Shared World Shooter: Destiny's Networked Mission Architecture"
   }
  },
