@@ -136,10 +136,10 @@
    "media": "Built-in games"
   },
   "models": [
-   { "name": "Color TV-Game 15", "year": 1977 },
+   { "name": "Color TV-Game 15", "year": 1977, "photo": "color-tv-game-15" },
    { "name": "Color TV-Game Racing 112", "year": 1978 },
-   { "name": "Color TV-Game Block Breaker", "year": 1979 },
-   { "name": "Computer TV-Game", "year": 1980 }
+   { "name": "Color TV-Game Block Breaker", "year": 1979, "photo": "color-tv-game-block-breaker" },
+   { "name": "Computer TV-Game", "year": 1980, "photo": "computer-tv-game" }
   ],
   "lessons": ["first-video-games", "core-loop-and-verbs"],
   "refs": [
@@ -175,7 +175,7 @@
   },
   "ramBytes": 128,
   "models": [
-   { "name": "Atari 2600 Jr.", "year": 1986 }
+   { "name": "Atari 2600 Jr.", "year": 1986, "note": "A smaller model, made to cost less.", "photo": "atari-2600-jr" }
   ],
   "lessons": ["racing-the-beam", "creative-constraints", "tiles-and-sprites"],
   "refs": [
@@ -242,7 +242,7 @@
   },
   "ramBytes": 1024,
   "models": [
-   { "name": "Intellivision II", "year": 1983 }
+   { "name": "Intellivision II", "year": 1983, "note": "A few Coleco games do not run: Mattel changed the built-in ROM to lock out other publishers.", "photo": "intellivision-ii" }
   ],
   "lessons": ["tiles-and-sprites", "input-actions"],
   "refs": [
@@ -299,6 +299,9 @@
    "sound": "Beeper",
    "media": "Built-in game"
   },
+  "models": [
+   { "name": "Multi Screen series", "year": 1982, "note": "Two screens, which doubled the play area. Oil Panic was one of the first.", "photo": "game-and-watch-multi-screen" }
+  ],
   "lessons": ["silhouette-readability", "timing-and-spacing", "rapid-prototyping"],
   "refs": [
    { "title": "Game & Watch: History (Japanese)", "url": "https://www.nintendo.co.jp/hardware/gamewatch/history.html", "by": "Nintendo" },
@@ -451,7 +454,7 @@
   },
   "ramBytes": 1024,
   "models": [
-   { "name": "SG-1000 II", "year": 1984 }
+   { "name": "SG-1000 II", "year": 1984, "photo": "sg-1000-ii" }
   ],
   "lessons": ["tiles-and-sprites", "hardware-generations"],
   "refs": [
@@ -489,7 +492,8 @@
   },
   "ramBytes": 2048,
   "models": [
-   { "name": "NES-101", "year": 1993 }
+   { "name": "Famicom", "year": 1983, "region": "Japan", "note": "The second controller has a microphone.", "photo": "famicom" },
+   { "name": "NES-101", "year": 1993, "note": "Loads from the top, without the 10NES lockout chip and without the composite AV output.", "photo": "nes-101" }
   ],
   "lessons": ["tiles-and-sprites", "palette-tricks", "tile-reuse", "coyote-time"],
   "refs": [
@@ -525,7 +529,8 @@
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "Master System II", "year": 1990 }
+   { "name": "Sega Mark III", "year": 1985, "region": "Japan", "note": "FM sound was an add-on. The Japanese Master System of 1987 has the chip built in.", "photo": "mark-iii" },
+   { "name": "Master System II", "year": 1990, "note": "No card slot.", "photo": "master-system-ii" }
   ],
   "lessons": ["tiles-and-sprites", "palette-tricks"],
   "refs": [
@@ -590,8 +595,9 @@
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "CD-ROM² add-on", "year": 1988 },
-   { "name": "Turbo Duo", "year": 1991 }
+   { "name": "PC Engine", "year": 1987, "region": "Japan", "photo": "pc-engine" },
+   { "name": "CD-ROM² add-on", "year": 1988, "note": "Adds games on CD, with 64 KB of buffer RAM to load them into.", "photo": "turbografx-cd" },
+   { "name": "Turbo Duo", "year": 1991, "note": "Console and CD drive in one, with 256 KB of buffer RAM instead of 64 KB.", "photo": "turbo-duo" }
   ],
   "lessons": ["tiles-and-sprites", "async-asset-loading"],
   "refs": [
@@ -627,14 +633,17 @@
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Sega CD add-on", "year": 1991 },
-   { "name": "Genesis Model 2", "year": 1993 },
-   { "name": "32X add-on", "year": 1994 }
+   { "name": "Mega Drive", "year": 1988, "region": "Japan", "photo": "mega-drive" },
+   { "name": "Sega CD add-on", "year": 1991, "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.", "photo": "sega-cd" },
+   { "name": "Genesis Model 2", "year": 1993, "note": "No headphone jack, the only stereo output of the first model. Stereo moved to the video port on the back.", "photo": "genesis-model-2" },
+   { "name": "32X add-on", "year": 1994, "note": "Adds two 32-bit SH-2 processors.", "photo": "32x" }
   ],
   "lessons": ["parallax-layers", "ordered-dithering", "crt-blending", "arcade-hardware"],
   "refs": [
    { "title": "Mega Drive / Genesis Architecture", "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/", "by": "Rodrigo Copetti" },
-   { "title": "Sega Genesis", "url": "https://en.wikipedia.org/wiki/Sega_Genesis", "by": "Wikipedia" }
+   { "title": "Sega Genesis", "url": "https://en.wikipedia.org/wiki/Sega_Genesis", "by": "Wikipedia" },
+   { "title": "Sega CD", "url": "https://en.wikipedia.org/wiki/Sega_CD", "by": "Wikipedia" },
+   { "title": "32X", "url": "https://en.wikipedia.org/wiki/32X", "by": "Wikipedia" }
   ]
  },
  {
@@ -664,8 +673,8 @@
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "Game Boy Pocket", "year": 1996 },
-   { "name": "Game Boy Light", "year": 1998 }
+   { "name": "Game Boy Pocket", "year": 1996, "note": "Smaller, with a clearer screen.", "photo": "game-boy-pocket" },
+   { "name": "Game Boy Light", "year": 1998, "note": "Sold only in Japan, with a backlit screen.", "photo": "game-boy-light" }
   ],
   "lessons": ["value-grouping", "tiles-and-sprites", "palette-ramps", "creative-constraints"],
   "refs": [
@@ -697,7 +706,7 @@
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Lynx II", "year": 1991 }
+   { "name": "Lynx II", "year": 1991, "note": "Smaller, with longer battery life and a headphone jack wired for stereo.", "photo": "lynx-ii" }
   ],
   "lessons": ["billboarding", "mode-7"],
   "refs": [
@@ -732,12 +741,13 @@
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Neo Geo CD", "year": 1994 }
+   { "name": "Neo Geo CD", "year": 1994, "note": "Games on CD, loaded into 7 MB of RAM, with loading that can take 30 to 60 seconds.", "photo": "neo-geo-cd" }
   ],
   "lessons": ["arcade-hardware", "sprite-sheet-animation", "attack-phases-and-cancel-windows"],
   "refs": [
    { "title": "Neo Geo Architecture", "url": "https://www.copetti.org/writings/consoles/neogeo/", "by": "Rodrigo Copetti" },
-   { "title": "Neo Geo", "url": "https://en.wikipedia.org/wiki/Neo_Geo", "by": "Wikipedia" }
+   { "title": "Neo Geo", "url": "https://en.wikipedia.org/wiki/Neo_Geo", "by": "Wikipedia" },
+   { "title": "Neo Geo CD", "url": "https://en.wikipedia.org/wiki/Neo_Geo_CD", "by": "Wikipedia" }
   ]
  },
  {
@@ -800,6 +810,9 @@
    "media": "Cartridge (Game Pak)"
   },
   "ramBytes": 131072,
+  "models": [
+   { "name": "Super Famicom", "year": 1990, "region": "Japan", "note": "Shares its region lockout chip with the North American machine. PAL consoles use a different one.", "photo": "super-famicom" }
+  ],
   "lessons": ["mode-7", "parallax-layers", "prerendered-views", "palette-tricks"],
   "refs": [
    { "title": "Super Nintendo / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/super-nintendo/", "by": "Rodrigo Copetti" },
@@ -923,13 +936,14 @@
   },
   "ramBytes": 2097152,
   "models": [
-   { "name": "Jaguar CD add-on", "year": 1995 }
+   { "name": "Jaguar CD add-on", "year": 1995, "note": "Adds a double-speed CD drive. A disc holds up to 790 MB.", "photo": "jaguar-cd" }
   ],
   "lessons": ["multithreading", "profiling-instrumentation"],
   "refs": [
    { "title": "Jaguar Technical Reference Manual, Revision 8", "url": "https://archive.org/details/jag_v8", "by": "Atari" },
    { "title": "The Polygons of Another World: Atari Jaguar", "url": "https://fabiensanglard.net/another_world_polygons_Jaguar/", "by": "Fabien Sanglard" },
-   { "title": "Atari Jaguar", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar", "by": "Wikipedia" }
+   { "title": "Atari Jaguar", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar", "by": "Wikipedia" },
+   { "title": "Atari Jaguar CD", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar_CD", "by": "Wikipedia" }
   ]
  },
  {
@@ -991,7 +1005,7 @@
   },
   "ramBytes": 2097152,
   "models": [
-   { "name": "PS one", "year": 2000 }
+   { "name": "PS one", "year": 2000, "note": "A smaller, cheaper redesign.", "photo": "ps-one" }
   ],
   "lessons": ["playstation-polygons", "ordered-dithering", "fixed-point-math", "prerendered-views"],
   "refs": [
@@ -1118,12 +1132,13 @@
   },
   "ramBytes": 4194304,
   "models": [
-   { "name": "64DD disk add-on", "year": 1999 }
+   { "name": "64DD disk add-on", "year": 1999, "note": "Writable 64 MB disks, a real-time clock and the 4 MB Expansion Pak in the box. Sold only in Japan.", "photo": "64dd" }
   ],
   "lessons": ["texture-filtering", "anti-aliasing", "camera-system", "what-is-game-feel"],
   "refs": [
    { "title": "Nintendo 64 Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-64/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo 64", "url": "https://en.wikipedia.org/wiki/Nintendo_64", "by": "Wikipedia" }
+   { "title": "Nintendo 64", "url": "https://en.wikipedia.org/wiki/Nintendo_64", "by": "Wikipedia" },
+   { "title": "64DD", "url": "https://en.wikipedia.org/wiki/64DD", "by": "Wikipedia" }
   ]
  },
  {
@@ -1242,8 +1257,8 @@
    "media": "ROM cartridge"
   },
   "models": [
-   { "name": "WonderSwan Color", "year": 2000 },
-   { "name": "SwanCrystal", "year": 2002 }
+   { "name": "WonderSwan Color", "year": 2000, "note": "A color screen and 64 KB of RAM, four times as much. Older games stay in grey.", "photo": "wonderswan-color" },
+   { "name": "SwanCrystal", "year": 2002, "note": "The Color again, with a better TFT screen.", "photo": "swancrystal" }
   ],
   "lessons": ["creative-constraints", "tiles-and-sprites"],
   "refs": [
@@ -1277,8 +1292,8 @@
   },
   "ramBytes": 12288,
   "models": [
-   { "name": "Neo Geo Pocket", "year": 1998 },
-   { "name": "New Neo Geo Pocket Color", "year": 1999 }
+   { "name": "Neo Geo Pocket", "year": 1998, "note": "The first model, with a monochrome screen.", "photo": "neo-geo-pocket" },
+   { "name": "New Neo Geo Pocket Color", "year": 1999, "note": "Smaller and lighter, sold only in Japan.", "photo": "new-neo-geo-pocket-color" }
   ],
   "lessons": ["input-buffering", "attack-phases-and-cancel-windows"],
   "refs": [
@@ -1314,7 +1329,7 @@
   },
   "ramBytes": 33554432,
   "models": [
-   { "name": "PlayStation 2 Slimline", "year": 2004 }
+   { "name": "PlayStation 2 Slimline", "year": 2004, "note": "Ethernet built in, but no expansion bay, so no internal hard disk. Final Fantasy XI needed one.", "photo": "ps2-slimline" }
   ],
   "lessons": ["overdraw", "texture-streaming", "memory-bandwidth", "async-asset-loading"],
   "refs": [
@@ -1350,13 +1365,15 @@
   },
   "ramBytes": 294912,
   "models": [
-   { "name": "Game Boy Advance SP", "year": 2003 },
-   { "name": "Game Boy Micro", "year": 2005 }
+   { "name": "Game Boy Advance SP", "year": 2003, "note": "A lit screen, first from the front and later from the back, and a rechargeable battery.", "photo": "game-boy-advance-sp" },
+   { "name": "Game Boy Micro", "year": 2005, "note": "Plays Game Boy Advance games only, not Game Boy or Game Boy Color ones.", "photo": "game-boy-micro" }
   ],
   "lessons": ["mode-7", "fixed-point-math", "data-oriented-design", "tiles-and-sprites"],
   "refs": [
    { "title": "Game Boy Advance Architecture", "url": "https://www.copetti.org/writings/consoles/game-boy-advance/", "by": "Rodrigo Copetti" },
-   { "title": "Game Boy Advance", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance", "by": "Wikipedia" }
+   { "title": "Game Boy Advance", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance", "by": "Wikipedia" },
+   { "title": "Game Boy Advance SP", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance_SP", "by": "Wikipedia" },
+   { "title": "Game Boy Micro", "url": "https://en.wikipedia.org/wiki/Game_Boy_Micro", "by": "Wikipedia" }
   ]
  },
  {
@@ -1442,7 +1459,7 @@
    "media": "MultiMediaCard"
   },
   "models": [
-   { "name": "N-Gage QD", "year": 2004 }
+   { "name": "N-Gage QD", "year": 2004, "photo": "n-gage-qd" }
   ],
   "lessons": ["camera-look-ahead", "playtesting-and-kill-your-darlings"],
   "refs": [
@@ -1478,14 +1495,15 @@
   },
   "ramBytes": 4194304,
   "models": [
-   { "name": "DS Lite", "year": 2006 },
-   { "name": "DSi", "year": 2008 },
-   { "name": "DSi XL", "year": 2009 }
+   { "name": "DS Lite", "year": 2006, "note": "Slimmer, with brighter screens and longer battery life.", "photo": "ds-lite" },
+   { "name": "DSi", "year": 2008, "note": "Twice the CPU clock, four times the RAM and two cameras. The Game Boy Advance slot is gone, with the games that needed it.", "photo": "dsi" },
+   { "name": "DSi XL", "year": 2009, "note": "The DSi with larger screens.", "photo": "dsi-xl" }
   ],
   "lessons": ["triangle-to-pixel", "fitts-law", "uv-mapping"],
   "refs": [
    { "title": "Nintendo DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-ds/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo DS", "url": "https://en.wikipedia.org/wiki/Nintendo_DS", "by": "Wikipedia" }
+   { "title": "Nintendo DS", "url": "https://en.wikipedia.org/wiki/Nintendo_DS", "by": "Wikipedia" },
+   { "title": "Nintendo DSi", "url": "https://en.wikipedia.org/wiki/Nintendo_DSi", "by": "Wikipedia" }
   ]
  },
  {
@@ -1514,10 +1532,10 @@
   },
   "ramBytes": 33554432,
   "models": [
-   { "name": "PSP-2000", "year": 2007 },
-   { "name": "PSP-3000", "year": 2008 },
-   { "name": "PSP Go", "year": 2009 },
-   { "name": "PSP-E1000", "year": 2011 }
+   { "name": "PSP-2000", "year": 2007, "note": "Memory doubled to 64 MB, part of it a cache that shortens disc loading.", "photo": "psp-2000" },
+   { "name": "PSP-3000", "year": 2008, "note": "A screen with a wider color range.", "photo": "psp-3000" },
+   { "name": "PSP Go", "year": 2009, "note": "No UMD disc drive.", "photo": "psp-go" },
+   { "name": "PSP-E1000", "year": 2011, "note": "No Wi-Fi, and a single speaker." }
   ],
   "lessons": ["camera-system", "async-asset-loading", "input-actions"],
   "refs": [
@@ -1553,8 +1571,8 @@
   },
   "ramBytes": 536870912,
   "models": [
-   { "name": "Xbox 360 S", "year": 2010 },
-   { "name": "Xbox 360 E", "year": 2013 }
+   { "name": "Xbox 360 S", "year": 2010, "note": "No slots for the memory cards of the first design.", "photo": "xbox-360-s" },
+   { "name": "Xbox 360 E", "year": 2013, "note": "One USB port fewer and no S/PDIF audio output.", "photo": "xbox-360-e" }
   ],
   "lessons": ["multithreading", "render-scale", "anti-aliasing", "memory-bandwidth"],
   "refs": [
@@ -1589,14 +1607,16 @@
   },
   "ramBytes": 268435456,
   "models": [
-   { "name": "PS3 Slim", "year": 2009 },
-   { "name": "PS3 Super Slim", "year": 2012 }
+   { "name": "PS3 Slim", "year": 2009, "note": "Dropped Other OS, the option to install Linux.", "photo": "ps3-slim" },
+   { "name": "PS3 Super Slim", "year": 2012, "note": "A sliding cover instead of the slot drive. One version has 12 GB of flash memory instead of a hard drive.", "photo": "ps3-super-slim" }
   ],
   "lessons": ["data-oriented-design", "multithreading", "clustered-shading"],
   "refs": [
    { "title": "PlayStation 3 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-3/", "by": "Rodrigo Copetti" },
    { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 3", "url": "https://en.wikipedia.org/wiki/PlayStation_3", "by": "Wikipedia" }
+   { "title": "PlayStation 3", "url": "https://en.wikipedia.org/wiki/PlayStation_3", "by": "Wikipedia" },
+   { "title": "OtherOS", "url": "https://en.wikipedia.org/wiki/OtherOS", "by": "Wikipedia" },
+   { "title": "PlayStation 3 models", "url": "https://en.wikipedia.org/wiki/PlayStation_3_models", "by": "Wikipedia" }
   ]
  },
  {
@@ -1625,8 +1645,8 @@
   },
   "ramBytes": 92274688,
   "models": [
-   { "name": "Wii Family Edition", "year": 2011 },
-   { "name": "Wii Mini", "year": 2012 }
+   { "name": "Wii Family Edition", "year": 2011, "note": "No GameCube compatibility." },
+   { "name": "Wii Mini", "year": 2012, "note": "No GameCube games, no Wi-Fi and no SD card slot.", "photo": "wii-mini" }
   ],
   "lessons": ["what-is-game-feel", "feedback-latency", "player-motivation-sdt"],
   "refs": [
@@ -1661,16 +1681,18 @@
   },
   "ramBytes": 134217728,
   "models": [
-   { "name": "3DS XL", "year": 2012 },
-   { "name": "2DS", "year": 2013 },
-   { "name": "New Nintendo 3DS", "year": 2014 },
-   { "name": "New 2DS XL", "year": 2017 }
+   { "name": "3DS XL", "year": 2012, "photo": "3ds-xl" },
+   { "name": "2DS", "year": 2013, "note": "No stereoscopic 3D.", "photo": "2ds" },
+   { "name": "New Nintendo 3DS", "year": 2014, "note": "Four CPU cores instead of two and 256 MB of RAM. Some games run only on the New models.", "photo": "new-3ds" },
+   { "name": "New 2DS XL", "year": 2017, "photo": "new-2ds-xl" }
   ],
   "lessons": ["single-pass-stereo", "frame-budget", "outline-rendering"],
   "refs": [
    { "title": "Nintendo 3DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-3ds/", "by": "Rodrigo Copetti" },
    { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
-   { "title": "Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/Nintendo_3DS", "by": "Wikipedia" }
+   { "title": "Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/Nintendo_3DS", "by": "Wikipedia" },
+   { "title": "New Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/New_Nintendo_3DS", "by": "Wikipedia" },
+   { "title": "Nintendo 2DS", "url": "https://en.wikipedia.org/wiki/Nintendo_2DS", "by": "Wikipedia" }
   ]
  },
  {
@@ -1700,7 +1722,7 @@
   },
   "ramBytes": 536870912,
   "models": [
-   { "name": "PCH-2000, with an LCD", "year": 2013 }
+   { "name": "PCH-2000, with an LCD", "year": 2013, "note": "An LCD in place of the OLED screen, and 1 GB of storage built in.", "photo": "vita-2000" }
   ],
   "lessons": ["render-scale", "pixel-scaling"],
   "refs": [
@@ -1797,8 +1819,8 @@
   },
   "ramBytes": 8589934592,
   "models": [
-   { "name": "PS4 Slim", "year": 2016 },
-   { "name": "PS4 Pro", "year": 2016 }
+   { "name": "PS4 Slim", "year": 2016, "note": "A smaller model. The extra power went into the Pro.", "photo": "ps4-slim" },
+   { "name": "PS4 Pro", "year": 2016, "note": "A faster CPU, a 4.2 teraflop GPU with hardware help for checkerboard rendering, and 1 GB more RAM for background apps, which leaves more for games.", "photo": "ps4-pro" }
   ],
   "lessons": ["async-compute", "compute-shaders", "temporal-reprojection", "pbr-maps"],
   "refs": [
@@ -1833,8 +1855,8 @@
   },
   "ramBytes": 8589934592,
   "models": [
-   { "name": "Xbox One S", "year": 2016 },
-   { "name": "Xbox One X", "year": 2017 }
+   { "name": "Xbox One S", "year": 2016, "note": "HDR10 and 4K video, with games upscaled to 4K. The GPU runs a little faster.", "photo": "xbox-one-s" },
+   { "name": "Xbox One X", "year": 2017, "note": "6 teraflops of GPU and 12 GB of RAM, 9 GB of it for games.", "photo": "xbox-one-x" }
   ],
   "lessons": ["render-scale", "memory-bandwidth", "upscaling"],
   "refs": [
@@ -1868,8 +1890,8 @@
   },
   "ramBytes": 4294967296,
   "models": [
-   { "name": "Switch Lite", "year": 2019 },
-   { "name": "Switch OLED Model", "year": 2021 }
+   { "name": "Switch Lite", "year": 2019, "note": "Handheld only. Games that need TV or tabletop mode are flagged as incompatible.", "photo": "switch-lite" },
+   { "name": "Switch OLED Model", "year": 2021, "note": "A 7-inch OLED screen at the same 720p, and the same 1080p when docked.", "photo": "switch-oled" }
   ],
   "lessons": ["render-scale", "upscaling", "frame-budget", "cpu-vs-gpu-bound"],
   "refs": [
@@ -1932,8 +1954,8 @@
   },
   "ramBytes": 17179869184,
   "models": [
-   { "name": "PS5 Slim", "year": 2023 },
-   { "name": "PS5 Pro", "year": 2024 }
+   { "name": "PS5 Slim", "year": 2023, "note": "A smaller body that replaced the first models." },
+   { "name": "PS5 Pro", "year": 2024, "note": "A GPU about 45% faster, ray tracing twice as fast and Sony's AI upscaler, PSSR." }
   ],
   "lessons": ["chunk-streaming", "texture-streaming", "ray-tracing", "haptics"],
   "refs": [
@@ -1966,7 +1988,7 @@
   },
   "ramBytes": 17179869184,
   "models": [
-   { "name": "Steam Deck OLED", "year": 2023 }
+   { "name": "Steam Deck OLED", "year": 2023, "note": "A 7.4-inch OLED screen at 90 Hz and a 6 nm version of the chip." }
   ],
   "lessons": ["frame-pacing", "upscaling", "shader-compilation-hitches", "frame-budget"],
   "refs": [

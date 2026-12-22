@@ -13192,5 +13192,101 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://en.wikipedia.org/wiki/32X": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/32X",
+  "blocked": false,
+  "page_title": "32X - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/64DD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/64DD",
+  "blocked": false,
+  "page_title": "64DD - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_Jaguar_CD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_Jaguar_CD",
+  "blocked": false,
+  "page_title": "Atari Jaguar CD - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Advance_SP": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Advance_SP",
+  "blocked": false,
+  "page_title": "Game Boy Advance SP - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Micro": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Micro",
+  "blocked": false,
+  "page_title": "Game Boy Micro - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Neo_Geo_CD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Neo_Geo_CD",
+  "blocked": false,
+  "page_title": "Neo Geo CD - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/New_Nintendo_3DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/New_Nintendo_3DS",
+  "blocked": false,
+  "page_title": "New Nintendo 3DS - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_2DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_2DS",
+  "blocked": false,
+  "page_title": "Nintendo 2DS - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_DSi": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_DSi",
+  "blocked": false,
+  "page_title": "Nintendo DSi - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/OtherOS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/OtherOS",
+  "blocked": false,
+  "page_title": "OtherOS - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_3_models": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_3_models",
+  "blocked": false,
+  "page_title": "PlayStation 3 models - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Sega_CD": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Sega_CD",
+  "blocked": false,
+  "page_title": "Sega CD - Wikipedia"
  }
 }

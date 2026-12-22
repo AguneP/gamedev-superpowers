@@ -185,7 +185,18 @@ for k in cases:
 # Consoles, each with the credit its photo has to show
 consoles = load(D / "consoles.json")
 photos = load(D / "console-photos.json")
-assert len({c["slug"] for c in consoles}) == len(consoles), "Duplicate console slug in data/consoles.json"
+console_slugs = {c["slug"] for c in consoles}
+assert len(console_slugs) == len(consoles), "Duplicate console slug in data/consoles.json"
+
+
+def photo_credit(key, where):
+    photo = photos.get(key, {})
+    assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
+    assert (ROOT / f"web/src/assets/consoles/{key}.webp").exists(), f"{where}: run tools/consoles.py"
+    return {k: photo[k] for k in ("author", "license", "licenseUrl", "page") if k in photo}
+
+
+model_photos = set()
 for c in consoles:
     where = f"data/consoles.json: {c['slug']}"
     for field in ("name", "maker", "tagline", "text", "released", "specs", "lessons", "refs"):
@@ -193,13 +204,19 @@ for c in consoles:
     assert c["kind"] in ("home", "handheld", "hybrid"), f"{where}: unknown kind {c['kind']}"
     assert not set(c["lessons"]) - slugs, f"{where}: unknown lessons {set(c['lessons']) - slugs}"
     assert any("wikipedia.org" not in r["url"] for r in c["refs"]), f"{where}: add a source besides Wikipedia"
-    photo = photos.get(c["slug"], {})
-    assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
-    assert (ROOT / f"web/src/assets/consoles/{c['slug']}.webp").exists(), f"{where}: run tools/consoles.py"
-    c["photo"] = {k: photo[k] for k in ("author", "license", "licenseUrl", "page") if k in photo}
+    c["photo"] = photo_credit(c["slug"], where)
+    for m in c.get("models", []):
+        if key := m.get("photo"):
+            assert key not in console_slugs | model_photos, f"{where}: the photo name {key} is already used"
+            model_photos.add(key)
+            m["photo"] = {"slug": key, **photo_credit(key, f"{where} {m['name']}")}
     for r in c["refs"]:
         r["check"] = status(r["url"])
 consoles.sort(key=lambda c: min(r["date"] for r in c["released"]))
+unused = set(photos) - console_slugs - model_photos
+assert not unused, f"data/console-photos.json: no console or model names {sorted(unused)}"
+for k in cases:
+    assert k.get("console", "nes") in console_slugs, f"data/cases.json: {k['title']}: unknown console {k['console']}"
 
 # Validate questions
 assert slugs == set(questions), "Every lesson needs a question"
