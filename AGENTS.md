@@ -87,7 +87,7 @@ To measure one design decision, build a variant into its own folder, for example
 ## The site and the demos
 
 - Colors, type, spacing and sizes come from `web/public/handbook/styles/tokens.css`. `npm run check` rejects raw values in styles.
-- A demo is `Demo.define('<slug>', { h, params, init, update, draw })` in `web/public/handbook/demos/`. The header of `core.js` documents the shape. Use the palette, type and layout helpers in `core.js` and the scenes in `world.js`, so that a change of style reaches every demo.
+- A demo is `Demo.define('<slug>', { h, params, init, update, draw })` in `web/public/handbook/demos/`. The header of `core.js` documents the shape. Use the palette, type and layout helpers in `core.js` for the header, controls and labels. The scene may have any art style that is good enough to show to others. For a main character, start with our robot (`U.hero` in `world.js`), and make a new one only when the idea is better for it.
 - `draw()` repaints the whole canvas every frame. The demo test fails one that leaves the last frame showing.
 - Render a demo and look at the picture before calling it done. A demo can run without errors and still show nothing, or the wrong thing.
 
