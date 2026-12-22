@@ -542,5 +542,21 @@
     ]
    }
   }
+ },
+ {
+  "name": "Making & shipping",
+  "chapters": {
+   "qa": {
+    "title": "Playtests & QA",
+    "description": "Finding problems before players do: watching people play, writing bugs down, testing with and without people, and passing store checks.",
+    "lessons": [
+     "running-a-playtest",
+     "bug-reports-and-triage",
+     "embedded-qa",
+     "automated-gameplay-tests",
+     "store-review-and-compatibility"
+    ]
+   }
+  }
  }
 ]
