@@ -94,6 +94,20 @@
      "stat-modifiers",
      "balancing-with-simulation"
     ]
+   },
+   "story": {
+    "title": "Story & dialogue",
+    "description": "Tell story through the interface and the room, shape choices and scenes that open by state, write dialogue as script, line it up with what the player does, and let characters answer the moment.",
+    "lessons": [
+     "diegetic-and-non-diegetic",
+     "environmental-storytelling",
+     "branching-structures",
+     "storylets",
+     "dialogue-scripting",
+     "ludonarrative-alignment",
+     "narrative-pacing-and-framing",
+     "dynamic-dialogue-rules"
+    ]
    }
   }
  },
