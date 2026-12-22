@@ -252,7 +252,7 @@
   define('melee-enemy-behaviour', {
     h: H, params: [],
     hint: 'Turn the umbrella toward the bird that is about to peck. A gold ring means a bird holds attack tokens, a red ring fills up until the peck lands. Drag the white handle to give the birds more or fewer tokens, drag the gap to keep pecks apart in time, and switch what the birds without tokens do. The strip shows the pecks that are coming.',
-    modelNote: 'The weights, distances and times are made up for this square. Bites and quiet time come from a bot that plays three minutes with the same rules. It answers one peck at a time, takes longer to pick when more birds are close, and turns at a limited speed. Real games also count attacks by kind, prefer enemies on screen and let the one in front of you take over a token.',
+    modelNote: 'The weights, distances and times are made up for this square. The bites and the birds close at once come from a bot that plays three minutes with the same rules. It answers one peck at a time, takes longer to pick when more birds are close, and turns at a limited speed. Real games also count attacks by kind, prefer enemies on screen and let the one in front of you take over a token.',
     play: { controls: 'turn the umbrella to the next peck', tap: 'Turn' },
     init() { const { long, ...rule } = TOUR[0]; void long; return { t: 0, lag: 0, fight: newFight(7), rule, bot: {}, aim: 1.2, want: 1.2, shown: FLOCK.map(() => ({ lit: 0, walk: 0, side: 1 })), done: [], bits: [], rings: [], food: BITES, over: 0, jolt: 0, pop: 0, twirl: 0, turning: 0, shake: 0, step: 0, left: TOUR[0].long, mine: false, drag: null, hover: false, knob: 1 }; },
     update(S, dt, P, I) {
