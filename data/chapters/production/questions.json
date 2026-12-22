@@ -1,0 +1,205 @@
+{
+ "finishing-a-game": {
+  "question": "Eight months in, a platformer has thirty levels in grey boxes and no menu, save or ending. Launch is two months away. What should the team do first?",
+  "answers": [
+   "Build one path from title to ending now, then cut levels until the rest fits",
+   "Finish the art for all thirty levels, since they are the bulk of the game",
+   "Move the launch back and keep building levels while the pace is still good"
+  ],
+  "why": "The unbuilt parts are the ones whose size nobody knows: menus, saving, an ending, the export. Building them thin shows the real list of work, and levels are the easiest thing to cut.",
+  "practice": [
+   {
+    "question": "A developer says the code has become messy and that a rewrite would make the rest go faster. The game is half done. What is the best answer?",
+    "answers": [
+     "Repair the one part that blocks work and keep going with everything else",
+     "Rewrite now, while the game is half done and its design is well understood",
+     "Start the new code alongside and move levels over as each one is ready"
+    ],
+    "why": "Code gets messy in most projects, and starting over tends to arrive at the same place later. Fix what actually slows the work and keep the better structure for the next game."
+   },
+   {
+    "question": "A solo developer with ten hours a week plans a game that their last project suggests needs 1,500 hours. Which plan is soundest?",
+    "answers": [
+     "Shrink the game, buy some assets and set the date from past weekly pace",
+     "Trust a fresh estimate of each task, because this time the plan is detailed",
+     "Keep the full design and count on working faster once the tools are in place"
+    ],
+    "why": "1,500 hours at ten a week is about three years. The record of past work predicts better than a detailed picture of how this one should go, so change the size of the game or where its parts come from."
+   }
+  ]
+ },
+ "learning-from-postmortems": {
+  "question": "A team reads that schedule problems appear in a quarter of game postmortems and concludes that its chance of slipping is 25%. What is wrong?",
+  "answers": [
+   "It counts what writers of mostly released games chose to mention, not odds",
+   "The figure is too old to use, since engines and tools have changed so much",
+   "Nothing much, as more than a hundred postmortems is a large enough sample"
+  ],
+  "why": "The number says how often authors named a problem, in a sample that leans to shipped games and self-report. Use it to put schedule on the risk list, not to size the risk.",
+  "practice": [
+   {
+    "question": "A draft says: the release slipped because the lead programmer underestimated the netcode. What should change?",
+    "answers": [
+     "Describe how the estimate was made and what check would have caught it",
+     "Keep it, since an honest postmortem says who was responsible for the slip",
+     "Cut the netcode item, as writing about it will only embarrass a colleague"
+    ],
+    "why": "A blameless account asks what in the process let the mistake through. Naming a person ends the inquiry and teaches people to hide the next problem; cutting the item loses the lesson."
+   },
+   {
+    "question": "After a hard release, which approach to the postmortem will change the next project most?",
+    "answers": [
+     "Write it soon from commits and tickets, ending in a few owned actions",
+     "Write it a year later, when feelings have cooled and sales are all in",
+     "Collect every complaint in one long list, so that everyone feels heard"
+    ],
+    "why": "Records and fresh memory give facts, and a short list of actions with owners is what gets done."
+   }
+  ]
+ },
+ "version-control-for-games": {
+  "question": "Two level designers keep losing work when both edit the same large Unity scene. Which change helps most?",
+  "answers": [
+   "Split the scene into prefabs or additive scenes that each own their files",
+   "Ask both to commit more often, so that conflicts arrive in smaller pieces",
+   "Put the scene in Git LFS, so that Git stops trying to merge its many lines"
+  ],
+  "why": "Separate files stop the collision at its source. Frequent commits help, but the same file still collides, and LFS without a lock only stores the file: one side is still lost.",
+  "practice": [
+   {
+    "question": "A repository has years of audio committed as ordinary files. The team adds an LFS rule for .wav today. What should they expect?",
+    "answers": [
+     "The old versions stay in history until an agreed migration rewrites it",
+     "Git moves each old audio file into LFS the next time somebody pushes",
+     "New clones become small at once, while older clones keep their old size"
+    ],
+    "why": "A tracking rule applies to what is committed from now on. Rewriting older commits with git lfs migrate changes history, so everyone has to know before it happens."
+   },
+   {
+    "question": "An artist needs to change a character texture that a colleague may also be working on. What should the team rely on?",
+    "answers": [
+     "A lock on the file, taken before the edit and released after the push",
+     "The merge tool, which can combine two painted versions of one texture",
+     "A branch for each artist, so that both can edit and merge at the end"
+    ],
+    "why": "Two edits of a binary texture cannot be combined, so one is thrown away. A lock shows the collision before the work is done; separate branches only delay it."
+   }
+  ]
+ },
+ "build-automation": {
+  "question": "A team builds the game by hand before each playtest, and it often fails that morning. What should they automate first?",
+  "answers": [
+   "One script that builds from a clean checkout, run on a server every night",
+   "A large test suite for game logic, so that fewer bugs reach the build step",
+   "Builds for every target platform at once, so that none of them is forgotten"
+  ],
+  "why": "The pain is that building cannot be repeated and failures show up late. A clean, scheduled build fixes both; tests and more platforms go on top of it.",
+  "practice": [
+   {
+    "question": "The main build has been red since a change pushed an hour ago, and six people are waiting. What is the best first move?",
+    "answers": [
+     "Back out the change so others can work, then fix it off the main line",
+     "Carry on pushing other work and let the author repair it when free",
+     "Stop everyone and debug it together until the build turns green again"
+    ],
+    "why": "While the main line is red, new breaks hide under the old one. Reverting is quick and safe, and the author can fix the change without a queue behind them."
+   },
+   {
+    "question": "A smoke test fails about one run in ten with no code change. The team now runs it again until it passes. What is the main risk?",
+    "answers": [
+     "People learn to ignore red, so a real break can pass as one more flake",
+     "The reruns waste machine time, which is the main cost of a build farm",
+     "There is little risk, provided that one rerun is green before release"
+    ],
+    "why": "A test that lies makes every result doubtful. Fix it, or take it out of the gate until it is fixed, and say so."
+   }
+  ]
+ },
+ "store-page-and-wishlists": {
+  "question": "A page gets many visits and few wishlists. The trailer opens with the studio logo and a slow flight over the town. What should change first?",
+  "answers": [
+   "Open on play as the player sees it, so the first seconds show what you do",
+   "Add a longer story section that explains the town and the main characters",
+   "Shorten the logo and put more dramatic music under the flight over town"
+  ],
+  "why": "A visitor may give you a few seconds, often without sound. The opening has to show what the player does.",
+  "practice": [
+   {
+    "question": "The game releases in three months and has no store page, and a clip of it is spreading today. What is the best move?",
+    "answers": [
+     "Submit an honest basic page now and point people to it once it is live",
+     "Wait for the final trailer, since a first impression happens only once",
+     "Hold the page until launch day, so that interest turns straight into sales"
+    ],
+    "why": "Interest cannot be collected without a page, and the page can be improved after it is public. Review takes several business days, so submit now."
+   },
+   {
+    "question": "A team's demo still crashes often. Next Fest is a few weeks off, the one after is months later and release is a year away. What should they do?",
+    "answers": [
+     "Take the later festival with a solid demo, as each game gets only one",
+     "Join now, because more time in front of players always adds wishlists",
+     "Join now with a clear warning on the page that the demo is still rough"
+    ],
+    "why": "A game can take part in Next Fest once. A broken demo spends that turn and leaves visitors with the impression of a broken game."
+   }
+  ]
+ },
+ "early-access": {
+  "question": "A studio has a combat prototype with one enemy and no way to lose. Money is short and they plan early access to fund the rest. What is the best advice?",
+  "answers": [
+   "Do not launch yet: there is no game to judge, and money alone is no reason",
+   "Launch cheaply with a dated roadmap, so that buyers know what is coming",
+   "Launch at full price to hire more people and finish faster with their help"
+  ],
+  "why": "Buyers judge what they can play today, and Steam asks for a playable game. A roadmap does not replace it and turns into a list of promises.",
+  "practice": [
+   {
+    "question": "Players ask when co-op will arrive. The team hopes for summer but has not built the network code. What should they post?",
+    "answers": [
+     "That co-op is being worked on, with more news once it can be played",
+     "The summer date, since players reward teams that share a clear plan",
+     "Nothing until it ships, as any mention of it will be taken as a promise"
+    ],
+    "why": "Say what is true. A date you cannot keep costs trust, and long silence makes a project look abandoned."
+   },
+   {
+    "question": "An update redesigns progression, and old saves cannot load. How should it ship?",
+    "answers": [
+     "Announce it ahead and keep the old version available for a while",
+     "Ship it quietly, since buyers of an unfinished game expect breakage",
+     "Hold the redesign until full release, so that no save is ever broken"
+    ],
+    "why": "Early access leaves room for big changes if players learn beforehand what happens to their progress. Surprising them does not, and freezing the design throws away the reason to be there."
+   }
+  ]
+ },
+ "age-ratings": {
+  "question": "A puzzle game rated for young children plans to add a paid chest with random cosmetic items. What should the team expect?",
+  "answers": [
+   "A higher rating in some regions, so check each board before building it",
+   "No change, because cosmetic items give no advantage in the game itself",
+   "No change, so long as the store page says that buying them is optional"
+  ],
+  "why": "Several boards now rate paid random items for what they are, whatever is inside: PEGI gives them 16 and Australia M.",
+  "practice": [
+   {
+    "question": "A scrapped gore scene is still in the files, though players cannot reach it. What should happen before submitting?",
+    "answers": [
+     "Remove it from the build, or disclose it to the board with the rest",
+     "Leave it, since only content that players can reach affects a rating",
+     "Rename and compress the file, so that nobody is likely to dig it out"
+    ],
+    "why": "Boards and stores ask about locked and unused content that matters to the rating. Hiding it risks a new rating, fines or removal from sale."
+   },
+   {
+    "question": "A studio has a rating from one store's IARC questionnaire and wants to reuse it on another store and on a boxed release. What is sound?",
+    "answers": [
+     "Check what each store and board accepts, as it may not carry over",
+     "Reuse it everywhere, since an IARC rating is valid for any release",
+     "Put the strictest rating of any country on every copy to be safe"
+    ],
+    "why": "IARC serves the digital stores that take part. Others have their own process, boxed games are submitted to boards separately, and Steam refuses a USK rating made through another store's questionnaire."
+   }
+  ]
+ }
+}

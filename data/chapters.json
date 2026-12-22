@@ -542,5 +542,23 @@
     ]
    }
   }
+ },
+ {
+  "name": "Making & shipping",
+  "chapters": {
+   "production": {
+    "title": "Making the game",
+    "description": "Plan, build and ship a game.",
+    "lessons": [
+     "finishing-a-game",
+     "learning-from-postmortems",
+     "version-control-for-games",
+     "build-automation",
+     "store-page-and-wishlists",
+     "early-access",
+     "age-ratings"
+    ]
+   }
+  }
  }
 ]

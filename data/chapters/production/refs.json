@@ -1,0 +1,429 @@
+{
+ "finishing-a-game": [
+  {
+   "kind": "article",
+   "title": "Finishing a Game",
+   "by": "Derek Yu",
+   "venue": "Make Games",
+   "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+   "first": true,
+   "why": "Fifteen habits from the maker of Spelunky, from prototyping first to cutting and getting through the last 10 percent."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "A solo developer with a job and a family gives the hours, the money, the shortcuts and what they cost."
+  },
+  {
+   "kind": "paper",
+   "title": "Exploring the \"planning fallacy\": Why people underestimate their task completion times",
+   "by": "Roger Buehler, Dale Griffin, Michael Ross",
+   "year": 1994,
+   "venue": "Journal of Personality and Social Psychology 67(3)",
+   "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+   "doi": "10.1037/0022-3514.67.3.366",
+   "why": "The study behind the optimism of finishing dates: predictions follow the plan, not the record of past tasks."
+  },
+  {
+   "kind": "paper",
+   "title": "\"What Went Right and What Went Wrong\": An Analysis of 155 Postmortems from Game Development",
+   "by": "Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird",
+   "year": 2016,
+   "venue": "ICSE 2016 Companion",
+   "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+   "doi": "10.1145/2889160.2889253",
+   "why": "What 155 game teams said went wrong, with obstacles and schedule at the top."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+   "by": "Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc",
+   "year": 2020,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2009.02440",
+   "why": "Underestimation and missing people are among the most repeated problems in 200 postmortems."
+  },
+  {
+   "book": "spelunky",
+   "where": "The pages on finishing the first version and remaking it",
+   "why": "Yu follows one game from a small free version to a released remake."
+  }
+ ],
+ "learning-from-postmortems": [
+  {
+   "kind": "paper",
+   "title": "\"What Went Right and What Went Wrong\": An Analysis of 155 Postmortems from Game Development",
+   "by": "Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird",
+   "year": 2016,
+   "venue": "ICSE 2016 Companion",
+   "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+   "doi": "10.1145/2889160.2889253",
+   "first": true,
+   "why": "A short paper that counts what went right and wrong across 155 game postmortems."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+   "by": "Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc",
+   "year": 2020,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2009.02440",
+   "why": "Sorts 927 problems into twenty types, follows them over the years and states the limits of the data."
+  },
+  {
+   "kind": "code",
+   "title": "postmortem-problems (dataset)",
+   "by": "game-dev-database",
+   "url": "https://github.com/game-dev-database/postmortem-problems",
+   "why": "The coded problems behind Politowski's study, to search for games like yours."
+  },
+  {
+   "kind": "article",
+   "title": "Postmortem Culture: Learning from Failure",
+   "by": "Google",
+   "venue": "Site Reliability Engineering",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "why": "How to write one without blame, have it reviewed and follow up the actions. It is about service outages, and the method carries over."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "A one-person postmortem with real numbers, as an example to learn from."
+  },
+  {
+   "book": "spelunky",
+   "where": "The pages on what worked and what did not",
+   "why": "A book-length account of one game by its maker."
+  }
+ ],
+ "version-control-for-games": [
+  {
+   "kind": "docs",
+   "title": "Git Large File Storage",
+   "by": "Git LFS",
+   "url": "https://git-lfs.com/",
+   "first": true,
+   "why": "What LFS does and the three commands that set it up."
+  },
+  {
+   "kind": "docs",
+   "title": "File Locking",
+   "by": "Git LFS",
+   "url": "https://github.com/git-lfs/git-lfs/wiki/File-Locking",
+   "why": "Why binary conflicts are hard, and how lockable files and git lfs lock work."
+  },
+  {
+   "kind": "docs",
+   "title": "Smart merge",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Manual/SmartMerge.html",
+   "why": "Setting up UnityYAMLMerge, and which Unity files it merges."
+  },
+  {
+   "kind": "docs",
+   "title": "One File Per Actor in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine",
+   "why": "How actors get their own files, so that people can work in one level at once."
+  },
+  {
+   "kind": "docs",
+   "title": "Version control systems",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html",
+   "why": "What to ignore in a Godot project and how to set up Git and LFS."
+  },
+  {
+   "kind": "docs",
+   "title": "About large files on GitHub",
+   "by": "GitHub",
+   "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+   "why": "The size limits a game repository meets on GitHub."
+  },
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "why": "A game studio with a large Git LFS repository, and what it built so that artists and designers can use it."
+  },
+  {
+   "kind": "talk",
+   "title": "Adopting Continuous Delivery (In Sea of Thieves)",
+   "by": "Jafar Soltani",
+   "year": 2018,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=cKfz2nEgaX8",
+   "why": "Rare on working on one branch when almost all of the content is binary."
+  },
+  {
+   "book": "gea3",
+   "where": "Chapter 2, Tools of the Trade: version control",
+   "why": "How version control fits into a game programmer's tools."
+  }
+ ],
+ "build-automation": [
+  {
+   "kind": "article",
+   "title": "Continuous Integration",
+   "by": "Martin Fowler",
+   "url": "https://martinfowler.com/articles/continuousIntegration.html",
+   "first": true,
+   "why": "The practices and the reasons for them: one mainline, a self-testing build and fixing breaks at once."
+  },
+  {
+   "kind": "talk",
+   "title": "Adopting Continuous Delivery (In Sea of Thieves)",
+   "by": "Jafar Soltani",
+   "year": 2018,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=cKfz2nEgaX8",
+   "why": "Automated tests, a locked repository on a broken build and builds in hours on Sea of Thieves."
+  },
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "why": "A real game pipeline: scale, build machines, branches, caching and failure notices."
+  },
+  {
+   "kind": "article",
+   "title": "Automated Testing for League of Legends",
+   "by": "Jim Merrill",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "why": "What running tests on every new build looks like at a large studio."
+  },
+  {
+   "kind": "docs",
+   "title": "Builder",
+   "by": "GameCI",
+   "url": "https://game.ci/docs/github/builder",
+   "why": "A free action that builds Unity projects in GitHub Actions, with licence and cache setup."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Editor command line arguments",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Manual/EditorCommandLineArguments.html",
+   "why": "Batch mode, running a build method and the exit codes."
+  },
+  {
+   "kind": "docs",
+   "title": "Command line tutorial",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html",
+   "why": "Exporting a Godot project headless from a script."
+  },
+  {
+   "kind": "docs",
+   "title": "BuildGraph for Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine",
+   "why": "Unreal's scripted build steps that run across several machines."
+  }
+ ],
+ "store-page-and-wishlists": [
+  {
+   "kind": "docs",
+   "title": "Coming Soon (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/coming_soon",
+   "first": true,
+   "why": "When to publish the page, what it needs and how early wishlisters behave."
+  },
+  {
+   "kind": "docs",
+   "title": "Wishlists (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/marketing/wishlist",
+   "why": "Which emails wishlisters get, and why the count does not forecast sales."
+  },
+  {
+   "kind": "docs",
+   "title": "Trailers (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/trailer",
+   "why": "How little time a trailer has and what Valve advises it should show."
+  },
+  {
+   "kind": "docs",
+   "title": "Graphical Asset Rules (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/assets/rules",
+   "why": "What capsule art may and may not contain."
+  },
+  {
+   "kind": "docs",
+   "title": "Demos (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/application/demos",
+   "why": "When a demo helps, and what releasing one involves."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Next Fest (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+   "why": "Dates, eligibility and deadlines for the demo festival."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "How one small game gathered its wishlists, and what its developer would do earlier."
+  },
+  {
+   "kind": "paper",
+   "title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
+   "by": "Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown",
+   "year": 2006,
+   "venue": "Behaviour & Information Technology 25(2)",
+   "url": "https://doi.org/10.1080/01449290500330448",
+   "doi": "10.1080/01449290500330448",
+   "why": "How fast people judge the look of a page."
+  }
+ ],
+ "early-access": [
+  {
+   "kind": "docs",
+   "title": "Early Access (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/earlyaccess",
+   "first": true,
+   "why": "Valve's rules and advice, and the questions every early access page has to answer."
+  },
+  {
+   "kind": "talk",
+   "title": "Thriving in Steam Early Access: Turning 20XX's Slow Launch into Success",
+   "by": "Chris King",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=jdc9-N48Cl4",
+   "why": "A very quiet launch turned around with a fixed patch rhythm and careful wording about what comes next."
+  },
+  {
+   "kind": "talk",
+   "title": "'Valheim': Vikings, Roadmaps & Buying a Horse During Early Access",
+   "by": "Jonathan Smårs",
+   "year": 2024,
+   "venue": "GDC Independent Games Summit",
+   "url": "https://www.youtube.com/watch?v=YoOCUpdYYm4",
+   "why": "Iron Gate on a launch far beyond plan, the trouble with a roadmap and which games should not use early access."
+  },
+  {
+   "kind": "paper",
+   "title": "An empirical study of early access games on the Steam platform",
+   "by": "Dayi Lin, Cor-Paul Bezemer, Ahmed E. Hassan",
+   "year": 2018,
+   "venue": "Empirical Software Engineering 23(2)",
+   "url": "https://sail.cs.queensu.ca/data/pdfs/EMSE2017_AnEmpiricalStudyOfEarlyAccessGamesOnTheSteamPlatform.pdf",
+   "doi": "10.1007/s10664-017-9531-3",
+   "why": "Data on how often early access games update and how players review them."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Playtest (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/features/playtest",
+   "why": "A free way to get players into an unfinished build without selling it."
+  },
+  {
+   "kind": "docs",
+   "title": "Releasing (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/releasing",
+   "why": "The review and release steps that come before any launch."
+  }
+ ],
+ "age-ratings": [
+  {
+   "kind": "docs",
+   "title": "What do the labels mean?",
+   "by": "PEGI",
+   "url": "https://pegi.info/what-do-the-labels-mean",
+   "first": true,
+   "why": "Every PEGI age and content descriptor, including purchases, random items and chat."
+  },
+  {
+   "kind": "article",
+   "title": "PEGI expands age rating criteria with interactive risk categories",
+   "by": "PEGI",
+   "year": 2026,
+   "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+   "why": "The 2026 change and what a similar one did to ratings in Germany."
+  },
+  {
+   "kind": "docs",
+   "title": "Ratings Guide",
+   "by": "ESRB",
+   "url": "https://www.esrb.org/ratings-guide/",
+   "why": "The ESRB categories, content descriptors and interactive elements."
+  },
+  {
+   "kind": "docs",
+   "title": "Ratings Process",
+   "by": "ESRB",
+   "url": "https://www.esrb.org/ratings/ratings-process/",
+   "why": "What a publisher submits for boxed and digital games, and what undisclosed content costs."
+  },
+  {
+   "kind": "docs",
+   "title": "About IARC",
+   "by": "International Age Rating Coalition",
+   "url": "https://globalratings.com/",
+   "why": "One questionnaire for ratings in many territories on participating digital stores."
+  },
+  {
+   "kind": "docs",
+   "title": "Content Survey (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
+   "why": "What Steam asks about, including content that players cannot reach."
+  },
+  {
+   "kind": "docs",
+   "title": "Content Survey for Germany (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany",
+   "why": "Why a game without a rating is hidden in Germany and how to get one."
+  },
+  {
+   "kind": "article",
+   "title": "New classifications for gambling content in video games",
+   "by": "Australian Classification",
+   "url": "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games",
+   "why": "Australia's minimum ratings for paid random items and simulated gambling."
+  },
+  {
+   "kind": "article",
+   "title": "Classificação indicativa: principais mudanças no primeiro mês do ECA Digital",
+   "by": "Ministério da Justiça e Segurança Pública",
+   "year": 2026,
+   "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital",
+   "why": "Brazil's justice ministry, in Portuguese, on which games changed rating under the new rules and why."
+  },
+  {
+   "kind": "article",
+   "title": "Agony Avoids Adults Only Rating By Shifting Content To Optional Patch",
+   "by": "Game Informer",
+   "year": 2018,
+   "url": "https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch",
+   "why": "A shipped example of content reframed to stay below the category consoles refuse."
+  }
+ ]
+}

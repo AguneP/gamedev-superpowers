@@ -1,0 +1,332 @@
+{
+ "finishing-a-game": {
+  "prompt": "Before adding content, check that the game has one complete path: start an exported build, reach a level from a title screen, pause, change a setting, quit, relaunch and continue, finish or fail, and return to the title. Build the missing parts first, in their plainest form. Then list what is left as items of a day or less, ask the person how many hours a week they have and when they want to release, and compare the list with the rate at which items have been closed (from git history or the tracker). If it does not fit, propose cuts of whole features and let the person choose.",
+  "symptoms": [
+   "the game has looked almost done for months",
+   "there is a prototype level but no menu, save or ending",
+   "the release date has moved again",
+   "someone wants to rewrite the code or switch engines late",
+   "new features arrive while old ones stay half finished"
+  ],
+  "engines": {
+   "unity": "Make a release build profile early (File > Build Profiles) and run the built player on a second computer, not only Play mode.",
+   "unreal": "Package the project early for the target platform and test the packaged build, not only Play In Editor.",
+   "godot": "Add an export preset and run `godot --headless --export-release <preset> <path>` early, then play the exported file instead of the editor run."
+  },
+  "vr": "Put comfort settings, recentering and a seated or standing choice in the first complete path, and count them in the plan.",
+  "avoid": "Do not refactor, change engine or add systems to a project that is trying to release unless a named blocker requires it. Do not cut features on your own: propose each cut with what it saves.",
+  "verify": "Run the exported build with no saved data and complete the whole path without the editor: first launch, new game, pause, settings kept after a restart, save and continue, ending, quit. Report which steps fail or are missing. State the items left, the closing rate of the last four weeks and the date that rate implies.",
+  "terms": [
+   "finishing a game",
+   "shipping",
+   "release checklist",
+   "planning fallacy",
+   "scope",
+   "last 10 percent",
+   "estimation",
+   "unfinished game"
+  ],
+  "levers": [
+   "scope: how many features, levels and modes must exist at release",
+   "quality bar: how polished each of them must be",
+   "time: the hours a week that really go into the game",
+   "date: an outside deadline, such as a competition or festival, forces decisions",
+   "tools: an existing engine and libraries instead of your own",
+   "assets: licensed or free assets instead of made ones, at the price of looking familiar",
+   "platforms: each one adds builds, input and requirements",
+   "order: one complete path first, content after"
+  ],
+  "bar": {
+   "shipped": "Has the parts a prototype skips (a title screen, menus, screen transitions, saving and loading) and has been through the months of detail work and bug fixing that come after a system first works.",
+   "tells": [
+    "The game starts inside a level and the only way out is closing the window",
+    "Winning or losing leads nowhere",
+    "Progress is gone after a restart",
+    "Only the developer's computer has ever run it"
+   ],
+   "source": "Finishing a Game"
+  }
+ },
+ "learning-from-postmortems": {
+  "prompt": "Before planning, ask what kind of game, team and deadline this is, find two or three postmortems of similar games, list the problems they report and ask which could happen here. When asked to write a postmortem, gather evidence first: commit history, tags, reverts, the issue tracker and release dates. Draft a timeline from it, ask what the person expected and what surprised them, and write each problem as what happened, its cause, what it cost and one change with an owner. Mark which statements come from records and which from memory.",
+  "symptoms": [
+   "the same problem happens on every project",
+   "nobody remembers why a decision was made",
+   "a retrospective turns into blame",
+   "lessons get written and never read again",
+   "the plan has no list of risks"
+  ],
+  "engines": {
+   "unity": "In test builds, subscribe to Application.logMessageReceived and keep errors with the build number, so the write-up can say when a fault first appeared.",
+   "unreal": "Keep the log files from test sessions with the build they came from, and write events worth counting with UE_LOG under a category of your own.",
+   "godot": "Godot writes user://logs/godot.log on desktop. Collect these files from test sessions together with the build number."
+  },
+  "vr": "Give frame-budget misses, comfort reports and headset faults their own headings, so they are not lost among ordinary bugs.",
+  "avoid": "Do not invent causes or dates to make the story tidy, and do not turn other studios' problem counts into probabilities for this project.",
+  "verify": "Check that every problem has evidence (a commit, ticket, log or a named account), a cause, a change and an owner; that no cause is a person; and that the actions are in the tracker. At the next milestone, report which were done and whether the problem came back.",
+  "terms": [
+   "postmortem",
+   "post-mortem",
+   "retrospective",
+   "lessons learned",
+   "what went wrong",
+   "blameless",
+   "project review"
+  ],
+  "levers": [
+   "records: notes, commits and tickets kept during the project decide what can be reconstructed later",
+   "timing: how soon after the milestone it is written",
+   "who takes part: each discipline sees different problems",
+   "blame: whether people can say what they did without risk",
+   "follow-up: whether each action has an owner and is checked",
+   "comparison: postmortems of similar games widen the list of risks"
+  ],
+  "bar": {
+   "shipped": "A written record that others can use: the impact, what was done, the root causes and the follow-up actions that stop a repeat, with no person or team blamed, reviewed by people other than the author and kept where others can find it.",
+   "tells": [
+    "A list of feelings with no evidence",
+    "A cause that is a person's name",
+    "No follow-up action, or none with an owner",
+    "Nobody but the author has read it"
+   ],
+   "source": "Postmortem Culture: Learning from Failure"
+  }
+ },
+ "version-control-for-games": {
+  "prompt": "Before changing files, check the version control: is there a repository, what does .gitignore exclude, which large or binary types are committed without LFS, and is there uncommitted work you could overwrite. Commit in small steps that each run. Before editing a scene or binary asset, ask who else is editing it and lock it where the system supports locking. Never resolve a binary or scene conflict by silently taking one side. If the repository has no rules for large files, propose .gitattributes and .gitignore before adding any.",
+  "symptoms": [
+   "someone's scene changes disappeared after a merge",
+   "merge conflict in a scene or prefab file",
+   "the repository is huge and slow to clone",
+   "a push is rejected because a file is too large",
+   "the project opens with missing references on another computer"
+  ],
+  "engines": {
+   "unity": "Set Asset Serialization Mode to Force Text, commit every .meta file with its asset, set UnityYAMLMerge as the merge tool for scenes and prefabs, and ignore Library/, Temp/ and Logs/.",
+   "unreal": "Turn on One File Per Actor (on by default with World Partition), connect source control in the editor and check out an asset before editing it. Ignore Intermediate/, Saved/ and DerivedDataCache/.",
+   "godot": "Use Project > Version Control > Generate Version Control Metadata, keep .godot/ out of the repository and set up Git LFS before the first commit."
+  },
+  "vr": "The same large-file and locking rules apply. Keep the build output for each headset out of the repository.",
+  "avoid": "Do not rewrite shared history, run git lfs migrate or force another person's lock without agreement: each can destroy someone's work.",
+  "verify": "Clone into an empty folder, open the project and run it: no missing references and no files copied by hand. Run `git lfs ls-files` and check that the large types are listed. Check that `git status` is clean after opening the project. Try `git lfs lock` on a file someone else has locked and confirm it is refused.",
+  "terms": [
+   "version control",
+   "source control",
+   "git",
+   "git lfs",
+   "perforce",
+   "merge conflict",
+   "binary files",
+   "file locking",
+   "one file per actor",
+   "smart merge"
+  ],
+  "levers": [
+   "format: text files can be merged, binary files cannot",
+   "granularity: many small scene, prefab or actor files collide less than one big one",
+   "locking: stops two edits to one file, at the price of waiting",
+   "branch life: the longer a branch lives, the more there is to merge",
+   "large-file storage: LFS or a server that handles big files, set up before they are committed",
+   "ignore rules: keeping generated files out",
+   "ownership: an agreement on who edits which level or asset now"
+  ],
+  "bar": {
+   "shipped": "Code and assets live in one repository with large files handled for it (Git LFS in the Legends of Runeterra monorepo, about 100 GB and nearly a million files), and artists and designers have a tool that makes it safe for them to use: Riot built a narrow one of their own.",
+   "tells": [
+    "Assets passed around by chat or a shared drive",
+    "Engine cache folders in the history",
+    "Files named final_v2",
+    "One scene that everyone is afraid to touch"
+   ],
+   "source": "The Legends Of Runeterra CI/CD Pipeline"
+  }
+ },
+ "build-automation": {
+  "prompt": "Find how the game is built today. If it takes clicks in the editor, write one script that builds a named target from a clean checkout, exits non-zero on failure and writes a log, and run it yourself from an empty clone. Then add a smoke test that starts the built game, loads a level and exits with a status. Only then wire it into the project's CI service, starting with one platform. Report the build time and where it goes before trying to make it faster.",
+  "symptoms": [
+   "it works on my machine",
+   "nobody knows which change broke the build",
+   "a release build takes a day of manual steps",
+   "the build fails right before a demo",
+   "some platforms are only tried at the end"
+  ],
+  "engines": {
+   "unity": "Run the editor with -batchmode -quit and -executeMethod calling a static build method, or -build with -activeBuildProfile; an unhandled exception exits with code 1. GameCI's unity-builder action does this on GitHub Actions.",
+   "unreal": "Describe the steps (compile, cook, test, package) as a BuildGraph script and run it with AutomationTool; a node can name who is notified when it fails.",
+   "godot": "`godot --headless --export-release <preset> <path>`, with the preset in export_presets.cfg and the export templates installed on the build machine."
+  },
+  "vr": "Build every headset target. A test without a headset can show that the game starts and loads, not frame rate or comfort, which still need a device.",
+  "avoid": "Do not put licence files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.",
+  "verify": "Run the build script from a fresh clone on a machine without the editor's caches and start the result. Break a script on purpose and check that the pipeline turns red, names the change and exits non-zero. Time a cold build and a cached one.",
+  "terms": [
+   "build automation",
+   "continuous integration",
+   "continuous delivery",
+   "ci pipeline",
+   "nightly build",
+   "broken build",
+   "smoke test",
+   "headless build"
+  ],
+  "levers": [
+   "trigger: every push, a schedule or by hand",
+   "content of a build: compile only, cook, package, tests",
+   "build time: caches, incremental builds, fast stages first",
+   "batch size: fewer changes per build point to the culprit sooner",
+   "response: who is told and whether a red build blocks others",
+   "flaky tests: each one lowers trust in all the others",
+   "machines: how many builds can run at once"
+  ],
+  "bar": {
+   "shipped": "One pipeline run builds, tests and deploys, rebuilds only the artifacts whose inputs changed, gives branches their own test environments so one break does not stop everyone, and turns a failed run into a short notice that says what went wrong.",
+   "tells": [
+    "A build that only one person knows how to make",
+    "A red build that stays red for days",
+    "Tests rerun until they pass",
+    "The build is first tried on the target platform the week of release"
+   ],
+   "cost": "Riot's Legends of Runeterra pipeline: about 100 full runs a day at about 60 minutes each on average, on a farm that includes 100 Windows t3.2xlarge, 5 Ubuntu and 2 macOS build nodes.",
+   "source": "The Legends Of Runeterra CI/CD Pipeline"
+  }
+ },
+ "store-page-and-wishlists": {
+  "prompt": "Ask which store, the planned date and what already exists. Read the store's current rules on its own page and note the date you read them. Draft the short description as genre, what the player does and what is different; propose a trailer order that starts on gameplay; capture screenshots from real play. Never invent review quotes, awards, player numbers or features. Leave publishing, pricing and submission to the person.",
+  "symptoms": [
+   "the store page gets visits but few wishlists",
+   "the trailer starts with studio logos",
+   "people cannot tell what you do in the game",
+   "the page is going up days before launch",
+   "the demo is much worse than the game"
+  ],
+  "engines": {
+   "unity": "Capture screenshots from real play with ScreenCapture.CaptureScreenshot behind a debug key, at the sizes the store asks for.",
+   "unreal": "Use the HighResShot console command for screenshots from real play, with debug text hidden.",
+   "godot": "For scripted trailer shots, Movie Maker mode (--write-movie with --fixed-fps) renders every frame offline. For live play, use a screen recorder."
+  },
+  "vr": "Flat footage does not show what being inside the headset is like. Capture a smoothed spectator view for the trailer, since raw head movement is tiring to watch.",
+  "avoid": "Do not fake footage or interface, add links or discount text where the store forbids them, or promise features that are not built.",
+  "verify": "Show the capsule, the short description and the first five seconds of the trailer to someone who does not know the game and ask what you do in it. Check every asset and sentence against the store's current rules. Install the demo from a clean account and play it to its end.",
+  "terms": [
+   "store page",
+   "steam page",
+   "wishlist",
+   "coming soon",
+   "trailer",
+   "capsule art",
+   "demo",
+   "next fest",
+   "marketing"
+  ],
+  "levers": [
+   "capsule: the first thing seen in lists",
+   "short description: says the genre and the hook",
+   "trailer: what the first seconds show",
+   "screenshots and tags: confirm what kind of game it is",
+   "timing: how long the page collects wishlists before launch",
+   "demo: lets people try, and can also put them off",
+   "events and posts: bring the visitors that the page has to convert"
+  ],
+  "bar": {
+   "shipped": "A first trailer made as Valve advises: mainly gameplay seen as the player sees it, with the HUD where it helps, making its point within seconds and still clear with the sound off.",
+   "tells": [
+    "The trailer opens on a logo or a slow cinematic",
+    "The trailer only makes sense with sound",
+    "The page does not show what the player does"
+   ],
+   "source": "Trailers (Steamworks documentation)"
+  }
+ },
+ "early-access": {
+  "prompt": "Before helping to prepare early access, read the store's current rules on its own page and note the date. Run the build as a new player: is it playable and worth a session today? Make saves carry a version and load old ones, add a visible build number and a way to report a bug, and write update notes from the actual changes. Draft the store's answers about the current state and plans with no dates or features the person has not committed to. Release and price are the person's decision.",
+  "symptoms": [
+   "we need money to finish the game",
+   "players ask when a promised feature is coming",
+   "an update broke everyone's saves",
+   "no update has shipped in months",
+   "reviews say there is nothing to do yet"
+  ],
+  "engines": {
+   "unity": "Write Application.version (set in Player Settings) into every save and bug report, and load saves from the previous release before each update.",
+   "unreal": "Keep a version field in your USaveGame class and migrate on load. Test with save files from the previous release.",
+   "godot": "Store a version number in the save file you write with FileAccess under user://, and migrate older ones on load."
+  },
+  "vr": "Say which headsets and controls the early version supports and which comfort options are still missing.",
+  "avoid": "Do not promise dates or features on the store page or in updates that the person has not agreed to, and do not present early access as a pre-order.",
+  "verify": "Install the previous public build, play to a save, update to the new one and load it. Check that the build number shows in the game and in reports. Read the store text for dated promises. After release, report the days since the last build and update post.",
+  "terms": [
+   "early access",
+   "roadmap",
+   "update cadence",
+   "1.0 launch",
+   "save compatibility",
+   "community feedback",
+   "live development"
+  ],
+  "levers": [
+   "first build: a smaller part that is finished, or everything half done",
+   "price: now and at 1.0",
+   "update rhythm: what the team can hold for years",
+   "roadmap wording: a direction or a promise",
+   "feedback: where it arrives and who answers",
+   "saves: whether an update keeps progress",
+   "length: how long until 1.0",
+   "genre: a replayable game gives players a reason to come back after each update"
+  ],
+  "bar": {
+   "shipped": "The early access release is treated as the only launch the game will get: what is in it is finished and good, and later parts are left out instead of all being half made.",
+   "tells": [
+    "Menus lead to content marked coming soon",
+    "A roadmap with dates nobody can keep",
+    "An update that deletes progress without warning",
+    "No way to report a bug from the game"
+   ],
+   "source": "'Valheim': Vikings, Roadmaps & Buying a Horse During Early Access"
+  }
+ },
+ "age-ratings": {
+  "prompt": "Keep a log of everything a rating board asks about: violence, language, sex, drugs, fear, discrimination, gambling, purchases, paid random items, timed offers, daily rewards, chat and data sharing, with where each appears. Before adding one of these, say that it may change the rating, read the current page of the relevant board and store, note the date and let the person decide. Fill in questionnaires only with the person, and never soften an answer to get a lower rating.",
+  "symptoms": [
+   "we want to add loot boxes",
+   "the store asks for a content questionnaire",
+   "the rating came back higher than expected",
+   "the game is not visible in one country",
+   "cut content is still inside the build"
+  ],
+  "engines": {
+   "unity": "If a market needs different content, switch it with a custom scripting symbol set on its own build profile, and check that the removed assets are not included in that build.",
+   "unreal": "Package the exact build you submit and list the maps and content cooked into it, since content that players cannot reach may still have to be disclosed.",
+   "godot": "Add a custom feature tag to the export preset, switch content with OS.has_feature and exclude the unused files from that export."
+  },
+  "vr": "Read the headset store's own submission rules along with the rating board's.",
+  "avoid": "Do not suggest hiding content to get a lower rating, and do not copy a rating from one region or store to another without checking that it is accepted there.",
+  "verify": "Compare the content log with the submitted questionnaire item by item, search the build for cut and debug content, and after release check the rating each target store shows. Record the date each rule was read.",
+  "terms": [
+   "age rating",
+   "pegi",
+   "esrb",
+   "iarc",
+   "usk",
+   "content survey",
+   "loot boxes",
+   "rating questionnaire"
+  ],
+  "levers": [
+   "content: how violent, sexual or frightening it is, and how real it looks",
+   "gambling: themes, simulated casino games, real money",
+   "money: paid random items, timed offers, currencies",
+   "retention: rewards for returning daily and penalties for staying away",
+   "online: chat with or without blocking, muting and moderation",
+   "region: each board weighs these in its own way",
+   "platform: some refuse the highest categories"
+  ],
+  "bar": {
+   "shipped": "Everything in the build is disclosed to the board, including the most extreme content and locked-out content that matters to the rating, with video of play for a boxed release, and add-on content that goes beyond the rating is submitted too.",
+   "tells": [
+    "The questionnaire is answered from memory the night before release",
+    "Cut scenes are still in the files and undeclared",
+    "An update added paid random items and the rating was not revisited"
+   ],
+   "source": "Ratings Process"
+  }
+ }
+}

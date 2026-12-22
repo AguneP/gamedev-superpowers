@@ -65,5 +65,11 @@
   "how": "manual",
   "blocked": true,
   "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
+ },
+ "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated requests time out. Page read by hand: it gives the 22 September 2024 change and the M and R 18+ classifications."
  }
 }

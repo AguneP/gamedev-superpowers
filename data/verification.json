@@ -13192,5 +13192,351 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://arxiv.org/abs/2009.02440": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/2009.02440",
+  "blocked": false,
+  "page_title": "[2009.02440] Game Industry Problems: an Extensive Analysis of the Gray Literature"
+ },
+ "https://www.youtube.com/watch?v=g5f7yixtQPc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://git-lfs.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://git-lfs.com/",
+  "blocked": false,
+  "page_title": "Git Large File Storage | Git Large File Storage (LFS) replaces large files such as audio samples, videos, datasets, and "
+ },
+ "https://github.com/game-dev-database/postmortem-problems": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/game-dev-database/postmortem-problems",
+  "blocked": false,
+  "page_title": "GitHub - game-dev-database/postmortem-problems: List of problems from Postmortems. · GitHub"
+ },
+ "https://sre.google/sre-book/postmortem-culture/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sre.google/sre-book/postmortem-culture/",
+  "blocked": false,
+  "page_title": "Google SRE - Blameless Postmortem for System Resilience"
+ },
+ "https://github.com/git-lfs/git-lfs/wiki/File-Locking": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/git-lfs/git-lfs/wiki/File-Locking",
+  "blocked": false,
+  "page_title": "File Locking · git-lfs/git-lfs Wiki · GitHub"
+ },
+ "10.1037/0022-3514.67.3.366": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Exploring the \"planning fallacy\": Why people underestimate their task completion times.",
+  "found_year": 1994,
+  "score": 1.0
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html",
+  "blocked": false,
+  "page_title": "Version control systems &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+  "blocked": false,
+  "page_title": "About large files on GitHub - GitHub Docs"
+ },
+ "https://game.ci/docs/github/builder": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.ci/docs/github/builder/",
+  "blocked": false,
+  "page_title": "Builder | GameCI"
+ },
+ "https://www.youtube.com/watch?v=cKfz2nEgaX8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=cKfz2nEgaX8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.riotgames.com/en/news/automated-testing-league-legends": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+  "blocked": false,
+  "page_title": "Automated Testing for League of Legends | Riot Games"
+ },
+ "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+  "blocked": false,
+  "page_title": "The Legends Of Runeterra CI/CD Pipeline | Riot Games"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html",
+  "blocked": false,
+  "page_title": "Command line tutorial &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://makegames.tumblr.com/post/1136623767/finishing-a-game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+  "blocked": false,
+  "page_title": "Make Games - Finishing a Game"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine",
+  "blocked": false,
+  "page_title": "One File Per Actor in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine",
+  "blocked": false,
+  "page_title": "BuildGraph for Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://martinfowler.com/articles/continuousIntegration.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://martinfowler.com/articles/continuousIntegration.html",
+  "blocked": false,
+  "page_title": "Continuous Integration"
+ },
+ "https://partner.steamgames.com/doc/store/coming_soon": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/coming_soon",
+  "blocked": false,
+  "page_title": "Coming Soon (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/application/demos": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/application/demos",
+  "blocked": false,
+  "page_title": "Demos (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/marketing/wishlist": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/wishlist",
+  "blocked": false,
+  "page_title": "Wishlists (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/assets/rules": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/assets/rules",
+  "blocked": false,
+  "page_title": "Graphical Asset Rules (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+  "blocked": false,
+  "page_title": "Steam Next Fest (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/trailer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/trailer",
+  "blocked": false,
+  "page_title": "Trailers (Steamworks Documentation)"
+ },
+ "10.1145/2889160.2889253": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "What went right and what went wrong",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "10.1080/01449290500330448": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
+  "found_year": 2006,
+  "score": 1.0
+ },
+ "https://www.esrb.org/ratings-guide/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.esrb.org/ratings-guide/",
+  "blocked": false,
+  "page_title": "ESRB Ratings Guides, Categories, Content Descriptors"
+ },
+ "https://www.esrb.org/ratings/ratings-process/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.esrb.org/ratings/ratings-process/",
+  "blocked": false,
+  "page_title": "ESRB ratings process for physical and digital video games"
+ },
+ "https://www.youtube.com/watch?v=jdc9-N48Cl4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=jdc9-N48Cl4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=YoOCUpdYYm4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=YoOCUpdYYm4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://globalratings.com/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://globalratings.com/",
+  "blocked": false,
+  "page_title": "International Age Rating Coalition"
+ },
+ "https://partner.steamgames.com/doc/store/earlyaccess": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/earlyaccess",
+  "blocked": false,
+  "page_title": "Early Access (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/features/playtest": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/features/playtest",
+  "blocked": false,
+  "page_title": "Steam Playtest (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/store/releasing": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/releasing",
+  "blocked": false,
+  "page_title": "Release Process (Steamworks Documentation)"
+ },
+ "https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch",
+  "blocked": false,
+  "page_title": "Agony Avoids Adults Only Rating By Shifting Content To Optional Patch"
+ },
+ "https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital",
+  "blocked": false,
+  "page_title": "Classificação indicativa: principais mudanças no primeiro mês do ECA Digital — Ministério da Justiça e Segurança Pública"
+ },
+ "10.1007/s10664-017-9531-3": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "An empirical study of early access games on the Steam platform",
+  "found_year": 2017,
+  "score": 1.0
+ },
+ "https://partner.steamgames.com/doc/gettingstarted/contentsurvey": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
+  "blocked": false,
+  "page_title": "Content Survey (Steamworks Documentation)"
+ },
+ "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany",
+  "blocked": false,
+  "page_title": "Age Ratings Mandatory in Germany (Steamworks Documentation)"
+ },
+ "https://docs.unity3d.com/Manual/SmartMerge.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/smart-merge",
+  "blocked": false,
+  "page_title": "Smart merge • Version control • 6000.7 • Unity Editor"
+ },
+ "https://pegi.info/what-do-the-labels-mean": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pegi.info/what-do-the-labels-mean",
+  "blocked": false,
+  "page_title": "What do the labels mean? | Pegi Public Site"
+ },
+ "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+  "blocked": false,
+  "page_title": "PEGI expands age rating criteria with interactive risk categories | Pegi Public Site"
+ },
+ "https://docs.unity3d.com/Manual/EditorCommandLineArguments.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/command-line-arguments/editor",
+  "blocked": false,
+  "page_title": "Unity Editor command line arguments reference • Command-line interface • 6000.7 • Unity Editor"
+ },
+ "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated requests time out. Page read by hand: it gives the 22 September 2024 change and the M and R 18+ classifications."
  }
 }
