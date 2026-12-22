@@ -95,6 +95,7 @@ body.noscroll {
 .demo[data-slug="showing-enemy-intent"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="readable-text"] .demo-turn { max-width: 45%; }
+.demo[data-slug="subtitles-and-captions"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
