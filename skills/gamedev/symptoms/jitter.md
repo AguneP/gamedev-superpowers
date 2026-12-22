@@ -33,6 +33,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Physics engines
 
 - stacked boxes jitter or slowly sink: [Constraints and solvers](../lessons/constraint-solvers.md)
+- stacks jitter after I raised the solver stiffness: [Rigid-body solvers compared](../lessons/solver-comparison.md)
 
 ## Animation
 

@@ -42,6 +42,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count: [Spatial partitioning](../lessons/spatial-partitioning.md)
 
+## Physics engines
+
+- large piles are too slow on the CPU: [SIMD contact solving](../lessons/simd-contact-solving.md)
+- deformables too slow on the GPU because of constraint colors: [Vertex Block Descent](../lessons/vertex-block-descent.md)
+
 ## Animation
 
 - skinned characters are expensive on the cpu or gpu: [Skeletal animation and skinning](../lessons/skeletal-skinning.md)
