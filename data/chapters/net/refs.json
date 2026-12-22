@@ -729,6 +729,15 @@
    "venue": "Godot Engine documentation",
    "why": "The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.",
    "url": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html"
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+   "by": "David Aldridge (Bungie)",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "A shipped shooter's priority system: what raises an object's score for each client, and the special cases players forced."
   }
  ]
 }

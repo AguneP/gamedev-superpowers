@@ -22,7 +22,27 @@
    "host authority",
    "dedicated server",
    "cheat prevention"
-  ]
+  ],
+  "levers": [
+   "Who decides each outcome: host or server, the owner, or each machine",
+   "What the client may predict, and how a wrong guess is taken back",
+   "Where the wait is hidden: a wind-up animation, an effect, or nowhere",
+   "Whether the mechanic itself can change to make room for the wait",
+   "Who hosts: a dedicated server, a player or peers, which sets cost, cheating and who has the advantage",
+   "Trust: what a modified client could claim",
+   "Round trip, jitter and loss of the connections you actually serve"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach has no dedicated servers: one player's machine hosts and owns almost everything, including health, damage and projectiles, because the game is competitive, and clients get limited authority over their own character. Bungie decides mechanic by mechanic what waits for the host and what is predicted: the throw animation of a grenade starts on the button press while the host alone creates the grenade, so the wait is hidden behind the arm. When hiding it that way failed for the armor lock, the host opened the protection window early by the measured round trip.",
+   "tells": [
+    "With added latency, pressing a button does nothing visible until the round trip ends",
+    "A client can report its own hits, damage or projectiles and the host believes it",
+    "A player raises a shield in time on their screen and takes the damage anyway",
+    "Two machines both decide the same outcome and then disagree",
+    "After an animation that two players share, one of them warps"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  },
  "rpc-replication": {
   "prompt": "Sort every networked message into one of two kinds. A lasting fact (door open, score, owner, health) is a replicated variable that only the server writes: apply its current value without animation when the object appears on a client, and animate only when it changes later. A momentary cue (muzzle flash, hit sound) is an RPC, sent unreliably when losing one does not matter. A client request is a server RPC that carries an object ID and the value it wants (open = true), never a toggle and never a result: check the sender, range and permission on the server, then set the variable once. Do not rely on an RPC and a property from the same tick arriving in order. Test a client that joins before the change, one that joins after it and one that reconnects.",
@@ -52,7 +72,25 @@
    "replication",
    "server RPC",
    "state synchronization"
-  ]
+  ],
+  "levers": [
+   "State or event: whether a client who missed the moment still needs the result",
+   "Reliability and ordering of each message",
+   "Who is sent it: the owner, those who can see it, or everyone",
+   "Priority when the packet is full",
+   "Frequency and size of each update",
+   "What happens to state for a client who joins or returns late"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach keeps two kinds of traffic apart. State data is guaranteed to arrive eventually, so a late or distant client still ends up correct. Events only explain a change, such as why a vehicle lost a wheel, carry no delivery guarantee and can be dropped for someone who could not see it happen. Because nothing is fully reliable, a priority layer can fill each packet with what matters to that client and never build a backlog.",
+   "tells": [
+    "A player who joins late, or walks into the room later, sees a door, pickup or wreck in its old state",
+    "A lasting change is sent only as a one-off call, so one lost or skipped packet leaves machines different",
+    "Cosmetic effects are sent reliably and delay the data that matters when the connection is bad",
+    "Latency grows and stays high during a busy fight because reliable messages queue up"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  },
  "network-interpolation": {
   "prompt": "Buffer snapshots by server timestamp and draw remote objects at estimated server time minus transit minus an interpolation delay. Start the delay at three send intervals plus 20 to 30 ms for jitter (about 130 ms at 30 Hz, 180 ms at 20 Hz) and shorten it only when measured loss allows it. Each frame find the two snapshots around that render time, blend positions linearly (or with a Hermite spline when velocity is sent) and rotations with a spherical interpolation. If the newer snapshot is missing, extrapolate for at most 250 ms and then hold. Keep the render clock smooth: correct drift by running it slightly faster or slower, never by jumping. Flag teleports and clear the buffer when one arrives.",
@@ -460,6 +498,25 @@
    "GetNetPriority",
    "fair share scheduling",
    "starvation in state sync"
-  ]
+  ],
+  "levers": [
+   "The score: distance, view direction, threat, recent interaction, ownership",
+   "Accumulation, so a low score is still sent in the end",
+   "Bytes per packet and packets per second",
+   "Size of each object's update: precision and which fields",
+   "Which objects are considered at all: interest management comes first",
+   "How the receiver smooths the gaps between updates"
+  ],
+  "bar": {
+   "shipped": "Bungie scores every object for every client, on relevance and on how much it matters to that player: how close it is, whether they are looking at it, whether it can hurt them, whether they damaged it recently. A packet is filled from the top of that list. A body they just dropped is updated as often as possible for the few seconds they watch it fall, a falling gun right in front of them gets little, and special cases were added from player reports, such as their own thrown grenade.",
+   "tells": [
+    "Every object is sent at the same rate whatever the camera sees",
+    "An enemy aiming at the player updates no faster than a box across the map",
+    "A ragdoll or grenade the player is watching stutters while unseen objects use the bandwidth",
+    "Raising the object count makes all of them lag together",
+    "The priority cannot be inspected: there is no view of why an object was or was not sent"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  }
 }
