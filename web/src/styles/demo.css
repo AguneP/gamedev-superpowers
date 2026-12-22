@@ -99,6 +99,12 @@ body.noscroll {
 .demo[data-slug="guiding-with-shape-and-light"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="level-flow"] canvas { touch-action: pan-y; cursor: pointer; }
 .demo[data-slug="level-flow"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="puzzle-design"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }
+.demo[data-slug="optimizing-the-fun-out"] .demo-turn { bottom: 29.5%; }
+.demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="diegetic-and-non-diegetic"] .demo-turn { right: var(--space-2); bottom: calc(25% + var(--space-2)); left: auto; max-width: 58%; }
 .demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) canvas { touch-action: pan-y; }
