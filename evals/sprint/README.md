@@ -5,6 +5,10 @@ The only tests of the plugin. Each one is hard on purpose: it needs research and
 | Sprint | The game | What it takes |
 | --- | --- | --- |
 | [`wovenwood`](wovenwood/README.md) | A real open-source adventure in Godot | Ten cards on a large code base that other people wrote |
+| [`night-courier`](night-courier/README.md) | Deliveries past a black hole, in the browser | Light, clocks and orbits in curved space, then a hole that spins, then two |
+| [`ward-nine`](ward-nine/README.md) | A horror corridor with a living wall, in the browser | How blood vessels branch, beat, bleed, heal and look under skin, from medical papers |
+| [`storm-coast`](storm-coast/README.md) | A salvage boat among sea mines at night, in the browser | Ocean spectra, volumetric fog, explosions, a boat that floats |
+| [`forty-eggs`](forty-eggs/README.md) | An old car that takes forty eggs over an island, in the browser | Tires, springs, engine, sound, rust and traffic that behave like real ones |
 
 A sprint is two weeks of work on one game: ten working days, one card a day, and a teammate whose commits quietly break things. It asks what a single request cannot: is the game better on the last Friday than on the first Monday?
 
