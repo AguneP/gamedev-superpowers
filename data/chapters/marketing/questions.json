@@ -1,0 +1,29 @@
+{
+ "store-page-and-wishlists": {
+  "question": "Your page gets plenty of visits and few wishlists. The first four screenshots are landscapes, and the trailer opens with a story intro. What do you change first?",
+  "answers": [
+   "The first screenshots, so that they show the main actions and the interface",
+   "The number of visits, by paying for more links to the page as it is now",
+   "The end of the trailer, by adding a stronger request to wishlist the game"
+  ],
+  "why": "People already arrive, so the page is what loses them. They look at the first screenshots for the genre and for what they will do, and landscapes answer neither. More visits to the same page repeat the result, and few people reach the end of the trailer."
+ },
+ "early-access": {
+  "question": "You plan a fourth region for spring, and you are fairly sure it will be ready. What do you write on the early access page?",
+  "answers": [
+   "What the three regions offer today, and that a fourth is planned with no date",
+   "That a fourth region arrives in spring, since people like to know what comes",
+   "Nothing about a fourth region, and a higher price that already includes it"
+  ],
+  "why": "A buyer should be happy with the game as it is, even if the plan fails. A date turns a normal delay into a broken promise. Hiding the plan while charging for it is worse: people pay for something they cannot see and were not told about."
+ },
+ "age-ratings": {
+  "question": "Your cartoon adventure is aimed at PEGI 7. A tavern scene has a slot machine that takes only game coins. What does PEGI's published text say about it?",
+  "answers": [
+   "Simulating casino gambling belongs at 18, so the machine decides the age",
+   "Only gambling with real money matters, so game coins keep the game at 7",
+   "The friendly cartoon style outweighs one machine, so it stays close to 7"
+  ],
+  "why": "PEGI names games of chance normally played in casinos and puts their simulation at 18, whatever the coins are worth. ESRB draws a line at real money. A gentle style does not cancel one strict item, so swap the machine for a game of skill."
+ }
+}

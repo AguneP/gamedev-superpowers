@@ -1,0 +1,118 @@
+[
+ {
+  "slug": "early-access",
+  "num": "",
+  "name": "Early access",
+  "level": "core",
+  "tagline": "Sell the game that exists today, and let the rest be a bonus",
+  "text": "Your game is half built, and you would love to know whether strangers enjoy it. You would also love some income. Early access offers both: people buy the unfinished game, play it now, and tell you what is wrong while you can still change it.\n\nThe hard part is what they believe they bought. You see a work in progress. They see a product with a price. So sell the ==current build==, and treat everything after it as a plan. Steam says it plainly: do not make specific promises about the future, because you cannot know that they will come true.\n\nThe demo runs one ==roadmap== of six updates. With dates on the store page, every slip becomes a broken promise. Without dates nobody can call it late, but if the money runs out, people have still paid for things that never arrive. Sell only what works today, and a delay takes nothing away from anyone.\n\nThe cost is living in public. Offworld Trading Company shipped ten major updates in 14 months, and its designer writes that the constant shipping wore the team down. The reviews from the first week stay too, and count toward the score of the finished game.",
+  "sections": [
+   [
+    "When to use it",
+    "It fits a game that is already fun for hours and gets better with many players and many opinions: strategy, survival, simulation, roguelikes, multiplayer. It fits badly when the main idea is not playable yet, when the story can be enjoyed only once, or when all that is left is fixing bugs. It is also the wrong tool if you need a certain number of sales to finish. A small private test gives feedback too, with no price tag and no public reviews."
+   ],
+   [
+    "Implementation example",
+    "```\nstore page\n  today:   \"3 regions, 40 items, co-op for 4. About 6 hours.\"\n  known:   \"Updates may break old saves until 1.0.\"\n  plans:   \"We want to add a 4th region. It may change.\"   // no date\n  rhythm:  \"A patch every second Wednesday.\"   // only if you can keep it\n\nbefore each update\n  default branch:  tested, old saves load or the notes say they do not\n  test branch:     open to all, may break, newest changes\n\nafter each update\n  rewrite \"today\", refresh screenshots, post the notes\n```\n\nThe game and its numbers are an example to replace with your own."
+   ],
+   [
+    "Common mistakes",
+    "Launching to see if the idea works, when players expect the idea to work already. Dates for features, which turn normal delays into lies. Going silent when you fall behind. A store page that still describes the build from a year ago. Wiping saves without a warning. Saving the big marketing push for 1.0, although the press often covers a game only once."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ],
+   [
+    "save-migrations",
+    "Save formats and migrations"
+   ]
+  ]
+ },
+ {
+  "slug": "age-ratings",
+  "num": "",
+  "name": "Age ratings",
+  "level": "core",
+  "tagline": "One game, several boards, and one detail that can move the number",
+  "text": "Your friendly pirate game is done, and someone added a dice table to the tavern as a joke. In Europe that joke can move the game to 18.\n\nAn ==age rating== tells buyers, and parents above all, who a game is suitable for. There is no single world rating. ESRB covers North America, PEGI much of Europe, USK Germany and CERO Japan, and each has its own ==criteria==, because each place worries about different things.\n\nIn the demo, three boards read the same scene. Give the hero a beer: PEGI's text puts alcohol at 16, while ESRB prints a note that has no age attached. Add a casino game: 18 for PEGI, Teen for ESRB. The strictest item sets the age, however small it is.\n\nFor most digital games you fill in one ==questionnaire== in the store, and a system called IARC, or the store's own survey, turns your answers into a rating for each region. It is quick, and IARC charges developers nothing. Boxed games go to human raters, with a video of the strongest scenes.\n\nThe cost of getting it wrong comes later. A rating can be corrected after release, and then the age on your page changes while people are buying. So decide early which age you are aiming for, and look at each risky detail while it is still cheap to change.",
+  "sections": [
+   [
+    "When to use it",
+    "Pick a target age for each region when you choose the art style and the business model, because both can decide it. Keep a list of rated content as you build: fights, blood, swearing, nudity, alcohol, tobacco, drugs, gambling, scares, purchases and chat. Fill in the questionnaire from that list, and look at it again for every update and DLC. Criteria change as well: since June 2026, PEGI puts new games with paid random items at 16 or higher."
+   ],
+   [
+    "Implementation example",
+    "```\n// kept in the project, one line for each thing a rater would ask about\nitem             where            how strong              needed?\nsword fights     everywhere       fantasy, no blood       yes\ndice table       tavern, level 2  bets with game coins    no -> cards for fun\nrum bottles      ship             player can drink        maybe\nmild swearing    3 lines          \"damn\"                  no -> rewrite\npaid chests      shop             random contents         no -> show contents\n\ntarget: PEGI 12, ESRB Everyone 10+\nfor each item above the target: cut it, soften it, or accept the higher age\n```\n\nThe game and its target are an example. The published texts of the boards decide what is above the target."
+   ],
+   [
+    "Common mistakes",
+    "Rating the game by its overall tone and forgetting the one scene that decides. Answering for the main story and leaving out hidden or unlockable content. Assuming that one board's result holds everywhere. Checking the age after the trailer is out. Adding a shop with random items in an update and leaving the old answers in place. Copying a rating from one store to another that does not accept it: Steam, for one, does not take a German rating made through IARC elsewhere."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity systems"
+   ],
+   [
+    "reward-schedules",
+    "Reward schedules and drops"
+   ]
+  ]
+ },
+ {
+  "slug": "store-page-and-wishlists",
+  "num": "",
+  "name": "Store pages, wishlists and demos",
+  "level": "intro",
+  "tagline": "Show what the player will do before they scroll past",
+  "text": "Someone scrolls through a store. Your game is a small picture among many. They point at it, four screenshots go by, and they decide. Your trailer opens with a studio logo, and they never see it.\n\nA store page answers one question fast: ==what will I be doing in this game?== Valve says you may have less than ten seconds, often with the sound off, and advises a first trailer that is mostly gameplay. When Chris Zukowski watched people shop on Steam, most skipped the trailer, clicked through the screenshots and looked for the genre in the interface and the camera angle.\n\nThe demo plays those first ten seconds. Reorder the screenshots and the trailer, and it counts how long the visitor sees the game being played.\n\nA visitor who likes it but does not buy yet can add it to a ==wishlist==. That is a promise from the store: an email when the game launches, and again when it is at least 20% off. So the page should be up long before release, and a playable ==demo== or an event such as Next Fest gives people a reason to visit it.\n\nThe cost is time taken from making the game. And no number of wishlists predicts sales, as Valve says itself.",
+  "sections": [
+   [
+    "When to use it",
+    "Put the page up when the art direction and the main features are settled enough to show, and well before release: Steam asks for at least two weeks, and says a long wait does no harm unless the game changes a lot. Release a demo when its first minutes are good, because it is the first thing many people will play. Other stores have their own rules, so read theirs."
+   ],
+   [
+    "Implementation example",
+    "```\nfirst four screenshots   the main actions, with the interface visible\nfirst trailer            starts in play, makes sense without sound\nshort description        genre + what is different, no dates, no story recap\ntags                     the genre first, then what makes it special\n\ntest: show the page to someone for 10 seconds, close it,\n      ask \"what do you do in this game?\"\n```"
+   ],
+   [
+    "Common mistakes",
+    "Opening the trailer with logos. Showing four beautiful landscapes and no play. Hiding the interface, which is what tells people the genre. A short description about the kingdom's history. Putting the page up on launch day, when nobody is waiting. Sending players away from the demo with no link to the full game's page."
+   ]
+  ],
+  "related": [
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ],
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "player-motivation-sdt",
+    "Player motivation and self-determination theory"
+   ]
+  ]
+ }
+]

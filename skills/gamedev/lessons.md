@@ -72,6 +72,12 @@ Grep this file for a word from the symptom, the technique or its other names. Do
 - [Stat systems and modifiers](lessons/stat-modifiers.md) (buffs and debuffs, stat stacking, modifier stack, additive vs multiplicative, attributes, FGameplayAttributeData): move speed slowly drifts after many buffs are applied and removed; tooltips disagree with actual numbers; one build hits damage numbers far beyond anything else because multipliers chain; the same buff from several sources stacks when it should not; removing an item leaves part of its bonus behind
 - [Balancing with spreadsheets and simulation](lessons/balancing-with-simulation.md) (game balance, Monte Carlo, DPS, damage per second, TTK, time to kill): each balance patch introduces a new dominant option; nobody can say why an item costs what it costs; playtests spend hours finding math problems a sheet would catch in seconds; the spreadsheet and the game disagree on a weapon's damage; win rates for one class swing wildly between patches
 
+## Marketing & launch
+
+- [Store pages, wishlists and demos](lessons/store-page-and-wishlists.md) (store page, Steam page, wishlist, coming soon page, capsule image, trailer): the store page gets visits but few wishlists; people cannot tell what kind of game it is; nobody knows the game exists; the trailer does not show the game; demo players do not wishlist the game
+- [Early access](lessons/early-access.md) (early access, unfinished game, roadmap, public beta, open development, 1.0 launch): should we launch in early access; players are angry that a feature is late; reviews complain that the game is unfinished; an update broke everyone's saves; early access sales dried up and the game is not done; the roadmap keeps slipping
+- [Age ratings](lessons/age-ratings.md) (age rating, content rating, PEGI, ESRB, USK, CERO): what age rating will my game get; the rating came back higher than expected; the game is hidden from the store in Germany; can I show blood and stay at Teen; do loot boxes change the age rating; the DLC needs a new rating
+
 ## Visual foundations
 
 - [Shape language](lessons/shape-language.md) (shape language, character silhouette, circle square triangle, design readability): players attack the friendly NPC; enemies look interchangeable; faction reads only by color

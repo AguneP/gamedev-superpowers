@@ -1,0 +1,127 @@
+{
+ "store-page-and-wishlists": {
+  "prompt": "Review the store page as a visitor with ten seconds and no sound. Require: the first four screenshots each show a different main action with the interface visible; the first trailer starts in gameplay from the player's view; the short description names the genre and the one thing that sets the game apart, with no dates; the top tags name the genre. In the demo's menu and end screen, add a button that opens the full game's store page through the platform overlay. List the store's current deadlines for review and events from its documentation, with the date you read them.",
+  "symptoms": [
+   "the store page gets visits but few wishlists",
+   "people cannot tell what kind of game it is",
+   "nobody knows the game exists",
+   "the trailer does not show the game",
+   "demo players do not wishlist the game"
+  ],
+  "engines": {
+   "unity": "Capture screenshots and trailer footage from real play with the Unity Recorder. Open the store page from the demo through the Steamworks overlay call ActivateGameOverlayToStore.",
+   "unreal": "Capture from real play, with the HUD on for gameplay shots. Open the store page from the demo through the Steam overlay, using ActivateGameOverlayToStore.",
+   "godot": "Record clean footage with Movie Maker mode. Open the store page from the demo through the Steam overlay with a Steamworks binding, or with OS.shell_open as a fallback."
+  },
+  "vr": "Flat footage of a headset view shakes and crops. Smooth the camera, and show hands and actions so a viewer without a headset understands them.",
+  "avoid": "Do not invent wishlist targets or sales forecasts. Do not write fake reviews, quotes or awards, and do not put images that imitate store buttons in the description.",
+  "verify": "Show the page for ten seconds to five people who have not seen the game, then ask what the player does and what genre it is. At least four should answer correctly. Time how many seconds pass in the first trailer before the player is in control. From the demo build, follow the link to the full game's store page and check that it opens.",
+  "terms": [
+   "store page",
+   "Steam page",
+   "wishlist",
+   "coming soon page",
+   "capsule image",
+   "trailer",
+   "screenshots",
+   "demo",
+   "Next Fest",
+   "marketing",
+   "discoverability"
+  ],
+  "levers": [
+   "Capsule image: whether anyone stops at the game",
+   "First four screenshots: whether the genre and the play are clear",
+   "Opening of the trailer: whether they stay",
+   "Short description: what sets the game apart",
+   "Tags: who the store shows it to",
+   "A demo or an event: a reason to visit",
+   "How long the page has been up: how many people can follow it",
+   "The game itself: whether what they see is what they want"
+  ]
+ },
+ "early-access": {
+  "prompt": "Before recommending early access, check three things in the build: the core loop is playable from start to finish, a new player has hours of content, and the design can still change from feedback. If one fails, recommend a private playtest or a normal release. Write the store text from the current build only: list modes, content and known problems that exist now. Put plans in a separate block without dates or guarantees. Give the project a stable default branch, an opt-in test branch, versioned saves and an in-game link for feedback. Update the store text in the same task as each release.",
+  "symptoms": [
+   "should we launch in early access",
+   "players are angry that a feature is late",
+   "reviews complain that the game is unfinished",
+   "an update broke everyone's saves",
+   "early access sales dried up and the game is not done",
+   "the roadmap keeps slipping"
+  ],
+  "engines": {
+   "unity": "Show Application.version and a feedback link in the menu. Put unfinished features behind scripting define symbols, so that they stay out of the public build. Store a version number in every save file and migrate old ones on load.",
+   "unreal": "Show the project version in the menu. Hide unfinished features behind a config value or console variable that the public build turns off. Store a version in the SaveGame object and upgrade old saves on load.",
+   "godot": "Read application/config/version from ProjectSettings and show it in the menu. Use custom feature tags in the export presets to keep unfinished content out of the public build. Write a version into each save and upgrade it on load."
+  },
+  "vr": "Comfort problems cannot wait for a later update: a player who feels sick in the first build rarely comes back. Finish comfort settings before the first public build.",
+  "avoid": "Do not put release dates or guaranteed features in store text, do not plan the budget around early access sales, and do not enter early access only to find bugs in a finished game.",
+  "verify": "Compare each claim in the store text with the current public build and list the ones that are not in it: the list must be empty outside the plans block. Search that text for dates and for \"will\". Load a save from every earlier public version. Check that the date of the last update post and the store text match the latest build.",
+  "terms": [
+   "early access",
+   "unfinished game",
+   "roadmap",
+   "public beta",
+   "open development",
+   "1.0 launch",
+   "live updates",
+   "game preview",
+   "alpha",
+   "beta branch"
+  ],
+  "levers": [
+   "State of the core loop at launch: the first reviews",
+   "What the page promises: what can be broken later",
+   "Length and rhythm of updates: trust, and the load on the team",
+   "Money in reserve: whether the game gets finished without sales",
+   "Stable and test branches: how bold a change can be",
+   "Save compatibility: whether old players return",
+   "Price now and at 1.0: how early buyers feel about it",
+   "A private playtest instead: feedback without public reviews"
+  ]
+ },
+ "age-ratings": {
+  "prompt": "Build an inventory of rated content from the project: search assets, dialogue, animations and shop data for violence, blood, language, sex and nudity, alcohol, tobacco, drugs, gambling, horror, paid random items, time-limited offers, daily rewards and chat. For each item record where it is, how strong it is and whether the player can cause it. Open the current PEGI, ESRB, USK and CERO pages and quote the line each item touches. Report the item that sets the age in each region and offer a cut, a softer version or acceptance. Leave the questionnaire answers and the final rating to the developer.",
+  "symptoms": [
+   "what age rating will my game get",
+   "the rating came back higher than expected",
+   "the game is hidden from the store in Germany",
+   "can I show blood and stay at Teen",
+   "do loot boxes change the age rating",
+   "the DLC needs a new rating"
+  ],
+  "engines": {
+   "unity": "Label rated assets and list them with an AssetDatabase search such as l:rated-blood. Drive blood, language and gambling content from one ScriptableObject profile, so that a regional build can swap it.",
+   "unreal": "Tag rated content with Gameplay Tags or asset metadata and list it with an Asset Registry query. Switch blood, language and gambling content from one data asset for each region.",
+   "godot": "Put rated scenes and resources in a group or give them a metadata key, and list them with an editor script. Switch them through one resource that export feature tags select."
+  },
+  "vr": "Closeness makes violence and fear feel stronger. Judge scary and violent scenes inside the headset, and record the headset view for the raters.",
+  "avoid": "Do not state a final rating as a fact, do not answer from memory when the criteria are published and change, and do not advise leaving content out of the questionnaire.",
+  "verify": "Every item in the inventory has a location, a strength and a quoted line from the current page of each board. Compare the inventory with the submitted questionnaire: each item appears in both. After an update, list the content added since the last answers and confirm that none exceeds the current rating.",
+  "terms": [
+   "age rating",
+   "content rating",
+   "PEGI",
+   "ESRB",
+   "USK",
+   "CERO",
+   "IARC",
+   "content descriptor",
+   "content survey",
+   "rating questionnaire",
+   "loot box rating",
+   "mature content"
+  ],
+  "levers": [
+   "How realistic violence looks: fantasy, human-like, lifelike",
+   "Blood: none, unrealistic, realistic",
+   "Gambling: a theme, a simulation, real money",
+   "Alcohol, tobacco and drugs: absent, shown, used",
+   "Paid random items and timed offers: age by business model",
+   "Language: mild, strong, how often",
+   "Who does it, and to whom: defenseless victims weigh more",
+   "Regional version: one build for each limit"
+  ]
+ }
+}

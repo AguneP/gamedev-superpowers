@@ -8,6 +8,7 @@ Every lesson by area. A slug is the file `lessons/<slug>.md`.
 - **Game feel:** `what-is-game-feel`, `juice-and-feedback-layers`, `coyote-time`, `screen-shake`, `acceleration-and-friction`, `easing`, `input-buffering`, `invincibility-frames`, `camera-deadzone`, `camera-look-ahead`, `attack-phases-and-cancel-windows`, `jump-arcs-from-height-and-time`, `hit-stop`
 - **Creative craft & ideation:** `toys-and-goals`, `creative-constraints`, `rapid-prototyping`, `combinatorial-ideation`, `emergent-play-systems`, `divergence-and-incubation`, `playtesting-and-kill-your-darlings`
 - **Systems design:** `feedback-loops`, `progression-curves`, `economy-sinks-and-faucets`, `resource-flow-diagrams`, `loot-tables-and-pity`, `damage-formulas`, `stat-modifiers`, `balancing-with-simulation`
+- **Marketing & launch:** `store-page-and-wishlists`, `early-access`, `age-ratings`
 - **Visual foundations:** `shape-language`, `silhouette-readability`, `squash-and-stretch`, `value-grouping`, `color-harmony-and-saturation-budgets`, `timing-and-spacing`, `color-value-hierarchy`
 - **2D game art:** `sprite-sheet-animation`, `parallax-layers`, `pixel-scaling`, `palette-ramps`, `subpixel-animation`
 - **Retro hardware tricks:** `pixel-aspect-ratio`, `crt-blending`, `palette-tricks`, `ordered-dithering`, `tile-reuse`, `prerendered-views`

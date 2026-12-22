@@ -94,6 +94,15 @@
      "stat-modifiers",
      "balancing-with-simulation"
     ]
+   },
+   "marketing": {
+    "title": "Marketing & launch",
+    "description": "How players find a game and decide to try it: a store page that shows the play first, wishlists, demos and a launch you can plan for.",
+    "lessons": [
+     "store-page-and-wishlists",
+     "early-access",
+     "age-ratings"
+    ]
    }
   }
  },

@@ -36,6 +36,7 @@ const CHAPTER_PLACES: Record<string, string> = {
   feel: 'desert',
   creativity: 'night',
   sysdesign: 'city',
+  marketing: 'dusk',
   art: 'dusk',
   art2d: 'snow',
   retro: 'lab',
