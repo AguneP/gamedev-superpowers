@@ -64,6 +64,7 @@ export const SPEC_LABEL: Record<keyof ConsoleRecord['specs'], string> = {
   video: 'Video memory',
   display: 'Picture',
   sound: 'Sound',
+  controls: 'Controls',
   media: 'Games on',
   storage: 'Storage',
 };

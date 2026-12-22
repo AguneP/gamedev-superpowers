@@ -85,7 +85,9 @@ def main():
     for k in (json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else []):
         jobs.setdefault(k.get("doi") or k["url"], k)
     for console in json.loads((ROOT / "data/consoles.json").read_text(encoding="utf-8")):
-        for r in console["refs"]:
+        sections = [console.get("controller"), console.get("limits")]
+        refs = console["refs"] + [r for part in sections if part for r in part["refs"]]
+        for r in refs + [g["source"] for g in console.get("games", [])]:
             jobs.setdefault(r["url"], r)
     for b in lib.values():
         jobs.setdefault(b["url"], b)

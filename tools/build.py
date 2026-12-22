@@ -186,6 +186,8 @@ for k in cases:
 consoles = load(D / "consoles.json")
 photos = load(D / "console-photos.json")
 assert len({c["slug"] for c in consoles}) == len(consoles), "Duplicate console slug in data/consoles.json"
+case_titles = {k["title"] for k in cases}
+console_sources = []
 for c in consoles:
     where = f"data/consoles.json: {c['slug']}"
     for field in ("name", "maker", "tagline", "text", "released", "specs", "lessons", "refs"):
@@ -197,8 +199,26 @@ for c in consoles:
     assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
     assert (ROOT / f"web/src/assets/consoles/{c['slug']}.webp").exists(), f"{where}: run tools/consoles.py"
     c["photo"] = {k: photo[k] for k in ("author", "license", "licenseUrl", "page") if k in photo}
-    for r in c["refs"]:
+    controller, games, limits = c.get("controller"), c.get("games", []), c.get("limits")
+    sources = [*c["refs"]]
+    if controller:
+        assert all(controller.get(f) for f in ("text", "lessons", "refs")), f"{where}: controller needs text, lessons and refs"
+        assert not set(controller["lessons"]) - slugs, f"{where}: unknown lessons {set(controller['lessons']) - slugs}"
+        sources += controller["refs"]
+    for g in games:
+        assert all(g.get(f) for f in ("game", "year", "text", "source")), f"{where}: a game needs game, year, text and source"
+        assert g.get("lesson") is None or g["lesson"] in slugs, f"{where}: unknown lesson {g['lesson']}"
+        assert g.get("case") is None or g["case"] in case_titles, f"{where}: unknown case {g['case']}"
+        sources.append(g["source"])
+    if limits:
+        for field in ("around", "memory", "bus", "tools", "claims", "refs"):
+            assert limits.get(field), f"{where}: limits missing {field}"
+        assert all(row.get("at") and row.get("holds") for row in limits["memory"]), f"{where}: a memory row needs at and holds"
+        sources += limits["refs"]
+    for r in sources:
+        assert r.get("title") and r.get("url"), f"{where}: a source needs a title and url"
         r["check"] = status(r["url"])
+        console_sources.append((c["name"], r))
 consoles.sort(key=lambda c: min(r["date"] for r in c["released"]))
 
 # Validate questions
@@ -496,7 +516,7 @@ bad = [
     if r["check"] in ("broken", "unchecked")
 ]
 bad += [(k["game"], k["title"]) for k in cases if k["check"] in ("broken", "unchecked")]
-bad += [(c["name"], r["title"]) for c in consoles for r in c["refs"] if r["check"] in ("broken", "unchecked")]
+bad += [(name, r["title"]) for name, r in console_sources if r["check"] in ("broken", "unchecked")]
 print(
     f"{len(concepts)} concepts, {n} references ({len(canonical_sources)} unique sources), "
     f"{len(library)} books, {len(canonical_people)} people, {len(consoles)} consoles. Unverified: {bad or 'none'}"
