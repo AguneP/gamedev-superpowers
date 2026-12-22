@@ -16968,5 +16968,199 @@
   "final": "https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Cyberpunk_2077_Integration.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.youtube.com/watch?v=85uOa2m_kBc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=85uOa2m_kBc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=RFWrKHM0vAg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=RFWrKHM0vAg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=W20t1zCZv8M": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=W20t1zCZv8M",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/2994258.2994262": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "A comparative study of navigation meshes",
+  "found_year": 2016,
+  "score": 1.0
+ },
+ "https://www.youtube.com/watch?v=HCnZhs-92j0": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/857076.857078": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The many faces of publish/subscribe",
+  "found_year": 2003,
+  "score": 1.0
+ },
+ "10.1109/VR.2009.4811022": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Efficient Large-Scale Sweep and Prune Methods with AABB Insertion and Removal",
+  "found_year": 2009,
+  "score": 1.0
+ },
+ "https://digitalcommons.calpoly.edu/csse_fac/34": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://digitalcommons.calpoly.edu/csse_fac/34/",
+  "blocked": false,
+  "page_title": "\"Effects of Dependency Injection on Maintainability\" by Ekaterina Razina and David S. Janzen"
+ },
+ "https://www.gamedevs.org/uploads/tribes-networking-model.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=h47zZrqjgLc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1109/INFCOM.2001.916692": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Cheat-proof playout for centralized and distributed online games",
+  "found_year": null,
+  "score": 1.0
+ },
+ "https://arxiv.org/abs/2210.16471": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/2210.16471",
+  "blocked": false,
+  "page_title": "[2210.16471] Fast Efficient Fixed-Size Memory Pool: No Loops and No Overhead"
+ },
+ "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The",
+  "blocked": false,
+  "page_title": "GDC Vault - Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"
+ },
+ "https://www.youtube.com/watch?v=7I4SiAiKqqk": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=7I4SiAiKqqk",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=JgSvuSaXs3E": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=JgSvuSaXs3E",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=wwLW6CjswxM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/3447865.3457963": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Cambria",
+  "found_year": 2021,
+  "score": 1.0
+ },
+ "https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-pillai.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://files.usenix.org/s3fs-public/cdn/osdi14-paper-pillai.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=ueEmiDM94IE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/camera.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/camera.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.lua.org/doc/jucs05.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.lua.org/doc/jucs05.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/1353445.1353446": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "The pitfalls of verifying floating-point computations",
+  "found_year": 2008,
+  "score": 1.0
+ },
+ "https://www.gdcvault.com/play/1015714/In-Game-Debugging-and-Visualization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1015714/In-Game-Debugging-and-Visualization",
+  "blocked": false,
+  "page_title": "GDC Vault - In-Game Debugging and Visualization Tools"
+ },
+ "http://www.swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

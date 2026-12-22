@@ -37,6 +37,16 @@
    "book": "mgp",
    "where": "Chapter 6, Network Topologies and Sample Games",
    "why": "Client-server versus peer-to-peer topologies and who owns what."
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+   "by": "David Aldridge (Bungie)",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "Authority decided in a shipped shooter: the host keeps almost all of it against cheating, and one grenade throw is worked through three ways, ending with the client predicting the animation and the host creating the grenade.",
+   "where": "Minute 12 on authority, minutes 26 to 34 on the grenade"
   }
  ],
  "rpc-replication": [
@@ -71,6 +81,24 @@
    "year": "stable",
    "why": "RPC modes, authority and MultiplayerSynchronizer for replicated state.",
    "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+   "by": "David Aldridge (Bungie)",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "State and events as two promises: the newest state arrives eventually, while an event may be dropped and only explains why something changed. Good for choosing between a replicated value and a call.",
+   "where": "Minutes 14 to 17"
+  },
+  {
+   "kind": "paper",
+   "title": "The TRIBES Engine Networking Model",
+   "by": "Mark Frohnmayer, Tim Gift (Dynamix)",
+   "venue": "GDC",
+   "url": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+   "why": "The design Bungie's talk builds on: data sorted by the delivery it needs, from never resent to guaranteed in order to only the latest value."
   }
  ],
  "network-interpolation": [
@@ -455,15 +483,24 @@
    "book": "mgp",
    "where": "Chapter 4, Object Serialization",
    "why": "Bit packing and compression of replicated state."
+  },
+  {
+   "kind": "paper",
+   "title": "The TRIBES Engine Networking Model",
+   "by": "Mark Frohnmayer, Tim Gift (Dynamix)",
+   "venue": "GDC",
+   "url": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+   "why": "The other way to send only what changed: a mask of changed fields per object and per client, and notice of lost packets, so a lost field is sent again only if nothing newer has gone out.",
+   "where": "Ghost Stream Manager, pages 8 to 11"
   }
  ],
  "deterministic-lockstep": [
   {
-   "kind": "article",
+   "kind": "paper",
    "title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
-   "by": "Paul Bettner",
+   "by": "Paul Bettner, Mark Terrano",
    "year": 2001,
-   "venue": "Gamasutra / Game Developer",
+   "venue": "GDC 2001; Game Developer",
    "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond",
    "why": "How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.",
    "first": true
@@ -521,6 +558,16 @@
    "venue": "GitHub (pond3r/ggpo)",
    "url": "https://github.com/pond3r/ggpo",
    "why": "Rollback on top of a deterministic simulation: predict remote inputs, run ahead, and re-simulate when the real inputs arrive."
+  },
+  {
+   "kind": "paper",
+   "title": "Cheat-Proof Playout for Centralized and Distributed Online Games",
+   "by": "Nathaniel E. Baughman, Brian Neil Levine",
+   "year": 2001,
+   "venue": "IEEE INFOCOM 2001",
+   "url": "https://forensics.umass.edu/pubs/baughman.infocom01.pdf",
+   "doi": "10.1109/INFCOM.2001.916692",
+   "why": "What a peer can cheat at when everyone waits for everyone's moves, and protocols with provable guarantees against it, with their cost in speed."
   }
  ],
  "rollback-netcode": [

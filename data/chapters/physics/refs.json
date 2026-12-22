@@ -30,6 +30,15 @@
    "url": "https://gafferongames.com/post/physics_in_3d/",
    "why": "Goes from a moving point to a spinning cube in small steps: torque, angular momentum, inertia and orientation, each with a few lines of code.",
    "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Fast and Simple Physics using Sequential Impulses",
+   "by": "Erin Catto (Crystal Dynamics)",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
+   "why": "A rigid body solver small enough to write yourself, and the five habits that keep it from jittering: accept a little overlap, remember the past, apply impulses early and often, chase the true impulse and update position last."
   }
  ],
  "friction-restitution": [

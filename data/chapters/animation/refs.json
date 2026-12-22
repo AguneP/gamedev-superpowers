@@ -878,6 +878,16 @@
    "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
    "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone.",
    "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Simple and Powerful Animation Compression",
+   "by": "Nicholas Frechette (Eidos-Montreal)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=85uOa2m_kBc",
+   "why": "A compression scheme explained end to end: a bit rate picked for each track, and error measured in object space on virtual vertices around each bone, so that it matches what a skinned mesh would show.",
+   "where": "Bit rates from minute 21, the error metric from minute 28"
   }
  ],
  "inertialization": [
