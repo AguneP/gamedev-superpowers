@@ -3032,7 +3032,7 @@
    ],
    "bus": "A DMA controller moves data in bursts and leaves gaps for other transfers. Code that works from cache and scratchpad stays off the bus the vector units are fed from.",
    "tools": "C and C++ compilers, assembly for the vector units, profilers and Sony's Development Tool, a tower running Red Hat Linux. CodeWarrior was a popular choice.",
-   "claims": "The graphics chip is rated at 75 million small polygons a second. With skinning, textures and lights, transform is put at 15 to 20 million vertices a second.",
+   "claims": "The graphics chip is rated at 75 million small polygons a second. With skinning, textures and lights on, published estimates are 15 to 20 million vertices a second.",
    "refs": [
     {
      "title": "PlayStation 2 Architecture",
