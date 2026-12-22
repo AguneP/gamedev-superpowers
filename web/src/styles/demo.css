@@ -208,6 +208,9 @@ body.noscroll {
 .demo[data-slug="who-shot-first"] canvas { touch-action: pan-y; }
 .demo[data-slug="who-shot-first"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="who-shot-first"] .demo-turn { bottom: calc(41.9% + var(--space-2)); }
+.demo[data-slug="using-ggpo"] canvas { touch-action: pan-y; }
+.demo[data-slug="using-ggpo"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="using-ggpo"] .demo-turn { bottom: calc(38.8% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
