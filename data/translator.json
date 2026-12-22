@@ -234,6 +234,18 @@
       ]
     },
     {
+      "says": "The story falls flat, or players ignore it",
+      "checks": [
+        ["The HUD buries the screen, or players miss what a diegetic display shows", ["diegetic-and-non-diegetic"]],
+        ["Rooms say nothing about what happened in them", ["environmental-storytelling"]],
+        ["Choices seem not to matter, or branches multiply past what you can write", ["branching-structures", "storylets"]],
+        ["Every new line or condition needs a programmer", ["dialogue-scripting"]],
+        ["The story says one thing and play rewards another", ["ludonarrative-alignment"]],
+        ["Story plays over fights, or every stretch has the same intensity", ["narrative-pacing-and-framing"]],
+        ["Characters repeat lines or ignore what is happening", ["dynamic-dialogue-rules"]]
+      ]
+    },
+    {
       "says": "Generated levels or worlds look bad or samey",
       "checks": [
         ["Rooms are disconnected, unreachable or have no purpose", ["dungeon-generation"]],
@@ -310,7 +322,8 @@
     ["Realistic 3D environments", ["microfacet-brdf", "image-based-lighting", "light-units", "volumetric-clouds", "procedural-scattering"]],
     ["Third-person character action", ["root-motion", "motion-matching", "procedural-animation", "secondary-motion"]],
     ["Ocean, sailing or island game", ["ocean-waves", "water-shading", "flow-maps", "weather-effects"]],
-    ["Racing or driving", ["car-weight-transfer", "tire-grip", "car-suspension", "car-drivetrain", "engine-sound"]]
+    ["Racing or driving", ["car-weight-transfer", "tire-grip", "car-suspension", "car-drivetrain", "engine-sound"]],
+    ["Story-driven or narrative game", ["environmental-storytelling", "branching-structures", "dialogue-scripting", "narrative-pacing-and-framing"]]
   ],
   "examples": [
     ["the jump sucks", "The controller has a strict ground check and no input timer, so presses near ledges and landings are lost.", ["coyote-time", "input-buffering"]],
