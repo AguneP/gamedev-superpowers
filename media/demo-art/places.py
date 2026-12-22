@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P media/demo-art/places.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is house (principles of good level design).
+SET is house (principles of good level design) or fort (combat encounters).
 """
 import math
 import random
@@ -16,6 +16,7 @@ import levels  # noqa: E402
 from levels import C, CLOTH, GLOW, LEAF, MATTE, METAL, STONE, Bush, Part, at, bezier, limb, scaled, turn, worn  # noqa: E402
 
 PAPER, COAT, WOOD, CREAM = 11, 10, 12, 13
+TAU = 2 * math.pi
 
 
 def sheet(part, origin, u, v, size, color, kind=MATTE, step=0.32, holes=()):
@@ -398,6 +399,201 @@ def house():
     return parts
 
 
-levels.SETS = {"house": house}
+def fort():
+    """A children's room, 14 m wide in toy metres. x runs from the door to the tent, the front edge looks along -y."""
+    parts = []
+
+    def new(name, distance=0.8, floor=True, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+
+    C.update(plank="#d9a877", wall="#f3e2cf", dado="#8fbfb4", white="#fbf6ec", rug="#2f6f86", blue="#5b8fd6", coral="#ef6f5e", sun="#f6c04a", mint="#7fc9a6", pink="#f4a7b9", lilac="#a895dc", oak="#b07a4e", oak2="#8a5a38", card="#c9965f", card2="#a87843", navy="#2c3f6b", cream="#f7ead0",
+             bunny="#f6efe6", inner="#f2a5b0", metal="#b9c3cc", red="#e0473c", bear="#ffffff", snout="#f0dcc0", ink="#2b2430", green="#5f9a4a", green2="#457a3c", pot="#e88a5a", straw="#e8cf96")
+    s = new("room", 1.2, False)
+    sheet(s, (-10.6, -4.4, 0), (1, 0, 0), (0, 1, 0), (18.2, 8.8), "plank", WOOD, 0.4)
+    s.box((18.3, 0.16, 0.34), "white", MATTE, at(-1.5, -4.46, -0.18), 0.03, 1)
+    sheet(s, (-7.3, 4.4, 0), (1, 0, 0), (0, 0, 1), (14.9, 4.6), "wall", PAPER, 0.4)
+    s.box((14.9, 0.10, 1.05), "dado", MATTE, at(0.15, 4.36, 0.52), 0.02, 1)
+    for k in range(25):
+        s.box((0.05, 0.14, 1.0), "white", MATTE, at(-7.1 + k * 0.6, 4.34, 0.52), 0.01, 1)
+    s.box((14.9, 0.2, 0.10), "white", MATTE, at(0.15, 4.32, 1.08), 0.03, 1)
+    s.box((14.9, 0.2, 0.16), "white", MATTE, at(0.15, 4.32, 0.08), 0.03, 1)
+    # the wall with the door, cut low in front so that one can look into the hall
+    for y0, y1, h in ((0.95, 4.4, 3.0), (-4.4, -0.95, 1.0)):
+        s.box((0.30, y1 - y0, h), "wall", MATTE, at(-7.15, (y0 + y1) / 2, h / 2), 0.03, 1)
+        s.box((0.36, y1 - y0, 0.10), "white", MATTE, at(-7.15, (y0 + y1) / 2, h + 0.03), 0.03, 1)
+        s.box((0.36, y1 - y0 + 0.02, 0.18), "white", MATTE, at(-7.15, (y0 + y1) / 2, 0.09), 0.02, 1)
+    s.box((0.42, 0.22, 2.7), "coral", WOOD, at(-7.15, 1.02, 1.35), 0.03, 1)
+    s.box((0.42, 0.22, 1.25), "coral", WOOD, at(-7.15, -1.02, 0.62), 0.03, 1)
+    s.box((0.10, 1.55, 2.55), "coral", WOOD, at(-7.75, 1.75, 1.28) @ turn("Z", 68), 0.04, 1)
+    s.box((2.9, 0.10, 3.0), "dado", MATTE, at(-8.8, 4.3, 1.5), 0.02, 1)
+    s.box((2.4, 1.5, 0.03), "dado", CLOTH, at(-8.9, 0, 0.015), 0.01, 1)
+    # rug
+    s.lathe([(0.001, 0), (4.6, 0), (4.6, 0.03), (0.001, 0.035)], "rug", CLOTH, at(0.0, 0, 0) @ scaled(1.24, 0.72, 1), 60)
+    for r, c in ((4.25, "cream"), (3.2, "coral"), (2.1, "sun")):
+        s.lathe([(r - 0.10, 0.0365), (r + 0.10, 0.0365)][::-1], c, CLOTH, at(0, 0, 0) @ scaled(1.24, 0.72, 1), 60)
+    # along the back wall: shelf, bed, desk with a globe
+    for z in (0.12, 0.92, 1.72, 2.5):
+        s.box((2.5, 0.55, 0.08), "oak", WOOD, at(-4.9, 4.02, z), 0.02, 1)
+    for x in (-6.15, -3.65):
+        s.box((0.09, 0.58, 2.55), "oak2", WOOD, at(x, 4.02, 1.28), 0.02, 1)
+    rng = random.Random(3)
+    for k in range(3):
+        x = -6.0
+        while x < -3.95:
+            w, h = rng.uniform(0.09, 0.2), rng.uniform(0.4, 0.62)
+            if rng.random() < 0.84:
+                s.box((w * 0.92, 0.38, h), rng.choice(("coral", "sun", "mint", "blue", "lilac", "cream", "pink")), MATTE, at(x + w / 2, 3.98, 0.17 + k * 0.80 + h / 2) @ turn("Y", 0 if rng.random() < 0.8 else 9), 0.012, 1)
+            x += w
+    s.ball(0.30, "sun", MATTE, at(-5.4, 4.0, 2.84), 14, 10)
+    s.box((0.55, 0.4, 0.4), "blue", MATTE, at(-4.4, 4.0, 2.74) @ turn("Z", 12), 0.05)
+    s.box((4.0, 1.5, 0.42), "oak", WOOD, at(-0.6, 3.55, 0.30), 0.06)
+    s.box((3.9, 1.42, 0.34), "white", CLOTH, at(-0.6, 3.55, 0.62), 0.14, 3)
+    s.box((2.7, 1.52, 0.26), "lilac", CLOTH, at(-1.2, 3.50, 0.76), 0.12, 3)
+    s.box((0.55, 1.52, 0.30), "cream", CLOTH, at(0.15, 3.50, 0.78), 0.13, 3)
+    s.box((0.85, 1.0, 0.32), "sun", CLOTH, at(0.95, 3.55, 0.94) @ turn("Y", -16), 0.14, 3)
+    for x in (-2.65, 1.45):
+        s.box((0.14, 1.55, 1.25 if x > 0 else 0.95), "oak2", WOOD, at(x, 3.55, 0.6 if x > 0 else 0.48), 0.06)
+        for y in (2.85, 4.25):
+            s.ball(0.11, "coral", MATTE, at(x, y, 1.3 if x > 0 else 1.02), 10, 8)
+    # window: the sun comes in from the front, so this one shows the sky
+    s.box((2.5, 0.12, 2.0), "white", MATTE, at(-0.6, 4.33, 2.75), 0.04, 1)
+    s.box((2.24, 0.10, 1.76), "blue", 14, at(-0.6, 4.29, 2.75), 0.0)
+    s.box((0.07, 0.14, 1.76), "white", MATTE, at(-0.6, 4.25, 2.75), 0.01, 1)
+    s.box((2.24, 0.14, 0.07), "white", MATTE, at(-0.6, 4.25, 2.85), 0.01, 1)
+    for k in (-1, 1):
+        for i in range(6):
+            X = -0.6 + k * (1.45 - i * 0.10)
+            s.tube([(X, 4.18, 3.95), (X + k * 0.02, 4.14, 2.9), (X + k * 0.12, 4.18, 1.65)], 0.075, "sun" if i % 2 else "cream", CLOTH, 7)
+    s.tube([(-2.4, 4.16, 3.98), (1.2, 4.16, 3.98)], 0.035, "oak2", WOOD, 7)
+    for x, z, w, h, c in ((2.35, 2.9, 0.75, 0.95, "coral"), (3.2, 2.45, 0.6, 0.6, "mint")):
+        s.box((w + 0.14, 0.08, h + 0.14), "oak", WOOD, at(x, 4.33, z), 0.03, 1)
+        s.box((w, 0.06, h), "cream", MATTE, at(x, 4.29, z), 0.0)
+        s.ball(0.22, c, MATTE, at(x, 4.27, z - 0.05), 14, 8, (1, 0.12, 1.1))
+        for e in (-1, 1):
+            s.ball(0.09, c, MATTE, at(x + e * 0.15, 4.265, z + 0.2), 10, 6, (1, 0.12, 1))
+    # a tent of blankets over two chairs
+    for y0, y1, c in ((-1.3, 0.3, "coral"), (0.3, 1.9, "cream")):
+        rows, faces, n, m = [], [], 14, 8
+        for j in range(m + 1):
+            for i in range(n + 1):
+                u, v = i / n, j / m
+                y = y0 + (y1 - y0) * v
+                sag = -0.22 * math.sin(math.pi * ((y + 1.3) / 3.2)) ** 2
+                x = 4.4 + 3.1 * u
+                z = 0.10 + 2.35 * min(1, u * 2.1) ** 0.7 + sag * min(1, u * 2) + 0.05 * math.sin(y * 9 + u * 3) * (1 - u * 0.6)
+                rows.append((x, y + 0.8, z))
+        for j in range(m):
+            for i in range(n):
+                faces.append((j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i))
+        s.add(rows, faces, c, CLOTH)
+    for i in range(14):
+        s.ball(0.06, "paper", GLOW, at(4.0 + i * 0.27, 4.20, 3.55 - 0.45 * math.sin(math.pi * i / 13)), 7, 6)
+    s.tube([(4.0 + i * 0.27, 4.22, 3.60 - 0.45 * math.sin(math.pi * i / 13)) for i in range(14)], 0.012, "green2", MATTE, 5)
+    # toys that nobody hides behind, near the walls
+    s.lathe([(0.001, 0), (0.5, 0), (0.62, 0.7), (0.66, 0.76), (0.56, 0.78), (0.001, 0.70)], "straw", CLOTH, at(3.4, 3.7, 0), 20)
+    for k, c in enumerate(("coral", "blue", "sun", "mint")):
+        s.ball(0.24, c, MATTE, at(3.4 + 0.27 * math.cos(k * 1.6), 3.7 + 0.24 * math.sin(k * 1.6), 0.88), 12, 9)
+    for k in range(5):
+        s.box((0.55, 0.34, 0.30), ("coral", "blue", "sun", "mint", "lilac")[k], WOOD, at(-6.2 + k * 0.58, -4.05, 0.17), 0.05, 1)
+        s.ball(0.10, "ink", METAL, at(-6.35 + k * 0.58, -4.23, 0.08), 8, 6, (1, 0.4, 1))
+        s.ball(0.10, "ink", METAL, at(-6.05 + k * 0.58, -4.23, 0.08), 8, 6, (1, 0.4, 1))
+    s.box((0.22, 0.24, 0.30), "coral", WOOD, at(-6.25, -4.05, 0.45), 0.04, 1)
+
+    # ---- cover that can be moved. Each lies round its own middle.
+    c = new("cushion", 0.5)
+    c.box((0.66, 1.86, 1.42), "coral", CLOTH, at(0, 0, 0.76), 0.26, 4)
+    for z in (0.12, 1.40):
+        c.tube([(0.02, -0.82, z), (0.02, 0.82, z)], 0.045, "cream", CLOTH, 6)
+    c.ball(0.08, "sun", CLOTH, at(-0.33, 0, 0.76), 10, 7, (0.6, 1, 1))
+    b = new("box", 0.6)
+    b.box((1.36, 1.36, 1.30), "card", MATTE, at(0, 0, 0.66), 0.03, 1)
+    b.box((1.38, 0.16, 1.31), "straw", MATTE, at(0, 0, 0.665), 0.01, 1)
+    for x, a in ((-0.82, 28), (0.82, -28)):
+        b.box((0.55, 1.30, 0.035), "card2", MATTE, at(x, 0, 1.42) @ turn("Y", a), 0.01, 1)
+    b.box((0.02, 0.42, 0.42), "card2", MATTE, at(-0.69, -0.32, 0.62), 0.0)
+    k = new("books", 0.45)
+    z, rng = 0.0, random.Random(5)
+    for i, col in enumerate(("blue", "sun", "coral", "mint", "lilac")):
+        h = (0.17, 0.13, 0.18, 0.12, 0.15)[i]
+        m = at(rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.05), z + h / 2) @ turn("Z", rng.uniform(-9, 9))
+        k.box((0.84 - 0.05 * i, 1.42 - 0.08 * i, h), col, MATTE, m, 0.02, 1)
+        k.box((0.80 - 0.05 * i, 1.38 - 0.08 * i, h * 0.72), "white", MATTE, m @ at(0.04, -0.03, 0), 0.005, 1)
+        z += h
+    k = new("blocks", 0.45)
+    letters = ("coral", "blue", "sun", "mint", "pink")
+    for i, (y, z, a) in enumerate(((-0.55, 0.22, 6), (0.0, 0.22, -4), (0.56, 0.22, 9), (-0.28, 0.64, -8), (0.30, 0.64, 4))):
+        k.box((0.50, 0.50, 0.42), letters[i], WOOD, at(0, y, z) @ turn("Z", a), 0.05)
+        for d in (-1, 1):
+            k.box((0.02, 0.32, 0.26), "white", MATTE, at(0, y, z) @ turn("Z", a) @ at(d * 0.25, 0, 0), 0.0)
+    k = new("pouf", 0.5)
+    k.lathe([(0.001, 0), (0.55, 0.02), (0.66, 0.16), (0.68, 0.36), (0.62, 0.58), (0.42, 0.69), (0.10, 0.70), (0.001, 0.68)], "mint", CLOTH, steps=28)
+    for i in range(10):
+        a = i * TAU / 10
+        k.tube([(0.10 * math.cos(a), 0.10 * math.sin(a), 0.705), (0.45 * math.cos(a), 0.45 * math.sin(a), 0.685), (0.665 * math.cos(a), 0.665 * math.sin(a), 0.50), (0.69 * math.cos(a), 0.69 * math.sin(a), 0.30), (0.57 * math.cos(a), 0.57 * math.sin(a), 0.04)], 0.022, "cream", CLOTH, 5)
+    k.ball(0.09, "sun", CLOTH, at(0, 0, 0.70), 10, 7, (1, 1, 0.5))
+
+    # ---- the rabbit, with a colander for a helmet and a towel for a cape
+    r = new("rabbit", 0.35)
+    r.lathe([(0.001, 0.20), (0.19, 0.21), (0.28, 0.33), (0.27, 0.50), (0.20, 0.68), (0.13, 0.78)], "bunny", CLOTH, scaled(1, 0.9, 1), 20)
+    r.ball(0.17, "white", CLOTH, at(0, 0.12, 0.46), 14, 10, (1, 0.85, 1.2))
+    r.ball(0.255, "bunny", CLOTH, at(0, 0.02, 0.96), 20, 14, (1.05, 0.95, 0.95))
+    r.ball(0.11, "white", CLOTH, at(0, 0.22, 0.89), 12, 9, (1.3, 0.8, 0.8))
+    r.ball(0.035, "inner", CLOTH, at(0, 0.315, 0.93), 8, 6, (1.4, 0.8, 0.9))
+    for e in (-1, 1):
+        r.ball(0.036, "ink", METAL, at(e * 0.105, 0.235, 1.0), 9, 7, (1, 0.7, 1.35))
+        r.ball(0.05, "inner", CLOTH, at(e * 0.175, 0.185, 0.90), 9, 7, (1, 0.5, 0.8))
+        line = bezier((e * 0.10, -0.02, 1.16), (e * 0.13, -0.05, 1.38), (e * 0.19, -0.07, 1.55), (e * 0.25, -0.10, 1.70), 8)
+        r.tube(line, lambda u: 0.055 + 0.035 * math.sin(math.pi * min(1, u * 0.9 + 0.1)), "bunny", CLOTH, 10)
+        r.tube([p + Vector((0, 0.055, 0)) for p in line[2:8]], lambda u: 0.030 + 0.018 * math.sin(math.pi * u), "inner", CLOTH, 8)
+    r.lathe([(0.29, 1.035), (0.305, 1.05), (0.285, 1.09), (0.235, 1.19), (0.14, 1.265), (0.001, 1.29)], "metal", METAL, steps=24)
+    r.lathe([(0.36, 1.03), (0.36, 1.045), (0.28, 1.06), (0.28, 1.04)], "metal", METAL, steps=24)
+    for i in range(12):
+        a = i * TAU / 12
+        r.ball(0.020, "ink", MATTE, at(0.262 * math.cos(a), 0.262 * math.sin(a), 1.14), 6, 5)
+    cape, faces = [], []
+    for j in range(7):
+        for i in range(9):
+            u, v = i / 8 - 0.5, j / 6
+            cape.append((u * (0.34 + 0.62 * v), -0.20 - 0.24 * v - 0.05 * math.cos(u * 9), 0.80 - 0.62 * v))
+    for j in range(6):
+        for i in range(8):
+            faces.append((j * 9 + i, j * 9 + i + 1, (j + 1) * 9 + i + 1, (j + 1) * 9 + i))
+    r.add(cape, faces, "red", CLOTH, extra=[0.10 * (j / 6) ** 1.5 for j in range(7) for _ in range(9)])
+    r.lathe([(0.13, 0.76), (0.18, 0.775), (0.17, 0.82), (0.12, 0.825)], "red", CLOTH, steps=16)
+    a = new("paw", 0.3, joint=(0.20, 0, 0.66))
+    a.tube(bezier((0.18, 0, 0.68), (0.28, 0.02, 0.62), (0.31, 0.08, 0.52), (0.28, 0.15, 0.44), 6), lambda u: 0.066 - 0.008 * u, "bunny", CLOTH, 9)
+    a.ball(0.075, "white", CLOTH, at(0.275, 0.17, 0.425), 10, 8)
+    f = new("foot", 0.3, joint=(0.13, 0, 0.26))
+    f.tube([(0.13, 0, 0.30), (0.135, 0, 0.10)], 0.09, "bunny", CLOTH, 9)
+    f.ball(0.10, "white", CLOTH, at(0.135, 0.09, 0.065), 11, 8, (0.9, 1.85, 0.65))
+
+    # ---- a bear. Its fur takes the color given to the copy.
+    r = new("bear", 0.35)
+    r.lathe([(0.001, 0.18), (0.24, 0.19), (0.37, 0.34), (0.38, 0.54), (0.29, 0.76), (0.17, 0.88)], "bear", COAT, scaled(1, 0.9, 1), 20)
+    r.ball(0.25, "snout", CLOTH, at(0, 0.15, 0.50), 16, 11, (1, 0.85, 1.15))
+    r.ball(0.29, "bear", COAT, at(0, 0.02, 1.08), 20, 14, (1.10, 0.95, 0.95))
+    r.ball(0.125, "snout", CLOTH, at(0, 0.25, 1.01), 14, 10, (1.2, 0.9, 0.85))
+    r.ball(0.048, "ink", METAL, at(0, 0.355, 1.055), 9, 7, (1.3, 0.8, 0.9))
+    for e in (-1, 1):
+        r.ball(0.034, "ink", METAL, at(e * 0.115, 0.265, 1.135), 8, 6)
+        r.ball(0.105, "bear", COAT, at(e * 0.235, 0.0, 1.30), 12, 9, (1, 0.6, 1))
+        r.ball(0.065, "snout", CLOTH, at(e * 0.235, 0.045, 1.30), 10, 7, (1, 0.5, 1))
+    # a folded paper hat
+    r.add([(x, y + d, z) for d in (-0.17, 0.17) for x, y, z in ((-0.33, 0, 1.27), (0.33, 0, 1.27))] + [(-0.02, 0, 1.70), (0.02, 0, 1.70)], [(0, 1, 5, 4), (3, 2, 4, 5), (2, 0, 4), (1, 3, 5)], "sun", MATTE)
+    r.add([(x, y + d, z) for d in (-0.19, 0.19) for x, y, z in ((-0.36, 0, 1.25), (0.36, 0, 1.25), (0.33, 0, 1.38), (-0.33, 0, 1.38))], [(0, 1, 2, 3), (5, 4, 7, 6)], "cream", MATTE)
+    a = new("bearpaw", 0.3, joint=(0.28, 0, 0.74))
+    a.tube(bezier((0.25, 0, 0.76), (0.37, 0.02, 0.70), (0.41, 0.09, 0.58), (0.36, 0.18, 0.48), 6), lambda u: 0.092 - 0.008 * u, "bear", COAT, 9)
+    a.ball(0.10, "snout", CLOTH, at(0.355, 0.20, 0.465), 10, 8)
+    f = new("bearfoot", 0.3, joint=(0.17, 0, 0.26))
+    f.tube([(0.17, 0, 0.30), (0.18, 0, 0.10)], 0.12, "bear", COAT, 9)
+    f.ball(0.125, "snout", CLOTH, at(0.18, 0.08, 0.08), 11, 8, (0.95, 1.45, 0.68))
+    p = new("pillow", 0.3, False)
+    p.box((0.46, 0.34, 0.15), "white", COAT, None, 0.07, 3)
+    return parts
+
+
+levels.SETS = {"house": house, "fort": fort}
 if __name__ == "__main__":
     levels.main()
