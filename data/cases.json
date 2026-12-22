@@ -1393,7 +1393,7 @@
   ],
   "problem": "With physically based specular, large distant surfaces behaved like giant mirrors. Normal map mips average the bumps away while the gloss stays as sharp as it was authored.",
   "takeaway": "Treyarch measures the variance of the normal map when textures are built and folds it into the authored gloss, so a surface gets rougher as its bumps disappear into the mips. This solved most of their specular intensity problems and tends to reduce specular aliasing.",
-  "tradeoff": "Normals and gloss both have to be known when the textures are converted, and variance from vertex normals is not covered. Gloss maps were still the most important textures and the hardest for artists to author."
+  "tradeoff": "Normals and gloss both have to be known when the textures are converted, and variance from vertex normals is not covered. Gloss maps turned out to be perhaps the most important textures and also the most difficult to author."
  },
  {
   "game": "A Short Hike",
@@ -1483,7 +1483,7 @@
   ],
   "problem": "Artists could not get convincing cloth out of the default microfacet model. It assumes a surface of small mirrors, while textiles seen up close are made of fibers.",
   "takeaway": "Alongside GGX, the game has a cloth BRDF based on Ashikhmin's velvet distribution, with a soft broad lobe and fuzz toward the rim, and separate models for surfaces such as skin, hair and anisotropic materials.",
-  "tradeoff": "Compositing cloth with GGX, which allows water on fabric, means evaluating both and blending them, which is expensive. Ambient specular needed its own probes convolved for cloth, and the match was still not close."
+  "tradeoff": "Compositing cloth with GGX, which allows water on fabric, means evaluating both and blending them, which is expensive. Ambient specular needed its own probes convolved for cloth, and the authors still wanted a closer fit."
  },
  {
   "game": "The Last of Us Part II",
@@ -1544,7 +1544,7 @@
   ],
   "problem": "Wave Function Collapse makes neighboring modules fit, but it does not know that it is making a level, or whether troops can walk from the beach to the houses.",
   "takeaway": "The island is collapsed from about 300 modules, starting with rules such as sky around the outside and water at the bottom. Each module carries a simple idea of how it can be walked, a heuristic keeps the walkable area growing, and islands without enough beach are discarded.",
-  "tradeoff": "On a contradiction the generator does not backtrack. It reloads the state reached by the initial rules and collapses again. Generation time grows much faster than island size, so the game stays with small islands."
+  "tradeoff": "On a contradiction the generator does not backtrack. It reloads the state reached by the initial rules and collapses again. Generation time grows much faster than island size, which hurts less on small islands."
  },
  {
   "game": "Dead Cells",
