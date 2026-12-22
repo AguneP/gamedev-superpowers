@@ -153,11 +153,12 @@
    "network-interpolation",
    "fixed-timestep",
    "data-oriented-design",
-   "entity-component-system"
+   "entity-component-system",
+   "untangling-the-update-loop"
   ],
-  "takeaway": "An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter.",
-  "problem": "Fast-paced abilities and competitive hit detection fall apart when client prediction and server reconciliation cannot cleanly rewind gameplay state.",
-  "tradeoff": "Pairing a fixed simulation tick with an ECS layout makes resimulation clean and predictable, but requires every gameplay system to be built around clean state separation."
+  "takeaway": "An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame.",
+  "problem": "Fast abilities and competitive hit detection need a game state that can be rewound and simulated again. Some systems also kept state of their own behind global accessors, and when the killcam added a second game world, that code broke.",
+  "tradeoff": "The rules force problems to be solved in particular ways, and every gameplay system has to follow them. Ford's case is that the result is consistent, decoupled code that can be maintained."
  },
  {
   "game": "Marvel's Spider-Man",
@@ -1379,21 +1380,6 @@
   "problem": "So that a defender has time to react to someone rounding a corner, the team required 128-tick servers. Hosting them affordably meant a 2.34 ms budget per frame, and early builds took 50 ms.",
   "takeaway": "Give each subsystem a budget and track it. Sending remote procedure calls when state changes, in place of polling replicated variables, was often 100 to 10,000 times faster. The server animates every fourth frame, interpolates when it rewinds to check a hit, and skips animation during the buy phase.",
   "tradeoff": "With remote calls, designers and engineers have to think harder about where each one goes and handle cases such as a reconnecting player."
- },
- {
-  "game": "Overwatch",
-  "studio": "Blizzard Entertainment",
-  "title": "Overwatch Gameplay Architecture and Netcode",
-  "by": "Timothy Ford",
-  "venue": "GDC",
-  "year": 2017,
-  "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
-  "concepts": [
-   "untangling-the-update-loop"
-  ],
-  "problem": "Some systems kept state of their own and reached one another through global accessors. The coupling grew, and when the killcam added a second game world, code that assumed there was only one of each system broke.",
-  "takeaway": "Components hold state and no behavior, systems hold behavior and no state, and systems run in a set tick order. One-off state moved into singleton components. Large side effects such as impact effects are queued as records and created by one system later in the frame, which can also budget them or spread a burst over several frames.",
-  "tradeoff": "The rules force problems to be solved in particular ways. Ford's case is that the result is consistent, decoupled code that can be maintained."
  },
  {
   "game": "Overwatch",
