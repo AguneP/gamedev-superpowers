@@ -291,5 +291,300 @@
    },
    "caveat": "These were students and their own coursework, not game teams, and the study measures predictions, not what a fixed deadline does to the result."
   }
+ },
+ {
+  "slug": "finishing-a-game",
+  "num": "418",
+  "name": "Finishing a game",
+  "level": "intro",
+  "tagline": "The part still to do is bigger than it looks from the start",
+  "text": "A character that runs and jumps can be on screen in a weekend, and it looks like half a game. It is not. ==Finishing== is everything around that toy: menus, screen transitions, saving and loading, an ending, a store page, and the bugs that show up when a stranger plays. Derek Yu, who made Spelunky, treats finishing as a skill of its own, one that improves with practice.\n\nGuessing how long it will take goes wrong in one direction. In a 1994 study, psychology students who were close to done with their honours theses expected to hand in after about 34 days. It took them about 55, and only 30% met the date they gave. People picture how the work should go and look less at how long similar work took before. This is the ==planning fallacy==.\n\nThe way through is to see the hidden work early and then spend less on it. Build a thin path from the title screen to an ending before adding content, count the hours you really have each week, and cut features when the two do not fit. David Wehle made The First Tree in about 18 months of nights and weekends, roughly 1,000 hours, and estimates that licensed assets saved about 600 more. The cost was part of the game first imagined: The First Tree came out short, at one and a half to two hours.",
+  "sections": [
+   [
+    "When to use it",
+    "From the first week of any project you mean to release, and again when a game has looked nearly done for months. A prototype built to answer one question is different: answer the question and throw the prototype away."
+   ],
+   [
+    "Implementation example",
+    "```\nOne thin path, before any content:\n  title -> new game / continue -> one level\n  pause -> settings (volume, controls, screen) -> quit\n  die or win -> a way back to the title\n  save on exit, load on start\n  an export that runs on another computer\n\nEach week:\n  hours you really had:         10\n  items left on the list:       63\n  items closed, last 4 weeks:   2, 4, 3, 3  -> about 3 a week\n  weeks left at that rate:      21\n  launch date:                  in 12 weeks  -> cut now\n```"
+   ],
+   [
+    "Common mistakes",
+    "Counting features that exist as features that are done. Starting over because the code is messy. Adding the new idea to this game instead of saving it for the next one. Building an engine or tools the game does not need. Leaving menus, saves and the first export to the last week."
+   ]
+  ],
+  "related": [
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "learning-from-postmortems",
+    "Learning from postmortems"
+   ],
+   [
+    "early-access",
+    "Early access"
+   ]
+  ],
+  "brain": {
+   "fact": "People predict their own finishing times too kindly. Students close to done with their theses expected to need 33.9 more days and took 55.5, and only about 30% met their own date. They planned from how the work should go, and made little use of how long similar work had taken before.",
+   "source": {
+    "kind": "paper",
+    "title": "Exploring the \"planning fallacy\": Why people underestimate their task completion times",
+    "by": "Roger Buehler, Dale Griffin, Michael Ross",
+    "year": 1994,
+    "venue": "Journal of Personality and Social Psychology 67(3)",
+    "doi": "10.1037/0022-3514.67.3.366",
+    "why": "Compares people's predictions with when they actually finished, across five studies."
+   },
+   "caveat": "Measured on university students and their own tasks, not on game teams."
+  }
+ },
+ {
+  "slug": "learning-from-postmortems",
+  "num": "419",
+  "name": "Learning from postmortems",
+  "level": "core",
+  "tagline": "Other teams wrote down what went wrong. Read it before it happens to you",
+  "text": "A ==postmortem== is a team's account of its own project: what went right, what went wrong and what they would change. Game developers publish many of them, in articles and talks. One tells a story. A few hundred show which problems keep coming back.\n\nResearchers at Rochester Institute of Technology and Microsoft Research read 155 postmortems from Gamasutra. Among the things that went wrong, the most common were obstacles (in 37% of them), schedule (25%), development process (24%) and game design (22%). Another group collected 927 problems from 200 postmortems written from 1997 to 2019. Technical problems and game design were the two largest types, and the authors found that the main ==root causes== had to do with people more than with technology.\n\nThe cost is bias. Both samples lean on games that were released, described by people who choose what to tell, and a project that died early rarely gets a write-up. Use the lists to ask better questions about your own plan, not as odds. Then write your own while the project is fresh: what you expected, what happened and what you will change, with dates taken from version control and the bug tracker instead of memory.",
+  "sections": [
+   [
+    "When to use it",
+    "Before a project, to collect risks from games like yours. After a milestone or a release, to write your own. A short one after each milestone catches what a single one at the end would forget."
+   ],
+   [
+    "Implementation example",
+    "```\nPostmortem: <project>, <milestone>, written <date>\n\nWhat we set out to do, and by when\nWhat happened, with dates from commits and the tracker\nWhat went right: keep doing it, and why it worked\nWhat went wrong:\n  problem -> cause we can point to -> cost in days -> change\nActions: one owner and one date each\nQuestions we could not answer\n```"
+   ],
+   [
+    "Common mistakes",
+    "Listing complaints with no causes. Naming a person as the cause, which teaches the team to hide the next problem. Ending with no actions, or actions with no owner. Copying another studio's fix without checking that you have the same problem."
+   ]
+  ],
+  "related": [
+   [
+    "finishing-a-game",
+    "Finishing a game"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "build-automation",
+    "Automatic builds"
+   ]
+  ]
+ },
+ {
+  "slug": "version-control-for-games",
+  "num": "420",
+  "name": "Version control for games",
+  "level": "core",
+  "tagline": "Code merges. Textures, models and sound do not",
+  "text": "Version control keeps the history of a project and lets several people work on it at once. With text, changes to different lines merge by themselves. A game is also full of ==binary files==, such as textures, sound and models, and two edits to one of those cannot be merged: somebody's work is thrown away. At Rare, Jafar Soltani put the content of Sea of Thieves at about 95% binary.\n\nThree habits help. Keep large files in ==Git LFS==, which puts a small pointer in the repository and the file itself on a server, or use another system that handles them, such as Perforce. ==Lock== a file that cannot be merged, so one person edits it at a time. And split the files that everyone touches: Unreal's One File Per Actor saves each actor on its own, so two people can build in one level, and Unity can merge scenes and prefabs saved as text with its UnityYAMLMerge tool.\n\nThe cost is friction and setup. A lock makes someone wait. LFS rules should be in place before the first large file is committed, because adding them later leaves the old history as it was. Hosts also set limits: GitHub blocks ordinary files over 100 MiB (read in December 2026).",
+  "sections": [
+   [
+    "When to use it",
+    "From the first commit of any project, even alone: it is the way back from a broken scene. Locking and large-file storage matter as soon as two people edit art or levels."
+   ],
+   [
+    "Implementation example",
+    "```\n# .gitattributes, committed before the first asset\n*.psd filter=lfs diff=lfs merge=lfs -text lockable\n*.fbx filter=lfs diff=lfs merge=lfs -text lockable\n*.wav filter=lfs diff=lfs merge=lfs -text\n\n# .gitignore: folders the engine makes again\n[Ll]ibrary/          # Unity\n[Tt]emp/             # Unity\n.godot/              # Godot\nIntermediate/        # Unreal\nSaved/               # Unreal\nDerivedDataCache/    # Unreal\n\n# around an edit to a lockable file\ngit lfs lock art/hero.psd\ngit lfs unlock art/hero.psd     # after the push\n```"
+   ],
+   [
+    "Common mistakes",
+    "Committing large files first and adding LFS later. Committing the engine's cache folders. Two people editing one big scene and merging by picking a side. Keeping the only copy of the project on one computer, or calling a shared drive version control."
+   ]
+  ],
+  "related": [
+   [
+    "build-automation",
+    "Automatic builds"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "finishing-a-game",
+    "Finishing a game"
+   ]
+  ]
+ },
+ {
+  "slug": "build-automation",
+  "num": "421",
+  "name": "Automatic builds",
+  "level": "core",
+  "tagline": "One command makes the game, and a machine runs it on every change",
+  "text": "\"It works on my machine\" is how a team finds out, the night before a demo, that the game does not build. ==Build automation== means a script turns a clean copy of the project into a playable game with one command, and a server runs it when something changes. Martin Fowler describes the wider habit, ==continuous integration==: everyone merges into the main line at least daily, and each merge is checked by an automated build and tests.\n\nRare did this on Sea of Thieves. By Jafar Soltani's account there were about 40,000 automated tests, a broken build locked the repository while the change was backed out, which the team tried to do within about ten minutes, and the time from a change to a build a player could play fell from a week or two to about six hours. Riot's Legends of Runeterra team ran around 100 full pipeline runs a day, each about an hour.\n\nThe cost is that the pipeline is a product of its own. Machines, licences and scripts need care, and a test that fails at random teaches people to ignore red. Start with one command that builds, run it on every push or every night, then add a test that starts the game and reaches a level.",
+  "sections": [
+   [
+    "When to use it",
+    "As soon as there is a second person, a second platform or a release date. Alone on a jam, one export script is enough. A nightly build is the cheapest step; a build on each change finds the change that broke it sooner."
+   ],
+   [
+    "Implementation example",
+    "```\n#!/bin/sh\n# build.sh: from a clean checkout to a playable build, no clicks\nset -e\nmkdir -p build\ngodot --headless --export-release \"Windows Desktop\" build/game.exe\n# Unity: Unity -batchmode -quit -projectPath . \\\n#        -executeMethod Builder.Windows -logFile build/unity.log\n\n# then start the result with a test flag that your game reads:\n# load a level, run a few seconds, exit 0 or 1\n\nOn the server: run it on every push, keep the build and its log,\nand tell the author when it fails.\n```"
+   ],
+   [
+    "Common mistakes",
+    "A build that works on one machine because of something installed by hand. Letting a red build stay red. Tests that fail now and then and get run again until they pass. A pipeline so slow that people stop waiting for it."
+   ]
+  ],
+  "related": [
+   [
+    "version-control-for-games",
+    "Version control for games"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ]
+  ]
+ },
+ {
+  "slug": "store-page-and-wishlists",
+  "num": "422",
+  "name": "Store pages, wishlists and demos",
+  "level": "intro",
+  "tagline": "Your page is judged in seconds, long before anyone plays",
+  "text": "Months before release, a game needs a place where an interested person can say \"tell me when it is out\". On Steam that is a ==Coming Soon page== with a ==wishlist== button, and people who added the game get an email when it releases. Steam requires the page to be up at least two weeks before launch. Valve advises publishing it as soon as you are ready to talk about the game, and says people who wishlist two years ahead can be just as likely to buy (rules read in December 2026).\n\nA visitor gives the page little time. Valve warns that in Steam's Discovery Queue you may have under ten seconds, and that people may watch without sound, so the first trailer should be mostly gameplay, seen as the player sees it. Timing counts too. The First Tree had about 12,000 wishlists at launch, and David Wehle regrets that its page was not yet up when a Reddit post took off a month before the page appeared.\n\nA ==demo== lets people try the game, and is one more build to test and keep working. Valve generally suggests waiting until launch, unless players need to touch the game to understand it. Steam Next Fest, held in February, June and October, puts demos of unreleased games in front of players for a week, and each game can take part once.",
+  "sections": [
+   [
+    "When to use it",
+    "Open the page once the art direction and the core of the game are settled enough to show, and well before release. A jam game that will not be sold may need no more than a web build and a short description."
+   ],
+   [
+    "Implementation example",
+    "```\nRead the page as a stranger with five seconds:\n  capsule:            art and name, readable when small\n  short description:  genre, what you do, what is different\n  trailer, first 5 s: gameplay with the HUD, no logos first\n  sound off:          does the trailer still make sense?\n\nSteam timeline (check the current pages):\n  submit the page     7 business days before it must be live\n  page public         2 weeks before release at the very least\n  Next Fest           once, with a public demo\n```"
+   ],
+   [
+    "Common mistakes",
+    "A trailer that opens with logos and a slow camera. Review quotes, awards or discount text on a capsule, which Steam's rules do not allow. Publishing the page the week of launch. A demo made as an afterthought. Reading a wishlist count as a sales forecast: Valve says there is no formula."
+   ]
+  ],
+  "related": [
+   [
+    "early-access",
+    "Early access"
+   ],
+   [
+    "finishing-a-game",
+    "Finishing a game"
+   ],
+   [
+    "age-ratings",
+    "Age ratings"
+   ]
+  ],
+  "brain": {
+   "fact": "People form a view of how attractive a web page looks within about 50 milliseconds, and those quick ratings agree closely with ratings of visual appeal made after a longer look.",
+   "source": {
+    "kind": "paper",
+    "title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
+    "by": "Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown",
+    "year": 2006,
+    "venue": "Behaviour & Information Technology 25(2)",
+    "doi": "10.1080/01449290500330448",
+    "why": "Volunteers rated web pages seen for 50 ms much as they did after longer viewing."
+   },
+   "caveat": "Measured on web pages and visual appeal, not on game store pages, trust or buying."
+  }
+ },
+ {
+  "slug": "early-access",
+  "num": "423",
+  "name": "Early access",
+  "level": "core",
+  "tagline": "Sell a playable game before it is done, and finish it in public",
+  "text": "==Early access== sells a game while it is still being made, so that players can play it, report back and shape what comes next. Steam's rules, read in December 2026, are blunt about what it is not: not a pre-purchase, not something to launch with nothing playable or only to raise money, and not a place for specific promises about the future.\n\nResults differ enormously. Valheim sold 5 million copies in its first month of early access. 20XX sold 64 on its first day. Batterystaple Games then patched it every other Wednesday for about two and a half years, and it had sold more than 220,000 copies by the time Chris King told the story in 2019.\n\nThe cost is that ==you only launch once==. First impressions form on the unfinished version, updates become a public duty, and a roadmap reads as a promise. Iron Gate released Valheim with part of its world finished and the rest absent, instead of all of it half made. Jonathan Smårs of Iron Gate adds that if you have to ask whether your game suits early access, the answer is probably no, above all for a story meant to be played once.",
+  "sections": [
+   [
+    "When to use it",
+    "When the game is already fun to play, gains from the time of many players (replayable, co-operative or built from systems), and you can keep updating it for as long as it takes. Not for a short story game, a game with nothing playable yet, or a finished game looking for a second launch."
+   ],
+   [
+    "Implementation example",
+    "```\nBefore launch, write down:\n  what is in the build today, and what a session is like\n  how 1.0 should differ, with no dates you cannot keep\n  price now and later\n  an update rhythm you can hold in a bad month\n  where reports arrive, and who reads them\n  saves: carry a version number, migrate or say they break\n\nEach update:\n  plain notes: added / changed / fixed / known problems\n  does an old save load? say so before the patch\n```"
+   ],
+   [
+    "Common mistakes",
+    "Launching to pay the bills with a game that is not yet fun. Publishing a roadmap with dates. Breaking saves without warning. Going quiet: Steam shows a notice when a game has had no new build, or no update post, for more than 12 months."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "save-migrations",
+    "Save formats and migrations"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ]
+  ],
+  "brain": {
+   "fact": "Players tend to judge an unfinished game more kindly. In a study of Steam, games that had left early access had a median of 88% positive reviews during it and 69% after it.",
+   "source": {
+    "kind": "paper",
+    "title": "An empirical study of early access games on the Steam platform",
+    "by": "Dayi Lin, Cor-Paul Bezemer, Ahmed E. Hassan",
+    "year": 2018,
+    "venue": "Empirical Software Engineering 23(2)",
+    "doi": "10.1007/s10664-017-9531-3",
+    "why": "Compares reviews and update history of 1,182 early access games."
+   },
+   "caveat": "Review data, not an experiment: people who buy early may differ from later buyers, and they post fewer reviews."
+  }
+ },
+ {
+  "slug": "age-ratings",
+  "num": "424",
+  "name": "Age ratings",
+  "level": "core",
+  "tagline": "What is in the game, and where it is sold, decides who it is rated for",
+  "text": "An ==age rating== tells a buyer who a game suits, and console makers and many stores will not sell a game without one. There are several boards: PEGI in Europe, the ESRB in the United States, the USK in Germany, the Classification Board in Australia, and others. For digital games many stores use ==IARC==: you answer one questionnaire and receive ratings for many territories at no cost.\n\nBlood and swearing are not the only things that count, and the rules move. As read in December 2026: PEGI rates games submitted from June 2026 with paid random items 16, and with time-limited offers usually 12. Brazil, under its new law protecting children online, moved EA Sports FC 26 to not recommended under 18 because of loot boxes. Australia has rated games with paid chance-based purchases M, not recommended under 15, since September 2024. The ESRB prints a notice about in-game purchases beside the rating without changing the category.\n\nThe cost of getting it wrong is real. Steam has hidden games without a valid rating from customers in Germany since November 2024, the ESRB can fine publishers of boxed games up to 1 million dollars for undisclosed content, and a late surprise means cutting content or losing an audience. The developer of Agony reframed violent scenes to get an M rating instead of Adults Only, which console makers would not certify.",
+  "sections": [
+   [
+    "When to use it",
+    "Early in design for anything that touches violence, sex, drugs, gambling, paid random items or open chat; before submitting every release; and again when an update or add-on brings new content."
+   ],
+   [
+    "Implementation example",
+    "```\nContent log, kept from the first month:\n  violence:   cartoon, no blood            (level 3 boss)\n  language:   mild, two lines              (tavern)\n  gambling:   dice game, no real money     (act 2)  <- ask early\n  purchases:  cosmetic, fixed contents\n  chat:       text, with block and mute\n  unused:     cut cinematic still in build <- disclose or remove\n```"
+   ],
+   [
+    "Common mistakes",
+    "Finding out the rating at submission. Leaving cut content inside the build without declaring it. Adding loot boxes or timed offers in an update without answering the questionnaire again. Assuming one rating covers every country and store."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity systems"
+   ],
+   [
+    "reward-schedules",
+    "Reward schedules and drops"
+   ]
+  ]
  }
 ]

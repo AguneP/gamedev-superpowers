@@ -104,5 +104,11 @@
   "ok": true,
   "how": "manual",
   "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
+ },
+ "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated requests time out. Page read by hand: it gives the 22 September 2024 change and the M and R 18+ classifications."
  }
 }

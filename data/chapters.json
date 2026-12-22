@@ -619,7 +619,14 @@
      "preproduction-first-playable",
      "vertical-slice",
      "small-mixed-teams",
-     "fixed-time-variable-scope"
+     "fixed-time-variable-scope",
+     "finishing-a-game",
+     "learning-from-postmortems",
+     "version-control-for-games",
+     "build-automation",
+     "store-page-and-wishlists",
+     "early-access",
+     "age-ratings"
     ]
    }
   }

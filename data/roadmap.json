@@ -1784,7 +1784,7 @@
         },
         {
           "slug": "finishing-a-game",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Finishing a game",
           "level": "intro",
@@ -1798,7 +1798,7 @@
         },
         {
           "slug": "learning-from-postmortems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Learning from postmortems",
           "level": "core",
@@ -1816,7 +1816,7 @@
         },
         {
           "slug": "version-control-for-games",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Version control for games",
           "level": "core",
@@ -1838,7 +1838,7 @@
         },
         {
           "slug": "build-automation",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Automatic builds",
           "level": "core",
@@ -1856,7 +1856,7 @@
         },
         {
           "slug": "store-page-and-wishlists",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Store pages, wishlists and demos",
           "level": "intro",
@@ -1874,7 +1874,7 @@
         },
         {
           "slug": "early-access",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Early access",
           "level": "core",
@@ -1888,7 +1888,7 @@
         },
         {
           "slug": "age-ratings",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Age ratings",
           "level": "core",
