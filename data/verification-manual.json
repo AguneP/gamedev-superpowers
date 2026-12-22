@@ -99,5 +99,10 @@
   "ok": true,
   "how": "manual",
   "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://shmuplations.com/nishikado/": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
  }
 }

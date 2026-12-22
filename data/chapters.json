@@ -41,6 +41,16 @@
      "in-house-engines",
      "choosing-an-engine"
     ]
+   },
+   "play-history": {
+    "title": "How play was invented",
+    "description": "Run a war game by hand, tune an arcade ramp and see which rules and limits gave games their shapes.",
+    "lessons": [
+     "tabletop-roots-of-video-games",
+     "arcade-grammar-and-constraints",
+     "genre-inventions-and-design-grammar",
+     "hardware-limits-as-creative-catalysts"
+    ]
    }
   }
  },
