@@ -216,5 +216,174 @@
    "Draw order: each texture change is a new load from main memory",
    "Filter: three texels, four or one change the look and the pattern"
   ]
+ },
+ "first-raycasters": {
+  "prompt": "For a grid-maze renderer of your own, pick one of two ways to find walls and say which. Ray per column: walk the grid from the eye for each column and keep the depth of each hit. Wall follower: cast a ray at each edge of the view, start at the left hit and walk along solid tile edges, turning at inner and outer corners, until the right hit; before adding each point, trace back to the eye and end the current wall if something nearer covers it. Emit a wall segment when the tile's material changes. Either way keep one depth value per column so that sprites can be clipped. Cap the wall list and, on overflow, fall back to a ray per column and log the camera position and angle. Keep the simpler ray-per-column version as a reference image to compare against.",
+  "symptoms": [
+   "A retro wall renderer skips a wall at some angles",
+   "Walls vanish when the camera stands against a corner",
+   "Sprites show through walls in a grid renderer",
+   "A software maze renderer is too slow at higher resolution"
+  ],
+  "engines": {
+   "unity": "Build the grid as meshes and let the camera render them. For a software look, fill a Color32 array and upload it with Texture2D.SetPixels32 and Apply.",
+   "unreal": "Build the maze from instanced static meshes. A hand-written wall renderer has no place in the normal pipeline; keep it to a texture you update yourself, shown in UMG.",
+   "godot": "Use GridMap for the maze. For a software look, write an Image and update an ImageTexture with it."
+  },
+  "vr": "Do not show a column renderer in a headset: it assumes a level camera and walls that stand upright, and it cannot give a tilted head a correct view.",
+  "avoid": "Do not write either method inside an engine that already draws the maze as meshes. Do not use a wall follower for maps with diagonal or moving geometry. Prefer a ray per column unless a measurement on the target says it is too slow.",
+  "verify": "Render the same camera path with the follower and with a ray per column and count differing pixels, including positions right against corners, views down long corridors and every material change.",
+  "terms": [
+   "Hovertank 3-D",
+   "Catacomb 3-D",
+   "wall follower",
+   "raycasting",
+   "column renderer",
+   "compiled scaler"
+  ],
+  "levers": [
+   "Method of finding walls: work grows with walls in view or with screen columns",
+   "View width: fewer columns is less work for any per-column step",
+   "Wall texture: a solid color fills spans, a texture needs a source strip for every column",
+   "Longest sight line: longer corridors cost more grid steps",
+   "Sprite clipping: needs a depth per column"
+  ]
+ },
+ "descent-portals": {
+  "prompt": "For a 3D interior built from convex cells, give each cell its faces and, per face, the index of the neighbor or none. To draw, put the camera's cell in a list with the full screen as its window. Walk the list breadth first: for each open face, skip it if all corners are behind the camera or outside the same edge of the window, project it, take its screen bounding box, intersect it with the cell's window and add the neighbor if anything remains. If a corner cannot be projected, pass the parent window through. If the neighbor is already listed and the new window sticks out of the old one, widen it and process that cell again. Cap depth and length and log when either cap is hit. Draw from the far end of the list, clipped to each window, with objects in their cells. Keep each object's cell index up to date by following the face it crossed, and search all cells only as a logged fallback.",
+  "symptoms": [
+   "Rooms vanish when seen through two doorways",
+   "The far end of a long tunnel is missing",
+   "An object disappears as it crosses between rooms",
+   "Indoor level draws rooms that are behind walls"
+  ],
+  "engines": {
+   "unity": "Use the built-in occlusion culling with OcclusionPortal on doors. Write your own cell walk only for a custom renderer, and draw the windows with Gizmos while you debug.",
+   "unreal": "Hardware occlusion queries already hide covered rooms. A cell graph of your own is still useful for sound, AI and streaming.",
+   "godot": "Turn on occlusion culling and bake an OccluderInstance3D. Track the room of each object with Area3D volumes if gameplay needs it."
+  },
+  "vr": "Traverse for both eyes and keep the union of the windows, or traverse once from a point behind them with a wider view.",
+  "avoid": "Do not use cells and portals for open terrain or scenes without narrow openings: the windows never shrink. Do not replace an engine's culling before a profile shows it is the problem.",
+  "verify": "Compare against a render with every cell drawn. Include a room seen through two openings at once, a loop of corridors, a view longer than the depth cap and a camera standing in a doorway.",
+  "terms": [
+   "Descent",
+   "segment",
+   "portal rendering",
+   "cells and portals",
+   "screen window",
+   "six degrees of freedom"
+  ],
+  "levers": [
+   "Depth cap: how far you see and how much you walk",
+   "Cell size: fewer large cells walk faster and cull less",
+   "Window shape: rectangles are cheap and let through more than the true opening",
+   "Level layout: bends shorten sight lines",
+   "Draw order: far to near needs no depth buffer and repeats pixels",
+   "Where the camera's cell comes from: a stale index draws the wrong world"
+  ]
+ },
+ "quake-pvs-build": {
+  "prompt": "When a project needs its own visibility bake, build it in stages that can each be checked. First split static level geometry into convex cells and record every opening as a polygon with the cells on both sides. Flood from outside; if the flood reaches a gameplay entity, stop and output the path of openings it took. Then, for each opening, make a cheap set of what lies in front of it, and refine by walking opening to opening, clipping the far one against planes built from the edges of the earlier two, and stopping when it is clipped away or nothing new can be found. Process openings with the smallest rough set first so later walks can reuse finished results. Store one bit row per cell, compress zero runs, and provide a fast mode that stops after the rough pass. At run time decompress the camera cell's row only when the camera changes cell, and treat a cell with no data as seeing everything.",
+  "symptoms": [
+   "The visibility bake takes hours",
+   "Frame rate drops in one room that can see the whole level",
+   "The bake reports a leak",
+   "Walls disappear at one spot after baking",
+   "A level compiles but everything is always drawn"
+  ],
+  "engines": {
+   "unity": "Use baked occlusion culling: mark static occluders and bake in the Occlusion Culling window. Add OcclusionPortal to doors.",
+   "unreal": "Place Precomputed Visibility Volumes where the camera can go and rebuild lighting; check the result with the visualization of visibility cells.",
+   "godot": "Godot has no baked PVS. Bake OccluderInstance3D occluders, which are tested at run time."
+  },
+  "vr": "The camera can be anywhere in the cell and the eyes are apart, so take the cell of both eyes and combine the rows if they differ.",
+  "avoid": "Do not write a PVS compiler when the engine's occlusion culling meets the budget, or for levels built at run time, destructible walls or open landscapes.",
+  "verify": "From many random points in each cell, cast rays in all directions and confirm every cell hit is in that cell's row. Compare bits against the fast rough set, which must contain them. Track row density and bake time per level.",
+  "terms": [
+   "PVS",
+   "qbsp",
+   "vis",
+   "BSP leaf",
+   "portal flow",
+   "leak",
+   "Quake"
+  ],
+  "levers": [
+   "Cell size: fewer, larger cells bake faster and cull less",
+   "Detail geometry kept out of the splitting: fewer cells and openings",
+   "Sight lines in the level design: bends and doors shorten them",
+   "Clipping effort: more tests give tighter rows and longer bakes",
+   "Sealing: an unsealed level blocks the bake",
+   "Compression: table size against lookup work"
+  ]
+ },
+ "quake2-hardware-lightmaps": {
+  "prompt": "Draw baked surfaces as albedo sampled with the tiling UVs times lightmap sampled with a second, unique UV set, in one pass. At load, pack the lightmap patches into atlases with a skyline allocator and padding, and sort draws by atlas and then by albedo. For lights that change, keep the baked layers in CPU memory, rebuild only the patches whose light value differs from the cached one or that a moving light touches, and upload just those rectangles. Update switched lights in place; send per-frame lights to a separate scratch atlas so the baked patch stays intact, and start a new batch when it fills. Count uploaded bytes and draws per frame.",
+  "symptoms": [
+   "Frame rate drops when a light flickers",
+   "A muzzle flash stalls the frame",
+   "A glow stays on the wall after the light is gone",
+   "Too many draw calls in a baked level",
+   "Seams or bleeding between lightmapped walls"
+  ],
+  "engines": {
+   "unity": "Bake with the Lightmapper on objects marked Contribute GI; keep moving lights real time and leave the baked textures alone.",
+   "unreal": "Set lights to Static for baked lightmaps and use Movable lights for effects. Do not rewrite baked lightmaps at run time.",
+   "godot": "Bake with LightmapGI and add OmniLight3D nodes for moving effects."
+  },
+  "vr": "Baked lightmaps suit headsets well. Check that lightmap texel size does not shimmer when the head moves close to a wall.",
+  "avoid": "Do not rebuild lightmaps on the CPU in a current engine when a real-time light in the shader gives the effect. The technique answers hardware that could only combine textures.",
+  "verify": "Compare the one-pass result with a two-pass multiply pixel by pixel. Switch a light off and on and check the patch returns exactly. Fire many lights at once and watch upload bytes and frame time.",
+  "terms": [
+   "Quake II",
+   "lightmap atlas",
+   "multitexture",
+   "glTexSubImage2D",
+   "texture chains",
+   "dynamic lightmap"
+  ],
+  "levers": [
+   "Lightmap texel size: memory, upload cost and shadow sharpness",
+   "Atlas size: fewer binds against larger partial updates",
+   "Draw sorting: state changes per frame",
+   "Number of animated light styles: patches rebuilt each frame",
+   "Real-time lights in the shader instead of rebuilt maps",
+   "Padding: bleeding between patches"
+  ]
+ },
+ "quake3-shaders-patches": {
+  "prompt": "For data-driven surfaces, define a small text or asset format: a list of passes with texture, blend mode, color source, coordinate animation and vertex deformation, plus a draw-order class. Parse it once, merge passes that the renderer can do together, give a plain texture a default definition, and fail to a visible default material with the file and line. Sort draws by order class then material. For curved geometry from 3x3 quadratic control grids, split a span while its midpoint is farther from the chord than a limit, remove straight rows, store each row's error and choose rows by error over distance. Give every patch that shares an edge the same level-of-detail origin and the same error on shared points, then check for gaps. Build collision from the control points with a fixed tolerance.",
+  "symptoms": [
+   "Cracks open between curved surfaces at a distance",
+   "Curved walls look faceted up close",
+   "The player floats above or sinks into a curve",
+   "A material with many layers is slow",
+   "Transparent surfaces draw in the wrong order"
+  ],
+  "engines": {
+   "unity": "Use Shader Graph or ShaderLab for the materials and a Mesh built from your control points for curves; set render queue values for ordering.",
+   "unreal": "Use Material Editor graphs with material instances for variations. Model curves as meshes and give them levels of detail.",
+   "godot": "Write a Shader or a VisualShader and set render_priority for transparent order; build curved geometry with ArrayMesh."
+  },
+  "vr": "Choose patch detail from a point between the eyes so that both eyes see the same triangles.",
+  "avoid": "Do not write your own material script language inside an engine with a material system, or tessellate curves at run time where a mesh made in a modeling tool will do.",
+  "verify": "Fly along every shared edge at several distances with a bright clear color behind and look for pixels of it. Walk along curves and compare the collision shape with the finest mesh. Count passes and draws per frame.",
+  "terms": [
+   "Quake III",
+   "shader script",
+   "multipass rendering",
+   "quadratic Bézier patch",
+   "tessellation",
+   "LOD cracks"
+  ],
+  "levers": [
+   "Number of passes per material: fill cost",
+   "Pass merging on multitexture hardware",
+   "Subdivision limit: smoothness against triangles",
+   "Distance error threshold: when rows drop",
+   "Shared level-of-detail origin: cracks",
+   "Collision tolerance: separate from the picture",
+   "Draw-order class: blending correctness and batching"
+  ]
  }
 }

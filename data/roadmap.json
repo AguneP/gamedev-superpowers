@@ -1019,7 +1019,7 @@
       "items": [
         {
           "slug": "first-raycasters",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Before Wolfenstein: Hovertank 3-D and Catacomb 3-D",
           "chapter": "landmark-engines",
@@ -1038,7 +1038,7 @@
         },
         {
           "slug": "ega-smooth-scrolling",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Smooth scrolling on EGA PCs",
           "chapter": "history",
@@ -1053,7 +1053,7 @@
         },
         {
           "slug": "elite-procedural-galaxy",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Elite's galaxy in 32 KB",
           "chapter": "history",
@@ -1113,7 +1113,7 @@
         },
         {
           "slug": "descent-portals",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Descent's six-axis portal engine",
           "chapter": "landmark-engines",
@@ -1128,7 +1128,7 @@
         },
         {
           "slug": "quake-pvs-build",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Building Quake's PVS",
           "chapter": "landmark-engines",
@@ -1143,7 +1143,7 @@
         },
         {
           "slug": "quake2-hardware-lightmaps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake II: from surface cache to GPU lightmaps",
           "chapter": "landmark-engines",
@@ -1158,7 +1158,7 @@
         },
         {
           "slug": "quake3-shaders-patches",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake III shader scripts and Bézier patches",
           "chapter": "landmark-engines",

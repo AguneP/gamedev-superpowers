@@ -13,6 +13,8 @@
      "tiles-and-sprites",
      "mode-7",
      "line-and-column-scroll",
+     "ega-smooth-scrolling",
+     "elite-procedural-galaxy",
      "racing-the-beam"
     ]
    },
@@ -21,12 +23,17 @@
     "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",
     "lessons": [
      "raycast-rendering",
+     "first-raycasters",
      "build-portals",
      "playstation-polygons",
      "saturn-quads",
      "n64-rdp",
      "doom-renderer",
-     "quake-surface-cache"
+     "quake-surface-cache",
+     "descent-portals",
+     "quake-pvs-build",
+     "quake2-hardware-lightmaps",
+     "quake3-shaders-patches"
     ]
    },
    "engine-history": {

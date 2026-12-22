@@ -681,7 +681,8 @@
    "spatial-partitioning",
    "overdraw",
    "potentially-visible-sets",
-   "bsp-trees"
+   "bsp-trees",
+   "quake-pvs-build"
   ],
   "takeaway": "After many runtime approaches failed to keep frame time steady, Quake precomputed which BSP leaves can see each other (the PVS) and draws only those.",
   "problem": "True 3D levels with rooms over rooms break DOOM-style 2D occlusion and cause wild frame-time spikes when looking across complex maps.",
