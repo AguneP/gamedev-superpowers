@@ -1,16 +1,15 @@
 ---
+import CaseShelf from '../../components/CaseShelf.astro';
 import StudioCover from '../../components/StudioCover.astro';
 import Base from '../../layouts/Base.astro';
 import {
-  caseSlug,
   cases,
   chapterOf,
-  findDemoScripts,
   getLesson,
   stageTone,
   stages,
 } from '../../lib/handbook';
-import { casePageUrl, url } from '../../lib/site';
+import { url } from '../../lib/site';
 
 const sorted = [...cases].sort((a, b) => a.game.localeCompare(b.game));
 
@@ -20,8 +19,6 @@ const items = sorted.map((study) => {
   const primaryChapter = primary ? chapterOf(primary) : undefined;
   const stageNumber = primaryChapter?.stage ?? 1;
   const stageName = primaryChapter?.stageName ?? stages[0].name;
-  const previewLesson = lessons.find((lesson) => Boolean(findDemoScripts(lesson.slug)));
-  const previewScripts = previewLesson ? findDemoScripts(previewLesson.slug) : undefined;
   const search = [
     study.game,
     study.studio ?? '',
@@ -37,14 +34,8 @@ const items = sorted.map((study) => {
     .toLowerCase();
   return {
     study,
-    slug: caseSlug(study),
-    lessons,
     stageNumber,
-    stageName,
-    tone: stageTone(stageNumber),
-    previewSlug: previewLesson?.slug,
-    previewScripts,
-    search,
+    data: { 'data-case-item': '', 'data-stage-num': String(stageNumber), 'data-search': search },
   };
 });
 
@@ -119,43 +110,12 @@ const stageFilters = stages
       <button type="button" data-case-clear>Reset filters</button>
     </div>
 
-    <ul class="cases-grid">
-      {
-        items.map(({ study, slug, lessons, stageNumber, tone, previewSlug, previewScripts, search }) => (
-          <li class="case-card" data-case-item data-stage={tone} data-stage-num={String(stageNumber)} data-search={search}>
-            <a href={casePageUrl(slug)}>
-              {previewScripts && previewSlug && (
-                <span class="case-media" aria-hidden="true">
-                  <canvas data-demo={previewSlug} data-scripts={previewScripts} data-rate="12" width="320" height="200" />
-                </span>
-              )}
-              <span class="case-body">
-                <span class="case-meta-row">
-                  <span class="case-game">{study.game}</span>
-                  <span class="case-year">{study.year}</span>
-                </span>
-                <strong class="case-title">{study.title}</strong>
-                <span class="case-takeaway">{study.takeaway}</span>
-                <span class="case-byline">{[study.by, study.venue].filter(Boolean).join(' · ')}</span>
-                <ul class="chips case-chips" aria-label="Lessons it teaches">
-                  {lessons.map((lesson) => (
-                    <li>{lesson.name}</li>
-                  ))}
-                </ul>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <CaseShelf items={items} eager={6} />
   </section>
 </Base>
 
 <script>
-  import { mountLessonDemo } from '../../scripts/lesson-demo';
-
   const root = document.querySelector<HTMLElement>('[data-cases-page]')!;
-  root.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
 
   const input = root.querySelector<HTMLInputElement>('[data-case-search]')!;
   const stageBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-case-stage]')];
@@ -403,123 +363,5 @@ const stageFilters = stages
     color: var(--color-text);
     font-size: var(--text-small);
     font-weight: var(--weight-medium);
-  }
-
-  /* Visual cards grid */
-  .cases-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
-    gap: var(--space-5);
-  }
-
-  .case-card {
-    display: grid;
-    min-width: 0;
-  }
-
-  .case-card > a {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    color: inherit;
-    text-decoration: none;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
-  }
-
-  .case-card > a:hover {
-    border-color: var(--stage-line, var(--color-control-line));
-    background: var(--color-surface-raised);
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(calc(-1 * var(--space-1)));
-  }
-
-  .case-media {
-    display: block;
-    overflow: hidden;
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-stage);
-    aspect-ratio: 16 / 10;
-  }
-
-  .case-media canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .case-body {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto auto;
-    gap: var(--space-2);
-    padding: var(--space-5);
-  }
-
-  .case-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .case-game {
-    color: var(--stage, var(--color-accent));
-    font-family: var(--font-pixel);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .case-year {
-    padding: var(--space-half) var(--space-2);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-mark);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .case-title {
-    font-size: var(--text-title);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-tight);
-    transition: color var(--duration-fast);
-  }
-
-  .case-card > a:hover .case-title {
-    color: var(--stage, var(--color-accent));
-  }
-
-  .case-takeaway {
-    display: -webkit-box;
-    align-self: start;
-    overflow: hidden;
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-  }
-
-  .case-byline {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .case-chips {
-    margin-top: var(--space-1);
-    padding-top: var(--space-3);
-    border-top: var(--size-hairline) solid var(--color-line);
-  }
-
-  .case-chips li {
-    border-color: var(--color-line-strong);
-    background: none;
-    color: var(--color-text-muted);
   }
 </style>

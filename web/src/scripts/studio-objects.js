@@ -27,7 +27,7 @@ async function mount(element) {
   light(-4, 6, 5, 0xffedd9, 2.1);
   light(3, 2, -4, 0xffdeb0, 3.2);
   light(5, 1, 2, 0xdceaff, 1.1);
-  const scale = {learn:7.2, cases:6.7, daily:7.4, sources:7.8, people:6.7}[element.dataset.object];
+  const scale = {learn:7.2, daily:7.4, sources:7.8, people:6.7}[element.dataset.object];
   const camera = new T.OrthographicCamera(-scale/2, scale/2, scale*3/8, -scale*3/8, .1, 40);
   camera.position.set(4, 3.3, 11);
   camera.lookAt(0,0,0);

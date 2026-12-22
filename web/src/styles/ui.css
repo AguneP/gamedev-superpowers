@@ -379,12 +379,6 @@ progress.meter::-moz-progress-bar {
   height: var(--space-4);
 }
 
-.skeleton-pill {
-  width: var(--size-progress-mini);
-  height: var(--size-control-small);
-  border-radius: var(--radius-full);
-}
-
 .skeleton-media {
   width: 100%;
   border-radius: var(--radius-control);
@@ -409,8 +403,8 @@ canvas[data-demo][data-ready] {
   opacity: 1;
 }
 
-:is(.lesson-card-media, .build-card-media, .case-media, .tech-media, .step-thumb, .hero-preview):has(> canvas[data-demo]:not([data-ready])),
-:is(.stage-banner, .trail-banner, .stage-card-view, .hub-art, .study-banner):has(> canvas.scene:not([data-ready])) {
+:is(.lesson-card-media, .build-card-media, .case-media, .tech-media):has(> canvas[data-demo]:not([data-ready])),
+.stage-banner:has(> canvas.scene:not([data-ready])) {
   background: var(--color-skeleton);
   animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite;
 }
@@ -467,14 +461,6 @@ canvas[data-demo][data-ready] {
 }
 
 .btn-secondary:hover { border-color: var(--color-accent-line); }
-
-.btn-quiet {
-  padding-inline: var(--space-3);
-  background: none;
-  color: var(--color-text-muted);
-}
-
-.btn-quiet:hover { color: var(--color-text); background: var(--color-accent-soft); }
 
 .btn-sm {
   min-height: var(--size-control-small);

@@ -90,7 +90,6 @@
 
 .prose blockquote {
   padding: var(--space-1) 0 var(--space-1) var(--space-4);
-  border-left: var(--size-accent-bar) solid var(--color-line-strong);
   color: var(--color-text-muted);
   font-style: italic;
 }
@@ -113,12 +112,12 @@
   font-size: var(--text-small);
 }
 
-/* Callouts: a coloured rule on the left and a small label, never a heavy box. */
+/* Callouts: a soft tint and a small label. */
 .callout {
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  border-left: var(--size-accent-bar) solid var(--color-info);
+  border-radius: var(--radius-control);
   background: var(--color-info-soft);
   font-size: var(--text-prose-small);
 }
@@ -137,7 +136,6 @@
 }
 
 .callout-warning {
-  border-left-color: var(--color-negative);
   background: var(--color-negative-soft);
 }
 
@@ -146,7 +144,6 @@
 }
 
 .callout-tip {
-  border-left-color: var(--color-positive);
   background: var(--color-positive-soft);
 }
 
@@ -155,7 +152,6 @@
 }
 
 .callout-important {
-  border-left-color: var(--color-accent);
   background: var(--color-accent-soft);
 }
 

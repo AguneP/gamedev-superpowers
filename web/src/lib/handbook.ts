@@ -146,6 +146,7 @@ export interface CaseStudy {
   tradeoff?: string;
   concepts: string[];
   personSlugs?: string[];
+  cartridge?: { cover: string; shell: string };
 }
 
 export interface LessonQuestion {
@@ -388,7 +389,6 @@ export const stageTone = (stage: number) => String(((Math.max(stage, 1) - 1) % 6
 
 /** Pixel-art world theme for each stage. */
 export const STAGE_THEMES = ['night', 'dusk', 'snow', 'cavern', 'lab', 'space'] as const;
-export const stageTheme = (stage: number) => STAGE_THEMES[(Math.max(stage, 1) - 1) % STAGE_THEMES.length];
 
 /** Pixel-art 9x8 icon rows for a chapter, falling back to a default icon if unmapped. */
 export function chapterIconRows(chapterId: string): string[] {

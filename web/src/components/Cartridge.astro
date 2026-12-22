@@ -1,0 +1,71 @@
+---
+import shell from '../assets/cartridge-shell.webp';
+import type { CaseStudy } from '../lib/handbook';
+import { url } from '../lib/site';
+
+interface Props { study: CaseStudy; eager?: boolean; spin?: boolean }
+const { study, eager, spin } = Astro.props;
+const { cover, shell: plastic } = study.cartridge ?? {};
+const back = spin && JSON.stringify([study.game, study.title, [study.by, study.venue].filter(Boolean).join(' · '), study.problem ?? study.takeaway]);
+---
+<span class="cartridge" data-cartridge={url('models/cartridge.glb')} data-back={back || undefined} style={`--shell: url(${shell.src});${plastic ? ` --plastic: ${plastic}` : ''}`}>
+  <span class="still">
+    <img class="shell" src={shell.src} alt="" width={shell.width} height={shell.height} loading={eager ? 'eager' : 'lazy'} />
+    <span class="label">
+      {cover ? <img src={url(`covers/${cover}.webp`)} alt="" width="600" height="872" loading={eager ? 'eager' : 'lazy'} decoding="async" /> : study.game}
+    </span>
+  </span>
+  <canvas aria-hidden="true"></canvas>
+  {spin && <button type="button" hidden aria-label={`Turn the ${study.game} cartridge over`} title="Drag to turn, click to flip"></button>}
+</span>
+
+<script>
+  import { observeCartridges } from '../scripts/cartridges.js';
+  observeCartridges();
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
+
+<style>
+  /* The still image frames 3 by 4.3 units of the model; the label takes 2.2 by 3.2 of them. */
+  .cartridge { position: relative; display: block; aspect-ratio: 3 / 4.3; }
+  .cartridge::before {
+    content: '';
+    position: absolute;
+    inset: 90% 2% -6%;
+    background: var(--cartridge-shadow);
+    transition: opacity var(--duration-slow), transform var(--duration-slow) var(--ease-out);
+  }
+  .still { position: absolute; inset: 0; display: block; isolation: isolate; }
+  .shell { display: block; width: 100%; height: 100%; }
+  .still::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--plastic, var(--cartridge-plastic));
+    mix-blend-mode: multiply;
+    mask: var(--shell) center / 100% 100%;
+  }
+  .label {
+    position: absolute;
+    inset: 11.9% 13.3% 13.7%;
+    z-index: var(--layer-content);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-mark);
+    background: var(--cartridge-paper);
+    color: var(--cartridge-ink);
+    font: var(--weight-strong) var(--text-feature)/var(--leading-tight) var(--font-serif);
+    text-align: center;
+  }
+  .label img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  canvas { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; pointer-events: none; }
+  button { position: absolute; inset: 0; padding: 0; border: none; border-radius: var(--radius-panel); background: none; cursor: grab; touch-action: pan-y; }
+  button:active { cursor: grabbing; }
+  .cartridge[data-ready] .still { visibility: hidden; }
+</style>

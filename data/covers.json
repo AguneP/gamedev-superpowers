@@ -1,0 +1,479 @@
+{
+ "Destiny": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/0/06/Destiny_XBO.jpg",
+  "slug": "destiny",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Fortnite Battle Royale": {
+  "microsoft": "BT5P2X999VH2",
+  "slug": "fortnite-battle-royale",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Cassette Beasts": {
+  "steam": 1321440,
+  "slug": "cassette-beasts",
+  "shells": [
+   "#612f93"
+  ]
+ },
+ "V Rising": {
+  "steam": 1604030,
+  "slug": "v-rising",
+  "shells": [
+   "#2f6193"
+  ]
+ },
+ "Hi-Fi RUSH": {
+  "steam": 1817230,
+  "slug": "hi-fi-rush",
+  "shells": [
+   "#2f8293"
+  ]
+ },
+ "Dome Keeper": {
+  "steam": 1637320,
+  "slug": "dome-keeper",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Subnautica": {
+  "steam": 264710,
+  "slug": "subnautica",
+  "shells": [
+   "#2f8293"
+  ]
+ },
+ "Celeste / TowerFall": {
+  "steam": 251470,
+  "slug": "celeste-towerfall",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Overwatch": {
+  "microsoft": "9MW9WVC1T6R0",
+  "slug": "overwatch",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Marvel's Spider-Man": {
+  "steam": 1817070,
+  "slug": "marvel-s-spider-man",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Ghost of Tsushima": {
+  "steam": 2215430,
+  "slug": "ghost-of-tsushima",
+  "shells": [
+   "#bfa522"
+  ]
+ },
+ "Horizon Zero Dawn": {
+  "steam": 1151640,
+  "slug": "horizon-zero-dawn",
+  "shells": [
+   "#2f3f93",
+   "#34363a"
+  ]
+ },
+ "Half-Life: Alyx": {
+  "steam": 546560,
+  "slug": "half-life-alyx",
+  "shells": [
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "DOOM (2016)": {
+  "steam": 379720,
+  "slug": "doom-2016",
+  "shells": [
+   "#bfa522",
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "F.E.A.R.": {
+  "microsoft": "9P2SQ10RQRKT",
+  "crop": [
+   0,
+   0.125,
+   1,
+   1
+  ],
+  "slug": "f-e-a-r",
+  "shells": [
+   "#bfa522"
+  ]
+ },
+ "For Honor": {
+  "steam": 304390,
+  "slug": "for-honor",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Rocket League": {
+  "steam": 252950,
+  "slug": "rocket-league",
+  "shells": [
+   "#2f3f93"
+  ]
+ },
+ "Halo: Reach": {
+  "microsoft": "9NLGW5MXWKJ6",
+  "slug": "halo-reach",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "INSIDE": {
+  "steam": 304430,
+  "slug": "inside",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "The Last of Us": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/4/46/Video_Game_Cover_-_The_Last_of_Us.jpg",
+  "slug": "the-last-of-us",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Hitman (2016)": {
+  "steam": 236870,
+  "slug": "hitman-2016",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "The Lab / Aperture Robot Repair": {
+  "steam": 450390,
+  "slug": "the-lab-aperture-robot-repair",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "DOOM (1993)": {
+  "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/2280/library_600x900_2x.jpg",
+  "slug": "doom-1993",
+  "shells": [
+   "#933f2f",
+   "#34363a",
+   "#c9c4b8",
+   "#7b2320",
+   "#1f4a63"
+  ]
+ },
+ "Wolfenstein 3D (1992)": {
+  "steam": 2270,
+  "slug": "wolfenstein-3d-1992",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Half-Life (1998)": {
+  "steam": 70,
+  "slug": "half-life-1998",
+  "shells": [
+   "#bf7022",
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "Half-Life 2 (2004)": {
+  "steam": 220,
+  "slug": "half-life-2-2004",
+  "shells": [
+   "#34363a",
+   "#c9c4b8",
+   "#7b2320"
+  ]
+ },
+ "Portal (2007)": {
+  "steam": 400,
+  "slug": "portal-2007",
+  "shells": [
+   "#2f6193",
+   "#34363a"
+  ]
+ },
+ "DOOM Eternal": {
+  "steam": 782330,
+  "slug": "doom-eternal",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Quake": {
+  "steam": 2310,
+  "slug": "quake",
+  "shells": [
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "Quake III Arena": {
+  "steam": 2200,
+  "slug": "quake-iii-arena",
+  "shells": [
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "Left 4 Dead": {
+  "steam": 500,
+  "slug": "left-4-dead",
+  "shells": [
+   "#3f932f"
+  ]
+ },
+ "The Lab / SteamVR": {
+  "steam": 450390,
+  "slug": "the-lab-steamvr",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "The Legend of Zelda: Breath of the Wild": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+  "slug": "the-legend-of-zelda-breath-of-the-wild",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Team Fortress 2": {
+  "steam": 440,
+  "slug": "team-fortress-2",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Noita": {
+  "steam": 881100,
+  "slug": "noita",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Skyrim": {
+  "steam": 72850,
+  "slug": "skyrim",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Spelunky": {
+  "steam": 239350,
+  "slug": "spelunky",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Celeste": {
+  "steam": 504230,
+  "slug": "celeste",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Horizon Forbidden West": {
+  "steam": 2420110,
+  "slug": "horizon-forbidden-west",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Call of Duty: Advanced Warfare": {
+  "steam": 209650,
+  "slug": "call-of-duty-advanced-warfare",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Guilty Gear series": {
+  "steam": 1384160,
+  "slug": "guilty-gear-series",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Killzone Shadow Fall": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/1/1e/Killzone_Shadow_Fall_Box.jpg",
+  "slug": "killzone-shadow-fall",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Dreams": {
+  "image": "https://image.api.playstation.com/vulcan/img/rnd/202010/2913/NE6EsohLBmlXJmgxaIGHVjh9.png?w=764",
+  "slug": "dreams",
+  "shells": [
+   "#3f2f93"
+  ]
+ },
+ "Left 4 Dead 2 and Portal 2": {
+  "steam": 620,
+  "slug": "left-4-dead-2-and-portal-2",
+  "shells": [
+   "#2f6193"
+  ]
+ },
+ "Gears 5": {
+  "steam": 1097840,
+  "slug": "gears-5",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Alan Wake 2": {
+  "microsoft": "9PNZH065X7PV",
+  "slug": "alan-wake-2",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Factorio": {
+  "steam": 427520,
+  "slug": "factorio",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "League of Legends": {
+  "microsoft": "9PB301R051CQ",
+  "slug": "league-of-legends",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Braid": {
+  "steam": 26800,
+  "slug": "braid",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Grand Theft Auto IV": {
+  "microsoft": "BRQ2SCZCTXF2",
+  "crop": [
+   0,
+   0.13,
+   1,
+   1
+  ],
+  "slug": "grand-theft-auto-iv",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Grand Theft Auto VI": {
+  "microsoft": "9NP019G7NZXT",
+  "slug": "grand-theft-auto-vi",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Diablo III": {
+  "microsoft": "BZ84XLQBRHTG",
+  "slug": "diablo-iii",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Guilty Gear Xrd": {
+  "steam": 376300,
+  "slug": "guilty-gear-xrd",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Day of Defeat: Source": {
+  "steam": 300,
+  "slug": "day-of-defeat-source",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "The Order: 1886": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/0/00/The_Order_1886_Cover_Art.png",
+  "slug": "the-order-1886",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Overgrowth": {
+  "steam": 25000,
+  "slug": "overgrowth",
+  "shells": [
+   "#61932f",
+   "#34363a"
+  ]
+ },
+ "Gears of War 4": {
+  "microsoft": "9NBLGGH4PBBM",
+  "slug": "gears-of-war-4",
+  "shells": [
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "The Sims 4": {
+  "steam": 1222670,
+  "slug": "the-sims-4",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Spellsouls: Duel of Legends": {
+  "image": "https://nordeus.com/wp-content/uploads/2022/09/spellsouls-square.jpg",
+  "slug": "spellsouls-duel-of-legends",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "EA Sports FC 24": {
+  "steam": 2195250,
+  "slug": "ea-sports-fc-24",
+  "shells": [
+   "#2f933f"
+  ]
+ },
+ "Cyberpunk 2077": {
+  "steam": 1091500,
+  "slug": "cyberpunk-2077",
+  "shells": [
+   "#bfa522"
+  ]
+ },
+ "GRAIL": {
+  "image": "https://img.itch.zone/aW1nLzE2MTg5NjA0LnBuZw==/original/mSyTOy.png",
+  "slug": "grail",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Uncharted: Drake’s Fortune": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/5/5b/Uncharted_Drake%27s_Fortune.jpg",
+  "slug": "uncharted-drake-s-fortune",
+  "shells": [
+   "#2f9361"
+  ]
+ },
+ "Far Cry 6": {
+  "steam": 2369390,
+  "slug": "far-cry-6",
+  "shells": [
+   "#933f2f"
+  ]
+ }
+}

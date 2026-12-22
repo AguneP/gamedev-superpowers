@@ -96,20 +96,6 @@ def render(name,scale):
         if obj.type not in ('LIGHT','CAMERA'):
             bpy.data.objects.remove(obj,do_unlink=True)
 
-# 3.5 inch archive disks
-for i, color in enumerate([steel,red,black]):
-    reset(-12+7*i,-18+i*17,((1-i)*.7,.54-i*.52,.21-i*.2))
-    box(0,0,0,3.15,.19,3.33,color,.085)
-    box(-.1,-.1,1.04,2.09,.04,1.22,silver)
-    box(.38,-.13,1.05,.46,.035,.99,black)
-    box(0,-.11,-.68,2.54,.035,1.94,cream)
-    box(0,-.14,.13,2.48,.018,.12,red,0)
-    label('CASE FILES',0,-.15,-.44,.33,black)
-    label('VOL.  0'+str(i+1),0,-.15,-.82,.15,black)
-    for j in range(2): box(0,-.15,-1.16-j*.21,2.17,.02,.019,black)
-    for side in [-1,1]: box(side*1.43,-.1,-1.38,.18,.025,.23,steel)
-render('cases',6.6)
-
 # Two-button controller with a ribbed grip
 reset(-8,-14)
 box(0,0,0,5.5,.86,2.94,shell,.37)
