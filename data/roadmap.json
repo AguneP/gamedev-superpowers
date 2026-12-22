@@ -217,10 +217,10 @@
       "items": [
         {
           "slug": "rules-state-and-formal-systems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Rules, game state, and formal systems",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "Every game is a state machine governed by rules and goals. Model objects, attributes, relationships, and state transitions before writing code.",
           "sources": [
@@ -232,10 +232,10 @@
         },
         {
           "slug": "agency-and-meaningful-choices",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Agency, decisions, and meaningful choices",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "Why fake choices feel hollow: discerning awareness, consequences, trade-offs, and dominant strategies in player decision trees.",
           "sources": [
@@ -251,10 +251,10 @@
         },
         {
           "slug": "affordances-signifiers-and-mental-models",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Affordances, signifiers, and player mental models",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "How players predict what an object does before touching it, why broken mental models cause frustration, and how signifiers replace tutorials.",
           "sources": [
@@ -266,10 +266,10 @@
         },
         {
           "slug": "information-uncertainty-and-randomness",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Information, uncertainty, and input vs. output randomness",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "core",
           "summary": "Perfect vs. imperfect information, hidden state, fog of war, and why randomness before a player's choice feels tactical while randomness after feels unfair.",
           "sources": [
@@ -285,10 +285,10 @@
         },
         {
           "slug": "time-space-and-game-logic",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Turn-based, real-time, and hybrid game logic",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "core",
           "summary": "How discrete turns, simultaneous resolution, active pause, and continuous time change cognitive load, clarity, and system design.",
           "sources": [
