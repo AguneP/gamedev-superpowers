@@ -282,7 +282,7 @@
     h: 320, fidelity: 'model',
     modelNote: 'Two test particles use a modern fixed-step integrator. The PDP-1 game had its own arithmetic, controls and collision rules.',
     params: [range('offset', 'Launch height above star', 10, 110, 72), range('speed', 'Launch speed', 95, 200, 140), toggle('both', 'Pull on the gold shot too', false)],
-    tip: 'Tap above or below the star to launch from that height',
+    tip: 'Tap above or below the star to launch from that height', tracks: ['Cyan probe', 'Gold shot'],
     hint: 'The probe and the gold shot begin side by side. Aim close enough to bend the probe into the star, then skim past. Enable gravity for both and compare the work before either object hits the star.',
     init: () => ({ t: 0, count: 0 }),
     update(s, dt, P, I) {
@@ -291,7 +291,7 @@
       if (I.mouse.clicked) s.offset = clamp(168 - I.mouse.y, -110, 110);
       if (s.settings !== settings || I.mouse.clicked || s.t > 5) {
         s.settings = settings; s.count = 0; s.t = 0; s.acc = 0;
-        s.bodies = [true, P.both].map((pull, i) => ({
+        s.bodies = [true, P.both].map((pull, i) => I.held?.has(i) && s.bodies ? s.bodies[i] : ({
           x: 48, y: 168 - s.offset + i * 6, vx: P.speed, vy: 0, pull, path: [],
         }));
       }
@@ -299,8 +299,8 @@
       s.acc += dt;
       while (s.acc >= step) {
         s.acc -= step; s.t += step;
-        for (const b of s.bodies) {
-          if (b.hit) continue;
+        for (const [i, b] of s.bodies.entries()) {
+          if (b.hit || I.held?.has(i)) continue;
           if (b.pull) {
             const x = 320 - b.x, y = 168 - b.y, d = Math.hypot(x, y);
             if (d < 21) { b.hit = true; continue; }

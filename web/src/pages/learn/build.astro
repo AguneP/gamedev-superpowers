@@ -1,0 +1,62 @@
+---
+// Build a study path: find lessons on the left, order them on the right. It is saved on this device and shared by link.
+import Base from '../../layouts/Base.astro';
+import { courseChapters } from '../../lib/handbook';
+import { READY_PATHS } from '../../lib/paths';
+import { url } from '../../lib/site';
+import '../../styles/learn.css';
+
+const ready = Object.fromEntries(READY_PATHS.map(({ id, name, lessons }) => [id, { name, lessons }]));
+---
+
+<Base
+  title="Build your own path | GameDev Superpowers"
+  description="Choose game development lessons, put them in the order you want and share the path with a link."
+>
+  <div class="container learn-hub" data-path-builder data-catalog={url('learn.json')} data-page={url('learn/build/')}>
+    <header class="learn-head">
+      <a class="learn-back" href={url('learn/')}>← All paths</a>
+      <h1 class="page-title">Build your own <em>path.</em></h1>
+      <p class="lead">Add the lessons you want, then put them in order. It is saved on this device.</p>
+    </header>
+
+    <div class="builder">
+      <section class="builder-find" aria-label="Find lessons">
+        <label class="field-label">
+          <span>Find a lesson</span>
+          <input type="search" placeholder="Jump, shadows, netcode…" autocomplete="off" data-builder-search />
+        </label>
+        <label class="field-label">
+          <span>Or add a whole chapter</span>
+          <select data-builder-chapter>
+            <option value="">Choose a chapter</option>
+            {courseChapters.map((chapter) => <option value={chapter.id}>{chapter.title} ({chapter.lessons.length})</option>)}
+          </select>
+        </label>
+        <ul class="builder-results" data-builder-results aria-label="Lessons to add"></ul>
+      </section>
+
+      <section class="builder-plan" aria-label="Your path">
+        <label class="field-label">
+          <span>Name</span>
+          <input type="text" placeholder="My path" autocomplete="off" data-builder-name />
+        </label>
+        <p class="builder-empty" data-builder-empty>Your path is empty. Add a lesson from the list, or start from a ready path and change it.</p>
+        <ol class="builder-list" data-builder-list></ol>
+        <p class="learn-actions" data-builder-actions hidden>
+          <a class="cta-primary" href={url('lessons/')} data-builder-start><span>Start the path</span> <span aria-hidden="true">→</span></a>
+          <button type="button" class="cta-secondary" data-builder-share>Copy link</button>
+          <button type="button" class="learn-quiet" data-builder-clear>Clear</button>
+        </p>
+        <p class="builder-status" role="status" data-builder-status></p>
+      </section>
+    </div>
+    <script type="application/json" data-ready-paths set:html={JSON.stringify(ready)} />
+  </div>
+</Base>
+
+<script>
+  import { mountPathBuilder } from '../../scripts/path-builder';
+
+  mountPathBuilder(document.querySelector<HTMLElement>('[data-path-builder]')!).catch(console.error);
+</script>

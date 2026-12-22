@@ -4,12 +4,17 @@ import Contribute from './Contribute.astro';
 import Logo from './Logo.astro';
 import Newsletter from './Newsletter.astro';
 
+interface Props {
+  contribute?: boolean;
+}
+
+const { contribute = true } = Astro.props;
 const groups = [
   {
     title: 'Learn',
     links: [
       { label: 'Lessons', href: url('learn/') },
-      { label: 'All lessons', href: url('learn/?view=all') },
+      { label: 'All lessons', href: url('lessons/') },
       { label: 'Build guides', href: url('build/') },
       { label: 'Daily', href: url('daily/') },
       { label: 'Demos', href: url('demos/') },
@@ -40,7 +45,7 @@ const signup = !Astro.url.pathname.startsWith(url('newsletter/'));
 ---
 
 <footer>
-  <Contribute />
+  {contribute && <Contribute />}
   <div class="container links">
     <div class="about">
       <a class="brand" href={url()}><Logo /><span class="visually-hidden">GameDev Superpowers</span></a>

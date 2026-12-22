@@ -143,42 +143,14 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   }
 
   if (scene === 'parallax') {
+    const marks: [string, number, number][] = [['tree', 40, 46], ['rock', 128, 12], ['tree', 214, 38], ['crate', 292, 16]];
+    const loop = 340;
     return (context, time) => {
-      const cam = (time * 54) % 240;
-      const farShift = variant === 'parallax' ? cam * 0.25 : cam;
-      const midShift = variant === 'parallax' ? cam * 0.55 : cam;
-      context.fillStyle = '#142934';
-      context.fillRect(0, 0, W, H);
-      // Far mountain ridge
-      context.fillStyle = '#2d5762';
-      for (let i = -1; i < 4; i++) {
-        const bx = Math.round(i * 120 - (farShift % 120));
-        context.beginPath();
-        context.moveTo(bx, line);
-        context.lineTo(bx + 60, 46);
-        context.lineTo(bx + 120, line);
-        context.closePath();
-        context.fill();
-      }
-      // Mid trees
-      context.fillStyle = '#1c4246';
-      for (let i = -1; i < 6; i++) {
-        const tx = Math.round(i * 60 - (midShift % 60));
-        context.fillRect(tx + 8, line - 26, 6, 26);
-        context.beginPath();
-        context.moveTo(tx - 4, line - 18);
-        context.lineTo(tx + 11, line - 52);
-        context.lineTo(tx + 26, line - 18);
-        context.closePath();
-        context.fill();
-      }
-      // Foreground ground scrolling at 1x
-      context.fillStyle = '#3f5b44';
-      context.fillRect(0, line, W, H - line);
-      context.fillStyle = C.good;
-      for (let i = -1; i < 12; i++) {
-        const gx = Math.round(i * 28 - (cam % 28));
-        context.fillRect(gx, line, 14, 4);
+      const camera = time * 54;
+      U.world(context, 0, 0, W, H, { theme: 'dawn', line, ground: true, seed: 3, camera, parallax: variant === 'parallax' });
+      for (const [name, at, size] of marks) {
+        const x = ((((at - camera) % loop) + loop) % loop) - 40;
+        U.prop(context, name, Math.round(x), line + 1, size);
       }
       U.shadow(context, 74, line);
       U.hero(context, 74, line + 2, { h: 28, color: C.accent, run: time * 14, face: 1 });
@@ -186,50 +158,40 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   }
 
   if (scene === 'culling') {
-    const props = [
-      [42, 34], [96, 28], [156, 36], [206, 44],
-      [34, 82], [92, 74], [148, 86], [202, 92],
-      [54, 126], [122, 122], [184, 126], [214, 124],
-    ];
+    const trees = [
+      [96, 34], [156, 40], [206, 50], [122, 58], [180, 74], [92, 82], [226, 88],
+      [140, 98], [58, 34], [200, 116], [102, 126], [160, 138], [224, 144], [54, 130],
+    ].sort((a, b) => a[1] - b[1]);
+    const eye = { x: 26, y: 82 };
+    const half = 0.42;
+    const reach = 260;
     return (context, time) => {
-      context.fillStyle = C.bg2;
+      const aim = Math.sin(time * 1.4) * 0.5;
+      context.fillStyle = '#16261f';
       context.fillRect(0, 0, W, H);
-      const cx = 36, cy = 76;
-      const aim = Math.sin(time * 1.4) * 0.58;
-      const halfFov = 0.42;
-      const reach = 190;
-      // Camera frustum cone
-      context.save();
-      context.fillStyle = 'rgba(111, 211, 207, 0.14)';
+      context.fillStyle = '#254034';
+      for (let blade = 0; blade < 90; blade++) context.fillRect(Math.round(U.hash(blade, 1) * W), Math.round(U.hash(blade, 2) * H), 3, 1);
+      context.fillStyle = C.info;
+      context.globalAlpha = 0.24;
       context.beginPath();
-      context.moveTo(cx, cy);
-      context.lineTo(cx + Math.cos(aim - halfFov) * reach, cy + Math.sin(aim - halfFov) * reach);
-      context.lineTo(cx + Math.cos(aim + halfFov) * reach, cy + Math.sin(aim + halfFov) * reach);
-      context.closePath();
+      context.moveTo(eye.x, eye.y);
+      context.lineTo(eye.x + Math.cos(aim - half) * reach, eye.y + Math.sin(aim - half) * reach);
+      context.lineTo(eye.x + Math.cos(aim + half) * reach, eye.y + Math.sin(aim + half) * reach);
       context.fill();
-      context.strokeStyle = C.info;
-      context.lineWidth = 1.5;
-      context.stroke();
-      context.restore();
-      let drawn = 0;
-      for (const [px, py] of props) {
-        const angle = Math.atan2(py - cy, px - cx);
-        let diff = angle - aim;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        const inside = Math.abs(diff) <= halfFov;
-        const active = variant === 'culled' ? inside : true;
-        if (active) drawn++;
-        context.fillStyle = active ? C.accent : C.line;
-        context.globalAlpha = active ? 1 : 0.35;
-        context.fillRect(px - 5, py - 5, 10, 10);
-      }
       context.globalAlpha = 1;
-      context.fillStyle = C.ink;
-      context.beginPath();
-      context.arc(cx, cy, 5, 0, Math.PI * 2);
-      context.fill();
-      label(context, `DRAW ${drawn}/${props.length}`, W - 10, 20, variant === 'culled' ? C.good : C.accent, 'right');
+      let drawn = 0;
+      for (const [x, y] of trees) {
+        const inside = Math.abs(Math.atan2(y - 6 - eye.y, x - eye.x) - aim) <= half;
+        const active = variant === 'all' || inside;
+        if (active) {
+          drawn++;
+          U.shadow(context, x, y, 0, 20);
+        }
+        U.prop(context, 'tree', x, y, 32, { alpha: active ? 1 : 0.14 });
+      }
+      U.shadow(context, eye.x, eye.y + 12);
+      U.hero(context, eye.x, eye.y + 14, { h: 28, color: C.accent });
+      label(context, `DRAW ${drawn}/${trees.length}`, W - 10, 20, variant === 'culled' ? C.good : C.accent, 'right');
     };
   }
 
@@ -240,28 +202,28 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
       [3, 11, 1, 9],
       [15, 7, 13, 5],
     ];
-    const palette = ['#0f1312', '#2b4744', '#6d9b85', '#f3d99b'];
-    return (context) => {
-      const cell = 3;
-      const cols = Math.ceil(W / cell);
-      const rows = Math.ceil(H / cell);
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const t = x / (cols - 1);
-          const scaled = t * (palette.length - 1);
-          const base = Math.floor(scaled);
-          const frac = scaled - base;
-          let idx = base;
-          if (variant === 'bayer') {
-            const threshold = (bayer[y & 3][x & 3] + 0.5) / 16;
-            if (frac > threshold && base < palette.length - 1) idx = base + 1;
-          } else {
-            idx = Math.round(scaled);
-          }
-          context.fillStyle = palette[Math.min(palette.length - 1, Math.max(0, idx))];
-          context.fillRect(x * cell, y * cell, cell, cell);
-        }
+    const palette = ['#2b1d3f', '#8c3357', '#ef7a4a', '#ffd98a'];
+    const cell = 2;
+    const sky = document.createElement('canvas');
+    sky.width = W / cell;
+    sky.height = H / cell;
+    const paint = sky.getContext('2d')!;
+    const sun = { x: sky.width * 0.66, y: sky.height * 0.7 };
+    for (let y = 0; y < sky.height; y++) {
+      for (let x = 0; x < sky.width; x++) {
+        const light = Math.max(0, 1 - Math.hypot((x - sun.x) * 0.8, y - sun.y) / 58) * (palette.length - 1);
+        const step = variant === 'bayer' ? Math.floor(light + (bayer[y & 3][x & 3] + 0.5) / 16) : Math.round(light);
+        paint.fillStyle = palette[Math.min(palette.length - 1, step)];
+        paint.fillRect(x, y, 1, 1);
       }
+    }
+    const hill = (x: number) => 112 + Math.sin(x * 0.03) * 9 + Math.sin(x * 0.075 + 2) * 4;
+    return (context) => {
+      context.drawImage(sky, 0, 0, W, H);
+      context.fillStyle = '#170f24';
+      for (let x = 0; x < W; x += cell) context.fillRect(x, Math.round(hill(x) / cell) * cell, cell + 1, H);
+      U.hero(context, 70, hill(70) + 3, { h: 28, color: C.accent });
+      U.blade(context, 78, hill(70) - 10, -1.1, 26);
     };
   }
 
@@ -284,20 +246,40 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
 
   if (scene === 'pointing') {
     return (context, time) => {
-      const width = variant === 'wide' ? 84 : 24;
-      const x = Math.round(28 + 152 * smooth((time % 1.8) / 0.9));
-      context.fillStyle = C.bg2;
-      context.fillRect(0, 0, W, H);
-      dashed(context, 28, 75, 180, 75, C.ink);
-      context.fillStyle = C.accent;
-      context.fillRect(180 - width / 2, 51, width, 48);
+      const width = variant === 'wide' ? 100 : 26;
+      const center = 176;
+      const travel = (time % 1.8) / 0.9;
+      const x = Math.round(24 + (center - 26) * smooth(travel));
+      const pressed = travel > 1.05 && travel < 1.4;
+      const top = 58 + (pressed ? 3 : 0);
+      U.world(context, 0, 0, W, H, { theme: 'dusk', line, ground: true, seed: 4 });
+      context.globalAlpha = 0.45;
       context.fillStyle = BACKING;
-      context.fillRect(178, 73, 4, 4);
+      context.fillRect(0, 0, W, H);
+      context.globalAlpha = 1;
+      dashed(context, 24, 76, center, 76, C.ink);
+      context.fillStyle = BACKING;
+      context.fillRect(center - width / 2 - 2, 56, width + 4, 42);
+      context.fillStyle = '#8f1d17';
+      context.fillRect(center - width / 2, 62, width, 34);
+      context.fillStyle = C.accent;
+      context.fillRect(center - width / 2, top, width, 32);
+      context.globalAlpha = 0.35;
+      context.fillStyle = C.ink;
+      context.fillRect(center - width / 2, top, width, 2);
+      context.globalAlpha = 1;
+      if (variant === 'wide') {
+        context.font = '22px "Departure Mono", ui-monospace, monospace';
+        context.textAlign = 'center';
+        context.fillText('PLAY', center, top + 24);
+      } else {
+        for (let step = 0; step < 6; step++) context.fillRect(center - 5 + step * 2, top + 10 + step, 2, 12 - step * 2);
+      }
       context.beginPath();
-      context.moveTo(x, 75);
-      context.lineTo(x + 17, 87);
-      context.lineTo(x + 7, 88);
-      context.lineTo(x, 96);
+      context.moveTo(x, 78);
+      context.lineTo(x + 17, 90);
+      context.lineTo(x + 7, 91);
+      context.lineTo(x, 99);
       context.closePath();
       context.fillStyle = C.ink;
       context.fill();
@@ -344,38 +326,18 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
   if (scene === 'easing') {
     const ease: Record<string, (u: number) => number> = { linear: (u) => u, in: (u) => u ** 3, out: (u) => 1 - (1 - u) ** 3 };
     const curve = ease[variant];
-    const at = (progress: number) => 24 + progress * (W - 64);
-    const blockY = 74;
-    const trackY = blockY + 32;
+    const at = (progress: number) => Math.round(38 + progress * (W - 76));
     return (context, time) => {
       const u = clamp01((time % 2) / 1.2);
-      context.fillStyle = C.bg2;
-      context.fillRect(0, 0, W, H);
-      context.fillStyle = C.line;
-      context.fillRect(24, trackY, W - 48, 2);
-      context.fillRect(24, trackY - 6, 2, 10);
-      context.fillRect(W - 26, trackY - 6, 2, 10);
-      for (let step = 0; step <= 8; step += 1) {
-        if (step / 8 > u) break;
-        const gx = Math.round(at(curve(step / 8)));
-        context.globalAlpha = 0.24;
-        context.fillStyle = C.ink;
-        context.fillRect(gx, blockY, 16, 28);
-        context.globalAlpha = 0.45;
-        context.fillRect(gx, blockY, 16, 2);
-      }
-      context.globalAlpha = 1;
-      const bx = Math.round(at(curve(u)));
-      context.fillStyle = C.accent;
-      context.fillRect(bx, blockY, 16, 28);
-      context.fillStyle = C.ink;
-      context.fillRect(bx, blockY, 16, 2);
-      context.fillRect(bx, blockY, 2, 28);
+      U.world(context, 0, 0, W, H, { theme: 'castle', line, ground: true, seed: 7 });
       context.fillStyle = BACKING;
-      context.globalAlpha = 0.3;
-      context.fillRect(bx, blockY + 26, 16, 2);
-      context.fillRect(bx + 14, blockY, 2, 28);
-      context.globalAlpha = 1;
+      context.fillRect(14, line - 60, W - 28, 5);
+      context.fillStyle = C.line;
+      context.fillRect(14, line - 60, W - 28, 2);
+      for (let step = 0; step <= 8 && step / 8 <= u; step++) U.prop(context, 'door', at(curve(step / 8)), line + 1, 54, { alpha: 0.3 });
+      const x = at(curve(u));
+      U.shadow(context, x, line, 0, 34);
+      U.prop(context, 'door', x, line + 1, 54);
     };
   }
 
@@ -396,13 +358,15 @@ export function lookScene(U: PixelKit, scene: LookScene, variant: string): Draw 
     stretch.drawImage(texture, 0, 0, 12, 12);
     return (context) => {
       const { canvas } = context;
+      U.world(context, 0, 0, W, H, { theme: 'lab', line: 134, ground: true, seed: 3 });
       context.setTransform(1, 0, 0, 1, 0, 0);
-      context.fillStyle = C.bg2;
-      context.fillRect(0, 0, canvas.width, canvas.height);
       const texel = Math.max(3, Math.floor((canvas.height * 0.72) / 8));
       const side = texel * 8;
       const x = Math.round((canvas.width - side) / 2);
       const y = Math.round((canvas.height - side) / 2);
+      const frame = Math.round(canvas.height * 0.03);
+      context.fillStyle = BACKING;
+      context.fillRect(x - frame, y - frame, side + frame * 2, side + frame * 2);
       if (variant === 'uneven') {
         const unit = Math.max(2, Math.round(side / 12));
         context.imageSmoothingEnabled = false;

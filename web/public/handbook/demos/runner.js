@@ -27,8 +27,8 @@
   // How real a demo is, so a teaching model is never mistaken for a measurement of real hardware.
   const FIDELITY = {
     'live-gpu': ['Live GPU', 'Rendered or computed by your GPU right now'],
-    'live-sim': ['Live simulation', 'The simulation runs in this tab; every frame is computed, not scripted'],
-    playable: ['Playable', 'A live simulation you can control'],
+    'live-sim': ['Interactive', 'The simulation runs in this tab and answers to the controls below it'],
+    playable: ['Interactive', 'The simulation runs in this tab and you can take control of it'],
     model: ['Conceptual model', 'A teaching model of the idea, not a benchmark of real hardware'],
   };
   // explicit def.fidelity wins; otherwise playable demos are 'playable' and the rest 'live-sim'
@@ -51,12 +51,13 @@
     host.innerHTML = `<div class="demo-stage">
         <canvas width="${U.W}" height="${H}" tabindex="0"></canvas>
         ${playable ? `<p class="demo-turn" aria-hidden="true">Your turn: ${esc(def.play.controls)}</p>` : ''}
+        <div class="demo-views" role="group" aria-label="Pause one part" hidden></div>
       </div>
       ${def.duration ? `<label class="demo-scrub">Time <input type="range" min="0" max="${def.duration}" step="0.01" value="0"><output></output></label>` : ''}
       <div class="demo-bar">
-        <button type="button" class="icon-button" data-a="pause" aria-label="Pause"></button>
+        <button type="button" class="demo-pause" data-a="pause"></button>
         <button type="button" class="icon-button" data-a="reset" aria-label="Restart">${icon('restart')}</button>
-        ${playable ? `<button type="button" class="demo-mode" data-a="mode" aria-pressed="false">${icon('pad')}<span data-mode-label>Play it yourself</span></button>` : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
+        ${playable ? `<button type="button" class="demo-mode" data-a="mode" aria-pressed="false">${icon('pad')}<span data-mode-label>Take control</span></button>` : def.tip ? `<p class="demo-tip">${def.tip}</p>` : ''}
         <span class="demo-spacer"></span>
         <span class="demo-fidelity" data-fidelity="${fidelity}" title="${esc(fidelityTitle)}">${fidelityLabel}</span>
         <details class="demo-more"><summary>Options</summary><div>
@@ -65,15 +66,9 @@
           <button type="button" class="quiet" data-a="defaults">Default values</button></div></details>
         <button type="button" class="icon-button" data-a="expand" aria-label="Full window">${icon('expand')}</button>
       </div>
-      ${def.modelNote ? `<p class="demo-note" data-fidelity="${fidelity}"><b>${fidelityLabel}:</b> ${esc(def.modelNote)}</p>` : ''}
       <ul class="demo-captions" aria-label="What each view shows"></ul>
       <div class="demo-params"></div>
-      <details class="demo-help"><summary>What you are looking at</summary><p class="demo-hint">${def.hint || ''}</p></details>`;
-    if (def.dragY) {
-      const help = host.querySelector('.demo-help');
-      const note = host.querySelector('.demo-note');
-      if (note) help.append(note);
-    }
+      <details class="demo-help"><summary>What you are looking at</summary><p class="demo-hint">${def.hint || ''}</p>${def.modelNote ? `<p class="demo-note" data-fidelity="${fidelity}"><b>${fidelityLabel}:</b> ${esc(def.modelNote)}</p>` : ''}</details>`;
     const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d');
     let sc = 1; // the canvas keeps the demo's aspect ratio through its width and height attributes
     // render at the size the canvas is shown at (times the screen's pixel ratio), so text and lines stay sharp when it is stretched
@@ -102,8 +97,7 @@
     function restart() { def.dispose?.(st.S); st.S = def.init(P); }
     function setPaused(value) {
       st.paused = value;
-      pause.innerHTML = icon(value ? 'play' : 'pause');
-      pause.setAttribute('aria-label', value ? 'Play' : 'Pause');
+      pause.innerHTML = `${icon(value ? 'play' : 'pause')}<span>${value ? 'Play' : 'Pause'}</span>`;
       host.classList.toggle('is-paused', value);
     }
     // Every demo plays as soon as it scrolls into view; the pause button stops it.
@@ -122,7 +116,7 @@
       scrub.nextElementSibling.value = st.S.t.toFixed(2) + ' / ' + def.duration.toFixed(1) + ' s';
     }
     syncTime();
-    const I = { keys: new Set(), pressed: new Set(), mouse: { x: -1, y: -1, down: false, clicked: false, inside: false }, auto: true };
+    const I = { keys: new Set(), pressed: new Set(), mouse: { x: -1, y: -1, down: false, clicked: false, inside: false }, auto: true, held: new Set() };
     paramsEl.addEventListener('input', (e) => {
       const k = e.target.dataset.k; if (!k) return; const p = def.params.find((x) => x.k === k);
       dirty = true;
@@ -140,9 +134,9 @@
       dirty = true;
       if (a === 'pause') setPaused(!st.paused);
       if (a === 'step') { setPaused(true); st.step = true; }
-      if (a === 'reset') { restart(); I.auto = true; I.pinned = false; }
+      if (a === 'reset') { releaseViews(); restart(); I.auto = true; I.pinned = false; }
       if (a === 'mode') { restart(); I.pinned = I.auto; I.auto = !I.auto; setPaused(false); if (!I.auto) canvas.focus({ preventScroll: true }); }
-      if (a === 'defaults') { def.params.forEach((p) => (P[p.k] = p.v)); def.prepare?.(P); renderParams(); restart(); }
+      if (a === 'defaults') { def.params.forEach((p) => (P[p.k] = p.v)); def.prepare?.(P); renderParams(); releaseViews(); restart(); }
       if (a === 'expand') expand(!host.classList.contains('expanded'));
     });
     // Full screen where the browser allows it, otherwise a window-filling overlay.
@@ -225,6 +219,64 @@
       });
       for (let k = lines.length; k < captionItems.length; k++) captionItems[k].hidden = true;
     }
+    // A split demo can pause one view while the other runs. The paused view is a still of its last frame,
+    // so on release it joins the running view again and the comparison stays fair.
+    const viewsEl = host.querySelector('.demo-views');
+    const stills = new Map();
+    const viewButtons = [];
+    let views = [];
+    let viewCount = 0;
+    function paintView(k) {
+      const held = def.tracks ? I.held.has(k) : stills.has(k);
+      const name = def.tracks ? def.tracks[k] : views[k].label;
+      const button = viewButtons[k];
+      button.innerHTML = `${icon(held ? 'play' : 'pause')}${def.tracks ? `<span>${esc(name)}</span>` : ''}`;
+      button.setAttribute('aria-pressed', String(held));
+      button.setAttribute('aria-label', `${held ? 'Resume' : 'Pause'} ${name || `view ${k + 1}`}`);
+      button.title = button.getAttribute('aria-label');
+    }
+    function toggleView(k) {
+      dirty = true;
+      if (def.tracks) {
+        if (!I.held.delete(k)) I.held.add(k);
+      } else if (!stills.delete(k)) {
+        const { x, y, w, h } = views[k];
+        const still = document.createElement('canvas');
+        still.width = Math.max(1, Math.round(w)); still.height = Math.max(1, Math.round(h));
+        still.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, still.width, still.height);
+        stills.set(k, { still, caption: U.captions.length === views.length ? U.captions[k] : null });
+      }
+      paintView(k);
+    }
+    function releaseViews() {
+      stills.clear(); I.held.clear();
+      viewButtons.forEach((_, k) => paintView(k));
+    }
+    function syncViews() {
+      const count = def.tracks ? def.tracks.length : U.views.length;
+      views = U.views;
+      if (count !== viewCount) {
+        viewCount = count;
+        stills.clear();
+        viewButtons.length = 0;
+        viewsEl.replaceChildren();
+        viewsEl.hidden = count < 2;
+        viewsEl.dataset.layout = def.tracks ? 'tracks' : views[1] && views[1].y > views[0].y ? 'rows' : 'columns';
+        if (count > 1) for (let k = 0; k < count; k++) {
+          const button = viewsEl.appendChild(document.createElement('button'));
+          button.type = 'button';
+          button.addEventListener('click', () => toggleView(k));
+          viewButtons.push(button);
+          paintView(k);
+        }
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      stills.forEach(({ still, caption }, k) => {
+        const { x, y, w, h } = views[k];
+        ctx.drawImage(still, x, y, w, h);
+        if (caption && U.captions.length === views.length) U.captions[k] = caption;
+      });
+    }
     const demo = { visible: false };
     // watch the canvas, not the host: a page may lay the host out with display: contents, which has no box to intersect
     host._demo = canvas._demo = demo; io.observe(canvas);
@@ -235,7 +287,7 @@
       if (!demo.visible || !ready) return;
       if (!I.auto && !I.pinned && !I.keys.size && !I.mouse.down && performance.now() - (I.lastInput || 0) > 3000) I.auto = true; // back to the self-playing demo after 3 s idle
       if (modeBtn) {
-        const label = I.auto ? 'Play it yourself' : 'Playing: back to auto';
+        const label = I.auto ? 'Take control' : 'Back to autoplay';
         if (modeLabel.textContent !== label) modeLabel.textContent = label;
         if (modeBtn.getAttribute('aria-pressed') !== String(!I.auto)) { modeBtn.setAttribute('aria-pressed', String(!I.auto)); host.classList.toggle('is-your-turn', !I.auto); }
       }
@@ -247,8 +299,9 @@
       syncTime();
       ctx.setTransform(sc, 0, 0, sc, 0, 0);
       window.Demo._mouse = I.mouse;
-      U.captions = [];
+      U.captions = []; U.views = [];
       try { def.draw(ctx, st.S, P, U.W, H, I); } catch (err) { console.error(slug, err); setPaused(true); }
+      syncViews();
       syncCaptions();
       I.pressed.clear(); I.mouse.clicked = false;
     }

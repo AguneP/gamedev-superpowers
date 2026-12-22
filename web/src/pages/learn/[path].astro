@@ -1,0 +1,44 @@
+---
+// One study path: what it covers and its lessons in order. Starting it makes "next" follow the path.
+import LessonRow from '../../components/LessonRow.astro';
+import Base from '../../layouts/Base.astro';
+import { lessonMinutes, STAGE_THEMES } from '../../lib/handbook';
+import { formatMinutes, lessonsOf, READY_PATHS, studyPathData } from '../../lib/paths';
+import { lessonPageUrl, url } from '../../lib/site';
+import '../../styles/learn.css';
+import '../../styles/lesson-map.css';
+
+export function getStaticPaths() {
+  return READY_PATHS.map((path) => ({ params: { path: path.id }, props: { path } }));
+}
+
+const { path } = Astro.props;
+const lessons = lessonsOf(path);
+const minutes = lessons.reduce((sum, lesson) => sum + lessonMinutes(lesson), 0);
+---
+
+<Base title={`${path.name}: a path through game development | GameDev Superpowers`} description={path.description}>
+  <div class="path-page" data-path-page>
+    <header class="container learn-head">
+      <a class="learn-back" href={url('learn/')}>← All paths</a>
+      <h1 class="page-title">{path.name}</h1>
+      <p class="lead">{path.description}</p>
+      <p class="learn-actions">
+        <a class="cta-primary" href={lessonPageUrl(lessons[0].slug)} data-path-start><span>Start the path</span> <span aria-hidden="true">→</span></a>
+        <a class="cta-secondary" href={`${url('learn/build/')}?from=${path.id}`}>Change this path</a>
+        <span class="learn-meta">{lessons.length} lessons · {formatMinutes(minutes)} · <span data-progress-count={path.lessons.join(' ')}></span></span>
+      </p>
+    </header>
+    <div class="lesson-map" data-lesson-map></div>
+    <ol class="container lesson-rows" data-path-rows data-theme={STAGE_THEMES[(Number(path.tone) - 1) % STAGE_THEMES.length]}>
+      {lessons.map((lesson, index) => <LessonRow lesson={lesson} number={index + 1} />)}
+    </ol>
+    <script type="application/json" data-path-data set:html={JSON.stringify(studyPathData(path)).replaceAll('<', '\\u003c')} />
+  </div>
+</Base>
+
+<script>
+  import { mountPathPage } from '../../scripts/path-page';
+
+  mountPathPage(document.querySelector<HTMLElement>('[data-path-page]')!);
+</script>

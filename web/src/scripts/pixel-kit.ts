@@ -8,6 +8,7 @@ interface WorldOptions {
   camera?: number;
   seed?: number;
   sun?: boolean;
+  parallax?: boolean;
   ground?: boolean;
 }
 
@@ -35,6 +36,7 @@ export interface PixelKit {
   clamp(x: number, min: number, max: number): number;
   world(context: Context, x: number, y: number, width: number, height: number, options: WorldOptions): void;
   platform(context: Context, x: number, y: number, width: number, depth: number, options?: { open: boolean }): void;
+  pit(context: Context, x: number, y: number, width: number, depth: number): void;
   hero(context: Context, x: number, y: number, options: HeroOptions): void;
   prop(context: Context, name: string, x: number, y: number, height: number, options?: { alpha?: number; color?: string }): void;
   cloud(context: Context, x: number, y: number, width: number, color: string, seed: number): void;
@@ -46,9 +48,18 @@ export interface PixelKit {
   pixelLine(context: Context, x0: number, y0: number, x1: number, y1: number, color: string, size?: number): void;
 }
 
+export interface DemoParam {
+  k: string;
+  label: string;
+  v: number;
+  type?: 'bool' | 'select';
+}
+
 export interface DemoDefinition {
   h?: number;
-  params: { k: string; v: number }[];
+  params: DemoParam[];
+  play?: { controls: string };
+  visible?(param: DemoParam, values: Record<string, unknown>): boolean;
   init(params: Record<string, number>): unknown;
   update(state: unknown, dt: number, params: Record<string, number>, input: object): void;
   draw(context: Context, state: unknown, params: Record<string, number>, width: number, height: number, input: object): void;
@@ -61,6 +72,7 @@ declare global {
       defs: Record<string, DemoDefinition>;
       art: { settled(): Promise<void> };
       _mouse?: object;
+      tuned?: Record<string, Record<string, unknown>>;
       mount?(host: HTMLElement, slug: string): unknown;
       tunedText?(slug: string): string;
     };

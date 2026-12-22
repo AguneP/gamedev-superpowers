@@ -1,4 +1,5 @@
 import { builds } from '../lib/builds';
+import { READY_PATHS } from '../lib/paths';
 import { caseSlug, cases, consoles, lessons, peopleRecords, symptomFamilies } from '../lib/handbook';
 
 const pages = [
@@ -11,6 +12,8 @@ const pages = [
   'newsletter/',
   'roadmap/',
   'learn/',
+  'learn/build/',
+  ...READY_PATHS.map(({ id }) => `learn/${id}/`),
   'demos/',
   'sources/',
   'books/',

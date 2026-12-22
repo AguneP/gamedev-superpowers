@@ -47,7 +47,7 @@ export async function createLessonPlayer(canvas: HTMLCanvasElement, slug: string
   await engine.art.settled();
   engine._mouse = mouse;
   definition.draw(context, state, params, width, height, input);
-  return { advance, params, input };
+  return { advance, params, input, state };
 }
 
 export function mountLessonDemo(canvas: HTMLCanvasElement) {

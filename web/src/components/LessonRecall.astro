@@ -1,0 +1,203 @@
+---
+// The lesson's own sentences with the key terms taken out. The visitor puts them back
+// from a set of tiles that also holds a few terms from neighbouring lessons.
+import type { Recall } from '../lib/lesson-steps';
+
+interface Props {
+  recall: Recall;
+}
+
+const { recall } = Astro.props;
+const gapCount = recall.cards.reduce((sum, { terms }) => sum + terms.length, 0);
+---
+
+<div class="recall" data-recall>
+  <header class="step-head">
+    <p class="kicker">From memory</p>
+    <h2>{gapCount === 1 ? 'Fill the gap' : 'Fill the gaps'}</h2>
+    <p class="muted">Say the missing words to yourself first, then pick the tile.</p>
+  </header>
+  <ol class="recall-cards">
+    {recall.cards.map(({ html, terms }) => <li data-terms={JSON.stringify(terms)} set:html={html} />)}
+  </ol>
+  <div class="recall-tiles" role="group" aria-label="Words to choose from" data-tiles>
+    {recall.tiles.map((tile) => <button type="button" data-tile={tile}>{tile}</button>)}
+  </div>
+  <p class="recall-note" role="status" data-recall-note></p>
+</div>
+
+<script>
+  import { playChime } from '../scripts/progress';
+
+  document.querySelectorAll<HTMLElement>('[data-recall]').forEach((root) => {
+    const note = root.querySelector<HTMLElement>('[data-recall-note]')!;
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>('[data-tile]')];
+    const gaps = [...root.querySelectorAll<HTMLElement>('[data-terms]')].flatMap((card) => {
+      const terms = JSON.parse(card.dataset.terms!) as string[];
+      return [...card.querySelectorAll<HTMLButtonElement>('[data-gap]')].map((button) => ({
+        button,
+        term: terms[Number(button.dataset.gap)],
+        missed: false,
+      }));
+    });
+    let active = gaps[0];
+
+    const focusGap = (gap: (typeof gaps)[number]) => {
+      active = gap;
+      gaps.forEach(({ button }) => button.toggleAttribute('data-active', button === gap.button));
+      gap.button.setAttribute('aria-label', 'Gap to fill now');
+    };
+
+    const finish = () => {
+      const clean = gaps.filter(({ missed }) => !missed).length;
+      note.textContent =
+        clean === gaps.length ? 'All of it, first try.' : `Done. ${clean} of ${gaps.length} on the first try.`;
+      root.dataset.done = '';
+      playChime('pass');
+      root.dispatchEvent(new CustomEvent('lesson:recalled', { bubbles: true }));
+    };
+
+    gaps.forEach((gap) =>
+      gap.button.addEventListener('click', () => {
+        if (gap.button.dataset.filled === undefined) focusGap(gap);
+      }),
+    );
+
+    tiles.forEach((tile) => {
+      tile.addEventListener('animationend', () => tile.removeAttribute('data-wrong'));
+      tile.addEventListener('click', () => {
+        if (root.dataset.done !== undefined) return;
+        if (tile.dataset.tile !== active.term) {
+          active.missed = true;
+          tile.dataset.wrong = '';
+          note.textContent = `Not “${tile.dataset.tile}”. Read the sentence again.`;
+          playChime('miss');
+          return;
+        }
+        active.button.textContent = active.term;
+        active.button.dataset.filled = active.missed ? 'late' : 'first';
+        active.button.setAttribute('aria-label', active.term);
+        active.button.removeAttribute('data-active');
+        note.textContent = '';
+        const open = gaps.filter(({ button }) => button.dataset.filled === undefined);
+        tile.disabled = !open.some(({ term }) => term === tile.dataset.tile);
+        if (open.length) focusGap(open[0]);
+        else finish();
+      });
+    });
+
+    focusGap(active);
+  });
+</script>
+
+<style>
+  .recall {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .recall-cards {
+    display: grid;
+    gap: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--text-feature);
+    line-height: var(--leading-prose);
+  }
+
+  .recall-cards :global(.gap) {
+    min-width: var(--size-gap);
+    padding: 0 var(--space-3);
+    border: var(--size-hairline) dashed var(--color-control-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    line-height: var(--leading-snug);
+    vertical-align: baseline;
+  }
+
+  .recall-cards :global(.gap:empty::before) {
+    content: '\00a0';
+  }
+
+  .recall-cards :global(.gap[data-active]) {
+    border-color: var(--signal);
+    border-style: solid;
+    background: var(--color-accent-soft);
+  }
+
+  .recall-cards :global(.gap[data-filled]) {
+    border-color: var(--color-positive-line);
+    border-style: solid;
+    background: var(--color-positive-soft);
+    color: var(--color-positive);
+    font-weight: var(--weight-strong);
+    cursor: default;
+    animation: gap-fill var(--duration-slow) var(--ease-pop);
+  }
+
+  .recall-cards :global(.gap[data-filled='late']) {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .recall-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .recall-tiles button {
+    min-height: var(--size-control);
+    padding: 0 var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--keycap);
+    box-shadow: var(--key-shadow);
+    font-weight: var(--weight-medium);
+    transition: transform var(--duration-fast), opacity var(--duration-fast);
+  }
+
+  .recall-tiles button:active:enabled {
+    transform: translateY(var(--space-half));
+  }
+
+  .recall-tiles button:disabled,
+  .recall[data-done] .recall-tiles button {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .recall-tiles button[data-wrong] {
+    border-color: var(--color-negative);
+    animation: tile-shake var(--duration-slow);
+  }
+
+  .recall-note {
+    min-height: 1lh;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .recall[data-done] .recall-note {
+    color: var(--color-positive);
+    font-size: var(--text-lead);
+    font-weight: var(--weight-strong);
+  }
+
+  @keyframes gap-fill {
+    from {
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes tile-shake {
+    25%,
+    75% {
+      transform: translateX(calc(-1 * var(--space-1)));
+    }
+
+    50% {
+      transform: translateX(var(--space-1));
+    }
+  }
+</style>

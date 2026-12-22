@@ -1,5 +1,6 @@
 // Demo engine: each concept registers a small canvas simulation with tunable params.
 // def = { h, params:[{k,label,min,max,step,v,unit}|{k,label,type:'bool',v}|{k,label,type:'select',options:[..],v}],
+//         tracks:['name', ..] for things in one view the visitor can pause one by one; update() skips I.held.has(index),
 //         hint, play:{controls, tap:'Space'|'steer'} for demos the visitor can play, tip for a pointer action,
 //         init(P) -> S, update(S, dt, P, I), draw(ctx, S, P, W, H) }
 // I = { keys:Set (held), pressed:Set (this frame), mouse:{x,y,down,clicked,inside}, auto:bool (no user input yet) }
@@ -44,6 +45,15 @@
     ctx.restore();
   }
 
+  // Where each view of a split demo sits, in canvas pixels, so the page can pause one view and let the other run.
+  const viewsOf = (ctx, items, box) => {
+    const m = ctx.getTransform();
+    return items.map((item, i) => {
+      const [x, y, w, h] = box(i);
+      return { label: (typeof item === 'string' ? item : item.label) || '', x: m.e + x * m.a, y: m.f + y * m.d, w: w * m.a, h: h * m.d };
+    });
+  };
+
   const U = {
     W, C, SANS, MONO, font, shape,
     clamp: (x, a, b) => Math.max(a, Math.min(b, x)),
@@ -66,6 +76,7 @@
     // split canvas into n columns; fn(ctx, w, h, i) is called with translated/clipped context
     cols(ctx, H, labels, fn, { goodIndex = labels.length - 1 } = {}) {
       const n = labels.length, w = W / n;
+      U.views = viewsOf(ctx, labels, (i) => [i * w, 0, w, H]);
       for (let i = 0; i < n; i++) {
         ctx.save(); ctx.translate(i * w, 0); ctx.beginPath(); ctx.rect(0, 0, w, H); ctx.clip();
         fn(ctx, w, H, i);
@@ -93,6 +104,7 @@
     // lanes = [{label, good:bool, verdict:'text'|null, caption:'text'}]; fn(ctx, w, h, i). Captions are shown by the page, below the canvas.
     lanes(ctx, H, lanes, fn) {
       const h = H / lanes.length;
+      U.views = viewsOf(ctx, lanes, (i) => [0, i * h, W, h]);
       lanes.forEach((lane, i) => {
         ctx.save(); ctx.translate(0, i * h); ctx.beginPath(); ctx.rect(0, 0, W, h); ctx.clip();
         fn(ctx, W, h, i);
@@ -117,6 +129,7 @@
     // panels = same shape as lanes; fn(ctx, w, top, bottom, i) draws between the strips.
     pair(ctx, H, panels, fn) {
       const w = W / panels.length, base = H - HEADER;
+      U.views = viewsOf(ctx, panels, (i) => [i * w, 0, w, H]);
       U.captions = panels.map(({ good, caption }) => ({ color: tone(good), caption }));
       panels.forEach(({ label = '', good, verdict = '', verdictGood = good }, i) => {
         ctx.save(); ctx.translate(i * w, 0); ctx.beginPath(); ctx.rect(0, 0, w, H); ctx.clip();

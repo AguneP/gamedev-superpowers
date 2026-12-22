@@ -20,7 +20,7 @@ It covers hundreds of game development techniques, from coyote time and hit-stop
 ## Find your way in
 
 - **Something in your game is wrong.** [Symptoms](https://gamedevsuperpowers.com/symptoms/) starts from what you see, such as a stutter, a flicker or a hit with no weight, and leads to the lessons that fix it.
-- **You want the whole craft, in order.** [Learn](https://gamedevsuperpowers.com/learn/) goes chapter by chapter. Each one opens with an idea you can see and feel, and climbs from there.
+- **You want to learn the craft.** [Learn](https://gamedevsuperpowers.com/learn/) offers short paths, or you can build your own. [All lessons](https://gamedevsuperpowers.com/lessons/) has every chapter in order, on one page.
 - **You understand things by making them.** Pick one of the [projects to build from scratch](https://gamedevsuperpowers.com/build/), such as a raycaster, a physics engine or rollback multiplayer. Every step ends in a check.
 - **You want to know who shipped it.** Read the [case studies](https://gamedevsuperpowers.com/case-studies/), each with the problem, the trade-off and the source.
 - **You have five minutes.** [GameDev Daily](https://gamedevsuperpowers.com/daily/) is five new rounds a day: compare two scenes, tune a number, find the bug.

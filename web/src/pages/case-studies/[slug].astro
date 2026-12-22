@@ -197,7 +197,7 @@ const bylinePills = [
                     <span class="tech-time">{minutes} min</span>
                     <div class="tech-links">
                       <a class="tech-go" href={lessonPageUrl(lesson.slug)}>Read lesson →</a>
-                      <a class="tech-study" href={url(`learn/#/study/${lesson.slug}`)}>Quiz yourself</a>
+                      <a class="tech-study" href={`${lessonPageUrl(lesson.slug)}#prove`}>Quiz yourself</a>
                     </div>
                   </div>
                 </div>

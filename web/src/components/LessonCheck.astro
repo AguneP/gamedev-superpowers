@@ -1,10 +1,10 @@
 ---
-// Integrated post-lesson engineering check: always sits right after the lesson body.
-// Uses real scenario questions from data/questions.json, awards unified XP/mastery/streak,
-// supports practice variants, keyboard shortcuts (A-C / 1-3 / Enter), and flows straight
-// into the next lesson or back to the Campaign Map.
+// The scenario question that masters a lesson, with its practice variants and keyboard
+// shortcuts (A-C, 1-3, Enter). Inside a lesson (`inline`) the lesson's own dock moves on to
+// the next step; on /lessons/<slug>/check/ the card links to the next lesson itself.
+import '../styles/choices.css';
 import type { LessonQuestion } from '../lib/handbook';
-import { url } from '../lib/site';
+import { chapterUrl } from '../lib/site';
 
 interface Props {
   slug: string;
@@ -16,24 +16,24 @@ interface Props {
   nextName?: string;
   nextUrl?: string;
   nextLabel?: string;
+  inline?: boolean;
 }
 
-const { slug, lessonName, chapterId, chapterTitle, stageTone, question, nextName, nextUrl, nextLabel } = Astro.props;
+const { slug, lessonName, chapterId, chapterTitle, stageTone, question, nextName, nextUrl, nextLabel, inline = false } = Astro.props;
 const variants = question ? [question, ...(question.practice ?? [])] : [];
-const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
+const listUrl = chapterUrl(chapterId);
 ---
 
 {
   variants.length > 0 && (
     <section
       id="check"
-      class="lesson-check"
+      class:list={['lesson-check', inline && 'is-inline']}
       data-lesson-check={slug}
       data-stage={stageTone}
       data-next-url={nextUrl ?? ''}
       data-next-name={nextName ?? ''}
       data-next-label={nextLabel ?? 'Up next'}
-      data-campaign-url={campaignChapterUrl}
       aria-labelledby="check-heading"
     >
       <header class="check-top">
@@ -78,23 +78,27 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
             <span>Streak: <strong data-fb-streak /></span>
           </div>
           <div class="feedback-actions">
-            {nextUrl ? (
+            {!inline && (nextUrl ? (
               <a class="check-btn check-btn-primary" href={nextUrl} data-check-next>
                 <span>{nextLabel ? `${nextLabel}: ` : 'Next: '}{nextName}</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
             ) : (
-              <a class="check-btn check-btn-primary" href={campaignChapterUrl} data-check-next>
-                <span>Finish in Campaign Map</span>
+              <a class="check-btn check-btn-primary" href={listUrl} data-check-next>
+                <span>Back to the lesson list</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
-            )}
+            ))}
             {variants.length > 1 && (
               <button type="button" class="check-btn" data-check-another>
-                Try harder scenario (+10 XP)
+                One more scenario (+10 XP)
               </button>
             )}
-            <a class="check-link" href={campaignChapterUrl}>Back to {chapterTitle} trail</a>
+            {inline ? (
+              <a class="check-link" href="#idea" data-check-reread hidden>Look at the idea again</a>
+            ) : (
+              <a class="check-link" href={listUrl}>Back to {chapterTitle}</a>
+            )}
           </div>
         </div>
       </div>
@@ -159,6 +163,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     const fbXpEl = root.querySelector<HTMLElement>('[data-fb-xp]')!;
     const fbDailyEl = root.querySelector<HTMLElement>('[data-fb-daily]')!;
     const fbStreakEl = root.querySelector<HTMLElement>('[data-fb-streak]')!;
+    const rereadLink = root.querySelector<HTMLElement>('[data-check-reread]');
     const anotherBtn = root.querySelector<HTMLButtonElement>('[data-check-another]');
     const nextLink = root.querySelector<HTMLAnchorElement>('[data-check-next]');
 
@@ -167,7 +172,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
 
     const syncHeader = () => {
       const mastered = isMastered(slug);
-      const review = isReviewDue(slug);
+      const review = !locked && isReviewDue(slug);
       kickerEl.textContent = review
         ? 'Spaced review · Clear from queue'
         : mastered
@@ -270,6 +275,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
       }
 
       whyEl.textContent = item.why;
+      if (rereadLink) rereadLink.hidden = correct;
 
       fbRankEl.textContent = `Lv. ${snap.rank.level} ${snap.rank.title}`;
       fbXpEl.textContent = `${snap.xp.toLocaleString()} XP`;
@@ -280,7 +286,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
       if (anotherBtn) {
         if (correct) {
           const nextVariant = (activeIndex + 1) % bank.length;
-          anotherBtn.textContent = nextVariant > 0 ? 'Try harder scenario (+10 XP)' : 'Try another scenario';
+          anotherBtn.textContent = nextVariant > 0 ? 'One more scenario (+10 XP)' : 'Try another scenario';
         } else {
           anotherBtn.textContent = 'Retry with another scenario';
         }
@@ -288,6 +294,8 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
 
       syncHeader();
       feedbackEl.focus({ preventScroll: true });
+      feedbackEl.scrollIntoView({ block: 'nearest' });
+      root.dispatchEvent(new CustomEvent('lesson:checked', { bubbles: true, detail: { correct } }));
     };
 
     soundBtn.addEventListener('click', () => {
@@ -304,7 +312,8 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     document.addEventListener('keydown', (event) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (/INPUT|SELECT|TEXTAREA|CANVAS/.test(document.activeElement?.tagName ?? '')) return;
-      // Only handle keyboard shortcuts when the check card is scrolled near the viewport.
+      // Only handle keyboard shortcuts when the check card is on screen.
+      if (!root.checkVisibility()) return;
       const rect = root.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
@@ -342,6 +351,19 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     background: var(--color-surface);
     box-shadow: var(--shadow-subtle);
     scroll-margin-top: calc(var(--header-height) + var(--space-6));
+  }
+
+  /* Inside a lesson the question is the whole step, so it needs no card around it. */
+  .lesson-check.is-inline {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .is-inline .check-top {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .lesson-check[data-answered='right'] {
@@ -456,106 +478,6 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     font-weight: var(--weight-medium);
   }
 
-  .check-choices {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .check-choices :global(.check-choice) {
-    display: grid;
-    grid-template-columns: var(--size-choice-key) minmax(0, 1fr) auto;
-    align-items: start;
-    gap: var(--space-3);
-    width: 100%;
-    padding: var(--space-4);
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-size: var(--text-body);
-    line-height: var(--leading-snug);
-    text-align: left;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
-  }
-
-  .check-choices :global(.check-choice:hover:enabled) {
-    border-color: var(--stage, var(--color-accent));
-    background: var(--color-surface-raised);
-    transform: translateY(calc(-1 * var(--size-hairline)));
-  }
-
-  .check-choices :global(.check-choice:disabled) {
-    cursor: default;
-  }
-
-  .check-choices :global(.check-choice:disabled:not([data-result])) {
-    opacity: 0.5;
-  }
-
-  .check-choices :global(.check-choice[data-result='right']) {
-    border-color: var(--color-positive);
-    background: var(--color-positive-soft);
-  }
-
-  .check-choices :global(.check-choice[data-result='miss']) {
-    border-color: var(--color-negative);
-    background: var(--color-negative-soft);
-  }
-
-  .check-choices :global(.choice-key) {
-    display: grid;
-    place-items: center;
-    width: var(--size-choice-key);
-    height: var(--size-choice-key);
-    padding: 0;
-    border: var(--size-hairline) solid var(--color-line-strong);
-    border-radius: var(--radius-mark);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-strong);
-  }
-
-  .check-choices :global(.check-choice:hover:enabled .choice-key) {
-    border-color: var(--stage, var(--color-accent));
-    color: var(--stage, var(--color-accent));
-  }
-
-  .check-choices :global(.check-choice[data-result='right'] .choice-key) {
-    border-color: var(--color-positive);
-    background: var(--color-positive);
-    color: var(--color-on-fill);
-  }
-
-  .check-choices :global(.check-choice[data-result='miss'] .choice-key) {
-    border-color: var(--color-negative);
-    background: var(--color-negative);
-    color: var(--color-on-fill);
-  }
-
-  .check-choices :global(.choice-marker) {
-    align-self: center;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-    font-weight: var(--weight-strong);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .check-choices :global(.choice-marker:empty) {
-    display: none;
-  }
-
-  .check-choices :global(.check-choice[data-result='right'] .choice-marker) {
-    color: var(--color-positive);
-  }
-
-  .check-choices :global(.check-choice[data-result='miss'] .choice-marker) {
-    color: var(--color-negative);
-  }
-
   .check-feedback {
     display: grid;
     gap: var(--space-3);
@@ -563,6 +485,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     border: var(--size-hairline) solid var(--color-line-strong);
     border-radius: var(--radius-control);
     background: var(--color-bg);
+    scroll-margin-block: calc(var(--size-lesson-dock) + var(--space-5));
     animation: rise var(--duration-slow) var(--ease-out) both;
   }
 
@@ -640,6 +563,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
     font-size: var(--text-body);
     line-height: var(--leading-body);
   }
+
 
   .feedback-telemetry {
     display: flex;
@@ -742,16 +666,12 @@ const campaignChapterUrl = `${url('learn/')}#${chapterId}`;
   }
 
   @media (max-width: 35rem) {
+    .is-inline .check-variant {
+      display: none;
+    }
+
     .lesson-check {
       padding: var(--space-5);
-    }
-
-    .check-choices :global(.check-choice) {
-      grid-template-columns: var(--size-choice-key) minmax(0, 1fr);
-    }
-
-    .check-choices :global(.choice-marker) {
-      grid-column: 2;
     }
   }
 </style>

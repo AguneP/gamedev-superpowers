@@ -8,9 +8,11 @@ const REVIEW = 'gfg.review';
 const BONUS = 'gfg.bonus';
 const VARIANTS = 'gfg.variants';
 const LAST = 'gfg.last';
-const UNIT = 'gfg.unit';
 const STREAK = 'gfg.streak';
 const SOUND = 'gfg.sound';
+const LESSONS = 'gds.lessons';
+const PATH = 'gds.path';
+const LESSONS_VIEW = 'gds.lessons-view';
 const CHANGE = 'gfg:progress';
 
 export const XP_READ = 10;
@@ -299,24 +301,69 @@ export function last(): string | undefined {
   return typeof value?.slug === 'string' ? value.slug : undefined;
 }
 
-export function getLastChapter(): string | undefined {
+export interface LessonMemory {
+  /** Where the visitor stopped: the step, its place in the lesson and the number of steps. */
+  step?: { id: string; title: string; at: number; of: number };
+}
+
+export function lessonMemory(slug: string): LessonMemory {
+  return read<Record<string, LessonMemory>>(LESSONS, {})[slug] ?? {};
+}
+
+export function rememberLesson(slug: string, patch: LessonMemory) {
+  const all = read<Record<string, LessonMemory>>(LESSONS, {});
+  all[slug] = { ...all[slug], ...patch };
+  write(LESSONS, all);
+}
+
+export interface PathLesson {
+  slug: string;
+  name: string;
+  taglineHtml: string;
+  minutes: number;
+  demoScripts?: string;
+}
+
+export interface StudyPath {
+  name: string;
+  url: string;
+  lessons: PathLesson[];
+  /** Whether "next" on a lesson page follows this path or the order of the course. */
+  following: boolean;
+}
+
+export function studyPath(): StudyPath | undefined {
+  const path = read<Partial<StudyPath>>(PATH, {});
+  return path.name && path.lessons?.length ? (path as StudyPath) : undefined;
+}
+
+export function followPath(path: Omit<StudyPath, 'following'>) {
+  write(PATH, { ...path, following: true });
+}
+
+export function leavePath() {
+  const path = studyPath();
+  if (path) write(PATH, { ...path, following: false });
+}
+
+export function lessonsView(): 'map' | 'list' {
   try {
-    return localStorage.getItem(UNIT) || undefined;
+    return localStorage.getItem(LESSONS_VIEW) === 'list' ? 'list' : 'map';
   } catch {
-    return undefined;
+    return 'map';
   }
 }
 
-export function setLastChapter(chapterId: string) {
+export function rememberLessonsView(view: 'map' | 'list') {
   try {
-    localStorage.setItem(UNIT, chapterId);
+    localStorage.setItem(LESSONS_VIEW, view);
   } catch {
     /* storage unavailable */
   }
 }
 
 export function resetAllProgress() {
-  for (const key of [DONE, PASSED, REVIEW, BONUS, VARIANTS, LAST, UNIT, STREAK]) removeKey(key);
+  for (const key of [DONE, PASSED, REVIEW, BONUS, VARIANTS, LAST, STREAK, LESSONS, PATH]) removeKey(key);
   emit();
 }
 

@@ -19,9 +19,11 @@ interface Props {
   noindex?: boolean;
   /** Preload the reading face on pages that are mostly long-form text. */
   reading?: boolean;
+  /** Leave out the band that asks for contributions, on pages where people are mid-task. */
+  focus?: boolean;
 }
 
-const { title, description, type = 'website', schema, noindex = false, reading = false } = Astro.props;
+const { title, description, type = 'website', schema, noindex = false, reading = false, focus = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -64,7 +66,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
+    <Footer contribute={!focus} />
     <CodeModeControl />
   </body>
 </html>

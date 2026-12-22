@@ -5,9 +5,6 @@
   --switch-width: 2rem;
   --switch-height: 1.125rem;
   --switch-gap: 3px;
-  --playground-sidebar: 20rem;
-  --playground-lane-height: 10.5rem;
-  --playground-bar-height: 2.25rem;
   --trail-marker: 0.5625rem;
   --reel-card: 19rem;
   --brief-hint-min: 12rem;
@@ -21,26 +18,6 @@
   --camp-height: 28rem;
 
   --scene-camp: linear-gradient(#0a1626, #10243a, #1a3a50);
-  --scene-sky-top: #103c4c;
-  --scene-sky-high: #236068;
-  --scene-sky-low: #7fae8b;
-  --scene-sky-horizon: #f3d99b;
-  --scene-sun: #fff3cf;
-  --scene-ridge-far: #5f9587;
-  --scene-ridge-near: #2f6a6b;
-  --scene-tree: #17464f;
-  --scene-tree-shade: #103842;
-  --scene-grass: #b9cf6d;
-  --scene-grass-shade: #6f9a4f;
-  --scene-rock: #5b4238;
-  --scene-rock-light: #765646;
-  --scene-rock-shade: #3c2a29;
-  --scene-hero-light: #f8f6ea;
-  --scene-hero-shade: #c9cdbf;
-  --scene-hero-visor: #1b2226;
-  --scene-hero-accent: #ff7a3d;
-  --scene-hero-accent-shade: #c9501f;
-  --scene-dust: #f3e6bd;
 
   /* Code & human lesson surfaces */
   --color-code-bg: light-dark(var(--pine-100), var(--pine-1000));
@@ -121,8 +98,48 @@
     linear-gradient(to bottom, light-dark(rgb(6 7 9 / 5%), rgb(239 242 246 / 4.5%)) 1px, transparent 1px);
   --hero-grid-size: 3rem;
   --hero-grid-mask: radial-gradient(ellipse 68% 58% at 50% 16%, rgb(0 0 0 / 85%) 0%, transparent 100%);
-  --map-dot-grid: radial-gradient(light-dark(rgb(6 7 9 / 9%), rgb(239 242 246 / 6%)) 1px, transparent 1px);
-  --map-dot-size: 1.125rem;
+
+  /* Lesson flow */
+  --size-lesson-bar: 3.5rem;
+  --size-lesson-dock: 4rem;
+  --size-lesson-solo: 46rem;
+  --size-lesson-finish: 64rem;
+  --size-act-segment: 1.25rem;
+  --size-gap: 6rem;
+  --size-finish-scene: 11rem;
+  --size-lesson-panel: 26rem;
+  --size-path-card: 13rem;
+  --size-list-nav: 14rem;
+  --size-row-mark: 1.75rem;
+  --size-minutes: 3rem;
+  --size-lessons-bar: 4rem;
+  --size-map-block: 3.5rem;
+  --size-map-card: 20rem;
+  --size-map-tip: 0.75rem;
+  --size-map-min: 32rem;
+  --size-map-max: 41rem;
+  --size-map-label: 3.5rem;
+  --space-map-title: 1.5rem;
+  --map-block-face: #e8a23a;
+  --map-block-light: #ffd27a;
+  --map-block-shade: #8a4f1d;
+  --map-block-ink: #3a1f0c;
+  --map-done-face: #7fbf7a;
+  --map-done-light: #d4f0b8;
+  --map-done-shade: #3d6b45;
+  --map-review-face: #ff7a5c;
+  --map-review-light: #ffc7b0;
+  --map-project-face: #a996ec;
+  --map-project-light: #ddd2ff;
+  --map-project-shade: #5a479c;
+  --map-shadow: 0 1px 2px rgb(3 4 6 / 90%), 0 0 0.75rem rgb(3 4 6 / 70%);
+  --map-edge: 4px;
+  --map-hop: -0.375rem;
+  --map-bump: -0.75rem;
+  --duration-map-bump: 260ms;
+  --duration-map-tag: 1100ms;
+  --duration-step: 260ms;
+  --duration-point: 900ms;
 
   /* Case-study cartridges */
   --size-cartridge: 12rem;
