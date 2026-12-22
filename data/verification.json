@@ -22054,5 +22054,76 @@
   "ok": true,
   "how": "manual",
   "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
+ },
+ "https://www.gamedeveloper.com/design/why-throwing-in-vr-sucks-and-how-to-make-it-better": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/why-throwing-in-vr-sucks-and-how-to-make-it-better",
+  "blocked": false,
+  "page_title": "Why Throwing in VR Sucks--and How to Make it Better"
+ },
+ "https://arxiv.org/abs/2208.02166": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/2208.02166",
+  "blocked": false,
+  "page_title": "[2208.02166] FauxThrow: Exploring the Effects of Incorrect Point of Release in Throwing Motions"
+ },
+ "https://developers.meta.com/vr/blog/object-interaction-part-3-releasing-objects/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/vr/blog/object-interaction-part-3-releasing-objects/",
+  "blocked": true
+ },
+ "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/Scripts/SteamVR_RingBuffer.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/Scripts/SteamVR_RingBuffer.cs",
+  "blocked": false,
+  "page_title": "steamvr_unity_plugin/Assets/SteamVR/Scripts/SteamVR_RingBuffer.cs at master · ValveSoftware/steamvr_unity_plugin · GitHu"
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrSpaceVelocity.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrSpaceVelocity.html",
+  "blocked": false,
+  "page_title": "XrSpaceVelocity(3)"
+ },
+ "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/InteractionSystem/Core/Scripts/Throwable.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/InteractionSystem/Core/Scripts/Throwable.cs",
+  "blocked": false,
+  "page_title": "steamvr_unity_plugin/Assets/SteamVR/InteractionSystem/Core/Scripts/Throwable.cs at master · ValveSoftware/steamvr_unity_"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/api/UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/api/UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable.html",
+  "blocked": false,
+  "page_title": "Class XRGrabInteractable\r\n | XR Interaction Toolkit | 3.0.11"
+ },
+ "https://github.com/GodotVR/godot-xr-tools/blob/master/addons/godot-xr-tools/misc/velocity_averager.gd": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/GodotVR/godot-xr-tools/blob/master/addons/godot-xr-tools/misc/velocity_averager.gd",
+  "blocked": false,
+  "page_title": "godot-xr-tools/addons/godot-xr-tools/misc/velocity_averager.gd at master · GodotVR/godot-xr-tools · GitHub"
+ },
+ "https://github.com/needle-mirror/com.unity.xr.interaction.toolkit/blob/master/Runtime/Interaction/Interactables/XRGrabInteractable.cs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/needle-mirror/com.unity.xr.interaction.toolkit/blob/master/Runtime/Interaction/Interactables/XRGrabInteractable.cs",
+  "blocked": false,
+  "page_title": "com.unity.xr.interaction.toolkit/Runtime/Interaction/Interactables/XRGrabInteractable.cs at master · needle-mirror/com.u"
  }
 }

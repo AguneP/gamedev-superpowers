@@ -217,6 +217,50 @@
   ]
  },
  {
+  "slug": "vr-throwing",
+  "num": "540",
+  "name": "Throwing in VR",
+  "level": "core",
+  "tagline": "Pick the speed the player meant, not the speed of the last frame.",
+  "text": "You swing your arm, open your fingers, and the coin drops at your feet. The next throw feels the same and flies over the wall. In a headset the player's arm does the work, but the game still has to choose one number: the ==release velocity==, the speed and direction the object leaves with.\n\nThe obvious choice is the hand's speed in the last frame. Two things spoil it. Tracking is a little noisy, and the difference between two close positions makes the noise larger. And the trigger is late: a finger needs time to open, and by then the hand has passed its fastest point and is turning down. In the demo the trigger opens 30 ms late, and most coins from the top row fall short.\n\nMany toolkits average the last frames instead. That calms the noise, but the average also contains the slow start of the swing, so the throw comes out weak. Turn on **Multiply the average by 1.5**, which is Unity's default. The coins fly further and still miss, because the average has the wrong direction too.\n\nThe third row looks back for the ==fastest moment== and fits a straight line through five positions there. The line evens out the noise, and the look back forgives the late finger. Now set the delay to 0. The last frame does about as well as the rest: the trick repairs late releases, and with an early one there is no faster moment to find yet.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it whenever a player throws something by moving a tracked hand or controller and expects to hit what they aim at. A game where objects are only picked up and put down can keep the toolkit's default. If throwing is the main action, tune it with players and add a little aim help toward the target. A bow, a slingshot or a gun takes its speed from the string or the weapon, so none of this applies."
+   ],
+   [
+    "Implementation example",
+    "```\n// every frame while the object is held; keep about 0.3 s\nhistory.push(time, grip.position)                  // tracking space, controller pose, not the object\n\n// on release\nbest = 0\nfor each run of 5 samples in a row that ends in the last 0.09 s:\n    v = slope of the line through the run          // least squares, one per axis\n    if length(v) > length(best): best = v\nnow = slope of the line through the last 4 samples\nif length(now) < 0.35 * length(best): best = now    // the hand had stopped: a drop, not a throw\n\nobject.setDynamic()                                // first, or the engine ignores the velocity\nobject.velocity = rig.rotation * best + rig.velocity\nobject.angularVelocity = rig.rotation * spin       // averaged over the same 5 samples\n```"
+   ],
+   [
+    "Common mistakes",
+    "Measuring the object instead of the controller: an object held 30 cm from the hand gains 3 m/s from a wrist turning at 10 radians per second. Setting the velocity while the body is still kinematic. Using the tracked velocity as a world velocity, so throws go the wrong way after a snap turn. Counting frames instead of milliseconds, so a throw feels different at 72 and 120 Hz. Hiding a weak average behind a multiplier. Leaving out the check for a stopped hand, so an object put down after a quick move flies off. Letting the object collide with the hand that lets it go."
+   ]
+  ],
+  "related": [
+   [
+    "physics-hands",
+    "Physics hands"
+   ],
+   [
+    "haptics",
+    "Haptics"
+   ],
+   [
+    "input-buffering",
+    "Input buffering"
+   ],
+   [
+    "forgiveness-mechanics",
+    "Forgiveness beyond coyote time"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ]
+  ]
+ },
+ {
   "slug": "vr-ui",
   "num": "281",
   "name": "UI in VR",
