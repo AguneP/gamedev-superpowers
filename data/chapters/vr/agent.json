@@ -28,7 +28,17 @@
    "Missed frames: an old picture stays up for one more refresh, which feels like latency; check the missed-frame counter first.",
    "GPU queue: every extra queued frame adds one refresh, 11 ms at 90 Hz.",
    "Frame time: a shorter frame means a shorter prediction, so smaller errors when a turn starts or reverses."
-  ]
+  ],
+  "bar": {
+   "shipped": "Valve keeps the time from predicted pose to photons short and accurate: it re-predicts head and controller transforms and updates the global constants right before submitting, and starts submitting to the GPU 2 ms before vsync (a running start), which regains 1.5 to 2.0 ms of GPU time at the price of predicting that much further ahead.",
+   "tells": [
+    "The pose is read at the start of the frame and reused for rendering",
+    "Controllers lag the head or the real hand",
+    "The GPU sits idle at the start of each frame waiting for commands",
+    "Prediction time was never written down or checked"
+   ],
+   "source": "Advanced VR Rendering"
+  }
  },
  "vr-comfort": {
   "prompt": "Ship comfort options on by default and let players turn them off: snap turn (30° or 45° steps, no animation) with smooth turn as an option, a movement vignette that fades in with speed, teleport as a locomotion choice with a fade under 0.2 s, constant-speed movement with instant starts and stops, no camera bob, and never rotate, shake or move the camera without player input.",

@@ -319,7 +319,19 @@
    "Interpolation delay and send rate: how far back the rewind has to go in the first place.",
    "Hitbox pose on the server against the animation on the client: hits that fail on one body part or during one animation.",
    "Hit marker shown before the server confirms: a marker with no damage is a feedback bug, not a rewind bug."
-  ]
+  ],
+  "bar": {
+   "shipped": "VALORANT rewinds the world to what the shooter saw: client and server share one timeline of 128 Hz moves, so a shot carries the simulation time it was aimed at. The rewind has a tuned limit, so a player on a very slow link cannot kill someone well after they reached cover. Riot also attacks the advantage of the player who peeks, with shorter buffering, higher tick rate and client frame rate and its own network routing, and backs it with level design and weapon rules that favor the defender.",
+   "tells": [
+    "A player has to lead a moving target by an amount that depends on their ping",
+    "There is no cap on the rewind, and a player dies long after getting behind cover",
+    "The rewind time is estimated from ping alone, not the time the shooter's screen showed",
+    "Hits that look right on the shooter's screen are rejected under normal network conditions",
+    "The peeker's lead in milliseconds has never been added up"
+   ],
+   "cost": "With 35 ms round trip, 128 ticks and a 60 FPS client, Riot puts its changes at about 40 ms (28%) off the peeker's lead.",
+   "source": "Peeking into VALORANT's Netcode"
+  }
  },
  "nat-traversal": {
   "prompt": "For peer-to-peer or player-hosted sessions, use the platform's NAT traversal service (Steam Networking Sockets / SDR, Epic Online Services P2P, console services, or WebRTC ICE with STUN and TURN) instead of writing your own. Gather candidates (local, server-reflexive via STUN, relay via TURN), punch with simultaneous sends, and fall back to the relay automatically within a few seconds. Log the connection type per session and track the relay rate.",
