@@ -383,7 +383,7 @@
     },
     {
      "at": "TIA registers",
-     "holds": "Colours, shapes and positions for the current line"
+     "holds": "Colors, shapes and positions for the current line"
     },
     {
      "at": "4 KB window",
@@ -1015,7 +1015,7 @@
    }
   ],
   "controller": {
-   "text": "The D-pad came over from Nintendo's Game & Watch version of Donkey Kong, made a year before the console went on sale. Gunpei Yokoi wanted players to use it without looking at their hands, so the team pressed a dip into its centre for the thumb to find.",
+   "text": "The D-pad came over from Nintendo's Game & Watch version of Donkey Kong, made a year before the console went on sale. Gunpei Yokoi wanted players to use it without looking at their hands, so the team pressed a dip into its center for the thumb to find.",
    "lessons": [
     "input-actions",
     "input-buffering"
@@ -1427,7 +1427,7 @@
   "limits": {
    "around": [
     "80 sprites on screen, 20 per scan line",
-    "Four palettes of 16 colours, chosen from 512",
+    "Four palettes of 16 colors, chosen from 512",
     "64 KB of work RAM, 64 KB of video RAM and 8 KB of sound RAM",
     "About 7 KB of DMA to video memory in one vertical blank"
    ],
@@ -2822,7 +2822,7 @@
    {
     "name": "WonderSwan Color",
     "year": 2000,
-    "note": "A color screen and 64 KB of RAM, four times as much. Older games stay in grey.",
+    "note": "A color screen and 64 KB of RAM, four times as much. Older games stay in gray.",
     "photo": "wonderswan-color"
    },
    {
