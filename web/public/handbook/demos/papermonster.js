@@ -7,7 +7,7 @@
   const { C, clamp, lerp } = U;
   const { T } = GL;
   const { light } = Glow;
-  const W = U.W, VIEW = 408, PANEL = 172, H = VIEW + PANEL, TAU = Math.PI * 2;
+  const W = U.W, VIEW = 408, PANEL = 192, H = VIEW + PANEL, TAU = Math.PI * 2;
   const ease = (x) => { const u = clamp(x, 0, 1); return u * u * (3 - 2 * u); }, spring = (x) => { const u = clamp(x, 0, 1); return 1 - Math.exp(-6 * u) * Math.cos(9 * u) * (1 - u); };
   const toward = (a, b, rate, dt) => a + (b - a) * (1 - Math.exp(-rate * dt));
 
@@ -220,7 +220,7 @@
   function choose(S, option) { const k = S.choose; if (k == null) return; const l = limitOn(k); if (S.known[l] && S.outs[l] === option) return; S.pick[k] = option; S.grow[k] = 0.001; advance(S); }
 
   // ---------------------------------------------------------------- words and panel
-  const CARDS = [0, 1, 2].map((k) => ({ x: 12 + k * 126, y: VIEW + 30, w: 120, h: 92 })), MODES = [{ k: 'line', x: 12, y: VIEW + 130, w: 118, h: 34, label: 'Down the line' }, { k: 'table', x: 134, y: VIEW + 130, w: 118, h: 34, label: 'One table' }], NEXT = { x: 256, y: VIEW + 130, w: 128, h: 34 };
+  const CARDS = [0, 1, 2].map((k) => ({ x: 12 + k * 126, y: VIEW + 30, w: 120, h: 92 })), MODES = [{ k: 'line', x: 12, y: VIEW + 130, w: 118, h: 54, label: 'Down the line' }, { k: 'table', x: 134, y: VIEW + 130, w: 118, h: 54, label: 'One table' }], NEXT = { x: 256, y: VIEW + 130, w: 128, h: 54 };
   const inBox = (m, b) => m.x >= b.x && m.x <= b.x + b.w && m.y >= b.y && m.y <= b.y + b.h, box = (ctx, b, fill, edge) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 9); ctx.fill(); if (edge) { ctx.lineWidth = 1.5; ctx.strokeStyle = edge; ctx.stroke(); ctx.lineWidth = 1; } };
   const days = (n) => `${Math.round(n)} day${Math.round(n) === 1 ? '' : 's'}`;
   function panel(ctx, S) {
@@ -228,8 +228,8 @@
     U.text(ctx, part != null ? `Pick the ${PARTS[part].name}` : S.alive ? `Meet ${nameOf(S.pick)}` : S.speak?.bad ? 'The sheet goes back' : S.step?.kind === 'wait' ? 'The sheet waits for the next person' : 'They are working', 12, VIEW + 21, part != null ? C.yellow : C.ink, 15);
     const shown = part ?? S.last ?? 0; if (part != null) S.last = part;
     CARDS.forEach((b, k) => { const l = limitOn(shown), out = S.known[l] && S.outs[l] === k, on = S.pick[shown] === k, live = part != null && !out; ctx.globalAlpha = part == null && !on ? 0.4 : 1; box(ctx, b, S.hover === k && live ? '#4a4338' : on ? '#3b372f' : '#2a2824', live ? C.yellow + (S.hover === k ? '' : '70') : on ? C.ink : null); ctx.globalAlpha *= out ? 0.28 : 1; ctx.drawImage(thumb(shown, k, body), b.x + 8, b.y + 3, 104, 76); ctx.globalAlpha = part == null && !on ? 0.4 : 1; U.text(ctx, PARTS[shown].options[k], b.x + b.w / 2, b.y + b.h - 6, out ? C.bad : C.ink, 13, 'center'); if (out) { ctx.strokeStyle = C.bad; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.x + 36, b.y + 18); ctx.lineTo(b.x + 84, b.y + 62); ctx.moveTo(b.x + 84, b.y + 18); ctx.lineTo(b.x + 36, b.y + 62); ctx.stroke(); ctx.lineWidth = 1; } ctx.globalAlpha = 1; });
-    const other = S.chart.table?.done ? null : 'table', hint = S.alive > 0 && other && S.mode === 'line' ? 'table' : null; for (const m of MODES) { const on = S.mode === m.k; box(ctx, m, on ? C.ink : hint === m.k ? C.good : C.bg2, on || hint === m.k ? null : C.line); U.text(ctx, m.label, m.x + m.w / 2, m.y + 22, on || hint === m.k ? C.bg : C.ink, 14, 'center'); }
-    const go = S.alive > 0 && !hint; box(ctx, NEXT, go ? C.good : C.bg2, go ? null : C.line); U.text(ctx, 'New monster', NEXT.x + NEXT.w / 2, NEXT.y + 22, go ? C.bg : C.ink, 14, 'center');
+    const other = S.chart.table?.done ? null : 'table', hint = S.alive > 0 && other && S.mode === 'line' ? 'table' : null; for (const m of MODES) { const on = S.mode === m.k; box(ctx, m, on ? C.ink : hint === m.k ? C.good : C.bg2, on || hint === m.k ? null : C.line); U.text(ctx, m.label, m.x + m.w / 2, m.y + 32, on || hint === m.k ? C.bg : C.ink, 14, 'center'); }
+    const go = S.alive > 0 && !hint; box(ctx, NEXT, go ? C.good : C.bg2, go ? null : C.line); U.text(ctx, 'New monster', NEXT.x + NEXT.w / 2, NEXT.y + 32, go ? C.bg : C.ink, 14, 'center');
     // who worked on which day
     const X = 408, wide = 220, most = Math.max(24, S.chart.line?.days || 0, S.chart.table?.days || 0), unit = wide / most;
     [['line', 'Down the line', VIEW + 8], ['table', 'One table', VIEW + 90]].forEach(([key, label, y]) => {
