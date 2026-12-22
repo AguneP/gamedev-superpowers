@@ -19718,5 +19718,13 @@
   "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c",
   "blocked": false,
   "page_title": "Quake-III-Arena/code/qcommon/cm_patch.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Quake_III_Arena": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Quake_III_Arena",
+  "blocked": false,
+  "page_title": "Quake III Arena - Wikipedia"
  }
 }

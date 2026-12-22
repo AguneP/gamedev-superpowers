@@ -699,6 +699,16 @@
    "url": "https://fabiensanglard.net/quake3/renderer.php",
    "where": "Shaders",
    "why": "How the shader system sits on fixed-function OpenGL."
+  },
+  {
+   "kind": "article",
+   "title": "Quake III Arena",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Quake_III_Arena",
+   "where": "Release and source code",
+   "why": "Release date, shader scripts, curved surfaces and the 2005 source release."
   }
  ]
 }
