@@ -275,31 +275,39 @@
     return [C.mute, 'Pour the same thing into both worlds, or pick the hardest part of your game and test it.'];
   }
 
+  // One step of 1/60 s for both worlds and for whoever pours into them.
+  const STEP = 1 / 60;
+  function advance(S) {
+    const dt = STEP; if (S.run) { conduct(S, dt); if (!S.mine && S.run.done > (S.run.k === 2 ? 7 : 4.5)) { const k = (S.run.k + 1) % 3; if (!k) S.marks = [null, null, null]; test(S, k); } }
+    const a = S.a, b = S.b, mix = (was, now) => was + (Math.min(now, 30) - was) * 0.1; a.ms = mix(a.ms, stepBodies(a, dt)); b.ms = mix(b.ms, stepCells(b));
+    S.over = a.ms > BUDGET && a.n > 500 ? S.over + dt : 0; if (S.over > 0.1) S.full = true; else if (a.ms < BUDGET * 0.85) S.full = false;
+    // What the camels stand on, and how high the wood is stacked over the plinth.
+    const full = (S.solid ||= new Uint8Array(CW * CH)); full.fill(0); for (let k = 0; k < a.n; k++) if (Math.abs(a.vy[k]) < 90) full[clamp((a.y[k] / CELL) | 0, 0, CH - 1) * CW + clamp((a.x[k] / CELL) | 0, 0, CW - 1)] = 2; for (const q of a.crates) for (let j = -7; j <= 7; j++) for (let i = -7; i <= 7; i++) full[clamp(((q.y + j * CELL) / CELL) | 0, 0, CH - 1) * CW + clamp(((q.x + i * CELL) / CELL) | 0, 0, CW - 1)] = WOOD;
+    [full, b.type].forEach((grid, k) => { roam(S.camels[k], ground(grid), dt); let best = 0; for (let i = 86; i < 122; i++) { let j = 157, gap = 0, top = 158; for (; j > 0 && gap < 3; j--) if (grid[j * CW + i] === WOOD) { top = j; gap = 0; } else gap++; best = Math.max(best, 158 - top); } S.stack[k] = Math.round(best / 16); });
+    if (!S.run && S.busy && (S.tool === 'sand' || S.tool === 'water')) pour(S, S.gx, S.gy, S.tool === 'water' ? WATER : SAND, 26);
+  }
+
   define('choosing-an-engine', {
     h: BY + 56, fidelity: 'playable',
     modelNote: `Both worlds are computed as you watch, and the times are measured on your device, so your numbers will differ. The left one is a small rigid-body solver written for this demo. Its grains do not spin. It stands in for the physics that comes with an engine, and a finished one would fit in more. The ${BUDGET} ms, the ${num(NEED)} grains and the five crates are made up. You can also write a grid of grains inside a ready-made engine: then you write that part, and keep the rest.`,
     play: { controls: 'drag to pour into both worlds', tap: 'Space' },
     hint: 'Drag over either picture to pour the same thing into both. Tap a card to run a test: can this engine do the hardest part of your game inside 4 ms a frame? Find something each world cannot do.',
     params: [],
-    init() { const S = { t: 0, tool: 'sand', marks: [null, null, null], gx: 156, gy: 60, way: 1, busy: false, mine: false, wait: 0, was: null }; clear(S); test(S, 0); return S; },
+    init() { const S = { t: 0, tool: 'sand', marks: [null, null, null], gx: 156, gy: 60, way: 1, busy: false, mine: false, wait: 0, due: 0 }; clear(S); test(S, 0); return S; },
     update(S, dt, P, I) {
-      const m = I.mouse; S.t += dt; S.wait -= dt; if (S.mine === I.auto) { S.mine = !I.auto; if (!S.mine) { S.marks = [null, null, null]; test(S, 0); } else S.marks = S.marks.slice(); }
+      const m = I.mouse; S.t += dt; S.wait -= dt; S.due += dt; if (S.mine === I.auto) { S.mine = !I.auto; if (!S.mine) { S.marks = [null, null, null]; test(S, 0); } }
       if (S.mine) {
         I.pinned = performance.now() - (I.lastInput || 0) < 45000 || !I.lastInput; const inside = (b) => m.x > b.x - 3 && m.x < b.x + b.w + 3 && m.y > b.y - 3 && m.y < b.y + b.h + 3, world = AT.findIndex((x) => m.x >= x && m.x <= x + WW);
         if (m.clicked) { const card = CARDS.find(inside), tool = TOOLS.find(inside); S.held = m.y < TOP + WH && world >= 0; if (card) test(S, card.k); else if (tool) { S.run = null; if (tool.k === 'clear') clear(S); else S.tool = tool.k; } else if (S.held) S.run = null; }
         if (I.pressed.has('Space') && !m.clicked) test(S, S.run ? (S.run.k + 1) % 3 : 0); [1, 2, 3].forEach((n) => { if (I.pressed.has(`Digit${n}`)) test(S, n - 1); }); if (!m.down) S.held = false;
         if (!S.run) {
           S.busy = false; const over = m.y < TOP + WH && world >= 0 && (m.inside || m.down); if (over) { S.gx = clamp(m.x - AT[world], 4, WW - 4); S.gy = clamp(m.y - TOP, 52, WH - 6); }
-          if (S.held && over) { S.busy = true; if (S.tool === 'crate') { if (m.clicked || S.wait < 0) { drop(S, S.gx, S.gy); S.wait = 0.4; } } else if (S.tool === 'dig') dig(S, S.gx, S.gy); else pour(S, S.gx, S.gy, S.tool === 'water' ? WATER : SAND, 26); }
+          if (S.held && over) { S.busy = true; if (S.tool === 'crate') { if (m.clicked || S.wait < 0) { drop(S, S.gx, S.gy); S.wait = 0.4; } } else if (S.tool === 'dig') dig(S, S.gx, S.gy); }
         }
       }
-      if (S.run) { conduct(S, dt); if (!S.mine && S.run.done > (S.run.k === 2 ? 7 : 4.5)) { const k = (S.run.k + 1) % 3; if (!k) S.marks = [null, null, null]; test(S, k); } }
-      S.way = lerp(S.way, S.gx > 268 ? -1 : S.gx < 250 ? 1 : Math.sign(S.way) || 1, 0.2);
-      const a = S.a, b = S.b, mix = (was, now) => was + (Math.min(now, 30) - was) * 0.06; a.ms = mix(a.ms, stepBodies(a, 1 / 60)); b.ms = mix(b.ms, stepCells(b));
-      S.over = a.ms > BUDGET && a.n > 500 ? S.over + dt : 0; if (S.over > 0.25) S.full = true; else if (a.ms < BUDGET * 0.85) S.full = false;
-      // What the camels stand on, and how high the wood is stacked over the plinth.
-      const full = (S.solid ||= new Uint8Array(CW * CH)); full.fill(0); for (let k = 0; k < a.n; k++) if (Math.abs(a.vy[k]) < 90) full[clamp((a.y[k] / CELL) | 0, 0, CH - 1) * CW + clamp((a.x[k] / CELL) | 0, 0, CW - 1)] = 2; for (const q of a.crates) for (let j = -7; j <= 7; j++) for (let i = -7; i <= 7; i++) full[clamp(((q.y + j * CELL) / CELL) | 0, 0, CH - 1) * CW + clamp(((q.x + i * CELL) / CELL) | 0, 0, CW - 1)] = WOOD;
-      [full, b.type].forEach((grid, k) => { roam(S.camels[k], ground(grid), dt); let best = 0; for (let i = 86; i < 122; i++) { let j = 157, gap = 0, top = 158; for (; j > 0 && gap < 3; j--) if (grid[j * CW + i] === WOOD) { top = j; gap = 0; } else gap++; best = Math.max(best, 158 - top); } S.stack[k] = Math.round(best / 16); });
+      S.way = lerp(S.way, S.gx > 268 ? -1 : S.gx < 250 ? 1 : Math.sign(S.way) || 1, 1 - Math.exp(-13 * dt));
+      // The worlds move in steps of 1/60 s on every screen. A device that cannot keep up gets slower worlds, not fewer pictures.
+      for (let n = S.a.ms + S.b.ms > 5 ? 1 : 2; n > 0 && S.due >= STEP; n--) { S.due -= STEP; advance(S); } S.due = Math.min(S.due, STEP);
     },
     draw(ctx, S) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, BY + 56); picture(ctx, S); panel(ctx, S); const [color, caption] = captionOf(S); U.captions = [{ color, caption }]; },
   });
