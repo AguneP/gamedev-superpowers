@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/engines.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is depot (what a game engine does). Shapes, colors, baked light and the file layout are those of levels.py.
+SET is depot (what a game engine does) or caretaker (engine family trees). Shapes, colors, baked light and the file layout are those of levels.py.
 Blender faces +y with z up, the file faces -z with y up.
 """
 import math
@@ -323,8 +323,168 @@ def depot():
     return parts
 
 
+# ---------------------------------------------------------------- one basement, one lamp and one caretaker, built four times with more and more triangles
+TILE, PLASTER = 9, 10
+C.update(robot="#e07a34", robot2="#b4541f", shell="#efe6d2", visor="#15181f", eyes="#ffd98a", slate="#8b8d92", slate2="#74767c", grout="#5b5d63", render="#a6a08f", render2="#8e8878", iron="#4a4e57", iron2="#33363d", door2="#5f7d78",
+         crate="#a9743f", crate2="#7d5128", drum="#3f7f86", drum2="#2f5f66", pipe="#b06a3c", rung="#c9b48a", porthole="#a8dcff", hat="#2d6f8f")
+DETAIL = [(0.30, False), (0.50, False), (1.0, True), (1.5, True)]
+
+
+class Rough(Part):
+    """A part whose round shapes and edges follow the detail of its time."""
+
+    def __init__(self, name, joint, detail):
+        super().__init__(name, joint)
+        self.round, self.edges = detail
+
+    def n(self, steps, least=5):
+        return max(least, round(steps * self.round))
+
+    def lathe(self, profile, color, kind=MATTE, matrix=None, steps=20, arc=1.0):
+        return super().lathe(profile, color, kind, matrix, self.n(steps, 6), arc)
+
+    def ball(self, r, color, kind=MATTE, matrix=None, steps=16, rings=10, squash=(1, 1, 1)):
+        return super().ball(r, color, kind, matrix, steps, self.n(rings, 4), squash)
+
+    def box(self, size, color, kind=MATTE, matrix=None, bevel=0.02, segments=2):
+        return super().box(size, color, kind, matrix, bevel if self.edges else 0, segments)
+
+    def tube(self, points, radius, color, kind=MATTE, steps=10, matrix=None, ridges=0, caps=True, extra=None):
+        return super().tube(points, radius, color, kind, self.n(steps, 4), matrix, ridges if self.edges else 0, caps, extra)
+
+    def sheet(self, a, u, v, cells, color, kind):
+        """A flat rectangle in small cells, so that baked light has corners to live in."""
+        a, u, v, (m, n) = Vector(a), Vector(u), Vector(v), cells
+        return self.add([a + u * (i / m) + v * (j / n) for j in range(n + 1) for i in range(m + 1)], [(j * (m + 1) + i, j * (m + 1) + i + 1, (j + 1) * (m + 1) + i + 1, (j + 1) * (m + 1) + i) for j in range(n) for i in range(m)], color, kind)
+
+
+def basement(room, k):
+    r, back = room, 1.9
+    r.sheet((-4, -2.6, 0), (8, 0, 0), (0, 4.5, 0), (20, 12), "slate", TILE)
+    r.sheet((-4, back, 0), (8, 0, 0), (0, 0, 3.9), (24, 12), "render", PLASTER)
+    r.box((8, 0.12, 0.26), "slate2", STONE, at(0, back - 0.05, 0.13), 0.03)
+    for s in (-1, 1):                                                                  # pillars and beams
+        r.box((0.46, 0.46, 3.4), "render2", STONE, at(s * 1.75, back - 0.16, 1.7), 0.05)
+        r.box((0.62, 0.62, 0.30), "slate2", STONE, at(s * 1.75, back - 0.16, 0.15), 0.05)
+        r.box((0.60, 0.60, 0.18), "slate2", STONE, at(s * 1.75, back - 0.16, 3.30), 0.05)
+    for y in (back - 0.2, 0.2):
+        r.box((8, 0.30, 0.34), "crate2", WOOD, at(0, y, 3.60), 0.03)
+    wedges = 11 if k > 1 else 7                                                        # an iron door under an arch
+    for i in range(wedges):
+        a = math.pi * (i + 0.5) / wedges
+        r.box((0.98 * math.pi / wedges * 0.93, 0.34, 0.30), "slate2", STONE, at(0.95 * math.cos(a), back - 0.06, 1.42 + 0.95 * math.sin(a)) @ turn("Y", 90 - math.degrees(a)), 0.04)
+    for s in (-1, 1):
+        for j in range(3):
+            r.box((0.30 + 0.05 * (j % 2), 0.34, 0.44), "slate2", STONE, at(s * 0.95, back - 0.06, 0.26 + j * 0.46), 0.04)
+    n = r.n(24, 6)
+    shape = [(-0.80, 0.0), (0.80, 0.0)] + [(0.80 * math.cos(math.pi * i / n), 1.42 + 0.80 * math.sin(math.pi * i / n)) for i in range(n + 1)]
+    r.add([(x, back - 0.07, z) for x, z in shape], [tuple(range(len(shape)))], "door2", METAL)
+    for z in (0.42, 1.12):
+        r.box((1.60, 0.05, 0.13), "iron", METAL, at(0, back - 0.10, z), 0.02)
+        for j in range(5):
+            r.ball(0.028, "rung", METAL, at(-0.64 + j * 0.32, back - 0.13, z), 8, 5)
+    face = at(0, back - 0.09, 1.86) @ turn("X", 90) @ scaled(0.82, 0.82, 1)
+    r.lathe([(0.19, 0.0), (0.19, 0.07), (0.25, 0.09), (0.30, 0.06), (0.30, 0.0)], "iron", METAL, face, 26)
+    r.lathe([(0.19, 0.02), (0.001, 0.03)], "porthole", GLOW, face, 26)
+    r.tube([(0.56, back - 0.17, 0.86), (0.56, back - 0.17, 1.02)], 0.03, "rung", METAL, 10)
+    for x, z, rad in ((0, 2.96, 0.075), (0, 3.16, 0.05)):                              # pipes and a valve
+        r.tube([(-4, back - 0.52 - x, z), (4, back - 0.52 - x, z)], rad, "pipe" if rad > 0.06 else "iron", METAL, 14)
+    r.tube(bezier((2.55, back - 0.52, 2.96), (2.55, back - 0.52, 2.6), (2.55, back - 0.52, 1.4), (2.55, back - 0.52, 0), 6), 0.075, "pipe", METAL, 14)
+    r.lathe([(0.075, -0.05), (0.11, -0.04), (0.11, 0.04), (0.075, 0.05)], "rung", METAL, at(2.55, back - 0.52, 1.9), 14)
+    wheel = at(2.55, back - 0.72, 1.45) @ turn("X", 90)
+    ring = [(0.17 * math.cos(2 * math.pi * i / r.n(20, 6)), 0.17 * math.sin(2 * math.pi * i / r.n(20, 6)), 0) for i in range(r.n(20, 6) + 1)]
+    r.tube(ring, 0.022, "red", METAL, 8, wheel)
+    for a in (0, 60, 120):
+        r.tube([(-0.17, 0, 0), (0.17, 0, 0)], 0.014, "red", METAL, 6, wheel @ turn("Z", a))
+    r.tube([(2.55, back - 0.72, 1.45), (2.55, back - 0.50, 1.45)], 0.03, "iron", METAL, 8)
+
+    def crate(x, y, z, size, angle):
+        m = at(x, y, z + size / 2) @ turn("Z", angle)
+        r.box((size * 0.94,) * 3, "crate", WOOD, m, 0.01)
+        for a in (-1, 1):
+            for b in (-1, 1):
+                e = size / 2 - 0.045
+                r.box((0.10, 0.10, size), "crate2", WOOD, m @ at(a * e, b * e, 0), 0.015)
+                r.box((size, 0.10, 0.10), "crate2", WOOD, m @ at(0, a * e, b * e), 0.015)
+                r.box((0.10, size, 0.10), "crate2", WOOD, m @ at(a * e, 0, b * e), 0.015)
+        r.box((size * 1.22, 0.03, 0.10), "crate2", WOOD, m @ at(0, -size * 0.48, 0) @ turn("Y", 45), 0.01)
+    crate(-2.72, 1.05, 0, 0.92, 8)
+    crate(-2.62, 1.12, 0.92, 0.66, -14)
+    crate(-1.42, 0.98, 0, 0.62, 22)
+    for x, y, a in ((1.50, 0.85, 0), (2.9, 0.55, 40)):                                 # drums
+        m = at(x, y, 0) @ turn("Z", a)
+        r.lathe([(0.30, 0.0), (0.30, 0.30), (0.325, 0.32), (0.30, 0.34), (0.30, 0.60), (0.325, 0.62), (0.30, 0.64), (0.30, 0.90), (0.32, 0.91), (0.32, 0.94), (0.28, 0.94), (0.27, 0.91), (0.001, 0.91)], "drum", METAL, m, 26)
+    if k:                                                                              # a stepladder, from the second build on
+        for s in (-1, 1):
+            r.tube([(0.98 + s * 0.24, 0.20, 0.0), (0.98 + s * 0.17, 0.62, 1.62)], 0.030, "rung", WOOD, 8)
+            r.tube([(0.98 + s * 0.24, 1.12, 0.0), (0.98 + s * 0.17, 0.72, 1.60)], 0.024, "rung", WOOD, 8)
+        for j in range(5):
+            u = (j + 1) / 5.6
+            r.box((0.46 - 0.12 * u, 0.13, 0.035), "crate2", WOOD, at(0.98, 0.20 + 0.42 * u, 1.62 * u), 0.008)
+        r.box((0.42, 0.24, 0.05), "crate2", WOOD, at(0.98, 0.66, 1.64), 0.01)
+    if k > 1:                                                                          # loose things only the late builds can afford
+        r.lathe([(0.001, 0.02), (0.13, 0.02), (0.17, 0.27), (0.18, 0.28), (0.165, 0.28), (0.13, 0.05), (0.001, 0.05)], "steel", METAL, at(-0.98, -0.35, 0), 22)
+        r.tube([(-0.98 + 0.17 * math.cos(a), -0.35 + 0.05 * math.sin(a), 0.28 - 0.10 * math.sin(a)) for a in (math.pi * i / 10 for i in range(11))], 0.008, "iron", METAL, 6)
+        r.tube([(-0.93, -0.38, 0.05), (-1.02, 0.95, 1.55)], 0.018, "rung", WOOD, 8)
+        r.tube(bezier((1.55, -0.6, 0.015), (1.0, -1.0, 0.015), (0.5, -0.4, 0.015), (0.2, -0.9, 0.015), 26), 0.016, "iron2", RUBBER, 6)
+
+
+def caretaker(new, k):
+    b, head, right, left, eyes = new(f"body{k}", (0, 0, 0)), new(f"head{k}", (0, 0, 0.98)), new(f"right{k}", (0.285, 0, 0.84)), new(f"left{k}", (-0.285, 0, 0.84)), new(f"eyes{k}", (0, 0, 0.98))
+    b.lathe([(0.001, 0.26), (0.18, 0.27), (0.27, 0.36), (0.295, 0.50), (0.285, 0.68), (0.235, 0.84), (0.15, 0.92), (0.09, 0.94), (0.09, 0.98)], "robot", METAL, scaled(1, 0.82, 1), 30)
+    b.lathe([(0.293, 0.465), (0.312, 0.475), (0.312, 0.535), (0.293, 0.545)], "iron2", RUBBER, scaled(1, 0.82, 1), 30)
+    b.box((0.10, 0.04, 0.085), "rung", METAL, at(0, -0.262, 0.505), 0.012)
+    b.box((0.24, 0.05, 0.17), "shell", METAL, at(0, -0.215, 0.70) @ turn("X", 14), 0.025)
+    for j, c in enumerate(("red", "gold", "green")):
+        b.ball(0.022, c, METAL, at(-0.065 + j * 0.065, -0.245, 0.715), 10, 6)
+    for s in (-1, 1):
+        b.tube([(s * 0.12, 0, 0.30), (s * 0.13, 0, 0.12)], 0.062, "iron", RUBBER, 12, ridges=3)
+        b.box((0.20, 0.32, 0.13), "robot2", METAL, at(s * 0.135, -0.045, 0.066), 0.05, 3)
+        b.ball(0.095, "robot2", METAL, at(s * 0.275, 0, 0.84), 14, 8)
+    head.ball(0.29, "shell", METAL, at(0, 0, 1.235), 26, 16, (1.06, 0.92, 0.84))
+    head.ball(0.245, "visor", METAL, at(0, -0.085, 1.225), 24, 14, (0.98, 0.80, 0.66))
+    for s in (-1, 1):
+        head.lathe([(0.001, 0.05), (0.075, 0.045), (0.085, 0.0), (0.085, -0.03)], "robot", METAL, at(s * 0.300, 0, 1.225) @ turn("Y", s * 90), 16)
+    head.lathe([(0.262, 1.355), (0.275, 1.365), (0.268, 1.40), (0.225, 1.49), (0.12, 1.545), (0.001, 1.555)], "hat", MATTE, scaled(1.04, 0.92, 1), 26)
+    head.box((0.36, 0.20, 0.030), "hat", MATTE, at(0, -0.265, 1.372) @ turn("X", 8), 0.014)
+    head.box((0.10, 0.02, 0.07), "gold", METAL, at(0, -0.238, 1.425) @ turn("X", -14), 0.012)
+    for s in (-1, 1):
+        eyes.ball(0.052, "eyes", GLOW, at(s * 0.092, -0.262 if k > 1 else -0.292, 1.232), 14, 8, (1, 0.45, 1.25))
+
+    def arm(p, s, hand):
+        p.tube(bezier((s * 0.285, 0, 0.84), (s * 0.40, 0, 0.78), (s * 0.43, -0.04, 0.66), (s * 0.40, -0.10, 0.56), 9), 0.046, "iron", RUBBER, 12, ridges=6)
+        p.lathe([(0.055, -0.03), (0.070, -0.02), (0.075, 0.05), (0.060, 0.06)], "robot", METAL, at(s * 0.40, -0.095, 0.565) @ turn("X", 25), 14)
+        p.ball(0.072, "shell", METAL, at(s * 0.40, -0.125, 0.50), 14, 8, (0.85, 1, 1))
+        if hand:                                                                       # the spare bulb
+            p.lathe([(0.001, -0.03), (0.030, -0.03), (0.030, 0.035)], "rung", METAL, at(s * 0.40, -0.18, 0.56), 12)
+            p.lathe([(0.030, 0.035), (0.045, 0.065), (0.072, 0.11), (0.074, 0.15), (0.05, 0.19), (0.001, 0.205)], "porthole", METAL, at(s * 0.40, -0.18, 0.56), 16)
+    arm(right, 1, True)
+    arm(left, -1, False)
+
+
+def lamp_of(new, k):
+    p = new(f"lamp{k}", (0, 0, 3.45))
+    p.tube([(0, 0, 3.45), (0, 0, 2.70)], 0.014, "iron2", RUBBER, 6)
+    p.lathe([(0.35, 2.36), (0.36, 2.375), (0.28, 2.47), (0.10, 2.58), (0.07, 2.70), (0.001, 2.72)], "door2", METAL, steps=30)
+    p.lathe([(0.001, 2.56), (0.10, 2.55), (0.27, 2.46), (0.345, 2.37)], "shell", GLOW, scaled(1, -1, 1), 30)
+    p.ball(0.085, "bulb", GLOW, at(0, 0, 2.42), 18, 10, (1, 1, 1.2))
+
+
+def family():
+    parts = []
+    for k, detail in enumerate(DETAIL):
+        def new(name, joint=(0, 0, 0), distance=0.7, floor=False):
+            p = Rough(name, joint, detail)
+            parts.append((p, distance, floor))
+            return p
+        basement(new(f"room{k}", distance=1.3), k)
+        caretaker(new, k)
+        lamp_of(new, k)
+    return parts
+
+
 levels.SETS.clear()
-levels.SETS.update(depot=depot)
+levels.SETS.update(depot=depot, caretaker=family)
 
 if __name__ == "__main__":
     levels.main()
