@@ -31,18 +31,6 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Channel grouping and authoring: aligned, correlated maps compress well.
 - Alternatives: a lower mip bias, texture streaming or virtual texturing may reach the memory target without a new format.
 
-## Shipping bar
-
-What a shipped version does that a first working version leaves out: NVIDIA's SDK offers three modes: decode on load into BCn, decode only the tiles a view needs using sampler feedback, and decode on sample with stochastic filtering on GPUs with cooperative vector support, with fallbacks where it is missing.
-
-Signs of the first-try version, to look for in a render or a run:
-- One decode path with no fallback for older GPUs
-- Flickering textures because filtering was left to a single point sample with no resolve
-
-Measured cost: For its example 2k material the SDK reports 12 MB block compressed against 2.5 MB NTC on disk, and 2.5 MB of video memory only with decode on sample.
-
-From [NVIDIA RTX Neural Texture Compression SDK](https://github.com/NVIDIA-RTX/RTXNTC).
-
 ## Targets and checks
 
 Compare decoded materials against the uncompressed source in a lit render at the closest camera distance, plus a difference image for each channel: check normals, color shifts and fine noise. Report disk size, resident video memory and the material pass GPU time against the block-compressed baseline on the minimum GPU. Record compression time per material for the content pipeline. Runnable recipes: [visual](../../game-verify/visual.md).

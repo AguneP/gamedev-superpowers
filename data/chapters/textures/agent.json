@@ -451,15 +451,7 @@
    "Filter footprint: bilinear, bicubic or Gaussian changes sharpness and noise at no extra reads.",
    "Sharing texels between neighboring pixels reduces magnification noise for a little more shader work.",
    "Which textures take it: the gain is in expensive or nonlinear ones."
-  ],
-  "bar": {
-   "shipped": "NVIDIA's SDK offers linear, cubic and Gaussian stochastic filters resolved by DLSS (ray reconstruction for the noisier ones), leaves it off for alpha testing, warns against off-screen targets such as shadow maps, and recommends sharing samples between pixels to reduce magnification artifacts.",
-   "tells": [
-    "Visible grain because the noise is resolved after nothing, or before the upscaler",
-    "Flickering cutouts and noisy shadow maps"
-   ],
-   "source": "NVIDIA RTX Texture Filtering SDK"
-  }
+  ]
  },
  "neural-texture-compression": {
   "prompt": "Start from the constraint: disk and download, or video memory. If disk, use NTC (or a similar encoder) with decode on load and transcode to BC or ASTC, keeping the shaders unchanged. If video memory, prototype decode on sample on one material behind a material switch: integrate the SDK's decoder, use stochastic filtering with blue noise and a temporal resolve, batch work by material so the same weights are used together, and provide a block-compressed fallback for unsupported GPUs. Group only maps that share resolution and alignment, and compress opacity or displacement separately if other passes read them alone. Do not adopt it before measuring how much of the memory budget is material textures at all.",
@@ -495,15 +487,6 @@
    "Hardware matrix support: cooperative vectors change inference cost several times over.",
    "Channel grouping and authoring: aligned, correlated maps compress well.",
    "Alternatives: a lower mip bias, texture streaming or virtual texturing may reach the memory target without a new format."
-  ],
-  "bar": {
-   "shipped": "NVIDIA's SDK offers three modes: decode on load into BCn, decode only the tiles a view needs using sampler feedback, and decode on sample with stochastic filtering on GPUs with cooperative vector support, with fallbacks where it is missing.",
-   "tells": [
-    "One decode path with no fallback for older GPUs",
-    "Flickering textures because filtering was left to a single point sample with no resolve"
-   ],
-   "cost": "For its example 2k material the SDK reports 12 MB block compressed against 2.5 MB NTC on disk, and 2.5 MB of video memory only with decode on sample.",
-   "source": "NVIDIA RTX Neural Texture Compression SDK"
-  }
+  ]
  }
 }

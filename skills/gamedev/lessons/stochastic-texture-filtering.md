@@ -30,16 +30,6 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Sharing texels between neighboring pixels reduces magnification noise for a little more shader work.
 - Which textures take it: the gain is in expensive or nonlinear ones.
 
-## Shipping bar
-
-What a shipped version does that a first working version leaves out: NVIDIA's SDK offers linear, cubic and Gaussian stochastic filters resolved by DLSS (ray reconstruction for the noisier ones), leaves it off for alpha testing, warns against off-screen targets such as shadow maps, and recommends sharing samples between pixels to reduce magnification artifacts.
-
-Signs of the first-try version, to look for in a render or a run:
-- Visible grain because the noise is resolved after nothing, or before the upscaler
-- Flickering cutouts and noisy shadow maps
-
-From [NVIDIA RTX Texture Filtering SDK](https://github.com/NVIDIA-RTX/RTXTF).
-
 ## Targets and checks
 
 Compare against a reference made by averaging many stochastic frames, or supersampling, of the shaded result, not against the hardware-filtered image: they are meant to differ where shading is nonlinear. Check a still view, a slow pan and a fast pan with the real temporal pass at the shipping resolution scale. Zoom into a magnified high contrast texture and look for crawl. Time the material pass before and after. Runnable recipes: [visual](../../game-verify/visual.md).
