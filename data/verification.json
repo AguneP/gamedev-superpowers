@@ -15232,5 +15232,92 @@
   "final": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.youtube.com/watch?v=7jb0FOcImdg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=2XXS5UyNjjU": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=zF_jcrTCMsA": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-",
+  "blocked": false,
+  "page_title": "Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells"
+ },
+ "https://www.gamedeveloper.com/design/breaking-the-nes-for-shovel-knight": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/breaking-the-nes-for-shovel-knight",
+  "blocked": false,
+  "page_title": "Breaking the NES for Shovel Knight"
+ },
+ "https://www.si.edu/media/NMAH/NMAH-AC1498_Transcript_AllanAlcorn.pdf": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.si.edu/media/NMAH/NMAH-AC1498_Transcript_AllanAlcorn.pdf",
+  "blocked": true
+ },
+ "https://www.youtube.com/watch?v=ZWQ0591PAxM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ZWQ0591PAxM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=JFaOYYSxSEA": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=JFaOYYSxSEA",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendo.co.uk/News/2017/September/Nintendo-Classic-Mini-SNES-developer-interview-Volume-2-F-ZERO-1277331.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/en-gb/News/2017/September/Nintendo-Classic-Mini-SNES-developer-interview-Volume-2-F-ZERO-1277331.html",
+  "blocked": false,
+  "page_title": "Nintendo Classic Mini: SNES developer interview &ndash; Volume 2: F-ZERO | News | Nintendo UK"
+ },
+ "http://ancgames.blog28.fc2.com/blog-entry-55.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://ancgames.blog28.fc2.com/blog-entry-55.html",
+  "blocked": false,
+  "page_title": "Ancient-blog　3Dベア・ナックルＩＩ配信記念特別企画【パート１】"
+ },
+ "https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2/",
+  "blocked": false,
+  "page_title": "Interview: Ed Fries reveals Halo 2600 &laquo;  Video Games Daily"
  }
 }
