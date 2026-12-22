@@ -2,13 +2,14 @@
 
 blender -b --factory-startup -P media/demo-art/places.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is house (principles of good level design), fort (combat encounters) or town (multiplayer maps).
+SET is house (principles of good level design), fort (combat encounters), town (multiplayer maps) or parlor (environmental storytelling).
 """
 import math
 import random
 import sys
 from pathlib import Path
 
+import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -730,6 +731,310 @@ def town():
     return parts
 
 
+def melted(part, shapes, voxel, faces, color="white", kind=COAT, matrix=None):
+    """Joins the shapes of another part into one smooth skin and adds it."""
+    me = bpy.data.meshes.new("melt")
+    me.from_pydata([v[:] for v in shapes.v], [], shapes.f)
+    ob = bpy.data.objects.new("melt", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.modifiers.new("r", "REMESH").voxel_size = voxel
+    m = ob.modifiers.new("s", "SMOOTH")
+    m.factor, m.iterations = 0.5, 6
+    now = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    ob.modifiers.new("d", "DECIMATE").ratio = min(1, faces / max(1, len(now.polygons) * 2))
+    done = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    part.add([v.co[:] for v in done.vertices], [list(f.vertices) for f in done.polygons], color, kind, matrix)
+    bpy.data.objects.remove(ob)
+
+
+def parlor():
+    """A room at night, seen from its door. x to the right, the wall with the window at y = 2.4, the door at the front. What can change is a part of its own."""
+    parts = []
+
+    def new(name, distance=0.7, floor=False, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+
+    C.update(wall="#2f6a5c", oak="#8a5232", oak2="#6a3c26", floorw="#a8703f", trim="#d9cba8", rug="#b8402f", rug2="#e8b45a", cloth="#f1e6d2", cloth2="#d8583f", velvet="#a83244", brass="#d9a441", cream="#f3ead8", blue="#2d5fa8", porcelain="#f4f2ec", leaf="#5a9a55",
+             bloom="#ff7a5c", bloom2="#ffc04a", bird="#ffd23a", bird2="#ff9a2e", ink="#2a2a33", green="#3f7a52", navy="#29406e", plum="#6a3a6e", mustard="#dba23a", paper="#fff6df", radio="#7a4526", cardboard="#b98a58", white="#ffffff", pot="#c8653e")
+    BACK, L, R, FRONT, H = 2.4, -3.9, 3.9, -2.8, 3.7
+    s = new("room", 1.2)
+    wx, w0, w1, wz0, wz1 = -2.3, -2.95, -1.65, 0.95, 2.55   # the window
+    sheet(s, (L, BACK, 0), (1, 0, 0), (0, 0, 1), (R - L, H), "wall", PAPER, 0.16, [(w0 - L, wz0, w1 - L, wz1)])
+    sheet(s, (L, FRONT, 0), (0, 1, 0), (0, 0, 1), (BACK - FRONT, H), "wall", PAPER, 0.2)
+    sheet(s, (R, BACK, 0), (0, -1, 0), (0, 0, 1), (BACK - FRONT, H), "wall", PAPER, 0.2)
+    sheet(s, (L, FRONT, 0), (1, 0, 0), (0, 1, 0), (R - L, BACK - FRONT), "floorw", WOOD, 0.10)
+    for a, b, y0 in ((L, w0 - 0.02, 0), (w0 - 0.02, w1 + 0.02, 0), (w1 + 0.02, R, 0)):   # panels under the paper
+        n = max(1, round((b - a) / 0.55))
+        for k in range(n):
+            x = a + (b - a) * (k + 0.5) / n
+            s.box(((b - a) / n - 0.06, 0.05, 0.62), "oak", WOOD, at(x, BACK - 0.02, 0.45), 0.02, 1)
+    s.box((R - L, 0.07, 0.10), "oak2", WOOD, at(0, BACK - 0.03, 0.82), 0.02, 1)
+    s.box((R - L, 0.08, 0.13), "oak2", WOOD, at(0, BACK - 0.03, 0.065), 0.02, 1)
+    for x in (L, R):
+        s.box((0.08, BACK - FRONT, 0.13), "oak2", WOOD, at(x, (BACK + FRONT) / 2, 0.065), 0.02, 1)
+        s.box((0.07, BACK - FRONT, 0.10), "oak2", WOOD, at(x, (BACK + FRONT) / 2, 0.82), 0.02, 1)
+    # window frame and sill
+    for x in (w0, w1):
+        s.box((0.12, 0.16, wz1 - wz0 + 0.2), "trim", MATTE, at(x, BACK - 0.02, (wz0 + wz1) / 2), 0.02, 1)
+    s.box((w1 - w0 + 0.24, 0.16, 0.12), "trim", MATTE, at(wx, BACK - 0.02, wz1), 0.02, 1)
+    s.box((w1 - w0 + 0.36, 0.34, 0.07), "trim", MATTE, at(wx, BACK - 0.10, wz0), 0.02, 1)
+    s.tube([(w0 - 0.35, BACK - 0.20, wz1 + 0.22), (w1 + 0.35, BACK - 0.20, wz1 + 0.22)], 0.028, "brass", METAL, 8)
+    for x in (w0 - 0.35, w1 + 0.35):
+        s.ball(0.055, "brass", METAL, at(x, BACK - 0.20, wz1 + 0.22), 10, 8)
+    # rug
+    s.lathe([(1.45, 0.0), (1.45, 0.012), (1.32, 0.014)], "rug2", CLOTH, at(0.55, 0.15, 0), 48)
+    s.lathe([(1.32, 0.014), (1.05, 0.016), (1.02, 0.016)], "rug", CLOTH, at(0.55, 0.15, 0), 48)
+    s.lathe([(1.02, 0.016), (0.92, 0.016)], "rug2", CLOTH, at(0.55, 0.15, 0), 48)
+    s.lathe([(0.92, 0.016), (0.5, 0.017), (0.001, 0.017)], "rug", CLOTH, at(0.55, 0.15, 0), 48)
+    # round table with a cloth
+    s.lathe([(0.30, 0), (0.30, 0.05), (0.07, 0.10), (0.06, 0.40), (0.10, 0.66), (0.60, 0.70)], "oak2", WOOD, at(0.55, 0.15, 0), 20)
+    n = 64
+    rows = [(0.001, 0.755, 0), (0.35, 0.755, 0), (0.62, 0.755, 0), (0.685, 0.745, 0.0), (0.70, 0.70, 0.12), (0.71, 0.60, 0.5), (0.72, 0.50, 0.8), (0.725, 0.45, 1)]
+    verts = [((r + 0.028 * f * math.cos(k / n * TAU * 14)) * math.cos(k / n * TAU), (r + 0.028 * f * math.cos(k / n * TAU * 14)) * math.sin(k / n * TAU), z) for r, z, f in rows for k in range(n)]
+    for j in range(len(rows) - 1):
+        s.add(verts[j * n:(j + 2) * n], [(k + n, (k + 1) % n + n, (k + 1) % n, k) for k in range(n)], "cloth2" if j == len(rows) - 2 else "cloth", CLOTH, at(0.55, 0.15, 0))
+    # plate and cup
+    s.lathe([(0.001, 0), (0.09, 0.004), (0.14, 0.018), (0.142, 0.022), (0.09, 0.010), (0.001, 0.007)], "porcelain", MATTE, at(0.82, -0.12, 0.756), 24)
+    s.lathe([(0.03, 0), (0.05, 0.03), (0.052, 0.075), (0.046, 0.075), (0.042, 0.03), (0.001, 0.02)], "blue", MATTE, at(0.95, 0.24, 0.756), 18)
+    # cabinet under the cage
+    s.box((0.72, 0.52, 0.56), "oak", WOOD, at(1.85, 0.65, 0.32), 0.02, 1)
+    s.box((0.80, 0.60, 0.05), "oak2", WOOD, at(1.85, 0.65, 0.625), 0.02, 1)
+    for k in (-1, 1):
+        s.box((0.31, 0.03, 0.42), "oak2", WOOD, at(1.85 + k * 0.17, 0.385, 0.33), 0.015, 1)
+        s.ball(0.02, "brass", METAL, at(1.85 + k * 0.04, 0.36, 0.33), 8, 6)
+        for y in (0.45, 0.85):
+            s.box((0.06, 0.06, 0.08), "oak2", WOOD, at(1.85 + k * 0.30, y, 0.04), 0.01, 1)
+    # bookcase
+    s.box((1.10, 0.40, 2.30), "oak2", WOOD, at(3.20, 2.16, 1.15), 0.02, 1)
+    rng = random.Random(8)
+    for j in range(5):
+        z = 0.18 + j * 0.43
+        s.box((0.98, 0.05, 0.38), "ink", MATTE, at(3.20, 1.955, z + 0.19), 0.0)
+        s.box((1.04, 0.10, 0.04), "oak", WOOD, at(3.20, 1.93, z), 0.01, 1)
+        x = 2.74
+        while x < 3.60:
+            w, h = rng.uniform(0.035, 0.075), rng.uniform(0.22, 0.33)
+            if rng.random() < 0.9:
+                s.box((w * 0.92, 0.10, h), rng.choice(("velvet", "blue", "green", "mustard", "cream", "plum", "navy", "pot")), CLOTH, at(x + w / 2, 1.92, z + 0.02 + h / 2) @ turn("Y", rng.choice((0, 0, 0, 7))), 0.008, 1)
+            x += w
+    # radio on a side table under the left wall
+    s.box((0.55, 0.42, 0.05), "oak2", WOOD, at(-3.50, 0.55, 0.62), 0.02, 1)
+    for dx in (-0.22, 0.22):
+        for dy in (-0.15, 0.15):
+            s.box((0.05, 0.05, 0.60), "oak2", WOOD, at(-3.50 + dx, 0.55 + dy, 0.30), 0.01, 1)
+    s.box((0.30, 0.44, 0.34), "radio", WOOD, at(-3.52, 0.55, 0.82), 0.06, 3)
+    s.box((0.02, 0.32, 0.16), "mustard", CLOTH, at(-3.365, 0.55, 0.87), 0.01, 1)
+    for dy in (-0.10, 0.10):
+        s.ball(0.03, "brass", METAL, at(-3.36, 0.55 + dy, 0.73), 10, 8)
+    # pictures and a clock
+    for x, z, w, h, c in ((-0.55, 2.02, 0.62, 0.78, "navy"), (0.42, 2.22, 0.50, 0.42, "mustard"), (2.02, 2.10, 0.70, 0.52, "plum")):
+        s.box((w + 0.12, 0.05, h + 0.12), "brass", METAL, at(x, BACK - 0.03, z), 0.02, 1)
+        s.box((w, 0.05, h), c, MATTE, at(x, BACK - 0.045, z), 0.0)
+    s.lathe([(0.001, 0), (0.15, 0.0), (0.17, 0.02)], "cream", MATTE, at(-0.55, BACK - 0.075, 2.08) @ turn("X", 90), 20)   # a face in the first
+    s.lathe([(0.001, 0), (0.24, 0.0), (0.25, 0.02)], "bird2", MATTE, at(-0.55, BACK - 0.072, 1.72) @ turn("X", 90), 20)
+    s.ball(0.07, "cream", MATTE, at(0.50, BACK - 0.075, 2.28), 14, 8, (1, 0.1, 1))
+    for k in range(3):   # hills in the third
+        s.ball(0.15, ("green", "leaf", "navy")[k], MATTE, at(1.84 + k * 0.17, BACK - 0.075, 1.94), 16, 8, (1, 0.06, 0.8 - 0.15 * k))
+    s.lathe([(0.001, 0.04), (0.16, 0.04), (0.165, 0.07), (0.20, 0.07), (0.21, 0.0)], "brass", METAL, at(0.42, BACK - 0.0, 1.62) @ turn("X", 90), 28)
+    s.lathe([(0.001, 0.0), (0.16, 0.0)], "cream", MATTE, at(0.42, BACK - 0.05, 1.62) @ turn("X", 90), 28)
+    s.box((0.012, 0.01, 0.12), "ink", MATTE, at(0.42, BACK - 0.06, 1.67), 0.0)
+    s.box((0.08, 0.01, 0.012), "ink", MATTE, at(0.455, BACK - 0.06, 1.62), 0.0)
+    # armchair in the right corner, plant in the left one
+    s.box((0.95, 0.85, 0.32), "velvet", CLOTH, at(3.05, -0.55, 0.32), 0.08, 3)
+    s.box((0.72, 0.66, 0.16), "velvet", CLOTH, at(2.98, -0.60, 0.52), 0.07, 3)
+    s.box((0.26, 0.90, 0.95), "velvet", CLOTH, at(3.46, -0.55, 0.62) @ turn("Y", 8), 0.11, 3)
+    for dy in (-0.42, 0.42):
+        s.box((0.85, 0.20, 0.30), "velvet", CLOTH, at(3.05, -0.55 + dy, 0.60), 0.09, 3)
+    s.lathe([(0.15, 0), (0.21, 0.30), (0.23, 0.32), (0.19, 0.32), (0.17, 0.27), (0.001, 0.26)], "pot", MATTE, at(-3.42, 1.85, 0), 22)
+    for k in range(13):
+        a, r = k * 2.4, 0.28 + 0.20 * rng.random()
+        tip = (-3.42 + r * math.cos(a), 1.85 + min(0.42, r * math.sin(a)), 0.75 + 0.65 * rng.random())
+        s.tube(bezier((-3.42, 1.85, 0.26), (-3.42 + 0.03 * math.cos(a), 1.85, 0.7), (-3.42 + r * 0.7 * math.cos(a), 1.85 + r * 0.5 * math.sin(a), tip[2] + 0.12), tip, 8), lambda u: 0.006 + 0.045 * math.sin(math.pi * u) ** 0.8, "leaf", MATTE, 6)
+    # the cage, without its door: bars leave a gap toward the table
+    cage = new("cage", 0.5)
+    r, gap = 0.27, math.radians(212)
+    cage.lathe([(0.001, 0), (r + 0.03, 0), (r + 0.03, 0.05), (r, 0.05), (r - 0.02, 0.02), (0.001, 0.02)], "brass", METAL, steps=30)
+    for z in (0.22, 0.44):
+        cage.tube([(r * math.cos(gap + 0.42 + t / 24 * (TAU - 0.84)), r * math.sin(gap + 0.42 + t / 24 * (TAU - 0.84)), z) for t in range(25)], 0.008, "brass", METAL, 5)
+    for k in range(20):
+        a = gap + (k + 0.5) / 20 * TAU
+        low = 0.44 if abs((a - gap + math.pi) % TAU - math.pi) < 0.40 else 0.04
+        cage.tube([(r * math.cos(a), r * math.sin(a), low), (r * math.cos(a), r * math.sin(a), 0.46)] + [(r * math.cos(a) * math.cos(t), r * math.sin(a) * math.cos(t), 0.46 + 0.22 * math.sin(t)) for t in (0.4, 0.8, 1.2, 1.5)], 0.0065, "brass", METAL, 5)
+    cage.ball(0.025, "brass", METAL, at(0, 0, 0.69), 10, 8)
+    cage.tube([(0.0 + 0.05 * math.cos(t), 0, 0.75 + 0.05 * math.sin(t)) for t in [k / 14 * TAU for k in range(15)]], 0.008, "brass", METAL, 6)
+    cage.tube([(-0.2, 0.12, 0.20), (0.2, -0.12, 0.20)], 0.012, "oak", WOOD, 6)
+    door = new("cagedoor", 0.3)   # hangs on its own origin, reaches along x
+    w = 2 * r * math.sin(0.40)
+    for x in (0, w):
+        door.tube([(x, 0, 0.05), (x, 0, 0.44)], 0.009, "brass", METAL, 6)
+    for z in (0.05, 0.24, 0.44):
+        door.tube([(0, 0, z), (w, 0, z)], 0.008, "brass", METAL, 6)
+    for k in (1, 2, 3):
+        door.tube([(w * k / 4, 0, 0.05), (w * k / 4, 0, 0.44)], 0.0065, "brass", METAL, 5)
+    b = new("bird", 0.2)   # sits on the perch
+    b.ball(0.062, "bird", CLOTH, at(0, 0, 0.075) @ turn("Y", -28), 16, 12, (1.35, 0.95, 1.0))
+    b.ball(0.044, "bird", CLOTH, at(0.062, 0, 0.145), 14, 10)
+    b.lathe([(0.016, 0), (0.001, 0.035)], "bird2", MATTE, at(0.10, 0, 0.143) @ turn("Y", 96), 8)
+    b.box((0.10, 0.03, 0.012), "bird2", CLOTH, at(-0.10, 0, 0.03) @ turn("Y", -28), 0.004, 1)
+    for q in (-1, 1):
+        b.ball(0.006, "ink", MATTE, at(0.086, q * 0.032, 0.158), 6, 5)
+        b.ball(0.046, "bird2", CLOTH, at(-0.012, q * 0.045, 0.078) @ turn("Y", -28), 12, 8, (1.3, 0.35, 0.75))
+        b.tube([(0.0, q * 0.02, 0.03), (0.005, q * 0.02, -0.004)], 0.005, "bird2", MATTE, 5)
+    # chair, its front toward x, standing on its origin
+    c = new("chair", 0.5)
+    for x in (-0.20, 0.20):
+        for y in (-0.19, 0.19):
+            top = 1.02 if x < 0 else 0.45
+            c.tube([(x * 1.08, y * 1.05, 0), (x, y, 0.45)] + ([(x - 0.05, y, top)] if x < 0 else []), 0.022, "oak", WOOD, 8)
+    c.box((0.46, 0.46, 0.05), "oak", WOOD, at(0, 0, 0.45), 0.02, 2)
+    c.box((0.40, 0.40, 0.05), "velvet", CLOTH, at(0, 0, 0.485), 0.02, 2)
+    for z in (0.68, 0.84, 0.99):
+        c.box((0.03, 0.42, 0.075), "oak", WOOD, at(-0.225 - (z - 0.45) * 0.08, 0, z), 0.01, 1)
+    for y in (-0.19, 0.19):
+        c.tube([(-0.2, y, 0.2), (0.2, y, 0.2)], 0.012, "oak", WOOD, 6)
+    # the vase in twelve pieces, each with its own middle as joint
+    profile = [(0.045, 0), (0.075, 0.03), (0.105, 0.09), (0.112, 0.14), (0.095, 0.20), (0.055, 0.25), (0.045, 0.28), (0.062, 0.32)]
+    n, rng = 24, random.Random(5)
+    for k in range(12):
+        band, side = k // 4, k % 4
+        j0, j1 = ((0, 3), (3, 5), (5, 7))[band]
+        spin = band * 3
+        cells = [(j, (side * 6 + spin + i + (1 if (j + band) % 2 else 0)) % n) for j in range(j0, j1) for i in range(6)]
+        pts, faces, colors = [], [], []
+        for j, i in cells:
+            q = []
+            for jj, ii in ((j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)):
+                a = ii / n * TAU
+                q.append(Vector((profile[jj][0] * math.cos(a), profile[jj][0] * math.sin(a), profile[jj][1])))
+            faces.append((len(pts), len(pts) + 1, len(pts) + 2, len(pts) + 3))
+            pts += q
+            colors.append("blue" if j in (2, 6) or (j == 3 and i % 4 < 2) else "porcelain")
+        mid = sum(pts, Vector()) / len(pts)
+        piece = new(f"shard{k}", 0.15, joint=tuple(mid))
+        for f, col in zip(faces, colors):
+            piece.add([pts[i] for i in f], [(0, 1, 2, 3)], col, MATTE)
+    fl = new("flowers", 0.3)   # stems start at the origin
+    for k in range(7):
+        a, r = k * 2.4, 0.05 + 0.13 * (k % 3) / 2
+        tip = Vector((r * math.cos(a), r * math.sin(a), 0.50 - 0.05 * (k % 3)))
+        fl.tube(bezier((0, 0, 0.02), (0, 0, 0.25), tip * 0.9, tip, 6), 0.007, "leaf", MATTE, 5)
+        for q in range(6):
+            t = q / 6 * TAU
+            fl.ball(0.036, "bloom" if k % 2 else "bloom2", CLOTH, at(*(tip + Vector((0.036 * math.cos(t), 0.036 * math.sin(t), 0)))), 8, 6, (1, 1, 0.55))
+        fl.ball(0.024, "bird2" if k % 2 else "velvet", CLOTH, at(tip.x, tip.y, tip.z + 0.012), 8, 6)
+    sash = new("sash", 0.4)   # one wing of the window, hinged on its origin, reaching along x
+    w, h = (w1 - w0) / 2 - 0.05, wz1 - wz0 - 0.10
+    for x in (0.03, w - 0.03):
+        sash.box((0.06, 0.05, h), "trim", MATTE, at(x, 0, h / 2), 0.01, 1)
+    for z in (0.03, h * 0.36, h * 0.68, h - 0.03):
+        sash.box((w, 0.045, 0.05), "trim", MATTE, at(w / 2, 0, z), 0.01, 1)
+    sash.box((0.02, 0.05, 0.10), "brass", METAL, at(w - 0.03, -0.05, h * 0.45), 0.005, 1)
+    cur = new("curtain", 0.5)   # hangs from its origin, 1.95 long
+    nx, nz = 28, 14
+    pts, move = [], []
+    for j in range(nz + 1):
+        v = j / nz
+        for i in range(nx + 1):
+            u = i / nx
+            pts.append((u * 0.46, 0.045 * math.sin(u * TAU * 4.5) * (0.7 + 0.5 * v), -1.95 * v))
+            move.append(v * v)
+    cur.add(pts, [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)], "velvet", CLOTH, extra=move)
+    lamp = new("lamp", 0.5)   # hangs from its origin
+    lamp.tube([(0, 0, 0), (0, 0, -1.02)], 0.012, "ink", MATTE, 6)
+    lamp.lathe([(0.03, -1.0), (0.05, -1.04), (0.10, -1.07), (0.34, -1.24), (0.40, -1.33), (0.40, -1.35)], "green", MATTE, steps=32)
+    lamp.lathe([(0.385, -1.345), (0.33, -1.25), (0.09, -1.09)], "cream", GLOW, steps=32)
+    lamp.ball(0.085, "paper", GLOW, at(0, 0, -1.22), 16, 10)
+    note = new("note", 0.3)   # a card that stands on the table
+    note.box((0.26, 0.012, 0.20), "paper", MATTE, at(0, 0, 0.10) @ turn("X", -14), 0.003, 1)
+    for k in range(4):
+        note.box((0.19 - 0.05 * (k == 3), 0.004, 0.010), "ink", MATTE, at(-0.025 * (k == 3), -0.008, 0.10) @ turn("X", -14) @ at(0, 0, 0.055 - k * 0.035), 0.0)
+    junk = new("junk", 0.5, True)   # things that point at nothing
+    rng = random.Random(21)
+    for x, y, a, size in ((-1.9, -0.75, 18, 0.42), (1.35, -1.15, -24, 0.36), (2.45, 1.75, 8, 0.50)):
+        junk.box((size, size * 0.8, size * 0.7), "cardboard", CREAM, at(x, y, size * 0.35) @ turn("Z", a), 0.01, 1)
+        junk.box((0.07, size * 0.82, size * 0.72), "cream", MATTE, at(x, y, size * 0.35) @ turn("Z", a), 0.005, 1)
+    for x, y, c1 in ((-0.35, -1.25, "blue"), (0.70, -0.95, "green"), (-2.75, 0.10, "mustard"), (2.2, -1.5, "plum"), (-1.2, 1.7, "velvet")):
+        for k in range(3):
+            junk.box((0.24, 0.17, 0.045), (c1, "cream", "navy")[k], CLOTH, at(x, y, 0.025 + k * 0.047) @ turn("Z", rng.uniform(0, 180)), 0.008, 1)
+    for x, y in ((-1.35, -1.35), (0.05, 1.55), (1.75, -0.55), (-2.95, -0.9), (2.55, -1.75), (0.95, 1.85)):
+        lying = rng.random() < 0.6
+        junk.lathe([(0.001, 0), (0.045, 0), (0.045, 0.17), (0.018, 0.23), (0.018, 0.29), (0.001, 0.29)], rng.choice(("green", "blue", "pot")), METAL, at(x, y, 0.045) @ turn("Z", rng.uniform(0, 360)) @ turn("Y", 90) if lying else at(x, y, 0), 14)
+    for k in range(16):
+        junk.box((0.21, 0.15, 0.004), "paper", MATTE, at(rng.uniform(-3.0, 2.6), rng.uniform(-2.2, 1.9), 0.006 + k * 0.001) @ turn("Z", rng.uniform(0, 180)), 0.0)
+    junk.ball(0.13, "bird2", MATTE, at(-2.2, -1.55, 0.13), 20, 14)
+    junk.tube([(1.2, 1.9, 0.02), (1.0, 2.28, 0.95)], lambda u: 0.055 - 0.04 * abs(u - 0.4), "navy", CLOTH, 10)
+
+    # the figures of light: single moments of somebody who was here
+    def cat(name, hip, chest, head, look, paws, tail, arch=0.05):
+        q, up = Part("q"), Vector((0, 0, 1))
+        hip, chest, head, look = Vector(hip), Vector(chest), Vector(head), Vector(look).normalized()
+        mid = (hip + chest) / 2 + up * arch
+        q.tube(bezier(hip, mid, mid, chest, 8), lambda u: 0.086 - 0.012 * math.sin(math.pi * u), "white", MATTE, 12)
+        q.ball(0.098, "white", MATTE, at(*hip), 14, 10)
+        q.ball(0.094, "white", MATTE, at(*chest), 14, 10)
+        q.tube([chest, head], 0.060, "white", MATTE, 10)
+        q.ball(0.080, "white", MATTE, at(*head), 14, 10, (1.0, 1.0, 0.92))
+        q.ball(0.040, "white", MATTE, at(*(head + look * 0.070 - up * 0.018)), 10, 8)
+        for e in (-1, 1):
+            q.lathe([(0.034, 0), (0.026, 0.045), (0.004, 0.085)], "white", MATTE, at(head.x - 0.01, e * 0.046, head.z + 0.045) @ turn("X", -e * 14), 8)
+        for k, paw in enumerate(paws):
+            paw, front = Vector(paw), k < 2
+            root = (chest if front else hip) + Vector((0, 0.055 if k % 2 else -0.055, -0.02))
+            knee = (root + paw) / 2 + Vector((0.05 if not front else -0.03, 0, 0.02))
+            q.tube(bezier(root, knee, knee, paw, 6), lambda u, f=front: (0.046 if f else 0.058) * (1 - u) + 0.022 * u, "white", MATTE, 8)
+            q.ball(0.031, "white", MATTE, at(paw.x + 0.012, paw.y, paw.z + 0.012), 8, 6, (1.3, 1, 0.8))
+        q.tube(bezier(*[Vector(t) for t in tail], 12), lambda u: 0.027 - 0.009 * u, "white", MATTE, 8)
+        melted(new(name, 0.3), q, 0.013, 1500)
+
+    cat("cat_crouch", (-0.20, 0, 0.17), (0.12, 0, 0.18), (0.27, 0, 0.27), (1, 0, -0.2), [(0.20, -0.07, 0), (0.24, 0.07, 0), (-0.12, -0.11, 0), (-0.12, 0.11, 0)], [(-0.27, 0, 0.16), (-0.45, 0, 0.05), (-0.62, 0.1, 0.10), (-0.70, 0.1, 0.30)])
+    cat("cat_leap", (-0.26, 0, 0.32), (0.17, 0, 0.36), (0.36, 0, 0.44), (1, 0, 0.1), [(0.50, -0.06, 0.30), (0.54, 0.06, 0.36), (-0.58, -0.07, 0.17), (-0.54, 0.07, 0.24)], [(-0.33, 0, 0.36), (-0.55, 0, 0.50), (-0.72, 0, 0.46), (-0.88, 0, 0.60)], 0.02)
+    cat("cat_run", (-0.17, 0, 0.27), (0.14, 0, 0.27), (0.31, 0, 0.36), (1, 0, 0), [(-0.02, -0.06, 0.0), (0.05, 0.06, 0.06), (0.10, -0.08, 0.0), (0.02, 0.08, 0.05)], [(-0.25, 0, 0.30), (-0.42, 0, 0.42), (-0.46, 0, 0.62), (-0.60, 0, 0.70)], 0.10)
+    cat("cat_reach", (-0.13, 0, 0.17), (0.07, 0, 0.47), (0.17, 0, 0.63), (1, 0, 0.2), [(0.43, -0.05, 0.66), (0.33, 0.06, 0.50), (-0.06, -0.10, 0), (-0.10, 0.10, 0)], [(-0.22, 0, 0.10), (-0.42, 0, 0.0), (-0.62, 0.08, 0.05), (-0.66, 0.10, 0.28)], 0.03)
+
+    def flying(name, lift):
+        q = Part("q")
+        q.ball(0.060, "white", MATTE, at(0, 0, 0), 14, 10, (1.7, 0.95, 0.95))
+        q.ball(0.046, "white", MATTE, at(0.105, 0, 0.035), 12, 8)
+        q.lathe([(0.018, 0), (0.002, 0.045)], "white", MATTE, at(0.142, 0, 0.034) @ turn("Y", 95), 8)
+        for k in (-1, 0, 1):
+            q.tube([(-0.07, 0, 0), (-0.21, k * 0.035, 0.005)], 0.013, "white", MATTE, 6)
+        for e in (-1, 1):
+            for k in range(6):
+                u = k / 5
+                q.tube(bezier((0.045 - 0.10 * u, e * 0.03, 0.02), (0.03 - 0.10 * u, e * 0.12, 0.02 + lift * 0.10), (-0.02 - 0.08 * u, e * (0.24 - 0.09 * u), 0.02 + lift * (0.24 - 0.10 * u)), (-0.07 - 0.07 * u, e * (0.31 - 0.14 * u), 0.02 + lift * (0.27 - 0.12 * u)), 6), 0.013, "white", MATTE, 6)
+        melted(new(name, 0.3), q, 0.0075, 1100)
+
+    flying("bird_up", 1.0)
+    flying("bird_down", -0.55)
+
+    def person(name, hips, chest, head, hands, feet):
+        q, hips, chest, head = Part("q"), Vector(hips), Vector(chest), Vector(head)
+        q.tube(bezier(hips, hips.lerp(chest, 0.4), hips.lerp(chest, 0.7), chest, 6), lambda u: 0.135 + 0.03 * u, "white", MATTE, 14)
+        q.ball(0.150, "white", MATTE, at(*hips), 14, 10, (0.95, 1.1, 0.9))
+        q.ball(0.165, "white", MATTE, at(*chest), 14, 10, (0.85, 1.25, 0.95))
+        q.tube([chest, head], 0.058, "white", MATTE, 10)
+        q.ball(0.118, "white", MATTE, at(*head), 16, 12, (1.0, 0.86, 1.15))
+        q.lathe([(0.175, 0), (0.18, 0.012), (0.115, 0.02), (0.108, 0.11), (0.06, 0.125), (0.001, 0.12)], "white", MATTE, at(head.x, head.y, head.z + 0.065) @ turn("Y", 6), 18)
+        for e, hand in zip((-1, 1), hands):
+            root, hand = chest + Vector((0, e * 0.19, 0.06)), Vector(hand)
+            elbow = (root + hand) / 2 + Vector((-0.03, e * 0.05, -0.09))
+            q.tube(bezier(root, elbow, elbow, hand, 8), lambda u: 0.058 - 0.020 * u, "white", MATTE, 9)
+            q.ball(0.046, "white", MATTE, at(*hand), 10, 8)
+        for e, foot in zip((-1, 1), feet):
+            root, foot = hips + Vector((0, e * 0.085, -0.04)), Vector(foot)
+            knee = (root + foot) / 2 + Vector((0.09, 0, 0.03))
+            q.tube(bezier(root, knee, knee, foot + Vector((0, 0, 0.05)), 8), lambda u: 0.090 - 0.042 * u, "white", MATTE, 10)
+            q.ball(0.058, "white", MATTE, at(foot.x + 0.05, foot.y, foot.z + 0.045), 10, 8, (1.8, 0.9, 0.75))
+        melted(new(name, 0.4), q, 0.022, 1900)
+
+    person("man_shout", (0, 0, 0.92), (0.07, 0, 1.34), (0.17, 0, 1.63), [(0.66, -0.10, 1.42), (0.10, 0.36, 0.98)], [(0.16, -0.10, 0), (-0.18, 0.12, 0)])
+    person("man_push", (-0.06, 0, 0.84), (0.16, 0, 1.22), (0.30, 0, 1.49), [(0.70, -0.15, 1.30), (0.66, 0.18, 1.20)], [(0.34, -0.10, 0), (-0.52, 0.12, 0.02)])
+    person("man_back", (0, 0, 0.86), (-0.17, 0, 1.24), (-0.24, 0, 1.53), [(0.26, -0.40, 1.62), (-0.52, 0.42, 1.44)], [(0.40, -0.10, 0.10), (-0.20, 0.12, 0)])
+    return parts
+
+
 def worn_ball(r, seed):
     """A ball of plaster with a hand-made surface, used as a tree top."""
     import bmesh
@@ -741,6 +1046,6 @@ def worn_ball(r, seed):
     return bm
 
 
-levels.SETS = {"house": house, "fort": fort, "town": town}
+levels.SETS = {"house": house, "fort": fort, "town": town, "parlor": parlor}
 if __name__ == "__main__":
     levels.main()
