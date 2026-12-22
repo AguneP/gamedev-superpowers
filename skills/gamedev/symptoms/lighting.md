@@ -9,6 +9,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Engines that changed games
 
 - A moving light leaves a bright patch behind: [Quake and the cost of lighting a wall](../lessons/quake-surface-cache.md)
+- A glow stays on the wall after the light is gone: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
 
 ## Visual foundations
 

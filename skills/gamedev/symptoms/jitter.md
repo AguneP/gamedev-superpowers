@@ -8,6 +8,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Origins
 
+- Scrolling stutters in steps of one tile: [Smooth scrolling on EGA PCs](../lessons/ega-smooth-scrolling.md)
 - My Atari 2600 kernel jitters or rolls the screen: [Racing the Atari 2600 beam](../lessons/racing-the-beam.md)
 
 ## Engines that changed games

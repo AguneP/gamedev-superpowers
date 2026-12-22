@@ -27,7 +27,7 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Held or tapped: whether the button must still be down when the action fires
 - What clears it: damage, death, menus and newer presses
 - Order in the frame: read input before the state update, or the action is one frame late
-- Neighbouring windows: coyote time and corner correction cover the other near misses
+- Neighboring windows: coyote time and corner correction cover the other near misses
 - Latency of the chain from button to picture, which no buffer hides
 
 ## Shipping bar

@@ -2,8 +2,8 @@
 
 Every lesson by area. A slug is the file `lessons/<slug>.md`.
 
-- **Origins:** `first-video-games`, `spacewar-gravity`, `arcade-hardware`, `hardware-generations`, `tiles-and-sprites`, `mode-7`, `line-and-column-scroll`, `racing-the-beam`
-- **Engines that changed games:** `raycast-rendering`, `build-portals`, `playstation-polygons`, `saturn-quads`, `n64-rdp`, `doom-renderer`, `quake-surface-cache`
+- **Origins:** `first-video-games`, `spacewar-gravity`, `arcade-hardware`, `hardware-generations`, `tiles-and-sprites`, `mode-7`, `line-and-column-scroll`, `ega-smooth-scrolling`, `elite-procedural-galaxy`, `racing-the-beam`
+- **Engines that changed games:** `raycast-rendering`, `first-raycasters`, `build-portals`, `playstation-polygons`, `saturn-quads`, `n64-rdp`, `doom-renderer`, `quake-surface-cache`, `descent-portals`, `quake-pvs-build`, `quake2-hardware-lightmaps`, `quake3-shaders-patches`
 - **Where engines come from:** `what-a-game-engine-does`, `first-game-engines`, `engine-family-trees`, `renderware-and-middleware`, `rage-engine-history`, `unreal-engine-history`, `unity-engine-history`, `godot-engine-history`, `in-house-engines`, `choosing-an-engine`
 - **How play was invented:** `tabletop-roots-of-video-games`, `arcade-grammar-and-constraints`, `genre-inventions-and-design-grammar`, `hardware-limits-as-creative-catalysts`
 - **What a game is made of:** `rules-state-and-formal-systems`, `agency-and-meaningful-choices`, `affordances-signifiers-and-mental-models`, `information-uncertainty-and-randomness`, `time-space-and-game-logic`

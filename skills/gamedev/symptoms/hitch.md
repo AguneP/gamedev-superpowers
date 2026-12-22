@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- A muzzle flash stalls the frame: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
+
 ## What a game is made of
 
 - the game freezes while it waits for input: [Turns, real time and hybrids](../lessons/time-space-and-game-logic.md)

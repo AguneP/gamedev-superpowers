@@ -13,6 +13,9 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Engines that changed games
 
 - Rooms behind walls still cost draw calls; Indoor level is slow although I only see one room: [Build and the view through a door](../lessons/build-portals.md)
+- Frame rate drops in one room that can see the whole level: [Building Quake's PVS](../lessons/quake-pvs-build.md)
+- Frame rate drops when a light flickers; Too many draw calls in a baked level: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
+- A material with many layers is slow: [Quake III shader scripts and Bézier patches](../lessons/quake3-shaders-patches.md)
 
 ## How play was invented
 

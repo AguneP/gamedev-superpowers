@@ -14,6 +14,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Engines that changed games
 
 - The next room flickers when I walk through the door: [Build and the view through a door](../lessons/build-portals.md)
+- Frame rate drops when a light flickers; A muzzle flash stalls the frame: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
 
 ## Visual foundations
 

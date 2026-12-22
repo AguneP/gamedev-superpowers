@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- Sprites leave trails on a scrolling background: [Smooth scrolling on EGA PCs](../lessons/ega-smooth-scrolling.md)
+
 ## Engines that changed games
 
 - The picture smears where a wall is missing: [Inside the DOOM renderer](../lessons/doom-renderer.md)
