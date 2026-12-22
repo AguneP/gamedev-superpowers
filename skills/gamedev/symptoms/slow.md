@@ -100,6 +100,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - rain particles are too expensive: [Rain, snow and wet weather](../lessons/weather-effects.md)
 - forests cost too many triangles: [Vegetation impostors](../lessons/vegetation-impostors.md)
+- frame rate drops in explosions: [Explosions, fire and smoke](../lessons/explosions-fire-and-smoke.md)
 
 ## Performance
 

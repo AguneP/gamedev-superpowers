@@ -14,6 +14,9 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Character pose is hard to read: [Silhouette readability](../lessons/silhouette-readability.md)
 - Exit blends into scenery: [Value grouping](../lessons/value-grouping.md)
+- the scene looks flat: [Tangents and depth clarity](../lessons/tangents-and-depth-clarity.md)
+- characters are hard to read from a top-down camera: [Scale, proportion and consistency](../lessons/scale-proportion-and-consistency.md)
+- scene looks flat: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
 
 ## 2D game art
 
@@ -102,6 +105,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../lessons/water-shading.md)
 - distant trees look like flat cardboard cutouts: [Vegetation impostors](../lessons/vegetation-impostors.md)
 - the sky looks flat or painted and does not change with the time of day: [Sky and atmospheric scattering](../lessons/atmospheric-scattering.md)
+- smoke looks flat and gray: [Explosions, fire and smoke](../lessons/explosions-fire-and-smoke.md)
 - water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../lessons/ocean-waves.md)
 - clouds look like flat cards or a painted skybox: [Volumetric clouds](../lessons/volumetric-clouds.md)
 

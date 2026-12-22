@@ -62,6 +62,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Visual foundations
 
 - Players miss the objective: [Value grouping](../lessons/value-grouping.md)
+- players miss the way forward in a dark area: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
 - color-blind players miss enemies: [Color and value hierarchy](../lessons/color-value-hierarchy.md)
 
 ## AI & navigation
