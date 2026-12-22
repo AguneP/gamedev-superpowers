@@ -14,7 +14,7 @@
   const SIZES = [14, 20, 26, 36, 52], ASKED = 26, RATIO = 4.5; // body height on a 1080p console and contrast, from the Xbox guidelines
   const BACKINGS = ['none', 'outline', 'box'];
   const SHADE = { box: 0.86 }; // how dark the box is
-  const LINE_Y = 815;
+  const LINE_Y = 850;
   const screenOf = (away) => { const w = FOCAL * TV.wide / away; return { x: TV.x - w / 2, y: TV.y - w * 9 / 32, w, h: w * 9 / 16, k: w / 1920 }; };
   // Letters are sized by the distance from the bottom of a p to the top of a b, because fonts differ.
   let bodyRatio = 0;
@@ -250,7 +250,7 @@
   // Contrast of white letters with the brightest patch behind them. The box is part of what is behind; an outline is what they touch.
   function measure(S, wide) {
     if (!S.pixels) return;
-    const [w, h] = SMALL, half = wide / 2 / 1920 * w, x0 = Math.max(0, Math.floor(w / 2 - half)), x1 = Math.min(w - 1, Math.ceil(w / 2 + half)), body = SIZES[S.size], y0 = Math.floor((1080 - LINE_Y - body * 0.3) / 1080 * h), y1 = Math.ceil((1080 - LINE_Y + body) / 1080 * h); let worst = 0;
+    const [w, h] = SMALL, half = wide / 2 / 1920 * w, x0 = Math.max(0, Math.floor(w / 2 - half)), x1 = Math.min(w - 1, Math.ceil(w / 2 + half) - 1), body = SIZES[S.size], y0 = Math.floor((1080 - LINE_Y - body * 0.3) / 1080 * h), y1 = Math.ceil((1080 - LINE_Y + body) / 1080 * h) - 1; let worst = 0;
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const k = (y * w + x) * 4, dim = S.backing === 2 ? 1 - SHADE.box : 1; worst = Math.max(worst, luminance(S.pixels[k] * dim + 14 * (1 - dim), S.pixels[k + 1] * dim + 16 * (1 - dim), S.pixels[k + 2] * dim + 18 * (1 - dim))); }
     if (S.backing === 1) worst = luminance(12, 14, 18);
     S.contrast = 1.05 / (worst + 0.05);
@@ -298,7 +298,7 @@
   function press(S, k) {
     S.keyDown[k] = 0.16; if (k === 0) S.size = Math.max(0, S.size - 1); if (k === 1) S.size = Math.min(SIZES.length - 1, S.size + 1); if (k === 2) S.backing = (S.backing + 1) % 3; if (k === 3) S.seat = 1 - S.seat;
   }
-  const legible = (S) => S.contrast > 3 && SIZES[S.size] >= (S.seat ? ASKED : 12);
+  const legible = (S) => (S.backing > 0 || S.snow < 0.5) && SIZES[S.size] >= (S.seat ? ASKED : 12);
   // The self-playing visitor: what the weather does, and which buttons get pressed before that balloon.
   const SCRIPT = [
     { snow: 0, keys: [] },
