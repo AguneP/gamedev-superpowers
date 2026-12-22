@@ -29,7 +29,21 @@
    "tree sway",
    "leaf flutter",
    "Wind Zone"
-  ]
+  ],
+  "levers": [
+   "wind direction and strength over time: whether gusts are visible crossing the scene",
+   "trunk, branch and leaf amplitudes: which scale of motion dominates",
+   "per-plant and per-branch phase: whether neighbors move in lockstep",
+   "bend axis and length preservation: whether plants rotate from their pivots or stretch",
+   "interaction displacement: whether characters push grass and branches",
+   "coverage: which plants, LODs and impostors move at all",
+   "shadow and motion vector passes: whether they use the same displaced position"
+  ],
+  "bar": {
+   "shipped": "Grass, bushes, trees and most tree impostors read one wind, whose strength varies with scrolling noise so that gusts can be seen travelling. Trees bend on a three-level branch hierarchy in the vertex shader with a phase hashed from position, and a displacement buffer around the camera lets the player push grass and branches aside.",
+   "tells": "Every plant sways in the same phase; grass moves while trees or distant trees stand still; the player walks through branches that do not react; leaves wobble while the branch under them stays rigid.",
+   "source": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'"
+  }
  },
  "weather-effects": {
   "prompt": "Add a WeatherState (rainIntensity 0-1, wetness 0-1, snowCover 0-1, windDir), updated per frame and published as global shader parameters. Wetness rises about 0.1 per second in rain and falls about 0.02 per second after. Rain: one GPU particle emitter in a 30 x 20 x 30 m box that follows the camera, streak quads 0.02 x 0.5 m, 8 m/s, count 3000 * rainIntensity. Roof test: a 256 x 256 top-down depth map of 20 x 20 m near the camera; kill a particle if the map surface is above it. Splashes: each frame sample N random cells of that map and spawn a splash sprite. Shading: diffuse *= lerp(1, 0.3, wet); gloss = min(gloss * lerp(1, 2.5, wet), 1). Debug view: depth map, wetness curve, live particle count.",
@@ -91,7 +105,22 @@
    "foliage renderer",
    "Landscape Grass",
    "Terrain details"
-  ]
+  ],
+  "levers": [
+   "blade density and draw distance: how full the field reads, against vertex and overdraw cost",
+   "vertices per blade near and far: silhouette smoothness against vertex cost",
+   "clumping: whether height, facing and color vary in patches or evenly",
+   "wind noise scale, speed and per-blade phase: whether gusts travel or everything nods together",
+   "blade shading normal, gloss by distance and base-to-tip color: depth near, glitter far",
+   "far representation: what the ground shows where blades stop",
+   "shadows: what grounds the field without drawing every blade into the shadow map"
+  ],
+  "bar": {
+   "shipped": "Blades are individual curves culled per tile on the GPU and drawn indirectly, with fewer vertices and fewer blades in far tiles and a blend between the two levels. Blades gather in clumps that share height and facing, a scrolled noise field moves gusts across them with a different phase on each blade, edge-on blades are thickened, the color darkens toward the root, and far away the normals move toward the clump's and gloss drops before the ground texture takes over.",
+   "tells": "The field looks like an even lawn or golf turf; distant grass glitters or breaks into noise; blades appear or vanish in a visible line as the camera moves; the whole field bends in one phase.",
+   "cost": "Ghost of Tsushima on PS4: just over one million blades considered, about 83,000 drawn, about 2.5 ms.",
+   "source": "Procedural Grass in 'Ghost of Tsushima'"
+  }
  },
  "flow-maps": {
   "prompt": "Write a flow shader. Flow map: R and G hold the direction (decode × 2 - 1), A holds low-frequency noise; import it linear (not sRGB) and uncompressed. t = time × speed + noise. For phase p in {0, 0.5}: progress = frac(t + p), cycle = floor(t + p), uv_p = uv × tiling - flow × strength × progress + p + jump × cycle, weight_p = 1 - |1 - 2 × progress|. Blend the two samples by weight (the weights sum to 1). For normal maps, unpack, blend, renormalize, and scale the bump by flow speed. For debris or color, shift progress by -0.5. Keep the largest distortion near a third of a tile. Debug views: flow arrows, weights A and B, noise, strength 0.",
@@ -120,7 +149,22 @@
    "lava shader",
    "current map",
    "Water Body River velocity"
-  ]
+  ],
+  "levers": [
+   "flow direction field: whether water goes around obstacles and follows the banks",
+   "distortion strength: how far the texture stretches before it resets",
+   "cycle speed: how fast the reset comes around",
+   "two-layer phase offset and per-layer UV offset: hiding the reset and the repeat",
+   "phase noise: breaking up a pulse that hits the whole surface at once",
+   "normal strength by speed: calm water against fast water",
+   "flow map and normal map resolution and tiling: detail against repetition"
+  ],
+  "bar": {
+   "shipped": "A hand-authored or baked low-resolution flow map drives two layers half a cycle apart, each with its own UV offset so the repeat does not show, with noise on the phase to remove pulsing and normal strength scaled by flow speed, so slow water lies flat and fast water is rough.",
+   "tells": "The whole surface brightens or sharpens on a beat; the texture smears into streaks before it resets; the same ripple shape returns every cycle; water at the bank moves as fast and as rough as in midstream.",
+   "cost": "In Left 4 Dead 2 and Portal 2, compared with two scrolling normal maps: 2 more texture fetches and 21 more arithmetic instructions.",
+   "source": "Water Flow in Portal 2"
+  }
  },
  "water-shading": {
   "prompt": "Write a water fragment shader that reads scene color and scene depth. thickness = (linear scene depth at the refracted UV - linear surface depth) / view-ray z. Refracted UV = screen UV + normal.xy × 0.05 / surface depth; if the scene depth there is smaller than the surface depth, fall back to the plain UV. T = exp(-absorb × thickness) with absorb = (0.4, 0.08, 0.03) per meter; below = sceneColor × T + deepColor × (1 - T). Fresnel F = 0.02 + 0.98 × (1 - N·V)^5; color = lerp(below, reflection, F). Foam = saturate(1 - thickness / 0.4) × noise. Caustics: a scrolling texture multiplied by sun and by exp(-0.15 × depth below the surface). Debug views: thickness, T, F, refraction offset, foreground mask.",
@@ -152,7 +196,21 @@
    "water caustics",
    "underwater post process",
    "Fresnel water"
-  ]
+  ],
+  "levers": [
+   "absorption and scattering coefficients: the color and how fast depth hides the bed",
+   "Fresnel and reflection source: what the surface mirrors at grazing angles",
+   "normal detail near and far: ripple scale, repetition and distant sparkle",
+   "roughness filtering by normal variance: specular aliasing",
+   "refraction offset and its foreground mask: bending without smearing objects above water",
+   "foam sources and animation: shore, obstacles and splashes",
+   "flow direction: whether the surface moves the way the water would"
+  ],
+  "bar": {
+   "shipped": "Ripples come from layered noise with fewer layers in the distance instead of one repeating painted normal map, rivers follow baked flow maps, specular is filtered by normal variance, artists set scattering coefficients and turbidity instead of picking a color, and foam from two phase-offset samples gathers at shores, rocks and splashes.",
+   "tells": "A tiling normal pattern is visible from above; the distance sparkles and crawls; rocks and shorelines have no foam, or foam that pulses in place; a river's ripples ignore its bends.",
+   "source": "Water Rendering in Far Cry 5"
+  }
  },
  "vegetation-impostors": {
   "prompt": "Bake each tree species into an octahedral impostor atlas: render the mesh orthographically from N x N directions (N = 8-16) laid out on a hemi-octahedron (or full octahedron if seen from below), each cell storing albedo with alpha and a normal (plus optional depth). At runtime draw far instances as one camera-facing quad (instanced); in the vertex shader map the view direction to the octahedral grid, find the 3 or 4 nearest cells and pass them and their weights; in the fragment shader sample those cells, blend by weight, alpha test (or alpha-to-coverage), and light with the baked normals. Switch from mesh to impostor at a screen-size threshold (for example under 5 percent of screen height) with a dithered crossfade of 0.3-0.5 s or a distance band. Report triangles and texture memory saved.",
