@@ -19494,5 +19494,53 @@
   "final": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
   "blocked": false,
   "page_title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1 | NVIDIA Technical Blog"
+ },
+ "https://arxiv.org/pdf/2305.17105": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.17105",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2506.06040": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2506.06040",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2407.09543": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2407.09543",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/neural_texture_compression/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/neural_texture_compression/",
+  "blocked": false,
+  "page_title": "Random-Access Neural Compression of Material Textures"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC-Library": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC-Library: Runtime library for the NVIDIA RTXNTC SDK · GitHub"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC: NVIDIA Neural Texture Compression SDK · GitHub"
  }
 }

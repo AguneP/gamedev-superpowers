@@ -583,5 +583,49 @@
     "Upscaling: spatial and temporal"
    ]
   ]
+ },
+ {
+  "slug": "neural-texture-compression",
+  "num": "530",
+  "name": "Neural texture compression",
+  "level": "deep",
+  "tagline": "squeeze a material's maps together and let a tiny network unpack one texel at a time",
+  "text": "One rock has a color map, a normal map, roughness, metalness and occlusion, all describing the same cracks. Block compression stores each on its own, so the crack is paid for several times, at a fixed number of bits per texel.\n\n==Neural texture compression== stores the whole set as one thing: a few low-resolution grids of learned features, the ==latents==, and a very small neural network trained for that material alone. To get a texel, the shader samples the latents at that spot and runs the network, which returns every channel at once. It keeps ==random access==, the property that lets a GPU read one texel anywhere without unpacking the file. Vaidyanathan and coauthors showed 4096-wide textures in less memory than the same set block compressed at 1024.\n\nThe bill comes due in three places. Compression is training: 1 to 15 minutes for a 9-channel 4k set on an RTX 4090 in their paper. Decoding costs shader time: 1.15 to 1.92 ms for a full 4k screen on the same card, against 0.49 ms for ordinary filtered BC7. And the decoder returns unfiltered texels, so filtering has to be rebuilt, usually with stochastic filtering.\n\nA softer route avoids most of that. NVIDIA's SDK can decode at load time and turn the result back into ordinary block-compressed textures. You save disk space and download, not video memory.",
+  "sections": [
+   [
+    "When to use it",
+    "Look at it when a game is bound by texture size on disk or in memory and materials have many correlated channels. Decode at load for wide hardware support and no shader cost; decode at sample time only on recent GPUs with room in the material pass, and only when video memory is what you lack. It does little for a single color texture, for channels that do not line up with each other, or for surfaces always seen far away, where the extra sharp mips are never read. Treat it as young technology: NVIDIA's SDK is a beta and marks its Direct3D 12 acceleration path as not for shipping."
+   ],
+   [
+    "Implementation example",
+    "```\n// inference on sample, one material\nTexel decode(vec2 uv, int mip):\n    f0 = load(latentGridHigh, uv, level(mip))   // learned features\n    f1 = sample(latentGridLow, uv, level(mip))\n    x  = concat(f0, f1, positionalEncoding(uv), mip)\n    return mlp(materialWeights, x)              // all channels at once\n\n// filtering: decode only one texel, chosen by the filter weights\nvec2 p = stochasticTexel(uv, footprint, blueNoise)\nTexel t = decode(p, mip)                        // TAA or an upscaler averages\n```"
+   ],
+   [
+    "Common mistakes",
+    "Compressing a set whose maps are misaligned, or where one channel has banding the others lack: the shared representation leaks and shifts colors. Expecting the load-time mode to lower video memory, when it ends as the same block-compressed data. Filtering by decoding eight texels, which the paper measured as eight times slower. Losing anisotropic filtering without a plan. Keeping opacity in the same set when a depth pass needs only opacity, since every channel is decoded together."
+   ]
+  ],
+  "related": [
+   [
+    "texture-compression",
+    "Texture block compression"
+   ],
+   [
+    "stochastic-texture-filtering",
+    "Stochastic texture filtering"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ]
+  ]
  }
 ]

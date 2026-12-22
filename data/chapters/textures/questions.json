@@ -223,5 +223,34 @@
     "why": "Cutout coverage is a threshold, so a random texel flips it on and off, and a shadow map is not averaged by the temporal pass. The SDK leaves alpha test off for this reason."
    }
   ]
+ },
+ "neural-texture-compression": {
+  "question": "A studio's download is too large, but video memory is fine and the frame budget is full. Which way of adopting neural texture compression fits?",
+  "answers": [
+   "Ship the compressed sets and decode them into block formats when a level loads",
+   "Ship the compressed sets and decode them in the material shader on every sample",
+   "Ship block formats and add a network that sharpens their lowest mips at runtime"
+  ],
+  "why": "Load-time transcoding shrinks what is stored and downloaded and leaves shaders and frame time alone. Decoding per sample spends shader time to save memory that is not short.",
+  "practice": [
+   {
+    "question": "A compressed rock material shows normal map detail printed faintly in its roughness. What do you check first?",
+    "answers": [
+     "Whether the source maps are aligned and at the same resolution",
+     "Whether the material pass runs with anisotropic filtering enabled",
+     "Whether the latents were quantized to fewer bits than the network weights"
+    ],
+    "why": "The paper lists misaligned channels as a cause of features leaking between textures, since the method leans on the channels sharing structure."
+   },
+   {
+    "question": "A team wants to use it for a set of standalone UI icons to save memory. What is the sound advice?",
+    "answers": [
+     "Keep ordinary formats, since single color images gain little and add decode cost",
+     "Use it, since a higher channel count can be faked by stacking unrelated icons",
+     "Use it at the lowest bit rate, since icons are small and decode quickly"
+    ],
+    "why": "The gain comes from correlated channels of one material. Unrelated icons share nothing, and the paper's failure cases are exactly fine sharp detail at low bit rates."
+   }
+  ]
  }
 }

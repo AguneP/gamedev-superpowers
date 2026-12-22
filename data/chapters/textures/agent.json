@@ -460,5 +460,50 @@
    ],
    "source": "NVIDIA RTX Texture Filtering SDK"
   }
+ },
+ "neural-texture-compression": {
+  "prompt": "Start from the constraint: disk and download, or video memory. If disk, use NTC (or a similar encoder) with decode on load and transcode to BC or ASTC, keeping the shaders unchanged. If video memory, prototype decode on sample on one material behind a material switch: integrate the SDK's decoder, use stochastic filtering with blue noise and a temporal resolve, batch work by material so the same weights are used together, and provide a block-compressed fallback for unsupported GPUs. Group only maps that share resolution and alignment, and compress opacity or displacement separately if other passes read them alone. Do not adopt it before measuring how much of the memory budget is material textures at all.",
+  "symptoms": [
+   "material textures dominate download size or video memory",
+   "compressed materials show color shifts or detail leaking between maps",
+   "material pass became much slower after switching texture format",
+   "textures shimmer when decoded in the shader",
+   "surfaces seen at grazing angles look blurrier than with block compression"
+  ],
+  "engines": {
+   "unity": "No built-in path is assumed. It needs a native plugin around the decoder or a custom compute or shader implementation.",
+   "unreal": "No built-in path is assumed. Integrating RTXNTC means engine source or a plugin, plus a cooking step for compression.",
+   "godot": "No built-in path is assumed. Load-time decode to the formats Godot already uploads is the smallest experiment."
+  },
+  "vr": "Shader decode is paid per pixel in both eyes and at high frame rates, and stochastic filtering noise differs between eyes. Prefer load-time transcoding for headsets and keep ordinary sampling at runtime.",
+  "avoid": "Don't use it for single textures, UI, pixel art or lookup data. Don't use decode on sample on hardware the SDK lists only as functional but very slow. Don't ship the preview Direct3D 12 path. Don't claim memory savings from the load-time mode.",
+  "verify": "Compare decoded materials against the uncompressed source in a lit render at the closest camera distance, plus a difference image for each channel: check normals, color shifts and fine noise. Report disk size, resident video memory and the material pass GPU time against the block-compressed baseline on the minimum GPU. Record compression time per material for the content pipeline.",
+  "terms": [
+   "neural texture compression",
+   "latent",
+   "multi-layer perceptron",
+   "random access",
+   "inference on load",
+   "inference on sample",
+   "cooperative vectors",
+   "bits per texel"
+  ],
+  "levers": [
+   "Latent size and bit rate: quality against storage, per material.",
+   "Where decoding runs: at load, on feedback or on sample decides whether memory, shader time or neither changes.",
+   "Network size: larger layers raise quality and shader cost.",
+   "Hardware matrix support: cooperative vectors change inference cost several times over.",
+   "Channel grouping and authoring: aligned, correlated maps compress well.",
+   "Alternatives: a lower mip bias, texture streaming or virtual texturing may reach the memory target without a new format."
+  ],
+  "bar": {
+   "shipped": "NVIDIA's SDK offers three modes: decode on load into BCn, decode only the tiles a view needs using sampler feedback, and decode on sample with stochastic filtering on GPUs with cooperative vector support, with fallbacks where it is missing.",
+   "tells": [
+    "One decode path with no fallback for older GPUs",
+    "Flickering textures because filtering was left to a single point sample with no resolve"
+   ],
+   "cost": "For its example 2k material the SDK reports 12 MB block compressed against 2.5 MB NTC on disk, and 2.5 MB of video memory only with decode on sample.",
+   "source": "NVIDIA RTX Neural Texture Compression SDK"
+  }
  }
 }

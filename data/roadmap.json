@@ -1487,7 +1487,7 @@
         },
         {
           "slug": "neural-texture-compression",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Neural texture compression",
           "chapter": "textures",

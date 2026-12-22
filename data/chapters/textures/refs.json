@@ -558,5 +558,68 @@
    "url": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
    "why": "How to use the textures, and where motion under TAA takes their benefit away."
   }
+ ],
+ "neural-texture-compression": [
+  {
+   "kind": "paper",
+   "title": "Random-Access Neural Compression of Material Textures",
+   "by": "Karthik Vaidyanathan, Marco Salvi, Bartlomiej Wronski, Tomas Akenine-Möller, Pontus Ebelin, Aaron Lefohn",
+   "year": 2023,
+   "venue": "SIGGRAPH 2023",
+   "url": "https://arxiv.org/pdf/2305.17105",
+   "why": "The method, quality against block formats, compression and decompression times, and failure cases.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Random-Access Neural Compression of Material Textures (project page)",
+   "by": "NVIDIA Research",
+   "year": 2023,
+   "url": "https://research.nvidia.com/labs/rtr/neural_texture_compression/",
+   "why": "Summary and image comparisons against other formats."
+  },
+  {
+   "kind": "code",
+   "title": "NVIDIA RTX Neural Texture Compression SDK",
+   "by": "NVIDIA",
+   "year": 2026,
+   "url": "https://github.com/NVIDIA-RTX/RTXNTC",
+   "why": "The three decode modes, the size table, hardware requirements and what is not ready to ship."
+  },
+  {
+   "kind": "code",
+   "title": "LibNTC",
+   "by": "NVIDIA",
+   "year": 2026,
+   "url": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
+   "why": "The library and the knobs for the decoder network."
+  },
+  {
+   "kind": "paper",
+   "title": "Hardware Accelerated Neural Block Texture Compression with Cooperative Vectors",
+   "by": "Laurent Belcour, Anis Benyoub",
+   "year": 2025,
+   "venue": "High-Performance Graphics 2025",
+   "url": "https://arxiv.org/pdf/2506.06040",
+   "why": "A variant that keeps latents in block-compressed textures so the hardware still filters."
+  },
+  {
+   "kind": "paper",
+   "title": "Neural Texture Block Compression",
+   "by": "Shin Fujieda, Takahiro Harada",
+   "year": 2024,
+   "venue": "arXiv 2407.09543",
+   "url": "https://arxiv.org/pdf/2407.09543",
+   "why": "The disk-only route: a network that outputs block-compressed data at load time."
+  },
+  {
+   "kind": "paper",
+   "title": "Stochastic Texture Filtering",
+   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+   "year": 2023,
+   "venue": "arXiv 2305.05810",
+   "url": "https://arxiv.org/pdf/2305.05810",
+   "why": "How to filter a format that yields one texel per decode."
+  }
  ]
 }
