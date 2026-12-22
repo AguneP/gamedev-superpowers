@@ -24,6 +24,9 @@
   },
   "lessons": ["first-video-games", "core-loop-and-verbs", "creative-constraints"],
   "refs": [
+   { "title": "How Video Games Invaded the Home TV Set", "url": "http://www.ralphbaer.com/how_video_games.htm", "by": "Ralph Baer" },
+   { "title": "Television Gaming and Training Apparatus, US patent 3,728,480", "url": "https://patents.google.com/patent/US3728480A/en", "by": "Ralph Baer" },
+   { "title": "Odyssey video game system", "url": "https://www.computerhistory.org/revolution/artifact/190/782", "by": "Computer History Museum" },
    { "title": "Magnavox Odyssey", "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey", "by": "Wikipedia" }
   ]
  },
@@ -47,6 +50,8 @@
   },
   "lessons": ["first-video-games", "arcade-hardware", "core-loop-and-verbs"],
   "refs": [
+   { "title": "50 Years of Fun With Pong", "url": "https://computerhistory.org/blog/50-years-of-fun-with-pong/", "by": "Computer History Museum" },
+   { "title": "Early Home Video Game History: Making Television Play", "url": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en", "by": "The Strong National Museum of Play" },
    { "title": "Pong", "url": "https://en.wikipedia.org/wiki/Pong", "by": "Wikipedia" }
   ]
  },
@@ -75,6 +80,9 @@
   "ramBytes": 64,
   "lessons": ["hardware-generations", "first-video-games"],
   "refs": [
+   { "title": "F8 Guide to Programming", "url": "https://channelf.se/files/channelf/F8_Guide_to_Programming.pdf", "by": "Fairchild" },
+   { "title": "Jerry Lawson and the Fairchild Channel F Video Entertainment System", "url": "https://www.thehenryford.org/collections/explore/articles/jerry-lawson-and-the-fairchild-channel-f-video-entertainment-system", "by": "The Henry Ford" },
+   { "title": "Channel F VRAM", "url": "https://channelf.se/veswiki/index.php?title=VRAM", "by": "veswiki" },
    { "title": "Fairchild Channel F", "url": "https://en.wikipedia.org/wiki/Fairchild_Channel_F", "by": "Wikipedia" }
   ]
  },
@@ -102,6 +110,9 @@
   "ramBytes": 512,
   "lessons": ["tiles-and-sprites", "hardware-generations"],
   "refs": [
+   { "title": "Studio II Service Manual, Model 18V100", "url": "https://archive.org/details/studio-ii-service-manual", "by": "RCA" },
+   { "title": "COSMAC VIP Instruction Manual, with the CDP1861 data sheet", "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/rca/cosmac/COSMAC_VIP_Instruction_Manual_1978.pdf", "by": "RCA" },
+   { "title": "An Oral History of the RCA Studio II Console", "url": "https://www.hagley.org/research/history-hangout-14", "by": "Hagley Museum and Library" },
    { "title": "RCA Studio II", "url": "https://en.wikipedia.org/wiki/RCA_Studio_II", "by": "Wikipedia" }
   ]
  },
@@ -132,6 +143,8 @@
   ],
   "lessons": ["first-video-games", "core-loop-and-verbs"],
   "refs": [
+   { "title": "Company History", "url": "https://www.nintendo.co.jp/corporate/en/history/index.html", "by": "Nintendo" },
+   { "title": "Color TV Game 6", "url": "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/", "by": "The Centre for Computing History" },
    { "title": "Color TV-Game", "url": "https://en.wikipedia.org/wiki/Color_TV-Game", "by": "Wikipedia" }
   ]
  },
@@ -166,6 +179,7 @@
   ],
   "lessons": ["racing-the-beam", "creative-constraints", "tiles-and-sprites"],
   "refs": [
+   { "title": "Stella Programmer's Guide", "url": "https://www.qotile.net/minidig/docs/stella.pdf", "by": "Steve Wright, Atari" },
    { "title": "Atari 2600", "url": "https://en.wikipedia.org/wiki/Atari_2600", "by": "Wikipedia" }
   ]
  },
@@ -196,6 +210,9 @@
   "ramBytes": 192,
   "lessons": ["tile-reuse", "tiles-and-sprites"],
   "refs": [
+   { "title": "MCS-48 Family User's Manual", "url": "https://bitsavers.org/components/intel/8048/9800270D_MCS-48_Family_Users_Manual_Jul78.pdf", "by": "Intel" },
+   { "title": "Odyssey 2 Service Manual", "url": "https://archive.org/details/magnavox-odyssey-2-sm", "by": "Magnavox" },
+   { "title": "Odyssey 2 Technical Specs", "url": "https://atarihq.com/danb/files/o2doc.pdf", "by": "Daniel Boris" },
    { "title": "Magnavox Odyssey 2", "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2", "by": "Wikipedia" }
   ]
  },
@@ -229,6 +246,9 @@
   ],
   "lessons": ["tiles-and-sprites", "input-actions"],
   "refs": [
+   { "title": "Intellivision II Service Manual, with the processor, sound and color specifications", "url": "https://archive.org/details/Intellivision_II_Service_Manual_1982_Mattel_US", "by": "Mattel" },
+   { "title": "Intellivision Subassembly Service Manual, Model 2609", "url": "https://archive.org/details/Intellivision_Subassembly_Service_Manual_1978_Mattel_US", "by": "Mattel" },
+   { "title": "STIC", "url": "https://wiki.intellivision.us/index.php/STIC", "by": "Intellivision Wiki" },
    { "title": "Intellivision", "url": "https://en.wikipedia.org/wiki/Intellivision", "by": "Wikipedia" }
   ]
  },
@@ -254,6 +274,8 @@
   "ramBytes": 64,
   "lessons": ["silhouette-readability", "creative-constraints"],
   "refs": [
+   { "title": "Hand-Held Electronic Game Playing Device with Replaceable Cartridges, US patent 4,359,222", "url": "https://patents.google.com/patent/US4359222A/en", "by": "Jay Smith and others" },
+   { "title": "Microvision Programmable Electronic Game System", "url": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en", "by": "The Strong National Museum of Play" },
    { "title": "Microvision", "url": "https://en.wikipedia.org/wiki/Microvision", "by": "Wikipedia" }
   ]
  },
@@ -279,6 +301,8 @@
   },
   "lessons": ["silhouette-readability", "timing-and-spacing", "rapid-prototyping"],
   "refs": [
+   { "title": "Game & Watch: History (Japanese)", "url": "https://www.nintendo.co.jp/hardware/gamewatch/history.html", "by": "Nintendo" },
+   { "title": "The day Game & Watch went on sale (Japanese)", "url": "https://game.watch.impress.co.jp/docs/kikaku/2009162.html", "by": "GAME Watch" },
    { "title": "Game & Watch", "url": "https://en.wikipedia.org/wiki/Game_&_Watch", "by": "Wikipedia" }
   ]
  },
@@ -289,12 +313,12 @@
   "kind": "home",
   "generation": 2,
   "tagline": "A new console that was out of date within months.",
-  "text": "It launched at $99 in May 1982. The ColecoVision arrived in August and the Atari 5200 in October, both with arcade games people already wanted. Its hardware was sold under many other names around the world, so one machine has dozens of faces.",
+  "text": "It reached shops in the second half of 1982, next to the ColecoVision and the Atari 5200. Both had arcade games people already wanted. Its hardware was sold under many other names around the world, so one machine has dozens of faces.",
   "released": [
-   { "region": "North America", "date": "1982-05" }
+   { "region": "North America", "date": "1982" }
   ],
   "discontinued": "1984",
-  "price": "$99",
+  "price": "$200 list, about $100 in shops",
   "sold": { "millions": 0.025, "note": "estimates run from 20,000 to 30,000" },
   "specs": {
    "cpu": "Signetics 2650",
@@ -307,6 +331,8 @@
   "ramBytes": 1024,
   "lessons": ["hardware-generations"],
   "refs": [
+   { "title": "MOS Microprocessor Data Manual 1982, with the 2650A and the 2637 UVI", "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/signetics/_dataBooks/1982_Signetics_MOS_Microprocessor_Data_Manual.pdf", "by": "Signetics" },
+   { "title": "Arcadia 2001 FAQ, with press reports from 1982", "url": "https://orphanedgames.com/DigitalArchaeologyArcadia2001/texts/2001-faq.htm", "by": "Ward Shrake" },
    { "title": "Arcadia 2001", "url": "https://en.wikipedia.org/wiki/Arcadia_2001", "by": "Wikipedia" }
   ]
  },
@@ -336,6 +362,7 @@
   "ramBytes": 1024,
   "lessons": ["tiles-and-sprites", "arcade-hardware"],
   "refs": [
+   { "title": "ColecoVision Technical Manual", "url": "https://cvaddict.com/manuals/Colecovision_Technical_Manual.pdf", "by": "Coleco" },
    { "title": "ColecoVision", "url": "https://en.wikipedia.org/wiki/ColecoVision", "by": "Wikipedia" }
   ]
  },
@@ -363,6 +390,7 @@
   "ramBytes": 16384,
   "lessons": ["what-is-game-feel", "input-actions"],
   "refs": [
+   { "title": "Atari 5200 Field Service Manual", "url": "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf", "by": "Atari" },
    { "title": "Atari 5200", "url": "https://en.wikipedia.org/wiki/Atari_5200", "by": "Wikipedia" }
   ]
  },
@@ -375,7 +403,7 @@
   "tagline": "A console with its own screen, which draws lines and no pixels.",
   "text": "The built-in tube steers its beam from point to point, the way the arcade machines behind Asteroids did. Lines are sharp at any angle, and there are no pixels and no color. Color comes from plastic overlays. The cost is ==time==: each line takes a moment to draw, and a screen with too many of them starts to flicker.",
   "released": [
-   { "region": "North America", "date": "1982-10" },
+   { "region": "North America", "date": "1982-11" },
    { "region": "Europe", "date": "1983" },
    { "region": "Japan", "date": "1983" }
   ],
@@ -392,6 +420,8 @@
   "ramBytes": 1024,
   "lessons": ["arcade-hardware", "spacewar-gravity"],
   "refs": [
+   { "title": "Vectrex Service Manual", "url": "https://gtoal.com/vectrex/repair/Vectrex-Service_Manual.pdf", "by": "General Consumer Electronics" },
+   { "title": "The Vectrex Turns 30", "url": "https://www.museumofplay.org/blog/the-vectrex-turns-30/", "by": "The Strong National Museum of Play" },
    { "title": "Vectrex", "url": "https://en.wikipedia.org/wiki/Vectrex", "by": "Wikipedia" }
   ]
  },
@@ -408,6 +438,7 @@
    { "region": "Australia", "date": "1983-11" }
   ],
   "discontinued": "1985",
+  "price": "¥15,000",
   "sold": { "millions": 0.4, "note": "original model, in Japan" },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
@@ -424,6 +455,9 @@
   ],
   "lessons": ["tiles-and-sprites", "hardware-generations"],
   "refs": [
+   { "title": "SG-1000 II manual, with specifications (Japanese)", "url": "https://archive.org/details/sega-sg-1000-ii", "by": "Sega" },
+   { "title": "SC-3000 and SG-1000 turn 40 (Japanese)", "url": "https://www.famitsu.com/news/202307/15309354.html", "by": "Famitsu" },
+   { "title": "Sega company history", "url": "https://www.sega.co.jp/en/company/history/", "by": "Sega" },
    { "title": "SG-1000", "url": "https://en.wikipedia.org/wiki/SG-1000", "by": "Wikipedia" }
   ]
  },
@@ -525,6 +559,7 @@
   "ramBytes": 4096,
   "lessons": ["tiles-and-sprites", "draw-calls"],
   "refs": [
+   { "title": "Atari 2600/7800 technical document", "url": "https://www.atariage.com/7800/archives/tech_doc.txt", "by": "AtariAge archive" },
    { "title": "Atari 7800", "url": "https://en.wikipedia.org/wiki/Atari_7800", "by": "Wikipedia" }
   ]
  },
@@ -666,6 +701,7 @@
   ],
   "lessons": ["billboarding", "mode-7"],
   "refs": [
+   { "title": "Lynx documentation: Hardware Overview", "url": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html", "by": "Epyx" },
    { "title": "Atari Lynx", "url": "https://en.wikipedia.org/wiki/Atari_Lynx", "by": "Wikipedia" }
   ]
  },
@@ -719,7 +755,7 @@
   ],
   "discontinued": "1997",
   "price": "¥19,800 / $149.99",
-  "sold": { "millions": 14 },
+  "sold": { "millions": 10, "note": "more than" },
   "specs": {
    "cpu": "Zilog Z80 at 3.5 MHz",
    "graphics": "32 colors on screen from 4,096",
@@ -732,6 +768,8 @@
   "ramBytes": 8192,
   "lessons": ["camera-look-ahead", "tiles-and-sprites"],
   "refs": [
+   { "title": "Sega's own history of the Game Gear, reported (Japanese)", "url": "https://game.watch.impress.co.jp/docs/news/1096766.html", "by": "GAME Watch" },
+   { "title": "Game Gear turns 30 (Japanese)", "url": "https://www.famitsu.com/news/202010/06207160.html", "by": "Famitsu" },
    { "title": "Game Gear", "url": "https://en.wikipedia.org/wiki/Game_Gear", "by": "Wikipedia" }
   ]
  },
@@ -792,6 +830,9 @@
   "ramBytes": 1048576,
   "lessons": ["feedback-latency", "input-latency"],
   "refs": [
+   { "title": "The CD-I Designer's Guide", "url": "https://archive.org/details/mc-graw-hill-cd-i-designers-guide", "by": "McGraw-Hill" },
+   { "title": "MCD212 Video Decoder and System Controller", "url": "https://icdia.co.uk/docs/mcd212rev0.pdf", "by": "Motorola" },
+   { "title": "Philips consumer CD-i players", "url": "https://icdia.co.uk/players/consumer.html", "by": "The New International CD-i Association" },
    { "title": "CD-i", "url": "https://en.wikipedia.org/wiki/CD-i", "by": "Wikipedia" }
   ]
  },
@@ -819,6 +860,8 @@
   "ramBytes": 2097152,
   "lessons": ["raycast-rendering", "memory-bandwidth"],
   "refs": [
+   { "title": "Amiga CD32 Developer Notes, Revision 3", "url": "https://archive.org/details/commodore-amiga-cd-32-developer-notes", "by": "Commodore" },
+   { "title": "Amiga CD32 Engineering Change Release, 20 July 1993", "url": "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf", "by": "Commodore" },
    { "title": "Amiga CD32", "url": "https://en.wikipedia.org/wiki/Amiga_CD32", "by": "Wikipedia" }
   ]
  },
@@ -850,6 +893,8 @@
   "ramBytes": 2097152,
   "lessons": ["playstation-polygons", "triangle-to-pixel"],
   "refs": [
+   { "title": "3DO FAQ 2.4", "url": "https://www.cs.cmu.edu/~buffa/videogames/3do_faq2.4.html", "by": "rec.games.video.3do" },
+   { "title": "A General History on the 3DO Hardware", "url": "https://archive3do.com/a-general-history-on-the-3do-hardware/", "by": "The Visual Archive of the 3DO" },
    { "title": "3DO", "url": "https://en.wikipedia.org/wiki/3DO", "by": "Wikipedia" }
   ]
  },
@@ -882,6 +927,8 @@
   ],
   "lessons": ["multithreading", "profiling-instrumentation"],
   "refs": [
+   { "title": "Jaguar Technical Reference Manual, Revision 8", "url": "https://archive.org/details/jag_v8", "by": "Atari" },
+   { "title": "The Polygons of Another World: Atari Jaguar", "url": "https://fabiensanglard.net/another_world_polygons_Jaguar/", "by": "Fabien Sanglard" },
    { "title": "Atari Jaguar", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar", "by": "Wikipedia" }
   ]
  },
@@ -965,11 +1012,13 @@
    { "region": "Japan", "date": "1994-12-23" }
   ],
   "discontinued": "1998",
+  "price": "¥49,800",
   "sold": { "millions": 0.3 },
   "specs": {
    "cpu": "NEC V810 at 21.5 MHz",
    "graphics": "HuC6270 and HuC6271, video playback, no polygons",
    "memory": "2 MB RAM",
+   "video": "1.25 MB",
    "display": "256 × 240 up to 341 × 240, 16.77 million colors",
    "sound": "16-bit stereo",
    "media": "CD-ROM"
@@ -977,6 +1026,8 @@
   "ramBytes": 2097152,
   "lessons": ["prerendered-views", "hardware-generations"],
   "refs": [
+   { "title": "PC-FX manual, with specifications (Japanese)", "url": "https://archive.org/details/nec-pc-fx", "by": "NEC" },
+   { "title": "What did we do to deserve the PC-FX?", "url": "https://nicole.express/2020/what-did-pcfx-deserve.html", "by": "Nicole Branagan" },
    { "title": "PC-FX", "url": "https://en.wikipedia.org/wiki/PC-FX", "by": "Wikipedia" }
   ]
  },
@@ -1028,14 +1079,18 @@
   "sold": { "millions": 0.042 },
   "specs": {
    "cpu": "PowerPC 603 at 66 MHz",
+   "memory": "6 MB RAM, shared with graphics",
    "display": "640 × 480, 8-bit or 16-bit color",
    "sound": "16-bit, 44 kHz",
    "media": "CD-ROM"
   },
   "lessons": ["hardware-generations"],
   "refs": [
+   { "title": "Pippin Appears", "url": "https://tidbits.com/1996/04/15/pippin-appears/", "by": "TidBITS, 1996" },
+   { "title": "Apple's Pippin console launched 30 years ago today", "url": "https://www.tomshardware.com/video-games/retro-gaming/apples-pippin-console-launched-30-years-ago-today-shunned-by-the-public-as-too-expensive-and-too-slow-only-42-000-units-were-sold", "by": "Tom's Hardware" },
    { "title": "Apple Pippin", "url": "https://en.wikipedia.org/wiki/Apple_Pippin", "by": "Wikipedia" }
-  ]
+  ],
+  "ramBytes": 6291456
  },
  {
   "slug": "nintendo-64",
@@ -1096,6 +1151,8 @@
   ],
   "lessons": ["feedback-latency", "frame-budget"],
   "refs": [
+   { "title": "Game.Com Handheld Video Game Console", "url": "https://artsandculture.google.com/asset/handheld-video-game-console-game-com-handheld-video-game-console/jgHHEuuk16qnzg", "by": "The Strong National Museum of Play" },
+   { "title": "game.com Review", "url": "https://the-gadgeteer.com/1999/03/25/game_com_review/", "by": "The Gadgeteer, 1999" },
    { "title": "Game.com", "url": "https://en.wikipedia.org/wiki/Game.com", "by": "Wikipedia" }
   ]
  },
@@ -1179,6 +1236,7 @@
   "sold": { "millions": 3.5, "note": "all models" },
   "specs": {
    "cpu": "NEC V30 MZ at 3.072 MHz",
+   "memory": "16 KB RAM, shared with graphics",
    "display": "224 × 144 LCD, shades of gray",
    "sound": "4 channels",
    "media": "ROM cartridge"
@@ -1189,8 +1247,11 @@
   ],
   "lessons": ["creative-constraints", "tiles-and-sprites"],
   "refs": [
+   { "title": "WSMan, WonderSwan hardware documentation", "url": "http://trap15.dev/docs/wsman/", "by": "trap15" },
+   { "title": "A look back at the WonderSwan Color catalog (Japanese)", "url": "https://www.inside-games.jp/article/2021/06/27/133158.html", "by": "Inside Games" },
    { "title": "WonderSwan", "url": "https://en.wikipedia.org/wiki/WonderSwan", "by": "Wikipedia" }
-  ]
+  ],
+  "ramBytes": 16384
  },
  {
   "slug": "neo-geo-pocket-color",
@@ -1221,6 +1282,8 @@
   ],
   "lessons": ["input-buffering", "attack-phases-and-cancel-windows"],
   "refs": [
+   { "title": "Neo Geo aims to usurp the king of portable players", "url": "https://kidscreen.com/1999/06/01/25644-19990601/", "by": "Kidscreen, 1999" },
+   { "title": "Neo Geo Pocket Color turns 23 (Japanese)", "url": "https://game.watch.impress.co.jp/docs/news/1396491.html", "by": "GAME Watch" },
    { "title": "Neo Geo Pocket", "url": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket", "by": "Wikipedia" }
   ]
  },
@@ -1383,6 +1446,9 @@
   ],
   "lessons": ["camera-look-ahead", "playtesting-and-kill-your-darlings"],
   "refs": [
+   { "title": "N-Gage Extended User's Guide", "url": "https://archive.org/details/nokia-n-gage", "by": "Nokia" },
+   { "title": "Nokia N-Gage: First impressions", "url": "https://www.theregister.com/on-prem/2003/02/27/nokia-n-gage-first-impressions/918944", "by": "The Register, 2003" },
+   { "title": "Nokia N-Gage specifications", "url": "https://www.gsmarena.com/nokia_n_gage-390.php", "by": "GSMArena" },
    { "title": "N-Gage (device)", "url": "https://en.wikipedia.org/wiki/N-Gage_(device)", "by": "Wikipedia" }
   ]
  },
@@ -1700,6 +1766,9 @@
   "ramBytes": 1073741824,
   "lessons": ["rapid-prototyping"],
   "refs": [
+   { "title": "OUYA setup and specifications", "url": "https://archive.org/details/ouya-manuals", "by": "OUYA" },
+   { "title": "My Year at OUYA (slides)", "url": "https://archive.org/details/GDC2014Santiago", "by": "Kellee Santiago, GDC 2014" },
+   { "title": "Ouya Team Now Working With Nvidia", "url": "https://www.tomshardware.com/news/OUYA-Nvidia-Tegra-3-Android-Comsole,16310.html", "by": "Tom's Hardware, 2012" },
    { "title": "Ouya", "url": "https://en.wikipedia.org/wiki/Ouya", "by": "Wikipedia" }
   ]
  },
@@ -1769,6 +1838,10 @@
   ],
   "lessons": ["render-scale", "memory-bandwidth", "upscaling"],
   "refs": [
+   { "title": "Xbox One launch details, pricing and more", "url": "https://blogs.microsoft.com/blog/2013/06/10/xbox-one-launch-details-pricing-and-more/", "by": "Microsoft" },
+   { "title": "Xbox One to Launch on November 22, 2013 in 13 Markets", "url": "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/", "by": "Xbox Wire" },
+   { "title": "System resources for UWP apps and games on Xbox One", "url": "https://learn.microsoft.com/en-us/previous-versions/windows/uwp/xbox-apps/system-resource-allocation", "by": "Microsoft Learn" },
+   { "title": "Microsoft Details Xbox One X Scorpio Engine SoC", "url": "https://www.tomshardware.com/news/xbox-scorpio-engine-soc-details,35282.html", "by": "Tom's Hardware" },
    { "title": "Xbox One", "url": "https://en.wikipedia.org/wiki/Xbox_One", "by": "Wikipedia" }
   ]
  },
@@ -1828,6 +1901,9 @@
   "ramBytes": 17179869184,
   "lessons": ["variable-rate-shading", "mesh-shaders", "ray-tracing", "render-scale"],
   "refs": [
+   { "title": "Xbox Series X: A Closer Look at the Technology", "url": "https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/", "by": "Xbox Wire" },
+   { "title": "Xbox Series S and Xbox Series X Launch November 10", "url": "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/", "by": "Xbox Wire" },
+   { "title": "Xbox Series S specs", "url": "https://www.tomshardware.com/news/xbox-series-s-specs-reveal", "by": "Tom's Hardware" },
    { "title": "Xbox Series X and Series S", "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S", "by": "Wikipedia" }
   ]
  },
@@ -1969,7 +2045,7 @@
   "specs": {
    "cpu": "AMD Ryzen Z2 A, or Ryzen AI Z2 Extreme on the Ally X",
    "graphics": "1.64 TFLOPS, or 5.53 on the Ally X",
-   "memory": "16 GB LPDDR5, or 24 GB LPDDR5X on the Ally X, shared",
+   "memory": "16 GB LPDDR5X, or 24 GB LPDDR5X on the Ally X, shared",
    "display": "1920 × 1080 LCD, 7 inches, 120 Hz",
    "media": "Download",
    "storage": "512 GB SSD, or 1 TB on the Ally X"
@@ -1977,6 +2053,9 @@
   "ramBytes": 17179869184,
   "lessons": ["render-scale", "upscaling", "frame-budget"],
   "refs": [
+   { "title": "ROG Xbox Ally Handhelds Revealed", "url": "https://news.xbox.com/en-us/2025/06/08/xbox-handheld-rog-ally-x-games-showcase/", "by": "Xbox Wire" },
+   { "title": "ROG Xbox Ally X tech specs", "url": "https://rog.asus.com/au/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/", "by": "ASUS" },
+   { "title": "Xbox Ally and Xbox Ally X price and preorders", "url": "https://www.windowscentral.com/gaming/pc-gaming/xbox-ally-and-xbox-ally-x-preorders-live-price-revealed", "by": "Windows Central" },
    { "title": "ROG Xbox Ally", "url": "https://en.wikipedia.org/wiki/ROG_Xbox_Ally", "by": "Wikipedia" }
   ]
  },
@@ -2004,6 +2083,7 @@
   "ramBytes": 17179869184,
   "lessons": ["texture-streaming", "shader-compilation-hitches", "upscaling"],
   "refs": [
+   { "title": "Steam Machine", "url": "https://store.steampowered.com/hardware/steammachine", "by": "Valve" },
    { "title": "Steam Machine", "url": "https://en.wikipedia.org/wiki/Steam_Machine", "by": "Wikipedia" }
   ]
  }

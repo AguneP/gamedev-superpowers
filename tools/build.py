@@ -192,6 +192,7 @@ for c in consoles:
         assert c.get(field), f"{where} missing {field}"
     assert c["kind"] in ("home", "handheld", "hybrid"), f"{where}: unknown kind {c['kind']}"
     assert not set(c["lessons"]) - slugs, f"{where}: unknown lessons {set(c['lessons']) - slugs}"
+    assert any("wikipedia.org" not in r["url"] for r in c["refs"]), f"{where}: add a source besides Wikipedia"
     photo = photos.get(c["slug"], {})
     assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
     assert (ROOT / f"web/src/assets/consoles/{c['slug']}.webp").exists(), f"{where}: run tools/consoles.py"
