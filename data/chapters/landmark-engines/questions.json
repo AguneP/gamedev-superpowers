@@ -252,5 +252,34 @@
     "why": "The rough set is a safe superset, so the game stays correct while drawing more."
    }
   ]
+ },
+ "quake2-hardware-lightmaps": {
+  "question": "After a rocket flies past, a bright patch stays on the wall until the level reloads. What was done wrong?",
+  "answers": [
+   "The moving light was written into the baked patch",
+   "The lightmap atlas was packed without any padding",
+   "The draws were sorted by albedo ahead of atlas"
+  ],
+  "why": "A temporary light belongs in a scratch texture, or the baked values must be restored when it leaves.",
+  "practice": [
+   {
+    "question": "A level with many flickering lamps spends its frame uploading textures. What should you try first?",
+    "answers": [
+     "Shrink or merge the areas those lamps touch",
+     "Move every lightmap into one very large atlas",
+     "Draw the lit walls in two passes instead of one"
+    ],
+    "why": "Upload cost follows the number of texels that change. Atlas size and pass count do not reduce it."
+   },
+   {
+    "question": "You port a surface-cache renderer to a GPU with two texture units. What can you delete?",
+    "answers": [
+     "The cache of combined texels and its eviction",
+     "The code that rebuilds animated light values",
+     "The baked lightmap layers for switched lights"
+    ],
+    "why": "The card combines color and light per pixel. Light values still have to be computed when lights change."
+   }
+  ]
  }
 }

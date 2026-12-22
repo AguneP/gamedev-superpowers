@@ -316,5 +316,39 @@
    "Sealing: an unsealed level blocks the bake",
    "Compression: table size against lookup work"
   ]
+ },
+ "quake2-hardware-lightmaps": {
+  "prompt": "Draw baked surfaces as albedo sampled with the tiling UVs times lightmap sampled with a second, unique UV set, in one pass. At load, pack the lightmap patches into atlases with a skyline allocator and padding, and sort draws by atlas and then by albedo. For lights that change, keep the baked layers in CPU memory, rebuild only the patches whose light value differs from the cached one or that a moving light touches, and upload just those rectangles. Update switched lights in place; send per-frame lights to a separate scratch atlas so the baked patch stays intact, and start a new batch when it fills. Count uploaded bytes and draws per frame.",
+  "symptoms": [
+   "Frame rate drops when a light flickers",
+   "A muzzle flash stalls the frame",
+   "A glow stays on the wall after the light is gone",
+   "Too many draw calls in a baked level",
+   "Seams or bleeding between lightmapped walls"
+  ],
+  "engines": {
+   "unity": "Bake with the Lightmapper on objects marked Contribute GI; keep moving lights real time and leave the baked textures alone.",
+   "unreal": "Set lights to Static for baked lightmaps and use Movable lights for effects. Do not rewrite baked lightmaps at run time.",
+   "godot": "Bake with LightmapGI and add OmniLight3D nodes for moving effects."
+  },
+  "vr": "Baked lightmaps suit headsets well. Check that lightmap texel size does not shimmer when the head moves close to a wall.",
+  "avoid": "Do not rebuild lightmaps on the CPU in a current engine when a real-time light in the shader gives the effect. The technique answers hardware that could only combine textures.",
+  "verify": "Compare the one-pass result with a two-pass multiply pixel by pixel. Switch a light off and on and check the patch returns exactly. Fire many lights at once and watch upload bytes and frame time.",
+  "terms": [
+   "Quake II",
+   "lightmap atlas",
+   "multitexture",
+   "glTexSubImage2D",
+   "texture chains",
+   "dynamic lightmap"
+  ],
+  "levers": [
+   "Lightmap texel size: memory, upload cost and shadow sharpness",
+   "Atlas size: fewer binds against larger partial updates",
+   "Draw sorting: state changes per frame",
+   "Number of animated light styles: patches rebuilt each frame",
+   "Real-time lights in the shader instead of rebuilt maps",
+   "Padding: bleeding between patches"
+  ]
  }
 }

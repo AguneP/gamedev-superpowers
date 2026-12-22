@@ -31,7 +31,8 @@
      "doom-renderer",
      "quake-surface-cache",
      "descent-portals",
-     "quake-pvs-build"
+     "quake-pvs-build",
+     "quake2-hardware-lightmaps"
     ]
    },
    "engine-history": {

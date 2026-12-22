@@ -19614,5 +19614,45 @@
   "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
   "blocked": false,
   "page_title": "Quake/WinQuake/model.c at master · id-Software/Quake · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Quake_II": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Quake_II",
+  "blocked": false,
+  "page_title": "Quake II - Wikipedia"
+ },
+ "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php",
+  "blocked": false,
+  "page_title": "Quake 2 Source Code Review"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_gl/gl_rsurf.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_gl/gl_light.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_soft/r_surf.c at master · id-Software/Quake-2 · GitHub"
  }
 }

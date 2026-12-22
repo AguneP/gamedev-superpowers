@@ -564,5 +564,58 @@
    "where": "Precalculating potential visibility",
    "why": "Why id chose a precomputed set, its size and its overdraw."
   }
+ ],
+ "quake2-hardware-lightmaps": [
+  {
+   "kind": "code",
+   "title": "gl_rsurf.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c",
+   "where": "GL_RenderLightmappedPoly, R_BlendLightmaps and LM_AllocBlock",
+   "why": "Both draw paths, the atlas packer and how changed lightmaps are uploaded.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "gl_light.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c",
+   "where": "R_BuildLightMap and R_AddDynamicLights",
+   "why": "The CPU work that remains for moving and animated lights."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 2 Source Code Review: OpenGL renderer",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php",
+   "where": "Lightmap management",
+   "why": "Pictures of the atlases and the difference from the software renderer."
+  },
+  {
+   "kind": "code",
+   "title": "r_surf.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c",
+   "where": "D_CacheSurface",
+   "why": "The surface cache that the software renderer kept."
+  },
+  {
+   "kind": "article",
+   "title": "Quake II",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Quake_II",
+   "where": "Release and technology",
+   "why": "Release date and native OpenGL support."
+  }
  ]
 }

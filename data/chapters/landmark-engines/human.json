@@ -454,5 +454,53 @@
     "Descent's six-axis portal engine"
    ]
   ]
+ },
+ {
+  "slug": "quake2-hardware-lightmaps",
+  "num": "490",
+  "name": "Quake II: from surface cache to GPU lightmaps",
+  "level": "deep",
+  "tagline": "Stop baking wall and light into one picture; let the card multiply two.",
+  "text": "Quake's software renderer multiplied a wall's texture by its lightmap on the CPU and kept the result in a cache. ==Quake II== (1997) shipped with OpenGL support, where the graphics card can do that multiply itself. Its GL renderer has no surface cache.\n\nWhen a level loads, the small lightmap of every wall, one sample per 16 texels, is packed into shared textures of 128 by 128. At draw time the card reads the wall texture on one ==texture unit== and the lightmap on a second, and multiplies them. On a card without multitexture the walls are drawn twice, the second pass blended over the first as a multiply.\n\nWhat the cache did for free now needs work. When a lamp flickers or a rocket lights a corridor, the CPU rebuilds that wall's lightmap and ==uploads== it again. A light that was switched changes its own patch in place. A passing light writes to a scratch texture, so the baked patch survives.\n\nThe software renderer shipped alongside, surface cache and all, so one game shows both designs.",
+  "sections": [
+   [
+    "When to use it",
+    "Keep surface color and baked light as separate textures whenever the hardware can sample both in one pass. It saves memory and lets one tiling texture serve many differently lit walls."
+   ],
+   [
+    "Implementation example",
+    "A wall 128 by 64 texels needs 9 by 5 light samples. Baking it into the color, as a cache does, builds 8,192 texels. Keeping them apart stores 45 samples beside one shared texture, and a flicker re-uploads only those 45."
+   ],
+   [
+    "Why it matters today",
+    "Albedo times lightmap is still how baked lighting is drawn. The habits around it also stayed: pack small maps into atlases, sort draws by texture and upload only what changed."
+   ],
+   [
+    "Timeline",
+    "1996|Quake ships with a software renderer and a surface cache.\n1997|Quake II ships with software and OpenGL renderers."
+   ],
+   [
+    "Common myths",
+    "\"Hardware made dynamic lights free.\" In Quake II the CPU still works out every changed lightmap; the card only does the multiply."
+   ]
+  ],
+  "related": [
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlases"
+   ],
+   [
+    "quake3-shaders-patches",
+    "Quake III shader scripts and Bézier patches"
+   ]
+  ]
  }
 ]

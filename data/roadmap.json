@@ -1143,7 +1143,7 @@
         },
         {
           "slug": "quake2-hardware-lightmaps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake II: from surface cache to GPU lightmaps",
           "chapter": "landmark-engines",
