@@ -1638,7 +1638,7 @@
   ],
   "problem": "Stripped to movement and a death rule, as the talk starts, a stomped player just vanishes and beating an opponent does not feel rewarding.",
   "takeaway": "Berbece rebuilds the death one layer at a time: animation, stacked impact sounds, paint that stays on the level, particles, screen shake, a shockwave and controller rumble. The loud effects also tell players that someone died elsewhere on the screen.",
-  "tradeoff": "More was not always better. He tones the shake down, keeps repeated movement sounds quiet and pitch-varied, and leaves out footsteps because four small, fast characters would make too much noise."
+  "tradeoff": "More was not always better. Berbece tones the shake down, keeps repeated movement sounds quiet and pitch-varied, and leaves out footsteps because four small, fast characters would make too much noise."
  },
  {
   "game": "Dreamscaper",
@@ -2099,12 +2099,12 @@
  },
  {
   "game": "Far Cry 5",
-  "studio": "Ubisoft",
-  "title": "The Challenges of Rendering an Open World in Far Cry 5",
+  "studio": "Ubisoft Montreal",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5: Blending Materials",
   "by": "Stephen McAuley",
   "venue": "SIGGRAPH 2018 Advances in Real-Time Rendering",
   "year": 2018,
-  "url": "https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "url": "https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
   "concepts": [
    "height-blending"
   ],
@@ -2276,7 +2276,7 @@
   ],
   "problem": "The grass planter threw random points and rejected the ones too close to another. It left gaps, and every rejected point had already paid for a raycast against the world.",
   "takeaway": "Muratori sampled around points already placed instead: try candidates between one and two radii away, and retire a point after many failures. The pattern looks much the same and takes far fewer samples.",
-  "tradeoff": "Blue noise can still line up into rows that show gaps from certain camera angles. He later found a staggered concentric pattern that hid them, and wrote that he was not sure it was worth the complexity to put it in the game."
+  "tradeoff": "Blue noise can still line up into rows that show gaps from certain camera angles. Muratori later found a staggered concentric pattern that hid them, and was not sure it was worth the complexity to put it in the game."
  },
  {
   "game": "Realm of the Mad God",
@@ -2337,6 +2337,6 @@
   ],
   "problem": "Noise filters did not look like terrain, which gets its shape from water and weather moving soil.",
   "takeaway": "McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with.",
-  "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by his untimed estimate, and he says the result was probably not the best-looking erosion."
+  "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by an untimed estimate, and the author says the result was probably not the best-looking erosion."
  }
 ]

@@ -1,6 +1,6 @@
 ## Three questions a map has to answer
 
-Who gets there first, who can see whom, and what happens once real people play. The first two you can measure in grey boxes on your own. The third needs matches.
+Who gets there first, who can see whom, and what happens once real people play. The first two you can measure in gray boxes on your own. The third needs matches.
 
 ## Arrival times
 
@@ -52,4 +52,4 @@ In a study of single-player shooter levels, Kenneth Hullett built choke points, 
 
 ## Casual and competitive
 
-Hi-Rez put grey-box Paladins maps in a public test queue. Andrew Yoder's conclusion afterwards was that competitive play asked for a strict formula, and that the maps which broke it were fun gimmicks that would have made terrible competitive maps. He also felt the team had left many non-competitive players behind while redesigning for speed. Say which audience a map is for before you tune it.
+Hi-Rez put gray-box Paladins maps in a public test queue. Andrew Yoder's conclusion afterwards was that competitive play asked for a strict formula, and that the maps which broke it were fun gimmicks that would have made terrible competitive maps. Yoder also felt the team had left many non-competitive players behind while redesigning for speed. Say which audience a map is for before you tune it.

@@ -78,7 +78,7 @@ The mean is the best guess, not a promise. TrueSkill's leaderboard ranks by ==μ
 
 ### Does it find the right skill?
 
-The script creates 200 players with a real skill drawn from the starting curve, plays rounds of matches in which performance is real skill plus noise, and rates them with TrueSkill. It pairs them at random, then pairs neighbours in current rating. "Close" counts the matches in which the real chance of each side was between 30% and 70%.
+The script creates 200 players with a real skill drawn from the starting curve, plays rounds of matches in which performance is real skill plus noise, and rates them with TrueSkill. It pairs them at random, then pairs neighbors in current rating. "Close" counts the matches in which the real chance of each side was between 30% and 70%.
 
 | Games each | Error of μ, random | Error of μ, paired by rating | Close matches, random | Close matches, paired by rating |
 | --- | --- | --- | --- | --- |

@@ -289,13 +289,13 @@ Measured on the matcher above, on a Ryzen 7 5700X with Python 3.14, over a few r
 
 10,000 rules of 8 tests took 9 MB of Python objects, not counting text or audio.
 
-The buckets matter more than the language. Looking up `(who, concept)` first skips almost the whole database, and sorting by score lets the search stop at the first score that passes. Ruskin reports that with about 50 rules per bucket and 8 tests per rule a lookup takes under a microsecond (his slides do not name the hardware), and advises against building spatial trees over the tests: more code, and in his experience not faster.
+The buckets matter more than the language. Looking up `(who, concept)` first skips almost the whole database, and sorting by score lets the search stop at the first score that passes. Ruskin reports that with about 50 rules per bucket and 8 tests per rule a lookup takes under a microsecond (the slides do not name the hardware), and advises against building spatial trees over the tests: more code, and in Ruskin's experience not faster.
 
 ## Where it fails
 
 - **A rule that can never pass.** A misspelled fact name rejects the rule every time and nothing complains. The matcher refuses unknown names when it loads. Misspelled *values* (`"swmap"`) still get through, so log the rules that never fired in a playtest.
-- **Padding the score.** Priority is the number of tests, so an extra test that is always true lifts a rule above its neighbours. If writers start doing that, give rules an explicit priority.
-- **`once` and saved games.** Here a used rule is deleted from the matcher. A real game has to save which ones are gone and delete them again after loading. Near the end of his slides, Ruskin calls a variable for each line clumsy and wishes responses could remove themselves.
+- **Padding the score.** Priority is the number of tests, so an extra test that is always true lifts a rule above its neighbors. If writers start doing that, give rules an explicit priority.
+- **`once` and saved games.** Here a used rule is deleted from the matcher. A real game has to save which ones are gone and delete them again after loading. Near the end of the slides, Ruskin calls a variable for each line clumsy and wishes responses could remove themselves.
 - **Speakers who leave.** A follow-up can reach a character who has died or walked away. The code skips names that are not in the cast; your game also has to check distance.
 - **Two talkers.** `someone_talking` only stops the rules that test it. Give the audio side its own rule for what may overlap, with priorities.
 - **Text in the rules.** Store a line ID, not the sentence, or translation and voice files will have nothing to hold on to.
