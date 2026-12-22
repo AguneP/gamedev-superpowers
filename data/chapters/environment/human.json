@@ -1127,7 +1127,7 @@
    ],
    [
     "Common mistakes",
-    "Starting every layer and ending every layer together. Fading alpha only, so fire turns into a faint copy of itself. Smoke in one flat gray with no lit side. Cubes for debris. Hard lines where sprites meet the ground, and square edges where a texture touches its frame. Testing one explosion in an empty room and shipping twenty at once. A full-screen white flash on every hit."
+    "Starting every layer and ending every layer together. Fading alpha only, so fire turns into a faint copy of itself. Smoke in one flat gray with no lit side. Cubes for debris. Hard lines where sprites meet the ground, and square edges where a texture touches its frame. Testing one explosion in an empty room and shipping twenty at once. A full-screen white flash on every hit. Unsorted smoke, so that puffs jump in front of each other as the camera moves."
    ]
   ],
   "related": [
