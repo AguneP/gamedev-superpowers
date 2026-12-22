@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
 import { consoles, type ConsoleKind, type ConsoleRecord } from './handbook';
 
+export { formatBytes } from './bytes';
+
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/consoles/*.webp', { eager: true });
 
 export function consoleImage(slug: string): ImageMetadata {
@@ -49,12 +51,6 @@ export function formatDate(date: string): string {
 export function formatSold(millions: number): string {
   if (millions < 1) return Math.round(millions * 1e6).toLocaleString('en-US');
   return `${millions.toLocaleString('en-US', { maximumFractionDigits: 2 })} million`;
-}
-
-export function formatBytes(bytes: number): string {
-  const units = ['bytes', 'KB', 'MB', 'GB'];
-  const step = Math.min(Math.floor(Math.log2(bytes) / 10), units.length - 1);
-  return `${bytes / 1024 ** step} ${units[step]}`;
 }
 
 export const SPEC_LABEL: Record<keyof ConsoleRecord['specs'], string> = {

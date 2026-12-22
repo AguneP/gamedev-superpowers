@@ -10,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 import {
   caseSlug,
   chapterOf,
+  consolesFor,
   courseNeighbours,
   findDemoScripts,
   firstSentences,
@@ -21,7 +22,7 @@ import {
 } from '../../lib/handbook';
 import { ACT_LABELS, GEOMETRY_MARKER, lessonContent, lessonRecall, type Act } from '../../lib/lesson-steps';
 import { renderInline, stripMarks } from '../../lib/markdown';
-import { casePageUrl, chapterUrl, lessonPageUrl } from '../../lib/site';
+import { casePageUrl, chapterUrl, consolePageUrl, lessonPageUrl } from '../../lib/site';
 import '../../styles/demo.css';
 import '../../styles/lesson.css';
 
@@ -37,6 +38,7 @@ const question = questions[lesson.slug];
 const level = lessonLevel(lesson);
 const minutes = lessonMinutes(lesson);
 const { brain, family } = lesson;
+const hardware = consolesFor(lesson.slug);
 const { steps, isDeep, guide, mistakes, myth, whenToUse, whyToday, timeline, studies } = lessonContent(lesson);
 const acts = (Object.keys(ACT_LABELS) as Act[])
   .map((act) => ({ act, steps: steps.filter((step) => step.act === act) }))
@@ -116,6 +118,14 @@ const schema = {
                 <div class="prose">
                   {lesson.text.split(/\n+/).map((paragraph) => <p set:html={renderInline(paragraph)} />)}
                 </div>
+                {hardware.length > 0 && (
+                  <div class="lesson-hardware">
+                    <h2>Hardware behind it</h2>
+                    <ul>
+                      {hardware.map((item) => <li><a href={consolePageUrl(item.slug)}>{item.name}</a></li>)}
+                    </ul>
+                  </div>
+                )}
                 <a class="lesson-resume" href="#idea" data-resume hidden></a>
               </>
             )}

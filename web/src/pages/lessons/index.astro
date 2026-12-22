@@ -2,9 +2,10 @@
 // Every lesson on one page: a map to walk through, or a list with search and filters. Without JavaScript it is the list.
 import LessonRow from '../../components/LessonRow.astro';
 import Base from '../../layouts/Base.astro';
-import { courseChapters, courseOrder, totals } from '../../lib/handbook';
+import { releaseYear } from '../../lib/consoles';
+import { consoles, courseChapters, courseOrder, totals } from '../../lib/handbook';
 import { areas } from '../../lib/learn';
-import { buildPageUrl, lessonPageUrl } from '../../lib/site';
+import { buildPageUrl, consolePageUrl, lessonPageUrl } from '../../lib/site';
 import '../../styles/learn.css';
 import '../../styles/lesson-map.css';
 
@@ -30,8 +31,8 @@ const numberOf = new Map(courseOrder.map((lesson, index) => [lesson, index + 1])
         <span class="learn-meta" data-progress-count={courseOrder.map(({ slug }) => slug).join(' ')}></span>
         <div class="list-tools" role="search">
           <label class="list-search">
-            <span class="visually-hidden">Search all lessons</span>
-            <input id="search" type="search" placeholder="Search lessons" autocomplete="off" data-list-search />
+            <span class="visually-hidden">Search lessons and consoles</span>
+            <input id="search" type="search" placeholder="Search lessons and consoles" autocomplete="off" data-list-search />
           </label>
           <label class="list-jump">
             <span class="visually-hidden">Jump to a chapter</span>
@@ -92,6 +93,17 @@ const numberOf = new Map(courseOrder.map((lesson, index) => [lesson, index + 1])
           <a class="cta-primary" href={lessonPageUrl(courseOrder[0].slug)} data-course-start><span>Go through them in order</span> <span aria-hidden="true">→</span></a>
           <span class="learn-meta" role="status" data-list-count></span>
         </p>
+
+        <section class="list-consoles" data-list-consoles aria-labelledby="console-results" hidden>
+          <h2 id="console-results">Consoles</h2>
+          <ul>
+            {consoles.map((item) => (
+              <li data-search={[item.name, item.alsoCalled, item.maker, releaseYear(item), ...(item.models ?? []).map((model) => model.name)].filter(Boolean).join(' ').toLowerCase()}>
+                <a href={consolePageUrl(item.slug)}>{item.name} <small>{item.maker} · {releaseYear(item)}</small></a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {areas.map((area) => (
           <section class="list-area" data-list-area aria-label={area.name}>

@@ -4,7 +4,7 @@ import { consoleImage } from '../lib/consoles';
 import type { ConsoleRecord } from '../lib/handbook';
 
 interface Props {
-  item: ConsoleRecord;
+  item: Pick<ConsoleRecord, 'slug' | 'name'>;
   widths: number[];
   sizes: string;
   eager?: boolean;

@@ -53,10 +53,27 @@ export interface ConsoleRecord {
   sold?: { millions: number; note?: string };
   specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'media' | 'storage', string>>;
   ramBytes?: number;
-  models?: { name: string; year: number }[];
+  models?: ConsoleModel[];
   lessons: string[];
   refs: { title: string; url: string; by?: string }[];
-  photo: { author: string; license: string; licenseUrl?: string; page: string };
+  photo: PhotoCredit;
+}
+
+export interface PhotoCredit {
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  page: string;
+}
+
+/** A regional version or a later model of a console. */
+export interface ConsoleModel {
+  name: string;
+  year: number;
+  region?: string;
+  /** What the model changed for the people making its games. */
+  note?: string;
+  photo?: PhotoCredit & { slug: string };
 }
 
 export interface SourceLessonLink {
@@ -169,6 +186,8 @@ export interface CaseStudy {
   takeaway: string;
   tradeoff?: string;
   concepts: string[];
+  /** Slug of the console in data/consoles.json that the game shipped on, when one is certain. */
+  console?: string;
   personSlugs?: string[];
   cartridge?: { cover: string; shell: string };
 }
@@ -222,6 +241,10 @@ export const chapterTitle = (id: string) => data.chapters[id]?.[0] ?? id;
 export const chapterSummary = (id: string) => data.chapters[id]?.[1] ?? '';
 export const chapterIds = data.stages.flatMap((stage) => stage.ids);
 export const casesFor = (slug: string) => cases.filter((study) => study.concepts.includes(slug));
+
+export const consolesFor = (slug: string) => consoles.filter((item) => item.lessons.includes(slug));
+
+export const getConsole = (slug: string) => consoles.find((item) => item.slug === slug)!;
 
 export const caseSlug = (study: CaseStudy) =>
   study.title

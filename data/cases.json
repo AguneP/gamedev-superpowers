@@ -162,6 +162,7 @@
  },
  {
   "game": "Marvel's Spider-Man",
+  "console": "playstation-4",
   "studio": "Insomniac Games",
   "title": "'Marvel's Spider-Man': A Technical Postmortem",
   "by": "Elan Ruskin",
@@ -179,6 +180,7 @@
  },
  {
   "game": "Ghost of Tsushima",
+  "console": "playstation-4",
   "studio": "Sucker Punch Productions",
   "title": "Zen of Streaming: Building and Loading 'Ghost of Tsushima'",
   "by": "Adrian Bentley",
@@ -196,6 +198,7 @@
  },
  {
   "game": "Horizon Zero Dawn",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'",
   "by": "Jaap van Muijden",
@@ -304,6 +307,7 @@
  },
  {
   "game": "Halo: Reach",
+  "console": "xbox-360",
   "studio": "Bungie",
   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
   "by": "David Aldridge",
@@ -340,6 +344,7 @@
  },
  {
   "game": "The Last of Us",
+  "console": "playstation-3",
   "studio": "Naughty Dog",
   "title": "Aural Immersion: Audio Technology in The Last of Us",
   "by": "Jonathan Lanier",
@@ -921,6 +926,7 @@
  },
  {
   "game": "Call of Duty: Advanced Warfare",
+  "console": "xbox-one",
   "studio": "Sledgehammer Games / Activision",
   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
   "by": "Jorge Jimenez",
@@ -954,6 +960,7 @@
  },
  {
   "game": "Killzone Shadow Fall",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "Reflections and Volumetrics of Killzone Shadow Fall",
   "by": "Michal Valient",
@@ -970,6 +977,7 @@
  },
  {
   "game": "Dreams",
+  "console": "playstation-4",
   "studio": "Media Molecule",
   "title": "Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4",
   "by": "Alex Evans",
@@ -985,6 +993,7 @@
  },
  {
   "game": "Horizon Zero Dawn",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
   "by": "Andrew Schneider, Nathan Vos",
@@ -1172,6 +1181,7 @@
  },
  {
   "game": "The Order: 1886",
+  "console": "playstation-4",
   "studio": "Ready At Dawn",
   "title": "The Order: 1886 – A closer look at Ready At Dawn’s stunning PS4 exclusive",
   "by": "Fred Dutton interviewing Ru Weerasuriya",
@@ -1323,6 +1333,7 @@
  },
  {
   "game": "Uncharted: Drake’s Fortune",
+  "console": "playstation-3",
   "studio": "Naughty Dog",
   "title": "Creating a Character in Uncharted: Drake’s Fortune",
   "by": "Christian Gyrling",
