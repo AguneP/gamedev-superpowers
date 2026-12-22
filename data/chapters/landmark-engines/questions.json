@@ -194,5 +194,34 @@
     "why": "A sprite can then be clipped column by column against the wall in front of it. A single ray per enemy cannot hide part of a sprite."
    }
   ]
+ },
+ "descent-portals": {
+  "question": "A room visible through two windows of a space station shows only through the left one. What is wrong in the cell walk?",
+  "answers": [
+   "The second window never widens the first",
+   "The depth cap stops before reaching the room",
+   "The room's faces are drawn from near to far"
+  ],
+  "why": "The walk marked the room as done on the first visit. It has to merge the new rectangle and process the room's exits again.",
+  "practice": [
+   {
+    "question": "Frame time spikes in one large hall built from many small cells joined on every face. What should you try first?",
+    "answers": [
+     "Merge the hall into fewer, larger convex cells",
+     "Raise the list cap so no cell is ever dropped",
+     "Sort each cell's exits by distance from camera"
+    ],
+    "why": "In an open hall the windows barely shrink, so the walk itself is the cost and fewer cells cut it."
+   },
+   {
+    "question": "A fast projectile ends up with the wrong cell and is culled. Which fix holds up best?",
+    "answers": [
+     "Follow each face its movement segment crosses",
+     "Search every cell for its position each frame",
+     "Draw every projectile without testing its cell"
+    ],
+    "why": "Walking the crossed faces is local and correct even over several cells. A full search costs more and drawing everything hides the fault."
+   }
+  ]
  }
 }

@@ -1113,7 +1113,7 @@
         },
         {
           "slug": "descent-portals",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Descent's six-axis portal engine",
           "chapter": "landmark-engines",

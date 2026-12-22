@@ -438,5 +438,58 @@
    "where": "Introduction",
    "why": "Release date, textures and the 2014 source release."
   }
+ ],
+ "descent-portals": [
+  {
+   "kind": "code",
+   "title": "RENDER.C",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C",
+   "where": "build_segment_list and render_mine",
+   "why": "The breadth-first walk, the windows, the merge and the back-to-front draw.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "SEGMENT.H",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H",
+   "where": "side and segment structures",
+   "why": "Six sides, six neighbors and eight vertices per block."
+  },
+  {
+   "kind": "code",
+   "title": "GAMESEG.C",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C",
+   "where": "get_seg_masks, trace_segs and find_point_seg",
+   "why": "How the game finds which segment a point is in by crossing sides."
+  },
+  {
+   "kind": "article",
+   "title": "Descent (video game)",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Descent_(video_game)",
+   "where": "Development",
+   "why": "Release dates and why levels are built from deformable cubes."
+  },
+  {
+   "kind": "article",
+   "title": "Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "where": "Portals",
+   "why": "Where portal clipping sat among the options id weighed for Quake."
+  }
  ]
 }

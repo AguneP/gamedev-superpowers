@@ -19534,5 +19534,37 @@
   "final": "https://elite.bbcelite.com/deep_dives/galaxy_and_system_seeds.html",
   "blocked": false,
   "page_title": "Galaxy and system seeds - Elite on the 6502"
+ },
+ "https://en.wikipedia.org/wiki/Descent_(video_game)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Descent_(video_game)",
+  "blocked": false,
+  "page_title": "Descent (video game) - Wikipedia"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H",
+  "blocked": false,
+  "page_title": "descent/MAIN/SEGMENT.H at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C",
+  "blocked": false,
+  "page_title": "descent/MAIN/GAMESEG.C at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C",
+  "blocked": false,
+  "page_title": "descent/MAIN/RENDER.C at master · videogamepreservation/descent · GitHub"
  }
 }

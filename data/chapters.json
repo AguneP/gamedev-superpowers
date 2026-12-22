@@ -29,7 +29,8 @@
      "saturn-quads",
      "n64-rdp",
      "doom-renderer",
-     "quake-surface-cache"
+     "quake-surface-cache",
+     "descent-portals"
     ]
    },
    "engine-history": {

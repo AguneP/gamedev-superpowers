@@ -362,5 +362,49 @@
     "Inside the DOOM renderer"
    ]
   ]
+ },
+ {
+  "slug": "descent-portals",
+  "num": "488",
+  "name": "Descent's six-axis portal engine",
+  "level": "deep",
+  "tagline": "Build the mine from six-sided rooms and you always know what is next door.",
+  "text": "In ==Descent== (Parallax, 1995) your ship flies and rolls in every direction through mine tunnels, so a floor plan with heights is no use. The whole level is built from ==segments==: six-sided blocks that can be bent out of shape while they stay convex.\n\nEach of the six sides is either rock or a door into a neighboring segment, and the segment stores that neighbor's number. That table is the whole visibility structure. Nothing is precomputed for the camera.\n\nDrawing starts in the segment you are in, with the whole screen as its ==window==. Every open side is projected to the screen, its bounding box is cut down to the parent's window, and if anything is left the neighbor joins the list with that smaller window. The walk goes outward level by level, then draws the list from the far end back.\n\nThe cost is in the building. Every space, however open, has to be assembled from connected blocks, and each frame walks them again. The game stops at a fixed depth and a fixed list length.",
+  "sections": [
+   [
+    "When to use it",
+    "Use connected convex cells for tight 3D spaces seen from any angle: tunnels, ship interiors, caves. It suits levels made from blocks in an editor, and games that also need to know which room each object is in."
+   ],
+   [
+    "Implementation example",
+    "The screen is 320 wide. An opening ahead projects to columns 100 to 180, so the next segment gets the window 100 to 180. Its side opening projects to 160 to 240, and only 160 to 180 survives. Later a second route reaches the same segment through columns 60 to 120. The list keeps one entry, widens its window to 60 to 180 and processes its exits again."
+   ],
+   [
+    "Why it matters today",
+    "==Cells and portals== are still how many engines cull interiors. The same table of neighbors answers other questions: which cell a moving object has entered, where a sound can travel and what the map should reveal."
+   ],
+   [
+    "Timeline",
+    "1994|A seven-level shareware demo goes out in December.\n1995|The full game ships for MS-DOS in March."
+   ],
+   [
+    "Common myths",
+    "\"A portal renderer draws each room once, through one opening.\" The same segment can be seen through two openings, so Descent merges their windows before drawing it."
+   ]
+  ],
+  "related": [
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ],
+   [
+    "build-portals",
+    "Build engine sectors and portals"
+   ],
+   [
+    "quake-pvs-build",
+    "Building Quake's PVS"
+   ]
+  ]
  }
 ]
