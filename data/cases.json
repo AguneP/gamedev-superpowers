@@ -1349,5 +1349,170 @@
   "problem": "Adding more captured movements made the animation tree harder to manage. Actors could not record every possible way of joining those movements.",
   "takeaway": "Choreograph let the team search captured motion for reusable segments and stitch them together. A player could move from a walk to a jog without a separate rule for each possible starting pose.",
   "tradeoff": "Storing more motion increases memory use. Ubisoft discusses learned motion matching as a research direction in this interview and explicitly distinguishes it from the system shipped in Far Cry 6."
+ },
+ {
+  "game": "Warhammer 40,000: Space Marine",
+  "studio": "Relic Entertainment",
+  "title": "Screen Space Decals in Warhammer 40,000: Space Marine",
+  "by": "Pope Kim",
+  "venue": "SIGGRAPH 2012",
+  "year": 2012,
+  "url": "https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854",
+  "concepts": [
+   "decals"
+  ],
+  "problem": "A traditional decal needs its own patch of mesh cut to fit the surface under it. That costs memory and iteration time, adds overdraw, and makes the UVs hard to lay out on complex shapes.",
+  "takeaway": "Relic draws a box instead. The shader reads the scene depth, rebuilds the position under each pixel and clips what falls outside the box, so artists can drop a decal on any geometry. They used it all over the game, not only for effects.",
+  "tradeoff": "The shader rejects surfaces whose normal turns more than about 60 degrees from the box, and the stencil buffer keeps decals off dynamic objects. Cost follows screen coverage: about five large decals from exploding Orks, stacked, came close to five fullscreen passes and took the frame rate down to 25 FPS."
+ },
+ {
+  "game": "Company of Heroes 2",
+  "studio": "Relic Entertainment",
+  "title": "Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2",
+  "by": "Daniel Barrero",
+  "venue": "KGC 2013",
+  "year": 2013,
+  "url": "https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech",
+  "concepts": [
+   "weathering-masks"
+  ],
+  "problem": "Snow painted into textures means a new set of textures for every model, and the amount of snow cannot change in a realistic way while the game runs.",
+  "takeaway": "Relic builds the mask in the shader. Surfaces whose normal points up collect snow, and a top-down depth map limits it to the topmost surface, so nothing gets snow under a roof. Filtering that map and adding noise thins the snow toward the edges.",
+  "tradeoff": "The top-down map has to be high resolution and is expensive to generate every frame. Relic also dropped extruded geometry for snow caps, because of its cost and special cases, and faked the thickness in shaders, which looks almost the same from the game camera."
+ },
+ {
+  "game": "Call of Duty: Black Ops",
+  "studio": "Treyarch",
+  "title": "Physically-based lighting in Call of Duty: Black Ops",
+  "by": "Dimitar Lazarov",
+  "venue": "SIGGRAPH 2011 Advances in Real-Time Rendering",
+  "year": 2011,
+  "url": "https://advances.realtimerendering.com/s2011/Lazarov-Physically-Based-Lighting-in-Black-Ops%20(Siggraph%202011%20Advances%20in%20Real-Time%20Rendering%20Course).pptx",
+  "concepts": [
+   "surface-finish"
+  ],
+  "problem": "With physically based specular, large distant surfaces behaved like giant mirrors. Normal map mips average the bumps away while the gloss stays as sharp as it was authored.",
+  "takeaway": "Treyarch measures the variance of the normal map when textures are built and folds it into the authored gloss, so a surface gets rougher as its bumps disappear into the mips. This solved most of their specular intensity problems and tends to reduce specular aliasing.",
+  "tradeoff": "Normals and gloss both have to be known when the textures are converted, and variance from vertex normals is not covered. Gloss maps were still the most important textures and the hardest for artists to author."
+ },
+ {
+  "game": "A Short Hike",
+  "studio": "Adam Robinson-Yu",
+  "title": "Crafting A Tiny Open World: A Short Hike Postmortem",
+  "by": "Adam Robinson-Yu",
+  "venue": "GDC 2020",
+  "year": 2020,
+  "url": "https://www.youtube.com/watch?v=ZW8gWgpptI8",
+  "concepts": [
+   "triplanar-mapping"
+  ],
+  "problem": "A terrain textured by hand has to be retextured when a valley or a mountain changes shape, which gets in the way of a level that is still being designed.",
+  "takeaway": "A triplanar shader picks each texture from the mesh normal, so reshaping the ground with Unity's terrain tools retextures it. The same shader takes Unity's terrain painting on top, for beaches and paths.",
+  "tradeoff": "The blending code had to be changed to get the sharp edges between textures that the art style called for."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5",
+  "by": "Stephen McAuley",
+  "venue": "SIGGRAPH 2018 Advances in Real-Time Rendering",
+  "year": 2018,
+  "url": "https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "concepts": [
+   "height-blending"
+  ],
+  "problem": "A mask painted uniquely over a building lets artists put wear where it belongs, but its resolution is low. Multiplying it by a tiling detail mask fails: even at full strength the result still follows the detail mask and never shows the second material completely.",
+  "takeaway": "Ubisoft combines the two masks in one equation where 0 gives the first material, 1 gives the second, and in between the detail mask decides which parts change first. On painted wood, paint flakes off in the cracks between planks first.",
+  "tradeoff": "The breakup is only as good as the detail mask, which follows the structure of the material. An extra offset on the unique mask biases the blend and can be animated to show weathering."
+ },
+ {
+  "game": "Call of Duty",
+  "studio": "High Moon Studios",
+  "title": "Large Scale Terrain Rendering in Call of Duty",
+  "by": "Stephane Etienne",
+  "venue": "SIGGRAPH 2023 Advances in Real-Time Rendering",
+  "year": 2023,
+  "url": "https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf",
+  "concepts": [
+   "anti-tiling"
+  ],
+  "problem": "A terrain layer used over a large part of the map shows its repetition.",
+  "takeaway": "Each terrain vertex gets one of 16 rotations, chosen from its world position, and the material is sampled with rotated UVs. The team calls it tile hiding and found it very effective.",
+  "tradeoff": "Layers with different rotations can no longer be merged. A pixel between four grass vertices used to sample grass once and now usually samples it four times. The team judged the quality worth that cost."
+ },
+ {
+  "game": "Battlefield 3",
+  "studio": "DICE",
+  "title": "Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look",
+  "by": "Colin Barré-Brisebois and Marc Bouchard",
+  "venue": "GDC 2011",
+  "year": 2011,
+  "url": "https://www.slideshare.net/slideshow/colin-barrebrisebois-gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurfacescattering-look-7170855/7170855",
+  "concepts": [
+   "subsurface-scattering"
+  ],
+  "problem": "The team wanted light to show through objects without paying for extra depth maps or texture-space blurs.",
+  "takeaway": "A thickness map is baked by computing ambient occlusion with the normals inverted and then inverting the result. A short shader term uses it so thin parts let more light through.",
+  "tradeoff": "Full screen it cost 0.6 ms on Xbox 360, 1.0 ms on PlayStation 3 and 0.03 ms on a Radeon 6970. The baked thickness misses some concavities, works best on convex shapes and does not work for morphing or animated objects."
+ },
+ {
+  "game": "Call of Duty: Black Ops II",
+  "studio": "Treyarch",
+  "title": "Getting More Physical in Call of Duty: Black Ops II",
+  "by": "Dimitar Lazarov",
+  "venue": "SIGGRAPH 2013 Physically Based Shading course",
+  "year": 2013,
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf",
+  "concepts": [
+   "microfacet-brdf"
+  ],
+  "problem": "Environment reflections did not match the direct highlights, and artists complained that they were too bright, mostly on dielectrics and low-gloss surfaces.",
+  "takeaway": "Treyarch kept a Cook-Torrance microfacet model with a Blinn-Phong distribution, used cheaper Fresnel and visibility approximations, and fitted a new environment BRDF so reflections follow the same model as lights. Check a material by comparing its highlight from a lamp with its reflection of the room.",
+  "tradeoff": "The fitted environment BRDF takes 5 pixel instructions for dielectrics and 7 in full, against 8 for the older empirical Fresnel. The cheaper direct-light approximations are close but drift from the reference at large angles."
+ },
+ {
+  "game": "The Order: 1886",
+  "studio": "Ready at Dawn",
+  "title": "Crafting a Next-Gen Material Pipeline for The Order: 1886",
+  "by": "David Neubelt and Matt Pettineo",
+  "venue": "SIGGRAPH 2013 Physically Based Shading course",
+  "year": 2013,
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf",
+  "concepts": [
+   "material-lobes"
+  ],
+  "problem": "Artists could not get convincing cloth out of the default microfacet model. It assumes a surface of small mirrors, while textiles seen up close are made of fibers.",
+  "takeaway": "Alongside GGX, the game has a cloth BRDF based on Ashikhmin's velvet distribution, with a soft broad lobe and fuzz toward the rim, and separate models for surfaces such as skin, hair and anisotropic materials.",
+  "tradeoff": "Compositing cloth with GGX, which allows water on fabric, means evaluating both and blending them, which is expensive. Ambient specular needed its own probes convolved for cloth, and the match was still not close."
+ },
+ {
+  "game": "The Last of Us Part II",
+  "studio": "Naughty Dog",
+  "title": "The Technical Art of The Last of Us Part II",
+  "by": "Waylon Brinck and Qingzhou Tang",
+  "venue": "SIGGRAPH 2020",
+  "year": 2020,
+  "url": "https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx",
+  "concepts": [
+   "eye-shading"
+  ],
+  "problem": "The eyes in the reveal trailer looked cartoony and only looked good under certain lighting and from certain angles.",
+  "takeaway": "Naughty Dog shot its own reference and rebuilt the shader: a diffuse normal for the inner iris and a specular normal for the cornea, a computed limbus, screen-space shadows from lids and lashes, and a caustic tuned by hand.",
+  "tradeoff": "The eyes' final forward pass is very expensive per pixel, but eyes cover little of the screen. The whole eye shader stayed under a millisecond of GPU time even in close-ups."
+ },
+ {
+  "game": "Indiana Jones and the Great Circle",
+  "studio": "MachineGames",
+  "title": "Strand-based hair and fur in “Indiana Jones and the Great Circle”",
+  "by": "Sergei Kulikov",
+  "venue": "SIGGRAPH 2025 Advances in Real-Time Rendering",
+  "year": 2025,
+  "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+  "concepts": [
+   "hair-shading"
+  ],
+  "problem": "The first-person view and about four hours of cutscenes put faces close to the camera, and hair cards were slow to make and place.",
+  "takeaway": "Most hair and fur is rendered as strands, shaded per vertex with the Marschner model's three paths (R, TT and TRT). Self-shadowing matters because the R and TT paths are very bright.",
+  "tradeoff": "The budget was about 2 ms for the worst close-ups, with at most 2 million segments a frame and 32,000 or 65,000 strands depending on the platform. A couple of assets, such as dogs, stayed on cards."
  }
 ]
