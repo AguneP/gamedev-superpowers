@@ -173,6 +173,9 @@ body.noscroll {
 .demo[data-slug="embedded-qa"] .demo-turn { bottom: calc(32% + var(--space-2)); }
 .demo[data-slug="automated-gameplay-tests"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="store-review-and-compatibility"] .demo-turn { bottom: calc(30.5% + var(--space-2)); }
+.demo[data-slug="combat-lethality"] canvas { touch-action: pan-y; cursor: crosshair; }
+.demo[data-slug="combat-lethality"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="combat-lethality"] .demo-turn { bottom: calc(34.5% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
