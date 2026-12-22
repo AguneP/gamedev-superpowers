@@ -1896,7 +1896,7 @@
       "items": [
         {
           "slug": "running-a-playtest",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Running a playtest",
           "level": "intro",
@@ -1914,7 +1914,7 @@
         },
         {
           "slug": "bug-reports-and-triage",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Bug reports and triage",
           "level": "intro",
@@ -1932,7 +1932,7 @@
         },
         {
           "slug": "embedded-qa",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Testers inside the team",
           "level": "core",
@@ -1950,7 +1950,7 @@
         },
         {
           "slug": "automated-gameplay-tests",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Automated gameplay tests",
           "level": "deep",
@@ -1972,7 +1972,7 @@
         },
         {
           "slug": "store-review-and-compatibility",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Store review and compatibility checks",
           "level": "core",
