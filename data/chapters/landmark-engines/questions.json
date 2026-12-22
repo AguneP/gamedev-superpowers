@@ -165,5 +165,34 @@
     "why": "The pattern comes from blending three neighbors. Art adapted to it hides it; more colors do not change which texels are used."
    }
   ]
+ },
+ "first-raycasters": {
+  "question": "Your wall follower draws a long hall correctly but loses a wall when the player stands against an outside corner. What do you do first?",
+  "answers": [
+   "Compare that view against a ray-per-column render",
+   "Raise the number of angles in the sine table",
+   "Add more entries to the list of walls to draw"
+  ],
+  "why": "A reference image shows which columns differ and where the walk left the right path. Finer angles and a longer list do not tell you why it went wrong.",
+  "practice": [
+   {
+    "question": "A grid maze renderer draws 320 columns and most views show three long walls. You double the width. Which design feels it most?",
+    "answers": [
+     "A ray per column, which now walks twice as often",
+     "A wall follower, which now walks twice as far",
+     "Both equally, since both read the same grid map"
+    ],
+    "why": "The follower's walk depends on the walls in view. A ray per column repeats the grid walk for every column. Filling pixels costs more for both."
+   },
+   {
+    "question": "Enemies drawn as sprites show through walls in your renderer. Which data is missing?",
+    "answers": [
+     "A wall depth stored for each screen column",
+     "A sorted list of the walls by their map row",
+     "A second ray cast toward every enemy tile"
+    ],
+    "why": "A sprite can then be clipped column by column against the wall in front of it. A single ray per enemy cannot hide part of a sprite."
+   }
+  ]
  }
 }

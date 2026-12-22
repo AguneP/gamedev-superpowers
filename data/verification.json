@@ -19366,5 +19366,61 @@
   "final": "https://www.sirlin.net/articles/slippery-slope-and-perpetual-comeback",
   "blocked": false,
   "page_title": "Slippery Slope and Perpetual Comeback &mdash; Sirlin.Net &mdash; Game Design"
+ },
+ "https://en.wikipedia.org/wiki/Catacomb_3-D": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Catacomb_3-D",
+  "blocked": false,
+  "page_title": "Catacomb 3-D - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Hovertank_3D": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Hovertank_3D",
+  "blocked": false,
+  "page_title": "Hovertank One - Wikipedia"
+ },
+ "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C",
+  "blocked": false,
+  "page_title": "Hovertank3D/HOVDRAW.C at master · FlatRockSoft/Hovertank3D · GitHub"
+ },
+ "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM",
+  "blocked": false,
+  "page_title": "wolf3d/WOLFSRC/WL_DR_A.ASM at master · id-Software/wolf3d · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C",
+  "blocked": false,
+  "page_title": "Hovertank3D/HOVTRACE.C at master · FlatRockSoft/Hovertank3D · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_DRAW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/CatacombGames/Catacomb3D/blob/master/C3_DRAW.C",
+  "blocked": false,
+  "page_title": "Catacomb3D/C3_DRAW.C at master · CatacombGames/Catacomb3D · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_SCALE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/CatacombGames/Catacomb3D/blob/master/C3_SCALE.C",
+  "blocked": false,
+  "page_title": "Catacomb3D/C3_SCALE.C at master · CatacombGames/Catacomb3D · GitHub"
  }
 }

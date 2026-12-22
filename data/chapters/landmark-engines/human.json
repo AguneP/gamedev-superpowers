@@ -318,5 +318,49 @@
     "Memory bandwidth"
    ]
   ]
+ },
+ {
+  "slug": "first-raycasters",
+  "num": "485",
+  "name": "Before Wolfenstein: Hovertank and Catacomb 3-D",
+  "level": "intro",
+  "tagline": "Cast two rays, then walk along the walls between them.",
+  "text": "In 1991 a PC could not fill the screen with arbitrary 3D polygons fast enough for an action game. id Software's answer in ==Hovertank One== was to draw only walls, standing on a square grid, always vertical. Each wall is then a flat shape with straight upright sides, and two corners describe it.\n\nThe surprise is in the released source. Hovertank does not cast one ray per screen column. It casts a ray at the right edge of the view and one at the left, then ==follows the wall== from the left hit, tile by tile, turning at corners, until it reaches the right one. The result is a short list of walls to draw, each in one solid color.\n\nCatacomb 3-D, later the same year, kept the wall follower and painted ==textures== on the walls. For every column it works out a height and which strip of the picture to show. Wolfenstein 3D, in 1992, changed how walls are found: it sends a ray through every column.\n\nFollowing walls does little work for a long flat corridor, and it is fragile. A hole in the map or a corner the code did not expect can send the walk the wrong way, and the source has an emergency exit for when the wall list overflows.",
+  "sections": [
+   [
+    "When to use it",
+    "Reach for a wall follower or a ray per column only in a renderer you write yourself for a grid map: a retro project, a tiny device, or a game that wants this exact look. In a general engine, build the maze as ordinary meshes."
+   ],
+   [
+    "Implementation example",
+    "Take a wall two tiles long, both the same color. The walk transforms its first corner, moves one tile along, sees the same color and keeps going, then transforms the far corner once. One wall with two corners covers both tiles. Paint the second tile a different color and the walk has to close the first wall at the joint and open another that shares that edge. A ray per column would test the grid once for every column the wall covers, whatever its color."
+   ],
+   [
+    "Why it matters today",
+    "The two methods are still the two choices: find the visible ==surfaces== and fill them, or ask each ==pixel column== what it sees. The first does work in proportion to the walls in view. The second does work in proportion to the resolution, is shorter to write and has no walk to get lost."
+   ],
+   [
+    "Timeline",
+    "1991|Softdisk publishes Hovertank One, id Software's first game seen from the driver's eye.\n1991|Catacomb 3-D adds textured walls and the player's hand on screen.\n1992|Wolfenstein 3D casts a ray for every screen column.\n2014|Flat Rock Software releases the source of Hovertank and Catacomb 3-D under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"Every early first-person game was a raycaster.\" Both of these cast rays only to find where the walk starts and ends, and to check the view. The walls come from following their edges."
+   ]
+  ],
+  "related": [
+   [
+    "raycast-rendering",
+    "Wolfenstein 3D and the grid maze"
+   ],
+   [
+    "build-portals",
+    "Build engine sectors and portals"
+   ],
+   [
+    "doom-renderer",
+    "Inside the DOOM renderer"
+   ]
+  ]
  }
 ]

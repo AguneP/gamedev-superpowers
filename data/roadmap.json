@@ -1019,7 +1019,7 @@
       "items": [
         {
           "slug": "first-raycasters",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Before Wolfenstein: Hovertank 3-D and Catacomb 3-D",
           "chapter": "landmark-engines",

@@ -21,6 +21,7 @@
     "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",
     "lessons": [
      "raycast-rendering",
+     "first-raycasters",
      "build-portals",
      "playstation-polygons",
      "saturn-quads",

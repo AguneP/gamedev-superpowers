@@ -365,5 +365,78 @@
    "where": "Reference table",
    "why": "A homebrew table of the largest sizes that fit for each format."
   }
+ ],
+ "first-raycasters": [
+  {
+   "kind": "code",
+   "title": "HOVTRACE.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C",
+   "where": "FollowWalls and BackTrace",
+   "why": "The wall walk itself, with its corner cases and its overflow escape.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "HOVDRAW.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C",
+   "where": "NewScene, TraceRay, DrawWall and DrawWallList",
+   "why": "Shows the two edge rays, the solid-color walls and the depth list for sprites."
+  },
+  {
+   "kind": "code",
+   "title": "C3_DRAW.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_DRAW.C",
+   "where": "DrawVWall",
+   "why": "The step that turns a wall between two corners into textured columns."
+  },
+  {
+   "kind": "code",
+   "title": "C3_SCALE.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_SCALE.C",
+   "where": "BuildCompScale",
+   "why": "Machine code generated ahead of time to stretch a texture strip to each height."
+  },
+  {
+   "kind": "code",
+   "title": "WL_DR_A.ASM",
+   "by": "id Software",
+   "year": 1992,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM",
+   "where": "pixxloop",
+   "why": "The next step: a ray for every screen column."
+  },
+  {
+   "kind": "article",
+   "title": "Hovertank One",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Hovertank_3D",
+   "where": "Development",
+   "why": "Why the team chose walls only, and when the game shipped."
+  },
+  {
+   "kind": "article",
+   "title": "Catacomb 3-D",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Catacomb_3-D",
+   "where": "Introduction",
+   "why": "Release date, textures and the 2014 source release."
+  }
  ]
 }
