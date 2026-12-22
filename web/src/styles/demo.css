@@ -176,6 +176,7 @@ body.noscroll {
 .demo:is([data-slug="quake-pvs-build"], [data-slug="quake2-hardware-lightmaps"], [data-slug="quake3-shaders-patches"]) canvas { touch-action: pan-y; }
 .demo:is([data-slug="quake-pvs-build"], [data-slug="quake2-hardware-lightmaps"], [data-slug="quake3-shaders-patches"]).is-your-turn canvas { touch-action: none; }
 .demo[data-slug="quake-pvs-build"] .demo-turn { bottom: calc(22.7% + var(--space-2)); }
+.demo[data-slug="quake2-hardware-lightmaps"] .demo-turn { bottom: calc(26.8% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
