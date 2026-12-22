@@ -49,6 +49,12 @@ A new lesson needs an entry in all four files, its slug in `data/chapters.json`,
 
 Keep slugs as they are. Links, bookmarks, and saved progress point at them.
 
+### Sources
+
+A source that one lesson cites is written out where it is cited: `kind`, `title`, `by`, `year`, `url`, and what is about this lesson, `where`, `why` and `first`. A source that two or more lessons cite has one record in `data/sources.json`, and each lesson writes `{"source": "<id>", "why": "..."}`, with `where` and `first` when they apply. A book in `data/library.json` is cited as `{"book": "<id>"}`. The same works in `brain.source` and in `family` rows.
+
+`build.py` stops when an address is written out in a second lesson, and its message says what to write instead. It also stops on an unknown or doubled id and on a record no lesson cites. An id is permanent, like a slug.
+
 ### Who reads which field
 
 | Reader | Fields | Write it as |
