@@ -292,9 +292,14 @@
      "constraint-solvers",
      "simulation-islands",
      "stacking-stability",
+     "solver-comparison",
+     "multicore-physics",
+     "simd-contact-solving",
      "position-based-dynamics",
+     "xpbd-rigid-bodies",
      "cloth-simulation",
-     "soft-bodies"
+     "soft-bodies",
+     "vertex-block-descent"
     ]
    },
    "vehicles": {
@@ -331,7 +336,8 @@
      "animation-compression",
      "inertialization",
      "motion-matching",
-     "learned-motion-matching"
+     "learned-motion-matching",
+     "phase-functioned-nn"
     ]
    },
    "systems": {

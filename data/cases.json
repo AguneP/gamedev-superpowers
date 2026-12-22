@@ -887,6 +887,7 @@
   "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
   "concepts": [
    "simulation-islands",
+   "multicore-physics",
    "rigid-bodies"
   ],
   "takeaway": "Jolt splits physics work into jobs. Independent groups can make progress in parallel, while one large connected group needs a different scheduling strategy.",
