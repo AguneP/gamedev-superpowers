@@ -68,7 +68,10 @@
             c.fillStyle = C.line; c.fillRect(X(r.from), y + 4, X(Math.min(upTo, r.work)) - X(r.from), 16);
             if (upTo > r.work) { c.fillStyle = tint; c.fillRect(X(r.work), y + 4, X(upTo) - X(r.work) - 1, 16); }
           }
-          if (r.fixed && now >= r.to) U.text(c, 'fixed', X(r.to) + 6, y + 16, C.good, 11);
+          if (r.fixed && now >= r.to) {
+            const at = X(r.to) + 6, end = X(SHIP), crosses = at + 34 > end; // keep the word clear of the release line
+            U.text(c, 'fixed', crosses ? end + 8 : at, y + 16, C.good, 11);
+          }
         });
         c.fillStyle = C.ink; c.fillRect(Math.round(X(SHIP)), 56, 2, ROW * rows.length + 10);
         if (!P.steps) { c.fillStyle = C.line; c.fillRect(X0 + 232, 38, 10, 10); U.text(c, 'finding it again', X0 + 248, 48, C.mute, 11); }

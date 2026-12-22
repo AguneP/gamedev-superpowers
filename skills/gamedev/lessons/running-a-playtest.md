@@ -57,8 +57,8 @@ Mirror the headset view to a screen, and film the player as well. Explain safety
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total.
 - [Valve's Approach to Playtesting: The Application of Empiricism](https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf) (Mike Ambinder, 2009). Designs as hypotheses and playtests as experiments, with the strengths and biases of watching, asking and measuring.
+- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total.
 - [Best Practices: Five Tips for Better Playtesting](https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting) (Vin St. John, 2013). Whom to invite, how to put them at ease, how to word a survey, and why to look at all players together.
 - [Why You Only Need to Test with 5 Users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) (Jakob Nielsen, 2000). The case for several small rounds with changes between them. It comes from interface testing, so treat five as a starting point for games.
 - [Thinking Aloud: The #1 Usability Tool](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/) (Jakob Nielsen, 2012). How to let people talk while they play, and how your own questions can change what they do.

@@ -58,10 +58,10 @@ Add the headset, its refresh rate, seated or standing, and the tracking state. R
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix.
 - [Introducing the Quality Assurance Pipeline](https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline) (Josh Green, 2018). The life of a game bug in five steps: find, report, assign, fix, regress. The source of the A to D classes.
 - [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html) (Simon Tatham). A programmer explains what a report is for: letting someone else see the failure. Good on bugs that come and go.
 - [Painless Bug Tracking](https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/) (Joel Spolsky, 2000). Follows one bug from the first crash to closed, cuts 20 steps down to four, and names the three parts of a good report.
 - [Hard-assed Bug Fixin'](https://www.joelonsoftware.com/2001/07/31/hard-assed-bug-fixin/) (Joel Spolsky, 2001). Why some bugs are not worth fixing, with the value of a fix weighed against its cost.
 - [Defect Severity](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html) (Mozilla). Real bugs sorted by severity, with the reason each one is not a level higher.
 - [Priority Definitions](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html) (Mozilla). Priority as a promise about when: this release, the next ones, the backlog, or never.
+- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix.

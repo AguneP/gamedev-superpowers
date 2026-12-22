@@ -21,6 +21,7 @@
     });
     return { blocks, ship: t, lost: blocks.reduce((sum, b) => sum + (b.gone ? b.len : 0), 0) };
   }
+  const weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
   const trayX = (blocks, k) => LEFT + blocks.filter((b) => b.gone && b.k < k).reduce((x, b) => x + b.full * SCALE + 8, 0);
   const inside = (m, x, y, w) => m.x >= x && m.x <= x + w && m.y >= y && m.y <= y + TALL;
 
@@ -39,7 +40,7 @@
     params: [
       { k: 'due', label: 'Deadline', min: 16, max: 48, step: 1, v: 30, unit: ' weeks' },
       { k: 'slip', label: 'Real time for each planned week', min: 1, max: 1.6, step: 0.1, v: 1.3, unit: ' weeks' },
-      { k: 'cut', label: 'Cuts are made in week', min: 0, max: 40, step: 1, v: 11 },
+      { k: 'cut', label: 'Cuts are made in week', min: 0, max: 40, step: 1, v: 0 },
     ],
     init: () => ({ t: 0, out: new Set([1]), held: null, was: false }),
     update(S, dt, P, I) {
@@ -57,8 +58,8 @@
       U.clear(ctx, H);
       const { blocks, ship, lost } = schedule(P, S.out), spare = P.due - ship, fits = spare >= 0, n = Math.abs(Math.round(spare));
       const lane = {
-        label: `ships in week ${Math.round(ship)}`, good: fits, verdict: fits ? (n ? `${n} weeks to spare` : 'just in time') : `${Math.max(1, n)} weeks late`,
-        caption: lost > 0.5 ? `${Math.round(lost)} weeks went into features that were cut later, and no cut brings them back` : fits ? 'whole features went, and the weeks for finishing stayed in the plan' : 'the blocks do not get shorter: take one out, or move the deadline',
+        label: `ships in week ${Math.round(ship)}`, good: fits, verdict: fits ? (n ? `${weeks(n)} to spare` : 'just in time') : `${weeks(Math.max(1, n))} late`,
+        caption: lost > 0.5 ? `${weeks(Math.round(lost))} went into features that were cut later, and no cut brings them back` : fits ? 'whole features went, and the weeks for finishing stayed in the plan' : 'the blocks do not get shorter: take one out, or move the deadline',
       };
       U.lanes(ctx, H, [lane], (c) => {
         const due = LEFT + P.due * SCALE, end = LEFT + ship * SCALE, base = ROW + TALL + 10;
@@ -118,7 +119,7 @@
       const plan = START / SPEED, lane = {
         label: `week ${Math.round(now.t)}: ${now.t === ship ? 100 : Math.floor((100 * now.done) / now.known)}% of the list is done`, good: ship != null, verdict: ship == null ? `not finished after ${LONGEST} weeks` : `ships in week ${Math.round(ship)}`,
         caption: ship == null ? 'work arrives about as fast as it gets done, so the end keeps moving away'
-          : ship > plan + 0.5 ? `the first list promised week ${plan}; the list said 90% in week ${Math.round(ninety)}, and ${Math.round(ship - ninety)} more weeks followed` : 'nothing new turned up, so the first list was right: that is the plan most people make',
+          : ship > plan + 0.5 ? `the first list promised week ${plan}; the list said 90% in week ${Math.round(ninety)}, and ${Math.round(ship) - Math.round(ninety)} more weeks followed` : 'nothing new turned up, so the first list was right: that is the plan most people make',
       };
       U.lanes(ctx, H, [lane], (c) => {
         const x0 = 32, x1 = 612, y0 = 258, y1 = 66, X = (t) => x0 + (t / LONGEST) * (x1 - x0), Y = (n) => y0 - (n / last.known) * (y0 - y1);
