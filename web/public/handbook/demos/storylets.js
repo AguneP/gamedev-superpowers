@@ -413,7 +413,7 @@
       S.t += dt; S.clock += dt;
       const m = I.mouse, near = !I.auto && m.inside; S.lean = S.lean.map((v, k) => toward(v, near ? (k ? m.y / H : m.x / W) - 0.5 : 0, 6, dt));
       if (S.asked !== `${P.filler}${P.order}${P.how}`) { S.asked = `${P.filler}${P.order}${P.how}`; S.plan = null; S.told = false; if (S.phase === 'idle') say(S, ''); }
-      if (I.auto) selfPlay(S, P, dt); else yourTurn(S, P, I);
+      if (!I.auto) { S.quiet = S.t + 8; yourTurn(S, P, I); } else if (S.t > (S.quiet || 0)) selfPlay(S, P, dt); // time to read before the hand returns
       advance(S, P, dt, !I.auto);
       settle(S, P, dt);
     },
