@@ -295,6 +295,72 @@
    "why": "The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation."
   }
  ],
+ "vr-stereo-tricks": [
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering Performance",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "why": "Pages 41 to 47: how late the timer is, the three rules with their thresholds, the level tables, the floor for text and the memory each size takes.",
+   "first": true
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "why": "Page 59 shows the hidden-area mesh and its 17% saving at 1512x1680 per eye. Pages 60 to 64 cut the same corners from the lens warp pass."
+  },
+  {
+   "kind": "code",
+   "title": "The Lab Renderer: ValveCamera.cs",
+   "by": "Valve",
+   "year": 2016,
+   "venue": "GitHub",
+   "url": "https://github.com/ValveSoftware/the_lab_renderer/blob/master/Assets/TheLabRenderer/Scripts/ValveCamera.cs",
+   "why": "The controller Valve published for Unity. UpdateAdaptiveQuality holds every threshold and wait, and InitializeAdaptiveQualityScale builds the levels."
+  },
+  {
+   "kind": "docs",
+   "title": "XrVisibilityMaskKHR",
+   "by": "Khronos Group",
+   "year": 2026,
+   "venue": "OpenXR 1.1 reference",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrVisibilityMaskKHR.html",
+   "why": "The mask as OpenXR returns it: 2D points on the z = -1 plane that need the eye's own projection matrix."
+  },
+  {
+   "kind": "docs",
+   "title": "IVRSystem::GetHiddenAreaMesh",
+   "by": "Valve",
+   "year": 2015,
+   "venue": "OpenVR wiki",
+   "url": "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh",
+   "why": "Draw it before the scene, into stencil or near depth, with culling off because the winding differs between headsets and eyes."
+  },
+  {
+   "kind": "docs",
+   "title": "XRSettings.occlusionMaskScale",
+   "by": "Unity",
+   "year": 2026,
+   "venue": "Unity Scripting API",
+   "url": "https://docs.unity3d.com/ScriptReference/XR.XRSettings-occlusionMaskScale.html",
+   "why": "Why a blur needs a mask that is a little larger than the lens, and what the extra pixels cost."
+  },
+  {
+   "kind": "code",
+   "title": "OpenXR visibility mask extension",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "GitHub",
+   "url": "https://github.com/godotengine/godot/blob/master/modules/openxr/extensions/openxr_visibility_mask_extension.cpp",
+   "why": "A short, complete version: fetch the mesh, place it with the eye's projection, force the depth and handle the changed event."
+  }
+ ],
  "reprojection": [
   {
    "kind": "paper",

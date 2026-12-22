@@ -137,6 +137,35 @@
    }
   ]
  },
+ "vr-stereo-tricks": {
+  "question": "You add a hidden-area mesh to a custom VR renderer. The corners of both eye buffers turn black, but GPU time does not change. What is the most likely cause?",
+  "answers": [
+   "The mesh is drawn after the scene, so the corner pixels were already shaded",
+   "The mesh needs more triangles before it covers enough of the corners to matter",
+   "The runtime returned the visible-area mesh, so the middle was masked instead"
+  ],
+  "why": "The saving comes from the depth test rejecting pixels before their shader runs. That needs the near depth to be in the buffer first. Drawn last, the mesh paints over work the GPU has already done. The visible-area mesh would have blacked out the middle, not the corners.",
+  "practice": [
+   {
+    "question": "At 90 Hz the last two GPU times were 8.6 and 9.6 ms. No size change happened recently. What should the adaptive quality controller do, using thresholds of 70, 85 and 90 percent?",
+    "answers": [
+     "Drop two levels now, because the next frame is heading for about 10.6 ms",
+     "Wait, because 9.6 ms is still under the 10.0 ms threshold",
+     "Drop one level and check the average over the next ten frames"
+    ],
+    "why": "9.6 ms is over 85 percent of 11.1 ms (9.4). It grew by 1.0 ms, so a straight line gives 10.6 ms next, over the 10.0 ms limit. The new size also takes a frame or two to reach the GPU, so waiting for proof means showing a late frame."
+   },
+   {
+    "question": "A frame costs 12 ms on the GPU. 3 ms of it is shadow maps and vertex work, and the rest is pixel shading in the eye buffers. The hidden-area mesh covers 17 percent. Is that enough for 90 Hz with a 10 ms target?",
+    "answers": [
+     "No: it saves about 1.5 ms and leaves 10.5 ms, so the size has to drop too",
+     "Yes: 17 percent of 12 ms is about 2 ms, which leaves 10 ms",
+     "Yes: the mesh also removes the shadow map work in the corners"
+    ],
+    "why": "Only the 9 ms of eye-buffer shading shrinks: 9 x 0.17 is about 1.5 ms. Shadow maps are drawn from the light, where the lens mask means nothing. Rendering at 0.9 of the width and height would take the remaining 7.5 ms to about 6.1."
+   }
+  ]
+ },
  "reprojection": {
   "question": "Your 90 Hz VR game averages 13 ms GPU time, missing the 11.1 ms budget—so the runtime halves app rate to 45 FPS and applies rotational timewarp (ATW). Head turns feel silky, yet waving your hands visibly double-images and judders. Why?",
   "answers": [

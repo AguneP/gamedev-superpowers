@@ -337,6 +337,46 @@
   }
  },
  {
+  "slug": "vr-stereo-tricks",
+  "num": "",
+  "name": "Hidden-area mesh and adaptive quality",
+  "level": "deep",
+  "tagline": "skip the pixels no eye can see, shrink the rest before a frame is late",
+  "text": "A headset shows a round picture, but the GPU draws a rectangle. The lens bends the image, and the corners of each eye's rectangle end up where nobody can look. The game still pays for them: lighting, shadows, smoke, all of it, 90 times a second.\n\nThe ==hidden-area mesh== is a ring of triangles that covers those corners. The headset's runtime supplies it. Draw it first, as close to the camera as depth allows, and the depth test throws away everything behind it before the pixel shader runs. On Valve's 2015 headset, at 1512 by 1680 pixels per eye, that cut the pixels to fill by 17 percent. In the demo, switch the picture to **What the lens shows**. Both rows still show the same picture, because the lens never reads what the mesh covered.\n\nThat saving is constant, and trouble comes in bursts. In the demo, a cloud of smoke nearly doubles the pixel work within 14 frames. ==Adaptive quality== measures the GPU time and changes the size of the picture to match. A flat game can wait for the average to drift. In a headset a late frame is judder the player feels, so the size drops when a frame gets close to the limit, not after it has passed. Click the demo to set off smoke and watch the yellow line step down while the bars stay under 11.1 ms.\n\nAdaptive quality has a floor. Below about 80 percent of the normal width and height, text in the world gets hard to read. Raise the frame cost to 14 ms and even the smallest picture is late. At that point the scene itself has to get cheaper.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the hidden-area mesh in every headset game that draws with a depth buffer. It costs one small mesh per eye. Add adaptive quality when GPU time varies with what the player looks at, which is nearly always on PC, where one build meets many GPUs. Neither helps when the CPU is late: fewer pixels do not shorten game code or draw submission."
+   ],
+   [
+    "Implementation example",
+    "```\n// once, and again whenever the runtime says the mask changed\nmask[eye] = runtime.getHiddenAreaMesh(eye)          // may be empty: then draw nothing\n\n// every frame, before anything else\nfor eye in eyes:\n    setViewport(eye, scale)                         // part of a target allocated once at the largest scale\n    draw(mask[eye], depth = nearest, depthWrite = on, culling = off)\n    drawScene(eye)                                  // the depth test rejects the covered pixels\n\n// after the frame: budget = 1000 / refreshRate\nif last > 0.90 * budget:                     drop two levels\nelse if last > 0.85 * budget\n     and last + growth > 0.90 * budget:      drop two levels\nelse if the last three < 0.70 * budget:      rise one level\nafter any change, wait two frames            // those are already on their way to the GPU\n```"
+   ],
+   [
+    "Common mistakes",
+    "Drawing the mask after the scene, which hides the corners but saves nothing. Drawing the sky or a full-screen effect with the depth test off, so it shades the corners anyway. Blur and bloom that read the black corners and pull a dark rim into view. Creating a new render target at every size change, which causes the hitch it was meant to prevent. Steering by frame rate: with vertical sync on, a 6 ms frame and an 11 ms frame both read 90."
+   ]
+  ],
+  "related": [
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ],
+   [
+    "vr-frame-budget",
+    "The VR frame budget"
+   ],
+   [
+    "render-scale",
+    "Render scale and dynamic resolution"
+   ],
+   [
+    "reprojection",
+    "Reprojection and missed frames"
+   ]
+  ]
+ },
+ {
   "slug": "reprojection",
   "num": "41",
   "name": "Reprojection and missed frames",

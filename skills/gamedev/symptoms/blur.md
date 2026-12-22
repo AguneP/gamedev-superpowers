@@ -81,4 +81,5 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - VR text is blurry or hard to read: [UI in VR](../lessons/vr-ui.md)
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../lessons/foveated-rendering.md)
+- text in the headset gets blurry when the scene is busy: [Hidden-area mesh and adaptive quality](../lessons/vr-stereo-tricks.md)
 - black or smeared edges at the side of the view during fast turns: [Reprojection and missed frames](../lessons/reprojection.md)

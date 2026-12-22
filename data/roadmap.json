@@ -979,7 +979,7 @@
         },
         {
           "slug": "vr-stereo-tricks",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stereo rendering tricks",
           "chapter": "vr",

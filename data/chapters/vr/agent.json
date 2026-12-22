@@ -238,6 +238,57 @@
    "Tier 2 VRS"
   ]
  },
+ "vr-stereo-tricks": {
+  "prompt": "Confirm the frame is GPU-bound before starting. Hidden-area mesh: check whether the engine already draws one (Unity does by default) and only write your own in a custom renderer. Query it per eye from the runtime (OpenXR xrGetVisibilityMaskKHR with HIDDEN_TRIANGLE_MESH, OpenVR GetHiddenAreaMesh), accept a count of zero, and query again on XrEventDataVisibilityMaskChangedKHR. OpenXR vertices lie on the z = -1 plane of the view, so transform them with that eye's projection matrix, then force depth to the near value (0, or 1 with reversed Z). Draw it first in every depth-tested pass that covers the eye buffer, with depth write on and culling off. Use the visible-area mesh instead of a full-screen triangle for post effects. Adaptive quality: allocate the eye target once at the largest scale and change only the viewport. Build levels 15% apart in pixel count from about 0.8 to 1.4. Read GPU time from timer queries. With B = 1000 / refresh rate: last frame over 0.90 B, drop two levels; last frame over 0.85 B and its linear extrapolation over 0.90 B, drop two levels; last three frames under 0.70 B, rise one level; wait two frames after every change. At the lowest level, fall back to the runtime's reprojection instead of a smaller picture. Pass the used viewport size to every shader that samples the eye buffer.",
+  "symptoms": [
+   "headset frame drops when smoke or an explosion fills the view",
+   "GPU time in VR spikes for a few frames and the picture judders",
+   "VR game runs well on one graphics card and stutters on another",
+   "dark rim or black halo at the edge of the headset view after adding bloom",
+   "text in the headset gets blurry when the scene is busy",
+   "resolution in the headset jumps up and down"
+  ],
+  "engines": {
+   "unity": "XRSettings.useOcclusionMesh is on by default. Leave it on, and raise XRSettings.occlusionMaskScale if a blur reads the black corners. Set XRSettings.eyeTextureResolutionScale once to the largest scale (this allocates) and change XRSettings.renderViewportScale from 0 to 1 while playing.",
+   "unreal": "The XR plugin supplies the mesh. vr.HiddenAreaMask 0 turns it off, which is the quick test for a dark rim caused by a post-process material. For the size, use r.DynamicRes.OperationMode with r.DynamicRes.MinScreenPercentage, MaxScreenPercentage and FrameTimeBudget, and check on the headset that the eye buffer really changes.",
+   "godot": "From 4.4, add an OpenXRVisibilityMask node as a child of XRCamera3D; it is not automatic. It draws nothing when the runtime has no mask. Change the size through the viewport's scaling_3d_scale. OpenXRInterface.render_target_size_multiplier must be set before the interface starts, so it cannot be the adaptive control."
+  },
+  "vr": "This lesson is VR-specific. Stack it with foveated rendering: the mesh removes the corners, foveation makes the rest of the edge cheaper, and adaptive quality absorbs what still varies.",
+  "avoid": "Do not add either one to a CPU-bound frame. Quick test: halve the render scale; if GPU time barely moves, pixels are not the problem. Do not scale below about 0.8 when the game has text to read. Do not average GPU time over many frames before a drop, because the late frames have already been shown by then. Do not write a second mask on top of the engine's.",
+  "verify": "Mesh: capture one eye buffer with the mesh on and one with it off from a fixed pose, and compare them after the lens warp; no visible pixel may differ. Compare pixel shader invocations; Valve measured 17% fewer on its 2015 headset, and other lenses differ. Adaptive quality: log GPU ms, level and late frames on a scripted path with the heaviest effect. Late frames should be zero while the level is above the lowest, GPU time should sit between 70% and 90% of the budget, and the level must not alternate between two values in a still scene. Confirm no render target is created during play.",
+  "levers": [
+   "hidden-area mesh: removes a fixed share of every pixel pass",
+   "render scale: changes pixel cost with the square of the scale",
+   "foveated rendering: lowers shading cost toward the edges and keeps the size",
+   "overdraw from smoke and particles: often the cause of the spike itself; draw fewer or half-size layers",
+   "MSAA level: changes memory and bandwidth",
+   "post effects: every full-screen pass pays for the whole buffer again",
+   "reprojection: hides a late frame and does not make it cheaper",
+   "CPU submission: if the GPU starts late, no pixel saving brings the frame back"
+  ],
+  "bar": {
+   "shipped": "Valve's Aperture Robot Repair steps through eleven levels, from 8x MSAA at 1.4 times the resolution down to 4x MSAA at 0.65 with radial density masking. The text-friendly version stops at 0.81 and turns on interleaved reprojection there. It keeps the GPU between 70% and 90% busy, drops two levels on a single frame over 90% or a predicted one, rises one level after three frames under 70%, and waits two frames after each change.",
+   "tells": [
+    "The size only falls after several late frames, because the timer is averaged",
+    "A hitch at each size change, because the eye buffer is allocated again",
+    "The size climbs back to the level that was too expensive and drops again, over and over",
+    "The GPU is planned to 100% of the frame, with nothing left for the compositor and the desktop"
+   ],
+   "cost": "With one build, a GeForce GTX 970 stays at or above 4x MSAA at 1.0, a GTX 980 Ti spends 95% of the experience at 8x MSAA at 1.4, and a GTX 680 stays at or above the lowest level. The 8x target at 1.4 takes 342 MB per eye.",
+   "source": "Advanced VR Rendering Performance"
+  },
+  "terms": [
+   "hidden-area mesh",
+   "visibility mask",
+   "occlusion mesh",
+   "stencil mesh",
+   "adaptive quality",
+   "render viewport scale",
+   "lens distortion",
+   "early depth test",
+   "radial density masking"
+  ]
+ },
  "reprojection": {
   "prompt": "Treat reprojection as a safety net, not a frame rate: budget every frame to finish under the display refresh (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) with ~1 ms spare, submit the predicted head pose and depth (and motion vectors where the platform supports it) with every frame, and track missed and reprojected frames in your performance capture. If the game cannot hold the rate, drop to a half-rate mode the platform reprojects deliberately (e.g. 60→120 Hz) rather than missing frames at random.",
   "symptoms": [

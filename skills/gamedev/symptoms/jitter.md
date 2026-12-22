@@ -73,5 +73,6 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - hand jitters or explodes when pressed into geometry: [Physics hands](../lessons/physics-hands.md)
+- GPU time in VR spikes for a few frames and the picture judders; VR game runs well on one graphics card and stutters on another: [Hidden-area mesh and adaptive quality](../lessons/vr-stereo-tricks.md)
 - the world judders when I turn my head; moving objects stutter in the headset but the PC fps counter looks fine: [Reprojection and missed frames](../lessons/reprojection.md)
 - judder in VR: [VR frame budgets](../lessons/vr-frame-budget.md)

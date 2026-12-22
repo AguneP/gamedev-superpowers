@@ -537,6 +537,7 @@
      "vr-ui",
      "single-pass-stereo",
      "foveated-rendering",
+     "vr-stereo-tricks",
      "reprojection",
      "vr-frame-budget"
     ]
