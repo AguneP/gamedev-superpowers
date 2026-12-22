@@ -107,6 +107,8 @@ body.noscroll {
 .demo[data-slug="metrics-driven-balance"] .demo-turn { bottom: calc(39.6% + var(--space-2)); }
 .demo[data-slug="skill-based-matchmaking"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="skill-based-matchmaking"] canvas { touch-action: manipulation; }
+.demo[data-slug="dark-patterns"] .demo-turn { display: none; }
+.demo[data-slug="dark-patterns"] canvas { touch-action: manipulation; }
 .demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
