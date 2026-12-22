@@ -17,6 +17,7 @@
 <script src="../web/public/handbook/demos/cascades.js"></script>
 <script src="../web/public/handbook/demos/palette.js"></script>
 <script src="../web/public/handbook/demos/influence.js"></script>
+<script src="../web/public/handbook/demos/intent.js"></script>
 <script src="../web/public/handbook/demos/art.js"></script><script src="../web/public/handbook/demos/history.js"></script><script src="../web/public/handbook/demos/creativity.js"></script><script src="../web/public/handbook/demos/post.js"></script>
 <script src="../web/public/handbook/demos/sharpen.js"></script><script src="../web/public/handbook/demos/gpucompute.js"></script><script src="../web/public/handbook/demos/procgen.js"></script><script src="../web/public/handbook/demos/physics.js"></script><script src="../web/public/handbook/demos/retro.js"></script><script src="../web/public/handbook/demos/tools.js"></script><script src="../web/public/handbook/demos/animation.js"></script><script src="../web/public/handbook/demos/lighting2.js"></script>
 <script src="../web/public/handbook/demos/clustered-shading.js"></script><script src="../web/public/handbook/demos/materials.js"></script><script src="../web/public/handbook/demos/environment.js"></script><script src="../web/public/handbook/demos/worldgen.js"></script><script src="../web/public/handbook/demos/ragdoll.js"></script><script src="../web/public/handbook/demos/materials2.js"></script><script src="../web/public/handbook/demos/worldgen2.js"></script><script src="../web/public/handbook/demos/artnet2.js"></script>
@@ -44,6 +45,7 @@ if (film) document.getElementById('g').style.gridTemplateColumns = `repeat(${fil
 const stories = {
   'sense-think-act': [(S) => S.state === 'chase', 'the guard never spots the thief'],
   'perception-and-stealth': [(S) => S.meter > 0.3, 'the guard never sees the thief'],
+  'showing-enemy-intent': [(S) => S.score.dark.all > 0 && S.score.lit.won > 1 && S.score.lit.won === S.score.lit.all, 'the light is not saved on every night with the lamp lit'],
 };
 const { defs, U } = Demo; const log = []; const g = document.getElementById('g');
 for (const [slug, def] of Object.entries(defs)) {
