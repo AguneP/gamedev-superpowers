@@ -394,5 +394,49 @@
     "Racing the beam"
    ]
   ]
+ },
+ {
+  "slug": "elite-procedural-galaxy",
+  "num": "487",
+  "name": "Elite's galaxy in 32 KB",
+  "level": "core",
+  "tagline": "Six bytes and an addition name a star, then give you the next one.",
+  "text": "David Braben and Ian Bell's ==Elite== came out in 1984 on the BBC Micro, a machine with 32 KB of memory that already had to hold 3D ships, trading and combat. It offers eight galaxies of 256 star systems. None of them is stored.\n\nEach system is three 16-bit numbers, the ==seeds==. To get the next set, drop the first, shift the other two down and add all three to make a new third, the way a Fibonacci sequence grows. Four such steps lead to the next system.\n\nEverything you read about a world is cut from those bits: its position on the chart, economy, government, tech level, size, species and name. The name is assembled from two-letter pairs, which is why Lave, Diso and Reorte sound like one language.\n\nThe price is that you take what the recipe gives. A designer cannot move one star without changing how it is generated, and some systems landed too far from any neighbor to reach by ordinary jumps. The team checked the output: it is reported that a whole galaxy was dropped over one rude name.",
+  "sections": [
+   [
+    "When to use it",
+    "Generate from a seed when the world is far larger than what you can store or ship, must be identical on every visit, and can be judged by reading samples of it."
+   ],
+   [
+    "Implementation example",
+    "The start system, Lave, has the seeds AD38, 149C and 151D in hexadecimal. The low five bits of the top byte of the third seed are 21, which picks the pair LA. Add the three seeds, keep 16 bits and shift: the new third seed is D6F1, whose five bits are 22 and pick VE. Nothing about the word Lave is saved anywhere."
+   ],
+   [
+    "Why it matters today",
+    "A seed and a fixed function still replace storage in space games, voxel worlds and daily challenges. The new hazard is change: once players share places and save files, editing the generator moves every star."
+   ],
+   [
+    "Timeline",
+    "1984|Acornsoft publishes Elite for the BBC Micro.\n1984|Versions for other machines follow from other publishers, built on the same kind of generator."
+   ],
+   [
+    "Common myths",
+    "\"The galaxy is random.\" It is a fixed sequence. The same seeds give the same 2,048 systems on every machine that runs the same arithmetic."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "first-video-games",
+    "From Tennis for Two to Spacewar!"
+   ]
+  ]
  }
 ]
