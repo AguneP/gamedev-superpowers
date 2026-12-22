@@ -25,6 +25,17 @@
      "doom-renderer",
      "quake-surface-cache"
     ]
+   },
+   "engine-history": {
+    "title": "Where engines come from",
+    "description": "Open an engine to see its parts, follow one game's code into the next and weigh what it means to rent, fork or build the technology a game stands on.",
+    "lessons": [
+     "what-a-game-engine-does",
+     "first-game-engines",
+     "engine-family-trees",
+     "renderware-and-middleware",
+     "rage-engine-history"
+    ]
    }
   }
  },

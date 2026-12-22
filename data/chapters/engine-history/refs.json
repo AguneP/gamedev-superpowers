@@ -1,0 +1,373 @@
+{
+ "what-a-game-engine-does": [
+  {
+   "kind": "docs",
+   "title": "Godot's architecture overview",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/engine_details/architecture/godot_architecture_diagram.html",
+   "why": "One page that shows a real engine as layers: scenes, servers, drivers and platform, core and main loop.",
+   "first": true
+  },
+  {
+   "book": "gea3",
+   "where": "Chapter 1, Introduction",
+   "why": "Gregory's book-length tour of engine parts starts with what an engine is and why the term appeared."
+  },
+  {
+   "kind": "video",
+   "title": "Classic Game Postmortem: Maniac Mansion",
+   "by": "Ron Gilbert",
+   "year": 2011,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=WD64ExGHBWE",
+   "why": "Gilbert describes names, colors and verbs built into the first SCUMM engine and later moved out."
+  },
+  {
+   "kind": "docs",
+   "title": "PlayerLoop",
+   "by": "Unity Technologies",
+   "year": "",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/LowLevel.PlayerLoop.html",
+   "why": "Unity's frame as a list of systems that run in order, which a script can read and change."
+  },
+  {
+   "kind": "docs",
+   "title": "Event function execution order",
+   "by": "Unity Technologies",
+   "year": "",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+   "why": "When Unity calls your code, and which orders it does not promise."
+  },
+  {
+   "kind": "docs",
+   "title": "Actor Ticking",
+   "by": "Epic Games",
+   "year": "",
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine",
+   "why": "How Unreal groups per-frame work around the physics step."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Engine Terminology",
+   "by": "Epic Games",
+   "year": "",
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-terminology",
+   "why": "Unreal's names for things in the world: Actor, Component, Level and more."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Godot's key concepts",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/key_concepts_overview.html",
+   "why": "Nodes, scenes, the scene tree and signals."
+  },
+  {
+   "kind": "docs",
+   "title": "Idle and Physics Processing",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+   "why": "The two callbacks of a Godot frame and the fixed physics rate."
+  },
+  {
+   "kind": "code",
+   "title": "Jolt Physics",
+   "by": "Jorrit Rouwe",
+   "year": "",
+   "url": "https://github.com/jrouwe/JoltPhysics",
+   "why": "A physics library on its own, the clearest example of a part that is not an engine."
+  }
+ ],
+ "first-game-engines": [
+  {
+   "kind": "article",
+   "title": "Game Engines and Game History",
+   "by": "Henry Lowood",
+   "year": 2014,
+   "venue": "Kinephanos",
+   "url": "https://www.kinephanos.ca/2014/game-engines-and-game-history/",
+   "why": "A historian traces the idea and the word from id's Keen engine and its failed seminar to DOOM's open assets.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The SCUMM Diary: Stories behind one of the greatest game engines ever made",
+   "by": "Aric Wilmunder with Mike Bevan",
+   "year": 2013,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/the-scumm-diary-stories-behind-one-of-the-greatest-game-engines-ever-made",
+   "why": "A builder of SCUMM on the interpreter, the four-byte command, multitasking scripts, tools and porting."
+  },
+  {
+   "kind": "video",
+   "title": "Classic Game Postmortem: Maniac Mansion",
+   "by": "Ron Gilbert",
+   "year": 2011,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=WD64ExGHBWE",
+   "why": "Why a scripting language replaced writing the whole game in assembly, told by its author."
+  },
+  {
+   "kind": "docs",
+   "title": "A short history of the Z-machine",
+   "by": "Graham Nelson, The Z-Machine Standards Document",
+   "year": "",
+   "url": "https://inform-fiction.org/zmachine/standards/current/appd.html",
+   "why": "When Berez and Blank designed Infocom's imaginary computer and which machines got interpreters."
+  },
+  {
+   "kind": "article",
+   "title": "Classic Tools Retrospective: John Romero talks about creating TEd",
+   "by": "David Lightbown",
+   "year": 2017,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/classic-tools-retrospective-john-romero-talks-about-creating-ted-the-tile-editor-that-shipped-over-30-games",
+   "why": "Romero on the tile editor that outlived game after game, with advice for tool programmers."
+  },
+  {
+   "kind": "article",
+   "title": "DOOM Press Release",
+   "by": "id Software, copy preserved by 5 Years of Doom",
+   "year": 1992,
+   "url": "https://web.archive.org/web/2024/https://5years.doomworld.com/doombible/section15.shtml",
+   "why": "The announcement itself, dated December 1992, with Carmack speaking of the DOOM engine before the game existed."
+  }
+ ],
+ "engine-family-trees": [
+  {
+   "kind": "code",
+   "title": "halflife/dlls/world.cpp",
+   "by": "Valve",
+   "year": "",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/world.cpp",
+   "why": "Read the notice at the top, then find the light styles further down.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "Quake-Tools qcc/v101qc/world.qc",
+   "by": "id Software",
+   "year": 1996,
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/world.qc",
+   "why": "Quake's game script with the same light strings and the same note about a and z."
+  },
+  {
+   "kind": "code",
+   "title": "source-sdk-2013 src/game/server/world.cpp",
+   "by": "Valve",
+   "year": 2013,
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/world.cpp",
+   "why": "The same strings again, now in an array in Source's game code."
+  },
+  {
+   "kind": "code",
+   "title": "Quake GPL source release",
+   "by": "id Software",
+   "year": "",
+   "url": "https://github.com/id-Software/Quake",
+   "why": "Carmack's note on what the GPL lets you do and why the game data is not included."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 3 Source Code Review",
+   "by": "Fabien Sanglard",
+   "year": 2012,
+   "url": "https://fabiensanglard.net/quake3/index.php",
+   "why": "What Quake III kept from Quake II and what was new: renderer, networking, virtual machines and bots."
+  },
+  {
+   "kind": "interview",
+   "title": "Doom3 Source Code Review: Interviews",
+   "by": "Fabien Sanglard, with John Carmack",
+   "year": 2012,
+   "url": "https://fabiensanglard.net/doom3/interviews.php",
+   "why": "Carmack on moving to C++ and on starting the Doom 3 renderer inside the Quake III framework."
+  },
+  {
+   "kind": "article",
+   "title": "The Source engine should've died a decade ago, but Valve kept finding ways to keep it alive",
+   "by": "XDA Developers",
+   "year": 2026,
+   "url": "https://www.xda-developers.com/source-engine-shouldve-died-decade-ago-valve-finding-ways/",
+   "why": "A secondary account of what Valve rewrote and how the code split into GoldSrc and Source."
+  },
+  {
+   "kind": "article",
+   "title": "Star Citizen switches from CryEngine to Amazon's Lumberyard",
+   "by": "PC Gamer, quoting Chris Roberts",
+   "year": 2016,
+   "url": "https://www.pcgamer.com/star-citizen-switches-from-cryengine-to-amazons-lumberyard",
+   "why": "A team moves between two forks of one build and explains why the move was small."
+  },
+  {
+   "kind": "article",
+   "title": "Linux Foundation to Form New Open 3D Foundation",
+   "by": "The Linux Foundation",
+   "year": 2021,
+   "url": "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-form-new-open-3d-foundation",
+   "why": "The announcement that an updated Lumberyard became the Apache-licensed Open 3D Engine."
+  },
+  {
+   "kind": "docs",
+   "title": "The Open Source Definition",
+   "by": "Open Source Initiative",
+   "year": 2007,
+   "url": "https://opensource.org/osd",
+   "why": "The test for calling a license open source, including no ban on any field of use."
+  }
+ ],
+ "renderware-and-middleware": [
+  {
+   "kind": "article",
+   "title": "IP Profile: Burnout",
+   "by": "MCV/DEVELOP",
+   "year": 2008,
+   "url": "https://mcvuk.com/development-news/ip-profile-burnout/",
+   "why": "Criterion's history, why RenderWare 3 found a market and what happened to licensing after the sale.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "EA Acquires Criterion",
+   "by": "Electronic Arts press release, Nintendo World Report",
+   "year": 2004,
+   "url": "http://www.nintendoworldreport.com/pr/9757/ea-acquires-criterion",
+   "why": "EA's own statement, including the plan to keep licensing RenderWare."
+  },
+  {
+   "kind": "article",
+   "title": "Electronic Arts to acquire Criterion Software",
+   "by": "NBC News",
+   "year": 2004,
+   "url": "https://www.nbcnews.com/id/wbna5539819",
+   "why": "How widely RenderWare was used at the time and why shared technology looked attractive."
+  },
+  {
+   "kind": "article",
+   "title": "Criterion to Provide Middleware for Playstation2",
+   "by": "Game Developer",
+   "year": "",
+   "url": "https://www.gamedeveloper.com/game-platforms/criterion-to-provide-middleware-for-playstation2",
+   "why": "Sony puts RenderWare in its middleware program for the next PlayStation."
+  },
+  {
+   "kind": "docs",
+   "title": "RenderWare 3 white papers and user guide",
+   "by": "Criterion Software, published by EA",
+   "year": 2003,
+   "url": "https://github.com/electronicarts/RenderWare3Docs",
+   "why": "The manual itself: what the graphics library covers, its plugins, toolkits and exporters."
+  },
+  {
+   "kind": "article",
+   "title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA",
+   "by": "Gameranx, quoting Obbe Vermeij",
+   "year": "",
+   "url": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/",
+   "why": "Vermeij on what RenderWare covered, what a modern engine adds and why Rockstar stopped using it."
+  },
+  {
+   "kind": "article",
+   "title": "Rockstar founder reveals the truth about Table Tennis",
+   "by": "Gamereactor, quoting Jamie King",
+   "year": "",
+   "url": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/",
+   "why": "King on the EA purchase, how the RAGE team was put together and why a table tennis game came first."
+  },
+  {
+   "kind": "article",
+   "title": "Inside Rockstar North - Part 3: The Tech",
+   "by": "MCV/DEVELOP, with Adam Fowler and Phil Hooker",
+   "year": 2013,
+   "url": "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/",
+   "why": "Rockstar North's technical leads on streaming, rewriting parts of RenderWare and building on the RAGE components."
+  },
+  {
+   "kind": "talk",
+   "title": "Architecting Jolt Physics for Horizon Forbidden West",
+   "by": "Jorrit Rouwe",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.guerrilla-games.com/read/architecting-jolt-physics-for-horizon-forbidden-west",
+   "why": "Why Guerrilla replaced a commercial physics engine. The page has the talk's summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Havok: physics, navigation and cloth middleware",
+   "by": "Havok",
+   "year": "",
+   "url": "https://www.havok.com/",
+   "why": "Middleware sold by the part today, for proprietary engines and Unreal."
+  }
+ ],
+ "rage-engine-history": [
+  {
+   "kind": "article",
+   "title": "Rockstar founder reveals the truth about Table Tennis",
+   "by": "Gamereactor, quoting Jamie King",
+   "year": "",
+   "url": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/",
+   "why": "King on the EA purchase, how the RAGE team was put together and why a table tennis game came first.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The tech that built an empire: how Rockstar created the world of GTA 5",
+   "by": "TechRadar, quoting Aaron Garbut",
+   "year": 2013,
+   "url": "https://techradar.com/news/gaming/the-tech-that-built-an-empire-how-rockstar-created-the-world-of-gta-5-1181281",
+   "why": "Garbut on RAGE starting as components and becoming one engine across studios."
+  },
+  {
+   "kind": "interview",
+   "title": "Interview with Obbe Vermeij, ex Technical Director at Rockstar North",
+   "by": "GTABase",
+   "year": "",
+   "url": "https://www.gtabase.com/articles/interview-with-obbe-vermeij-ex-technical-director-at-rockstar-north",
+   "why": "How the move from RenderWare to RAGE went inside Rockstar North."
+  },
+  {
+   "kind": "article",
+   "title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA",
+   "by": "Gameranx, quoting Obbe Vermeij",
+   "year": "",
+   "url": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/",
+   "why": "Vermeij on what RenderWare covered, what a modern engine adds and why Rockstar stopped using it."
+  },
+  {
+   "kind": "article",
+   "title": "Inside Rockstar North - Part 3: The Tech",
+   "by": "MCV/DEVELOP, with Adam Fowler and Phil Hooker",
+   "year": 2013,
+   "url": "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/",
+   "why": "Rockstar North's technical leads on streaming, rewriting parts of RenderWare and building on the RAGE components."
+  },
+  {
+   "kind": "talk",
+   "title": "Creating the Atmospheric World of Red Dead Redemption 2: A Complete and Integrated Solution",
+   "by": "Fabian Bauer",
+   "year": 2019,
+   "venue": "SIGGRAPH 2019, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2019/index.htm",
+   "why": "Slides on the sky, cloud and fog system of an open world, with its maps and budgets."
+  },
+  {
+   "kind": "article",
+   "title": "GTA V - Graphics Study",
+   "by": "Adrian Courrèges",
+   "year": 2015,
+   "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+   "why": "An outside reading of one captured frame, pass by pass."
+  },
+  {
+   "kind": "article",
+   "title": "GTA V - Graphics Study - Part 2: LOD and Reflections",
+   "by": "Adrian Courrèges",
+   "year": 2015,
+   "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/",
+   "why": "Levels of detail, streaming and what reflections are built from."
+  }
+ ]
+}
