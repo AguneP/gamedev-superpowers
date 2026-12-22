@@ -1702,5 +1702,21 @@
   "problem": "The jump had to reach the height the levels were built around. With one gravity and one launch speed, that height came out floaty and sluggish, or too quick to cover distance and steer.",
   "takeaway": "Raz's jump is split into launch, two float and fall phases, tuned apart. The shipped ground jump uses 1.45 times default gravity on the way up, 0.26 while floating and 1.5 in the drop.",
   "tradeoff": "Level designers build on the measured height and distance, so a new move that reaches further can invalidate earlier layouts. The game shipped with about 80 jump assets, each tuned for its own use."
+ },
+ {
+  "game": "Crawl",
+  "studio": "Powerhoof",
+  "title": "Game Design Deep Dive: Creating the striking pixel art of Crawl",
+  "by": "Barney Cumming",
+  "venue": "Game Developer",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
+  "concepts": [
+   "easing",
+   "pixel-scaling"
+  ],
+  "problem": "One artist had to draw and animate more than fifty monsters, and the result had to stand out from other pixel-art games.",
+  "takeaway": "Draw screens only about 150 pixels high and spend the time saved on movement. Few of the in-between frames sit halfway between two poses. Most stay close to the pose before or after, with a smear where the blade travels, so each strike snaps. Sprites are also scaled, rotated and placed off the pixel grid on purpose.",
+  "tradeoff": "Leaving the grid gives up the strict retro look. The studio wanted a mix of old and modern, and small drawings were quick enough to throw away and animate again."
  }
 ]
