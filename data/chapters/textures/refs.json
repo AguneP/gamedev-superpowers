@@ -553,7 +553,6 @@
    "kind": "article",
    "title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1",
    "by": "NVIDIA",
-   "year": 2021,
    "venue": "NVIDIA Technical Blog",
    "url": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
    "why": "How to use the textures, and where motion under TAA takes their benefit away."
@@ -582,7 +581,6 @@
    "kind": "code",
    "title": "NVIDIA RTX Neural Texture Compression SDK",
    "by": "NVIDIA",
-   "year": 2026,
    "url": "https://github.com/NVIDIA-RTX/RTXNTC",
    "why": "The three decode modes, the size table, hardware requirements and what is not ready to ship."
   },
@@ -590,7 +588,6 @@
    "kind": "code",
    "title": "LibNTC",
    "by": "NVIDIA",
-   "year": 2026,
    "url": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
    "why": "The library and the knobs for the decoder network."
   },
