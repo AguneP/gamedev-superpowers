@@ -19933,5 +19933,197 @@
   "final": "https://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/",
   "blocked": false,
   "page_title": "Visibility Buffer Rendering with Material Graphs &#8211; Filmic Worlds"
+ },
+ "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://valvesoftware.github.io/steam-audio/doc/unity/guide.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/doc/unity/guide.html",
+  "blocked": false,
+  "page_title": "User’s Guide &mdash; Steam Audio Unity Integration  documentation"
+ },
+ "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+  "blocked": false,
+  "page_title": "Programmer’s Guide &mdash; Steam Audio C API  documentation"
+ },
+ "https://www.youtube.com/watch?v=mN56EauPhPQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=mN56EauPhPQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=qCUEGvIgco8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=qCUEGvIgco8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_area3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_area3d.html",
+  "blocked": false,
+  "page_title": "Area3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html",
+  "blocked": false,
+  "page_title": "Introduction to prediction | Netcode for Entities | 1.5.1"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/convolution-reverb-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/convolution-reverb-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Convolution Reverb in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.sentry.io/platforms/godot/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.sentry.io/platforms/godot/",
+  "blocked": false,
+  "page_title": "Godot Engine | Sentry for Godot Engine"
+ },
+ "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+  "blocked": false,
+  "page_title": "ggpo/doc/DeveloperGuide.md at master · pond3r/ggpo · GitHub"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump",
+  "blocked": false,
+  "page_title": "MiniDumpWriteDump function (minidumpapiset.h) - Win32 apps | Microsoft Learn"
+ },
+ "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers",
+  "blocked": false,
+  "page_title": "Custom Symbol Stores and Symbol Servers - Windows drivers | Microsoft Learn"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Crash Reporting in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://github.com/foxssake/netfox": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/foxssake/netfox",
+  "blocked": false,
+  "page_title": "GitHub - foxssake/netfox: Addons for building multiplayer games with Godot · GitHub"
+ },
+ "https://www.youtube.com/watch?v=p8CMYD_5gE8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=p8CMYD_5gE8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html",
+  "blocked": false,
+  "page_title": "Prediction | Netcode for Entities | 1.5.1"
+ },
+ "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway/",
+  "blocked": false,
+  "page_title": "Whose bug is this anyway?!? | Code of Honor"
+ },
+ "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md",
+  "blocked": false,
+  "page_title": "Introduction"
+ },
+ "https://words.infil.net/w02-netcode-p6.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://words.infil.net/w02-netcode-p6.html",
+  "blocked": false,
+  "page_title": "Netcode [p6]: Fightin' Words"
+ },
+ "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md",
+  "blocked": false,
+  "page_title": "Crashpad - Crashpad Overview Design"
+ },
+ "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches",
+  "blocked": false,
+  "page_title": "GDC Vault - Pipeline Support for Feature Branches in 'Destiny'"
+ },
+ "https://docs.unity3d.com/Manual/UnityAccelerator.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/importing-caching-assets/unity-accelerator",
+  "blocked": false,
+  "page_title": "Introduction to Unity Accelerator • Caching assets • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/Manual/class-AudioReverbZone.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/audio/reference/class-audio-reverb-zone",
+  "blocked": false,
+  "page_title": "Reverb Zones • Audio Reference • 6000.7 • Unity Editor"
+ },
+ "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

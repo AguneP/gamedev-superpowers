@@ -922,7 +922,7 @@
         },
         {
           "slug": "baked-reverb",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Room acoustics and baked reverb",
           "chapter": "audio",
@@ -937,7 +937,7 @@
         },
         {
           "slug": "ecs-netcode",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "ECS netcode: Overwatch",
           "chapter": "net",
@@ -952,7 +952,7 @@
         },
         {
           "slug": "who-shot-first",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Who shot first: Halo: Reach networking",
           "chapter": "net",
@@ -982,7 +982,7 @@
         },
         {
           "slug": "using-ggpo",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Using a rollback library",
           "chapter": "net",
@@ -1375,7 +1375,7 @@
         },
         {
           "slug": "lockstep-architecture",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Network-friendly simulation architecture",
           "chapter": "arch",
@@ -1390,7 +1390,7 @@
         },
         {
           "slug": "crash-reporting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Crash reporting and minidumps",
           "chapter": "tools",
@@ -1405,7 +1405,7 @@
         },
         {
           "slug": "asset-pipeline-at-scale",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Content tools at scale",
           "chapter": "tools",

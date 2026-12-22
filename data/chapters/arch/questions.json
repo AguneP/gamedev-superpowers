@@ -185,5 +185,34 @@
    "Raise the heap size by 40 MB, because the failure means the game simply needs more memory than it reserved"
   ],
   "why": "300 MB free but no 40 MB block means fragmentation: small blocks freed in mixed order leave holes. Giving temporaries their own arena that resets in bulk keeps them out of the general heap. C/C++ heaps cannot compact (pointers would move), and more memory only delays it."
+ },
+ "lockstep-architecture": {
+  "question": "Your lockstep strategy game answers orders in 100 ms on good turns and 500 ms on bad ones, and players call it broken. What do you try first?",
+  "answers": [
+   "Hold the delay steady at a longer value and change it only in small, gradual steps",
+   "Shorten turns as far as the network allows so that the good cases become even better",
+   "Run the order on the issuing machine at once and correct the others when it arrives"
+  ],
+  "why": "Players adapt to a steady delay; Ensemble found a constant half second playable and a jumping one not. Running an order early breaks the identical simulation.",
+  "practice": [
+   {
+    "question": "Where should the sound system get the random pitch for a footstep?",
+    "answers": [
+     "From its own generator, which the simulation never reads or advances",
+     "From the simulation's generator, so that all players hear the same pitch",
+     "From the command stream, with a new command for each footstep played"
+    ],
+    "why": "Machines play different sounds depending on camera and settings. If playing one advances the game's generator, their simulations part ways."
+   },
+   {
+    "question": "A desync report arrives ten minutes into a match. Which tool saves the most time?",
+    "answers": [
+     "Tagged sync records per system, so both sides' dumps show the first difference",
+     "A larger checksum of the world, so that collisions cannot hide a mismatch",
+     "More frequent full-state transfers, so that the difference is soon overwritten"
+    ],
+    "why": "The cause is usually far from the symptom. A checksum says that they differ; an ordered record of what each system did says where."
+   }
+  ]
  }
 }

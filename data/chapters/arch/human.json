@@ -466,5 +466,49 @@
     "Frame budget"
    ]
   ]
+ },
+ {
+  "slug": "lockstep-architecture",
+  "num": "510",
+  "name": "A simulation built for the network",
+  "level": "deep",
+  "tagline": "Thousands of units over a modem, if every order waits two turns",
+  "text": "Age of Empires wanted eight players and armies of archers on a 28.8k modem. Sending where every unit is would have capped the game at about 250 moving units, so Ensemble sent only the ==commands== and ran the same simulation on every machine. Deterministic lockstep is that idea. This lesson is about what the rest of the program has to look like for it to hold.\n\nThe game is cut into ==communication turns==, separate from drawn frames, typically 200 ms long. An order given during turn 1000 runs on turn 1002, so there is a whole turn to deliver it while everyone keeps animating. A turn cannot end until every machine's orders have arrived, so the slowest computer and the worst link set the pace. Ensemble's ==speed control== had each client report its frame rate and ping, and the host lengthened turns quickly when the network got worse and shortened them slowly when it recovered.\n\nThat shapes the code. Input never touches a unit; it makes a command, and the command is checked when sent and again when run. Nothing inside the simulation may depend on the machine: not the frame rate, the camera, a setting or spare time. Random terrain sounds drawing from the game's random numbers were enough to make machines disagree. The reward is that a recording of commands is a replay and a repro case for a bug.\n\nThe price arrives when two machines differ. A deer placed slightly wrong foraged differently, and minutes later the food counts did not match. The team sifted traces of 50 MB to find such causes, and for its next engine built sync checking into the code from the start. Feel is the other cost, and it was measured early: a steady half second was playable, while a delay that jumped between 80 and 500 ms was not.",
+  "sections": [
+   [
+    "When to use it",
+    "Choose it at the start of a project with many units and few players, where orders can wait a fraction of a second: real-time strategy, factory and city builders, large tactics games. It reaches into every system, so it is expensive to add later. Skip it when players join and leave freely, when a client must not know hidden state, or when controls need an answer within a frame."
+   ],
+   [
+    "Implementation example",
+    "```\n// three layers, one way only\ninput/UI  -> Command{ player, turn, kind, target }     // never edits the world\nturn layer-> run when all players' commands for the turn are here\nsimulation-> step(world, commands)   // no clock, camera, settings or UI\nview      <- reads world, interpolates, plays sounds with its own RNG\n\nSEND_AHEAD = 2\non order:      cmd.turn = turn + SEND_AHEAD; send_to_all(cmd)\nend of turn:   send Done{ turn, avg_frame_ms, worst_ping }\n               every N turns also send hash(world)\nhost:          next_len = rises fast to cover worst_ping,\n                          falls slowly to what the slowest can render\nsync_check(\"random\", rng.state, file, line)   // compiled out in release\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting UI, AI helpers or audio write to the world or draw from its random numbers. Tying turn length to the render rate. Changing turn length in big jumps, which players feel more than a longer steady delay. Keeping a setting that changes rules outside the command stream, so machines run different rules. Removing network metering before the final code is in. Counting on a transport's promise of order and delivery without a test program that checks it. Sending every repeated click: a filter for identical orders cut Ensemble's spikes."
+   ]
+  ],
+  "related": [
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "command-pattern",
+    "Command pattern"
+   ],
+   [
+    "simulation-determinism",
+    "Why does the same input give a different result?"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "rollback-netcode",
+    "Rollback netcode"
+   ]
+  ]
  }
 ]

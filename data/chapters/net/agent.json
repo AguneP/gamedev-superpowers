@@ -650,5 +650,143 @@
    ],
    "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
   }
+ },
+ "ecs-netcode": {
+  "prompt": "Before adding prediction to an ECS game, list every piece of state the predicted frame reads or writes and put it in components: no fields in systems, no statics, one-off state in singleton components. Run predicted systems on a fixed tick in an explicit order with the same code on client and server. Keep per-tick ring buffers of inputs and of the predicted components; on a server state that differs, restore it and re-run only the predicted systems up to the present. Route spawns of effects, sounds and damage into pending-record components that one system drains after simulation, keyed by tick and source so a replay cannot add them twice. Send the last unacknowledged inputs in every packet. For hit tests, rewind entities that have a history component and only those the shot's path can cross, and keep damage as a separate component applied on the server.",
+  "symptoms": [
+   "effects and sounds play twice after a correction",
+   "prediction works for movement but breaks with abilities",
+   "client and server disagree and nobody can find why",
+   "every new ability needs netcode changes",
+   "the killcam or replay world reads the live game's state"
+  ],
+  "engines": {
+   "unity": "Netcode for Entities: put predicted gameplay in PredictedSimulationSystemGroup, filter queries on the Simulate tag so only entities being resimulated run, and use prediction smoothing for corrections. Lag compensation is queried through PhysicsWorldHistorySingleton. Every snapshot can trigger several resimulated ticks, so profile the client's catch-up cost.",
+   "unreal": "Mass gives fragments (data) and stateless processors, but its documentation describes no prediction or rollback: keep predicted characters on CharacterMovementComponent, or write your own tick-stamped history for a fragment set.",
+   "godot": "No built-in ECS or rollback. Keep predicted state in plain data objects stepped from _physics_process in a fixed order, and keep nodes as the view; netfox is an addon with rollback for server-authoritative games."
+  },
+  "vr": "Do not predict or correct the head: it follows the headset on the client. Predict hands and held objects only if a correction can be smoothed where the player cannot feel it snap.",
+  "avoid": "Do not rewrite a working game into ECS to get prediction; put the same discipline (explicit state, one step function, deferred side effects) into the code you have. Do not predict outcomes a player cannot accept having taken back, such as a death.",
+  "verify": "Force a correction every tick in a test build and compare with a run without it: state hashes must match and each effect must be spawned once. Run with 150 ms of added latency and 5% loss and log mispredictions per minute with the component that differed. Grep predicted systems for fields, statics and direct spawn calls; there should be none.",
+  "terms": [
+   "ECS netcode",
+   "entity component system",
+   "command frame",
+   "singleton component",
+   "deferred side effects",
+   "rollback and replay",
+   "client prediction",
+   "misprediction",
+   "time dilation",
+   "input redundancy"
+  ],
+  "levers": [
+   "Fixed tick length: responsiveness against CPU and bandwidth",
+   "How far the client runs ahead: missing inputs on the server against felt delay",
+   "Input redundancy in each packet: hides loss without resends",
+   "Which components are predicted: resimulation cost and how much can be taken back",
+   "Where side effects are created: whether a replay duplicates them",
+   "Quantization: whether client and server compare equal",
+   "Rewind clamp: shooter's accuracy against victims hit behind cover"
+  ],
+  "bar": {
+   "shipped": "Inputs since the last acknowledged state travel in every packet; when the server runs short of inputs it says so and the client simulates slightly faster until the buffer refills; side effects are queued and created in one place; only entities the shot can cross are rewound; above about 220 ms round trip hit impacts wait for the server.",
+   "tells": [
+    "Lost packets become lost button presses",
+    "The same impact effect or sound plays again after a correction",
+    "The server rewinds the whole world for every shot",
+    "A high-ping shooter hits players long after they reached cover"
+   ],
+   "source": "Overwatch Gameplay Architecture and Netcode"
+  }
+ },
+ "who-shot-first": {
+  "prompt": "Before networking a mechanic, draw it as a two-column sequence diagram (client, host) with one-way latency on every arrow. Mark which steps are cosmetic and predicted and which change game state and are decided by the host. For each, name where the round trip is hidden: a wind-up, a camera move, an effect covering the delay, or a shortened timer on the host. If the diagram shows no place where it is paid, expect a warp or a disagreement and redesign. If nothing hides it, propose a change to the mechanic to the designer and state who benefits and who sees it. For replication, treat state as eventually delivered and events as droppable, and rank objects per client by relevance and gameplay rules, with a cap on how many stale low-priority objects may jump into one packet. Test with added latency, jitter and loss and record moments players mark as lag.",
+  "symptoms": [
+   "'I shot first and still died'",
+   "a shield or parry was pressed in time and did not count",
+   "the button feels dead until the server answers",
+   "players warp after a paired animation",
+   "a pile of props suddenly uses the whole packet",
+   "16 players work on the LAN and not over the internet"
+  ],
+  "engines": {
+   "unity": "Netcode for GameObjects: decide in Rpc(SendTo.Server) methods, start the wind-up animation locally, and confirm with NetworkVariable state; measure round trip with NetworkManager.NetworkConfig.NetworkTransport.GetCurrentRtt. Netcode for Entities ranks ghosts by the Importance set on GhostAuthoringComponent.",
+   "unreal": "Start montages locally and confirm through server RPCs and replicated properties; use unreliable multicasts for droppable events. Per-actor NetPriority and GetNetPriority rank what fits a saturated connection; APlayerState::GetPingInMilliseconds gives the round trip estimate.",
+   "godot": "Use @rpc methods to the server for requests, start the animation in the caller, and replicate state with MultiplayerSynchronizer; unreliable RPCs suit droppable events. Godot has no per-object priority, so rank updates in your own code."
+  },
+  "vr": "A hand or head action must show at once on the person doing it. Hide the round trip in the effect on the target, never in the player's own arm.",
+  "avoid": "Do not shorten defensive timers for latency without a cap and the designer's agreement: the other players lose reaction time. Do not use host-decided confirmation in a rollback fighting game, where the frame itself is replayed.",
+  "verify": "For each timed mechanic, script the press on the last frame it should work and run it at 0, 100 and 200 ms round trip: the result must match the client's screen or the design note must say why not. Log bytes per object type per client and check no idle class is in the top five. Confirm an object left alone eventually reaches every client at its final state.",
+  "terms": [
+   "host authority",
+   "prediction",
+   "shot first",
+   "hiding latency",
+   "sequence diagram",
+   "state replication",
+   "unreliable events",
+   "network priority",
+   "relevance",
+   "favor the shooter"
+  ],
+  "levers": [
+   "Who decides each result: fairness against responsiveness",
+   "Where the round trip is hidden in the animation",
+   "Changing timers or rules so latency costs the player who cares less",
+   "Delivery guarantee per message: eventual, none or reliable",
+   "Priority and relevance rules per object",
+   "Which machine hosts: a better host can matter as much as less bandwidth",
+   "Cosmetic smoothing of corrections, kept apart from the simulated position"
+  ],
+  "bar": {
+   "shipped": "Each mechanic is split: the animation starts at once, the result waits for the host, and the delay has a named hiding place or a changed timer. The bandwidth target is met in a full match with no lag marks from testers, using a per-object profiler that replays with the recording.",
+   "tells": [
+    "Every mechanic is networked the same way",
+    "The wind-up only starts when the server replies",
+    "Invulnerability starts later than the player saw it",
+    "Nobody can say why one object was updated late"
+   ],
+   "cost": "Halo: Reach reported a 16-player game without perceived lag at 250 kbit/s total, and about 1.8 ms of one Xbox 360 hardware thread for prioritization on the host at maximum bandwidth.",
+   "source": "I Shot You First: Networking the Gameplay of Halo: Reach"
+  }
+ },
+ "using-ggpo": {
+  "prompt": "Before adding GGPO, separate the simulation from presentation: one step(state, inputs) function on a fixed tick, all state (including RNG position, timers and counters) in one block that can be copied, no statics, no engine physics or animation feeding back. Implement save, load, advance, free and event callbacks. Each frame call ggpo_idle, add the local input, call ggpo_synchronize_input and step only with what it returns and only when it succeeds; call ggpo_advance_frame after every step, including replayed ones. Return a checksum from save. Run ggpo_start_synctest with one frame in development from the first day. Set frame delay with ggpo_set_frame_delay, start at 1 or 2 for action games and make it adjustable. Handle the timesync event by sleeping the given frames, and the interrupted, resumed and disconnected events in the UI.",
+  "symptoms": [
+   "desync a few seconds into an online match",
+   "only one player sees constant teleporting",
+   "sounds and hit effects fire twice",
+   "the game stalls when the opponent's connection dips",
+   "offline is fine, but sync test fails"
+  ],
+  "engines": {
+   "unity": "GGPO is a C/C++ SDK: call it through a native plugin and keep the simulation in plain C# structs or native code stepped by your own tick, with GameObjects as the view. Unity physics and Animator state are not part of what you can save and replay this way.",
+   "unreal": "Add it as a third-party library in a module and run the fight simulation as your own code, outside actor replication and CharacterMovement. Drive actors from the state after the step.",
+   "godot": "Bind the SDK through GDExtension, or use an addon: netfox has rollback for server-authoritative games, which is a different topology from GGPO's peer-to-peer."
+  },
+  "vr": "Rollback applies to hands and thrown objects only if they are in your own simulation. Keep the head local and never rewind the camera.",
+  "avoid": "Do not add it to a game with a server, many players or a large physics world. Do not bolt it on after release without budgeting for serialization and optimization work; NetherRealm put the retrofit of Mortal Kombat at several person-years.",
+  "verify": "Sync test runs a whole match with inputs mashed and reports no difference. Time save, load and step: save plus seven steps must fit in the frame with room for rendering. Two clients with 100 ms added latency and 2% loss finish ten matches with equal checksums. Count effects per hit during rollbacks: exactly one.",
+  "terms": [
+   "GGPO",
+   "rollback library",
+   "save state",
+   "load state",
+   "advance frame",
+   "sync test",
+   "input delay",
+   "prediction limit",
+   "time sync",
+   "peer to peer"
+  ],
+  "levers": [
+   "Frame delay: felt lag against how often and how far it rolls back",
+   "Cost of one step and one save: how many frames you can replay",
+   "Move start-up frames: how visible a correction is",
+   "Time sync: whether rollbacks are shared by both players",
+   "What is in the saved state: determinism",
+   "Connection filtering and relays: how long rollbacks get"
+  ]
  }
 }

@@ -293,5 +293,59 @@
    "AAudio",
    "real-time audio thread"
   ]
+ },
+ "baked-reverb": {
+  "prompt": "Decide first what must change with the space: decay time, wet level, both at the source and the listener. For a small static game, place reverb volumes with presets and blend them. Otherwise bake: tag only geometry that shapes the sound, give it acoustic materials, place probes where the listener can stand (for example from the navmesh), simulate offline and store either impulse responses per room or a few parameters per probe. At run time look up and blend probes, never across walls, and drive a small fixed set of shared reverb buses by send levels in place of one reverb per source. Give designers per-space overrides. Put the bake in the build and fail or warn when geometry changed after it. Log the memory of the acoustic data and the audio thread time.",
+  "symptoms": [
+   "every room sounds the same",
+   "a huge hall sounds dry",
+   "reverb jumps when crossing a doorway",
+   "a sound from another room has the listener's room on it",
+   "designers cannot keep up with drawing reverb zones",
+   "a wall blown open still sounds closed",
+   "convolution reverb makes the audio thread crackle"
+  ],
+  "engines": {
+   "unity": "AudioReverbZone blends a preset between a min and max distance. Steam Audio adds geometry and material tagging, probe batches and baked reverb, with a mixer effect named Steam Audio Reverb.",
+   "unreal": "Convolution reverb is a submix effect fed by an impulse response asset (SubmixEffectConvolutionReverbPreset); route sends to a reverb submix. Long responses cost more, so share a few submixes.",
+   "godot": "Area3D has reverb_bus_enabled, reverb_bus_name, reverb_bus_amount and reverb_bus_uniformity, sending audio in the area to a bus with AudioEffectReverb (room_size, damping, wet, dry). There is no built-in acoustic baking."
+  },
+  "vr": "Headphones expose a wrong room quickly. Reverb that arrives from a direction and stays put while the head turns matters more than a longer tail, so test with head movement and budget the audio thread for it.",
+  "avoid": "Do not simulate rays every frame when the level does not move. Do not add reverb to interface sounds, and do not let it cover a cue the player needs, such as footsteps or speech.",
+  "verify": "Walk a fixed route from a small room through a doorway to a large hall with a repeating click and record the output: the decay time must change smoothly and no step may exceed what you can hear as a jump. Put a source in the hall and the listener outside: the tail must still be long. Compare baked decay times with the room sizes and materials. Check the audio thread has no dropouts with every bus active.",
+  "terms": [
+   "room acoustics",
+   "reverb",
+   "impulse response",
+   "convolution reverb",
+   "baked reverb",
+   "acoustic probes",
+   "decay time",
+   "RT60",
+   "wet dry",
+   "Steam Audio",
+   "reverb zone"
+  ],
+  "levers": [
+   "Decay time: how large and hard the space feels",
+   "Wet to dry ratio: how far away the source seems",
+   "Probe spacing: memory and bake time against detail",
+   "Acoustic materials: often a bigger change than the ray count",
+   "Number of reverb buses: cost against how many spaces can coexist",
+   "Pre-delay and early reflections: the size of the room before the tail",
+   "Mix priority: speech and cues against realism",
+   "Occlusion: whether the direct sound gets through at all"
+  ],
+  "bar": {
+   "shipped": "Reverb follows both the source and the listener, comes from the level's geometry and materials, moves smoothly through doorways and between indoors and outdoors, and designers can override any space that needs to feel different.",
+   "tells": [
+    "One preset per box with audible switching at the edge",
+    "The listener's room applied to distant sounds",
+    "A physically correct tail that buries dialog",
+    "No override for the space that sounds wrong"
+   ],
+   "cost": "Gears of War 4 shipped Triton with most maps at 100 to 110 MB of acoustic data, baked in about four hours on 100 machines.",
+   "source": "Gears of War 4, Project Triton: Pre-Computed Environmental Wave Acoustics"
+  }
  }
 }

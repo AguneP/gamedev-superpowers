@@ -329,6 +329,46 @@
   ]
  },
  {
+  "slug": "using-ggpo",
+  "num": "509",
+  "name": "Using a rollback library: GGPO",
+  "level": "core",
+  "tagline": "Hand the library your inputs, and give it a way to rewind your game",
+  "text": "You have a two-player game that feels right offline and sluggish online, and you have heard that ==rollback== fixes it. Rollback guesses the other player's buttons, and when the guess was wrong, it restores an old frame and runs forward again. Writing the guessing, the packets and the clock sync yourself is a project of its own. ==GGPO==, Tony Cannon's library, now free under the MIT license, does that part.\n\nThe deal is narrow. You tell the library your local inputs each frame, ask it which inputs to use for every player, run one step of your game, and tell it you did. It asks three things of you through callbacks: ==save== the whole game state into a buffer, ==load== it back, and ==advance== one frame without drawing. When a rollback is needed, it loads and calls advance until you are back in the present.\n\nThe library does not make your game able to do this. The simulation has to be deterministic, all of its state has to be in what you save, and a step has to be cheap enough to run several times inside one frame. A static counter in one function, a random generator you forgot to save or a sound played from inside the step will each break it. GGPO's ==sync test== mode helps: it rolls back one frame on every frame, offline, and stops when the two runs disagree.\n\nDesign feels it too. Iron Galaxy shipped Divekick with GGPO, and its designer later said the instant start of its jumps and kicks made rollbacks look like teleports; a few frames of start-up would have hidden much of it.",
+  "sections": [
+   [
+    "When to use it",
+    "Use GGPO or a library like it for a peer-to-peer game of two to four players with a small state and tight timing: fighting games, versus platformers, arcade sports. It caps prediction at 8 frames and a session at 4 players, and the repository builds on Windows. Pick something else for a server-authoritative game, for large worlds or for an engine whose physics you cannot save and replay."
+   ],
+   [
+    "Implementation example",
+    "```\n// every callback is required, even if it only returns true\ncb.save_game_state = [](buf, len, checksum, frame) { copy state into *buf; };\ncb.load_game_state = [](buf, len)                  { copy buf over state; };\ncb.advance_frame   = [](flags) { inputs = sync(); step(state, inputs);\n                                 ggpo_advance_frame(s); };   // no drawing, no sound\n\n// once per frame\nggpo_idle(s, ms_to_spare);            // packets and rollbacks happen here\nr = ggpo_add_local_input(s, me, &pad, sizeof pad);\nif (GGPO_SUCCEEDED(r)) r = ggpo_synchronize_input(s, all, sizeof all, &gone);\nif (GGPO_SUCCEEDED(r)) {\n    step(state, all);                 // use these inputs, not the pad\n    ggpo_advance_frame(s);\n}                                     // else: do not advance this frame\nrender(state);\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stepping the game with the pad you just read instead of the inputs the library returned. Advancing anyway when synchronize returns an error, which usually means the prediction limit is reached. Saving pointers into memory that has moved. Leaving the random generator's position, a static or a timer out of the saved state. Playing effects from inside advance, so they repeat. Ignoring the time sync event, so one player runs ahead and takes all the rollbacks."
+   ]
+  ],
+  "related": [
+   [
+    "rollback-netcode",
+    "Rollback netcode"
+   ],
+   [
+    "simulation-determinism",
+    "Why does the same input give a different result?"
+   ],
+   [
+    "deterministic-lockstep",
+    "Deterministic lockstep and input replays"
+   ],
+   [
+    "nat-traversal",
+    "NAT traversal and relays"
+   ]
+  ]
+ },
+ {
   "slug": "snapshot-delta-compression",
   "num": "277",
   "name": "Snapshot compression and delta encoding",
@@ -449,6 +489,90 @@
    [
     "fixed-timestep",
     "Fixed timestep"
+   ]
+  ]
+ },
+ {
+  "slug": "ecs-netcode",
+  "num": "506",
+  "name": "Netcode in an ECS: Overwatch",
+  "level": "deep",
+  "tagline": "Keep netcode in a few systems by keeping state out of them",
+  "text": "Prediction means your client runs your own movement before the server has answered, and when the answer disagrees, it goes back and runs those frames again. That only works if you can find everything a frame depends on. In a codebase where each object hides state inside itself and calls whatever it likes, you cannot: one forgotten member variable or one sound spawned twice, and the replay is wrong.\n\nBlizzard built Overwatch on an ==entity component system==: components hold state and have no behavior, systems hold behavior and have no state. Timothy Ford's GDC 2017 talk is about what that rule bought. State that only exists once, like the buttons held this frame, moved into ==singleton components==. Large side effects were ==deferred==: code that wants an impact effect only writes a record, and one system later in the frame creates them all. When netcode replays a frame, there are few places where something can leak out.\n\nThe simulation runs in fixed ==command frames== of 16 ms, and the client runs ahead of the server by half the round trip plus one buffered frame. It keeps a ring of its inputs and movement states. If the server's answer differs, it restores that state and replays the inputs up to the present. For shots, the server rewinds every entity that carries a movement state, doors and platforms included, while taking damage is a separate component handled later. Ford says that only a handful of the game's many systems deal with netcode at all.\n\nThe price is discipline. Ford's team spent about a year and a half settling its rules, changed how entity creation worked after ship, and keeps old code that does not fit behind proxy components. Nor is the game strictly deterministic: it is deterministic enough that mispredictions are rare, and the server corrects the rest.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when a server-authoritative action game predicts more than plain movement: abilities, weapons or projectiles that have to be rewound and replayed. It also pays off when two simulations must run side by side, as Overwatch's killcam does. A game that only predicts a character can use the engine's character movement, and converting a working object-oriented game to ECS just to get netcode is rarely worth it."
+   ],
+   [
+    "Implementation example",
+    "```\n// components: data only\nInput   { buttons, aim }                 // singleton\nMove    { pos, vel, stun; history[] }    // has history, so it can be rewound\nPending { impacts[], damage[] }          // side effects wait here\n\n// one fixed command frame, the same code on client and server\nfor s in predicted_systems:\n    s.run(world, frame)                  // no fields in s; all state is in world\n\n// client, when the server's state for frame f arrives\nif server.move != history[f].move:\n    move = server.move\n    for g in f+1 .. now:\n        Input = inputs[g]\n        for s in predicted_systems: s.run(world, g)\n\n// once per frame, never inside a replay\nresolve_impacts(Pending.impacts)         // one call site, can be budgeted\napply_damage(Pending.damage)             // server only\n```"
+   ],
+   [
+    "Common mistakes",
+    "Leaving state in a system or a static, so a replay starts from the present instead of the past. Spawning effects and sounds from inside predicted code, so they play once per replay. Iterating entities in an order that differs between client and server. Predicting damage or death on the client and then taking it back. Using the ECS as the structure for everything, including physics, pathfinding and audio internals, which have their own data and only need a thin component in front."
+   ]
+  ],
+  "related": [
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "entity-component-system",
+    "Entity component system"
+   ],
+   [
+    "who-shot-first",
+    "Who shot first: Halo: Reach networking"
+   ]
+  ]
+ },
+ {
+  "slug": "who-shot-first",
+  "num": "507",
+  "name": "Who shot first: Halo: Reach networking",
+  "level": "deep",
+  "tagline": "Decide who is right, then decide where the delay hides",
+  "text": "You press the trigger to raise your shield, you see the grenade coming, you are sure you made it, and you die. Your screen and the host's screen disagree, and only one of them can count. Halo: Reach had one of the players' consoles as the host, 16 players, consumer connections and hundreds of objects that can stop a bullet.\n\nDavid Aldridge's GDC 2011 talk starts from a split that many games copy. The ==host decides== anything a cheater would want: health, damage, projectiles. Clients ==predict== what has to feel immediate. Then, for each mechanic, you ask ==where the lag is hiding==. A round trip has to go somewhere. Throwing a grenade starts the arm moving at once, but the grenade leaves the hand only when the host says so, and players did not notice because the arm fills the screen meanwhile. If you find no place where the lag went, you have not removed it: you owe it, and it comes back as a warp or two screens that disagree.\n\nArmor lock shows how hard that can be. Predicting the whole shield on the client failed, and so did waiting for the host, which was in the public beta: players saw their button press and still took the grenade. The shipped fix changed the game. The host ==shortens the wind-up== by the measured round trip, so the shield appears when its owner expects it. Everyone else sees it a few frames early and hardly cares.\n\nThe other half is bandwidth. State updates are only guaranteed to arrive eventually and events may be dropped, so the host can rank every object for every client and fill each packet from the top. That buys a 16-player game in about 250 kbit/s, at the price of real work: special cases built up from player complaints, priority calculations that cost CPU, and tools to find out why something looked laggy.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this way of deciding for any server or host authoritative action game, feature by feature, before writing its netcode. It matters most for timed defensive moves, throws, melee trades and paired animations. It matters less in co-op, where trusting the client costs little, and it does not apply to lockstep or rollback games, where every machine runs the same simulation."
+   ],
+   [
+    "Implementation example",
+    "```\n// a shield with a 3-frame wind-up, host authoritative\n// client\non button:  play windup_anim            // at once: cosmetic\n            send RequestShield\non ShieldOn from host: show shield, become solid\n\n// host\non RequestShield from p:\n    delay = max(0, WINDUP - rtt_frames(p))   // pay the round trip here\n    after delay: p.invulnerable = true\n                 broadcast ShieldOn(p)\n```\nThe cost is explicit: everyone but p sees a shorter wind-up, and a very high ping removes it. Cap how much you give away."
+   ],
+   [
+    "Common mistakes",
+    "Predicting a result on the client with no plan for the answer being no. Waiting for the host before showing anything at all, so the button feels broken. Hiding the lag from the wrong player: the one who pressed the button cares about the exact frame, the others rarely do. Sending everything reliably, which builds a queue on a bad line. One priority for a whole class of objects, which once let idle grenades on the ground eat about a fifth of Reach's bandwidth. Judging lag by whether the testers won."
+   ]
+  ],
+  "related": [
+   [
+    "ecs-netcode",
+    "Netcode in an ECS: Overwatch"
+   ],
+   [
+    "state-sync-priority",
+    "State sync with a priority accumulator"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation (server rewind)"
+   ],
+   [
+    "client-prediction",
+    "Client-side prediction and reconciliation"
+   ],
+   [
+    "authority-models",
+    "Who decides what is true"
    ]
   ]
  },

@@ -206,5 +206,96 @@
    "rewind",
    "desync detection"
   ]
+ },
+ "crash-reporting": {
+  "prompt": "Use the engine's crash reporter or an existing SDK (Crashpad, Breakpad or a service built on them) before writing anything. Run capture out of process where the platform allows. In the build pipeline, archive symbol files from unstripped binaries for every distributed build, keyed by the identifier the dump will carry, and fail the build if the upload fails. Attach small annotations while the game runs: build, platform, GPU and driver, level, mode, memory in use, last few actions; never names, chat or tokens. Ask consent before upload, keep the dump until answered and state what it may contain. Limit repeat uploads per client. On the server symbolicate, group by the top frames in your own code, and rank groups by distinct installs and build. Add a developer command that crashes on purpose in each way you care about: null read, stack overflow, assert, out of memory, hang.",
+  "symptoms": [
+   "players say the game just closes and nothing reproduces",
+   "crash reports are only hexadecimal addresses",
+   "the dump from last month's build cannot be read",
+   "crashes in the field but never in the editor",
+   "one crash floods the reports and hides the others",
+   "no report arrives after some crashes"
+  ],
+  "engines": {
+   "unity": "Player logs are written by default (Application.consoleLogPath gives the location). For native crashes add an SDK such as Sentry for Unity, and generate and upload symbols for every build; on Android Unity can package symbol files for libunity and libil2cpp.",
+   "unreal": "Enable Include Crash Reporter under Project Settings > Packaging, point the Crash Report Client at your endpoint, add game context with FPlatformCrashContext::SetGameData, and keep each build's symbols. Ensures report without crashing.",
+   "godot": "Sentry's Godot SDK captures native crashes with minidumps on Windows and Linux and script errors with GDScript stack traces. Keep the symbols of the export templates you ship."
+  },
+  "vr": "Log the headset, runtime and its version as annotations. A crash in VR drops the player into the headset's home space, so ask about upload on the next launch in the headset.",
+  "avoid": "Do not build your own unwinder or dump format. Do not collect full memory dumps from players by default. Do not add a custom handler over the engine's without checking which of the two will run.",
+  "verify": "On a clean machine with a release build, trigger each deliberate crash and confirm a report arrives with function names and line numbers. Confirm that declining consent sends nothing. Delete the local build and symbolicate from the archive alone. Crash in a loop ten times and check the client throttles and the server counts one install.",
+  "terms": [
+   "crash reporting",
+   "minidump",
+   "symbolication",
+   "symbol server",
+   "PDB",
+   "dSYM",
+   "Crashpad",
+   "Breakpad",
+   "stack trace",
+   "crash signature",
+   "out of process handler"
+  ],
+  "levers": [
+   "Where the handler runs: whether a broken process can still report",
+   "What the dump includes: diagnosis against size and privacy",
+   "Symbol archiving: whether any report can be read",
+   "Annotations: how fast a crash can be reproduced",
+   "Grouping rule: one bug as one group",
+   "Consent and throttling: how many reports you get",
+   "Ranking by affected players: what gets fixed first"
+  ],
+  "bar": {
+   "shipped": "The handler runs in its own process; every distributed build has its symbols archived; reports carry build and game context; upload waits for consent and is throttled; the server symbolicates and groups them.",
+   "tells": [
+    "Addresses with no function names",
+    "A report count with no count of affected installs",
+    "A dump written by the crashed thread",
+    "Nobody has crashed a release build on purpose to test the path"
+   ],
+   "source": "Crashpad Overview Design"
+  }
+ },
+ "asset-pipeline-at-scale": {
+  "prompt": "Measure before changing: time a one-asset edit until it is visible in the running game, a no-change build and a clean build, and log for every rebuilt step which input changed and how long it took. Sort by fan-out: the inputs whose change rebuilds the most. Cut or split those (shared headers of data, giant atlases, one manifest that every asset reads), or resolve the reference at load time in development. Share derived results with the engine's cache before writing one. Separate fast local iteration from the shipping build and keep their outputs comparable in CI. Emit a queryable table from each build with asset, location, cost fields and last author; add the team's budgets as saved queries and report counts over time.",
+  "symptoms": [
+   "changing one texture rebuilds half the game",
+   "everyone recompiles the same shaders",
+   "nobody knows which asset made the level slow",
+   "broken content is found weeks after it was added",
+   "a fresh checkout takes hours to open",
+   "merging two branches breaks content"
+  ],
+  "engines": {
+   "unity": "Unity Accelerator caches imported assets, compiled shader variants and texture compression for a team. Addressables control what each bundle depends on; check for duplicated dependencies between groups.",
+   "unreal": "Share the Derived Data Cache through Zen Storage Server, and use the Reference Viewer and Size Map to find hard references that pull in large parts of the game; soft references and Primary Assets cut them.",
+   "godot": "Imports are cached under res://.godot/imported/ for each checkout. Keep .import files in version control, cache that folder in CI and write content checks as an editor script over the scenes."
+  },
+  "vr": "Put the headset budgets (triangles per view, texture memory, draw calls) into the saved queries, so a PC-only asset is caught when it is added and not at certification.",
+  "avoid": "Do not write your own build graph, cache server or asset database for a team that fits in one room until the engine's has been measured and found short. Do not block commits on budget rules that have many honest exceptions; report them.",
+  "verify": "Change one leaf texture and assert that the rebuilt list holds only what uses it. Build twice with no change: nothing rebuilds. On a second clean machine with the shared cache, record the time and hit rate. Plant an over-budget mesh and check that the next report names it, its map and its position.",
+  "terms": [
+   "dependency graph",
+   "incremental build",
+   "cache hit rate",
+   "derived data cache",
+   "asset audit",
+   "content budget",
+   "burndown",
+   "local iteration",
+   "hard reference",
+   "fan-out"
+  ],
+  "levers": [
+   "Edges in the dependency graph: how much one change rebuilds",
+   "Granularity of outputs: rebuild cost against file count",
+   "Shared cache: work done once per team",
+   "Deferring work to load time in development: iteration against fidelity",
+   "Where checks run: at export, on commit or on the built world",
+   "Who sees the report: whether problems get fixed",
+   "Branch strategy: isolation against merge pain"
+  ]
  }
 }

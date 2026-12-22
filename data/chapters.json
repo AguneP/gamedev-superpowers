@@ -261,6 +261,7 @@
      "voice-limiting",
      "adaptive-music",
      "hrtf-spatial-audio",
+     "baked-reverb",
      "audio-latency"
     ]
    }
@@ -434,7 +435,8 @@
      "service-locator-and-dependency-injection",
      "data-oriented-design",
      "entity-component-system",
-     "memory-arenas-and-pools"
+     "memory-arenas-and-pools",
+     "lockstep-architecture"
     ]
    },
    "tools": {
@@ -447,7 +449,9 @@
      "asset-pipeline",
      "telemetry-heatmaps",
      "automated-playtest-bots",
-     "replay-systems"
+     "replay-systems",
+     "crash-reporting",
+     "asset-pipeline-at-scale"
     ]
    }
   }
@@ -641,9 +645,12 @@
      "state-sync-priority",
      "lag-compensation",
      "nat-traversal",
+     "using-ggpo",
      "snapshot-delta-compression",
      "deterministic-lockstep",
      "rollback-netcode",
+     "ecs-netcode",
+     "who-shot-first",
      "server-transfer",
      "host-migration"
     ]

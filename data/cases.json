@@ -154,7 +154,8 @@
    "fixed-timestep",
    "data-oriented-design",
    "entity-component-system",
-   "untangling-the-update-loop"
+   "untangling-the-update-loop",
+   "ecs-netcode"
   ],
   "takeaway": "An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame.",
   "problem": "Fast abilities and competitive hit detection need a game state that can be rewound and simulated again. Some systems also kept state of their own behind global accessors, and when the killcam added a second game world, that code broke.",
@@ -316,7 +317,8 @@
   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
   "concepts": [
    "client-prediction",
-   "network-interpolation"
+   "network-interpolation",
+   "who-shot-first"
   ],
   "takeaway": "Deciding per feature what to predict, what to keep authoritative and how to prioritize replication made 16-player console matches feel fair.",
   "problem": "In 16-player console matches over consumer connections, naive client authority invites cheating while pure server authority feels sluggish.",
@@ -2357,5 +2359,37 @@
   "problem": "Noise filters did not look like terrain, which gets its shape from water and weather moving soil.",
   "takeaway": "McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with.",
   "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by an untimed estimate, and the author says the result was probably not the best-looking erosion."
+ },
+ {
+  "game": "Gears of War 4",
+  "studio": "The Coalition",
+  "venue": "GDC 2017",
+  "concepts": [
+   "baked-reverb",
+   "sound-occlusion"
+  ],
+  "title": "Gears of War 4, Project Triton: Pre-Computed Environmental Wave Acoustics",
+  "by": "Nikunj Raghuvanshi and John Tennant",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=qCUEGvIgco8",
+  "problem": "Reverb volumes drawn by hand could not follow complex maps, and simulating sound waves while the game ran had cost a full core and gigabytes for a few rooms.",
+  "takeaway": "Triton simulates waves offline from probes on the navigation mesh and stores a few perceptual numbers per source and listener pair, such as occlusion and decay time, which drive a small set of ordinary reverbs. Sound designers can then reshape those numbers.",
+  "tradeoff": "Bakes took about four hours on 100 machines and most maps held 100 to 110 MB of acoustic data. Tuning many reverbs proved the main risk, so the team cut from twelve to six before shipping."
+ },
+ {
+  "game": "The Witcher 3: Wild Hunt",
+  "studio": "CD Projekt Red",
+  "venue": "GDC 2015",
+  "concepts": [
+   "asset-pipeline-at-scale",
+   "level-of-detail"
+  ],
+  "title": "The Witcher 3: Optimizing Content Pipelines for Open-World Games",
+  "by": "Martin Thorzen",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=p8CMYD_5gE8",
+  "problem": "An open world with about 500,000 placed entities hid costly content that no export check caught.",
+  "takeaway": "A script walked the built world, wrote the properties of every entity and component into a SQL database, and let anyone query it, plot the hits on the map and jump there in the editor. Fixed weekly queries gave a burndown chart.",
+  "tradeoff": "It was built in a hurry during production: text dumps reached 2 GB, one bad line stopped the database, and artists had to wait for the next build to see a fix counted."
  }
 ]

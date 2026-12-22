@@ -756,5 +756,158 @@
    "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
    "why": "A shipped shooter's priority system: what raises an object's score for each client, and the special cases players forced."
   }
+ ],
+ "ecs-netcode": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "The source of this lesson: the ECS rules, singletons and deferment from minute 1, the clock, prediction and input loss from minute 25, hit registration from minute 35."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to prediction",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Netcode for Entities 1.5",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html",
+   "why": "A shipping ECS netcode package: the client running ahead by a few ticks, rollback and replay, and what resimulation costs."
+  },
+  {
+   "kind": "docs",
+   "title": "Prediction in Netcode for Entities",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Netcode for Entities 1.5",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html",
+   "why": "Which systems belong in the predicted group and which entities a resimulated tick touches."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Mass Entity",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "why": "Unreal's data-oriented framework: fragments hold data, processors are stateless. Read what it gives you before planning netcode on it."
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature."
+  }
+ ],
+ "who-shot-first": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "why": "The source of this lesson. Protocols from minute 15, priority from 21, grenade, armor lock and assassinations from 26, the four design rules from 52, tools and savings from 57."
+  },
+  {
+   "kind": "talk",
+   "title": "I Shot You First (GDC Vault page)",
+   "by": "David Aldridge",
+   "year": 2011,
+   "venue": "GDC 2011",
+   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+   "why": "The session's own page, with the official summary."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "The dedicated-server contrast: it predicts abilities and hits and takes mispredictions back."
+  },
+  {
+   "kind": "article",
+   "title": "Source Multiplayer Networking",
+   "by": "Valve",
+   "year": 2024,
+   "venue": "Valve Developer Community",
+   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "why": "Prediction, interpolation and lag compensation in another shipped engine, and the oddities each one causes."
+  },
+  {
+   "kind": "article",
+   "title": "State Synchronization",
+   "by": "Glenn Fiedler",
+   "year": 2015,
+   "venue": "Gaffer On Games",
+   "url": "https://gafferongames.com/post/state_synchronization/",
+   "why": "A small, complete version of ranking state updates into a packet."
+  }
+ ],
+ "using-ggpo": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "GGPO Developer Guide",
+   "by": "Tony Cannon and GGPO contributors",
+   "year": 2019,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+   "why": "The integration in order: callbacks, the per-frame calls, frame delay, keeping state apart and the sync test."
+  },
+  {
+   "kind": "code",
+   "title": "ggponet.h",
+   "by": "GroundStorm Studios",
+   "year": 2009,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h",
+   "why": "Every call and callback with its contract, and the limits: 4 players, 8 predicted frames, 32 spectators."
+  },
+  {
+   "kind": "code",
+   "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
+   "by": "Tony Cannon and GGPO contributors",
+   "year": 2019,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://github.com/pond3r/ggpo",
+   "why": "The source, the Vector War sample and the MIT license."
+  },
+  {
+   "kind": "article",
+   "title": "Netcode: developer interview with Iron Galaxy",
+   "by": "Infil, with Ramón Franco and Adam Heart",
+   "year": 2019,
+   "venue": "words.infil.net",
+   "url": "https://words.infil.net/w02-netcode-p6.html",
+   "why": "What shipping GGPO games taught two developers, including what move start-up does to how a rollback looks."
+  },
+  {
+   "kind": "talk",
+   "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+   "by": "Michael Stallone",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+   "why": "Rollback built in-house and added to a shipped game: serialization, optimization and desync hunting."
+  },
+  {
+   "kind": "code",
+   "title": "netfox",
+   "by": "Fox's Sake Studio",
+   "year": 2025,
+   "venue": "GitHub (foxssake/netfox)",
+   "url": "https://github.com/foxssake/netfox",
+   "why": "A Godot addon with rollback in a client-server setup, to compare with GGPO's peer-to-peer one."
+  }
  ]
 }
