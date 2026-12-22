@@ -442,7 +442,8 @@
      "asset-pipeline",
      "telemetry-heatmaps",
      "automated-playtest-bots",
-     "replay-systems"
+     "replay-systems",
+     "crash-reporting"
     ]
    }
   }

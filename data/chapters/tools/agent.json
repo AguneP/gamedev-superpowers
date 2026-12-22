@@ -206,5 +206,56 @@
    "rewind",
    "desync detection"
   ]
+ },
+ "crash-reporting": {
+  "prompt": "Use the engine's crash reporter or an existing SDK (Crashpad, Breakpad or a service built on them) before writing anything. Run capture out of process where the platform allows. In the build pipeline, archive symbol files from unstripped binaries for every distributed build, keyed by the identifier the dump will carry, and fail the build if the upload fails. Attach small annotations while the game runs: build, platform, GPU and driver, level, mode, memory in use, last few actions; never names, chat or tokens. Ask consent before upload, keep the dump until answered and state what it may contain. Limit repeat uploads per client. On the server symbolicate, group by the top frames in your own code, and rank groups by distinct installs and build. Add a developer command that crashes on purpose in each way you care about: null read, stack overflow, assert, out of memory, hang.",
+  "symptoms": [
+   "players say the game just closes and nothing reproduces",
+   "crash reports are only hexadecimal addresses",
+   "the dump from last month's build cannot be read",
+   "crashes in the field but never in the editor",
+   "one crash floods the reports and hides the others",
+   "no report arrives after some crashes"
+  ],
+  "engines": {
+   "unity": "Player logs are written by default (Application.consoleLogPath gives the location). For native crashes add an SDK such as Sentry for Unity, and generate and upload symbols for every build; on Android Unity can package symbol files for libunity and libil2cpp.",
+   "unreal": "Enable Include Crash Reporter under Project Settings > Packaging, point the Crash Report Client at your endpoint, add game context with FPlatformCrashContext::SetGameData, and keep each build's symbols. Ensures report without crashing.",
+   "godot": "Sentry's Godot SDK captures native crashes with minidumps on Windows and Linux and script errors with GDScript stack traces. Keep the symbols of the export templates you ship."
+  },
+  "vr": "Log the headset, runtime and its version as annotations. A crash in VR drops the player into the headset's home space, so ask about upload on the next launch in the headset.",
+  "avoid": "Do not build your own unwinder or dump format. Do not collect full memory dumps from players by default. Do not add a custom handler over the engine's without checking which of the two will run.",
+  "verify": "On a clean machine with a release build, trigger each deliberate crash and confirm a report arrives with function names and line numbers. Confirm that declining consent sends nothing. Delete the local build and symbolicate from the archive alone. Crash in a loop ten times and check the client throttles and the server counts one install.",
+  "terms": [
+   "crash reporting",
+   "minidump",
+   "symbolication",
+   "symbol server",
+   "PDB",
+   "dSYM",
+   "Crashpad",
+   "Breakpad",
+   "stack trace",
+   "crash signature",
+   "out of process handler"
+  ],
+  "levers": [
+   "Where the handler runs: whether a broken process can still report",
+   "What the dump includes: diagnosis against size and privacy",
+   "Symbol archiving: whether any report can be read",
+   "Annotations: how fast a crash can be reproduced",
+   "Grouping rule: one bug as one group",
+   "Consent and throttling: how many reports you get",
+   "Ranking by affected players: what gets fixed first"
+  ],
+  "bar": {
+   "shipped": "The handler runs in its own process; every distributed build has its symbols archived; reports carry build and game context; upload waits for consent and is throttled; the server symbolicates and groups them.",
+   "tells": [
+    "Addresses with no function names",
+    "A report count with no count of affected installs",
+    "A dump written by the crashed thread",
+    "Nobody has crashed a release build on purpose to test the path"
+   ],
+   "source": "Crashpad Overview Design"
+  }
  }
 }

@@ -403,5 +403,71 @@
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   }
+ ],
+ "crash-reporting": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "Crashpad Overview Design",
+   "by": "Crashpad authors",
+   "year": 2025,
+   "venue": "Chromium source",
+   "url": "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md",
+   "why": "Why capture runs in another process, what goes in a snapshot, the cases that leave no report, throttling and consent."
+  },
+  {
+   "kind": "docs",
+   "title": "Getting started with Breakpad",
+   "by": "Breakpad authors",
+   "year": 2025,
+   "venue": "Chromium source",
+   "url": "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md",
+   "why": "The three parts of the pipeline, client, symbol dumper and processor, and what a minidump holds."
+  },
+  {
+   "kind": "docs",
+   "title": "MiniDumpWriteDump function",
+   "by": "Microsoft",
+   "year": 2024,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump",
+   "why": "The Windows call and why to make it from another process."
+  },
+  {
+   "kind": "docs",
+   "title": "Custom Symbol Stores and Symbol Servers",
+   "by": "Microsoft",
+   "year": 2024,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers",
+   "why": "How debuggers find the symbols that match a module."
+  },
+  {
+   "kind": "docs",
+   "title": "Crash Reporting in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine",
+   "why": "What a report contains, packaging the reporter client and adding game data."
+  },
+  {
+   "kind": "docs",
+   "title": "Sentry for Godot Engine",
+   "by": "Sentry",
+   "year": 2026,
+   "venue": "Sentry Docs",
+   "url": "https://docs.sentry.io/platforms/godot/",
+   "why": "A hosted option for Godot: which platforms get native crashes and script errors."
+  },
+  {
+   "kind": "article",
+   "title": "Whose bug is this anyway?!?",
+   "by": "Patrick Wyatt",
+   "year": 2012,
+   "venue": "Code of Honor",
+   "url": "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway",
+   "why": "Crash reports from Guild Wars players, compiler surprises and the hardware failures hiding among them."
+  }
  ]
 }

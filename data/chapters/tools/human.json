@@ -382,5 +382,45 @@
     "Seeded noise"
    ]
   ]
+ },
+ {
+  "slug": "crash-reporting",
+  "num": "512",
+  "name": "Crash reporting and minidumps",
+  "level": "deep",
+  "tagline": "The crash happens on a stranger's PC, so bring enough of it home to debug",
+  "text": "A player writes that the game \"just closes\". You cannot reproduce it, you do not know their driver, and most players write nothing at all. A ==crash reporter== turns that silence into a file: what was loaded, what every thread was doing and why the process died.\n\nThe usual file is a ==minidump==: the list of loaded modules, each thread's registers and stack memory and some facts about the machine, small enough to upload. By itself it is a column of addresses. Turning them back into functions and lines is ==symbolication==, and it needs the symbol files of exactly that build, which you keep on your side and never ship. Lose the symbols of a released build and its crashes stay unreadable.\n\nThe awkward part is writing the file from a process that is already broken. Its memory may be corrupt and its stack may be gone, so Crashpad, the Chromium project's library, does the work in a ==second process== that watches the game. Even then some deaths leave nothing: a smashed stack or a hard fail-fast can end the process before any handler runs.\n\nReports also need reading. ArenaNet's Guild Wars offered to send one after a crash, and some described things that could not happen. The team added a small self-test to the game loop, computing known answers in a block of memory. It failed on about 1% of the computers that ran the game: bad memory, overclocking, heat. Those players were told about their hardware, and the programmers stopped chasing bugs that were not theirs.",
+  "sections": [
+   [
+    "When to use it",
+    "Add it before the first build leaves your team, because the first hardware you do not own is where crashes start. Use your engine's reporter or a hosted service unless you have a reason to run the server yourself. A web game needs error and stack collection with source maps instead of minidumps, and console platforms bring their own reporting and rules."
+   ],
+   [
+    "Implementation example",
+    "```\n// at build time, for every build you hand to anyone\nbuild_id = hash(commit, config, platform)\narchive(symbols_from_unstripped_binaries, key=build_id)   // PDB, dSYM, ELF\n\n// at start-up\nstart_handler_process(database_dir, upload_url)           // not inside the game\nannotate(\"build\", build_id)\n\n// while playing: cheap facts, set before anything can crash\nannotate(\"level\", name);  annotate(\"gpu\", adapter);  annotate(\"last_action\", a)\n\n// next launch, if a dump is waiting\nif player_agrees(): upload(dump)        // else delete it\n\n// server\nstack = symbolicate(dump, symbols_for(dump.modules))\nbucket = signature(top_game_frames(stack))\nrank buckets by players affected, not by report count\n```"
+   ],
+   [
+    "Common mistakes",
+    "Shipping without archiving symbols, or archiving a rebuild that only looks the same. Writing the dump from the crashing thread's own handler. Uploading without asking: a dump can hold whatever was in memory, including names and passwords. Full memory dumps by default, which are too big to send. Sorting by number of reports, so one machine in a crash loop looks like the top bug. Treating a hang or an out-of-memory kill as covered when your handler only sees exceptions. Never testing the pipeline with a deliberate crash in a release build."
+   ]
+  ],
+  "related": [
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "bug-reports-and-triage",
+    "Bug reports and triage"
+   ],
+   [
+    "build-automation",
+    "Build automation"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ]
+  ]
  }
 ]

@@ -1390,7 +1390,7 @@
         },
         {
           "slug": "crash-reporting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Crash reporting and minidumps",
           "chapter": "tools",
