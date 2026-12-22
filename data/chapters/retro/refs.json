@@ -311,6 +311,14 @@
    "venue": "Unreal Engine documentation",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
    "why": "How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine."
+  },
+  {
+   "kind": "video",
+   "title": "How we fit an NES game into 40 Kilobytes",
+   "by": "Morphcat Games",
+   "year": 2018,
+   "url": "https://www.youtube.com/watch?v=ZWQ0591PAxM",
+   "why": "A shipped NES game shows every level of its tile reuse with byte counts."
   }
  ],
  "prerendered-views": [

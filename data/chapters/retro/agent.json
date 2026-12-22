@@ -158,7 +158,26 @@
    "vector quantization",
    "flip-aware tiles",
    "shared tile library"
-  ]
+  ],
+  "levers": [
+   "Tile size and the levels of grouping above it",
+   "Mirroring, flipping and rotation of pieces",
+   "Palette swaps for variants",
+   "What varies per instance, so repeats do not show",
+   "Whether the limit is memory, draw calls or authoring time",
+   "Decode cost and random access to the map"
+  ],
+  "bar": {
+   "shipped": "Morphcat's Micro Mages builds a screen from 8x8 tiles grouped into metatiles and those into larger metatiles, taking a screen from 960 bytes to 60, then mirrors each half for 30 and uses spare bits to shift the mirror axis row by row, because plain symmetry was dull to play. A boss is split into parts animated apart, keeps one copy of each repeated tile and flips tiles in hardware, and a hard mode changes palettes and a few key tiles for about 7 bytes a screen.",
+   "tells": [
+    "A screen is stored as one byte per tile",
+    "Large sprites store every animation frame whole, with identical and mirrored tiles repeated",
+    "Mirrored levels read as obviously symmetric",
+    "A second difficulty or variant stores full copies of the maps"
+   ],
+   "cost": "40 KB cartridge: about 30 bytes of level map per screen.",
+   "source": "How we fit an NES game into 40 Kilobytes"
+  }
  },
  "prerendered-views": {
   "prompt": "Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid (in the folding step use a sign that is never 0, or straight down shows the top view), pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.",
