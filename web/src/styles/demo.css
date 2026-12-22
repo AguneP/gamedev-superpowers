@@ -115,7 +115,9 @@ body.noscroll {
 .demo[data-slug="tangents-and-depth-clarity"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="tangents-and-depth-clarity"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="areas-of-rest-and-detail-density"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="scale-proportion-and-consistency"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="composition-and-focal-point"] .demo-turn { bottom: calc(13% + var(--space-2)); }
+.demo[data-slug="scale-proportion-and-consistency"] .demo-turn { bottom: calc(14% + var(--space-2)); }
 .demo[data-slug="subtitles-and-captions"] .demo-turn,
 .demo[data-slug="more-than-one-cue"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="shadow-maps"] .demo-params {

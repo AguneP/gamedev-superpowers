@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/studies.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is alley (composition) or yard (areas of rest). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
+SET is alley (composition), yard (areas of rest) or cottage (scale). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
 """
 import math
 import random
@@ -297,8 +297,135 @@ def garden_yard():
     return parts
 
 
+# ---------------------------------------------------------------- a cottage and the bear who lives in it. All furniture is modeled at its real size.
+def cottage():
+    parts = []
+    new = maker(parts)
+    C.update(fur="#8a5a3a", fur2="#6f452c", muzzle="#d9b48a", nose="#2a1d1a", vest="#2f7f78", vest2="#e2b04a", oak="#b98350", oak2="#9a6a3e", pine1="#3f6b4a", pine2="#35603f", quilt1="#d8574a", quilt2="#efe2c8", quilt3="#3f8f8a",
+             quilt4="#e6b04c", linen="#f4ecdc", bowl="#4f8fb0", oats="#f0dcae", stonework="#a29a90", ember="#ff9a3c", copper2="#cf7a44", paper2="#f1e6cf", straw2="#d9b56a", trunk2="#6b4a35", green="#5f8f4f")
+    torso = new("torso", 0.5, joint=(0, 0, 0.58))
+    torso.lathe([(0.001, 0.44), (0.20, 0.46), (0.33, 0.56), (0.375, 0.72), (0.36, 0.90), (0.30, 1.08), (0.22, 1.20), (0.12, 1.27), (0.001, 1.29)], "fur", MATTE, Matrix.Diagonal((1, 0.86, 1, 1)), 28)
+    torso.ball(0.235, "muzzle", MATTE, at(0, -0.135, 0.72), 20, 12, (1.0, 0.86, 1.15))
+    vest = [(0.352, 0.62), (0.392, 0.72), (0.378, 0.90), (0.318, 1.08), (0.24, 1.19)]
+    n = 26
+    verts = [(r * math.cos(a), 0.86 * r * math.sin(a), z) for r, z in vest for a in (math.radians(-62 + 304 * k / n) for k in range(n + 1))]
+    torso.add(verts, [(j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k) for j in range(4) for k in range(n)], "vest", CLOTH)
+    for z in (0.74, 0.88, 1.01):
+        torso.ball(0.022, "vest2", METAL, at(0.17 - (z - 0.74) * 0.10, -0.300 + (z - 0.74) * 0.20, z), 8, 5)
+    torso.ball(0.085, "fur2", MATTE, at(0, 0.34, 0.58), 10, 7)
+    head = new("head", 0.4, joint=(0, 0, 1.22))
+    head.ball(0.285, "fur", MATTE, at(0, 0, 1.47), 26, 16, (1.05, 0.95, 0.95))
+    head.ball(0.145, "muzzle", MATTE, at(0, -0.225, 1.405), 18, 12, (1.12, 0.95, 0.82))
+    head.ball(0.052, "nose", METAL, at(0, -0.355, 1.455), 12, 8, (1.25, 0.8, 0.85))
+    head.tube([(-0.055, -0.350, 1.362), (0, -0.362, 1.375), (0.055, -0.350, 1.362)], 0.008, "nose", MATTE, 5)
+    for x in (-1, 1):
+        head.ball(0.034, "nose", METAL, at(x * 0.115, -0.243, 1.530), 12, 8)
+        head.ball(0.011, "linen", GLOW, at(x * 0.115 - 0.010, -0.272, 1.544), 6, 4)
+        head.ball(0.098, "fur", MATTE, at(x * 0.215, 0.02, 1.700), 14, 9, (1, 0.55, 1))
+        head.ball(0.060, "muzzle", MATTE, at(x * 0.212, -0.032, 1.700), 12, 8, (1, 0.5, 1))
+        head.tube([(x * 0.165, -0.232, 1.592), (x * 0.115, -0.250, 1.606), (x * 0.070, -0.250, 1.596)], 0.011, "fur2", MATTE, 5)
+    arm = new("arm", 0.4, joint=(0.30, 0, 1.10))
+    arm.tube(bezier((0.27, 0, 1.12), (0.42, 0, 1.02), (0.47, -0.02, 0.86), (0.46, -0.06, 0.68), 12), lambda u: 0.115 + 0.012 * math.sin(u * 3), "fur", MATTE, 14)
+    arm.ball(0.120, "fur2", MATTE, at(0.46, -0.075, 0.665), 14, 9)
+    leg = new("leg", 0.4, joint=(0.17, 0, 0.56))
+    leg.tube([(0.17, 0, 0.60), (0.18, 0, 0.44), (0.185, 0, 0.26), (0.185, -0.01, 0.10)], lambda u: 0.165 - 0.025 * u, "fur", MATTE, 16)
+    leg.ball(0.15, "fur2", MATTE, at(0.185, -0.075, 0.095), 16, 10, (0.95, 1.35, 0.68))
+    leg.ball(0.075, "muzzle", MATTE, at(0.185, -0.250, 0.095), 12, 8, (0.9, 0.45, 0.72))
+
+    chair = new("chair", 0.4, True)   # seat at 45 cm
+    for x in (-0.19, 0.19):
+        chair.box((0.05, 0.05, 0.43), "oak2", MATTE, at(x, -0.18, 0.215), 0.012)
+        chair.box((0.05, 0.05, 0.98), "oak2", MATTE, at(x, 0.19, 0.49), 0.012)
+        chair.box((0.03, 0.34, 0.035), "oak", MATTE, at(x, 0, 0.16), 0.008)
+        chair.ball(0.032, "oak2", MATTE, at(x, 0.19, 1.0), 10, 7)
+    chair.box((0.47, 0.46, 0.045), "oak", MATTE, at(0, 0, 0.43), 0.018, 3)
+    chair.box((0.42, 0.42, 0.030), "quilt1", CLOTH, at(0, -0.01, 0.463), 0.014, 3)
+    for z in (0.66, 0.80, 0.93):
+        chair.box((0.38, 0.028, 0.075), "oak", MATTE, at(0, 0.19, z), 0.012)
+    table = new("table", 0.5, True)   # top at 75 cm
+    table.box((1.20, 0.80, 0.05), "oak", MATTE, at(0, 0, 0.725), 0.018, 3)
+    table.box((1.06, 0.66, 0.09), "oak2", MATTE, at(0, 0, 0.66), 0.01)
+    for x in (-0.50, 0.50):
+        for y in (-0.30, 0.30):
+            table.lathe([(0.030, 0), (0.036, 0.03), (0.026, 0.09), (0.044, 0.30), (0.030, 0.42), (0.046, 0.46), (0.046, 0.68)], "oak2", MATTE, at(x, y, 0), 12)
+    table.lathe([(0.001, 0.752), (0.055, 0.752), (0.10, 0.80), (0.122, 0.850), (0.112, 0.852), (0.09, 0.81), (0.001, 0.80)], "bowl", METAL, at(0.0, 0.17, 0), 22)
+    table.ball(0.10, "oats", MATTE, at(0.0, 0.17, 0.822), 16, 6, (1, 1, 0.18))
+    table.tube([(0.04, 0.20, 0.825), (0.13, 0.25, 0.90), (0.19, 0.28, 0.935)], 0.010, "oak2", MATTE, 6)
+    table.lathe([(0.001, 0.752), (0.050, 0.752), (0.075, 0.82), (0.055, 0.90), (0.060, 0.93), (0.052, 0.93), (0.045, 0.90), (0.001, 0.88)], "quilt2", METAL, at(0.40, -0.06, 0), 16)
+    for k in range(6):
+        a = k * 1.05
+        table.tube(bezier((0.40, -0.06, 0.88), (0.40, -0.06, 1.0), (0.40 + 0.06 * math.cos(a), -0.06 + 0.06 * math.sin(a), 1.05), (0.40 + 0.10 * math.cos(a), -0.06 + 0.10 * math.sin(a), 1.08), 5), 0.006, "green", MATTE, 4)
+        table.ball(0.030, "vest2" if k % 2 else "quilt1", MATTE, at(0.40 + 0.10 * math.cos(a), -0.06 + 0.10 * math.sin(a), 1.085), 8, 5, (1, 1, 0.7))
+    bed = new("bed", 0.5, True)   # 200 by 100 cm, its head at +y
+    bed.box((1.04, 0.07, 1.05), "oak", MATTE, at(0, 1.02, 0.525), 0.03, 3)
+    bed.box((1.04, 0.07, 0.66), "oak", MATTE, at(0, -1.02, 0.33), 0.03, 3)
+    for x in (-0.50, 0.50):
+        bed.box((0.05, 2.0, 0.20), "oak2", MATTE, at(x, 0, 0.27), 0.012)
+        for y, z in ((1.02, 1.09), (-1.02, 0.70)):
+            bed.ball(0.055, "oak2", MATTE, at(x, y, z), 12, 8)
+    bed.box((0.94, 1.96, 0.20), "linen", CLOTH, at(0, 0, 0.42), 0.07, 4)
+    bed.box((0.66, 0.36, 0.14), "linen", CLOTH, at(0, 0.76, 0.57) @ turn("X", 10), 0.065, 4)
+    colors, rng = ["quilt1", "quilt2", "quilt3", "quilt4"], random.Random(3)
+    for i in range(5):
+        for j in range(7):
+            bed.box((0.212, 0.206, 0.05), colors[(i * 2 + j + (rng.random() < 0.2)) % 4], CLOTH, at(-0.424 + i * 0.212, -0.90 + j * 0.206, 0.535 - (0.02 if i in (0, 4) else 0)), 0.022, 3)
+    for s in (-1, 1):
+        for j in range(7):
+            bed.box((0.03, 0.206, 0.20), colors[(j + (s > 0)) % 4], CLOTH, at(s * 0.515, -0.90 + j * 0.206, 0.44), 0.012, 2)
+
+    door = new("door", 0.5, True, (-0.40, 0, 0))   # the leaf, 80 by 200 cm, hinged on the left
+    for k in range(4):
+        door.box((0.196, 0.05, 1.98), "vest" if k % 2 else "quilt3", MATTE, at(-0.30 + k * 0.20, 0, 1.0), 0.010)
+    for z in (0.35, 1.65):
+        door.box((0.74, 0.03, 0.12), "vest", MATTE, at(0, -0.035, z), 0.01)
+        door.box((0.36, 0.015, 0.045), "nose", METAL, at(-0.21, -0.055, z), 0.005)
+    door.ball(0.035, "vest2", METAL, at(0.32, -0.06, 1.0), 10, 7)
+    frame = new("frame", 0.4, True)
+    for s in (-1, 1):
+        frame.box((0.12, 0.26, 2.06), "oak2", MATTE, at(s * 0.46, 0, 1.03), 0.02)
+    frame.box((1.10, 0.28, 0.13), "oak2", MATTE, at(0, 0, 2.065), 0.02)
+    pane = new("pane", 0.4)   # a window, 90 by 90 cm around its middle
+    pane.box((0.90, 0.03, 0.90), "linen", GLASS, at(0, 0.02, 0), 0)
+    for s in (-1, 1):
+        pane.box((0.09, 0.16, 1.06), "oak2", MATTE, at(s * 0.48, 0, 0), 0.015)
+        pane.box((1.06, 0.18, 0.09), "oak2", MATTE, at(0, -0.01, s * 0.48), 0.015)
+        verts = [(s * (0.60 - 0.30 * i / 6 * (1 - 0.35 * (j / 7) ** 2)), -0.10 - 0.03 * math.sin(i * 2.2), 0.54 - 1.0 * j / 7) for j in range(8) for i in range(7)]
+        pane.add(verts, [(j * 7 + i, j * 7 + i + 1, j * 7 + i + 8, j * 7 + i + 7) for j in range(7) for i in range(6)], "quilt1", CLOTH)
+    pane.box((0.04, 0.05, 0.9), "oak2", MATTE, bevel=0.005)
+    pane.box((0.9, 0.05, 0.04), "oak2", MATTE, bevel=0.005)
+    pane.tube([(-0.68, -0.10, 0.56), (0.68, -0.10, 0.56)], 0.014, "nose", METAL, 6)
+    hearth = new("hearth", 0.6, True)   # 150 cm wide, against a wall behind it at y = 0
+    for s in (-1, 1):
+        for k in range(5):
+            worn((0.34, 0.50, 0.23), "stonework", 40 + k + 9 * s, part=hearth, matrix=at(s * 0.58, -0.24, 0.12 + k * 0.23), faces=70, chip=0.018)
+    worn((1.70, 0.58, 0.16), "stonework", 61, part=hearth, matrix=at(0, -0.27, 1.23), faces=110, chip=0.012)
+    hearth.box((0.86, 0.04, 1.14), "nose", MATTE, at(0, -0.03, 0.57), 0)
+    hearth.box((1.10, 0.36, 1.8), "stonework", STONE, at(0, -0.18, 2.2), 0.03)
+    for k, (x, a) in enumerate(((-0.12, 14), (0.10, -12), (0.0, 80))):
+        hearth.tube([(x - 0.22 * math.cos(math.radians(a)), -0.24 - 0.10 * (k == 2), 0.08 + 0.06 * k), (x + 0.22 * math.cos(math.radians(a)), -0.26, 0.09 + 0.06 * k)], 0.05, "trunk2", MATTE, 8)
+    for k in range(5):
+        hearth.lathe([(0.001, 0), (0.055, 0.05), (0.045, 0.12), (0.001, 0.26 - 0.03 * (k % 3))], "ember", GLOW, at(-0.18 + k * 0.09, -0.26, 0.15), 7)
+    shelf = new("shelf", 0.4)   # on a wall behind it at y = 0
+    shelf.box((1.10, 0.24, 0.035), "oak", MATTE, at(0, -0.12, 0), 0.01)
+    for x in (-0.42, 0.42):
+        shelf.box((0.035, 0.20, 0.16), "oak2", MATTE, at(x, -0.10, -0.09), 0.008)
+    for x, r, h, c in ((-0.40, 0.075, 0.20, "bowl"), (-0.20, 0.06, 0.15, "copper2"), (0.02, 0.085, 0.12, "quilt2"), (0.24, 0.055, 0.22, "quilt4"), (0.42, 0.07, 0.16, "quilt3")):
+        shelf.lathe([(0.001, 0.02), (r * 0.8, 0.02), (r, h * 0.5), (r * 0.75, h * 0.85), (r * 0.85, h), (0.001, h)], c, METAL, at(x, -0.12, 0), 14)
+    rug = new("rug", 0.3, True)
+    for k, (r, c) in enumerate(((0.95, "quilt3"), (0.78, "quilt2"), (0.60, "quilt1"), (0.42, "quilt4"), (0.22, "quilt3"))):
+        rug.lathe([(r, 0), (r, 0.012 + k * 0.004), (0.001, 0.014 + k * 0.004)], c, CLOTH, steps=36)
+    pine = new("pine", 0.8, True)
+    pine.tube([(0, 0, 0), (0, 0, 0.9)], 0.13, "trunk2", MATTE, 8)
+    for k in range(5):
+        z, r = 0.55 + k * 0.62, 1.15 - k * 0.20
+        m = 14
+        ring = [(math.cos(6.2832 * i / m) * r * (1.0 if i % 2 else 0.80), math.sin(6.2832 * i / m) * r * (1.0 if i % 2 else 0.80), z - (0.10 if i % 2 else 0.0)) for i in range(m)]
+        pine.add([(0, 0, z + 1.05)] + ring + [(0, 0, z + 0.12)], [(0, i + 1, (i + 1) % m + 1) for i in range(m)] + [(m + 1, (i + 1) % m + 1, i + 1) for i in range(m)], "pine1" if k % 2 else "pine2")
+    return parts
+
+
 
 levels.SETS.clear()
-levels.SETS.update(alley=alley, yard=garden_yard)
+levels.SETS.update(alley=alley, yard=garden_yard, cottage=cottage)
 if __name__ == "__main__":
     levels.main()
