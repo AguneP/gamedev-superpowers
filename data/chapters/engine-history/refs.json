@@ -41,12 +41,12 @@
   },
   {
    "kind": "docs",
-   "title": "Kismet Examples",
+   "title": "Unreal Kismet User Guide",
    "by": "Epic Games",
    "year": "",
    "venue": "docs.unrealengine.com",
-   "url": "https://docs.unrealengine.com/udk/Three/KismetExamples.html",
-   "why": "The visual scripting of Unreal Engine 3: sequences of actions that answer events in a level."
+   "url": "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html",
+   "why": "The visual scripting of Unreal Engine 3: actions, conditions and events wired into sequences that level designers share."
   },
   {
    "kind": "article",

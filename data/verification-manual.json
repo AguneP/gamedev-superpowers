@@ -72,7 +72,7 @@
   "blocked": true,
   "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
  },
- "https://docs.unrealengine.com/udk/Three/KismetExamples.html": {
+ "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html": {
   "ok": true,
   "how": "manual",
   "blocked": true,
