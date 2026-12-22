@@ -93,3 +93,4 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - you shot right at someone but the hit did not count: [Client-side prediction and reconciliation](../lessons/client-prediction.md)
 - hit registration feels off: [Tick rate and bandwidth budgets](../lessons/tick-rate-bandwidth.md)
 - players must aim ahead of moving targets by their ping; 'I was already behind the wall' complaints in killcams; hit markers appear but no damage is dealt: [Lag compensation (server rewind)](../lessons/lag-compensation.md)
+- sounds and hit effects fire twice: [Using a rollback library: GGPO](../lessons/using-ggpo.md)

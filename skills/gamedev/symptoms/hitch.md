@@ -52,6 +52,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Architecture
 
 - hitches when many entities change type at once (adding/removing components): [Entity Component System (ECS)](../lessons/entity-component-system.md)
+- network spikes when players click repeatedly: [A simulation built for the network](../lessons/lockstep-architecture.md)
 
 ## Tools & pipeline
 
@@ -77,4 +78,5 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Multiplayer
 
+- the game stalls when the opponent's connection dips: [Using a rollback library: GGPO](../lessons/using-ggpo.md)
 - freeze at zone border; seamless travel stalls: [Server transfer](../lessons/server-transfer.md)

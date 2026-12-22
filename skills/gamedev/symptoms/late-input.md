@@ -57,6 +57,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - your own character responds a ping-length after you press a key; movement feels fine on LAN but terrible at 100 ms: [Client-side prediction and reconciliation](../lessons/client-prediction.md)
 - input feels delayed by a fixed amount even on a LAN: [Deterministic lockstep and input replays](../lessons/deterministic-lockstep.md)
 - online inputs feel delayed: [Rollback netcode](../lessons/rollback-netcode.md)
+- a shield or parry was pressed in time and did not count: [Who shot first: Halo: Reach networking](../lessons/who-shot-first.md)
 
 ## VR
 
