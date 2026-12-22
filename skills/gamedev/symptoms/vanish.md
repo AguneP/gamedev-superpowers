@@ -63,6 +63,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - mesh disappears at the edge of the screen while part of it should still show: [From triangle to pixel](../lessons/triangle-to-pixel.md)
 
+## Textures & materials
+
+- glints and surface detail disappear on distant normal-mapped surfaces: [Stochastic texture filtering](../lessons/stochastic-texture-filtering.md)
+
 ## Materials & surfaces
 
 - the highlight on a very smooth surface is a single hot pixel or vanishes: [Microfacet BRDF: GGX, Fresnel and energy](../lessons/microfacet-brdf.md)

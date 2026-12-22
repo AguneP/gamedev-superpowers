@@ -89,6 +89,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - hundreds of draw calls for sprites or UI: [Texture atlas](../lessons/texture-atlas.md)
 - terrain uses too much memory or too many triangles in the distance: [Height maps](../lessons/height-maps.md)
+- material pass became much slower after switching texture format: [Neural texture compression](../lessons/neural-texture-compression.md)
 
 ## Materials & surfaces
 
@@ -130,6 +131,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - pixel shading cost dominates the GPU frame; 4K output is too expensive: [Variable rate shading](../lessons/variable-rate-shading.md)
 - GPU-driven culling is per object and too coarse; need to generate geometry on the GPU: [Meshlets and mesh shaders](../lessons/mesh-shaders.md)
 - tiny triangles make the GPU slow: [Virtualized geometry (Nanite)](../lessons/virtualized-geometry.md)
+- visibility path is slower than deferred on simple scenes: [Visibility buffer material resolve](../lessons/visibility-buffer-materials.md)
 
 ## GPU programming
 

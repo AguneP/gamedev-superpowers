@@ -50,6 +50,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - terrain uses too much memory or too many triangles in the distance: [Height maps](../lessons/height-maps.md)
 - textures use too much memory: [Texture block compression](../lessons/texture-compression.md)
 - one huge unique texture does not fit in memory: [Virtual texturing](../lessons/virtual-texturing.md)
+- material textures dominate download size or video memory: [Neural texture compression](../lessons/neural-texture-compression.md)
 
 ## Environment rendering
 

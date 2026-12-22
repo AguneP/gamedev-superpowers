@@ -57,6 +57,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - distant textures sparkle or shimmer; moire patterns on fences or tiles: [Mipmaps](../lessons/mipmaps.md)
 - shimmering text edges on world-space UI as it moves: [Signed distance fields](../lessons/signed-distance-fields.md)
 - terrain pages flash old data: [Virtual texturing](../lessons/virtual-texturing.md)
+- grain or sparkle on textured surfaces that was not there with ordinary sampling; textures look noisy while the camera moves but clean when still; cutout foliage flickers after a sampling change: [Stochastic texture filtering](../lessons/stochastic-texture-filtering.md)
+- textures shimmer when decoded in the shader: [Neural texture compression](../lessons/neural-texture-compression.md)
 
 ## Materials & surfaces
 
@@ -89,6 +91,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - LODs flicker at a threshold distance: [Level of detail](../lessons/level-of-detail.md)
 - a flash or black frame when walking through a portal; distant geometry seen through a portal flickers: [Portal rendering](../lessons/portal-rendering.md)
 - thin lines and wires flicker or crawl with temporal AA on: [Temporal reprojection and motion vectors](../lessons/temporal-reprojection.md)
+- textures are blurry or sparkle along triangle edges after moving shading to compute: [Visibility buffer material resolve](../lessons/visibility-buffer-materials.md)
 
 ## GPU programming
 

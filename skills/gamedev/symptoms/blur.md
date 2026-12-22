@@ -46,6 +46,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - blurry textures for a moment after a camera cut or teleport; textures stay blurry and never sharpen: [Texture streaming](../lessons/texture-streaming.md)
 - text looks blurry or blocky when the camera gets close: [Signed distance fields](../lessons/signed-distance-fields.md)
 - blurry squares sharpen one by one: [Virtual texturing](../lessons/virtual-texturing.md)
+- surfaces seen at grazing angles look blurrier than with block compression: [Neural texture compression](../lessons/neural-texture-compression.md)
 
 ## Materials & surfaces
 
@@ -56,6 +57,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - blocky or blurry shadows that vary from wall to wall: [Lightmaps (baked lighting)](../lessons/lightmaps.md)
 - shadows look equally blurry at every height: [Contact-hardening shadows](../lessons/soft-shadows.md)
+- shadows go blocky, missing or corrupt in heavy views with many lights: [Virtual shadow maps](../lessons/virtual-shadow-maps.md)
 - frame time is fine but the denoised image is blurry or smeared: [Path tracing](../lessons/path-tracing.md)
 - ghost trails behind moving characters in reflections or GI; textures look smeared on surfaces with ray-traced lighting: [Ray tracing denoisers](../lessons/denoising.md)
 - denoised shadows are blurred into a soft smear; the denoiser over-blurs or leaves noise depending on the area: [Temporal denoising with SVGF](../lessons/svgf-denoising.md)
@@ -82,6 +84,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - image blurry after lowering resolution; ghosting or smearing behind moving objects or particles; textures look blurrier with upscaling on; trails after a camera cut: [Upscaling: spatial and temporal](../lessons/upscaling.md)
 - HUD text smears or ghosts with frame generation on; one blurry frame after every camera cut: [Frame generation](../lessons/frame-generation.md)
 - lowering resolution blurs edges too much: [Variable rate shading](../lessons/variable-rate-shading.md)
+- textures are blurry or sparkle along triangle edges after moving shading to compute: [Visibility buffer material resolve](../lessons/visibility-buffer-materials.md)
 
 ## VR
 
