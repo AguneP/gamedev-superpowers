@@ -8,26 +8,58 @@
   "tagline": "The first home console, with no processor and no memory.",
   "text": "The Odyssey is built from separate transistors and diodes. It can draw a few white squares and a line, and it has no sound and no score. The rest of the game lived in the box: plastic overlays stuck to the television, dice, cards and a rulebook. It is a clean example of how much of a game can be ==rules==, not pixels.",
   "released": [
-   { "region": "North America", "date": "1972-09" },
-   { "region": "United Kingdom", "date": "1973" },
-   { "region": "Europe", "date": "1974" }
+   {
+    "region": "North America",
+    "date": "1972-09"
+   },
+   {
+    "region": "United Kingdom",
+    "date": "1973"
+   },
+   {
+    "region": "Europe",
+    "date": "1974"
+   }
   ],
   "discontinued": "1975",
   "price": "$99.95",
-  "sold": { "millions": 0.35 },
+  "sold": {
+   "millions": 0.35
+  },
   "specs": {
    "cpu": "None. Discrete transistor and diode logic",
    "graphics": "Up to three square dots and one vertical line, black and white",
    "display": "Television, with plastic overlays for color",
    "sound": "None",
-   "media": "Plug-in circuit cards that rewire the logic"
+   "media": "Plug-in circuit cards that rewire the logic",
+   "controls": "Two boxes with knobs and a button; a light gun was sold separately"
   },
-  "lessons": ["first-video-games", "core-loop-and-verbs", "creative-constraints"],
+  "lessons": [
+   "first-video-games",
+   "core-loop-and-verbs",
+   "creative-constraints"
+  ],
   "refs": [
-   { "title": "How Video Games Invaded the Home TV Set", "url": "http://www.ralphbaer.com/how_video_games.htm", "by": "Ralph Baer" },
-   { "title": "Television Gaming and Training Apparatus, US patent 3,728,480", "url": "https://patents.google.com/patent/US3728480A/en", "by": "Ralph Baer" },
-   { "title": "Odyssey video game system", "url": "https://www.computerhistory.org/revolution/artifact/190/782", "by": "Computer History Museum" },
-   { "title": "Magnavox Odyssey", "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey", "by": "Wikipedia" }
+   {
+    "title": "How Video Games Invaded the Home TV Set",
+    "url": "http://www.ralphbaer.com/how_video_games.htm",
+    "by": "Ralph Baer"
+   },
+   {
+    "title": "Television Gaming and Training Apparatus, US patent 3,728,480",
+    "url": "https://patents.google.com/patent/US3728480A/en",
+    "by": "Ralph Baer"
+   },
+   {
+    "title": "Odyssey video game system",
+    "url": "https://www.computerhistory.org/revolution/artifact/190/782",
+    "by": "Computer History Museum"
+   },
+   {
+    "title": "Magnavox Odyssey",
+    "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -39,20 +71,40 @@
   "tagline": "One arcade game on one chip, sold through Sears.",
   "text": "Atari put the whole of Pong on a single custom chip and sold it through Sears under the Tele-Games name. The game is the hardware, so there is nothing to load and nothing to change. Its success brought a wave of ==dedicated consoles== that each played one family of games.",
   "released": [
-   { "region": "North America", "date": "1975-10" }
+   {
+    "region": "North America",
+    "date": "1975-10"
+   }
   ],
   "specs": {
    "cpu": "None. One custom Pong chip",
    "graphics": "Fixed ball, paddles and score",
    "display": "Television",
    "sound": "Built into the console",
-   "media": "Built-in game"
+   "media": "Built-in game",
+   "controls": "One paddle control for each of two players"
   },
-  "lessons": ["first-video-games", "arcade-hardware", "core-loop-and-verbs"],
+  "lessons": [
+   "first-video-games",
+   "arcade-hardware",
+   "core-loop-and-verbs"
+  ],
   "refs": [
-   { "title": "50 Years of Fun With Pong", "url": "https://computerhistory.org/blog/50-years-of-fun-with-pong/", "by": "Computer History Museum" },
-   { "title": "Early Home Video Game History: Making Television Play", "url": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en", "by": "The Strong National Museum of Play" },
-   { "title": "Pong", "url": "https://en.wikipedia.org/wiki/Pong", "by": "Wikipedia" }
+   {
+    "title": "50 Years of Fun With Pong",
+    "url": "https://computerhistory.org/blog/50-years-of-fun-with-pong/",
+    "by": "Computer History Museum"
+   },
+   {
+    "title": "Early Home Video Game History: Making Television Play",
+    "url": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en",
+    "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Pong",
+    "url": "https://en.wikipedia.org/wiki/Pong",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -64,26 +116,55 @@
   "tagline": "The first console with a processor and ROM cartridges.",
   "text": "A microprocessor in the console and the game on a ==ROM cartridge== turned a console into a platform: the maker sells the machine once and new games for years. Jerry Lawson led the work. The console has 64 bytes of RAM, held inside the CPU, and a separate 2 KB of video memory. A pixel can be red, green or blue, or show the one background color its row has picked.",
   "released": [
-   { "region": "North America", "date": "1976-11" },
-   { "region": "Japan", "date": "1977-10" }
+   {
+    "region": "North America",
+    "date": "1976-11"
+   },
+   {
+    "region": "Japan",
+    "date": "1977-10"
+   }
   ],
   "discontinued": "1983",
   "price": "$169.95",
-  "sold": { "millions": 0.35, "note": "by 1979" },
+  "sold": {
+   "millions": 0.35,
+   "note": "by 1979"
+  },
   "specs": {
    "cpu": "Fairchild F8",
    "memory": "64 bytes RAM",
    "video": "2 KB video buffer",
    "display": "About 104 × 60 visible pixels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two hand grips whose knob moves in eight directions, pushes, pulls and twists"
   },
   "ramBytes": 64,
-  "lessons": ["hardware-generations", "first-video-games"],
+  "lessons": [
+   "hardware-generations",
+   "first-video-games"
+  ],
   "refs": [
-   { "title": "F8 Guide to Programming", "url": "https://channelf.se/files/channelf/F8_Guide_to_Programming.pdf", "by": "Fairchild" },
-   { "title": "Jerry Lawson and the Fairchild Channel F Video Entertainment System", "url": "https://www.thehenryford.org/collections/explore/articles/jerry-lawson-and-the-fairchild-channel-f-video-entertainment-system", "by": "The Henry Ford" },
-   { "title": "Channel F VRAM", "url": "https://channelf.se/veswiki/index.php?title=VRAM", "by": "veswiki" },
-   { "title": "Fairchild Channel F", "url": "https://en.wikipedia.org/wiki/Fairchild_Channel_F", "by": "Wikipedia" }
+   {
+    "title": "F8 Guide to Programming",
+    "url": "https://channelf.se/files/channelf/F8_Guide_to_Programming.pdf",
+    "by": "Fairchild"
+   },
+   {
+    "title": "Jerry Lawson and the Fairchild Channel F Video Entertainment System",
+    "url": "https://www.thehenryford.org/collections/explore/articles/jerry-lawson-and-the-fairchild-channel-f-video-entertainment-system",
+    "by": "The Henry Ford"
+   },
+   {
+    "title": "Channel F VRAM",
+    "url": "https://channelf.se/veswiki/index.php?title=VRAM",
+    "by": "veswiki"
+   },
+   {
+    "title": "Fairchild Channel F",
+    "url": "https://en.wikipedia.org/wiki/Fairchild_Channel_F",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -95,25 +176,51 @@
   "tagline": "Black and white pixels and two keypads, months before the Atari 2600.",
   "text": "The two number pads on the console are the only controls, so both players lean over the same box. The picture is 64 × 32 pixels in black and white, and half of the 512 bytes of memory holds it. The Atari 2600 arrived the same year with color and joysticks, and RCA stopped in 1978.",
   "released": [
-   { "region": "North America", "date": "1977-01" }
+   {
+    "region": "North America",
+    "date": "1977-01"
+   }
   ],
   "discontinued": "1978",
   "price": "$149",
-  "sold": { "millions": 0.06, "note": "estimates run from 53,000 to 64,000" },
+  "sold": {
+   "millions": 0.06,
+   "note": "estimates run from 53,000 to 64,000"
+  },
   "specs": {
    "cpu": "RCA 1802 at 1.78 MHz",
    "graphics": "RCA CDP1861 “Pixie”",
    "memory": "512 bytes, 256 of them for the picture",
    "display": "64 × 32, black and white",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two ten-key keypads built into the console; no joystick"
   },
   "ramBytes": 512,
-  "lessons": ["tiles-and-sprites", "hardware-generations"],
+  "lessons": [
+   "tiles-and-sprites",
+   "hardware-generations"
+  ],
   "refs": [
-   { "title": "Studio II Service Manual, Model 18V100", "url": "https://archive.org/details/studio-ii-service-manual", "by": "RCA" },
-   { "title": "COSMAC VIP Instruction Manual, with the CDP1861 data sheet", "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/rca/cosmac/COSMAC_VIP_Instruction_Manual_1978.pdf", "by": "RCA" },
-   { "title": "An Oral History of the RCA Studio II Console", "url": "https://www.hagley.org/research/history-hangout-14", "by": "Hagley Museum and Library" },
-   { "title": "RCA Studio II", "url": "https://en.wikipedia.org/wiki/RCA_Studio_II", "by": "Wikipedia" }
+   {
+    "title": "Studio II Service Manual, Model 18V100",
+    "url": "https://archive.org/details/studio-ii-service-manual",
+    "by": "RCA"
+   },
+   {
+    "title": "COSMAC VIP Instruction Manual, with the CDP1861 data sheet",
+    "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/rca/cosmac/COSMAC_VIP_Instruction_Manual_1978.pdf",
+    "by": "RCA"
+   },
+   {
+    "title": "An Oral History of the RCA Studio II Console",
+    "url": "https://www.hagley.org/research/history-hangout-14",
+    "by": "Hagley Museum and Library"
+   },
+   {
+    "title": "RCA Studio II",
+    "url": "https://en.wikipedia.org/wiki/RCA_Studio_II",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -125,27 +232,64 @@
   "tagline": "Nintendo's first consoles: one machine per game.",
   "text": "Nintendo entered the home with a machine that played six versions of one ball-and-paddle game. Four more models followed, among them a racing game and a block breaker. Each new game was a new piece of hardware to design and ship, which is the problem ==cartridges== solved.",
   "released": [
-   { "region": "Japan", "date": "1977-06-01" }
+   {
+    "region": "Japan",
+    "date": "1977-06-01"
+   }
   ],
   "discontinued": "1983",
   "price": "¥9,800",
-  "sold": { "millions": 3, "note": "all five models" },
+  "sold": {
+   "millions": 3,
+   "note": "all five models"
+  },
   "specs": {
    "cpu": "None. Dedicated game chip",
    "display": "Television, in color",
-   "media": "Built-in games"
+   "media": "Built-in games",
+   "controls": "Dials on the console; the TV-Game 15 has two detachable paddles"
   },
   "models": [
-   { "name": "Color TV-Game 15", "year": 1977, "photo": "color-tv-game-15" },
-   { "name": "Color TV-Game Racing 112", "year": 1978 },
-   { "name": "Color TV-Game Block Breaker", "year": 1979, "photo": "color-tv-game-block-breaker" },
-   { "name": "Computer TV-Game", "year": 1980, "photo": "computer-tv-game" }
+   {
+    "name": "Color TV-Game 15",
+    "year": 1977,
+    "photo": "color-tv-game-15"
+   },
+   {
+    "name": "Color TV-Game Racing 112",
+    "year": 1978
+   },
+   {
+    "name": "Color TV-Game Block Breaker",
+    "year": 1979,
+    "photo": "color-tv-game-block-breaker"
+   },
+   {
+    "name": "Computer TV-Game",
+    "year": 1980,
+    "photo": "computer-tv-game"
+   }
   ],
-  "lessons": ["first-video-games", "core-loop-and-verbs"],
+  "lessons": [
+   "first-video-games",
+   "core-loop-and-verbs"
+  ],
   "refs": [
-   { "title": "Company History", "url": "https://www.nintendo.co.jp/corporate/en/history/index.html", "by": "Nintendo" },
-   { "title": "Color TV Game 6", "url": "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/", "by": "The Centre for Computing History" },
-   { "title": "Color TV-Game", "url": "https://en.wikipedia.org/wiki/Color_TV-Game", "by": "Wikipedia" }
+   {
+    "title": "Company History",
+    "url": "https://www.nintendo.co.jp/corporate/en/history/index.html",
+    "by": "Nintendo"
+   },
+   {
+    "title": "Color TV Game 6",
+    "url": "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "Color TV-Game",
+    "url": "https://en.wikipedia.org/wiki/Color_TV-Game",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -158,30 +302,115 @@
   "tagline": "128 bytes of RAM, and the program draws the picture line by line.",
   "text": "There is no memory for a picture. The program has to feed the video chip while the television beam crosses the screen, so the game logic runs in the gaps between frames. Programmers called it ==racing the beam==. Tricks such as changing a color halfway down the screen came from that limit, and they carried games far beyond the two-player tank battles the chip was made for.",
   "released": [
-   { "region": "North America", "date": "1977-09" },
-   { "region": "Europe", "date": "1978" },
-   { "region": "Japan", "date": "1983-10" }
+   {
+    "region": "North America",
+    "date": "1977-09"
+   },
+   {
+    "region": "Europe",
+    "date": "1978"
+   },
+   {
+    "region": "Japan",
+    "date": "1983-10"
+   }
   ],
   "discontinued": "1992",
   "price": "$189.95",
-  "sold": { "millions": 30 },
+  "sold": {
+   "millions": 30
+  },
   "specs": {
    "cpu": "MOS 6507 at 1.19 MHz",
    "graphics": "Television Interface Adaptor (TIA)",
    "memory": "128 bytes RAM",
    "display": "160 pixels per line, drawn as the beam moves",
    "sound": "TIA, 2 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "One-button joysticks and rotary paddles; driving and keypad controllers were also made"
   },
   "ramBytes": 128,
   "models": [
-   { "name": "Atari 2600 Jr.", "year": 1986, "note": "A smaller model, made to cost less.", "photo": "atari-2600-jr" }
+   {
+    "name": "Atari 2600 Jr.",
+    "year": 1986,
+    "note": "A smaller model, made to cost less.",
+    "photo": "atari-2600-jr"
+   }
   ],
-  "lessons": ["racing-the-beam", "creative-constraints", "tiles-and-sprites"],
+  "lessons": [
+   "racing-the-beam",
+   "creative-constraints",
+   "tiles-and-sprites"
+  ],
   "refs": [
-   { "title": "Stella Programmer's Guide", "url": "https://www.qotile.net/minidig/docs/stella.pdf", "by": "Steve Wright, Atari" },
-   { "title": "Atari 2600", "url": "https://en.wikipedia.org/wiki/Atari_2600", "by": "Wikipedia" }
-  ]
+   {
+    "title": "Stella Programmer's Guide",
+    "url": "https://www.qotile.net/minidig/docs/stella.pdf",
+    "by": "Steve Wright, Atari"
+   },
+   {
+    "title": "Atari 2600",
+    "url": "https://en.wikipedia.org/wiki/Atari_2600",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Pitfall!",
+    "year": 1982,
+    "text": "The screens are not stored: a pseudo-random generator with a chosen seed rebuilds the same jungle every time.",
+    "source": {
+     "title": "How I wrote Pitfall! for the Atari 2600",
+     "url": "https://hackaday.com/2013/06/05/retrotechtacular-how-i-wrote-pitfall-for-the-atari-2600/",
+     "by": "Hackaday, on David Crane's GDC talk"
+    },
+    "lesson": "seeded-noise"
+   }
+  ],
+  "limits": {
+   "around": [
+    "No frame buffer: the program sets up each line as the beam draws it",
+    "76 processor cycles per scan line",
+    "Two players, two missiles, one ball and a coarse playfield",
+    "128 bytes of RAM, shared by variables and the stack",
+    "4 KB of cartridge visible at once"
+   ],
+   "memory": [
+    {
+     "at": "$80–$FF",
+     "holds": "128 bytes of RAM in the RIOT chip"
+    },
+    {
+     "at": "TIA registers",
+     "holds": "Colours, shapes and positions for the current line"
+    },
+    {
+     "at": "4 KB window",
+     "holds": "Cartridge ROM; later games switch banks behind it"
+    }
+   ],
+   "bus": "The processor draws the picture, so game logic waits for the blank lines above and below the image.",
+   "tools": "Code was written and assembled on a DEC PDP-11 minicomputer and downloaded to the hardware for testing.",
+   "claims": "The 4 KB window was thought to be plenty when the launch cartridge was 2 KB. Later games got past it with bank switching and, like Pitfall!, changed the picture on every line.",
+   "refs": [
+    {
+     "title": "Stella Programmer's Guide",
+     "url": "https://www.qotile.net/minidig/docs/stella.pdf",
+     "by": "Steve Wright, Atari"
+    },
+    {
+     "title": "Atari 2600",
+     "url": "https://en.wikipedia.org/wiki/Atari_2600",
+     "by": "Wikipedia"
+    },
+    {
+     "title": "Atari 2600 prototype",
+     "url": "https://www.computerhistory.org/revolution/computer-games/16/185/758?position=2",
+     "by": "Computer History Museum"
+    }
+   ]
+  }
  },
  {
   "slug": "odyssey-2",
@@ -193,27 +422,58 @@
   "tagline": "A console with a full keyboard and a built-in set of shapes.",
   "text": "The video chip carries a ready-made set of letters and small pictures. Games that used them needed almost no graphics data, and many of them look alike for the same reason. It is an early case of ==shared assets== saving memory and costing identity.",
   "released": [
-   { "region": "North America", "date": "1978-09" },
-   { "region": "Europe", "date": "1978-12" },
-   { "region": "Japan", "date": "1982-09" }
+   {
+    "region": "North America",
+    "date": "1978-09"
+   },
+   {
+    "region": "Europe",
+    "date": "1978-12"
+   },
+   {
+    "region": "Japan",
+    "date": "1982-09"
+   }
   ],
   "discontinued": "1984",
   "price": "$179",
-  "sold": { "millions": 2 },
+  "sold": {
+   "millions": 2
+  },
   "specs": {
    "cpu": "Intel 8048",
    "graphics": "Intel 8244",
    "memory": "192 bytes: 64 in the CPU, 128 outside",
    "display": "160 × 200, 16 colors",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two eight-way joysticks with one button each"
   },
   "ramBytes": 192,
-  "lessons": ["tile-reuse", "tiles-and-sprites"],
+  "lessons": [
+   "tile-reuse",
+   "tiles-and-sprites"
+  ],
   "refs": [
-   { "title": "MCS-48 Family User's Manual", "url": "https://bitsavers.org/components/intel/8048/9800270D_MCS-48_Family_Users_Manual_Jul78.pdf", "by": "Intel" },
-   { "title": "Odyssey 2 Service Manual", "url": "https://archive.org/details/magnavox-odyssey-2-sm", "by": "Magnavox" },
-   { "title": "Odyssey 2 Technical Specs", "url": "https://atarihq.com/danb/files/o2doc.pdf", "by": "Daniel Boris" },
-   { "title": "Magnavox Odyssey 2", "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2", "by": "Wikipedia" }
+   {
+    "title": "MCS-48 Family User's Manual",
+    "url": "https://bitsavers.org/components/intel/8048/9800270D_MCS-48_Family_Users_Manual_Jul78.pdf",
+    "by": "Intel"
+   },
+   {
+    "title": "Odyssey 2 Service Manual",
+    "url": "https://archive.org/details/magnavox-odyssey-2-sm",
+    "by": "Magnavox"
+   },
+   {
+    "title": "Odyssey 2 Technical Specs",
+    "url": "https://atarihq.com/danb/files/o2doc.pdf",
+    "by": "Daniel Boris"
+   },
+   {
+    "title": "Magnavox Odyssey 2",
+    "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -225,31 +485,68 @@
   "tagline": "A 16-bit processor in 1979, and a keypad with a card for every game.",
   "text": "Mattel sold it on sports games that looked more like the sport than Atari's did. The controller has a disc and a number pad, and each game ships with a printed card that slides over the keys. That solves a real problem, ==labeling the controls==, and costs another: the player has to look down.",
   "released": [
-   { "region": "North America", "date": "1979" },
-   { "region": "United Kingdom", "date": "1980" },
-   { "region": "Japan", "date": "1982" }
+   {
+    "region": "North America",
+    "date": "1979"
+   },
+   {
+    "region": "United Kingdom",
+    "date": "1980"
+   },
+   {
+    "region": "Japan",
+    "date": "1982"
+   }
   ],
   "discontinued": "1990",
   "price": "$275",
-  "sold": { "millions": 3.75, "note": "1980 to 1983" },
+  "sold": {
+   "millions": 3.75,
+   "note": "1980 to 1983"
+  },
   "specs": {
    "cpu": "General Instrument CP1610",
    "graphics": "Standard Television Interface Chip (STIC)",
    "memory": "1 KB RAM",
    "display": "159 × 96, 16 colors",
    "sound": "GI AY-3-8914, 3 channels and noise",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A disc for direction, a 12-key keypad with overlays and side buttons"
   },
   "ramBytes": 1024,
   "models": [
-   { "name": "Intellivision II", "year": 1983, "note": "A few Coleco games do not run: Mattel changed the built-in ROM to lock out other publishers.", "photo": "intellivision-ii" }
+   {
+    "name": "Intellivision II",
+    "year": 1983,
+    "note": "A few Coleco games do not run: Mattel changed the built-in ROM to lock out other publishers.",
+    "photo": "intellivision-ii"
+   }
   ],
-  "lessons": ["tiles-and-sprites", "input-actions"],
+  "lessons": [
+   "tiles-and-sprites",
+   "input-actions"
+  ],
   "refs": [
-   { "title": "Intellivision II Service Manual, with the processor, sound and color specifications", "url": "https://archive.org/details/Intellivision_II_Service_Manual_1982_Mattel_US", "by": "Mattel" },
-   { "title": "Intellivision Subassembly Service Manual, Model 2609", "url": "https://archive.org/details/Intellivision_Subassembly_Service_Manual_1978_Mattel_US", "by": "Mattel" },
-   { "title": "STIC", "url": "https://wiki.intellivision.us/index.php/STIC", "by": "Intellivision Wiki" },
-   { "title": "Intellivision", "url": "https://en.wikipedia.org/wiki/Intellivision", "by": "Wikipedia" }
+   {
+    "title": "Intellivision II Service Manual, with the processor, sound and color specifications",
+    "url": "https://archive.org/details/Intellivision_II_Service_Manual_1982_Mattel_US",
+    "by": "Mattel"
+   },
+   {
+    "title": "Intellivision Subassembly Service Manual, Model 2609",
+    "url": "https://archive.org/details/Intellivision_Subassembly_Service_Manual_1978_Mattel_US",
+    "by": "Mattel"
+   },
+   {
+    "title": "STIC",
+    "url": "https://wiki.intellivision.us/index.php/STIC",
+    "by": "Intellivision Wiki"
+   },
+   {
+    "title": "Intellivision",
+    "url": "https://en.wikipedia.org/wiki/Intellivision",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -261,7 +558,10 @@
   "tagline": "The first handheld with cartridges, and a 16 × 16 pixel screen.",
   "text": "Each cartridge carries its own processor, so changing the game changes the computer too. The screen is 16 × 16 pixels, black on gray. With 256 dots for everything, one pixel is a ball and a row of three is a paddle, and the player still reads them at once.",
   "released": [
-   { "region": "North America", "date": "1979-11" }
+   {
+    "region": "North America",
+    "date": "1979-11"
+   }
   ],
   "discontinued": "1981",
   "price": "$49.99",
@@ -269,14 +569,30 @@
    "cpu": "Intel 8021 or TI TMS1100 at 100 kHz, inside the cartridge",
    "memory": "64 bytes RAM",
    "display": "16 × 16 LCD",
-   "media": "ROM cartridge with its own processor"
+   "media": "ROM cartridge with its own processor",
+   "controls": "A 12-key keypad and a paddle knob, built in"
   },
   "ramBytes": 64,
-  "lessons": ["silhouette-readability", "creative-constraints"],
+  "lessons": [
+   "silhouette-readability",
+   "creative-constraints"
+  ],
   "refs": [
-   { "title": "Hand-Held Electronic Game Playing Device with Replaceable Cartridges, US patent 4,359,222", "url": "https://patents.google.com/patent/US4359222A/en", "by": "Jay Smith and others" },
-   { "title": "Microvision Programmable Electronic Game System", "url": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en", "by": "The Strong National Museum of Play" },
-   { "title": "Microvision", "url": "https://en.wikipedia.org/wiki/Microvision", "by": "Wikipedia" }
+   {
+    "title": "Hand-Held Electronic Game Playing Device with Replaceable Cartridges, US patent 4,359,222",
+    "url": "https://patents.google.com/patent/US4359222A/en",
+    "by": "Jay Smith and others"
+   },
+   {
+    "title": "Microvision Programmable Electronic Game System",
+    "url": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en",
+    "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Microvision",
+    "url": "https://en.wikipedia.org/wiki/Microvision",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -288,25 +604,70 @@
   "tagline": "A calculator screen, one game, and the start of Nintendo handhelds.",
   "text": "Every position a character can take is a shape printed into the LCD, and the program only switches shapes on and off. Movement is a row of poses with nothing between them. The games stay readable because each pose is a ==clear silhouette== and the rhythm of the beeps says when the next one comes.",
   "released": [
-   { "region": "Japan", "date": "1980-04-28" }
+   {
+    "region": "Japan",
+    "date": "1980-04-28"
+   }
   ],
   "discontinued": "1991",
   "price": "¥5,800",
-  "sold": { "millions": 43.4, "note": "all models" },
+  "sold": {
+   "millions": 43.4,
+   "note": "all models"
+  },
   "specs": {
    "cpu": "Sharp SM5xx family, 4-bit",
    "display": "Segmented LCD with fixed shapes",
    "sound": "Beeper",
-   "media": "Built-in game"
+   "media": "Built-in game",
+   "controls": "Buttons built into each game; the D-pad arrived with Donkey Kong in 1982"
   },
   "models": [
-   { "name": "Multi Screen series", "year": 1982, "note": "Two screens, which doubled the play area. Oil Panic was one of the first.", "photo": "game-and-watch-multi-screen" }
+   {
+    "name": "Multi Screen series",
+    "year": 1982,
+    "note": "Two screens, which doubled the play area. Oil Panic was one of the first.",
+    "photo": "game-and-watch-multi-screen"
+   }
   ],
-  "lessons": ["silhouette-readability", "timing-and-spacing", "rapid-prototyping"],
+  "lessons": [
+   "silhouette-readability",
+   "timing-and-spacing",
+   "rapid-prototyping"
+  ],
   "refs": [
-   { "title": "Game & Watch: History (Japanese)", "url": "https://www.nintendo.co.jp/hardware/gamewatch/history.html", "by": "Nintendo" },
-   { "title": "The day Game & Watch went on sale (Japanese)", "url": "https://game.watch.impress.co.jp/docs/kikaku/2009162.html", "by": "GAME Watch" },
-   { "title": "Game & Watch", "url": "https://en.wikipedia.org/wiki/Game_&_Watch", "by": "Wikipedia" }
+   {
+    "title": "Game & Watch: History (Japanese)",
+    "url": "https://www.nintendo.co.jp/hardware/gamewatch/history.html",
+    "by": "Nintendo"
+   },
+   {
+    "title": "The day Game & Watch went on sale (Japanese)",
+    "url": "https://game.watch.impress.co.jp/docs/kikaku/2009162.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "Game & Watch",
+    "url": "https://en.wikipedia.org/wiki/Game_&_Watch",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Game & Watch Ball Reward",
+    "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4",
+    "by": "Iwata Asks"
+   }
+  ],
+  "games": [
+   {
+    "game": "Donkey Kong",
+    "year": 1982,
+    "text": "The arcade climb was rebuilt from a limited set of LCD segments across two folding screens, steered by the first D-pad.",
+    "source": {
+     "title": "Game & Watch Ball Reward",
+     "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4",
+     "by": "Iwata Asks"
+    }
+   }
   ]
  },
  {
@@ -318,25 +679,46 @@
   "tagline": "A new console that was out of date within months.",
   "text": "It reached shops in the second half of 1982, next to the ColecoVision and the Atari 5200. Both had arcade games people already wanted. Its hardware was sold under many other names around the world, so one machine has dozens of faces.",
   "released": [
-   { "region": "North America", "date": "1982" }
+   {
+    "region": "North America",
+    "date": "1982"
+   }
   ],
   "discontinued": "1984",
   "price": "$200 list, about $100 in shops",
-  "sold": { "millions": 0.025, "note": "estimates run from 20,000 to 30,000" },
+  "sold": {
+   "millions": 0.025,
+   "note": "estimates run from 20,000 to 30,000"
+  },
   "specs": {
    "cpu": "Signetics 2650",
    "graphics": "Signetics 2637 UVI",
    "memory": "1 KB RAM",
    "display": "128 × 208 or 128 × 104, 8 colors",
    "sound": "2 channels, beeper and noise",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two pads with a disc or stick, a 12-key keypad and side fire buttons"
   },
   "ramBytes": 1024,
-  "lessons": ["hardware-generations"],
+  "lessons": [
+   "hardware-generations"
+  ],
   "refs": [
-   { "title": "MOS Microprocessor Data Manual 1982, with the 2650A and the 2637 UVI", "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/signetics/_dataBooks/1982_Signetics_MOS_Microprocessor_Data_Manual.pdf", "by": "Signetics" },
-   { "title": "Arcadia 2001 FAQ, with press reports from 1982", "url": "https://orphanedgames.com/DigitalArchaeologyArcadia2001/texts/2001-faq.htm", "by": "Ward Shrake" },
-   { "title": "Arcadia 2001", "url": "https://en.wikipedia.org/wiki/Arcadia_2001", "by": "Wikipedia" }
+   {
+    "title": "MOS Microprocessor Data Manual 1982, with the 2650A and the 2637 UVI",
+    "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/signetics/_dataBooks/1982_Signetics_MOS_Microprocessor_Data_Manual.pdf",
+    "by": "Signetics"
+   },
+   {
+    "title": "Arcadia 2001 FAQ, with press reports from 1982",
+    "url": "https://orphanedgames.com/DigitalArchaeologyArcadia2001/texts/2001-faq.htm",
+    "by": "Ward Shrake"
+   },
+   {
+    "title": "Arcadia 2001",
+    "url": "https://en.wikipedia.org/wiki/Arcadia_2001",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -348,11 +730,20 @@
   "tagline": "Donkey Kong in the box, close to the arcade.",
   "text": "Coleco built it from parts anyone could buy: a Z80 and a Texas Instruments video chip with 32 ==hardware sprites==. The same chip family sits in Sega's SG-1000 and the MSX computers, so their games share a look. The chip shows only four sprites on one line, and the fifth vanishes.",
   "released": [
-   { "region": "North America", "date": "1982-08" },
-   { "region": "Europe", "date": "1983-07" }
+   {
+    "region": "North America",
+    "date": "1982-08"
+   },
+   {
+    "region": "Europe",
+    "date": "1983-07"
+   }
   ],
   "discontinued": "1985",
-  "sold": { "millions": 2, "note": "1982 to 1983" },
+  "sold": {
+   "millions": 2,
+   "note": "1982 to 1983"
+  },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
    "graphics": "Texas Instruments TMS9928A, 32 sprites",
@@ -360,13 +751,25 @@
    "video": "16 KB",
    "display": "256 × 192, 15 colors and transparent",
    "sound": "SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A joystick with a numeric keypad; roller, driving and Super Action controllers as add-ons"
   },
   "ramBytes": 1024,
-  "lessons": ["tiles-and-sprites", "arcade-hardware"],
+  "lessons": [
+   "tiles-and-sprites",
+   "arcade-hardware"
+  ],
   "refs": [
-   { "title": "ColecoVision Technical Manual", "url": "https://cvaddict.com/manuals/Colecovision_Technical_Manual.pdf", "by": "Coleco" },
-   { "title": "ColecoVision", "url": "https://en.wikipedia.org/wiki/ColecoVision", "by": "Wikipedia" }
+   {
+    "title": "ColecoVision Technical Manual",
+    "url": "https://cvaddict.com/manuals/Colecovision_Technical_Manual.pdf",
+    "by": "Coleco"
+   },
+   {
+    "title": "ColecoVision",
+    "url": "https://en.wikipedia.org/wiki/ColecoVision",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -378,23 +781,40 @@
   "tagline": "Atari's home computer turned into a console, with a stick that never centers.",
   "text": "The inside is close to the Atari 400 and 800 computers, which gave it hardware scrolling and strong ports. The controller has an ==analog stick with no spring==. Let go, and it stays where it is, so a game written for a joystick that snaps back feels wrong. It also could not play 2600 cartridges at launch.",
   "released": [
-   { "region": "North America", "date": "1982-10" }
+   {
+    "region": "North America",
+    "date": "1982-10"
+   }
   ],
   "discontinued": "1984",
   "price": "$299.95",
-  "sold": { "millions": 1 },
+  "sold": {
+   "millions": 1
+  },
   "specs": {
    "cpu": "MOS 6502C at 1.79 MHz",
    "graphics": "ANTIC and GTIA",
    "memory": "16 KB RAM",
    "sound": "POKEY, 4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An analog stick, a 12-key keypad, two fire buttons on each side, Start, Pause and Reset"
   },
   "ramBytes": 16384,
-  "lessons": ["what-is-game-feel", "input-actions"],
+  "lessons": [
+   "what-is-game-feel",
+   "input-actions"
+  ],
   "refs": [
-   { "title": "Atari 5200 Field Service Manual", "url": "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf", "by": "Atari" },
-   { "title": "Atari 5200", "url": "https://en.wikipedia.org/wiki/Atari_5200", "by": "Wikipedia" }
+   {
+    "title": "Atari 5200 Field Service Manual",
+    "url": "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf",
+    "by": "Atari"
+   },
+   {
+    "title": "Atari 5200",
+    "url": "https://en.wikipedia.org/wiki/Atari_5200",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -406,9 +826,18 @@
   "tagline": "A console with its own screen, which draws lines and no pixels.",
   "text": "The built-in tube steers its beam from point to point, the way the arcade machines behind Asteroids did. Lines are sharp at any angle, and there are no pixels and no color. Color comes from plastic overlays. The cost is ==time==: each line takes a moment to draw, and a screen with too many of them starts to flicker.",
   "released": [
-   { "region": "North America", "date": "1982-11" },
-   { "region": "Europe", "date": "1983" },
-   { "region": "Japan", "date": "1983" }
+   {
+    "region": "North America",
+    "date": "1982-11"
+   },
+   {
+    "region": "Europe",
+    "date": "1983"
+   },
+   {
+    "region": "Japan",
+    "date": "1983"
+   }
   ],
   "discontinued": "1984",
   "price": "$199",
@@ -418,14 +847,30 @@
    "memory": "1 KB RAM",
    "display": "Built-in 9-inch CRT",
    "sound": "AY-3-8912",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An analog joystick and four buttons"
   },
   "ramBytes": 1024,
-  "lessons": ["arcade-hardware", "spacewar-gravity"],
+  "lessons": [
+   "arcade-hardware",
+   "spacewar-gravity"
+  ],
   "refs": [
-   { "title": "Vectrex Service Manual", "url": "https://gtoal.com/vectrex/repair/Vectrex-Service_Manual.pdf", "by": "General Consumer Electronics" },
-   { "title": "The Vectrex Turns 30", "url": "https://www.museumofplay.org/blog/the-vectrex-turns-30/", "by": "The Strong National Museum of Play" },
-   { "title": "Vectrex", "url": "https://en.wikipedia.org/wiki/Vectrex", "by": "Wikipedia" }
+   {
+    "title": "Vectrex Service Manual",
+    "url": "https://gtoal.com/vectrex/repair/Vectrex-Service_Manual.pdf",
+    "by": "General Consumer Electronics"
+   },
+   {
+    "title": "The Vectrex Turns 30",
+    "url": "https://www.museumofplay.org/blog/the-vectrex-turns-30/",
+    "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Vectrex",
+    "url": "https://en.wikipedia.org/wiki/Vectrex",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -437,12 +882,21 @@
   "tagline": "Sega's first console, on sale the same day as the Famicom.",
   "text": "Sega used the same stock processor and video chip as the ColecoVision. Nintendo designed its own graphics chip, with smooth scrolling and more colors per sprite, and the two went on sale on 15 July 1983. Comparing their platform games side by side shows what a ==custom chip== buys.",
   "released": [
-   { "region": "Japan", "date": "1983-07-15" },
-   { "region": "Australia", "date": "1983-11" }
+   {
+    "region": "Japan",
+    "date": "1983-07-15"
+   },
+   {
+    "region": "Australia",
+    "date": "1983-11"
+   }
   ],
   "discontinued": "1985",
   "price": "¥15,000",
-  "sold": { "millions": 0.4, "note": "original model, in Japan" },
+  "sold": {
+   "millions": 0.4,
+   "note": "original model, in Japan"
+  },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
    "graphics": "Texas Instruments TMS9918A, 32 sprites",
@@ -450,18 +904,42 @@
    "video": "16 KB",
    "display": "256 × 192, 16 colors",
    "sound": "SN76489AN",
-   "media": "ROM cartridge, Sega My Card"
+   "media": "ROM cartridge, Sega My Card",
+   "controls": "The SJ-200 joystick; a joypad with the SG-1000 II"
   },
   "ramBytes": 1024,
   "models": [
-   { "name": "SG-1000 II", "year": 1984, "photo": "sg-1000-ii" }
+   {
+    "name": "SG-1000 II",
+    "year": 1984,
+    "photo": "sg-1000-ii"
+   }
   ],
-  "lessons": ["tiles-and-sprites", "hardware-generations"],
+  "lessons": [
+   "tiles-and-sprites",
+   "hardware-generations"
+  ],
   "refs": [
-   { "title": "SG-1000 II manual, with specifications (Japanese)", "url": "https://archive.org/details/sega-sg-1000-ii", "by": "Sega" },
-   { "title": "SC-3000 and SG-1000 turn 40 (Japanese)", "url": "https://www.famitsu.com/news/202307/15309354.html", "by": "Famitsu" },
-   { "title": "Sega company history", "url": "https://www.sega.co.jp/en/company/history/", "by": "Sega" },
-   { "title": "SG-1000", "url": "https://en.wikipedia.org/wiki/SG-1000", "by": "Wikipedia" }
+   {
+    "title": "SG-1000 II manual, with specifications (Japanese)",
+    "url": "https://archive.org/details/sega-sg-1000-ii",
+    "by": "Sega"
+   },
+   {
+    "title": "SC-3000 and SG-1000 turn 40 (Japanese)",
+    "url": "https://www.famitsu.com/news/202307/15309354.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "Sega company history",
+    "url": "https://www.sega.co.jp/en/company/history/",
+    "by": "Sega"
+   },
+   {
+    "title": "SG-1000",
+    "url": "https://en.wikipedia.org/wiki/SG-1000",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -474,13 +952,24 @@
   "tagline": "Tiles, 64 sprites and smooth scrolling in 2 KB of work memory.",
   "text": "The picture chip builds the screen from 8 × 8 ==tiles== and up to 64 sprites, with at most eight sprites on one line. Past that they drop out, so games rotate the drawing order and the sprites flicker instead of disappearing. Cartridges added their own chips, called mappers, to swap in more graphics and code, which is why late games look a generation newer than early ones.",
   "released": [
-   { "region": "Japan", "date": "1983-07-15" },
-   { "region": "North America", "date": "1985-10-18" },
-   { "region": "Europe", "date": "1986-09-01" }
+   {
+    "region": "Japan",
+    "date": "1983-07-15"
+   },
+   {
+    "region": "North America",
+    "date": "1985-10-18"
+   },
+   {
+    "region": "Europe",
+    "date": "1986-09-01"
+   }
   ],
   "discontinued": "2003",
   "price": "¥14,800 / $180",
-  "sold": { "millions": 61.91 },
+  "sold": {
+   "millions": 61.91
+  },
   "specs": {
    "cpu": "Ricoh 2A03 at 1.79 MHz",
    "graphics": "Ricoh 2C02 PPU, 64 sprites, 8 per line",
@@ -488,18 +977,124 @@
    "video": "2 KB, and 256 bytes for sprites",
    "display": "256 × 240",
    "sound": "5 channels: 2 pulse, triangle, noise, samples",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Start and Select; the Famicom's second pad has a microphone"
   },
   "ramBytes": 2048,
   "models": [
-   { "name": "Famicom", "year": 1983, "region": "Japan", "note": "The second controller has a microphone.", "photo": "famicom" },
-   { "name": "NES-101", "year": 1993, "note": "Loads from the top, without the 10NES lockout chip and without the composite AV output.", "photo": "nes-101" }
+   {
+    "name": "Famicom",
+    "year": 1983,
+    "region": "Japan",
+    "note": "The second controller has a microphone.",
+    "photo": "famicom"
+   },
+   {
+    "name": "NES-101",
+    "year": 1993,
+    "note": "Loads from the top, without the 10NES lockout chip and without the composite AV output.",
+    "photo": "nes-101"
+   }
   ],
-  "lessons": ["tiles-and-sprites", "palette-tricks", "tile-reuse", "coyote-time"],
+  "lessons": [
+   "tiles-and-sprites",
+   "palette-tricks",
+   "tile-reuse",
+   "coyote-time"
+  ],
   "refs": [
-   { "title": "NES / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/nes/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo Entertainment System", "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System", "by": "Wikipedia" }
-  ]
+   {
+    "title": "NES / Famicom Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nes/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo Entertainment System",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+    "by": "Wikipedia"
+   }
+  ],
+  "controller": {
+   "text": "The D-pad came over from Nintendo's Game & Watch version of Donkey Kong, made a year before the console went on sale. Gunpei Yokoi wanted players to use it without looking at their hands, so the team pressed a dip into its centre for the thumb to find.",
+   "lessons": [
+    "input-actions",
+    "input-buffering"
+   ],
+   "refs": [
+    {
+     "title": "Game & Watch Ball Reward",
+     "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4",
+     "by": "Iwata Asks"
+    }
+   ]
+  },
+  "games": [
+   {
+    "game": "Super Mario Bros. 3",
+    "year": 1988,
+    "text": "An MMC3 mapper chip in the cartridge swaps banks of program and tiles, far past what the console can see at once.",
+    "source": {
+     "title": "NES / Famicom Architecture",
+     "url": "https://www.copetti.org/writings/consoles/nes/",
+     "by": "Rodrigo Copetti"
+    },
+    "lesson": "tiles-and-sprites"
+   }
+  ],
+  "limits": {
+   "around": [
+    "Eight sprites per scan line, 64 on screen",
+    "2 KB of work RAM and 2 KB of video RAM",
+    "Room for two of the four background screens without extra cartridge hardware",
+    "Video memory is safe to change in the vertical blank"
+   ],
+   "memory": [
+    {
+     "at": "$0000–$07FF",
+     "holds": "2 KB of work RAM, with the stack at $0100"
+    },
+    {
+     "at": "$2000–$2007",
+     "holds": "Picture chip registers"
+    },
+    {
+     "at": "$4000–$4017",
+     "holds": "Sound and controller registers"
+    },
+    {
+     "at": "$6000–$7FFF",
+     "holds": "Cartridge RAM, when there is any"
+    },
+    {
+     "at": "$8000–$FFFF",
+     "holds": "Cartridge program ROM and mapper registers"
+    },
+    {
+     "at": "Picture chip bus",
+     "holds": "Tiles from the cartridge, 2 KB of screen maps, palette and sprite list"
+    }
+   ],
+   "bus": "The processor and the picture chip have separate buses. A DMA copy sends the sprite list across, and most other updates wait for the vertical blank.",
+   "tools": "Games were mainly written in 6502 assembly.",
+   "claims": "The console sees about 49 KB of cartridge at once. Mapper chips changed that: with the MMC3, up to 512 KB of program and 256 KB of tiles.",
+   "refs": [
+    {
+     "title": "NES / Famicom Architecture",
+     "url": "https://www.copetti.org/writings/consoles/nes/",
+     "by": "Rodrigo Copetti"
+    },
+    {
+     "title": "CPU memory map",
+     "url": "https://www.nesdev.org/wiki/CPU_memory_map",
+     "by": "NESdev Wiki"
+    },
+    {
+     "title": "PPU memory map",
+     "url": "https://www.nesdev.org/wiki/PPU_memory_map",
+     "by": "NESdev Wiki"
+    }
+   ]
+  }
  },
  {
   "slug": "master-system",
@@ -511,13 +1106,25 @@
   "tagline": "More color than the NES, and a second life in Brazil.",
   "text": "It shows 32 colors at once, and each tile can use 16 of them, against four on the NES. Nintendo held most developers in Japan and the United States, so better hardware did not decide the market there. In Europe and Brazil it did well, and Tectoy has kept versions of it on sale in Brazil since 1989.",
   "released": [
-   { "region": "Japan", "date": "1985-10-20" },
-   { "region": "North America", "date": "1986-09" },
-   { "region": "Europe", "date": "1987-08" }
+   {
+    "region": "Japan",
+    "date": "1985-10-20"
+   },
+   {
+    "region": "North America",
+    "date": "1986-09"
+   },
+   {
+    "region": "Europe",
+    "date": "1987-08"
+   }
   ],
   "discontinued": "1996",
   "price": "¥16,800 / $200",
-  "sold": { "millions": 13, "note": "Sega's own. Tectoy adds about 8 million" },
+  "sold": {
+   "millions": 13,
+   "note": "Sega's own. Tectoy adds about 8 million"
+  },
   "specs": {
    "cpu": "Zilog Z80A at 3.58 MHz",
    "graphics": "Sega VDP, 64 sprites, 8 per line",
@@ -525,17 +1132,40 @@
    "video": "16 KB",
    "display": "256 × 192, 32 colors on screen",
    "sound": "SN76489, and FM sound in Japan",
-   "media": "ROM cartridge, Sega Card"
+   "media": "ROM cartridge, Sega Card",
+   "controls": "D-pad and two buttons"
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "Sega Mark III", "year": 1985, "region": "Japan", "note": "FM sound was an add-on. The Japanese Master System of 1987 has the chip built in.", "photo": "mark-iii" },
-   { "name": "Master System II", "year": 1990, "note": "No card slot.", "photo": "master-system-ii" }
+   {
+    "name": "Sega Mark III",
+    "year": 1985,
+    "region": "Japan",
+    "note": "FM sound was an add-on. The Japanese Master System of 1987 has the chip built in.",
+    "photo": "mark-iii"
+   },
+   {
+    "name": "Master System II",
+    "year": 1990,
+    "note": "No card slot.",
+    "photo": "master-system-ii"
+   }
   ],
-  "lessons": ["tiles-and-sprites", "palette-tricks"],
+  "lessons": [
+   "tiles-and-sprites",
+   "palette-tricks"
+  ],
   "refs": [
-   { "title": "Sega Master System Architecture", "url": "https://www.copetti.org/writings/consoles/master-system/", "by": "Rodrigo Copetti" },
-   { "title": "Master System", "url": "https://en.wikipedia.org/wiki/Master_System", "by": "Wikipedia" }
+   {
+    "title": "Sega Master System Architecture",
+    "url": "https://www.copetti.org/writings/consoles/master-system/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Master System",
+    "url": "https://en.wikipedia.org/wiki/Master_System",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -547,25 +1177,46 @@
   "tagline": "Made to move many objects at once, and held back two years.",
   "text": "Its MARIA chip reads a ==display list==, a description of what goes on each strip of the screen, so it moves many more objects than an NES without flicker. It plays 2600 cartridges, and it also kept the 2600's sound chip. It was ready in 1984. By the time it shipped widely, Nintendo had the developers.",
   "released": [
-   { "region": "North America", "date": "1986-05" },
-   { "region": "Europe", "date": "1987" }
+   {
+    "region": "North America",
+    "date": "1986-05"
+   },
+   {
+    "region": "Europe",
+    "date": "1987"
+   }
   ],
   "discontinued": "1992",
   "price": "$140",
-  "sold": { "millions": 1, "note": "by June 1988" },
+  "sold": {
+   "millions": 1,
+   "note": "by June 1988"
+  },
   "specs": {
    "cpu": "Atari SALLY (6502) at 1.19 to 1.79 MHz",
    "graphics": "MARIA at 7.16 MHz",
    "memory": "4 KB RAM",
    "display": "160 × 240 or 320 × 240, up to 25 colors from 256",
    "sound": "TIA, 2 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A joystick with two buttons"
   },
   "ramBytes": 4096,
-  "lessons": ["tiles-and-sprites", "draw-calls"],
+  "lessons": [
+   "tiles-and-sprites",
+   "draw-calls"
+  ],
   "refs": [
-   { "title": "Atari 2600/7800 technical document", "url": "https://www.atariage.com/7800/archives/tech_doc.txt", "by": "AtariAge archive" },
-   { "title": "Atari 7800", "url": "https://en.wikipedia.org/wiki/Atari_7800", "by": "Wikipedia" }
+   {
+    "title": "Atari 2600/7800 technical document",
+    "url": "https://www.atariage.com/7800/archives/tech_doc.txt",
+    "by": "AtariAge archive"
+   },
+   {
+    "title": "Atari 7800",
+    "url": "https://en.wikipedia.org/wiki/Atari_7800",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -578,12 +1229,24 @@
   "tagline": "An 8-bit processor beside 16-bit graphics, and the first CD-ROM add-on.",
   "text": "The CPU is a fast relative of the one in the NES. The two graphics chips are 16-bit and can show 482 colors at once. In 1988 it became the first console with a ==CD-ROM drive==, which brought recorded music and voice years before the PlayStation, along with the loading times that developers still work around.",
   "released": [
-   { "region": "Japan", "date": "1987-10-30" },
-   { "region": "North America", "date": "1989-08-29" },
-   { "region": "France", "date": "1989-11-22" }
+   {
+    "region": "Japan",
+    "date": "1987-10-30"
+   },
+   {
+    "region": "North America",
+    "date": "1989-08-29"
+   },
+   {
+    "region": "France",
+    "date": "1989-11-22"
+   }
   ],
   "discontinued": "1994",
-  "sold": { "millions": 10, "note": "card models. CD models add 1.92 million" },
+  "sold": {
+   "millions": 10,
+   "note": "card models. CD models add 1.92 million"
+  },
   "specs": {
    "cpu": "Hudson HuC6280 at 7.16 MHz, 8-bit",
    "graphics": "HuC6270 and HuC6260, 64 sprites",
@@ -591,18 +1254,57 @@
    "video": "64 KB",
    "display": "256 × 239 up to 565 × 242, 482 colors on screen",
    "sound": "6 channels, in the CPU",
-   "media": "HuCard, and CD-ROM with an add-on"
+   "media": "HuCard, and CD-ROM with an add-on",
+   "controls": "D-pad, buttons I and II, Select and Run"
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "PC Engine", "year": 1987, "region": "Japan", "photo": "pc-engine" },
-   { "name": "CD-ROM² add-on", "year": 1988, "note": "Adds games on CD, with 64 KB of buffer RAM to load them into.", "photo": "turbografx-cd" },
-   { "name": "Turbo Duo", "year": 1991, "note": "Console and CD drive in one, with 256 KB of buffer RAM instead of 64 KB.", "photo": "turbo-duo" }
+   {
+    "name": "PC Engine",
+    "year": 1987,
+    "region": "Japan",
+    "photo": "pc-engine"
+   },
+   {
+    "name": "CD-ROM² add-on",
+    "year": 1988,
+    "note": "Adds games on CD, with 64 KB of buffer RAM to load them into.",
+    "photo": "turbografx-cd"
+   },
+   {
+    "name": "Turbo Duo",
+    "year": 1991,
+    "note": "Console and CD drive in one, with 256 KB of buffer RAM instead of 64 KB.",
+    "photo": "turbo-duo"
+   }
   ],
-  "lessons": ["tiles-and-sprites", "async-asset-loading"],
+  "lessons": [
+   "tiles-and-sprites",
+   "async-asset-loading"
+  ],
   "refs": [
-   { "title": "PC Engine / TurboGrafx-16 Architecture", "url": "https://www.copetti.org/writings/consoles/pc-engine/", "by": "Rodrigo Copetti" },
-   { "title": "TurboGrafx-16", "url": "https://en.wikipedia.org/wiki/TurboGrafx-16", "by": "Wikipedia" }
+   {
+    "title": "PC Engine / TurboGrafx-16 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/pc-engine/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "TurboGrafx-16",
+    "url": "https://en.wikipedia.org/wiki/TurboGrafx-16",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Street Fighter II': Champion Edition",
+    "year": 1993,
+    "text": "A 2.5 MB HuCard carried the arcade fighter to a machine that can address 1 MB of card without a mapper.",
+    "source": {
+     "title": "PC Engine / TurboGrafx-16 Architecture",
+     "url": "https://www.copetti.org/writings/consoles/pc-engine/",
+     "by": "Rodrigo Copetti"
+    }
+   }
   ]
  },
  {
@@ -615,13 +1317,25 @@
   "tagline": "An arcade processor at home, and speed as a selling point.",
   "text": "The same Motorola 68000 ran Sega's own arcade boards. Two scrolling layers that can shift line by line give deep ==parallax==. The limit is color: 61 on screen from 512, in four palettes of 16. Artists answered with dithering, which the blur of a cable and a tube television mixed into new shades.",
   "released": [
-   { "region": "Japan", "date": "1988-10-29" },
-   { "region": "North America", "date": "1989-08" },
-   { "region": "Europe", "date": "1990-09" }
+   {
+    "region": "Japan",
+    "date": "1988-10-29"
+   },
+   {
+    "region": "North America",
+    "date": "1989-08"
+   },
+   {
+    "region": "Europe",
+    "date": "1990-09"
+   }
   ],
   "discontinued": "1997",
   "price": "¥21,000 / $189",
-  "sold": { "millions": 30.75, "note": "Sega's own" },
+  "sold": {
+   "millions": 30.75,
+   "note": "Sega's own"
+  },
   "specs": {
    "cpu": "Motorola 68000 at 7.6 MHz, and Zilog Z80 at 3.58 MHz",
    "graphics": "Sega VDP, 80 sprites, 2 scrolling layers",
@@ -629,22 +1343,132 @@
    "video": "64 KB",
    "display": "320 × 224, 61 colors on screen from 512",
    "sound": "Yamaha YM2612 FM and SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "D-pad, three buttons and Start; a six-button pad followed in 1993"
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Mega Drive", "year": 1988, "region": "Japan", "photo": "mega-drive" },
-   { "name": "Sega CD add-on", "year": 1991, "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.", "photo": "sega-cd" },
-   { "name": "Genesis Model 2", "year": 1993, "note": "No headphone jack, the only stereo output of the first model. Stereo moved to the video port on the back.", "photo": "genesis-model-2" },
-   { "name": "32X add-on", "year": 1994, "note": "Adds two 32-bit SH-2 processors.", "photo": "32x" }
+   {
+    "name": "Mega Drive",
+    "year": 1988,
+    "region": "Japan",
+    "photo": "mega-drive"
+   },
+   {
+    "name": "Sega CD add-on",
+    "year": 1991,
+    "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.",
+    "photo": "sega-cd"
+   },
+   {
+    "name": "Genesis Model 2",
+    "year": 1993,
+    "note": "No headphone jack, the only stereo output of the first model. Stereo moved to the video port on the back.",
+    "photo": "genesis-model-2"
+   },
+   {
+    "name": "32X add-on",
+    "year": 1994,
+    "note": "Adds two 32-bit SH-2 processors.",
+    "photo": "32x"
+   }
   ],
-  "lessons": ["parallax-layers", "ordered-dithering", "crt-blending", "arcade-hardware"],
+  "lessons": [
+   "parallax-layers",
+   "ordered-dithering",
+   "crt-blending",
+   "arcade-hardware"
+  ],
   "refs": [
-   { "title": "Mega Drive / Genesis Architecture", "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/", "by": "Rodrigo Copetti" },
-   { "title": "Sega Genesis", "url": "https://en.wikipedia.org/wiki/Sega_Genesis", "by": "Wikipedia" },
-   { "title": "Sega CD", "url": "https://en.wikipedia.org/wiki/Sega_CD", "by": "Wikipedia" },
-   { "title": "32X", "url": "https://en.wikipedia.org/wiki/32X", "by": "Wikipedia" }
-  ]
+   {
+    "title": "Mega Drive / Genesis Architecture",
+    "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sega Genesis",
+    "url": "https://en.wikipedia.org/wiki/Sega_Genesis",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Sega CD",
+    "url": "https://en.wikipedia.org/wiki/Sega_CD",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "32X",
+    "url": "https://en.wikipedia.org/wiki/32X",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Sonic the Hedgehog 2",
+    "year": 1992,
+    "text": "Two-player split screen switches the video chip to an interlaced mode that doubles the vertical resolution, at the cost of flicker.",
+    "source": {
+     "title": "Mega Drive / Genesis Architecture",
+     "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+     "by": "Rodrigo Copetti"
+    }
+   },
+   {
+    "game": "Mickey Mania",
+    "year": 1994,
+    "text": "A chase that runs into the screen is faked with layers, repeated animation and palette shifting.",
+    "source": {
+     "title": "The process behind Mickey Mania's into-the-screen chase",
+     "url": "https://www.nintendolife.com/news/2018/08/video_exploring_the_process_behind_mickey_manias_into-the-screen_chase",
+     "by": "Nintendo Life"
+    },
+    "lesson": "palette-tricks"
+   }
+  ],
+  "limits": {
+   "around": [
+    "80 sprites on screen, 20 per scan line",
+    "Four palettes of 16 colours, chosen from 512",
+    "64 KB of work RAM, 64 KB of video RAM and 8 KB of sound RAM",
+    "About 7 KB of DMA to video memory in one vertical blank"
+   ],
+   "memory": [
+    {
+     "at": "$000000–$3FFFFF",
+     "holds": "Cartridge ROM, up to 4 MB without a mapper"
+    },
+    {
+     "at": "$A00000",
+     "holds": "The Z80 sound processor's space"
+    },
+    {
+     "at": "$A10000",
+     "holds": "Controllers and I/O"
+    },
+    {
+     "at": "$C00000",
+     "holds": "Video processor, with 64 KB of VRAM behind it"
+    },
+    {
+     "at": "$FF0000–$FFFFFF",
+     "holds": "64 KB of work RAM"
+    }
+   ],
+   "bus": "A DMA copy from cartridge or work RAM to video memory stops the 68000. The Z80 keeps running as long as it stays off the 68000's memory.",
+   "tools": "Games were mainly written in 68000 assembly, with the sound driver in Z80 assembly.",
+   "claims": "Sega's overview lists a 320 × 224 picture. Sonic 2's split screen goes to an interlaced mode with twice the lines, and pays in flicker.",
+   "refs": [
+    {
+     "title": "Genesis Technical Overview",
+     "url": "https://segaretro.org/images/1/18/GenesisTechnicalOverview.pdf",
+     "by": "Sega"
+    },
+    {
+     "title": "Mega Drive / Genesis Architecture",
+     "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+     "by": "Rodrigo Copetti"
+    }
+   ]
+  }
  },
  {
   "slug": "game-boy",
@@ -655,13 +1479,25 @@
   "tagline": "Four shades of gray that outlasted every color rival.",
   "text": "The screen has four shades, no light and a lot of ghosting. In return four AA batteries last for many hours, and the console costs half of what its color rivals did. Good Game Boy art works by ==value==, light against dark, because hue does not exist. Fast scrolling smears, so its best games move with care.",
   "released": [
-   { "region": "Japan", "date": "1989-04-21" },
-   { "region": "North America", "date": "1989-07-31" },
-   { "region": "Europe", "date": "1990-09-28" }
+   {
+    "region": "Japan",
+    "date": "1989-04-21"
+   },
+   {
+    "region": "North America",
+    "date": "1989-07-31"
+   },
+   {
+    "region": "Europe",
+    "date": "1990-09-28"
+   }
   ],
   "discontinued": "2003",
   "price": "¥12,500 / $89.99",
-  "sold": { "millions": 118.69, "note": "with the Game Boy Color" },
+  "sold": {
+   "millions": 118.69,
+   "note": "with the Game Boy Color"
+  },
   "specs": {
    "cpu": "Sharp SM83 at 4.2 MHz",
    "graphics": "40 sprites, 10 per line",
@@ -669,17 +1505,41 @@
    "video": "8 KB",
    "display": "160 × 144 LCD, 4 shades",
    "sound": "4 channels, stereo with headphones",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Select and Start"
   },
   "ramBytes": 8192,
   "models": [
-   { "name": "Game Boy Pocket", "year": 1996, "note": "Smaller, with a clearer screen.", "photo": "game-boy-pocket" },
-   { "name": "Game Boy Light", "year": 1998, "note": "Sold only in Japan, with a backlit screen.", "photo": "game-boy-light" }
+   {
+    "name": "Game Boy Pocket",
+    "year": 1996,
+    "note": "Smaller, with a clearer screen.",
+    "photo": "game-boy-pocket"
+   },
+   {
+    "name": "Game Boy Light",
+    "year": 1998,
+    "note": "Sold only in Japan, with a backlit screen.",
+    "photo": "game-boy-light"
+   }
   ],
-  "lessons": ["value-grouping", "tiles-and-sprites", "palette-ramps", "creative-constraints"],
+  "lessons": [
+   "value-grouping",
+   "tiles-and-sprites",
+   "palette-ramps",
+   "creative-constraints"
+  ],
   "refs": [
-   { "title": "Game Boy / Color Architecture", "url": "https://www.copetti.org/writings/consoles/game-boy/", "by": "Rodrigo Copetti" },
-   { "title": "Game Boy", "url": "https://en.wikipedia.org/wiki/Game_Boy", "by": "Wikipedia" }
+   {
+    "title": "Game Boy / Color Architecture",
+    "url": "https://www.copetti.org/writings/consoles/game-boy/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Game Boy",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -691,27 +1551,49 @@
   "tagline": "The first color handheld, with sprites that scale in hardware.",
   "text": "Two of the people behind the Amiga designed it at Epyx. Its graphics chip ==scales and stretches sprites== as it draws them, so pseudo-3D racing and flying games run in a hand in 1989. The backlit color screen eats batteries, and that is what most buyers remembered.",
   "released": [
-   { "region": "North America", "date": "1989-09-01" }
+   {
+    "region": "North America",
+    "date": "1989-09-01"
+   }
   ],
   "discontinued": "1995",
   "price": "$179.99",
-  "sold": { "millions": 2 },
+  "sold": {
+   "millions": 2
+  },
   "specs": {
    "cpu": "VL65NC02, 8-bit, in the “Mikey” chip",
    "graphics": "“Suzy”, 16-bit, scales sprites",
    "memory": "64 KB RAM",
    "display": "160 × 102 backlit color LCD, 3.5 inches",
    "sound": "4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An eight-way joypad and two fire buttons, doubled so the unit can be flipped"
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Lynx II", "year": 1991, "note": "Smaller, with longer battery life and a headphone jack wired for stereo.", "photo": "lynx-ii" }
+   {
+    "name": "Lynx II",
+    "year": 1991,
+    "note": "Smaller, with longer battery life and a headphone jack wired for stereo.",
+    "photo": "lynx-ii"
+   }
   ],
-  "lessons": ["billboarding", "mode-7"],
+  "lessons": [
+   "billboarding",
+   "mode-7"
+  ],
   "refs": [
-   { "title": "Lynx documentation: Hardware Overview", "url": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html", "by": "Epyx" },
-   { "title": "Atari Lynx", "url": "https://en.wikipedia.org/wiki/Atari_Lynx", "by": "Wikipedia" }
+   {
+    "title": "Lynx documentation: Hardware Overview",
+    "url": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
+    "by": "Epyx"
+   },
+   {
+    "title": "Atari Lynx",
+    "url": "https://en.wikipedia.org/wiki/Atari_Lynx",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -723,13 +1605,25 @@
   "tagline": "The arcade board itself, at $649.99.",
   "text": "The home console has the same hardware as SNK's arcade cabinets, so there is no port to compromise. It has almost no background layers: nearly everything is ==sprites==, up to 380 of them, chained into tall strips. That suits huge fighters and detailed stages, and it made cartridges cost as much as a rival console.",
   "released": [
-   { "region": "Japan", "date": "1990-04-26" },
-   { "region": "North America", "date": "1991-07-01" },
-   { "region": "Europe", "date": "1991" }
+   {
+    "region": "Japan",
+    "date": "1990-04-26"
+   },
+   {
+    "region": "North America",
+    "date": "1991-07-01"
+   },
+   {
+    "region": "Europe",
+    "date": "1991"
+   }
   ],
   "discontinued": "1997",
   "price": "$649.99",
-  "sold": { "millions": 0.41, "note": "home model" },
+  "sold": {
+   "millions": 0.41,
+   "note": "home model"
+  },
   "specs": {
    "cpu": "Motorola 68000 at 12 MHz, and Zilog Z80A at 4 MHz",
    "graphics": "380 sprites, 96 per line, one fixed text layer",
@@ -737,17 +1631,39 @@
    "video": "84 KB",
    "display": "320 × 224, 3,840 colors on screen",
    "sound": "Yamaha YM2610",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "An arcade-style stick and four buttons"
   },
   "ramBytes": 65536,
   "models": [
-   { "name": "Neo Geo CD", "year": 1994, "note": "Games on CD, loaded into 7 MB of RAM, with loading that can take 30 to 60 seconds.", "photo": "neo-geo-cd" }
+   {
+    "name": "Neo Geo CD",
+    "year": 1994,
+    "note": "Games on CD, loaded into 7 MB of RAM, with loading that can take 30 to 60 seconds.",
+    "photo": "neo-geo-cd"
+   }
   ],
-  "lessons": ["arcade-hardware", "sprite-sheet-animation", "attack-phases-and-cancel-windows"],
+  "lessons": [
+   "arcade-hardware",
+   "sprite-sheet-animation",
+   "attack-phases-and-cancel-windows"
+  ],
   "refs": [
-   { "title": "Neo Geo Architecture", "url": "https://www.copetti.org/writings/consoles/neogeo/", "by": "Rodrigo Copetti" },
-   { "title": "Neo Geo", "url": "https://en.wikipedia.org/wiki/Neo_Geo", "by": "Wikipedia" },
-   { "title": "Neo Geo CD", "url": "https://en.wikipedia.org/wiki/Neo_Geo_CD", "by": "Wikipedia" }
+   {
+    "title": "Neo Geo Architecture",
+    "url": "https://www.copetti.org/writings/consoles/neogeo/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Neo Geo",
+    "url": "https://en.wikipedia.org/wiki/Neo_Geo",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Neo Geo CD",
+    "url": "https://en.wikipedia.org/wiki/Neo_Geo_CD",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -759,13 +1675,25 @@
   "tagline": "A Master System in the hands, with 4,096 colors.",
   "text": "The inside is close to a Master System, so Sega could move games over quickly. The screen shows fewer pixels, 160 × 144 against 256 × 192, and a straight port hides what is ahead of the player. Good ones ==redrew the art and moved the camera==. The backlight empties six AA batteries in a few hours.",
   "released": [
-   { "region": "Japan", "date": "1990-10-06" },
-   { "region": "North America", "date": "1991-04" },
-   { "region": "Europe", "date": "1991-04" }
+   {
+    "region": "Japan",
+    "date": "1990-10-06"
+   },
+   {
+    "region": "North America",
+    "date": "1991-04"
+   },
+   {
+    "region": "Europe",
+    "date": "1991-04"
+   }
   ],
   "discontinued": "1997",
   "price": "¥19,800 / $149.99",
-  "sold": { "millions": 10, "note": "more than" },
+  "sold": {
+   "millions": 10,
+   "note": "more than"
+  },
   "specs": {
    "cpu": "Zilog Z80 at 3.5 MHz",
    "graphics": "32 colors on screen from 4,096",
@@ -773,14 +1701,35 @@
    "video": "16 KB",
    "display": "160 × 144 backlit LCD, 3.2 inches",
    "sound": "SN76489",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "D-pad, two buttons and Start"
   },
   "ramBytes": 8192,
-  "lessons": ["camera-look-ahead", "tiles-and-sprites"],
+  "lessons": [
+   "camera-look-ahead",
+   "tiles-and-sprites"
+  ],
   "refs": [
-   { "title": "Sega's own history of the Game Gear, reported (Japanese)", "url": "https://game.watch.impress.co.jp/docs/news/1096766.html", "by": "GAME Watch" },
-   { "title": "Game Gear turns 30 (Japanese)", "url": "https://www.famitsu.com/news/202010/06207160.html", "by": "Famitsu" },
-   { "title": "Game Gear", "url": "https://en.wikipedia.org/wiki/Game_Gear", "by": "Wikipedia" }
+   {
+    "title": "Sega's own history of the Game Gear, reported (Japanese)",
+    "url": "https://game.watch.impress.co.jp/docs/news/1096766.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "Game Gear turns 30 (Japanese)",
+    "url": "https://www.famitsu.com/news/202010/06207160.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "Game Gear",
+    "url": "https://en.wikipedia.org/wiki/Game_Gear",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Game Gear",
+    "url": "https://segaretro.org/Game_Gear",
+    "by": "Sega Retro"
+   }
   ]
  },
  {
@@ -793,13 +1742,24 @@
   "tagline": "Mode 7, 256 colors, and extra chips inside the cartridges.",
   "text": "The picture chips offer eight background modes. ==Mode 7== rotates and scales one large layer, and changing its scale on every line turns it into a floor in perspective. The CPU is slower than the Genesis one, so demanding games carried a helper in the cartridge, such as the Super FX chip that draws the polygons in Star Fox. Sony made the sound chip, which plays recorded samples.",
   "released": [
-   { "region": "Japan", "date": "1990-11-21" },
-   { "region": "North America", "date": "1991-08-23" },
-   { "region": "United Kingdom", "date": "1992-04-11" }
+   {
+    "region": "Japan",
+    "date": "1990-11-21"
+   },
+   {
+    "region": "North America",
+    "date": "1991-08-23"
+   },
+   {
+    "region": "United Kingdom",
+    "date": "1992-04-11"
+   }
   ],
   "discontinued": "2003",
   "price": "¥25,000 / $199",
-  "sold": { "millions": 49.1 },
+  "sold": {
+   "millions": 49.1
+  },
   "specs": {
    "cpu": "Ricoh 5A22 at up to 3.58 MHz",
    "graphics": "S-PPU1 and S-PPU2, 128 sprites, 8 background modes",
@@ -807,17 +1767,105 @@
    "video": "64 KB",
    "display": "256 × 224 up to 512 × 448, 256 colors from 32,768",
    "sound": "Sony S-SMP, 8 sample channels, 64 KB",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, X, Y, two shoulder buttons, Start and Select"
   },
   "ramBytes": 131072,
   "models": [
-   { "name": "Super Famicom", "year": 1990, "region": "Japan", "note": "Shares its region lockout chip with the North American machine. PAL consoles use a different one.", "photo": "super-famicom" }
+   {
+    "name": "Super Famicom",
+    "year": 1990,
+    "region": "Japan",
+    "note": "Shares its region lockout chip with the North American machine. PAL consoles use a different one.",
+    "photo": "super-famicom"
+   }
   ],
-  "lessons": ["mode-7", "parallax-layers", "prerendered-views", "palette-tricks"],
+  "lessons": [
+   "mode-7",
+   "parallax-layers",
+   "prerendered-views",
+   "palette-tricks"
+  ],
   "refs": [
-   { "title": "Super Nintendo / Famicom Architecture", "url": "https://www.copetti.org/writings/consoles/super-nintendo/", "by": "Rodrigo Copetti" },
-   { "title": "Super Nintendo Entertainment System", "url": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System", "by": "Wikipedia" }
-  ]
+   {
+    "title": "Super Nintendo / Famicom Architecture",
+    "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Super Nintendo Entertainment System",
+    "url": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "F-Zero",
+    "year": 1990,
+    "text": "Changing the Mode 7 matrix on every scan line turns a flat rotating map into a road that runs to the horizon.",
+    "source": {
+     "title": "Super Nintendo Architecture",
+     "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+     "by": "Rodrigo Copetti"
+    },
+    "lesson": "mode-7"
+   },
+   {
+    "game": "Star Fox",
+    "year": 1993,
+    "text": "The Super FX, a programmable processor inside the cartridge, draws the polygons the console cannot.",
+    "source": {
+     "title": "The making of Star Fox",
+     "url": "https://www.timeextension.com/features/the-making-of-star-fox-nintendos-first-3d-smash-hit",
+     "by": "Time Extension"
+    }
+   }
+  ],
+  "limits": {
+   "around": [
+    "128 sprites, 32 per scan line",
+    "Sprite slivers per line are also capped, at 34 tiles of 8 × 8",
+    "64 KB of video RAM, and tiles must be copied into it",
+    "Sound runs on a separate processor with 64 KB of its own memory"
+   ],
+   "memory": [
+    {
+     "at": "Banks $7E–$7F",
+     "holds": "128 KB of work RAM"
+    },
+    {
+     "at": "VRAM, 64 KB",
+     "holds": "Tiles and background maps"
+    },
+    {
+     "at": "CGRAM, 512 bytes",
+     "holds": "Palette"
+    },
+    {
+     "at": "OAM, 544 bytes",
+     "holds": "Sprite list"
+    },
+    {
+     "at": "Audio RAM, 64 KB",
+     "holds": "Sound program and samples, loaded by the main processor"
+    }
+   ],
+   "bus": "General DMA stops the processor until the copy ends. HDMA moves a few bytes after each scan line, which is how registers change down the picture.",
+   "tools": "Development units run from a host computer's debugger, flash cartridges, assemblers for both processors and Nintendo's manuals.",
+   "claims": "Nintendo shipped one sound driver, with documentation that was vague and left features out. Studios wrote their own and got more from the chip.",
+   "refs": [
+    {
+     "title": "Super NES development manual",
+     "url": "https://archive.org/download/snes_manual1/snes_manual1_text.pdf",
+     "by": "Nintendo"
+    },
+    {
+     "title": "Super Nintendo Architecture",
+     "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
+     "by": "Rodrigo Copetti"
+    }
+   ]
+  }
  },
  {
   "slug": "cd-i",
@@ -828,25 +1876,54 @@
   "tagline": "A multimedia player that also ran games.",
   "text": "Philips sold it as a family learning machine and kept quiet about games. The hardware suits stills, voice and film clips, not fast sprites, and full-screen video needs an extra cartridge. It is remembered for Zelda games made without Nintendo, and for what happens when a platform is ==not designed around play==.",
   "released": [
-   { "region": "North America", "date": "1991-12-03" },
-   { "region": "Japan", "date": "1992-04-25" }
+   {
+    "region": "North America",
+    "date": "1991-12-03"
+   },
+   {
+    "region": "Japan",
+    "date": "1992-04-25"
+   }
   ],
   "discontinued": "1998",
   "price": "$799",
-  "sold": { "millions": 0.57, "note": "installed base in October 1994" },
+  "sold": {
+   "millions": 0.57,
+   "note": "installed base in October 1994"
+  },
   "specs": {
    "cpu": "Philips SCC68070 at 15.5 MHz",
    "memory": "1 MB RAM",
    "display": "384 × 280 up to 768 × 560",
-   "media": "CD-i disc"
+   "media": "CD-i disc",
+   "controls": "An infrared remote on most players; mouse, trackball and gamepad sold separately"
   },
   "ramBytes": 1048576,
-  "lessons": ["feedback-latency", "input-latency"],
+  "lessons": [
+   "feedback-latency",
+   "input-latency"
+  ],
   "refs": [
-   { "title": "The CD-I Designer's Guide", "url": "https://archive.org/details/mc-graw-hill-cd-i-designers-guide", "by": "McGraw-Hill" },
-   { "title": "MCD212 Video Decoder and System Controller", "url": "https://icdia.co.uk/docs/mcd212rev0.pdf", "by": "Motorola" },
-   { "title": "Philips consumer CD-i players", "url": "https://icdia.co.uk/players/consumer.html", "by": "The New International CD-i Association" },
-   { "title": "CD-i", "url": "https://en.wikipedia.org/wiki/CD-i", "by": "Wikipedia" }
+   {
+    "title": "The CD-I Designer's Guide",
+    "url": "https://archive.org/details/mc-graw-hill-cd-i-designers-guide",
+    "by": "McGraw-Hill"
+   },
+   {
+    "title": "MCD212 Video Decoder and System Controller",
+    "url": "https://icdia.co.uk/docs/mcd212rev0.pdf",
+    "by": "Motorola"
+   },
+   {
+    "title": "Philips consumer CD-i players",
+    "url": "https://icdia.co.uk/players/consumer.html",
+    "by": "The New International CD-i Association"
+   },
+   {
+    "title": "CD-i",
+    "url": "https://en.wikipedia.org/wiki/CD-i",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -858,24 +1935,46 @@
   "tagline": "An Amiga 1200 in a console, with a chip to fix its slowest habit.",
   "text": "The Amiga stores a picture as separate planes of bits. That is quick for scrolling and slow for texture-mapped 3D, which wants whole pixels. A helper chip named Akiko ==converts one layout to the other== so games like Doom's many imitators could run. Commodore went bankrupt seven months after launch.",
   "released": [
-   { "region": "Europe", "date": "1993-09-17" }
+   {
+    "region": "Europe",
+    "date": "1993-09-17"
+   }
   ],
   "discontinued": "1994",
-  "sold": { "millions": 0.1, "note": "in Europe" },
+  "sold": {
+   "millions": 0.1,
+   "note": "in Europe"
+  },
   "specs": {
    "cpu": "Motorola 68EC020 at 14.18 MHz",
    "graphics": "AGA chipset and Akiko",
    "memory": "2 MB, shared with graphics",
    "display": "320 × 256 up to 1280 × 512, 256 colors or more",
    "sound": "4 sample channels",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "D-pad, four play buttons and pause, eleven switches in all"
   },
   "ramBytes": 2097152,
-  "lessons": ["raycast-rendering", "memory-bandwidth"],
+  "lessons": [
+   "raycast-rendering",
+   "memory-bandwidth"
+  ],
   "refs": [
-   { "title": "Amiga CD32 Developer Notes, Revision 3", "url": "https://archive.org/details/commodore-amiga-cd-32-developer-notes", "by": "Commodore" },
-   { "title": "Amiga CD32 Engineering Change Release, 20 July 1993", "url": "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf", "by": "Commodore" },
-   { "title": "Amiga CD32", "url": "https://en.wikipedia.org/wiki/Amiga_CD32", "by": "Wikipedia" }
+   {
+    "title": "Amiga CD32 Developer Notes, Revision 3",
+    "url": "https://archive.org/details/commodore-amiga-cd-32-developer-notes",
+    "by": "Commodore"
+   },
+   {
+    "title": "Amiga CD32 Engineering Change Release, 20 July 1993",
+    "url": "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf",
+    "by": "Commodore"
+   },
+   {
+    "title": "Amiga CD32",
+    "url": "https://en.wikipedia.org/wiki/Amiga_CD32",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -887,13 +1986,24 @@
   "tagline": "A design any company could build, at $699.99.",
   "text": "The 3DO Company sold a specification, not a machine. Panasonic and others built it and paid for the license, so nobody could sell the console at a loss and earn it back on games. The hardware stretches ==four-cornered sprites== into any shape, which gave it textured 3D a year before the PlayStation.",
   "released": [
-   { "region": "North America", "date": "1993-10-04" },
-   { "region": "Japan", "date": "1994-03-20" },
-   { "region": "Europe", "date": "1994-06-10" }
+   {
+    "region": "North America",
+    "date": "1993-10-04"
+   },
+   {
+    "region": "Japan",
+    "date": "1994-03-20"
+   },
+   {
+    "region": "Europe",
+    "date": "1994-06-10"
+   }
   ],
   "discontinued": "1996",
   "price": "$699.99",
-  "sold": { "millions": 2 },
+  "sold": {
+   "millions": 2
+  },
   "specs": {
    "cpu": "ARM60 at 12.5 MHz",
    "graphics": "“Madam” and “Clio”, textured four-cornered sprites",
@@ -901,14 +2011,30 @@
    "video": "1 MB",
    "display": "320 × 240",
    "sound": "16-bit stereo DSP",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "One pad with seven buttons; up to eight daisy-chain from a single port"
   },
   "ramBytes": 2097152,
-  "lessons": ["playstation-polygons", "triangle-to-pixel"],
+  "lessons": [
+   "playstation-polygons",
+   "triangle-to-pixel"
+  ],
   "refs": [
-   { "title": "3DO FAQ 2.4", "url": "https://www.cs.cmu.edu/~buffa/videogames/3do_faq2.4.html", "by": "rec.games.video.3do" },
-   { "title": "A General History on the 3DO Hardware", "url": "https://archive3do.com/a-general-history-on-the-3do-hardware/", "by": "The Visual Archive of the 3DO" },
-   { "title": "3DO", "url": "https://en.wikipedia.org/wiki/3DO", "by": "Wikipedia" }
+   {
+    "title": "3DO FAQ 2.4",
+    "url": "https://www.cs.cmu.edu/~buffa/videogames/3do_faq2.4.html",
+    "by": "rec.games.video.3do"
+   },
+   {
+    "title": "A General History on the 3DO Hardware",
+    "url": "https://archive3do.com/a-general-history-on-the-3do-hardware/",
+    "by": "The Visual Archive of the 3DO"
+   },
+   {
+    "title": "3DO",
+    "url": "https://en.wikipedia.org/wiki/3DO",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -920,30 +2046,66 @@
   "tagline": "Five processors, sold as 64-bit, and hard to use well.",
   "text": "Two custom chips, Tom and Jerry, hold fast RISC processors, and an ordinary 68000 sits beside them. The speed is in the custom chips, whose tools were poor. Many teams ==ran the game on the 68000== they already knew, and got a Genesis game with more colors. Power that developers cannot reach does not show on screen.",
   "released": [
-   { "region": "North America", "date": "1993-11-23" },
-   { "region": "Europe", "date": "1994-06-27" },
-   { "region": "Japan", "date": "1994-12-08" }
+   {
+    "region": "North America",
+    "date": "1993-11-23"
+   },
+   {
+    "region": "Europe",
+    "date": "1994-06-27"
+   },
+   {
+    "region": "Japan",
+    "date": "1994-12-08"
+   }
   ],
   "discontinued": "1996",
   "price": "$249.95",
-  "sold": { "millions": 0.25 },
+  "sold": {
+   "millions": 0.25
+  },
   "specs": {
    "cpu": "Motorola 68000 at 13.3 MHz, and 2 RISC processors at 26.6 MHz",
    "graphics": "“Tom” at 26.6 MHz",
    "memory": "2 MB RAM",
    "sound": "“Jerry”, 16-bit stereo",
-   "media": "ROM cartridge, and CD with an add-on"
+   "media": "ROM cartridge, and CD with an add-on",
+   "controls": "D-pad, three buttons, Pause, Option and a 12-key keypad"
   },
   "ramBytes": 2097152,
   "models": [
-   { "name": "Jaguar CD add-on", "year": 1995, "note": "Adds a double-speed CD drive. A disc holds up to 790 MB.", "photo": "jaguar-cd" }
+   {
+    "name": "Jaguar CD add-on",
+    "year": 1995,
+    "note": "Adds a double-speed CD drive. A disc holds up to 790 MB.",
+    "photo": "jaguar-cd"
+   }
   ],
-  "lessons": ["multithreading", "profiling-instrumentation"],
+  "lessons": [
+   "multithreading",
+   "profiling-instrumentation"
+  ],
   "refs": [
-   { "title": "Jaguar Technical Reference Manual, Revision 8", "url": "https://archive.org/details/jag_v8", "by": "Atari" },
-   { "title": "The Polygons of Another World: Atari Jaguar", "url": "https://fabiensanglard.net/another_world_polygons_Jaguar/", "by": "Fabien Sanglard" },
-   { "title": "Atari Jaguar", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar", "by": "Wikipedia" },
-   { "title": "Atari Jaguar CD", "url": "https://en.wikipedia.org/wiki/Atari_Jaguar_CD", "by": "Wikipedia" }
+   {
+    "title": "Jaguar Technical Reference Manual, Revision 8",
+    "url": "https://archive.org/details/jag_v8",
+    "by": "Atari"
+   },
+   {
+    "title": "The Polygons of Another World: Atari Jaguar",
+    "url": "https://fabiensanglard.net/another_world_polygons_Jaguar/",
+    "by": "Fabien Sanglard"
+   },
+   {
+    "title": "Atari Jaguar",
+    "url": "https://en.wikipedia.org/wiki/Atari_Jaguar",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Atari Jaguar CD",
+    "url": "https://en.wikipedia.org/wiki/Atari_Jaguar_CD",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -955,13 +2117,24 @@
   "tagline": "Two processors on one memory bus, and polygons with four corners.",
   "text": "Two identical CPUs share a path to memory, so they wait for each other unless the work is split with care. One video chip draws textured ==quads== and the other draws scrolling and rotating backgrounds. It is superb for 2D games. A 3D game written for PlayStation triangles has to be rebuilt for it.",
   "released": [
-   { "region": "Japan", "date": "1994-11-22" },
-   { "region": "North America", "date": "1995-05-11" },
-   { "region": "Europe", "date": "1995-07-08" }
+   {
+    "region": "Japan",
+    "date": "1994-11-22"
+   },
+   {
+    "region": "North America",
+    "date": "1995-05-11"
+   },
+   {
+    "region": "Europe",
+    "date": "1995-07-08"
+   }
   ],
   "discontinued": "2000",
   "price": "¥44,800 / $399.99",
-  "sold": { "millions": 9.26 },
+  "sold": {
+   "millions": 9.26
+  },
   "specs": {
    "cpu": "2 Hitachi SH-2 at 28.6 MHz",
    "graphics": "VDP1 for sprites and quads, VDP2 for backgrounds",
@@ -969,13 +2142,38 @@
    "video": "1.5 MB",
    "display": "320 × 224 up to 704 × 480",
    "sound": "Yamaha YMF292, 512 KB",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "A digital control pad; the 3D Pad, made for Nights, adds an analog stick"
   },
   "ramBytes": 2097152,
-  "lessons": ["multithreading", "playstation-polygons", "mode-7"],
+  "lessons": [
+   "multithreading",
+   "playstation-polygons",
+   "mode-7"
+  ],
   "refs": [
-   { "title": "Sega Saturn Architecture", "url": "https://www.copetti.org/writings/consoles/sega-saturn/", "by": "Rodrigo Copetti" },
-   { "title": "Sega Saturn", "url": "https://en.wikipedia.org/wiki/Sega_Saturn", "by": "Wikipedia" }
+   {
+    "title": "Sega Saturn Architecture",
+    "url": "https://www.copetti.org/writings/consoles/sega-saturn/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sega Saturn",
+    "url": "https://en.wikipedia.org/wiki/Sega_Saturn",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Sonic R",
+    "year": 1997,
+    "text": "Scenery fades and turns see-through by changing the second video processor's mixing ratio.",
+    "source": {
+     "title": "Sega Saturn Architecture",
+     "url": "https://www.copetti.org/writings/consoles/sega-saturn/",
+     "by": "Rodrigo Copetti"
+    }
+   }
   ]
  },
  {
@@ -987,13 +2185,24 @@
   "tagline": "Fast triangles, no depth buffer, and the wobble that became a style.",
   "text": "A math unit beside the CPU turns 3D points into screen points in whole numbers, so corners snap from pixel to pixel. Textures ignore depth and bend on large polygons. There is ==no depth buffer==, so the game sorts its triangles from back to front. Teams answered with small polygons and close cameras, and artists now copy those flaws on purpose.",
   "released": [
-   { "region": "Japan", "date": "1994-12-03" },
-   { "region": "North America", "date": "1995-09-09" },
-   { "region": "Europe", "date": "1995-09-29" }
+   {
+    "region": "Japan",
+    "date": "1994-12-03"
+   },
+   {
+    "region": "North America",
+    "date": "1995-09-09"
+   },
+   {
+    "region": "Europe",
+    "date": "1995-09-29"
+   }
   ],
   "discontinued": "2006",
   "price": "¥39,800 / $299",
-  "sold": { "millions": 102.4 },
+  "sold": {
+   "millions": 102.4
+  },
   "specs": {
    "cpu": "MIPS R3000A at 33.87 MHz, with a geometry engine (GTE)",
    "graphics": "Sony GPU, textured triangles",
@@ -1001,18 +2210,119 @@
    "video": "1 MB",
    "display": "256 × 224 up to 640 × 480",
    "sound": "24 sample channels, 512 KB",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "D-pad, four face buttons, four shoulder buttons; DualShock adds two sticks and rumble"
   },
   "ramBytes": 2097152,
   "models": [
-   { "name": "PS one", "year": 2000, "note": "A smaller, cheaper redesign.", "photo": "ps-one" }
+   {
+    "name": "PS one",
+    "year": 2000,
+    "note": "A smaller, cheaper redesign.",
+    "photo": "ps-one"
+   }
   ],
-  "lessons": ["playstation-polygons", "ordered-dithering", "fixed-point-math", "prerendered-views"],
+  "lessons": [
+   "playstation-polygons",
+   "ordered-dithering",
+   "fixed-point-math",
+   "prerendered-views"
+  ],
   "refs": [
-   { "title": "PlayStation Architecture", "url": "https://www.copetti.org/writings/consoles/playstation/", "by": "Rodrigo Copetti" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation (console)", "url": "https://en.wikipedia.org/wiki/PlayStation_(console)", "by": "Wikipedia" }
-  ]
+   {
+    "title": "PlayStation Architecture",
+    "url": "https://www.copetti.org/writings/consoles/playstation/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation (console)",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
+    "by": "Wikipedia"
+   }
+  ],
+  "controller": {
+   "text": "DualShock put two sticks and two rumble motors on the standard pad. Ape Escape, in June 1999, was the first game built entirely around it, with gadgets and vehicles that needed both sticks, so a second stick stopped being an extra.",
+   "lessons": [
+    "input-actions",
+    "camera-deadzone",
+    "haptics"
+   ],
+   "refs": [
+    {
+     "title": "How Ape Escape's DualShock legacy lives on",
+     "url": "https://www.gamesradar.com/games/platformer/how-ape-escapes-dualshock-legacy-lives-on-in-todays-ps5-games-well-never-make-it-compatible-with-regular-controls",
+     "by": "GamesRadar+"
+    },
+    {
+     "title": "Dual Analog Controller",
+     "url": "https://en.wikipedia.org/wiki/Dual_Analog_Controller",
+     "by": "Wikipedia"
+    }
+   ]
+  },
+  "games": [
+   {
+    "game": "Crash Bandicoot",
+    "year": 1996,
+    "text": "Levels many times larger than the 2 MB of RAM stream from the disc in 64 KB chunks while the player runs.",
+    "source": {
+     "title": "How Naughty Dog broke Sony's hardware rules",
+     "url": "https://gamedeveloper.com/design/how-naughty-dog-broke-sony-s-hardware-rules-to-create-i-crash-bandicoot-i-",
+     "by": "Game Developer"
+    },
+    "lesson": "chunk-streaming"
+   }
+  ],
+  "limits": {
+   "around": [
+    "2 KB texture cache",
+    "1 MB of video RAM for frame buffers, textures and palettes",
+    "No depth buffer: polygons are sorted into an ordering table",
+    "Vertices snap to whole pixels and textures warp with depth",
+    "A 2× disc drive"
+   ],
+   "memory": [
+    {
+     "at": "Main RAM, 2 MB",
+     "holds": "Code and game data"
+    },
+    {
+     "at": "Scratchpad, 1 KB",
+     "holds": "Fast memory inside the processor, used by hand"
+    },
+    {
+     "at": "Video RAM, 1 MB",
+     "holds": "Frame buffers, 256 × 256 texture pages and palettes"
+    },
+    {
+     "at": "Sound RAM, 512 KB",
+     "holds": "Samples; 508 KB is free for the game"
+    },
+    {
+     "at": "Disc",
+     "holds": "Everything else, streamed as needed"
+    }
+   ],
+   "bus": "While DMA holds the main bus the processor waits, unless what it needs is already in the scratchpad or the instruction cache.",
+   "tools": "A C compiler and libraries from Sony, the DTL-H2000 development card in a Windows PC, and later Net Yaroze for hobbyists.",
+   "claims": "The figure of 360,000 polygons a second is for flat shading. With textures it is 180,000.",
+   "refs": [
+    {
+     "title": "PlayStation Architecture",
+     "url": "https://www.copetti.org/writings/consoles/playstation/",
+     "by": "Rodrigo Copetti"
+    },
+    {
+     "title": "PlayStation technical specifications",
+     "url": "https://en.wikipedia.org/wiki/PlayStation_technical_specifications",
+     "by": "Wikipedia"
+    }
+   ]
+  }
  },
  {
   "slug": "pc-fx",
@@ -1023,11 +2333,16 @@
   "tagline": "A console for animated film, launched as games turned to polygons.",
   "text": "NEC built it to play ==full-motion video== at a quality its rivals could not match, and left out any chip for polygons. It arrived three weeks after the PlayStation. The games are mostly animated adventures and dating games, sold only in Japan.",
   "released": [
-   { "region": "Japan", "date": "1994-12-23" }
+   {
+    "region": "Japan",
+    "date": "1994-12-23"
+   }
   ],
   "discontinued": "1998",
   "price": "¥49,800",
-  "sold": { "millions": 0.3 },
+  "sold": {
+   "millions": 0.3
+  },
   "specs": {
    "cpu": "NEC V810 at 21.5 MHz",
    "graphics": "HuC6270 and HuC6271, video playback, no polygons",
@@ -1035,14 +2350,30 @@
    "video": "1.25 MB",
    "display": "256 × 240 up to 341 × 240, 16.77 million colors",
    "sound": "16-bit stereo",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "A six-button pad with two mode switches"
   },
   "ramBytes": 2097152,
-  "lessons": ["prerendered-views", "hardware-generations"],
+  "lessons": [
+   "prerendered-views",
+   "hardware-generations"
+  ],
   "refs": [
-   { "title": "PC-FX manual, with specifications (Japanese)", "url": "https://archive.org/details/nec-pc-fx", "by": "NEC" },
-   { "title": "What did we do to deserve the PC-FX?", "url": "https://nicole.express/2020/what-did-pcfx-deserve.html", "by": "Nicole Branagan" },
-   { "title": "PC-FX", "url": "https://en.wikipedia.org/wiki/PC-FX", "by": "Wikipedia" }
+   {
+    "title": "PC-FX manual, with specifications (Japanese)",
+    "url": "https://archive.org/details/nec-pc-fx",
+    "by": "NEC"
+   },
+   {
+    "title": "What did we do to deserve the PC-FX?",
+    "url": "https://nicole.express/2020/what-did-pcfx-deserve.html",
+    "by": "Nicole Branagan"
+   },
+   {
+    "title": "PC-FX",
+    "url": "https://en.wikipedia.org/wiki/PC-FX",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1054,12 +2385,20 @@
   "tagline": "Stereo 3D in red and black, on a stand.",
   "text": "Two small displays, one for each eye, use red LEDs because red was the cheapest. Depth comes from ==parallax==: the same object sits a few pixels apart in the two pictures. Most games are flat layers at different depths. The headset stands on a table, tracks nothing and asks for breaks, and Nintendo dropped it within a year.",
   "released": [
-   { "region": "Japan", "date": "1995-07-21" },
-   { "region": "North America", "date": "1995-08-14" }
+   {
+    "region": "Japan",
+    "date": "1995-07-21"
+   },
+   {
+    "region": "North America",
+    "date": "1995-08-14"
+   }
   ],
   "discontinued": "1996",
   "price": "$179.99",
-  "sold": { "millions": 0.77 },
+  "sold": {
+   "millions": 0.77
+  },
   "specs": {
    "cpu": "NEC V810 at 20 MHz",
    "graphics": "Layers with a depth offset for each eye",
@@ -1067,13 +2406,26 @@
    "video": "256 KB",
    "display": "384 × 224 for each eye, 4 shades of red",
    "sound": "6 channels, stereo",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A pad with two D-pads"
   },
   "ramBytes": 65536,
-  "lessons": ["vr-comfort", "world-scale-ipd", "parallax-layers"],
+  "lessons": [
+   "vr-comfort",
+   "world-scale-ipd",
+   "parallax-layers"
+  ],
   "refs": [
-   { "title": "Virtual Boy Architecture", "url": "https://www.copetti.org/writings/consoles/virtual-boy/", "by": "Rodrigo Copetti" },
-   { "title": "Virtual Boy", "url": "https://en.wikipedia.org/wiki/Virtual_Boy", "by": "Wikipedia" }
+   {
+    "title": "Virtual Boy Architecture",
+    "url": "https://www.copetti.org/writings/consoles/virtual-boy/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Virtual Boy",
+    "url": "https://en.wikipedia.org/wiki/Virtual_Boy",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1085,24 +2437,47 @@
   "tagline": "A small Macintosh for the television.",
   "text": "Apple designed the platform and licensed it, and Bandai made it. It starts a cut-down Mac OS from the disc, so porting a Mac game was easy. At $599, against $199 for a Nintendo 64 the same autumn, there was ==no game that needed it==.",
   "released": [
-   { "region": "Japan", "date": "1996-04-21" },
-   { "region": "North America", "date": "1996-11-04" }
+   {
+    "region": "Japan",
+    "date": "1996-04-21"
+   },
+   {
+    "region": "North America",
+    "date": "1996-11-04"
+   }
   ],
   "discontinued": "1998",
   "price": "$599",
-  "sold": { "millions": 0.042 },
+  "sold": {
+   "millions": 0.042
+  },
   "specs": {
    "cpu": "PowerPC 603 at 66 MHz",
    "memory": "6 MB RAM, shared with graphics",
    "display": "640 × 480, 8-bit or 16-bit color",
    "sound": "16-bit, 44 kHz",
-   "media": "CD-ROM"
+   "media": "CD-ROM",
+   "controls": "The AppleJack gamepad"
   },
-  "lessons": ["hardware-generations"],
+  "lessons": [
+   "hardware-generations"
+  ],
   "refs": [
-   { "title": "Pippin Appears", "url": "https://tidbits.com/1996/04/15/pippin-appears/", "by": "TidBITS, 1996" },
-   { "title": "Apple's Pippin console launched 30 years ago today", "url": "https://www.tomshardware.com/video-games/retro-gaming/apples-pippin-console-launched-30-years-ago-today-shunned-by-the-public-as-too-expensive-and-too-slow-only-42-000-units-were-sold", "by": "Tom's Hardware" },
-   { "title": "Apple Pippin", "url": "https://en.wikipedia.org/wiki/Apple_Pippin", "by": "Wikipedia" }
+   {
+    "title": "Pippin Appears",
+    "url": "https://tidbits.com/1996/04/15/pippin-appears/",
+    "by": "TidBITS, 1996"
+   },
+   {
+    "title": "Apple's Pippin console launched 30 years ago today",
+    "url": "https://www.tomshardware.com/video-games/retro-gaming/apples-pippin-console-launched-30-years-ago-today-shunned-by-the-public-as-too-expensive-and-too-slow-only-42-000-units-were-sold",
+    "by": "Tom's Hardware"
+   },
+   {
+    "title": "Apple Pippin",
+    "url": "https://en.wikipedia.org/wiki/Apple_Pippin",
+    "by": "Wikipedia"
+   }
   ],
   "ramBytes": 6291456
  },
@@ -1115,31 +2490,132 @@
   "tagline": "An analog stick, a depth buffer, and 4 KB for textures.",
   "text": "Its graphics chip corrects perspective, smooths edges and has a ==depth buffer==, so its 3D holds still where the PlayStation's wobbles. A texture has to fit in 4 KB of fast memory, which is why surfaces look soft and stretched. The analog stick on every controller let a game read how far you push, and Super Mario 64 is built on that.",
   "released": [
-   { "region": "Japan", "date": "1996-06-23" },
-   { "region": "North America", "date": "1996-09-29" },
-   { "region": "Europe", "date": "1997-03-01" }
+   {
+    "region": "Japan",
+    "date": "1996-06-23"
+   },
+   {
+    "region": "North America",
+    "date": "1996-09-29"
+   },
+   {
+    "region": "Europe",
+    "date": "1997-03-01"
+   }
   ],
   "discontinued": "2002",
   "price": "$199",
-  "sold": { "millions": 32.93 },
+  "sold": {
+   "millions": 32.93
+  },
   "specs": {
    "cpu": "NEC VR4300 at 93.75 MHz",
    "graphics": "SGI Reality Co-Processor at 62.5 MHz",
    "memory": "4 MB, shared. 8 MB with the Expansion Pak",
    "display": "256 × 240 up to 640 × 480",
    "sound": "Mixed by the CPU or the Reality Co-Processor",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "Analog stick, D-pad, A, B, four C buttons, L, R, Z trigger and Start; Rumble Pak add-on"
   },
   "ramBytes": 4194304,
   "models": [
-   { "name": "64DD disk add-on", "year": 1999, "note": "Writable 64 MB disks, a real-time clock and the 4 MB Expansion Pak in the box. Sold only in Japan.", "photo": "64dd" }
+   {
+    "name": "64DD disk add-on",
+    "year": 1999,
+    "note": "Writable 64 MB disks, a real-time clock and the 4 MB Expansion Pak in the box. Sold only in Japan.",
+    "photo": "64dd"
+   }
   ],
-  "lessons": ["texture-filtering", "anti-aliasing", "camera-system", "what-is-game-feel"],
+  "lessons": [
+   "texture-filtering",
+   "anti-aliasing",
+   "camera-system",
+   "what-is-game-feel"
+  ],
   "refs": [
-   { "title": "Nintendo 64 Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-64/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo 64", "url": "https://en.wikipedia.org/wiki/Nintendo_64", "by": "Wikipedia" },
-   { "title": "64DD", "url": "https://en.wikipedia.org/wiki/64DD", "by": "Wikipedia" }
-  ]
+   {
+    "title": "Nintendo 64 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo 64",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_64",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "64DD",
+    "url": "https://en.wikipedia.org/wiki/64DD",
+    "by": "Wikipedia"
+   }
+  ],
+  "controller": {
+   "text": "The analog stick made how far the player pushes part of the move. Miyamoto's team settled it in a room of blocks before building Super Mario 64's courses: a light push walks, and how long Mario takes to speed up had to be tuned until he stopped feeling slippery.",
+   "lessons": [
+    "input-actions",
+    "acceleration-and-friction"
+   ],
+   "refs": [
+    {
+     "title": "Super Mario 64 developer interviews",
+     "url": "https://shmuplations.com/mario64/",
+     "by": "shmuplations"
+    }
+   ]
+  },
+  "games": [
+   {
+    "game": "Resident Evil 2",
+    "year": 1999,
+    "text": "Two PlayStation discs, video included, fit on one 64 MB cartridge with the port team's own video compression.",
+    "source": {
+     "title": "Postmortem: Angel Studios' Resident Evil 2",
+     "url": "https://gamedeveloper.com/programming/postmortem-angel-studios-i-resident-evil-2-i-n64-version-",
+     "by": "Game Developer"
+    }
+   }
+  ],
+  "limits": {
+   "around": [
+    "4 KB of texture memory, half of it with mipmaps",
+    "4 MB of RAM shared by the processor and the graphics chip",
+    "About 640 ns from asking memory to having the value",
+    "4 KB each for the signal processor's code and data"
+   ],
+   "memory": [
+    {
+     "at": "RDRAM, 4 MB",
+     "holds": "Code, data, display lists and frame buffers; 8 MB with the Expansion Pak"
+    },
+    {
+     "at": "Cartridge",
+     "holds": "Copied into RAM to be used"
+    },
+    {
+     "at": "RSP memory, 4 KB + 4 KB",
+     "holds": "Microcode and the data it works on"
+    },
+    {
+     "at": "TMEM, 4 KB",
+     "holds": "The textures being drawn"
+    }
+   ],
+   "bus": "Everything shares one memory, and its delay is long. Textures are copied into TMEM by DMA before the pixels that use them are drawn.",
+   "tools": "Mainly C and assembly, on SGI Indy workstations with a board holding the console's hardware, and later Windows tools.",
+   "claims": "Nintendo claimed up to 500 MB a second for consecutive data. Its own manual warns that peak fill is hard to reach, because small triangles leave the pipeline waiting on memory.",
+   "refs": [
+    {
+     "title": "Nintendo 64 Programming Manual",
+     "url": "https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Programming_Manual_NU6-06-0030-001G_HQ.pdf",
+     "by": "Nintendo"
+    },
+    {
+     "title": "Nintendo 64 Architecture",
+     "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+     "by": "Rodrigo Copetti"
+    }
+   ]
+  }
  },
  {
   "slug": "game-com",
@@ -1150,25 +2626,50 @@
   "tagline": "A touchscreen and a modem in 1997, on a screen that could not keep up.",
   "text": "It has a stylus, two cartridge slots and a cable to a modem, years before the Nintendo DS. The gray screen refreshes slowly and the games run at low frame rates. A ==new input== does not help when the basics of response are missing.",
   "released": [
-   { "region": "North America", "date": "1997-09-12" }
+   {
+    "region": "North America",
+    "date": "1997-09-12"
+   }
   ],
   "discontinued": "2000",
   "price": "$69.95",
-  "sold": { "millions": 0.3, "note": "fewer than" },
+  "sold": {
+   "millions": 0.3,
+   "note": "fewer than"
+  },
   "specs": {
    "cpu": "Sharp SM8521 at 10 MHz",
    "display": "200 × 160 LCD, shades of gray, touchscreen",
    "sound": "2 waveform channels, noise, samples",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Touchscreen with stylus, D-pad and buttons"
   },
   "models": [
-   { "name": "Game.com Pocket Pro", "year": 1999 }
+   {
+    "name": "Game.com Pocket Pro",
+    "year": 1999
+   }
   ],
-  "lessons": ["feedback-latency", "frame-budget"],
+  "lessons": [
+   "feedback-latency",
+   "frame-budget"
+  ],
   "refs": [
-   { "title": "Game.Com Handheld Video Game Console", "url": "https://artsandculture.google.com/asset/handheld-video-game-console-game-com-handheld-video-game-console/jgHHEuuk16qnzg", "by": "The Strong National Museum of Play" },
-   { "title": "game.com Review", "url": "https://the-gadgeteer.com/1999/03/25/game_com_review/", "by": "The Gadgeteer, 1999" },
-   { "title": "Game.com", "url": "https://en.wikipedia.org/wiki/Game.com", "by": "Wikipedia" }
+   {
+    "title": "Game.Com Handheld Video Game Console",
+    "url": "https://artsandculture.google.com/asset/handheld-video-game-console-game-com-handheld-video-game-console/jgHHEuuk16qnzg",
+    "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "game.com Review",
+    "url": "https://the-gadgeteer.com/1999/03/25/game_com_review/",
+    "by": "The Gadgeteer, 1999"
+   },
+   {
+    "title": "Game.com",
+    "url": "https://en.wikipedia.org/wiki/Game.com",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1180,13 +2681,25 @@
   "tagline": "The Game Boy with color and twice the speed.",
   "text": "It plays the whole Game Boy library and colors old games with a ==palette== picked at start-up. New games can run the CPU at double speed. The screen still has no light, so artists pushed colors brighter than they wanted them to look.",
   "released": [
-   { "region": "Japan", "date": "1998-10-21" },
-   { "region": "North America", "date": "1998-11-18" },
-   { "region": "Europe", "date": "1998-11-23" }
+   {
+    "region": "Japan",
+    "date": "1998-10-21"
+   },
+   {
+    "region": "North America",
+    "date": "1998-11-18"
+   },
+   {
+    "region": "Europe",
+    "date": "1998-11-23"
+   }
   ],
   "discontinued": "2003",
   "price": "$79.95",
-  "sold": { "millions": 118.69, "note": "with the Game Boy" },
+  "sold": {
+   "millions": 118.69,
+   "note": "with the Game Boy"
+  },
   "specs": {
    "cpu": "Sharp SM83 at 4.2 or 8.4 MHz",
    "graphics": "40 sprites, 10 per line",
@@ -1194,13 +2707,26 @@
    "video": "16 KB",
    "display": "160 × 144 LCD, 56 colors on screen from 32,768",
    "sound": "4 channels",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, Select and Start"
   },
   "ramBytes": 32768,
-  "lessons": ["palette-ramps", "palette-tricks", "color-value-hierarchy"],
+  "lessons": [
+   "palette-ramps",
+   "palette-tricks",
+   "color-value-hierarchy"
+  ],
   "refs": [
-   { "title": "Game Boy / Color Architecture", "url": "https://www.copetti.org/writings/consoles/game-boy/", "by": "Rodrigo Copetti" },
-   { "title": "Game Boy Color", "url": "https://en.wikipedia.org/wiki/Game_Boy_Color", "by": "Wikipedia" }
+   {
+    "title": "Game Boy / Color Architecture",
+    "url": "https://www.copetti.org/writings/consoles/game-boy/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Game Boy Color",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy_Color",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1212,13 +2738,24 @@
   "tagline": "A graphics chip that skips hidden pixels, and a modem in the box.",
   "text": "The PowerVR chip cuts the screen into small ==tiles== and works out what is visible before it applies any texture. Hidden surfaces cost almost nothing, so 8 MB of video memory goes a long way. Phones use the same idea today. Nearly every console came with a modem, and Phantasy Star Online showed what it was for.",
   "released": [
-   { "region": "Japan", "date": "1998-11-27" },
-   { "region": "North America", "date": "1999-09-09" },
-   { "region": "Europe", "date": "1999-10-14" }
+   {
+    "region": "Japan",
+    "date": "1998-11-27"
+   },
+   {
+    "region": "North America",
+    "date": "1999-09-09"
+   },
+   {
+    "region": "Europe",
+    "date": "1999-10-14"
+   }
   ],
   "discontinued": "2001",
   "price": "¥29,000 / $199",
-  "sold": { "millions": 9.13 },
+  "sold": {
+   "millions": 9.13
+  },
   "specs": {
    "cpu": "Hitachi SH-4 at 200 MHz",
    "graphics": "NEC PowerVR2 at 100 MHz",
@@ -1226,13 +2763,31 @@
    "video": "8 MB",
    "display": "640 × 480",
    "sound": "Yamaha AICA, 64 channels, 2 MB",
-   "media": "GD-ROM"
+   "media": "GD-ROM",
+   "controls": "Analog stick, D-pad, four buttons, two analog triggers and Start"
   },
   "ramBytes": 16777216,
-  "lessons": ["overdraw", "gpu-architecture", "toon-shading"],
+  "lessons": [
+   "overdraw",
+   "gpu-architecture",
+   "toon-shading"
+  ],
   "refs": [
-   { "title": "Dreamcast Architecture", "url": "https://www.copetti.org/writings/consoles/dreamcast/", "by": "Rodrigo Copetti" },
-   { "title": "Dreamcast", "url": "https://en.wikipedia.org/wiki/Dreamcast", "by": "Wikipedia" }
+   {
+    "title": "Dreamcast Architecture",
+    "url": "https://www.copetti.org/writings/consoles/dreamcast/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Dreamcast",
+    "url": "https://en.wikipedia.org/wiki/Dreamcast",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Dreamcast controller",
+    "url": "https://en.wikipedia.org/wiki/Dreamcast_controller",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1244,27 +2799,59 @@
   "tagline": "Gunpei Yokoi's last handheld: one battery, held either way up.",
   "text": "The designer of the Game Boy left Nintendo and made this with Bandai. It costs ¥4,800, runs for about 40 hours on a single AA battery and has two sets of buttons, so a game can be played ==wide or tall==. Final Fantasy remakes made it a real rival in Japan until the Game Boy Advance.",
   "released": [
-   { "region": "Japan", "date": "1999-03-04" }
+   {
+    "region": "Japan",
+    "date": "1999-03-04"
+   }
   ],
   "discontinued": "2003",
   "price": "¥4,800",
-  "sold": { "millions": 3.5, "note": "all models" },
+  "sold": {
+   "millions": 3.5,
+   "note": "all models"
+  },
   "specs": {
    "cpu": "NEC V30 MZ at 3.072 MHz",
    "memory": "16 KB RAM, shared with graphics",
    "display": "224 × 144 LCD, shades of gray",
    "sound": "4 channels",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "Two sets of four direction buttons and three more, for play in portrait or landscape"
   },
   "models": [
-   { "name": "WonderSwan Color", "year": 2000, "note": "A color screen and 64 KB of RAM, four times as much. Older games stay in grey.", "photo": "wonderswan-color" },
-   { "name": "SwanCrystal", "year": 2002, "note": "The Color again, with a better TFT screen.", "photo": "swancrystal" }
+   {
+    "name": "WonderSwan Color",
+    "year": 2000,
+    "note": "A color screen and 64 KB of RAM, four times as much. Older games stay in grey.",
+    "photo": "wonderswan-color"
+   },
+   {
+    "name": "SwanCrystal",
+    "year": 2002,
+    "note": "The Color again, with a better TFT screen.",
+    "photo": "swancrystal"
+   }
   ],
-  "lessons": ["creative-constraints", "tiles-and-sprites"],
+  "lessons": [
+   "creative-constraints",
+   "tiles-and-sprites"
+  ],
   "refs": [
-   { "title": "WSMan, WonderSwan hardware documentation", "url": "http://trap15.dev/docs/wsman/", "by": "trap15" },
-   { "title": "A look back at the WonderSwan Color catalog (Japanese)", "url": "https://www.inside-games.jp/article/2021/06/27/133158.html", "by": "Inside Games" },
-   { "title": "WonderSwan", "url": "https://en.wikipedia.org/wiki/WonderSwan", "by": "Wikipedia" }
+   {
+    "title": "WSMan, WonderSwan hardware documentation",
+    "url": "http://trap15.dev/docs/wsman/",
+    "by": "trap15"
+   },
+   {
+    "title": "A look back at the WonderSwan Color catalog (Japanese)",
+    "url": "https://www.inside-games.jp/article/2021/06/27/133158.html",
+    "by": "Inside Games"
+   },
+   {
+    "title": "WonderSwan",
+    "url": "https://en.wikipedia.org/wiki/WonderSwan",
+    "by": "Wikipedia"
+   }
   ],
   "ramBytes": 16384
  },
@@ -1277,9 +2864,18 @@
   "tagline": "Fighting games in a pocket, thanks to a clicking stick.",
   "text": "SNK's strength was fighting games, and those need exact diagonals. The ==microswitched stick== clicks into each direction, which a flat pad does not do well. With two buttons, a light press and a held press become different attacks, so a six-button game fits.",
   "released": [
-   { "region": "Japan", "date": "1999-03-19" },
-   { "region": "North America", "date": "1999-08-06" },
-   { "region": "Europe", "date": "1999-10-01" }
+   {
+    "region": "Japan",
+    "date": "1999-03-19"
+   },
+   {
+    "region": "North America",
+    "date": "1999-08-06"
+   },
+   {
+    "region": "Europe",
+    "date": "1999-10-01"
+   }
   ],
   "discontinued": "2001",
   "price": "¥8,900 / $69.95",
@@ -1288,18 +2884,44 @@
    "memory": "12 KB RAM, and 4 KB for the Z80",
    "display": "160 × 152 LCD, 146 colors on screen from 4,096",
    "sound": "T6W28 and sample output",
-   "media": "ROM cartridge"
+   "media": "ROM cartridge",
+   "controls": "A clicking eight-way thumb stick, two buttons and Option"
   },
   "ramBytes": 12288,
   "models": [
-   { "name": "Neo Geo Pocket", "year": 1998, "note": "The first model, with a monochrome screen.", "photo": "neo-geo-pocket" },
-   { "name": "New Neo Geo Pocket Color", "year": 1999, "note": "Smaller and lighter, sold only in Japan.", "photo": "new-neo-geo-pocket-color" }
+   {
+    "name": "Neo Geo Pocket",
+    "year": 1998,
+    "note": "The first model, with a monochrome screen.",
+    "photo": "neo-geo-pocket"
+   },
+   {
+    "name": "New Neo Geo Pocket Color",
+    "year": 1999,
+    "note": "Smaller and lighter, sold only in Japan.",
+    "photo": "new-neo-geo-pocket-color"
+   }
   ],
-  "lessons": ["input-buffering", "attack-phases-and-cancel-windows"],
+  "lessons": [
+   "input-buffering",
+   "attack-phases-and-cancel-windows"
+  ],
   "refs": [
-   { "title": "Neo Geo aims to usurp the king of portable players", "url": "https://kidscreen.com/1999/06/01/25644-19990601/", "by": "Kidscreen, 1999" },
-   { "title": "Neo Geo Pocket Color turns 23 (Japanese)", "url": "https://game.watch.impress.co.jp/docs/news/1396491.html", "by": "GAME Watch" },
-   { "title": "Neo Geo Pocket", "url": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket", "by": "Wikipedia" }
+   {
+    "title": "Neo Geo aims to usurp the king of portable players",
+    "url": "https://kidscreen.com/1999/06/01/25644-19990601/",
+    "by": "Kidscreen, 1999"
+   },
+   {
+    "title": "Neo Geo Pocket Color turns 23 (Japanese)",
+    "url": "https://game.watch.impress.co.jp/docs/news/1396491.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "Neo Geo Pocket",
+    "url": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1311,13 +2933,24 @@
   "tagline": "Two vector units, 4 MB of very fast video memory, and the best-selling console.",
   "text": "The graphics chip has few features and huge ==fill rate==, so games layer transparent passes for glow, haze and fur. Two vector units do the geometry, and moving data to them on time is the programmer's job. Video memory is 4 MB, so textures stream in again every frame. Early games look rough and late ones look like another machine.",
   "released": [
-   { "region": "Japan", "date": "2000-03-04" },
-   { "region": "North America", "date": "2000-10-26" },
-   { "region": "Europe", "date": "2000-11-24" }
+   {
+    "region": "Japan",
+    "date": "2000-03-04"
+   },
+   {
+    "region": "North America",
+    "date": "2000-10-26"
+   },
+   {
+    "region": "Europe",
+    "date": "2000-11-24"
+   }
   ],
   "discontinued": "2013",
   "price": "¥39,800 / $299",
-  "sold": { "millions": 160 },
+  "sold": {
+   "millions": 160
+  },
   "specs": {
    "cpu": "Emotion Engine at 294.9 MHz, with 2 vector units",
    "graphics": "Graphics Synthesizer at 150 MHz",
@@ -1325,18 +2958,94 @@
    "video": "4 MB",
    "display": "Mostly 640 × 448, up to 1080i",
    "sound": "SPU2, 48 channels, 2 MB",
-   "media": "DVD, CD"
+   "media": "DVD, CD",
+   "controls": "DualShock 2: two sticks, two rumble motors and pressure-sensitive buttons"
   },
   "ramBytes": 33554432,
   "models": [
-   { "name": "PlayStation 2 Slimline", "year": 2004, "note": "Ethernet built in, but no expansion bay, so no internal hard disk. Final Fantasy XI needed one.", "photo": "ps2-slimline" }
+   {
+    "name": "PlayStation 2 Slimline",
+    "year": 2004,
+    "note": "Ethernet built in, but no expansion bay, so no internal hard disk. Final Fantasy XI needed one.",
+    "photo": "ps2-slimline"
+   }
   ],
-  "lessons": ["overdraw", "texture-streaming", "memory-bandwidth", "async-asset-loading"],
+  "lessons": [
+   "overdraw",
+   "texture-streaming",
+   "memory-bandwidth",
+   "async-asset-loading"
+  ],
   "refs": [
-   { "title": "PlayStation 2 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-2/", "by": "Rodrigo Copetti" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 2", "url": "https://en.wikipedia.org/wiki/PlayStation_2", "by": "Wikipedia" }
-  ]
+   {
+    "title": "PlayStation 2 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/playstation-2/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation 2",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_2",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Jak and Daxter: The Precursor Legacy",
+    "year": 2001,
+    "text": "One continuous world with no loading screens, laid out so that areas move in and out of memory without stalls or popping.",
+    "source": {
+     "title": "Postmortem: Jak and Daxter",
+     "url": "https://www.gamedeveloper.com/design/postmortem-naughty-dog-s-i-jak-and-daxter-the-precursor-legacy-i-",
+     "by": "Game Developer"
+    },
+    "lesson": "chunk-streaming"
+   }
+  ],
+  "limits": {
+   "around": [
+    "4 MB of video memory, inside the graphics chip",
+    "32 MB of main memory",
+    "16 KB of scratchpad",
+    "Each vector unit works from its own small memory"
+   ],
+   "memory": [
+    {
+     "at": "Main RAM, 32 MB",
+     "holds": "Code, geometry and textures on their way to the chips"
+    },
+    {
+     "at": "Scratchpad, 16 KB",
+     "holds": "Fast memory the processor manages by hand"
+    },
+    {
+     "at": "Vector unit memory",
+     "holds": "Microcode and the vertices being transformed"
+    },
+    {
+     "at": "GS memory, 4 MB",
+     "holds": "Frame buffers, depth buffer and textures"
+    }
+   ],
+   "bus": "A DMA controller moves data in bursts and leaves gaps for other transfers. Code that works from cache and scratchpad stays off the bus the vector units are fed from.",
+   "tools": "C and C++ compilers, assembly for the vector units, profilers and Sony's Development Tool, a tower running Red Hat Linux. CodeWarrior was a popular choice.",
+   "claims": "The graphics chip is rated at 75 million small polygons a second. With skinning, textures and lights, transform is put at 15 to 20 million vertices a second.",
+   "refs": [
+    {
+     "title": "PlayStation 2 Architecture",
+     "url": "https://www.copetti.org/writings/consoles/playstation-2/",
+     "by": "Rodrigo Copetti"
+    },
+    {
+     "title": "PlayStation 2 technical specifications",
+     "url": "https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications",
+     "by": "Wikipedia"
+    }
+   ]
+  }
  },
  {
   "slug": "game-boy-advance",
@@ -1347,13 +3056,24 @@
   "tagline": "Super Nintendo ideas on a 32-bit chip that people still program.",
   "text": "It has rotating backgrounds, scaling sprites and a CPU fast enough for simple software 3D. Memory comes in two speeds: 32 KB on the chip is quick and 256 KB beside it is slow, so ==where code lives== decides how fast it runs. The first model has no light, and many games were washed out on purpose so they could be seen.",
   "released": [
-   { "region": "Japan", "date": "2001-03-21" },
-   { "region": "North America", "date": "2001-06-11" },
-   { "region": "Europe", "date": "2001-06-22" }
+   {
+    "region": "Japan",
+    "date": "2001-03-21"
+   },
+   {
+    "region": "North America",
+    "date": "2001-06-11"
+   },
+   {
+    "region": "Europe",
+    "date": "2001-06-22"
+   }
   ],
   "discontinued": "2010",
   "price": "$99.99",
-  "sold": { "millions": 81.51 },
+  "sold": {
+   "millions": 81.51
+  },
   "specs": {
    "cpu": "ARM7TDMI at 16.8 MHz",
    "graphics": "128 sprites, 4 background layers, rotation and scaling",
@@ -1361,19 +3081,63 @@
    "video": "96 KB",
    "display": "240 × 160 LCD, up to 32,768 colors",
    "sound": "4 channels and 2 sample streams",
-   "media": "Cartridge (Game Pak)"
+   "media": "Cartridge (Game Pak)",
+   "controls": "D-pad, A, B, L, R, Select and Start"
   },
   "ramBytes": 294912,
   "models": [
-   { "name": "Game Boy Advance SP", "year": 2003, "note": "A lit screen, first from the front and later from the back, and a rechargeable battery.", "photo": "game-boy-advance-sp" },
-   { "name": "Game Boy Micro", "year": 2005, "note": "Plays Game Boy Advance games only, not Game Boy or Game Boy Color ones.", "photo": "game-boy-micro" }
+   {
+    "name": "Game Boy Advance SP",
+    "year": 2003,
+    "note": "A lit screen, first from the front and later from the back, and a rechargeable battery.",
+    "photo": "game-boy-advance-sp"
+   },
+   {
+    "name": "Game Boy Micro",
+    "year": 2005,
+    "note": "Plays Game Boy Advance games only, not Game Boy or Game Boy Color ones.",
+    "photo": "game-boy-micro"
+   }
   ],
-  "lessons": ["mode-7", "fixed-point-math", "data-oriented-design", "tiles-and-sprites"],
+  "lessons": [
+   "mode-7",
+   "fixed-point-math",
+   "data-oriented-design",
+   "tiles-and-sprites"
+  ],
   "refs": [
-   { "title": "Game Boy Advance Architecture", "url": "https://www.copetti.org/writings/consoles/game-boy-advance/", "by": "Rodrigo Copetti" },
-   { "title": "Game Boy Advance", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance", "by": "Wikipedia" },
-   { "title": "Game Boy Advance SP", "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance_SP", "by": "Wikipedia" },
-   { "title": "Game Boy Micro", "url": "https://en.wikipedia.org/wiki/Game_Boy_Micro", "by": "Wikipedia" }
+   {
+    "title": "Game Boy Advance Architecture",
+    "url": "https://www.copetti.org/writings/consoles/game-boy-advance/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Game Boy Advance",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Game Boy Advance SP",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy_Advance_SP",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Game Boy Micro",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy_Micro",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Tony Hawk's Pro Skater 2",
+    "year": 2001,
+    "text": "Skaters are polygons at 60 frames a second, because 80 MB of sprite animation would not fit an 8 MB cartridge.",
+    "source": {
+     "title": "How Tony Hawk's Pro Skater got onto the Game Boy Advance",
+     "url": "https://www.gamesradar.com/uk/games/sports/usd1-million-in-debt-devs-on-handheld-tony-hawks-pro-skater-saved-the-company-by-pitching-fake-screenshots-that-forced-them-to-turn-the-gba-into-a-3d-gaming-machine-nobody-could-believe-it/",
+     "by": "GamesRadar+"
+    }
+   }
   ]
  },
  {
@@ -1385,13 +3149,24 @@
   "tagline": "Low-latency memory, and a graphics chip you wire like a synthesizer.",
   "text": "Main memory answers quickly, which matters more to game code than peak speed. The graphics chip has 16 ==texture stages== that can be chained and mixed, close to a small shader before shaders had the name. Discs hold about 1.5 GB, a third of a DVD, so big games shipped on two.",
   "released": [
-   { "region": "Japan", "date": "2001-09-14" },
-   { "region": "North America", "date": "2001-11-18" },
-   { "region": "Europe", "date": "2002-05-03" }
+   {
+    "region": "Japan",
+    "date": "2001-09-14"
+   },
+   {
+    "region": "North America",
+    "date": "2001-11-18"
+   },
+   {
+    "region": "Europe",
+    "date": "2002-05-03"
+   }
   ],
   "discontinued": "2007",
   "price": "¥25,000 / $199",
-  "sold": { "millions": 21.74 },
+  "sold": {
+   "millions": 21.74
+  },
   "specs": {
    "cpu": "IBM Gekko at 486 MHz",
    "graphics": "ATI Flipper at 162 MHz",
@@ -1399,13 +3174,38 @@
    "video": "3 MB inside the graphics chip",
    "display": "640 × 480",
    "sound": "DSP, 64 channels",
-   "media": "GameCube disc, 8 cm"
+   "media": "GameCube disc, 8 cm",
+   "controls": "Two analog sticks, D-pad, eight buttons and a rumble motor"
   },
   "ramBytes": 25165824,
-  "lessons": ["memory-bandwidth", "fragment-shader", "toon-shading"],
+  "lessons": [
+   "memory-bandwidth",
+   "fragment-shader",
+   "toon-shading"
+  ],
   "refs": [
-   { "title": "GameCube Architecture", "url": "https://www.copetti.org/writings/consoles/gamecube/", "by": "Rodrigo Copetti" },
-   { "title": "GameCube", "url": "https://en.wikipedia.org/wiki/GameCube", "by": "Wikipedia" }
+   {
+    "title": "GameCube Architecture",
+    "url": "https://www.copetti.org/writings/consoles/gamecube/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "GameCube",
+    "url": "https://en.wikipedia.org/wiki/GameCube",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Star Wars Rogue Squadron II: Rogue Leader",
+    "year": 2001,
+    "text": "Ships shade themselves, and the texture pipeline layers up to eight textures in sixteen programmable stages.",
+    "source": {
+     "title": "Interview with Julian Eggebrecht of Factor 5",
+     "url": "https://nintendoworldreport.com/interview/1906",
+     "by": "Nintendo World Report"
+    }
+   }
   ]
  },
  {
@@ -1417,13 +3217,24 @@
   "tagline": "PC parts, a hard drive in every box, and real shaders.",
   "text": "It has an Intel processor and an Nvidia chip with ==programmable shaders==, so PC developers felt at home and normal maps reached consoles. The CPU and the graphics share 64 MB. A built-in hard drive lets a game cache data, and an Ethernet port led to Xbox Live a year later.",
   "released": [
-   { "region": "North America", "date": "2001-11-15" },
-   { "region": "Japan", "date": "2002-02-22" },
-   { "region": "Europe", "date": "2002-03-14" }
+   {
+    "region": "North America",
+    "date": "2001-11-15"
+   },
+   {
+    "region": "Japan",
+    "date": "2002-02-22"
+   },
+   {
+    "region": "Europe",
+    "date": "2002-03-14"
+   }
   ],
   "discontinued": "2006",
   "price": "$299",
-  "sold": { "millions": 24 },
+  "sold": {
+   "millions": 24
+  },
   "specs": {
    "cpu": "Intel Pentium III class at 733 MHz",
    "graphics": "Nvidia NV2A at 233 MHz",
@@ -1431,13 +3242,27 @@
    "display": "640 × 480, up to 1080i",
    "sound": "Nvidia audio processor, 5.1",
    "media": "DVD",
-   "storage": "8 GB hard drive"
+   "storage": "8 GB hard drive",
+   "controls": "Two sticks, D-pad, two analog triggers, six analog face buttons, Back and Start"
   },
   "ramBytes": 67108864,
-  "lessons": ["fragment-shader", "normal-map", "chunk-streaming", "shadow-maps"],
+  "lessons": [
+   "fragment-shader",
+   "normal-map",
+   "chunk-streaming",
+   "shadow-maps"
+  ],
   "refs": [
-   { "title": "Xbox Architecture", "url": "https://www.copetti.org/writings/consoles/xbox/", "by": "Rodrigo Copetti" },
-   { "title": "Xbox (console)", "url": "https://en.wikipedia.org/wiki/Xbox_(console)", "by": "Wikipedia" }
+   {
+    "title": "Xbox Architecture",
+    "url": "https://www.copetti.org/writings/consoles/xbox/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Xbox (console)",
+    "url": "https://en.wikipedia.org/wiki/Xbox_(console)",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1449,24 +3274,53 @@
   "tagline": "A phone and a console, a few years before that made sense.",
   "text": "The screen is taller than it is wide, which hides what comes from the side in most games. On the first model you take out the battery to change a game, and you hold the thin edge to your ear to call. The redesign fixed both within a year. The idea of ==one device== was right, and the details lost.",
   "released": [
-   { "region": "Worldwide", "date": "2003-10-07" }
+   {
+    "region": "Worldwide",
+    "date": "2003-10-07"
+   }
   ],
   "discontinued": "2005",
-  "sold": { "millions": 3 },
+  "sold": {
+   "millions": 3
+  },
   "specs": {
    "cpu": "ARM920T at 104 MHz",
    "display": "176 × 208 LCD, 4,096 colors",
-   "media": "MultiMediaCard"
+   "media": "MultiMediaCard",
+   "controls": "D-pad and a phone's number keys"
   },
   "models": [
-   { "name": "N-Gage QD", "year": 2004, "photo": "n-gage-qd" }
+   {
+    "name": "N-Gage QD",
+    "year": 2004,
+    "photo": "n-gage-qd"
+   }
   ],
-  "lessons": ["camera-look-ahead", "playtesting-and-kill-your-darlings"],
+  "lessons": [
+   "camera-look-ahead",
+   "playtesting-and-kill-your-darlings"
+  ],
   "refs": [
-   { "title": "N-Gage Extended User's Guide", "url": "https://archive.org/details/nokia-n-gage", "by": "Nokia" },
-   { "title": "Nokia N-Gage: First impressions", "url": "https://www.theregister.com/on-prem/2003/02/27/nokia-n-gage-first-impressions/918944", "by": "The Register, 2003" },
-   { "title": "Nokia N-Gage specifications", "url": "https://www.gsmarena.com/nokia_n_gage-390.php", "by": "GSMArena" },
-   { "title": "N-Gage (device)", "url": "https://en.wikipedia.org/wiki/N-Gage_(device)", "by": "Wikipedia" }
+   {
+    "title": "N-Gage Extended User's Guide",
+    "url": "https://archive.org/details/nokia-n-gage",
+    "by": "Nokia"
+   },
+   {
+    "title": "Nokia N-Gage: First impressions",
+    "url": "https://www.theregister.com/on-prem/2003/02/27/nokia-n-gage-first-impressions/918944",
+    "by": "The Register, 2003"
+   },
+   {
+    "title": "Nokia N-Gage specifications",
+    "url": "https://www.gsmarena.com/nokia_n_gage-390.php",
+    "by": "GSMArena"
+   },
+   {
+    "title": "N-Gage (device)",
+    "url": "https://en.wikipedia.org/wiki/N-Gage_(device)",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1478,12 +3332,24 @@
   "tagline": "Two screens, one of them touch, and 3D with a strict polygon limit.",
   "text": "The second screen can hold the map and the menus, so the first shows only the game. The 3D chip draws ==line by line== with no full picture buffer, and takes about 2,048 triangles a frame, so models are tiny and the textures do the work. Touch opened games for people who never held a controller.",
   "released": [
-   { "region": "North America", "date": "2004-11-21" },
-   { "region": "Japan", "date": "2004-12-02" },
-   { "region": "Europe", "date": "2005-03-11" }
+   {
+    "region": "North America",
+    "date": "2004-11-21"
+   },
+   {
+    "region": "Japan",
+    "date": "2004-12-02"
+   },
+   {
+    "region": "Europe",
+    "date": "2005-03-11"
+   }
   ],
   "price": "$149.99 / ¥15,000",
-  "sold": { "millions": 154.02, "note": "all models" },
+  "sold": {
+   "millions": 154.02,
+   "note": "all models"
+  },
   "specs": {
    "cpu": "ARM946E-S at 67 MHz, and ARM7TDMI at 33 MHz",
    "graphics": "Two 2D engines and one 3D engine",
@@ -1491,19 +3357,76 @@
    "video": "656 KB",
    "display": "Two 256 × 192 LCDs, the lower one touch",
    "sound": "16 channels",
-   "media": "DS Game Card, and GBA cartridges"
+   "media": "DS Game Card, and GBA cartridges",
+   "controls": "D-pad, A, B, X, Y, L, R, a touchscreen with stylus and a microphone"
   },
   "ramBytes": 4194304,
   "models": [
-   { "name": "DS Lite", "year": 2006, "note": "Slimmer, with brighter screens and longer battery life.", "photo": "ds-lite" },
-   { "name": "DSi", "year": 2008, "note": "Twice the CPU clock, four times the RAM and two cameras. The Game Boy Advance slot is gone, with the games that needed it.", "photo": "dsi" },
-   { "name": "DSi XL", "year": 2009, "note": "The DSi with larger screens.", "photo": "dsi-xl" }
+   {
+    "name": "DS Lite",
+    "year": 2006,
+    "note": "Slimmer, with brighter screens and longer battery life.",
+    "photo": "ds-lite"
+   },
+   {
+    "name": "DSi",
+    "year": 2008,
+    "note": "Twice the CPU clock, four times the RAM and two cameras. The Game Boy Advance slot is gone, with the games that needed it.",
+    "photo": "dsi"
+   },
+   {
+    "name": "DSi XL",
+    "year": 2009,
+    "note": "The DSi with larger screens.",
+    "photo": "dsi-xl"
+   }
   ],
-  "lessons": ["triangle-to-pixel", "fitts-law", "uv-mapping"],
+  "lessons": [
+   "triangle-to-pixel",
+   "fitts-law",
+   "uv-mapping"
+  ],
   "refs": [
-   { "title": "Nintendo DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-ds/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo DS", "url": "https://en.wikipedia.org/wiki/Nintendo_DS", "by": "Wikipedia" },
-   { "title": "Nintendo DSi", "url": "https://en.wikipedia.org/wiki/Nintendo_DSi", "by": "Wikipedia" }
+   {
+    "title": "Nintendo DS Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-ds/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo DS",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_DS",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Nintendo DSi",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_DSi",
+    "by": "Wikipedia"
+   }
+  ],
+  "controller": {
+   "text": "Touching the thing on the screen needs no explanation. Nintendo saw adults who did not play games want to try the DS because they could see themselves using a stylus, and that carried into the design of the Wii Remote.",
+   "lessons": [
+    "input-actions"
+   ],
+   "refs": [
+    {
+     "title": "Wii Remote: the Nintendo DS connection",
+     "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0",
+     "by": "Iwata Asks"
+    }
+   ]
+  },
+  "games": [
+   {
+    "game": "The Legend of Zelda: Phantom Hourglass",
+    "year": 2007,
+    "text": "The whole adventure is played with the stylus, from walking to swinging the sword.",
+    "source": {
+     "title": "Interview: Zelda: Phantom Hourglass",
+     "url": "https://www.nintendo.co.uk/News/2007/Interview-Zelda-Phantom-Hourglass-249679.html",
+     "by": "Nintendo"
+    }
+   }
   ]
  },
  {
@@ -1515,33 +3438,80 @@
   "tagline": "Close to a PlayStation 2 in the hand, on a tiny optical disc.",
   "text": "It runs large 3D games on a wide screen, with one analog nub and no second stick. Camera control became the ==design problem==: Monster Hunter players bent a finger over the pad to look around. The disc is slow and costs battery, so games load early and copy to memory.",
   "released": [
-   { "region": "Japan", "date": "2004-12-12" },
-   { "region": "North America", "date": "2005-03-24" },
-   { "region": "Europe", "date": "2005-09-01" }
+   {
+    "region": "Japan",
+    "date": "2004-12-12"
+   },
+   {
+    "region": "North America",
+    "date": "2005-03-24"
+   },
+   {
+    "region": "Europe",
+    "date": "2005-09-01"
+   }
   ],
   "discontinued": "2014",
   "price": "$249.99",
-  "sold": { "millions": 76.4, "note": "by March 2012" },
+  "sold": {
+   "millions": 76.4,
+   "note": "by March 2012"
+  },
   "specs": {
    "cpu": "MIPS R4000 class, up to 333 MHz",
    "graphics": "Sony Graphics Engine, up to 166 MHz",
    "memory": "32 MB RAM. 64 MB from the second model",
    "video": "2 MB",
    "display": "480 × 272 LCD, 4.3 inches",
-   "media": "UMD disc"
+   "media": "UMD disc",
+   "controls": "D-pad, one analog stick, four face buttons, L and R"
   },
   "ramBytes": 33554432,
   "models": [
-   { "name": "PSP-2000", "year": 2007, "note": "Memory doubled to 64 MB, part of it a cache that shortens disc loading.", "photo": "psp-2000" },
-   { "name": "PSP-3000", "year": 2008, "note": "A screen with a wider color range.", "photo": "psp-3000" },
-   { "name": "PSP Go", "year": 2009, "note": "No UMD disc drive.", "photo": "psp-go" },
-   { "name": "PSP-E1000", "year": 2011, "note": "No Wi-Fi, and a single speaker." }
+   {
+    "name": "PSP-2000",
+    "year": 2007,
+    "note": "Memory doubled to 64 MB, part of it a cache that shortens disc loading.",
+    "photo": "psp-2000"
+   },
+   {
+    "name": "PSP-3000",
+    "year": 2008,
+    "note": "A screen with a wider color range.",
+    "photo": "psp-3000"
+   },
+   {
+    "name": "PSP Go",
+    "year": 2009,
+    "note": "No UMD disc drive.",
+    "photo": "psp-go"
+   },
+   {
+    "name": "PSP-E1000",
+    "year": 2011,
+    "note": "No Wi-Fi, and a single speaker."
+   }
   ],
-  "lessons": ["camera-system", "async-asset-loading", "input-actions"],
+  "lessons": [
+   "camera-system",
+   "async-asset-loading",
+   "input-actions"
+  ],
   "refs": [
-   { "title": "PlayStation Portable (PSP) Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-portable/", "by": "Rodrigo Copetti" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation Portable", "url": "https://en.wikipedia.org/wiki/PlayStation_Portable", "by": "Wikipedia" }
+   {
+    "title": "PlayStation Portable (PSP) Architecture",
+    "url": "https://www.copetti.org/writings/consoles/playstation-portable/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation Portable",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_Portable",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1553,13 +3523,25 @@
   "tagline": "Three cores, one pool of memory, and unified shaders.",
   "text": "The graphics chip uses the same units for vertices and pixels, so none of them sit idle. 512 MB is ==shared== between CPU and graphics, and each game splits it as it likes. 10 MB of fast memory holds the picture while it is drawn, and a 720p image with antialiasing does not fit, so games draw the screen in pieces.",
   "released": [
-   { "region": "North America", "date": "2005-11-22" },
-   { "region": "Europe", "date": "2005-12-02" },
-   { "region": "Japan", "date": "2005-12-10" }
+   {
+    "region": "North America",
+    "date": "2005-11-22"
+   },
+   {
+    "region": "Europe",
+    "date": "2005-12-02"
+   },
+   {
+    "region": "Japan",
+    "date": "2005-12-10"
+   }
   ],
   "discontinued": "2016",
   "price": "$299 or $399",
-  "sold": { "millions": 84, "note": "by June 2014" },
+  "sold": {
+   "millions": 84,
+   "note": "by June 2014"
+  },
   "specs": {
    "cpu": "IBM Xenon at 3.2 GHz, 3 cores",
    "graphics": "ATI Xenos at 500 MHz, unified shaders",
@@ -1567,17 +3549,59 @@
    "video": "10 MB of fast eDRAM for the picture",
    "display": "Mostly 720p, up to 1080p",
    "media": "DVD",
-   "storage": "Memory card or hard drive"
+   "storage": "Memory card or hard drive",
+   "controls": "Two clickable sticks, D-pad, two analog triggers, two bumpers and four face buttons"
   },
   "ramBytes": 536870912,
   "models": [
-   { "name": "Xbox 360 S", "year": 2010, "note": "No slots for the memory cards of the first design.", "photo": "xbox-360-s" },
-   { "name": "Xbox 360 E", "year": 2013, "note": "One USB port fewer and no S/PDIF audio output.", "photo": "xbox-360-e" }
+   {
+    "name": "Xbox 360 S",
+    "year": 2010,
+    "note": "No slots for the memory cards of the first design.",
+    "photo": "xbox-360-s"
+   },
+   {
+    "name": "Xbox 360 E",
+    "year": 2013,
+    "note": "One USB port fewer and no S/PDIF audio output.",
+    "photo": "xbox-360-e"
+   }
   ],
-  "lessons": ["multithreading", "render-scale", "anti-aliasing", "memory-bandwidth"],
+  "lessons": [
+   "multithreading",
+   "render-scale",
+   "anti-aliasing",
+   "memory-bandwidth"
+  ],
   "refs": [
-   { "title": "Xbox 360 Architecture", "url": "https://www.copetti.org/writings/consoles/xbox-360/", "by": "Rodrigo Copetti" },
-   { "title": "Xbox 360", "url": "https://en.wikipedia.org/wiki/Xbox_360", "by": "Wikipedia" }
+   {
+    "title": "Xbox 360 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/xbox-360/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Xbox 360",
+    "url": "https://en.wikipedia.org/wiki/Xbox_360",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Xbox 360 controller",
+    "url": "https://en.wikipedia.org/wiki/Xbox_360_controller",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Halo 3",
+    "year": 2007,
+    "text": "Bounced light is computed ahead of time and stored in lightmaps as spherical harmonics, so materials still react to its direction.",
+    "source": {
+     "title": "Lighting and Material of Halo 3",
+     "url": "https://advances.realtimerendering.com/s2008/SIGGRAPH-Lighting%20of%20Halo%203.pdf",
+     "by": "Hao Chen and Xinguo Liu, SIGGRAPH 2008"
+    },
+    "lesson": "lightmaps"
+   }
   ]
  },
  {
@@ -1589,13 +3613,24 @@
   "tagline": "Six fast helper cores that rewarded teams who planned their data.",
   "text": "The Cell processor has one ordinary core and small vector cores called SPEs, six of them for games. Each sees only its own 256 KB, so code has to ==bring its data in and send results out==. Teams that cut work into small jobs got animation, physics and even lighting from them. That habit carried over to every engine since.",
   "released": [
-   { "region": "Japan", "date": "2006-11-11" },
-   { "region": "North America", "date": "2006-11-17" },
-   { "region": "Europe", "date": "2007-03-23" }
+   {
+    "region": "Japan",
+    "date": "2006-11-11"
+   },
+   {
+    "region": "North America",
+    "date": "2006-11-17"
+   },
+   {
+    "region": "Europe",
+    "date": "2007-03-23"
+   }
   ],
   "discontinued": "2017",
   "price": "$499.99 or $599.99",
-  "sold": { "millions": 87.4 },
+  "sold": {
+   "millions": 87.4
+  },
   "specs": {
    "cpu": "Cell at 3.2 GHz, 1 main core and 6 SPEs for games",
    "graphics": "Nvidia RSX at 500 MHz",
@@ -1603,21 +3638,110 @@
    "video": "256 MB",
    "display": "Mostly 720p, up to 1080p",
    "media": "Blu-ray, DVD, CD",
-   "storage": "Hard drive in every model but the smallest"
+   "storage": "Hard drive in every model but the smallest",
+   "controls": "Sixaxis with motion sensing and no rumble; DualShock 3 restored rumble"
   },
   "ramBytes": 268435456,
   "models": [
-   { "name": "PS3 Slim", "year": 2009, "note": "Dropped Other OS, the option to install Linux.", "photo": "ps3-slim" },
-   { "name": "PS3 Super Slim", "year": 2012, "note": "A sliding cover instead of the slot drive. One version has 12 GB of flash memory instead of a hard drive.", "photo": "ps3-super-slim" }
+   {
+    "name": "PS3 Slim",
+    "year": 2009,
+    "note": "Dropped Other OS, the option to install Linux.",
+    "photo": "ps3-slim"
+   },
+   {
+    "name": "PS3 Super Slim",
+    "year": 2012,
+    "note": "A sliding cover instead of the slot drive. One version has 12 GB of flash memory instead of a hard drive.",
+    "photo": "ps3-super-slim"
+   }
   ],
-  "lessons": ["data-oriented-design", "multithreading", "clustered-shading"],
+  "lessons": [
+   "data-oriented-design",
+   "multithreading",
+   "clustered-shading"
+  ],
   "refs": [
-   { "title": "PlayStation 3 Architecture", "url": "https://www.copetti.org/writings/consoles/playstation-3/", "by": "Rodrigo Copetti" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 3", "url": "https://en.wikipedia.org/wiki/PlayStation_3", "by": "Wikipedia" },
-   { "title": "OtherOS", "url": "https://en.wikipedia.org/wiki/OtherOS", "by": "Wikipedia" },
-   { "title": "PlayStation 3 models", "url": "https://en.wikipedia.org/wiki/PlayStation_3_models", "by": "Wikipedia" }
-  ]
+   {
+    "title": "PlayStation 3 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/playstation-3/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation 3",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_3",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "OtherOS",
+    "url": "https://en.wikipedia.org/wiki/OtherOS",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "PlayStation 3 models",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_3_models",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "God of War III",
+    "year": 2010,
+    "text": "Anti-aliasing runs on the SPU cores as a pass over the finished image, using about 5% of their time at 30 frames a second.",
+    "source": {
+     "title": "MLAA on PS3",
+     "url": "https://www.iryoku.com/aacourse/downloads/06-MLAA-on-PS3.pdf",
+     "by": "Santa Monica Studio and Sony, SIGGRAPH course"
+    },
+    "lesson": "anti-aliasing"
+   }
+  ],
+  "limits": {
+   "around": [
+    "256 KB of local store in each SPU, for code and data",
+    "Six SPUs free for games",
+    "Two 256 MB memories in place of one pool",
+    "A DMA transfer moves at most 16 KB"
+   ],
+   "memory": [
+    {
+     "at": "XDR, 256 MB",
+     "holds": "Main memory on the Cell"
+    },
+    {
+     "at": "GDDR3, 256 MB",
+     "holds": "The graphics chip's vertices, shaders, textures and commands"
+    },
+    {
+     "at": "Local store, 256 KB per SPU",
+     "holds": "Filled and emptied by DMA"
+    }
+   ],
+   "bus": "An SPU reaches only its local store, so work is cut into jobs that copy data in and results out. The graphics chip can read main memory too, at a cost.",
+   "tools": "Sony's devkits, a GCC toolchain with Visual Studio, the low-level GCM and the OpenGL ES-style PSGL, and Cg for shaders.",
+   "claims": "Sony announced 2 teraflops for the whole system. God of War III got its frame by moving culling, geometry processing and more onto the SPUs to help the other two processors.",
+   "refs": [
+    {
+     "title": "PlayStation 3 Architecture",
+     "url": "https://www.copetti.org/writings/consoles/playstation-3/",
+     "by": "Rodrigo Copetti"
+    },
+    {
+     "title": "PlayStation 3 announced for 2006",
+     "url": "https://www.gamespot.com/articles/playstation-3-announced-for-2006/1100-6124681/",
+     "by": "GameSpot"
+    },
+    {
+     "title": "Practical SPU programming in God of War III",
+     "url": "https://www.slideshare.net/slideshow/practical-spu-programming-in-god-of-war-iii/88316227",
+     "by": "Santa Monica Studio"
+    }
+   ]
+  }
  },
  {
   "slug": "wii",
@@ -1628,31 +3752,83 @@
   "tagline": "A faster GameCube with a controller you swing.",
   "text": "The hardware is a step up from the GameCube and stays at standard definition. The remote has an accelerometer and a camera that sees a light bar, which gives good pointing and rough ==gestures==. The games that work read a big, forgiving motion and answer at once. The ones that fail ask for precision the sensor lacks.",
   "released": [
-   { "region": "North America", "date": "2006-11-19" },
-   { "region": "Japan", "date": "2006-12-02" },
-   { "region": "Europe", "date": "2006-12-08" }
+   {
+    "region": "North America",
+    "date": "2006-11-19"
+   },
+   {
+    "region": "Japan",
+    "date": "2006-12-02"
+   },
+   {
+    "region": "Europe",
+    "date": "2006-12-08"
+   }
   ],
   "discontinued": "2013",
   "price": "$249.99 / ¥25,000",
-  "sold": { "millions": 101.63 },
+  "sold": {
+   "millions": 101.63
+  },
   "specs": {
    "cpu": "IBM Broadway at 729 MHz",
    "graphics": "ATI Hollywood at 243 MHz",
    "memory": "88 MB: 24 MB fast and 64 MB",
    "display": "480p",
    "media": "Wii Optical Disc, GameCube disc",
-   "storage": "512 MB flash"
+   "storage": "512 MB flash",
+   "controls": "Wii Remote with motion, pointer, speaker and rumble; Nunchuk adds a stick"
   },
   "ramBytes": 92274688,
   "models": [
-   { "name": "Wii Family Edition", "year": 2011, "note": "No GameCube compatibility." },
-   { "name": "Wii Mini", "year": 2012, "note": "No GameCube games, no Wi-Fi and no SD card slot.", "photo": "wii-mini" }
+   {
+    "name": "Wii Family Edition",
+    "year": 2011,
+    "note": "No GameCube compatibility."
+   },
+   {
+    "name": "Wii Mini",
+    "year": 2012,
+    "note": "No GameCube games, no Wi-Fi and no SD card slot.",
+    "photo": "wii-mini"
+   }
   ],
-  "lessons": ["what-is-game-feel", "feedback-latency", "player-motivation-sdt"],
+  "lessons": [
+   "what-is-game-feel",
+   "feedback-latency",
+   "player-motivation-sdt"
+  ],
   "refs": [
-   { "title": "Wii Architecture", "url": "https://www.copetti.org/writings/consoles/wii/", "by": "Rodrigo Copetti" },
-   { "title": "Wii", "url": "https://en.wikipedia.org/wiki/Wii", "by": "Wikipedia" }
-  ]
+   {
+    "title": "Wii Architecture",
+    "url": "https://www.copetti.org/writings/consoles/wii/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Wii",
+    "url": "https://en.wikipedia.org/wiki/Wii",
+    "by": "Wikipedia"
+   }
+  ],
+  "controller": {
+   "text": "Nintendo wanted a controller that anyone would pick up, the way they pick up a television remote. A pointer and motion sensors in a one-handed rod replaced much of the button learning with gestures, and the Nunchuk added a stick for games that needed one.",
+   "lessons": [
+    "input-actions",
+    "input-latency"
+   ],
+   "refs": [
+    {
+     "title": "Wii Remote: a controller for everyone",
+     "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/1",
+     "by": "Iwata Asks"
+    },
+    {
+     "title": "Wii Remote: the Nintendo DS connection",
+     "url": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0",
+     "by": "Iwata Asks"
+    }
+   ]
+  }
  },
  {
   "slug": "nintendo-3ds",
@@ -1663,13 +3839,25 @@
   "tagline": "3D without glasses, and every scene drawn twice.",
   "text": "The upper screen sends a different picture to each eye. With depth switched on, the game ==renders the scene twice==, so the frame budget halves. A slider lets the player turn depth down or off, so depth can never carry information the game needs. The later New 3DS follows the player's face to keep the picture steady.",
   "released": [
-   { "region": "Japan", "date": "2011-02-26" },
-   { "region": "Europe", "date": "2011-03-25" },
-   { "region": "North America", "date": "2011-03-27" }
+   {
+    "region": "Japan",
+    "date": "2011-02-26"
+   },
+   {
+    "region": "Europe",
+    "date": "2011-03-25"
+   },
+   {
+    "region": "North America",
+    "date": "2011-03-27"
+   }
   ],
   "discontinued": "2020",
   "price": "$249.99 / ¥25,000",
-  "sold": { "millions": 75.94, "note": "all models" },
+  "sold": {
+   "millions": 75.94,
+   "note": "all models"
+  },
   "specs": {
    "cpu": "Dual-core ARM11 at 268 MHz",
    "graphics": "DMP PICA200 at 268 MHz",
@@ -1677,22 +3865,76 @@
    "video": "6 MB",
    "display": "400 × 240 for each eye, and a 320 × 240 touchscreen",
    "media": "Game card, download",
-   "storage": "2 GB flash, SD card"
+   "storage": "2 GB flash, SD card",
+   "controls": "Circle Pad, D-pad, face and shoulder buttons, touchscreen, gyroscope and accelerometer"
   },
   "ramBytes": 134217728,
   "models": [
-   { "name": "3DS XL", "year": 2012, "photo": "3ds-xl" },
-   { "name": "2DS", "year": 2013, "note": "No stereoscopic 3D.", "photo": "2ds" },
-   { "name": "New Nintendo 3DS", "year": 2014, "note": "Four CPU cores instead of two and 256 MB of RAM. Some games run only on the New models.", "photo": "new-3ds" },
-   { "name": "New 2DS XL", "year": 2017, "photo": "new-2ds-xl" }
+   {
+    "name": "3DS XL",
+    "year": 2012,
+    "photo": "3ds-xl"
+   },
+   {
+    "name": "2DS",
+    "year": 2013,
+    "note": "No stereoscopic 3D.",
+    "photo": "2ds"
+   },
+   {
+    "name": "New Nintendo 3DS",
+    "year": 2014,
+    "note": "Four CPU cores instead of two and 256 MB of RAM. Some games run only on the New models.",
+    "photo": "new-3ds"
+   },
+   {
+    "name": "New 2DS XL",
+    "year": 2017,
+    "photo": "new-2ds-xl"
+   }
   ],
-  "lessons": ["single-pass-stereo", "frame-budget", "outline-rendering"],
+  "lessons": [
+   "single-pass-stereo",
+   "frame-budget",
+   "outline-rendering"
+  ],
   "refs": [
-   { "title": "Nintendo 3DS Architecture", "url": "https://www.copetti.org/writings/consoles/nintendo-3ds/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
-   { "title": "Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/Nintendo_3DS", "by": "Wikipedia" },
-   { "title": "New Nintendo 3DS", "url": "https://en.wikipedia.org/wiki/New_Nintendo_3DS", "by": "Wikipedia" },
-   { "title": "Nintendo 2DS", "url": "https://en.wikipedia.org/wiki/Nintendo_2DS", "by": "Wikipedia" }
+   {
+    "title": "Nintendo 3DS Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-3ds/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo: dedicated video game sales units",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Nintendo 3DS",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_3DS",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "New Nintendo 3DS",
+    "url": "https://en.wikipedia.org/wiki/New_Nintendo_3DS",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Nintendo 2DS",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_2DS",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Super Mario 3D Land",
+    "year": 2011,
+    "text": "Stages stay readable with the 3D slider off, because drop shadows show where the player and every floating block are.",
+    "source": {
+     "title": "Super Mario 3D Land",
+     "url": "https://iwataasks.nintendo.com/interviews/3ds/super-mario-3d-land/0/3",
+     "by": "Iwata Asks"
+    }
+   }
   ]
  },
  {
@@ -1704,13 +3946,25 @@
   "tagline": "Two sticks, an OLED screen, and a long second life with small studios.",
   "text": "It can run a modest PlayStation 3 game at a lower resolution, with two analog sticks and touch on both sides. Large studios left early. Small ones stayed, because ==2D games look superb== on its screen and players bought them. Sony has never published its total sales.",
   "released": [
-   { "region": "Japan", "date": "2011-12-17" },
-   { "region": "North America", "date": "2012-02-15" },
-   { "region": "Europe", "date": "2012-02-22" }
+   {
+    "region": "Japan",
+    "date": "2011-12-17"
+   },
+   {
+    "region": "North America",
+    "date": "2012-02-15"
+   },
+   {
+    "region": "Europe",
+    "date": "2012-02-22"
+   }
   ],
   "discontinued": "2019",
   "price": "$249.99",
-  "sold": { "millions": 15, "note": "an estimate, Sony has not disclosed it" },
+  "sold": {
+   "millions": 15,
+   "note": "an estimate, Sony has not disclosed it"
+  },
   "specs": {
    "cpu": "Quad-core ARM Cortex-A9",
    "graphics": "PowerVR SGX543MP4+",
@@ -1718,17 +3972,37 @@
    "video": "128 MB",
    "display": "960 × 544 OLED, 5 inches",
    "media": "PS Vita card, download",
-   "storage": "Memory card made for the Vita"
+   "storage": "Memory card made for the Vita",
+   "controls": "Two sticks, buttons, front touchscreen, rear touchpad and motion sensors"
   },
   "ramBytes": 536870912,
   "models": [
-   { "name": "PCH-2000, with an LCD", "year": 2013, "note": "An LCD in place of the OLED screen, and 1 GB of storage built in.", "photo": "vita-2000" }
+   {
+    "name": "PCH-2000, with an LCD",
+    "year": 2013,
+    "note": "An LCD in place of the OLED screen, and 1 GB of storage built in.",
+    "photo": "vita-2000"
+   }
   ],
-  "lessons": ["render-scale", "pixel-scaling"],
+  "lessons": [
+   "render-scale",
+   "pixel-scaling"
+  ],
   "refs": [
-   { "title": "PlayStation Vita Architecture (Part 1)", "url": "https://www.copetti.org/writings/consoles/playstation-vita/", "by": "Rodrigo Copetti" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation Vita", "url": "https://en.wikipedia.org/wiki/PlayStation_Vita", "by": "Wikipedia" }
+   {
+    "title": "PlayStation Vita Architecture (Part 1)",
+    "url": "https://www.copetti.org/writings/consoles/playstation-vita/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation Vita",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_Vita",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1740,27 +4014,53 @@
   "tagline": "A second screen in the controller, and a name buyers misread.",
   "text": "The console draws a second picture and sends it to the GamePad over the air with very little delay. That is a fine place for a map or for a player who sees more than the others, called ==asymmetric play==. Few games found a use beyond that, and many shoppers took it for a Wii accessory. Its best games found their audience on the Switch.",
   "released": [
-   { "region": "North America", "date": "2012-11-18" },
-   { "region": "Europe", "date": "2012-11-30" },
-   { "region": "Japan", "date": "2012-12-08" }
+   {
+    "region": "North America",
+    "date": "2012-11-18"
+   },
+   {
+    "region": "Europe",
+    "date": "2012-11-30"
+   },
+   {
+    "region": "Japan",
+    "date": "2012-12-08"
+   }
   ],
   "discontinued": "2017",
   "price": "$299 or $349",
-  "sold": { "millions": 13.56 },
+  "sold": {
+   "millions": 13.56
+  },
   "specs": {
    "cpu": "IBM Espresso at 1.24 GHz, 3 cores",
    "graphics": "AMD Latte at 550 MHz",
    "memory": "2 GB RAM, 1 GB of it for games",
    "display": "Up to 1080p, and 854 × 480 on the GamePad",
    "media": "Wii U Optical Disc, download",
-   "storage": "8 or 32 GB flash"
+   "storage": "8 or 32 GB flash",
+   "controls": "GamePad with a touchscreen, sticks, D-pad, buttons and motion sensing"
   },
   "ramBytes": 2147483648,
-  "lessons": ["input-latency", "frame-budget"],
+  "lessons": [
+   "input-latency",
+   "frame-budget"
+  ],
   "refs": [
-   { "title": "Wii U Architecture", "url": "https://www.copetti.org/writings/consoles/wiiu/", "by": "Rodrigo Copetti" },
-   { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
-   { "title": "Wii U", "url": "https://en.wikipedia.org/wiki/Wii_U", "by": "Wikipedia" }
+   {
+    "title": "Wii U Architecture",
+    "url": "https://www.copetti.org/writings/consoles/wiiu/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo: dedicated video game sales units",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Wii U",
+    "url": "https://en.wikipedia.org/wiki/Wii_U",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1772,26 +4072,51 @@
   "tagline": "A $99 Android console paid for on Kickstarter.",
   "text": "It raised $8.5 million with a promise that anyone could publish on it, using a console that doubles as a development kit. Every game had to be free to try. The parts came from phones and aged like phones, and few games were made for it alone. An ==open store== needs players before it helps developers.",
   "released": [
-   { "region": "North America", "date": "2013-06-25" }
+   {
+    "region": "North America",
+    "date": "2013-06-25"
+   }
   ],
   "discontinued": "2015",
   "price": "$99",
-  "sold": { "millions": 0.2, "note": "estimate" },
+  "sold": {
+   "millions": 0.2,
+   "note": "estimate"
+  },
   "specs": {
    "cpu": "Nvidia Tegra 3 at 1.7 GHz, 4 cores",
    "graphics": "Nvidia GeForce ULP",
    "memory": "1 GB RAM",
    "display": "720p or 1080p",
    "media": "Download",
-   "storage": "8 GB flash"
+   "storage": "8 GB flash",
+   "controls": "Two sticks, D-pad, O U Y A buttons, bumpers, triggers and a touchpad"
   },
   "ramBytes": 1073741824,
-  "lessons": ["rapid-prototyping"],
+  "lessons": [
+   "rapid-prototyping"
+  ],
   "refs": [
-   { "title": "OUYA setup and specifications", "url": "https://archive.org/details/ouya-manuals", "by": "OUYA" },
-   { "title": "My Year at OUYA (slides)", "url": "https://archive.org/details/GDC2014Santiago", "by": "Kellee Santiago, GDC 2014" },
-   { "title": "Ouya Team Now Working With Nvidia", "url": "https://www.tomshardware.com/news/OUYA-Nvidia-Tegra-3-Android-Comsole,16310.html", "by": "Tom's Hardware, 2012" },
-   { "title": "Ouya", "url": "https://en.wikipedia.org/wiki/Ouya", "by": "Wikipedia" }
+   {
+    "title": "OUYA setup and specifications",
+    "url": "https://archive.org/details/ouya-manuals",
+    "by": "OUYA"
+   },
+   {
+    "title": "My Year at OUYA (slides)",
+    "url": "https://archive.org/details/GDC2014Santiago",
+    "by": "Kellee Santiago, GDC 2014"
+   },
+   {
+    "title": "Ouya Team Now Working With Nvidia",
+    "url": "https://www.tomshardware.com/news/OUYA-Nvidia-Tegra-3-Android-Comsole,16310.html",
+    "by": "Tom's Hardware, 2012"
+   },
+   {
+    "title": "Ouya",
+    "url": "https://en.wikipedia.org/wiki/Ouya",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1803,29 +4128,94 @@
   "tagline": "PC-like parts and 8 GB of fast shared memory.",
   "text": "After the Cell, Sony chose an ordinary x86 processor and one pool of ==fast GDDR5 memory==, and teams were productive within weeks. The CPU cores are slow, so work moves to the graphics chip, which can run compute jobs alongside drawing. In 2016 the PS4 Pro made one game with two hardware targets normal on consoles.",
   "released": [
-   { "region": "North America", "date": "2013-11-15" },
-   { "region": "Europe", "date": "2013-11-29" },
-   { "region": "Japan", "date": "2014-02-22" }
+   {
+    "region": "North America",
+    "date": "2013-11-15"
+   },
+   {
+    "region": "Europe",
+    "date": "2013-11-29"
+   },
+   {
+    "region": "Japan",
+    "date": "2014-02-22"
+   }
   ],
   "price": "$399.99",
-  "sold": { "millions": 117 },
+  "sold": {
+   "millions": 117
+  },
   "specs": {
    "cpu": "AMD Jaguar at 1.6 GHz, 8 cores",
    "graphics": "AMD GCN, 18 compute units at 800 MHz, 1.84 TFLOPS",
    "memory": "8 GB GDDR5, shared",
    "display": "Up to 1080p. 4K on PS4 Pro",
    "media": "Blu-ray, DVD, download",
-   "storage": "500 GB hard drive"
+   "storage": "500 GB hard drive",
+   "controls": "DualShock 4: two sticks, clickable touchpad, motion sensing, rumble and a light bar"
   },
   "ramBytes": 8589934592,
   "models": [
-   { "name": "PS4 Slim", "year": 2016, "note": "A smaller model. The extra power went into the Pro.", "photo": "ps4-slim" },
-   { "name": "PS4 Pro", "year": 2016, "note": "A faster CPU, a 4.2 teraflop GPU with hardware help for checkerboard rendering, and 1 GB more RAM for background apps, which leaves more for games.", "photo": "ps4-pro" }
+   {
+    "name": "PS4 Slim",
+    "year": 2016,
+    "note": "A smaller model. The extra power went into the Pro.",
+    "photo": "ps4-slim"
+   },
+   {
+    "name": "PS4 Pro",
+    "year": 2016,
+    "note": "A faster CPU, a 4.2 teraflop GPU with hardware help for checkerboard rendering, and 1 GB more RAM for background apps, which leaves more for games.",
+    "photo": "ps4-pro"
+   }
   ],
-  "lessons": ["async-compute", "compute-shaders", "temporal-reprojection", "pbr-maps"],
+  "lessons": [
+   "async-compute",
+   "compute-shaders",
+   "temporal-reprojection",
+   "pbr-maps"
+  ],
   "refs": [
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 4", "url": "https://en.wikipedia.org/wiki/PlayStation_4", "by": "Wikipedia" }
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation 4",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_4",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "DualShock",
+    "url": "https://en.wikipedia.org/wiki/DualShock",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Horizon Zero Dawn",
+    "year": 2017,
+    "text": "Rocks and plants are not placed by hand: the GPU scatters them around the player from painted maps and artists' rules.",
+    "source": {
+     "title": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'",
+     "url": "https://www.gdcvault.com/play/1024120/GPU-Based-Run-Time-Procedural",
+     "by": "Jaap van Muijden"
+    },
+    "lesson": "procedural-scattering",
+    "case": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'"
+   },
+   {
+    "game": "Marvel's Spider-Man",
+    "year": 2018,
+    "text": "A dense Manhattan streams off a hard drive at web-swinging speed by duplicating common assets and budgeting detail levels.",
+    "source": {
+     "title": "'Marvel's Spider-Man': A Technical Postmortem",
+     "url": "https://gdcvault.com/play/1026496",
+     "by": "Elan Ruskin"
+    },
+    "lesson": "chunk-streaming",
+    "case": "'Marvel's Spider-Man': A Technical Postmortem"
+   }
   ]
  },
  {
@@ -1837,13 +4227,25 @@
   "tagline": "A living-room box with 32 MB of memory that every engine had to plan for.",
   "text": "It has the same processor family as the PlayStation 4 with slower main memory, and 32 MB of fast ==ESRAM== to make up for it. A 1080p game with several render targets does not fit, so many ran at 900p. The One X of 2017 dropped the ESRAM for 12 GB of fast memory and reached 4K.",
   "released": [
-   { "region": "North America", "date": "2013-11-22" },
-   { "region": "Europe", "date": "2013-11-22" },
-   { "region": "Japan", "date": "2014-09-04" }
+   {
+    "region": "North America",
+    "date": "2013-11-22"
+   },
+   {
+    "region": "Europe",
+    "date": "2013-11-22"
+   },
+   {
+    "region": "Japan",
+    "date": "2014-09-04"
+   }
   ],
   "discontinued": "2020",
   "price": "$499",
-  "sold": { "millions": 58, "note": "from a Microsoft presentation in Brazil in 2023" },
+  "sold": {
+   "millions": 58,
+   "note": "from a Microsoft presentation in Brazil in 2023"
+  },
   "specs": {
    "cpu": "AMD Jaguar at 1.75 GHz, 8 cores",
    "graphics": "AMD GCN at 853 MHz, 1.3 TFLOPS",
@@ -1851,20 +4253,55 @@
    "video": "32 MB ESRAM",
    "display": "Up to 1080p. 4K on One X",
    "media": "Blu-ray, DVD, download",
-   "storage": "500 GB hard drive"
+   "storage": "500 GB hard drive",
+   "controls": "Two sticks, D-pad and triggers with haptic feedback"
   },
   "ramBytes": 8589934592,
   "models": [
-   { "name": "Xbox One S", "year": 2016, "note": "HDR10 and 4K video, with games upscaled to 4K. The GPU runs a little faster.", "photo": "xbox-one-s" },
-   { "name": "Xbox One X", "year": 2017, "note": "6 teraflops of GPU and 12 GB of RAM, 9 GB of it for games.", "photo": "xbox-one-x" }
+   {
+    "name": "Xbox One S",
+    "year": 2016,
+    "note": "HDR10 and 4K video, with games upscaled to 4K. The GPU runs a little faster.",
+    "photo": "xbox-one-s"
+   },
+   {
+    "name": "Xbox One X",
+    "year": 2017,
+    "note": "6 teraflops of GPU and 12 GB of RAM, 9 GB of it for games.",
+    "photo": "xbox-one-x"
+   }
   ],
-  "lessons": ["render-scale", "memory-bandwidth", "upscaling"],
+  "lessons": [
+   "render-scale",
+   "memory-bandwidth",
+   "upscaling"
+  ],
   "refs": [
-   { "title": "Xbox One launch details, pricing and more", "url": "https://blogs.microsoft.com/blog/2013/06/10/xbox-one-launch-details-pricing-and-more/", "by": "Microsoft" },
-   { "title": "Xbox One to Launch on November 22, 2013 in 13 Markets", "url": "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/", "by": "Xbox Wire" },
-   { "title": "System resources for UWP apps and games on Xbox One", "url": "https://learn.microsoft.com/en-us/previous-versions/windows/uwp/xbox-apps/system-resource-allocation", "by": "Microsoft Learn" },
-   { "title": "Microsoft Details Xbox One X Scorpio Engine SoC", "url": "https://www.tomshardware.com/news/xbox-scorpio-engine-soc-details,35282.html", "by": "Tom's Hardware" },
-   { "title": "Xbox One", "url": "https://en.wikipedia.org/wiki/Xbox_One", "by": "Wikipedia" }
+   {
+    "title": "Xbox One launch details, pricing and more",
+    "url": "https://blogs.microsoft.com/blog/2013/06/10/xbox-one-launch-details-pricing-and-more/",
+    "by": "Microsoft"
+   },
+   {
+    "title": "Xbox One to Launch on November 22, 2013 in 13 Markets",
+    "url": "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/",
+    "by": "Xbox Wire"
+   },
+   {
+    "title": "System resources for UWP apps and games on Xbox One",
+    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/uwp/xbox-apps/system-resource-allocation",
+    "by": "Microsoft Learn"
+   },
+   {
+    "title": "Microsoft Details Xbox One X Scorpio Engine SoC",
+    "url": "https://www.tomshardware.com/news/xbox-scorpio-engine-soc-details,35282.html",
+    "by": "Tom's Hardware"
+   },
+   {
+    "title": "Xbox One",
+    "url": "https://en.wikipedia.org/wiki/Xbox_One",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1876,27 +4313,68 @@
   "tagline": "One console with two speeds: in the dock and in the hand.",
   "text": "The graphics chip runs at 768 MHz in the dock and at half that or less in the hand, so every game ships with ==two performance targets== and has to switch while it runs. Text and buttons must also read on a 6-inch screen and across a room. Dynamic resolution is close to standard here.",
   "released": [
-   { "region": "Worldwide", "date": "2017-03-03" }
+   {
+    "region": "Worldwide",
+    "date": "2017-03-03"
+   }
   ],
   "price": "$299.99 / ¥29,980",
-  "sold": { "millions": 157.2, "note": "by September 2026, all models" },
+  "sold": {
+   "millions": 157.2,
+   "note": "by September 2026, all models"
+  },
   "specs": {
    "cpu": "Quad-core ARM Cortex-A57 at 1.02 GHz",
    "graphics": "Nvidia Maxwell, 256 cores, 768 MHz docked, 384 MHz in the hand",
    "memory": "4 GB LPDDR4, shared",
    "display": "720p, 6.2 inches. Up to 1080p docked",
    "media": "Game card, download",
-   "storage": "32 GB flash"
+   "storage": "32 GB flash",
+   "controls": "Two detachable Joy-Con with motion and tactile feedback, plus a touchscreen"
   },
   "ramBytes": 4294967296,
   "models": [
-   { "name": "Switch Lite", "year": 2019, "note": "Handheld only. Games that need TV or tabletop mode are flagged as incompatible.", "photo": "switch-lite" },
-   { "name": "Switch OLED Model", "year": 2021, "note": "A 7-inch OLED screen at the same 720p, and the same 1080p when docked.", "photo": "switch-oled" }
+   {
+    "name": "Switch Lite",
+    "year": 2019,
+    "note": "Handheld only. Games that need TV or tabletop mode are flagged as incompatible.",
+    "photo": "switch-lite"
+   },
+   {
+    "name": "Switch OLED Model",
+    "year": 2021,
+    "note": "A 7-inch OLED screen at the same 720p, and the same 1080p when docked.",
+    "photo": "switch-oled"
+   }
   ],
-  "lessons": ["render-scale", "upscaling", "frame-budget", "cpu-vs-gpu-bound"],
+  "lessons": [
+   "render-scale",
+   "upscaling",
+   "frame-budget",
+   "cpu-vs-gpu-bound"
+  ],
   "refs": [
-   { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
-   { "title": "Nintendo Switch", "url": "https://en.wikipedia.org/wiki/Nintendo_Switch", "by": "Wikipedia" }
+   {
+    "title": "Nintendo: dedicated video game sales units",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Nintendo Switch",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "The Witcher 3: Wild Hunt",
+    "year": 2019,
+    "text": "A port that had to cut CPU time, memory use and install size at once to run on a handheld.",
+    "source": {
+     "title": "Witcher 3 on the Nintendo Switch: CPU and memory optimization",
+     "url": "https://www.gdcvault.com/play/1026635/-Witcher-3-on-the",
+     "by": "GDC Vault"
+    }
+   }
   ]
  },
  {
@@ -1908,25 +4386,53 @@
   "tagline": "Two consoles with one library, a 12 and a 4 TFLOPS target.",
   "text": "The CPUs are almost equal and the graphics are three times apart. The usual plan is the same game at a lower resolution on Series S, and ==10 GB of memory== against 16 is what makes that hard. Both add ray tracing, variable-rate shading and mesh shaders, and an SSD that shortened loading for everyone.",
   "released": [
-   { "region": "Worldwide", "date": "2020-11-10" }
+   {
+    "region": "Worldwide",
+    "date": "2020-11-10"
+   }
   ],
   "price": "$499.99 (X) or $299.99 (S)",
-  "sold": { "millions": 35.9, "note": "estimate, November 2026" },
+  "sold": {
+   "millions": 35.9,
+   "note": "estimate, November 2026"
+  },
   "specs": {
    "cpu": "AMD Zen 2, 8 cores, 3.8 GHz (X) or 3.6 GHz (S)",
    "graphics": "AMD RDNA 2, 12.155 TFLOPS (X) or 4.006 TFLOPS (S)",
    "memory": "16 GB GDDR6 (X) or 10 GB (S), shared",
    "display": "Up to 4K (X) or 1440p (S), 120 Hz",
    "media": "Ultra HD Blu-ray (X), download",
-   "storage": "1 TB SSD (X) or 512 GB SSD (S)"
+   "storage": "1 TB SSD (X) or 512 GB SSD (S)",
+   "controls": "Two clickable sticks, D-pad, four face buttons, View, Menu, triggers and bumpers"
   },
   "ramBytes": 17179869184,
-  "lessons": ["variable-rate-shading", "mesh-shaders", "ray-tracing", "render-scale"],
+  "lessons": [
+   "variable-rate-shading",
+   "mesh-shaders",
+   "ray-tracing",
+   "render-scale"
+  ],
   "refs": [
-   { "title": "Xbox Series X: A Closer Look at the Technology", "url": "https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/", "by": "Xbox Wire" },
-   { "title": "Xbox Series S and Xbox Series X Launch November 10", "url": "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/", "by": "Xbox Wire" },
-   { "title": "Xbox Series S specs", "url": "https://www.tomshardware.com/news/xbox-series-s-specs-reveal", "by": "Tom's Hardware" },
-   { "title": "Xbox Series X and Series S", "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S", "by": "Wikipedia" }
+   {
+    "title": "Xbox Series X: A Closer Look at the Technology",
+    "url": "https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/",
+    "by": "Xbox Wire"
+   },
+   {
+    "title": "Xbox Series S and Xbox Series X Launch November 10",
+    "url": "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/",
+    "by": "Xbox Wire"
+   },
+   {
+    "title": "Xbox Series S specs",
+    "url": "https://www.tomshardware.com/news/xbox-series-s-specs-reveal",
+    "by": "Tom's Hardware"
+   },
+   {
+    "title": "Xbox Series X and Series S",
+    "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -1938,30 +4444,84 @@
   "tagline": "An SSD fast enough to change how levels are built.",
   "text": "The drive reads 5.5 GB a second before compression. A game can load what is ==behind the player as they turn==, so it no longer needs crawl spaces and slow elevators to hide loading. Its chips keep a fixed power budget and change clock speed. The controller's triggers can push back, which gives haptics a job in the design.",
   "released": [
-   { "region": "North America", "date": "2020-11-12" },
-   { "region": "Japan", "date": "2020-11-12" },
-   { "region": "Europe", "date": "2020-11-19" }
+   {
+    "region": "North America",
+    "date": "2020-11-12"
+   },
+   {
+    "region": "Japan",
+    "date": "2020-11-12"
+   },
+   {
+    "region": "Europe",
+    "date": "2020-11-19"
+   }
   ],
   "price": "$499, or $399 without a disc drive",
-  "sold": { "millions": 100, "note": "by November 2026" },
+  "sold": {
+   "millions": 100,
+   "note": "by November 2026"
+  },
   "specs": {
    "cpu": "AMD Zen 2 at up to 3.5 GHz, 8 cores",
    "graphics": "AMD RDNA 2, 36 compute units at up to 2.23 GHz, 10.28 TFLOPS",
    "memory": "16 GB GDDR6, shared",
    "display": "Up to 4K, 120 Hz",
    "media": "Ultra HD Blu-ray, download",
-   "storage": "825 GB SSD"
+   "storage": "825 GB SSD",
+   "controls": "DualSense: adaptive triggers, haptics, touchpad, motion sensing and a microphone"
   },
   "ramBytes": 17179869184,
   "models": [
-   { "name": "PS5 Slim", "year": 2023, "note": "A smaller body that replaced the first models." },
-   { "name": "PS5 Pro", "year": 2024, "note": "A GPU about 45% faster, ray tracing twice as fast and Sony's AI upscaler, PSSR." }
+   {
+    "name": "PS5 Slim",
+    "year": 2023,
+    "note": "A smaller body that replaced the first models."
+   },
+   {
+    "name": "PS5 Pro",
+    "year": 2024,
+    "note": "A GPU about 45% faster, ray tracing twice as fast and Sony's AI upscaler, PSSR."
+   }
   ],
-  "lessons": ["chunk-streaming", "texture-streaming", "ray-tracing", "haptics"],
+  "lessons": [
+   "chunk-streaming",
+   "texture-streaming",
+   "ray-tracing",
+   "haptics"
+  ],
   "refs": [
-   { "title": "Unveiling new details of PlayStation 5: hardware technical specs", "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/" },
-   { "title": "Sony Interactive Entertainment: business data and sales", "url": "https://sonyinteractive.com/en/our-company/business-data-sales/" },
-   { "title": "PlayStation 5", "url": "https://en.wikipedia.org/wiki/PlayStation_5", "by": "Wikipedia" }
+   {
+    "title": "Unveiling new details of PlayStation 5: hardware technical specs",
+    "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/"
+   },
+   {
+    "title": "Sony Interactive Entertainment: business data and sales",
+    "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation 5",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_5",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "DualSense",
+    "url": "https://en.wikipedia.org/wiki/DualSense",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Ratchet & Clank: Rift Apart",
+    "year": 2021,
+    "text": "A rift unloads one world and loads the next from the SSD in under a second, inside the action.",
+    "source": {
+     "title": "Ratchet & Clank: Rift Apart interview",
+     "url": "https://digitaltrends.com/gaming/ratchet-and-clank-rift-apart-interview",
+     "by": "Digital Trends"
+    },
+    "lesson": "async-asset-loading"
+   }
   ]
  },
  {
@@ -1973,9 +4533,18 @@
   "tagline": "A handheld PC that made “runs on Deck” a target.",
   "text": "It runs Linux and plays Windows games through a translation layer, so most of its library was never built for it. The screen has 1280 × 800 pixels, which keeps the work small enough for a 15-watt chip. If you ship on PC, plan for it: ==readable text at 7 inches==, full controller support and a steady 30 or 40 frames a second.",
   "released": [
-   { "region": "North America", "date": "2022-02-25" },
-   { "region": "Europe", "date": "2022-02-25" },
-   { "region": "Japan", "date": "2022-12-17" }
+   {
+    "region": "North America",
+    "date": "2022-02-25"
+   },
+   {
+    "region": "Europe",
+    "date": "2022-02-25"
+   },
+   {
+    "region": "Japan",
+    "date": "2022-12-17"
+   }
   ],
   "price": "$399 to $649",
   "specs": {
@@ -1984,16 +4553,33 @@
    "memory": "16 GB LPDDR5, shared",
    "display": "1280 × 800 LCD, 60 Hz. OLED at 90 Hz on the later model",
    "media": "Download",
-   "storage": "64 GB flash up to 512 GB SSD"
+   "storage": "64 GB flash up to 512 GB SSD",
+   "controls": "Two sticks, two trackpads, D-pad, buttons, triggers, four grips, gyro and touchscreen"
   },
   "ramBytes": 17179869184,
   "models": [
-   { "name": "Steam Deck OLED", "year": 2023, "note": "A 7.4-inch OLED screen at 90 Hz and a 6 nm version of the chip." }
+   {
+    "name": "Steam Deck OLED",
+    "year": 2023,
+    "note": "A 7.4-inch OLED screen at 90 Hz and a 6 nm version of the chip."
+   }
   ],
-  "lessons": ["frame-pacing", "upscaling", "shader-compilation-hitches", "frame-budget"],
+  "lessons": [
+   "frame-pacing",
+   "upscaling",
+   "shader-compilation-hitches",
+   "frame-budget"
+  ],
   "refs": [
-   { "title": "Steam Deck: tech specs", "url": "https://www.steamdeck.com/en/tech" },
-   { "title": "Steam Deck", "url": "https://en.wikipedia.org/wiki/Steam_Deck", "by": "Wikipedia" }
+   {
+    "title": "Steam Deck: tech specs",
+    "url": "https://www.steamdeck.com/en/tech"
+   },
+   {
+    "title": "Steam Deck",
+    "url": "https://en.wikipedia.org/wiki/Steam_Deck",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -2005,22 +4591,54 @@
   "tagline": "One-bit pixels and a crank.",
   "text": "The screen shows black or white, 400 × 240, with no light. Gray does not exist, so shading is ==dithering== and shapes have to read by outline. The crank gives an analog input with no end stop. The development kit is free and a small game takes weeks, so it is a good first console to ship on.",
   "released": [
-   { "region": "North America", "date": "2022-04-19" }
+   {
+    "region": "North America",
+    "date": "2022-04-19"
+   }
   ],
   "price": "$179",
-  "sold": { "millions": 0.07, "note": "more than" },
+  "sold": {
+   "millions": 0.07,
+   "note": "more than"
+  },
   "specs": {
    "cpu": "ARM Cortex-M7F at 168 MHz",
    "memory": "16 MB RAM",
    "display": "400 × 240, black and white, 2.7 inches",
    "media": "Download",
-   "storage": "4 GB flash"
+   "storage": "4 GB flash",
+   "controls": "D-pad, A, B, a crank, an accelerometer and a microphone"
   },
   "ramBytes": 16777216,
-  "lessons": ["ordered-dithering", "silhouette-readability", "creative-constraints", "rapid-prototyping"],
+  "lessons": [
+   "ordered-dithering",
+   "silhouette-readability",
+   "creative-constraints",
+   "rapid-prototyping"
+  ],
   "refs": [
-   { "title": "Playdate", "url": "https://play.date/" },
-   { "title": "Playdate (console)", "url": "https://en.wikipedia.org/wiki/Playdate_(console)", "by": "Wikipedia" }
+   {
+    "title": "Playdate",
+    "url": "https://play.date/"
+   },
+   {
+    "title": "Playdate (console)",
+    "url": "https://en.wikipedia.org/wiki/Playdate_(console)",
+    "by": "Wikipedia"
+   }
+  ],
+  "games": [
+   {
+    "game": "Mars After Midnight",
+    "year": 2024,
+    "text": "One-bit art is modelled in Blender and then corrected pixel by pixel for the 400 × 240 screen.",
+    "source": {
+     "title": "Working in one bit",
+     "url": "https://dukope.itch.io/mars-after-midnight/devlog/285964/working-in-one-bit",
+     "by": "Lucas Pope"
+    },
+    "lesson": "ordered-dithering"
+   }
   ]
  },
  {
@@ -2032,24 +4650,46 @@
   "tagline": "The Switch idea with AI upscaling and a 120 Hz screen.",
   "text": "It keeps the two targets, docked and in the hand, and adds Nvidia's ==DLSS==, which rebuilds a sharp picture from a smaller one. That moves the question from “what resolution” to “how small can we render before it breaks”. The screen refreshes up to 120 times a second with a variable rate, so 40 frames a second becomes a sensible goal.",
   "released": [
-   { "region": "Worldwide", "date": "2025-06-05" }
+   {
+    "region": "Worldwide",
+    "date": "2025-06-05"
+   }
   ],
   "price": "$449.99 / ¥49,980",
-  "sold": { "millions": 26.35, "note": "by September 2026" },
+  "sold": {
+   "millions": 26.35,
+   "note": "by September 2026"
+  },
   "specs": {
    "cpu": "8 ARM Cortex-A78C cores, 998 MHz docked, 1,101 MHz in the hand",
    "graphics": "Nvidia Ampere, 1,536 cores, 3.07 TFLOPS docked, 1.71 in the hand",
    "memory": "12 GB LPDDR5X, shared",
    "display": "1080p, 7.9 inches, 120 Hz. Up to 4K at 60 Hz docked",
    "media": "Game card, download",
-   "storage": "256 GB flash"
+   "storage": "256 GB flash",
+   "controls": "Joy-Con 2 with motion sensors, mouse sensor and HD rumble 2; touchscreen"
   },
   "ramBytes": 12884901888,
-  "lessons": ["upscaling", "frame-pacing", "temporal-reprojection", "ray-tracing"],
+  "lessons": [
+   "upscaling",
+   "frame-pacing",
+   "temporal-reprojection",
+   "ray-tracing"
+  ],
   "refs": [
-   { "title": "Nintendo Switch 2: tech specs", "url": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/" },
-   { "title": "Nintendo: dedicated video game sales units", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html" },
-   { "title": "Nintendo Switch 2", "url": "https://en.wikipedia.org/wiki/Nintendo_Switch_2", "by": "Wikipedia" }
+   {
+    "title": "Nintendo Switch 2: tech specs",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/"
+   },
+   {
+    "title": "Nintendo: dedicated video game sales units",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Nintendo Switch 2",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -2061,7 +4701,10 @@
   "tagline": "A Windows handheld that starts like a console.",
   "text": "It is a PC from Asus with an Xbox screen in front of Windows, sold as two models with very different graphics. The games are PC versions, so ==scalable settings== and a layout that works without a mouse decide whether a game feels right on it.",
   "released": [
-   { "region": "Worldwide", "date": "2025-10-16" }
+   {
+    "region": "Worldwide",
+    "date": "2025-10-16"
+   }
   ],
   "price": "$599.99, or $999.99 for the Ally X",
   "specs": {
@@ -2070,15 +4713,36 @@
    "memory": "16 GB LPDDR5X, or 24 GB LPDDR5X on the Ally X, shared",
    "display": "1920 × 1080 LCD, 7 inches, 120 Hz",
    "media": "Download",
-   "storage": "512 GB SSD, or 1 TB on the Ally X"
+   "storage": "512 GB SSD, or 1 TB on the Ally X",
+   "controls": "Two sticks, D-pad, face buttons, bumpers, triggers, two back buttons, gyro and touchscreen"
   },
   "ramBytes": 17179869184,
-  "lessons": ["render-scale", "upscaling", "frame-budget"],
+  "lessons": [
+   "render-scale",
+   "upscaling",
+   "frame-budget"
+  ],
   "refs": [
-   { "title": "ROG Xbox Ally Handhelds Revealed", "url": "https://news.xbox.com/en-us/2025/06/08/xbox-handheld-rog-ally-x-games-showcase/", "by": "Xbox Wire" },
-   { "title": "ROG Xbox Ally X tech specs", "url": "https://rog.asus.com/au/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/", "by": "ASUS" },
-   { "title": "Xbox Ally and Xbox Ally X price and preorders", "url": "https://www.windowscentral.com/gaming/pc-gaming/xbox-ally-and-xbox-ally-x-preorders-live-price-revealed", "by": "Windows Central" },
-   { "title": "ROG Xbox Ally", "url": "https://en.wikipedia.org/wiki/ROG_Xbox_Ally", "by": "Wikipedia" }
+   {
+    "title": "ROG Xbox Ally Handhelds Revealed",
+    "url": "https://news.xbox.com/en-us/2025/06/08/xbox-handheld-rog-ally-x-games-showcase/",
+    "by": "Xbox Wire"
+   },
+   {
+    "title": "ROG Xbox Ally X tech specs",
+    "url": "https://rog.asus.com/au/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/",
+    "by": "ASUS"
+   },
+   {
+    "title": "Xbox Ally and Xbox Ally X price and preorders",
+    "url": "https://www.windowscentral.com/gaming/pc-gaming/xbox-ally-and-xbox-ally-x-preorders-live-price-revealed",
+    "by": "Windows Central"
+   },
+   {
+    "title": "ROG Xbox Ally",
+    "url": "https://en.wikipedia.org/wiki/ROG_Xbox_Ally",
+    "by": "Wikipedia"
+   }
   ]
  },
  {
@@ -2090,7 +4754,10 @@
   "tagline": "Valve's cube for the television, running the Deck's system.",
   "text": "It runs the same SteamOS as the Steam Deck with far more power, and like a PC it has separate memory for the graphics chip. ==8 GB of video memory== is the number to test against, because textures that do not fit spill over and stutter. A game that already passes on Deck has the controller and text work done.",
   "released": [
-   { "region": "Worldwide", "date": "2026-06-29" }
+   {
+    "region": "Worldwide",
+    "date": "2026-06-29"
+   }
   ],
   "price": "$1,049",
   "specs": {
@@ -2100,13 +4767,31 @@
    "video": "8 GB GDDR6",
    "display": "Up to 4K",
    "media": "Download",
-   "storage": "512 GB or 2 TB SSD"
+   "storage": "512 GB or 2 TB SSD",
+   "controls": "Steam Controller: two sticks, two trackpads, D-pad, triggers, four grips and gyro"
   },
   "ramBytes": 17179869184,
-  "lessons": ["texture-streaming", "shader-compilation-hitches", "upscaling"],
+  "lessons": [
+   "texture-streaming",
+   "shader-compilation-hitches",
+   "upscaling"
+  ],
   "refs": [
-   { "title": "Steam Machine", "url": "https://store.steampowered.com/hardware/steammachine", "by": "Valve" },
-   { "title": "Steam Machine", "url": "https://en.wikipedia.org/wiki/Steam_Machine", "by": "Wikipedia" }
+   {
+    "title": "Steam Machine",
+    "url": "https://store.steampowered.com/hardware/steammachine",
+    "by": "Valve"
+   },
+   {
+    "title": "Steam Machine",
+    "url": "https://en.wikipedia.org/wiki/Steam_Machine",
+    "by": "Wikipedia"
+   },
+   {
+    "title": "Steam Controller (second generation)",
+    "url": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)",
+    "by": "Wikipedia"
+   }
   ]
  }
 ]

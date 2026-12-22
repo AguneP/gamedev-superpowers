@@ -18125,5 +18125,292 @@
   "final": "https://en.wikipedia.org/wiki/Sega_CD",
   "blocked": false,
   "page_title": "Sega CD - Wikipedia"
+ },
+ "https://www.computerhistory.org/revolution/computer-games/16/185/758?position=2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/revolution/computer-games/16/185/758?position=2",
+  "blocked": false,
+  "page_title": "Atari 2600 prototype - CHM Revolution"
+ },
+ "https://hackaday.com/2013/06/05/retrotechtacular-how-i-wrote-pitfall-for-the-atari-2600/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hackaday.com/2013/06/05/retrotechtacular-how-i-wrote-pitfall-for-the-atari-2600/",
+  "blocked": false,
+  "page_title": "Retrotechtacular: How I Wrote Pitfall For The Atari 2600 | Hackaday"
+ },
+ "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4/",
+  "blocked": false,
+  "page_title": "Iwata Asks - Game &amp; Watch - Page 5"
+ },
+ "https://www.nesdev.org/wiki/CPU_memory_map": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.nesdev.org/wiki/CPU_memory_map",
+  "blocked": true
+ },
+ "https://www.nesdev.org/wiki/PPU_memory_map": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.nesdev.org/wiki/PPU_memory_map",
+  "blocked": true
+ },
+ "https://segaretro.org/images/1/18/GenesisTechnicalOverview.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/images/1/18/GenesisTechnicalOverview.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendolife.com/news/2018/08/video_exploring_the_process_behind_mickey_manias_into-the-screen_chase": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.nintendolife.com/news/2018/08/video_exploring_the_process_behind_mickey_manias_into-the-screen_chase",
+  "blocked": true
+ },
+ "https://segaretro.org/Game_Gear": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/Game_Gear",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://archive.org/download/snes_manual1/snes_manual1_text.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dn710402.ca.archive.org/0/items/snes_manual1/snes_manual1_text.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.timeextension.com/features/the-making-of-star-fox-nintendos-first-3d-smash-hit": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.timeextension.com/features/the-making-of-star-fox-nintendos-first-3d-smash-hit",
+  "blocked": true
+ },
+ "https://www.gamesradar.com/games/platformer/how-ape-escapes-dualshock-legacy-lives-on-in-todays-ps5-games-well-never-make-it-compatible-with-regular-controls": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamesradar.com/games/platformer/how-ape-escapes-dualshock-legacy-lives-on-in-todays-ps5-games-well-never-make-it-compatible-with-regular-controls/",
+  "blocked": false,
+  "page_title": "How Ape Escape's DualShock legacy lives on in today's PS5 games: \"We'll never make it compatible with regular controls!\""
+ },
+ "https://en.wikipedia.org/wiki/Dual_Analog_Controller": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dual_Analog_Controller",
+  "blocked": false,
+  "page_title": "Dual Analog Controller - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_technical_specifications": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_technical_specifications",
+  "blocked": false,
+  "page_title": "PlayStation technical specifications - Wikipedia"
+ },
+ "https://gamedeveloper.com/design/how-naughty-dog-broke-sony-s-hardware-rules-to-create-i-crash-bandicoot-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/how-naughty-dog-broke-sony-s-hardware-rules-to-create-i-crash-bandicoot-i-",
+  "blocked": false,
+  "page_title": "How Naughty Dog broke Sony's hardware rules to create Crash Bandicoot"
+ },
+ "https://shmuplations.com/mario64/": {
+  "ok": true,
+  "how": "manual",
+  "note": "opened by hand on 2026-12-22; the checker's browser User-Agent gets no response"
+ },
+ "https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Programming_Manual_NU6-06-0030-001G_HQ.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Programming_Manual_NU6-06-0030-001G_HQ.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gamedeveloper.com/programming/postmortem-angel-studios-i-resident-evil-2-i-n64-version-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/postmortem-angel-studios-i-resident-evil-2-i-n64-version-",
+  "blocked": false,
+  "page_title": "Postmortem: Angel Studios' Resident Evil 2 (N64 Version)"
+ },
+ "https://en.wikipedia.org/wiki/Dreamcast_controller": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dreamcast_controller",
+  "blocked": false,
+  "page_title": "Dreamcast - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications",
+  "blocked": false,
+  "page_title": "PlayStation 2 technical specifications - Wikipedia"
+ },
+ "https://www.gamedeveloper.com/design/postmortem-naughty-dog-s-i-jak-and-daxter-the-precursor-legacy-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/postmortem-naughty-dog-s-i-jak-and-daxter-the-precursor-legacy-i-",
+  "blocked": false,
+  "page_title": "Postmortem: Naughty Dog's Jak and Daxter: the Precursor Legacy"
+ },
+ "https://www.gamesradar.com/uk/games/sports/usd1-million-in-debt-devs-on-handheld-tony-hawks-pro-skater-saved-the-company-by-pitching-fake-screenshots-that-forced-them-to-turn-the-gba-into-a-3d-gaming-machine-nobody-could-believe-it/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamesradar.com/games/sports/usd1-million-in-debt-devs-on-handheld-tony-hawks-pro-skater-saved-the-company-by-pitching-fake-screenshots-that-forced-them-to-turn-the-gba-into-a-3d-gaming-machine-nobody-could-believe-it/",
+  "blocked": false,
+  "page_title": "$1 million in debt, devs on handheld Tony Hawk's Pro Skater saved the company by pitching \"fake\" screenshots that forced"
+ },
+ "https://nintendoworldreport.com/interview/1906": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nintendoworldreport.com/interview/1906/pgc-interviews-factor-5s-julian-eggebrecht-technically-speaking",
+  "blocked": false,
+  "page_title": "Technically speaking - Interview - Nintendo World Report"
+ },
+ "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/0/",
+  "blocked": false,
+  "page_title": "Iwata Asks - Wii Remote - Page 1"
+ },
+ "https://www.nintendo.co.uk/News/2007/Interview-Zelda-Phantom-Hourglass-249679.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/en-gb/News/2007/Interview-Zelda-Phantom-Hourglass-249679.html",
+  "blocked": false,
+  "page_title": "Interview: Zelda: Phantom Hourglass | 2007 | News | Nintendo UK"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_360_controller": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_360_controller",
+  "blocked": false,
+  "page_title": "Xbox 360 controller - Wikipedia"
+ },
+ "https://advances.realtimerendering.com/s2008/SIGGRAPH-Lighting%20of%20Halo%203.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2008/SIGGRAPH-Lighting%20of%20Halo%203.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamespot.com/articles/playstation-3-announced-for-2006/1100-6124681/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/playstation-3-announced-for-2006/1100-6124681/",
+  "blocked": true
+ },
+ "https://www.slideshare.net/slideshow/practical-spu-programming-in-god-of-war-iii/88316227": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/practical-spu-programming-in-god-of-war-iii/88316227",
+  "blocked": false,
+  "page_title": "Practical SPU Programming in God of War III | PDF"
+ },
+ "https://www.iryoku.com/aacourse/downloads/06-MLAA-on-PS3.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.iryoku.com/aacourse/downloads/06-MLAA-on-PS3.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/1": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/1/",
+  "blocked": false,
+  "page_title": "Iwata Asks - Wii Remote - Page 2"
+ },
+ "https://iwataasks.nintendo.com/interviews/3ds/super-mario-3d-land/0/3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iwataasks.nintendo.com/interviews/3ds/super-mario-3d-land/0/3/",
+  "blocked": false,
+  "page_title": "Iwata Asks - Volume 1: Super Mario 3D Land - Page 4"
+ },
+ "https://en.wikipedia.org/wiki/DualShock": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/DualShock",
+  "blocked": false,
+  "page_title": "DualShock - Wikipedia"
+ },
+ "https://www.gdcvault.com/play/1026635/-Witcher-3-on-the": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1026635/-Witcher-3-on-the",
+  "blocked": false,
+  "page_title": "GDC Vault - 'Witcher 3' on the Nintendo Switch: CPU & Memory Optimization (Presented by NVIDIA)"
+ },
+ "https://en.wikipedia.org/wiki/DualSense": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/DualSense",
+  "blocked": false,
+  "page_title": "DualShock - Wikipedia"
+ },
+ "https://digitaltrends.com/gaming/ratchet-and-clank-rift-apart-interview": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.digitaltrends.com/gaming/ratchet-and-clank-rift-apart-interview/",
+  "blocked": false,
+  "page_title": "Ratchet &amp; Clank: Rift Apart developer breaks down the most impressive tech feats - Digital Trends"
+ },
+ "https://dukope.itch.io/mars-after-midnight/devlog/285964/working-in-one-bit": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://dukope.itch.io/mars-after-midnight/devlog/285964/working-in-one-bit",
+  "blocked": true
+ },
+ "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)",
+  "blocked": false,
+  "page_title": "Steam Controller (2026) - Wikipedia"
  }
 }

@@ -3,7 +3,7 @@ import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
 import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
-import { caseSlug, cases, consoles, getLesson, type ConsoleRecord } from '../../lib/handbook';
+import { caseSlug, cases, consoles, getCase, getLesson, type ConsoleRecord } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { casePageUrl, consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
 
@@ -82,6 +82,67 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
           <h2>What it meant for its games</h2>
           <p class="prose" set:html={renderInline(item.text)} />
         </section>
+        {
+          item.controller && (
+            <section>
+              <h2>Its controller</h2>
+              <p class="prose">{item.controller.text}</p>
+              <p class="links">
+                {item.controller.lessons.map(getLesson).map((lesson) => <a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a>)}
+              </p>
+              <p class="cite">
+                {item.controller.refs.map((ref) => <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title} ↗</a>)}
+              </p>
+            </section>
+          )
+        }
+        {
+          item.games && (
+            <section>
+              <h2>Games that showed what it could do</h2>
+              <ul class="games">
+                {item.games.map((game) => (
+                  <li>
+                    <h3>{game.game} <span>{game.year}</span></h3>
+                    <p>{game.text}</p>
+                    <p class="links">
+                      {game.lesson && <a href={lessonPageUrl(game.lesson)}>{getLesson(game.lesson).name}</a>}
+                      {game.case && <a href={casePageUrl(caseSlug(getCase(game.case)))}>Case study</a>}
+                    </p>
+                    <p class="cite">
+                      <a href={game.source.url} target="_blank" rel="noopener noreferrer">{game.source.title} ↗</a>
+                      {game.source.by && <span>{game.source.by}</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          item.limits && (
+            <section>
+              <h2>What developers worked around</h2>
+              <h3>Limits</h3>
+              <ul class="around">
+                {item.limits.around.map((limit) => <li>{limit}</li>)}
+              </ul>
+              <h3>Where things sat</h3>
+              <dl class="memory">
+                {item.limits.memory.map(({ at, holds }) => <div><dt>{at}</dt><dd>{holds}</dd></div>)}
+              </dl>
+              <h3>Moving data</h3>
+              <p>{item.limits.bus}</p>
+              <h3>Tools</h3>
+              <p>{item.limits.tools}</p>
+              <h3>On paper and in games</h3>
+              <p>{item.limits.claims}</p>
+              <p class="cite">
+                {item.limits.refs.map((ref) => <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title} ↗</a>)}
+              </p>
+            </section>
+          )
+        }
         <section>
           <h2>Lessons behind it</h2>
           <ul class="lessons">
@@ -292,9 +353,71 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
     line-height: var(--leading-prose);
   }
 
-  .lessons {
+  h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+  }
+
+  h3 span {
+    margin-left: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: var(--weight-regular);
+  }
+
+  .lessons,
+  .around,
+  .games {
     display: grid;
     gap: var(--space-2);
+  }
+
+  .around {
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+
+  .games {
+    gap: var(--space-5);
+  }
+
+  .games li {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .links,
+  .cite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .links:empty {
+    display: none;
+  }
+
+  .cite {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .cite a {
+    color: inherit;
+  }
+
+  .memory > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .memory dt {
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
   }
 
   .lessons a {

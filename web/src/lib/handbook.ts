@@ -37,6 +37,12 @@ export interface PersonRecord {
 
 export type ConsoleKind = 'home' | 'handheld' | 'hybrid';
 
+export interface ConsoleSource {
+  title: string;
+  url: string;
+  by?: string;
+}
+
 export interface ConsoleRecord {
   slug: string;
   name: string;
@@ -51,11 +57,22 @@ export interface ConsoleRecord {
   discontinued?: string;
   price?: string;
   sold?: { millions: number; note?: string };
-  specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'media' | 'storage', string>>;
+  specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'controls' | 'media' | 'storage', string>>;
   ramBytes?: number;
   models?: ConsoleModel[];
   lessons: string[];
-  refs: { title: string; url: string; by?: string }[];
+  refs: ConsoleSource[];
+  /** Only for the controllers that changed how games are designed. */
+  controller?: { text: string; lessons: string[]; refs: ConsoleSource[] };
+  games?: { game: string; year: number; text: string; source: ConsoleSource; lesson?: string; case?: string }[];
+  limits?: {
+    around: string[];
+    memory: { at: string; holds: string }[];
+    bus: string;
+    tools: string;
+    claims: string;
+    refs: ConsoleSource[];
+  };
   photo: PhotoCredit;
 }
 
