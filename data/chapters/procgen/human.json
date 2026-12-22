@@ -796,7 +796,7 @@
    ],
    [
     "Implementation example",
-    "```\n% clingo level.lp --seed=7 --rand-freq=1\n#const n = 8.\ncell(1..n, 1..n).\nadj((X,Y),(X+DX,Y+DY)) :- cell(X,Y), cell(X+DX,Y+DY), |DX|+|DY| = 1.\n\n% design space: what the solver may choose\n10 { wall(X,Y) : cell(X,Y) } 20.\n1 { key(X,Y) : cell(X,Y) } 1.\nopen(X,Y) :- cell(X,Y), not wall(X,Y).\n\n% what follows from a choice: flood fill from the entrance at (1,1)\nreach((1,1)).\nreach((X,Y)) :- reach(C), adj(C,(X,Y)), open(X,Y).\n\n% what must be true\n:- wall(1,1).\n:- wall(n,n).\n:- key(X,Y), not reach((X,Y)).\n:- not reach((n,n)).\n:- key(X,Y), X+Y < n.          % the key is not next to the entrance\n```"
+    "```\n% clingo level.lp --seed=7 --rand-freq=1\n#const n = 8.\ncell(1..n, 1..n).\nadj((X,Y),(A,B)) :- cell(X,Y), cell(A,B), |X-A|+|Y-B| = 1.\n\n% design space: what the solver may choose\n10 { wall(X,Y) : cell(X,Y) } 20.\n1 { key(X,Y) : cell(X,Y) } 1.\nopen(X,Y) :- cell(X,Y), not wall(X,Y).\n\n% what follows from a choice: flood fill from the entrance at (1,1)\nreach((1,1)).\nreach((X,Y)) :- reach(C), adj(C,(X,Y)), open(X,Y).\n\n% what must be true\n:- wall(1,1).\n:- wall(n,n).\n:- key(X,Y), not reach((X,Y)).\n:- not reach((n,n)).\n:- key(X,Y), X+Y < n.          % the key is not next to the entrance\n```"
    ],
    [
     "Common mistakes",
