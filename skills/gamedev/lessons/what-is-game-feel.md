@@ -49,3 +49,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Principles of Virtual Sensation](https://www.gamedeveloper.com/design/principles-of-virtual-sensation) (Steve Swink, 2006). Swink's earlier essay on how input, response and context combine into the feeling of handling a virtual object.
 - [Juice It or Lose It](https://www.gdcvault.com/play/1016487/Juice-It-or-Lose) (Martin Jonasson, Petri Purho, 2012). The classic live demo: one plain breakout clone gains feel one effect at a time.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Playable sandbox that changes acceleration, jump and gravity values while you play; the quickest way to feel what each number does.
+
+Shipped games:
+
+- **Marvel’s Spider-Man**: Insomniac kept the physics and added assists meant to go unnoticed. The simulation swings from a pivot moved away from the wall while the web still touches it, and camera pitch and field of view change to sell the arc and the speed. [Concrete Jungle Gym: Building Traversal in Marvel's Spider-Man](https://www.youtube.com/watch?v=OEaGEaCUq3g)

@@ -52,6 +52,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [AMD FidelityFX Variable Shading](https://gpuopen.com/fidelityfx-variable-shading/) (AMD GPUOpen, 2020). Open-source rate-image generation from last frame's luminance and motion vectors, ready to drop in.
 - [Advanced API Performance: Variable Rate Shading](https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/) (NVIDIA, 2022). Short performance rules: when VRS pays off, what it does not save, and how to combine it with other techniques.
 - [Variable rate shading](https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html) (Godot Engine, 2025). Godot's texture-based VRS mode, how to author a rate texture and its XR foveation use.
+- [Software-based Variable Rate Shading in Call of Duty: Modern Warfare](https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war) (Michal Drobot (Infinity Ward), 2020). Variable rate built from compute, so it does not depend on hardware support: how rates are estimated and pixels packed for the shading kernels.
 
 Shipped games:
 

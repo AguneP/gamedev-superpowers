@@ -66,3 +66,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Scene Depth node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Depth-Node.html) (Unity Technologies, 2025). Linear 01, Raw and Eye sampling modes, and the URP rule that the depth texture must be enabled or the node returns 0.5.
 - [Scene Color node (Shader Graph)](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Scene-Color-Node.html) (Unity Technologies, 2025). In URP the node reads the opaque texture, a copy of the color buffer before transparents; the surface must be Transparent or in a queue after the opaques.
 - [Screen-reading shaders (Godot 4)](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) (Godot Engine contributors, 2025). hint_screen_texture and hint_depth_texture, how to rebuild the position below a pixel with INV_PROJECTION_MATRIX, and why the depth texture is not linear.
+- [Water Rendering in Far Cry 5](https://www.youtube.com/watch?v=4oDtGnQNCx4) (Branislav Grujic (Ubisoft Toronto), Cristian Cutocheras (AMD), 2018, From 21:00 for foam, depth and scattering). An open world's water end to end: flow maps baked offline around shorelines and rocks, scattering coefficients and turbidity in place of a picked color, and lighting in one compute pass.
+
+Shipped games:
+
+- **Far Cry 5**: Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a color. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it. [Water Rendering in 'Far Cry 5'](https://www.youtube.com/watch?v=4oDtGnQNCx4)

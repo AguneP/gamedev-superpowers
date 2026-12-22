@@ -50,3 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [So you want to build a generator…](https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator) (Kate Compton, 2016). Start from examples of what you want, list the parts and constraints, then pick a method. The best short guide to designing a generator rather than coding one.
 - [Spelunky Generator Lessons](http://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive walk through Spelunky's level code: the room path, the hand-made room templates and the random tweaks on top.
 - [Procedural Content Generation in Games](https://pcgbook.com/) (Noor Shaker, Julian Togelius, Mark J. Nelson, 2016). The textbook: chapter 1 frames generators by what they guarantee, chapter 3 covers constructive generation with chunks.
+
+Shipped games:
+
+- **Dead Cells**: The world layout is fixed by hand, rooms are designed by hand for each biome, and a graph per biome sets the length, the special rooms and how maze-like it is. For each node the generator tries random rooms until one fits. The number of monsters follows the length of the combat rooms. [Building the Level Design of a procedurally generated Metroidvania: a hybrid approach.](https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-)

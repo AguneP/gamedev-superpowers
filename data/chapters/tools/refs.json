@@ -32,6 +32,15 @@
    "year": 2024,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference",
    "why": "A searchable list of built-in commands, a good model for naming and grouping your own."
+  },
+  {
+   "kind": "talk",
+   "title": "In-Game Debugging and Visualization Tools",
+   "by": "David \"Rez\" Graham (Electronic Arts)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://www.gdcvault.com/play/1015714/In-Game-Debugging-and-Visualization",
+   "why": "What debug tools need beyond typed commands: presenting data so the problem can be found, keeping its history, changing game state, and keeping the tools modular. GDC Vault shows the session summary."
   }
  ],
  "debug-visualization": [

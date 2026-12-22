@@ -1,0 +1,413 @@
+{
+ "diegetic-and-non-diegetic": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Game UI Discoveries: What Players Want",
+   "by": "Marcus Andrews",
+   "year": 2010,
+   "url": "https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want",
+   "why": "A designer's tour of the four kinds through Far Cry 2, Dead Space, Team Fortress 2 and World of Warcraft, with what each one gave up."
+  },
+  {
+   "kind": "paper",
+   "title": "Beyond the HUD: User Interfaces for Increased Player Immersion in FPS Games",
+   "by": "Erik Fagerholt, Magnus Lorentzon",
+   "year": 2009,
+   "venue": "Chalmers University of Technology, master's thesis",
+   "url": "https://publications.lib.chalmers.se/records/fulltext/111921.pdf",
+   "why": "The thesis that split the question into fiction and space, with many shooter examples and guidelines."
+  },
+  {
+   "kind": "paper",
+   "title": "Removing the HUD: The Impact of Non-Diegetic Game Elements and Expertise on Player Involvement",
+   "by": "Ioanna Iacovides, Anna Cox, Richard Kennedy, Paul Cairns, Charlene Jennett",
+   "year": 2015,
+   "venue": "CHI PLAY",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/130581/1/Diegesis_and_immersion_final.pdf",
+   "why": "A measured comparison, and a warning that expert and new players do not react the same way."
+  },
+  {
+   "kind": "talk",
+   "title": "Crafting Destruction: The Evolution of the Dead Space User Interface",
+   "by": "Dino Ignacio",
+   "year": 2013,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1017723/Crafting-Destruction-The-Evolution-of",
+   "why": "The lead UI designer on how the series arrived at its in-world interface."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 103",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103",
+   "why": "Why a state the player must notice should not arrive through one sense only."
+  }
+ ],
+ "environmental-storytelling": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "What Happened Here? Environmental Storytelling",
+   "by": "Matthias Worch, Harvey Smith",
+   "year": 2010,
+   "venue": "GDC, slides with speaker notes",
+   "url": "http://www.worch.com/files/gdc/What_Happened_Here_Web_Notes_Small.pdf",
+   "why": "A definition, what the technique does for the player, ways to build a scene and the trap of showing what the player cannot do."
+  },
+  {
+   "kind": "article",
+   "title": "Environmental Storytelling: Creating Immersive 3D Worlds Using Lessons Learned from the Theme Park Industry",
+   "by": "Don Carson",
+   "year": 2000,
+   "url": "https://www.gamedeveloper.com/design/environmental-storytelling-creating-immersive-3d-worlds-using-lessons-learned-from-the-theme-park-industry",
+   "why": "A theme park designer on making a visitor understand where they are and what their part is."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Design as Narrative Architecture",
+   "by": "Henry Jenkins",
+   "year": 2004,
+   "venue": "archived copy of the author's MIT page",
+   "url": "http://web.archive.org/web/20201028223402/http://web.mit.edu/~21fms/People/henry3/games&narrative.html",
+   "why": "Four ways a space can carry story, of which staged clues are one."
+  },
+  {
+   "kind": "article",
+   "title": "Left 4 Dead's Graffiti Is So Memorable Because It Was Made By People—A Whole Lot Of People",
+   "by": "Nathan Grayson",
+   "year": 2026,
+   "venue": "Aftermath",
+   "url": "https://aftermath.site/left-4-dead-graffiti-valve-interview/",
+   "why": "Jay Pinkerton on how the wall writing was collected."
+  },
+  {
+   "kind": "article",
+   "title": "How Gone Home's design constraints lead to a powerful story",
+   "by": "Leigh Alexander",
+   "year": 2013,
+   "url": "https://www.gamedeveloper.com/design/how-i-gone-home-i-s-design-constraints-lead-to-a-powerful-story",
+   "why": "A small team chose a single house and a family that had just moved in, and let the objects carry the story."
+  },
+  {
+   "kind": "talk",
+   "title": "Level Design in a Day: The Level Design of Gone Home",
+   "by": "Steve Gaynor, Kate Craig",
+   "year": 2015,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1022112/Level-Design-in-a-Day",
+   "why": "Two of its makers on the layout of that house."
+  }
+ ],
+ "branching-structures": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Standard Patterns in Choice-Based Games",
+   "by": "Sam Kabo Ashwell",
+   "year": 2015,
+   "venue": "These Heterogenous Tasks",
+   "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/",
+   "why": "The shapes, each with a diagram, real examples and what it costs to write."
+  },
+  {
+   "kind": "article",
+   "title": "By the Numbers: How to Write a Long Interactive Novel That Doesn't Suck",
+   "by": "Dan Fabulich",
+   "year": 2011,
+   "venue": "Choice of Games",
+   "url": "https://www.choiceofgames.com/2011/07/by-the-numbers-how-to-write-a-long-interactive-novel-that-doesnt-suck/",
+   "why": "The arithmetic of branching, and how delayed consequences through numbers keep choices meaningful."
+  },
+  {
+   "kind": "article",
+   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
+   "by": "Emily Short",
+   "year": 2016,
+   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "why": "What to do when a tree is the wrong tool."
+  },
+  {
+   "kind": "docs",
+   "title": "Writing with ink",
+   "by": "inkle",
+   "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+   "why": "The weave and gather syntax, built so that options separate the paths and gathers bring them back."
+  },
+  {
+   "kind": "paper",
+   "title": "Achieving the Illusion of Agency",
+   "by": "Matthew William Fendt, Brent Harrison, Stephen G. Ware, Rogelio E. Cardona-Rivera, David L. Roberts",
+   "year": 2012,
+   "venue": "ICIDS",
+   "url": "https://ciigar.csc.ncsu.edu/files/bib/Fendt2012-IllusionOfAgency.pdf",
+   "why": "An experiment on how much of the feeling of agency comes from a response and how much from real branches."
+  }
+ ],
+ "storylets": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Storylets: You Want Them",
+   "by": "Emily Short",
+   "year": 2019,
+   "url": "https://emshort.blog/2019/11/29/storylets-you-want-them/",
+   "why": "What a storylet is, how to try it on index cards, and which older story shapes it can and cannot reproduce."
+  },
+  {
+   "kind": "paper",
+   "title": "Sketching a Map of the Storylets Design Space",
+   "by": "Max Kreminski, Noah Wardrip-Fruin",
+   "year": 2018,
+   "venue": "ICIDS",
+   "url": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf",
+   "why": "Four ways storylet systems differ, with games for each: conditions, repeats, inner structure and selection."
+  },
+  {
+   "kind": "article",
+   "title": "Echo Bazaar Narrative Structures, part two",
+   "by": "Failbetter Games",
+   "year": 2010,
+   "url": "https://www.failbettergames.com/echo-bazaar-narrative-structures-part-two",
+   "why": "The studio behind Fallen London on qualities that unlock stories and keep their parts in order."
+  },
+  {
+   "kind": "article",
+   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
+   "by": "Emily Short",
+   "year": 2016,
+   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "why": "Quality-based against salience-based selection, and why a game often keeps a written arc beside them."
+  },
+  {
+   "kind": "docs",
+   "title": "Node Groups",
+   "by": "Yarn Spinner",
+   "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/node-groups",
+   "why": "Storylets as an engine feature: several nodes under one title with conditions."
+  },
+  {
+   "kind": "docs",
+   "title": "Saliency",
+   "by": "Yarn Spinner",
+   "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency",
+   "why": "Built-in ways to pick one candidate and how to write your own."
+  }
+ ],
+ "dialogue-scripting": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "Writing with ink",
+   "by": "inkle",
+   "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+   "why": "The whole language with small examples: choices, knots, diverts, gathers, variables and conditions."
+  },
+  {
+   "kind": "docs",
+   "title": "Running your ink",
+   "by": "inkle",
+   "url": "https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md",
+   "why": "The game side: saving story state, variables, tags and functions the script can call."
+  },
+  {
+   "kind": "article",
+   "title": "Deep Dive: Developing Yarn Spinner, a writer-focused tool for creating interactive dialogue",
+   "by": "Jon Manning",
+   "year": 2021,
+   "venue": "Game Developer",
+   "url": "https://gamedeveloper.com/programming/deep-dive-yarn-spinner",
+   "why": "Why a writer-facing language needs a real grammar and good errors."
+  },
+  {
+   "kind": "talk",
+   "title": "Ink: The Narrative Scripting Language Behind '80 Days' and 'Sorcery!'",
+   "by": "Joseph Humfrey",
+   "year": 2016,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1023221/Ink-The-Narrative-Scripting-Language",
+   "why": "The case for a text language that writers own."
+  },
+  {
+   "kind": "docs",
+   "title": "Localisation and Assets",
+   "by": "Yarn Spinner",
+   "url": "https://docs.yarnspinner.dev/yarn-spinner-for-unity/assets-and-localization",
+   "why": "Line tags, string export and voice files per line."
+  },
+  {
+   "kind": "docs",
+   "title": "Writing Dialogue",
+   "by": "Nathan Hoad",
+   "venue": "Godot Dialogue Manager",
+   "url": "https://github.com/nathanhoad/godot_dialogue_manager/blob/main/docs/writing-dialogue.md",
+   "why": "The syntax of the common Godot addon."
+  },
+  {
+   "kind": "talk",
+   "title": "Do You Copy? Dialog System and Tools in 'Firewatch'",
+   "by": "William Armstrong, Patrick Ewing",
+   "year": 2017,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System",
+   "why": "A studio's own system for dialogue that can be interrupted, and the tools around it."
+  }
+ ],
+ "ludonarrative-alignment": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Ludonarrative Dissonance in Bioshock",
+   "by": "Clint Hocking",
+   "year": 2007,
+   "venue": "Click Nothing, archived copy",
+   "url": "http://web.archive.org/web/20201215090936/https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html",
+   "why": "The post that named the problem, with a close reading of one game by a designer who liked it."
+  },
+  {
+   "kind": "article",
+   "title": "Uncharted 2 & 4 Director Talks About \"Solving\" Ludonarrative Dissonance With The Last Of Us",
+   "by": "GameSpot",
+   "year": 2020,
+   "url": "https://gamespot.com/articles/uncharted-2-and-4-director-talks-about-solving-lud/1100-6472610/",
+   "why": "Bruce Straley on why the gap happened and how a change of setting closed part of it."
+  },
+  {
+   "kind": "article",
+   "title": "Papers, Please, Politics in Games, and the Growth of Indie Development: An Interview with Lucas Pope",
+   "by": "Reason interview with Lucas Pope",
+   "year": 2013,
+   "venue": "Reason",
+   "url": "https://reason.com/2013/09/26/papers-please-politics-in-games-and-the/",
+   "why": "A game whose pay rules are its argument, described by its author."
+  },
+  {
+   "kind": "article",
+   "title": "A Tale of One Game",
+   "by": "Giant Bomb interview with Josef Fares",
+   "year": 2013,
+   "venue": "Giant Bomb",
+   "url": "https://giantbomb.com/articles/a-tale-of-one-game/1100-4736/",
+   "why": "A control scheme designed together with the ending. It contains spoilers."
+  },
+  {
+   "kind": "talk",
+   "title": "We Are Not Heroes: Contextualizing Violence Through Narrative",
+   "by": "Walt Williams",
+   "year": 2013,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1017980/We-Are-Not-Heroes-Contextualizing",
+   "why": "Spec Ops: The Line's lead writer on building story and choices around shooting."
+  },
+  {
+   "kind": "paper",
+   "title": "MDA: A Formal Approach to Game Design and Game Research",
+   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+   "year": 2004,
+   "venue": "AAAI Workshop on Challenges in Game AI",
+   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "why": "A frame for how rules turn into behavior and feeling, which is where the gap appears."
+  }
+ ],
+ "narrative-pacing-and-framing": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "The AI Systems of Left 4 Dead",
+   "by": "Michael Booth",
+   "year": 2009,
+   "venue": "AIIDE 2009 keynote",
+   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+   "why": "The intensity estimate and the four phases, in the section on adaptive dramatic pacing."
+  },
+  {
+   "kind": "article",
+   "title": "Pacing Storylet Structures",
+   "by": "Emily Short",
+   "year": 2020,
+   "url": "https://emshort.blog/2020/01/21/pacing-storylet-structures/",
+   "why": "Controlling tension when the player chooses the order: open stretches, tight ones and gates."
+  },
+  {
+   "kind": "paper",
+   "title": "Peak-End Effects on Player Experience in Casual Games",
+   "by": "Carl Gutwin, Christianne Rooke, Andy Cockburn, Regan L. Mandryk, Benjamin Lafreniere",
+   "year": 2016,
+   "venue": "CHI",
+   "url": "https://www.cs.mcgill.ca/~jeromew/data/COMP766/CHI2016/p5608-gutwin.pdf",
+   "why": "What players remember of a session when only the order changes."
+  },
+  {
+   "kind": "talk",
+   "title": "Valve's Design Process for Creating Half-Life 2",
+   "by": "David Speyrer, Brian Jacobson",
+   "year": 2006,
+   "venue": "GDC",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "why": "Pacing tuned by watching outside players in small steps without giving them hints."
+  },
+  {
+   "kind": "article",
+   "title": "How Supergiant weaves narrative rewards into Hades' cycle of perpetual death",
+   "by": "Alissa McAloon",
+   "year": 2020,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+   "why": "Greg Kasavin on a story that treats dying as part of it."
+  },
+  {
+   "kind": "talk",
+   "title": "Independent Games Summit: Sparking Curiosity-Driven Exploration Through Narrative in 'Outer Wilds'",
+   "by": "Kelsey Beachum",
+   "year": 2021,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1027008/Independent-Games-Summit-Sparking-Curiosity",
+   "why": "Keeping players moving with questions instead of missions, at a pace they set."
+  }
+ ],
+ "dynamic-dialogue-rules": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "AI-driven Dynamic Dialog through Fuzzy Pattern Matching",
+   "by": "Elan Ruskin",
+   "year": 2012,
+   "venue": "GDC, slides with speaker notes",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf",
+   "why": "The system behind Left 4 Dead's chatter, from the data model to the optimizations and the tools writers used."
+  },
+  {
+   "kind": "article",
+   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
+   "by": "Emily Short",
+   "year": 2016,
+   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "why": "Where picking the most applicable line sits among narrative structures."
+  },
+  {
+   "kind": "paper",
+   "title": "Sketching a Map of the Storylets Design Space",
+   "by": "Max Kreminski, Noah Wardrip-Fruin",
+   "year": 2018,
+   "venue": "ICIDS",
+   "url": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf",
+   "why": "Compares salience with other ways to choose content by its conditions."
+  },
+  {
+   "kind": "docs",
+   "title": "Saliency",
+   "by": "Yarn Spinner",
+   "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency",
+   "why": "A shipping library's version of scoring candidates, including preferring what was seen least recently."
+  },
+  {
+   "kind": "talk",
+   "title": "Do You Copy? Dialog System and Tools in 'Firewatch'",
+   "by": "William Armstrong, Patrick Ewing",
+   "year": 2017,
+   "venue": "GDC",
+   "url": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System",
+   "why": "Another studio's answer to interruptible speech that grew out of barks."
+  }
+ ]
+}

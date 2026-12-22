@@ -1,0 +1,13 @@
+---
+import type { PhotoCredit } from '../lib/handbook';
+
+interface Props {
+  photo: PhotoCredit;
+}
+
+const { photo } = Astro.props;
+---
+
+Photo: <a href={photo.page}>{photo.author}</a>{' · '}
+{photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+{' · '}cut out and resized

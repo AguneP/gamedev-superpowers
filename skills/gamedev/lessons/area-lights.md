@@ -66,3 +66,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Rectangular Area Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/rectangular-area-lights-in-unreal-engine) (Epic Games, 2026). Source Width and Height, Barn Door Angle and Length, Source Texture, and the rule that intensity is averaged over the surface, so a larger light needs more of it.
 - [Using IES Light Profiles in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-ies-light-profiles-in-unreal-engine) (Epic Games, 2026). How to assign an IES texture, Use IES Intensity versus the light's own Intensity, and which light types accept a profile.
 - [3D lights and shadows](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) (Godot Engine contributors, 2026). The AreaLight3D node added in Godot 4.7: size, energy normalization, textured area lights, renderer limits and a candid list of its approximations.
+
+Shipped games:
+
+- **Killzone Shadow Fall**: Give every light a shape: spheres, discs, rectangles and textured rectangles, each integrated over its area for highlights. Guerrilla reported an easier workflow and high-quality results, and said it was time to say goodbye to point lights. [Lighting Killzone: Shadow Fall](https://d3d3g8mu99pzk9.cloudfront.net/MichalDrobot/drobotlightingofkillzoneshadowfall.pdf)

@@ -72,3 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Godot Octahedral Impostors](https://github.com/wojtekpil/Godot-Octahedral-Impostors) (Wojciech Pilarski (wojtekpil)). A readable open-source bake and render implementation for Godot, useful to port to any engine.
 - [Amplify Impostors](https://wiki.amplify.pt/index.php?title=Unity_Products:Amplify_Impostors) (Amplify Creations). A Unity bake tool's own settings: spherical, octahedron and hemi-octahedron layouts, and the frame count and texture size choices.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 13 Beyond Polygons: Fixed-View Rendering, Sprites and Layers). Where the standard reference puts pre-rendered backgrounds, sprites and layered impostors among the ways to replace geometry with images.
+
+Shipped games:
+
+- **Diablo**: Render the models into sprite sheets and map them onto a fixed palette: 128 colors for backgrounds and 128 for everything else, arranged in 16-color ramps from dark to light. Lighting becomes a byte lookup, with up to 16 light levels and the upper half of a color's index giving its hue. ['Diablo': A Classic Game Postmortem](https://www.youtube.com/watch?v=VscdPA6sUkc)

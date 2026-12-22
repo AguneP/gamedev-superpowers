@@ -325,5 +325,140 @@
    "Gaea",
    "World Machine"
   ]
+ },
+ "constraint-level-gen": {
+  "prompt": "Split the generator into three lists in one file the designer can read: choices (what the solver may place, with minimum and maximum counts), derived facts (reachability, distances, what a key opens) and constraints that must never happen. Prototype in clingo, or a CP-SAT or SAT solver if the project already has one. Generate offline and ship the levels as data unless runtime generation is required; then run the solver off the main thread with a seed, a time limit and a hand-made fallback. Check every output with an independent validator that uses the game's own movement and rules. Where a level must force a skill or item, state the unwanted route and reject levels that allow it: solve again with that item removed or that rule banned and require no solution. Randomize the solver's choices and compare outputs for sameness.",
+  "symptoms": [
+   "generated levels are sometimes impossible to finish",
+   "the puzzle can be solved without the mechanic it teaches",
+   "every fix to the generator breaks another rule",
+   "the generator rerolls for a long time and sometimes hangs",
+   "all generated levels look the same"
+  ],
+  "engines": {
+   "unity": "No built-in constraint solver for level layout. Run clingo or another solver from an editor script and import its output into ScriptableObject assets, so builds ship data and no solver binary.",
+   "unreal": "The PCG framework scatters and filters content and is not a general constraint solver. Run the solver from an editor utility or commandlet and save the results as Data Assets; if players need new levels at runtime, check that the solver's license and target platforms allow linking it.",
+   "godot": "No built-in solver. Call it from an @tool script or an EditorScript and save each result as a Resource."
+  },
+  "vr": "A solve of unpredictable length must not sit in the frame. Generate before the level starts or ship the levels.",
+  "levers": [
+   "Grid size and number of placeable things: preparation time and memory",
+   "How the rules are encoded (reachability, not move sequences): solve time by orders of magnitude",
+   "Which constraints are hard: whether any level exists",
+   "Solver randomness and heuristic: variety of the output",
+   "Shortcut checks: level quality and a much harder search",
+   "Splitting into stages or rooms: size of each solve and loss of global guarantees",
+   "Offline batch or runtime: the time you can afford"
+  ],
+  "avoid": "Do not use a solver for large maps in one piece, for graded qualities such as fun, or where carving plus a flood fill already guarantees what the game needs. Do not add a solver dependency to a shipped build without the user's agreement. Do not call a level valid because the solver returned it: the encoding can disagree with the game.",
+  "verify": "Generate at least 1,000 levels from recorded seeds and assert every one passes the game-rules validator. For each forced mechanic, assert no solution exists without it. Log preparation time and search time separately, at the largest map size, with the 50th and 99th percentiles and the number of timeouts. Measure variety with a figure that matters in play (route length, key position, open area) and plot its spread. Feed the constraints an impossible case and assert the fallback loads. Regenerate after a game-rule change and rerun the validator.",
+  "terms": [
+   "answer set programming",
+   "ASP",
+   "clingo",
+   "constraint solving",
+   "constraint programming",
+   "SAT",
+   "CP-SAT",
+   "declarative level generation",
+   "design space",
+   "shortcut-free puzzle"
+  ]
+ },
+ "mission-space-grammars": {
+  "prompt": "Keep two data models. Mission: a directed graph of typed task nodes (start, goal, obstacle, lock, key, reward, boss) with an explicit link from every key to its lock. Space: rooms and connections on a grid, each room recording the mission node it came from. Write rewrite rules as data (pattern, replacement, weight, limits) and apply them with a seeded generator until a size target, with an attempt cap; resolve abstract nodes into concrete content last. Start from a loop between entrance and goal if the level should offer two routes or a way back. Validate the graph by simulating a player who collects keys, then embed it so that connections exist only where the graph has edges, and validate the finished map again with the game's movement. Retry with a new seed on failure and keep a hand-made fallback. Add a viewer that prints the graph after each rule with the rule's name.",
+  "symptoms": [
+   "the dungeon is just random rooms with no sense of progress",
+   "a key spawns behind the door it opens",
+   "players can skip most of the level through a shortcut",
+   "every generated level is a corridor with dead ends",
+   "the boss room is next to the start"
+  ],
+  "engines": {
+   "unity": "No built-in graph grammar. Author rules as ScriptableObject assets, generate the graph in plain C#, then place room prefabs or paint a Tilemap from it, with System.Random seeded per level.",
+   "unreal": "No built-in mission grammar. Store rules in Data Assets, generate in C++ or Blueprint with an FRandomStream, then load room levels or spawn modules from the result. The PCG framework can dress rooms after the layout is fixed.",
+   "godot": "No built-in grammar. Define rules as custom Resource classes, generate with a seeded RandomNumberGenerator, then instance room scenes or fill TileMapLayer cells."
+  },
+  "vr": "Loops and shortcuts cut backtracking, which matters more when walking is tiring. Check room sizes at headset scale, since a grid cell that reads well on a monitor can feel cramped.",
+  "levers": [
+   "Rule set and weights: what kinds of structure appear",
+   "Starting shape (line, loop, hub): pacing and backtracking",
+   "Size target and recursion limit: length and depth of the level",
+   "Order of resolution: whether theme and difficulty stay consistent",
+   "Embedding method and grid: how often a layout fails and how rooms feel",
+   "Room templates per node type: the look, separate from the structure",
+   "Obstacle and key variety: how repetitive the same graph feels"
+  ],
+  "avoid": "Do not build a grammar for levels without locks, order or branching, or for a game with only one kind of obstacle. Do not rewrite an existing generator that players like: add the mission as a layer that places keys and gates on its rooms. Do not expect the grammar to make an encounter fun; it arranges content someone has to author.",
+  "verify": "Generate 10,000 seeds: assert each mission graph is solvable by collecting keys in order, each key is linked to one lock and reachable without passing it, and the finished map passes the same test with the player's real moves. Assert no connection in the map is missing from the graph, since that would be a shortcut. Report retries and fallbacks per 1,000 seeds, generation time at the 99th percentile, the share of seeds that use each rule, and the spread of route length. A rule used under 1% of the time is dead or mis-weighted.",
+  "bar": {
+   "shipped": "Unexplored grows each floor by graph rewriting on a fixed grid, starting from a loop with one of 24 cycle types, keeps lock and key links through every later rule, leaves obstacles abstract until themes and enemy pools are chosen, and only then expands the graph into tiles in several passes.",
+   "tells": [
+    "Every level is a tree with keys at the ends of dead ends",
+    "The same three rooms in the same order on every seed",
+    "A lock whose key was placed by a separate random pass"
+   ],
+   "cost": "About 5,000 authored find-and-replace rules in each of the game's two generators.",
+   "source": "Dungeon Generation in Unexplored"
+  },
+  "terms": [
+   "graph grammar",
+   "mission and space",
+   "cyclic dungeon generation",
+   "graph rewriting",
+   "lock and key",
+   "shape grammar",
+   "Ludoscope",
+   "Unexplored",
+   "Joris Dormans",
+   "quest graph"
+  ]
+ },
+ "text-grammars": {
+  "prompt": "Store the grammar as data writers can edit: symbol to a list of templates, each with optional conditions on world facts and a weight. Expand recursively with a seeded generator, a depth limit and variables that are chosen once per scope (speaker, quest, save) and reused. Filter by conditions before picking, keep a short history per symbol to avoid repeats, and give every symbol an unconditional fallback. For quests, expand a structure first (giver's motive, strategy, steps with real targets taken from the world), check that every step can be done now, and only then write text from that structure. Keep each translatable unit a whole sentence with named arguments. Save the seed and chosen variables so a reloaded game shows the same text. Provide a tool that prints 200 samples and any unused or missing symbols.",
+  "symptoms": [
+   "NPCs keep saying the same lines",
+   "generated quests all feel the same",
+   "the text mentions things that are not true in the game",
+   "names change in the middle of a conversation",
+   "a quest asks for something that does not exist"
+  ],
+  "engines": {
+   "unity": "The Localization package's Smart Strings format named variables and plurals inside translated strings. Keep the grammar in a JSON TextAsset or ScriptableObject whose entries are localization keys.",
+   "unreal": "FText::Format takes named arguments with modifiers for plurals and gender. Keep templates in string tables and the rules in a Data Table or Data Asset; do not concatenate FString fragments for text players read.",
+   "godot": "Keep templates as translation keys, pass them through tr() or tr_n() for plurals, then fill them with String.format(). Pick with a seeded RandomNumberGenerator."
+  },
+  "vr": "Long generated lines are tiring to read on a headset. Cap the length, and if lines are voiced, generate only from recorded pieces.",
+  "levers": [
+   "Number of sentence shapes, not just words: how soon repetition shows",
+   "Conditions on world facts: whether the text is true and feels responsive",
+   "Saved variables: coherence across lines",
+   "Repeat memory and weights: what a player hears in one session",
+   "Link between text and mechanics: whether anyone reads it",
+   "Template granularity (whole sentences or fragments): variety against translation cost",
+   "How often it speaks: fatigue"
+  ],
+  "avoid": "Do not generate main-story or emotionally important lines. Do not add generated quests to a game whose verbs are all the same: the text will not hide it. Do not split sentences into grammatical fragments in a game that will be translated. Do not call a language model for this without the user asking; a grammar is deterministic and reviewable.",
+  "verify": "Expand every symbol under every condition set and assert no unresolved #names#, no empty output, no depth overflow and no string over the text box's limit. Generate 10,000 quests and assert every target exists and every step is possible in that world state. Simulate an hour of play at the real call rate and report the repeat rate and the share of each sentence shape. Assert the same seed and state give the same text after a save and load. Run pseudolocalization over the templates. Have a person read 100 samples in a row.",
+  "bar": {
+   "shipped": "Voyageur's generated descriptions recombine thousands of words of hand-written sentences and phrases, each written to survive many contexts and tagged with machine-readable data so the game uses it only where it is correct.",
+   "tells": [
+    "Every line has the same shape with one noun swapped",
+    "Fragments with no tags, so a desert planet gets an ocean sentence",
+    "Doubled articles, wrong plurals or a capital letter mid-sentence"
+   ],
+   "source": "Making Interactive Fiction: Using Generative Prose"
+  },
+  "terms": [
+   "text grammar",
+   "replacement grammar",
+   "context-free grammar",
+   "Tracery",
+   "procedural text",
+   "generative prose",
+   "quest generation",
+   "procedural oatmeal",
+   "barks"
+  ]
  }
 }

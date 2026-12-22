@@ -608,5 +608,42 @@
    "NNE",
    "ONNX"
   ]
+ },
+ "phase-functioned-nn": {
+  "prompt": "Before building, write down the motions needed, the capture data and its license, the per-character time budget and how many characters run at once; if motion matching or blend trees meet them, propose those. Otherwise: label phase from foot contacts (right 0, left pi, interpolate), check labels by hand; inputs are trajectory positions, directions, gait and three terrain heights at 12 samples around the current frame plus previous joint positions and velocities; outputs are next trajectory, joints, root velocities, phase delta and four foot contacts. Network: two hidden layers of 512 with ELU, weights = cyclic cubic Catmull-Rom of four control sets by phase; normalize with the training statistics and scale joint inputs by 0.1. At run time keep phase in [0, 2*pi), blend the predicted future path with the stick by u^tau, run two-joint IK on contacts. Precompute weights at 50 phases only if the spline cost matters and the memory is available.",
+  "symptoms": [
+   "neural network animation looks like the character is floating",
+   "predicted walk fades into an average pose",
+   "locomotion on rough terrain needs too many clips",
+   "network inference for animation costs too much per character"
+  ],
+  "engines": {
+   "unity": "The Inference Engine package (com.unity.ai.inference) runs ONNX models; the weight blend has to be part of the exported graph or done in your own code.",
+   "unreal": "Neural Network Engine (NNE) evaluates models through a common runtime API and is marked beta. Check the plugin's status for your version.",
+   "godot": "No built-in neural inference. Run the few matrix multiplies in a native GDExtension, or bind ONNX Runtime there."
+  },
+  "vr": "Full-body avatars driven only by head and hands are a different input problem: this controller expects a path and gait from a stick.",
+  "avoid": "Do not use it for attacks, cut scenes or precise hand contact, which the authors say it handles poorly, or when animators must be able to fix a specific moment. Do not ship weights or capture data whose license forbids commercial use. Do not promise it runs at scale without measuring: 1 ms per character is 50 ms for fifty.",
+  "verify": "Compare the exported model's output with the training framework's on the same inputs before judging motion. Steer along straight, square and circular paths and log distance from the desired path. Check foot speed during contact frames with IK off. Walk terrain steeper and rougher than the training set and record where it breaks. Time one character and the worst-case crowd on the target device.",
+  "terms": [
+   "PFNN",
+   "phase function",
+   "Catmull-Rom",
+   "neural locomotion",
+   "trajectory",
+   "ELU",
+   "foot contacts",
+   "MANN"
+  ],
+  "levers": [
+   "training data coverage: what motions exist at all",
+   "phase labeling quality: seams and foot sliding",
+   "input scaling: responsiveness against pose fidelity",
+   "trajectory blend bias: following the stick against natural motion",
+   "weight precomputation: milliseconds against megabytes",
+   "hidden layer width: quality against cost",
+   "foot IK: contact accuracy",
+   "update rate and level of detail: crowd cost"
+  ]
  }
 }

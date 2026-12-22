@@ -208,5 +208,34 @@
     "why": "Methods are tried in order and the first valid one is used, so the order is the priority list. The planner has no idea which behavior is more important unless the author puts it first. Merging methods would give a plan nobody wrote."
    }
   ]
+ },
+ "mcts": {
+  "question": "Your card AI uses tree search and wins often, but testers say its partner sometimes leads a low card that wrecks a promise the human made. The playouts are random. What do you try first?",
+  "answers": [
+   "Make playouts and early search follow simple rules that protect the partner's promise",
+   "Double the number of passes so that random playouts average out to the right answer",
+   "Raise the exploration constant so the search looks at more of the partner's leads"
+  ],
+  "why": "Random playouts break the promise no matter what the partner leads, so the search learns that protecting it hardly matters. A playout rule, or a fading bias toward plausible moves, changes what the search measures. More passes measure the same unrealistic games more precisely, and more exploration spreads the same budget thinner.",
+  "practice": [
+   {
+    "question": "The root has two moves. A: 900 visits, average 0.61. B: 12 visits, average 0.67. Time is up. Which should the AI play?",
+    "answers": [
+     "A, because its average rests on far more playouts and the search kept returning to it",
+     "B, because it has the higher average and UCB1 had not finished exploring it",
+     "Either, because a gap of 0.06 is inside the noise for both of these moves"
+    ],
+    "why": "Twelve playouts can easily average 0.67 by luck. The visit count records where the search found it worth spending time, so the most visited move is the steadier choice. B's average may rise or fall with more passes; if it kept rising, visits would follow. A's estimate is not noisy in the same way as B's."
+   },
+   {
+    "question": "A fighting game wants tree search to pick each fighter's action on every frame at 60 fps. What is the main problem?",
+    "answers": [
+     "A few milliseconds buy too few playouts over too long a game to separate the actions",
+     "Tree search needs hidden information to be useful, and both fighters are fully visible",
+     "The tree cannot be built at all because a fighting game has no winner until late"
+    ],
+    "why": "The budget is tiny and each playout has to simulate a long stretch of a fast game, so the estimates are mostly noise. Hidden information is not required: much of the method's history is in fully visible games like Go. A late winner can be handled with a horizon and a score, though that adds its own error."
+   }
+  ]
  }
 }

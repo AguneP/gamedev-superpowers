@@ -210,6 +210,152 @@
    "Sleeping: a stack that goes to sleep cannot creep"
   ]
  },
+ "solver-comparison": {
+  "prompt": "Before changing or writing a solver, build three repeatable scenes: a 100 kg box resting on a 1 kg box, a 20-link chain with a 10x heavier end, and two boxes spawned half overlapping. For each configuration record peak overlap, peak joint stretch, peak speed gained by the overlapping pair and solver time per step. Then change one thing at a time: substeps at equal constraint visits, soft bias with a relax pass, warm starting. If writing a soft step: per substep integrate velocities, warm start, solve once with bias, integrate positions, solve once without bias; apply restitution after the substeps. Contacts are collected once per frame with anchors in local space, and separation per substep is dot(pB + rB - pA - rA, n) + initial separation. Soft parameters: omega = 2*pi*hertz, a1 = 2*zeta + h*omega, a2 = h*omega*a1, a3 = 1/(1+a2), biasRate = omega/a1, massScale = a2*a3, impulseScale = a3; increment = -massScale*effMass*(vn + biasRate*C) - impulseScale*accumulated, then clamp the accumulated impulse. h is the substep.",
+  "symptoms": [
+   "a heavy box sinks into the light box under it",
+   "bodies explode apart when they spawn overlapping",
+   "which physics solver should I use",
+   "TGS or PGS",
+   "stacks jitter after I raised the solver stiffness"
+  ],
+  "engines": {
+   "unity": "Project Settings > Physics: Solver Type offers Projected Gauss Seidel (default) and Temporal Gauss Seidel, which Unity recommends for high mass ratios and joint stretch.",
+   "unreal": "Chaos exposes iteration counts for the solve and for a push-out fix-up pass, and substepping in Project Settings, which the documentation marks experimental.",
+   "godot": "With the Jolt module, physics/jolt_physics_3d/simulation/velocity_steps and position_steps set the iterations; Physics Ticks per Second shortens the step."
+  },
+  "vr": "A tracked hand pushing a held object into a wall is an extreme mass ratio with a moving target. Test that scene with the headset's physics rate before choosing a solver.",
+  "avoid": "Do not replace the engine's solver to fix one scene. Change mass ratios, step rate or the solver type the engine already offers first. Do not copy tuning values between solvers: a contact frequency or bias that is stable at one substep length is not at another.",
+  "verify": "Run the three scenes with each candidate at matched solver time, not matched iteration counts. The 100 kg on 1 kg stack must settle without growing overlap for 10 s. The overlapping pair must not gain more speed than your game's push-out limit. Repeat at 30, 60 and 120 Hz, and 5 km from the origin if the world is that large.",
+  "terms": [
+   "soft step",
+   "TGS",
+   "PGS",
+   "temporal Gauss-Seidel",
+   "Baumgarte",
+   "NGS",
+   "soft constraints",
+   "relaxation",
+   "Solver2D"
+  ],
+  "levers": [
+   "substep count: accuracy against integration cost",
+   "iterations per substep: convergence of long chains",
+   "contact frequency and damping ratio: how stiff and how bouncy the push-out is",
+   "relax pass: removes speed the bias added",
+   "warm starting: how much of last step's support is reused",
+   "mass ratio between touching bodies: how hard the problem is",
+   "solve order: which contacts get the last word",
+   "maximum push-out speed: how violently overlap resolves"
+  ],
+  "bar": {
+   "shipped": "Substeps with one solve each, warm starting, soft contacts, a relax pass without the bias and restitution applied after the substeps, tested on large mass ratios, long chains and large stacks.",
+   "tells": [
+    "a raw Baumgarte factor tuned by eye",
+    "no warm starting",
+    "bias left on in the last solve",
+    "tested on one box on a floor"
+   ],
+   "source": "Releasing Box2D 3.0"
+  }
+ },
+ "multicore-physics": {
+  "prompt": "Capture a threaded profile of one physics step before changing anything, and name which of these is the long bar: broadphase, narrowphase, island building, solve, the largest single island, or game threads waiting on the physics lock. If owning the physics: run broadphase pairs and narrowphase as batched jobs; union bodies into islands lock-free as contacts appear (union by lowest active index, compare-exchange, atomic-min path compression), then number islands in one ascending pass; solve small islands as jobs, batching several per job; split an island above a threshold into batches in which no two constraints write the same dynamic body, with a serial batch for the rest, and synchronize between batches. For queries during the step, lock individual bodies for as short as copying shape and transform. Sort everything that affects results by stable ids, not by arrival order.",
+  "symptoms": [
+   "physics only uses one core",
+   "frame spikes when a level streams in",
+   "raycasts stall waiting for the physics thread",
+   "one big pile of boxes kills the frame rate even on 16 cores",
+   "simulation gives different results with more threads"
+  ],
+  "engines": {
+   "unity": "Project Settings > Physics: Broadphase Type chooses sweep and prune, multibox pruning or automatic box pruning. Use the Profiler and the Physics Debug window to find the phase that costs.",
+   "unreal": "Project Settings > Physics has Tick Physics Async with a fixed Async Fixed Time Step Size, both marked experimental, and Chaos has its own Default Threading Model setting.",
+   "godot": "physics/3d/run_on_separate_thread moves the 3D physics server off the main thread and restricts API access to physics processing."
+  },
+  "vr": "A VR frame has little slack, so a physics step that only meets budget with every core busy will miss when the renderer needs them. Measure with rendering running.",
+  "avoid": "Do not thread a small simulation: with a few dozen bodies the single-threaded solve is faster and simpler. Do not write a job system for physics on top of an engine that has one. Do not promise determinism across thread counts unless constraint order is fixed by ids.",
+  "verify": "Run the same scene with 1, 2, 4 and 8 workers and record step time, the longest job and time waiting on locks. Add a scene that is one large pile. With determinism required, compare a hash of all body states after 1,000 steps across thread counts and across runs. Add and remove a streamed block of bodies while other threads raycast: no query may miss a body that exists, and no frame may spike.",
+  "terms": [
+   "Jolt Physics",
+   "islands",
+   "union find",
+   "lock-free broadphase",
+   "job system",
+   "quad tree",
+   "large island splitting",
+   "graph coloring"
+  ],
+  "levers": [
+   "worker count: parallel phases only, until memory bandwidth saturates",
+   "island size distribution: one big island serializes the solve",
+   "job batch size: scheduling cost against balance",
+   "broadphase layers: how much each query and rebuild touches",
+   "batched body insertion: tree quality after streaming",
+   "body lock granularity: how long game threads wait",
+   "sleeping: how many bodies are in the step at all",
+   "step rate: how many steps the frame pays for"
+  ],
+  "bar": {
+   "shipped": "Lock-free broadphase updates with a tree rebuilt in the background, islands built during contact finding, large islands split into batches, and queries from other threads that hold a body lock only briefly.",
+   "tells": [
+    "one mutex around the physics world",
+    "islands built by a single-threaded flood fill after collision",
+    "one job per island",
+    "bodies streamed in one at a time"
+   ],
+   "cost": "On a PS5 with 13 worker threads, threads each lost about 0.5 ms waiting on one world lock and about 10 microseconds with 32 body mutexes.",
+   "source": "Architecting Jolt Physics for 'Horizon Forbidden West'"
+  }
+ },
+ "simd-contact-solving": {
+  "prompt": "Confirm in a profile that the contact solve is the largest cost and record its time and contact count. Keep a scalar solver as the reference. Color contacts persistently: a bitset per color of dynamic bodies already used; a new contact takes the first color where neither of its dynamic bodies is set, else an overflow set solved serially; removal clears the bits. Ignore static and kinematic bodies in the bitsets and never write to them. Lay each color's constraint data out in structure-of-arrays blocks of W lanes (4 for SSE2 or NEON, 8 for AVX2), pad the last block with zero-mass lanes, gather body velocities, solve, scatter to dynamic bodies only. Solve colors in sequence; blocks within a color may be jobs. Choose the width at run time from the CPU. Put contacts against static bodies in colors that solve late so ground support wins over dynamic contacts.",
+  "symptoms": [
+   "contact solving is the top of my physics profile",
+   "large piles are too slow on the CPU",
+   "how to use AVX in a physics solver",
+   "SIMD math library made no difference"
+  ],
+  "engines": {
+   "unity": "PhysX in the built-in physics is not yours to vectorize. For a custom solver use Burst with structure-of-arrays data in jobs.",
+   "unreal": "Chaos is the built-in solver, with source available. Profile before assuming the contact solve is the cost.",
+   "godot": "Godot's built-in choices are Jolt and GodotPhysics3D. A custom wide solver means a native GDExtension."
+  },
+  "vr": "Wide solving lowers average cost; it does not bound the worst frame. Test the largest pile the game allows.",
+  "avoid": "Do not vectorize single vector operations and expect this gain: it comes from solving independent contacts side by side. Skip it for small contact counts, for web targets without SIMD support you have checked, and before the data is laid out contiguously.",
+  "verify": "Assert after every add and remove that no dynamic body appears twice in a color. Compare overlap and energy of the wide and scalar solvers on a 30-row pyramid: similar, not identical. Run under a thread sanitizer with several workers. Time the solve with scalar, 4 and 8 lanes on the target CPU with the same contacts, and report the overflow count.",
+  "terms": [
+   "SIMD",
+   "AVX2",
+   "SSE2",
+   "NEON",
+   "graph coloring",
+   "wide solver",
+   "gather scatter",
+   "structure of arrays",
+   "overflow constraints"
+  ],
+  "levers": [
+   "lane width: arithmetic per instruction, not memory traffic",
+   "color count: more colors, more sync points and emptier blocks",
+   "overflow set size: serial work",
+   "body state layout: cost of gather and scatter",
+   "block size per job: threading overhead",
+   "constraint order: stability of stacks",
+   "contact count: sleeping and simpler shapes remove work before any speedup"
+  ],
+  "bar": {
+   "shipped": "Persistent greedy coloring with an overflow set, wide gather, solve and scatter per color, a scalar reference, and measured timings per instruction set.",
+   "tells": [
+    "recoloring every step",
+    "no overflow path",
+    "writes to static bodies",
+    "speed claimed without a scalar comparison"
+   ],
+   "cost": "Box2D large pyramid, 4 workers, AMD 7950X: 1.91 ms scalar, 1.02 ms SSE2, 0.90 ms AVX2.",
+   "source": "SIMD Matters"
+  }
+ },
  "position-based-dynamics": {
   "prompt": "Split each 60 Hz frame into 8 substeps of length h. In each substep: add g * h to the velocity, store the old position, move by v * h, and set the multiplier of every edge to 0. For each edge with ends a and b, let n point from a to b, C = distance - rest length and alpha = compliance / (h * h). Then change = (-C - alpha * multiplier) / (wa + wb + alpha), multiplier += change, a -= wa * change * n, b += wb * change * n. w is the inverse mass, and a pinned point has 0. Skip an edge whose ends touch. After one pass over the edges, handle collisions, then set v = (new - old) / h. Compliance is in meters per newton: 0 is rigid, and at rest the stretch is load * compliance. If you need more passes, keep the multiplier between them.",
   "symptoms": [
@@ -230,6 +376,43 @@
    "XPBD",
    "compliance",
    "Lagrange multiplier"
+  ]
+ },
+ "xpbd-rigid-bodies": {
+  "prompt": "Implement a substepped XPBD rigid body solver with one position pass per substep. Collect candidate pairs once per frame with bounds expanded by 2 * frame dt * body speed; test actual contact each substep. Predict x and q (including the gyroscopic term w x Iw), project constraints, derive v = dx/h and w = 2*dq.xyz/h with the sign of dq.w, then a velocity pass. For a positional correction C (error of point 1 relative to point 2): c = |C|, n = C/c, g_i = 1/m_i + (r_i x n)^T I_i^-1 (r_i x n), dl = (-c - a*l)/(g1 + g2 + a) with a = compliance/h^2, p = dl*n, x1 += p/m1, x2 -= p/m2, q1 += 0.5*[I1^-1 (r1 x p), 0] q1, q2 -= the same for body 2. Clear l each substep. Contact: d = dot(p1 - p2, n) with n from body 1 to 2, act only if d > 0, C = d*n, compliance 0; force = l/h^2. Static friction: apply the tangential relative displacement only if the resulting tangential multiplier stays within mu_s times the normal one in magnitude. Velocity pass: dynamic friction dv = -vt/|vt| * min(h*mu_d*|fn|*(g1+g2), |vt|), then impulse p = dv/(g1+g2); restitution dv = n*(-vn + min(-e*vn_before, 0)) with e = 0 when |vn| <= 2*|g|*h.",
+  "symptoms": [
+   "marble falls through a curved track at speed",
+   "joints pull apart instead of together in my position-based solver",
+   "heavy boxes stop sliding sooner than light ones",
+   "sliding boxes stop instantly",
+   "far from the origin objects stop moving or float"
+  ],
+  "engines": {
+   "unity": "The built-in physics is a velocity solver, not this. Write it in a Burst job over your own body arrays, and keep the engine for everything else.",
+   "unreal": "Chaos is the built-in solver. A custom XPBD island means simulating outside it and driving kinematic components with the result.",
+   "godot": "A custom solver in GDScript suits a few bodies; hundreds need a native GDExtension. SoftBody3D with Jolt already uses XPBD for soft bodies."
+  },
+  "vr": "Drive a held body through a compliant constraint, cap the force read from its multiplier, and substep the tracked hand's motion.",
+  "avoid": "Do not build it to replace a working engine for stacks of boxes. Avoid it where the target cannot afford many substeps or double precision, and where tall resting piles are the main content.",
+  "verify": "Slide a 1 kg and a 10 kg box at 5 m/s with friction 0.5 and gravity 9.81: both must stop after about 2.55 m. After one projection of any joint the error must be smaller than before. Hang boxes on distance joints of compliance 0.01 m/N: stretch must equal compliance times weight at any substep count. Stack 10 boxes for 30 s and log peak speed to catch creeping jitter.",
+  "terms": [
+   "XPBD",
+   "position based dynamics",
+   "rigid body",
+   "generalized inverse mass",
+   "quaternion update",
+   "compliance",
+   "substeps"
+  ],
+  "levers": [
+   "substeps: accuracy, high frequency motion and cost",
+   "compliance: joint and contact softness",
+   "static and dynamic friction coefficients",
+   "restitution cutoff: resting jitter",
+   "added physical damping: vibrations substeps no longer damp",
+   "floating point precision: small corrections far from the origin",
+   "contact recomputation per substep: curved surfaces",
+   "constraint order: how error travels through a chain"
   ]
  },
  "cloth-simulation": {
@@ -289,6 +472,43 @@
    "Edge compliance: it sets how wobbly the body feels",
    "Mesh: long thin cells flip first, so keep them even",
    "Speed limit on the drag or the hit: one huge move flips cells whatever the constraints say"
+  ]
+ },
+ "vertex-block-descent": {
+  "prompt": "Implement per-vertex descent on the implicit Euler energy. Per substep: y = x_t + h v_t + h^2 a; first guess x_t + h v_t + h^2 s a with s = clamp(dot((v_t - v_prev)/h, a/|a|)/|a|, 0, 1). For each iteration and vertex color: f_i = -m_i/h^2 (x_i - y_i) - sum dE_j/dx_i, H_i = m_i/h^2 I + sum d2E_j/dx_i2; Rayleigh damping adds (kd/h) sum d2E_j/dx_i2 to H_i and subtracts that same matrix times (x_i - x_t) from f_i; skip the vertex when |det H_i| <= eps, else x_i += H_i^-1 f_i. Write into a second buffer and copy after each color. Color vertices so that no element has two of the same color. Contacts are penalty energies 1/2 kc d^2 with d = max(0, dot(xb - xa, n)), with n treated as constant. v = (x - x_t)/h after the iterations.",
+  "symptoms": [
+   "soft body explodes at a large time step",
+   "XPBD cloth stretches and I cannot afford more iterations",
+   "heavy object crushes the light soft body under it",
+   "deformables too slow on the GPU because of constraint colors"
+  ],
+  "engines": {
+   "unity": "No built-in VBD. It is a compute shader project of your own: vertex colors, per-color dispatches and a second position buffer.",
+   "unreal": "No built-in VBD setting to switch on. Chaos Cloth has its own solver, so VBD means a custom compute path.",
+   "godot": "No built-in VBD. SoftBody3D is the built-in option, with simulation_precision as its accuracy setting."
+  },
+  "vr": "A soft object held in a tracked hand has a kinematic boundary that moves fast. Substep the hand motion and test squeezing it between both hands.",
+  "avoid": "Do not choose it for a small cloth that position-based dynamics already handles, for rigid stacks that need hard constraints, or for stiff, high-resolution meshes where a correction must cross hundreds of vertices: each iteration carries it at most as many links as there are colors.",
+  "verify": "One vertex of mass 1 kg on a 500 N/m spring under 10 m/s^2 must settle at 20.0 mm of stretch at 30, 60 and 120 Hz, with 1 and 8 iterations. Then flatten a test mesh completely and release it: it must recover without non-finite values. Rest a soft cube on a slope at a friction coefficient that should hold it, and check that it does. Record time per substep at the target vertex count on the target GPU, with collision detection timed separately.",
+  "terms": [
+   "VBD",
+   "AVBD",
+   "vertex block descent",
+   "implicit Euler",
+   "variational",
+   "block coordinate descent",
+   "Chebyshev acceleration",
+   "vertex coloring"
+  ],
+  "levers": [
+   "substeps: accuracy and how deep contacts get",
+   "iterations per substep: how stiff the material looks",
+   "first guess: resting contact and free fall",
+   "Chebyshev spectral radius: convergence against overshoot",
+   "contact stiffness kc: overlap against stability",
+   "stiffness ratio in the mesh: convergence",
+   "collision detection frequency: cost against missed hits",
+   "element type and material model: the Hessian being solved"
   ]
  }
 }

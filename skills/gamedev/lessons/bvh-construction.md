@@ -42,3 +42,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [On fast Construction of SAH-based Bounding Volume Hierarchies](https://publications.sci.utah.edu/publications/wald07/fastbuild.pdf) (Ingo Wald, 2007). Compare binning with testing every possible split plane.
 - [Bounding Volume Hierarchies](https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies) (Pharr, Jakob and Humphreys). Follow the scan over buckets and the decision to emit a leaf.
 - [Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees](https://doi.org/10.2312/EGGH/HPG12/033-037) (Tero Karras, 2012). Fast parallel BVH builds on the GPU, the kind of build behind per-frame acceleration structure updates.
+
+Shipped games:
+
+- **Battlefield V**: Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut most of the bottom-level rebuilds. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms. [It Just Works: Ray-Traced Reflections in Battlefield V](https://www.youtube.com/watch?v=ncUNLDQZMzQ)

@@ -90,6 +90,8 @@ const columns = [
         <button type="button" class="pill" data-view="shelf" aria-pressed="true">Shelf</button>
         <button type="button" class="pill" data-view="table" aria-pressed="false">Compare</button>
       </div>
+      <a class="pill versus" href={url('consoles/compare/')}>Side by side →</a>
+      <a class="pill versus" href={url('consoles/one-scene/')}>One scene, every machine →</a>
       <p class="count" role="status" data-count>{consoles.length} consoles</p>
     </div>
 
@@ -152,6 +154,11 @@ const columns = [
         </tbody>
       </table>
     </div>
+
+    <p class="note">
+      To see how far apart two or three machines are, <a href={url('consoles/compare/')}>put them side by side</a>, with a
+      chart of memory over time.
+    </p>
 
     <p class="note">
       A dash means we have no figure with a source. Sales are the maker's own number where it published one.
@@ -331,6 +338,12 @@ const columns = [
     border-color: var(--color-accent-line);
     background: var(--color-accent-soft);
     color: var(--color-accent);
+  }
+
+  .versus {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
 
   .pill small {

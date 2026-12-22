@@ -61,3 +61,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Overwatch's high bandwidth update is live, here's a rundown of what it means](https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/) (PC Gamer, 2016). The move from 21 to 63 updates a second in a shipped shooter, and why players asked for it.
 - [Tickrate](https://developer.valvesoftware.com/wiki/Tickrate) (Valve, wiki). How the Source engine tick rate relates to update and command rates.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 9, Scalability). Bandwidth arithmetic and techniques for large player counts.
+
+Shipped games:
+
+- **VALORANT**: Give each subsystem a budget and track it. Sending remote procedure calls when state changes, in place of polling replicated variables, was often 100 to 10,000 times faster. The server animates every fourth frame, interpolates when it rewinds to check a hit, and skips animation during the buy phase. [VALORANT's 128-Tick Servers](https://technology.riotgames.com/news/valorants-128-tick-servers)

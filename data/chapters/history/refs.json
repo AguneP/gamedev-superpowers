@@ -326,5 +326,58 @@
    "why": "Shows the beam and the program side by side, one line at a time, with real game screens.",
    "first": true
   }
+ ],
+ "line-and-column-scroll": [
+  {
+   "kind": "article",
+   "title": "Mega Drive / Genesis Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+   "where": "Graphics: Background and Foreground",
+   "why": "The two scrolling planes, the scroll memory and how offsets per line simulate perspective.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Line Scrolling",
+   "by": "Raster Scroll Books",
+   "year": "",
+   "venue": "rasterscroll.com",
+   "url": "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/",
+   "where": "Whole page",
+   "why": "Frames from released games with the planes pulled apart: floors, water, tunnels and ripples."
+  },
+  {
+   "kind": "docs",
+   "title": "VDP",
+   "by": "Sega development wiki contributors",
+   "year": "",
+   "venue": "md.railgun.works",
+   "url": "https://md.railgun.works/index.php?title=VDP",
+   "where": "Register $0B, Horizontal Scrolling and Vertical Scrolling",
+   "why": "The exact scroll modes, the table sizes and why games keep a copy in work RAM and transfer it during blanking."
+  },
+  {
+   "kind": "code",
+   "title": "SGDK vdp_bg.h",
+   "by": "Stephane Dallongeville",
+   "year": "",
+   "venue": "GitHub",
+   "url": "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h",
+   "where": "VDP_setHorizontalScrollLine and VDP_setVerticalScrollTile",
+   "why": "The calls a homebrew game makes for per-line and per-column scrolling."
+  },
+  {
+   "kind": "docs",
+   "title": "Setting up the VDP",
+   "by": "Plutiedev",
+   "year": "",
+   "venue": "plutiedev.com",
+   "url": "https://plutiedev.com/vdp-setup",
+   "where": "Registers and video memory sizes",
+   "why": "Where the scroll table and the 80 bytes of vertical scroll memory sit in the machine."
+  }
  ]
 }

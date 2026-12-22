@@ -12,6 +12,7 @@
      "hardware-generations",
      "tiles-and-sprites",
      "mode-7",
+     "line-and-column-scroll",
      "racing-the-beam"
     ]
    },
@@ -22,8 +23,36 @@
      "raycast-rendering",
      "build-portals",
      "playstation-polygons",
+     "saturn-quads",
+     "n64-rdp",
      "doom-renderer",
      "quake-surface-cache"
+    ]
+   },
+   "engine-history": {
+    "title": "Where engines come from",
+    "description": "Open an engine to see its parts, follow one game's code into the next and weigh what it means to rent, fork or build the technology a game stands on.",
+    "lessons": [
+     "what-a-game-engine-does",
+     "first-game-engines",
+     "engine-family-trees",
+     "renderware-and-middleware",
+     "rage-engine-history",
+     "unreal-engine-history",
+     "unity-engine-history",
+     "godot-engine-history",
+     "in-house-engines",
+     "choosing-an-engine"
+    ]
+   },
+   "play-history": {
+    "title": "How play was invented",
+    "description": "Run a war game by hand, tune an arcade ramp and see which rules and limits gave games their shapes.",
+    "lessons": [
+     "tabletop-roots-of-video-games",
+     "arcade-grammar-and-constraints",
+     "genre-inventions-and-design-grammar",
+     "hardware-limits-as-creative-catalysts"
     ]
    }
   }
@@ -31,6 +60,17 @@
  {
   "name": "Design & feel",
   "chapters": {
+   "rules": {
+    "title": "What a game is made of",
+    "description": "Start with rules and state, then the choices they offer, the cues that tell a player what works, what stays hidden or left to chance, and when things happen.",
+    "lessons": [
+     "rules-state-and-formal-systems",
+     "agency-and-meaningful-choices",
+     "affordances-signifiers-and-mental-models",
+     "information-uncertainty-and-randomness",
+     "time-space-and-game-logic"
+    ]
+   },
    "design": {
     "title": "Game design",
     "description": "Start with what the player does and feels: core loops, verbs and the MDA lens, then teaching, readable threats, difficulty, rewards and motivation, and the interface laws behind fast decisions.",
@@ -38,6 +78,7 @@
      "core-loop-and-verbs",
      "mda-framework",
      "teaching-through-level-design",
+     "onboarding-tutorials",
      "telegraphing",
      "feedback-latency",
      "flow-and-difficulty",
@@ -45,6 +86,8 @@
      "reward-schedules",
      "player-motivation-sdt",
      "dynamic-difficulty-adjustment",
+     "combat-lethality",
+     "melee-enemy-behaviour",
      "hicks-law-choice",
      "fitts-law"
     ]
@@ -61,11 +104,13 @@
      "easing",
      "input-buffering",
      "invincibility-frames",
+     "forgiveness-mechanics",
      "camera-deadzone",
      "camera-look-ahead",
      "attack-phases-and-cancel-windows",
      "jump-arcs-from-height-and-time",
-     "hit-stop"
+     "hit-stop",
+     "frame-data-balance"
     ]
    },
    "creativity": {
@@ -88,11 +133,53 @@
      "feedback-loops",
      "progression-curves",
      "economy-sinks-and-faucets",
+     "value-chains",
      "resource-flow-diagrams",
      "loot-tables-and-pity",
      "damage-formulas",
      "stat-modifiers",
-     "balancing-with-simulation"
+     "balancing-with-simulation",
+     "systemic-feedback"
+    ]
+   },
+   "levels": {
+    "title": "Level design",
+    "description": "Building places that play well: blockouts, guiding the eye, flow, combat encounters and multiplayer maps.",
+    "lessons": [
+     "level-blockout",
+     "level-design-principles",
+     "guiding-with-shape-and-light",
+     "level-flow",
+     "encounter-design",
+     "multiplayer-maps"
+    ]
+   },
+   "design-problems": {
+    "title": "Design problems",
+    "description": "The hard cases: promises that collide, players who optimize the fun away, ratings, telegraphed turns, puzzles and designs that work against the player.",
+    "lessons": [
+     "loops-and-arcs",
+     "optimizing-the-fun-out",
+     "metrics-driven-balance",
+     "showing-enemy-intent",
+     "puzzle-design",
+     "dark-patterns",
+     "cursed-design-problems",
+     "skill-based-matchmaking"
+    ]
+   },
+   "story": {
+    "title": "Story & dialogue",
+    "description": "Tell story through the interface and the room, shape choices and scenes that open by state, write dialogue as script, line it up with what the player does, and let characters answer the moment.",
+    "lessons": [
+     "diegetic-and-non-diegetic",
+     "environmental-storytelling",
+     "branching-structures",
+     "storylets",
+     "dialogue-scripting",
+     "ludonarrative-alignment",
+     "narrative-pacing-and-framing",
+     "dynamic-dialogue-rules"
     ]
    }
   }
@@ -107,9 +194,14 @@
      "shape-language",
      "silhouette-readability",
      "squash-and-stretch",
-     "value-grouping",
      "color-harmony-and-saturation-budgets",
+     "composition-and-focal-point",
+     "areas-of-rest-and-detail-density",
+     "value-grouping",
      "timing-and-spacing",
+     "tangents-and-depth-clarity",
+     "scale-proportion-and-consistency",
+     "lighting-for-readability-and-mood",
      "color-value-hierarchy"
     ]
    },
@@ -147,7 +239,8 @@
      "texel-density",
      "trim-sheets",
      "topology-for-deformation",
-     "normal-map-baking"
+     "normal-map-baking",
+     "xrd-2d-look-3d"
     ]
    },
    "audio": {
@@ -210,9 +303,14 @@
      "constraint-solvers",
      "simulation-islands",
      "stacking-stability",
+     "solver-comparison",
+     "multicore-physics",
+     "simd-contact-solving",
      "position-based-dynamics",
+     "xpbd-rigid-bodies",
      "cloth-simulation",
-     "soft-bodies"
+     "soft-bodies",
+     "vertex-block-descent"
     ]
    },
    "vehicles": {
@@ -249,7 +347,8 @@
      "animation-compression",
      "inertialization",
      "motion-matching",
-     "learned-motion-matching"
+     "learned-motion-matching",
+     "phase-functioned-nn"
     ]
    },
    "systems": {
@@ -259,6 +358,7 @@
      "input-actions",
      "state-machine",
      "camera-system",
+     "camera-mistakes",
      "particle-system",
      "object-pooling",
      "seeded-noise",
@@ -274,7 +374,7 @@
    },
    "procgen": {
     "title": "Procedural generation",
-    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse and erosion, each kept playable.",
+    "description": "Worlds made by rules you can see: seeds and designed randomness, noise and fBm, Poisson scatter, Voronoi cells, room templates, wave function collapse, grammars, erosion and constraint solvers, each kept playable.",
     "lessons": [
      "designed-randomness",
      "l-systems",
@@ -286,12 +386,15 @@
      "dungeon-generation",
      "room-templates",
      "wave-function-collapse",
-     "hydraulic-erosion"
+     "text-grammars",
+     "hydraulic-erosion",
+     "mission-space-grammars",
+     "constraint-level-gen"
     ]
    },
    "ai": {
     "title": "AI & navigation",
-    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; navmeshes, flow fields and ORCA to move; a director to pace it all.",
+    "description": "Sense, think, act: state machines, behavior trees, utility scores and planners to decide; perception for stealth; tree search for turns; navmeshes, flow fields and ORCA to move; a director to pace it all.",
     "lessons": [
      "sense-think-act",
      "steering-behaviors",
@@ -306,6 +409,7 @@
      "navmesh-generation",
      "goap-planning",
      "htn-planning",
+     "mcts",
      "rvo-crowd-avoidance"
     ]
    },
@@ -420,7 +524,8 @@
      "bvh-construction",
      "path-tracing",
      "restir",
-     "denoising"
+     "denoising",
+     "svgf-denoising"
     ]
    },
    "post": {
@@ -447,14 +552,17 @@
     "lessons": [
      "foliage-wind",
      "weather-effects",
+     "deformable-snow",
      "grass-rendering",
      "flow-maps",
      "water-shading",
      "vegetation-impostors",
      "atmospheric-scattering",
      "volumetric-fog",
+     "explosions-fire-and-smoke",
      "ocean-waves",
      "volumetric-clouds",
+     "nubis-cubed",
      "terrain-clipmaps"
     ]
    },
@@ -477,6 +585,7 @@
      "multithreading",
      "gpu-frame-captures",
      "memory-bandwidth",
+     "tile-based-gpus",
      "temporal-reprojection",
      "upscaling",
      "hi-z-occlusion-culling",
@@ -497,7 +606,9 @@
      "parallel-prefix-sum",
      "async-compute",
      "gpu-radix-sort",
-     "gpu-driven-rendering"
+     "decoupled-lookback-scan",
+     "gpu-driven-rendering",
+     "work-graphs"
     ]
    }
   }
@@ -538,7 +649,58 @@
      "single-pass-stereo",
      "foveated-rendering",
      "reprojection",
-     "vr-frame-budget"
+     "vr-frame-budget",
+     "vr-stereo-tricks"
+    ]
+   }
+  }
+ },
+ {
+  "name": "Making & shipping",
+  "chapters": {
+   "production": {
+    "title": "Making the game",
+    "description": "Turn an idea into a game that reaches players: who does what, how to plan and cut, how to prove an idea before building it all, how to keep files and builds under control, and how to finish, release and learn from it.",
+    "lessons": [
+     "roles-on-a-game-team",
+     "scope-and-cutting",
+     "one-page-design-docs",
+     "preproduction-first-playable",
+     "vertical-slice",
+     "small-mixed-teams",
+     "fixed-time-variable-scope",
+     "finishing-a-game",
+     "learning-from-postmortems",
+     "version-control-for-games",
+     "build-automation",
+     "store-page-and-wishlists",
+     "early-access",
+     "age-ratings"
+    ]
+   },
+   "qa": {
+    "title": "Playtests & QA",
+    "description": "Finding problems before players do: watching people play, writing bugs down, testing with and without people, and passing store checks.",
+    "lessons": [
+     "running-a-playtest",
+     "bug-reports-and-triage",
+     "embedded-qa",
+     "automated-gameplay-tests",
+     "store-review-and-compatibility"
+    ]
+   },
+   "access": {
+    "title": "Accessibility & localization",
+    "description": "Let more people play: text, subtitles, cues, controls and flashing, and strings that another language can use.",
+    "lessons": [
+     "planning-accessibility",
+     "readable-text",
+     "subtitles-and-captions",
+     "more-than-one-cue",
+     "remappable-controls",
+     "photosensitivity",
+     "localization-ready-text",
+     "pseudolocalization"
     ]
    }
   }

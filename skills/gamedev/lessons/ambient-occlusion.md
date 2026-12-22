@@ -68,3 +68,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [An ambient light illumination model](https://doi.org/10.1007/978-3-7091-6453-2_5) (S. Zhukov, A. Iones, G. Kronin, 1998). The 'obscurance' model that ambient occlusion grew from: ambient light reduced by nearby geometry within a distance.
 - [Ray Tracing Gems](https://doi.org/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Moller (eds.), 2019). Free book on real-time ray tracing with DXR; the place to start before replacing screen-space AO with traced rays plus a denoiser.
 - [Hardware Ray Tracing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine) (Epic Games, 2024). What ray-traced effects (shadows, AO, reflections, translucency) cost and how they are configured in a shipping engine.
+
+Shipped games:
+
+- **Crysis**: Estimate occlusion from the depth already in a texture, in one full-screen pass. All opaque objects are handled alike in constant time and memory, and reflecting the samples about a random plane at each pixel keeps their number low. [Finding Next Gen: CryEngine 2](https://advances.realtimerendering.com/s2007/Mittring-Finding_NextGen_CryEngine2(Siggraph07%20Course%20Notes).pdf)

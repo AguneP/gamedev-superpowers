@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - A moving light leaves a bright patch behind: [Quake and the cost of lighting a wall](../lessons/quake-surface-cache.md)
 
+## Visual foundations
+
+- players miss the way forward in a dark area: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
+
 ## Retro hardware tricks
 
 - gradients show visible bands in fog, sky or dark scenes: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)

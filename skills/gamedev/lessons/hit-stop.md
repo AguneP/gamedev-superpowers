@@ -60,3 +60,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution.
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter (effects that sell impacts)). Frames hit stop as 'polish' that changes perceived physicality without changing the simulation.
+
+Shipped games:
+
+- **Dreamscaper**: Player hits freeze attacker and target for about 115 ms while effects and camera keep moving, eased in and out by a curve. Shake depends on the kind of attack, and the dodge is invincible from the start, for a generous time. [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4)

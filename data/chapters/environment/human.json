@@ -197,6 +197,50 @@
   }
  },
  {
+  "slug": "deformable-snow",
+  "num": "534",
+  "name": "Deformable snow and mud",
+  "level": "core",
+  "tagline": "keep a small picture of what pressed into the ground, and let the snow read it",
+  "text": "Your hero walks across fresh snow and leaves nothing behind. Footprint decals help for a few steps, then repeat, and they know nothing about a dragged cape, a body that was thrown down or a crate that slid. You would need a decal for every part that can touch the ground.\n\nThe usual answer is to stop thinking about footprints and record ==displacement== in a texture. Place a flat-projection camera under the snow, looking up, and let it see only the things that can press into it. What it draws is added into a ==trail height map== that is kept from frame to frame. The snow shader reads that map to sink the surface, expose what lies underneath and tilt the lighting. Fresh snowfall is one subtraction per update, which slowly fills the trails back in.\n\nWB Games Montreal shipped this on the rooftops of Batman: Arkham Origins. On PS3 and Xbox 360 the snow mesh stayed flat and ==relief mapping== in the pixel shader faked the depth, so that a fight or a snow angel showed up without extra triangles. The team reported under 1 ms of GPU time for the height map updates and about 2 MB of memory. The PC version used tessellation to move real vertices, so that shadows followed the trails.\n\nThe cost is coverage and detail. A map of a fixed size covers a fixed area, so trails far from the player are lost unless you save them. Sinking real geometry needs vertices where the trail is, which means tessellation or a dense patch that follows the player. Mud and sand use the same map, with a different material and a slower, or no, refill.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when characters, vehicles or objects spend time on a soft surface that the camera sees up close, and the trail says something: where an enemy went, where the player has been. Use decals when only boots touch the ground and prints can be alike, and a normal map alone when the camera is far. A game that keeps the whole world's tracks forever needs a different design with saved tiles."
+   ],
+   [
+    "Implementation example",
+    "```\n// trail[n] = depth of the snow that has been pressed, 0..1, one texture around the player\ncapture = renderPressers(orthoCameraBelowSnow)      // depth of each presser under the surface\nfor texel:\n    wp      = worldPosition(texel)\n    old     = sample(trailPrevious, wp) if wasInsideLastFrame(wp) else 0\n    fresh   = blur4(capture, texel)\n    trail   = max(old - refillPerSecond * dt, fresh)\n\n// snow vertex or pixel shader\nd        = sample(trail, worldPosition.xz)\nheight  -= d * snowDepth\nalbedo   = lerp(freshSnow, packedSnow, d)\nnormal   = normalFromHeightDifferences(trail, texelSize)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Looking down from above, so a wide torso or a sphere prints its whole outline even where only a little of it touches. Moving the capture area without shifting the stored trail, so every print slides along with the player. Clearing the map each frame, which leaves marks only under objects that are there now. Sinking a mesh with too few vertices, so trails turn into jagged triangles. Leaving the normals flat, so the dent cannot be seen under a low sun. Gameplay that depends on the trail reading it back from the GPU every frame and stalling."
+   ]
+  ],
+  "related": [
+   [
+    "weather-effects",
+    "Rain, snow and wet weather"
+   ],
+   [
+    "terrain-clipmaps",
+    "Terrain clipmaps"
+   ],
+   [
+    "height-maps",
+    "Height maps"
+   ],
+   [
+    "decals",
+    "Decals"
+   ],
+   [
+    "weathering-masks",
+    "Weathering: wear, dirt, wetness and snow"
+   ]
+  ]
+ },
+ {
   "slug": "grass-rendering",
   "num": "179",
   "name": "Grass rendering and interaction",
@@ -1066,6 +1110,46 @@
   }
  },
  {
+  "slug": "nubis-cubed",
+  "num": "539",
+  "name": "Voxel clouds: Nubis³",
+  "level": "deep",
+  "tagline": "build the cloud in a coarse 3D grid, then invent the fine detail while the ray passes",
+  "text": "Ride a flying mount into a cloud built from a flat coverage map and a height profile. From the ground it was convincing. From inside there is no cave, no arch and no overhang, because a map and a profile cannot say that a cloud has a hole in its side.\n\nA ==voxel cloud== stores the shape in three dimensions. Guerrilla's Nubis³, shown at SIGGRAPH 2023 for the flying expansion of Horizon Forbidden West, grew clouds with a fluid simulation, edited and combined them, and stored them in a grid of 512 × 512 × 64 voxels, about 16.8 MB with block compression. That is far too coarse to look like a cloud up close. So the grid holds only a ==dimensional profile== (how deep inside the cloud you are), a detail type and a density scale, and tiling noise carves the wisps and billows in while the ray marches. The talk calls this up-rezzing and puts its precision at half a meter.\n\nMarching a big volume in small steps is the other problem. A compressed ==signed distance field== says how far the nearest cloud is, so the ray jumps across empty sky and only slows down near matter. Lighting that was once sampled toward the sun at each step is partly precomputed into a voxel grid and refreshed every 8 frames.\n\nIt is still costly. The talk's slides put the cloud ray march at 2.2 to 4 ms, and the clouds have to be modeled and stored, where a noise layer needs little more than a painted map.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when the camera flies through or around clouds, or a quest needs one particular cloud shape, and the platform can spend a few milliseconds on them. For clouds seen only from the ground, the vertical profile method in the volumetric clouds lesson costs far less memory and no modeling."
+   ],
+   [
+    "Implementation example",
+    "```\n// one step of the ray march\nd = sdf(p)                                  // distance to the nearest cloud, negative inside\nif d < 0:\n    data    = voxels(p)                     // profile, detailType, densityScale\n    n       = tilingNoise(p - wind, mipByDistance)\n    shape   = composite(n, data.profile, data.detailType)   // wisps to billows\n    density = valueErosion(data.profile, shape) * data.densityScale\n    integrate(density, lightFromVoxelGrid(p))\nadaptive = max(1.0, sqrt(distance(camera, p)) * 0.08)\nt += max(d, adaptive) + jitter\n```"
+   ],
+   [
+    "Common mistakes",
+    "Storing final density at high resolution, which runs out of memory long before it looks sharp. Compressing the distance field so hard that steps overshoot and the surface shows artifacts, or so softly that rays crawl. Sampling the finest noise mip at every distance. Marching toward the sun with fine steps at every sample. Jittering far samples the same way as near ones, which makes distant clouds boil."
+   ]
+  ],
+  "related": [
+   [
+    "volumetric-clouds",
+    "Volumetric clouds"
+   ],
+   [
+    "raymarching-sdf",
+    "Raymarching signed distance fields"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ]
+  ]
+ },
+ {
   "slug": "terrain-clipmaps",
   "num": "385",
   "name": "Terrain clipmaps",
@@ -1108,5 +1192,94 @@
     "Vegetation impostors"
    ]
   ]
+ },
+ {
+  "slug": "explosions-fire-and-smoke",
+  "num": "474",
+  "name": "Explosions, fire and smoke",
+  "level": "core",
+  "tagline": "Flash, fire, debris, smoke: a blast is several effects, each on its own clock",
+  "text": "Ask for an explosion and the first version often looks like this: an orange ball that grows, gray circles that fade, a handful of cubes. It reads as a puff of paint. Nothing happened to the world.\n\nA convincing blast is a ==stack of layers==, each with its own timing. A flash lasts a few frames and lights the walls and floor. The fireball swells fast, cools from white to orange to dark and breaks apart. A shock ring or a ripple of dust shows how far the force reached. Sparks and chunks fly out, arc and land. Smoke rises slowly and outlasts the rest, and a scorch mark stays. The short layers sell the hit; the slow ones sell the size.\n\nEach layer is cheap to fake and easy to get wrong. Most fire and smoke is flat pictures facing the camera, so it cuts a hard line where it meets the floor unless you use ==soft particles==, and big see-through pictures stacked on each other cost a great deal of fill rate. Bungie's Halo 3 effects lead found that just fading a fire particle out looked bland, so their shader crushed the dark values as it aged, which leaves more interesting shapes. Then hold back. In a fight, players have to see through it, and fast flashing across the screen can trigger seizures in some people.",
+  "sections": [
+   [
+    "When to use it",
+    "For any blast, impact or death the player watches: grenades, barrels, vehicles, spell hits. Size it to what it means in play first. Its visible radius should match the damage radius, and it should not hide the next threat."
+   ],
+   [
+    "Implementation example",
+    "```\n# One event, many emitters. Each has its own delay and lifetime.\nlayer    starts     lasts      does\nflash    at once    shortest   additive sprite plus a short light\nshock    at once    very short ring on the ground, dust kicked outwards\nfire     at once    short      grows fast, cools by color ramp, erodes\nsparks   at once    medium     many streaks, gravity, few collide\ndebris   at once    medium     a few irregular meshes, bounce and settle\nsmoke    slightly late longest rises, slows, thins, lit by the scene\nscorch   at once    stays      decal\n\n# fire and smoke: alpha = fade(texture_value, age)\n# raise the black point with age so thin parts vanish first\n```"
+   ],
+   [
+    "Common mistakes",
+    "Starting every layer and ending every layer together. Fading alpha only, so fire turns into a faint copy of itself. Smoke in one flat gray with no lit side. Cubes for debris. Hard lines where sprites meet the ground, and square edges where a texture touches its frame. Testing one explosion in an empty room and shipping twenty at once. A full-screen white flash on every hit. Unsorted smoke, so that puffs jump in front of each other as the camera moves."
+   ]
+  ],
+  "related": [
+   [
+    "particle-system",
+    "Particle system"
+   ],
+   [
+    "gpu-particles",
+    "GPU particles"
+   ],
+   [
+    "overdraw",
+    "Overdraw"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ]
+  ],
+  "family": {
+   "intro": "Fire and smoke are usually pictures on flat quads. The variants differ in where the sense of volume comes from and what you pay for it.",
+   "rows": [
+    {
+     "name": "Animated sprites",
+     "when": "small, short or stylized effects",
+     "idea": "Quads facing the camera, scaled, rotated, colored and faded over their life.",
+     "cost": "overdraw: large overlapping quads are the expensive part",
+     "good": "cheap to author and fully controllable",
+     "bad": "flat, hard edges at geometry",
+     "src": {
+      "ref": "Soft Particles"
+     }
+    },
+    {
+     "name": "Flipbooks with motion vectors",
+     "when": "fire and smoke seen up close or for seconds",
+     "idea": "Play frames rendered from a simulation and move pixels between them.",
+     "cost": "a frame atlas plus an uncompressed motion-vector texture",
+     "good": "long, smooth motion from few frames",
+     "bad": "one fixed look and view per atlas",
+     "src": {
+      "ref": "Frame Blending with Motion Vectors"
+     }
+    },
+    {
+     "name": "Six-way lit smoke",
+     "when": "smoke that must react to scene lights",
+     "idea": "Bake how the puff looks lit from six directions and mix them by the real lights.",
+     "cost": "comparable to a lit sprite, plus the lightmap textures",
+     "good": "inner shadow and backlit edges",
+     "bad": "still a flat sheet: no real depth",
+     "src": {
+      "ref": "Realistic smoke with 6-way lighting in VFX Graph"
+     }
+    },
+    {
+     "name": "Ray-marched volume",
+     "when": "a hero effect the camera can circle",
+     "idea": "Keep density in a 3D texture, simulated or played back, and march rays through it.",
+     "cost": "by far the highest: memory for the volume and work at every step of every ray",
+     "good": "true volume, can flow around obstacles",
+     "bad": "hard to fit into the renderer and the frame",
+     "src": {
+      "ref": "Chapter 30. Real-Time Simulation and Rendering of 3D Fluids"
+     }
+    }
+   ]
+  }
  }
 ]

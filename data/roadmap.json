@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "mission": "Build an open learning and research library for the whole craft of making games—ordered from the base up: deeper history of games & play, base game logic, game design & systems, game feel, narrative & diegesis, art & audio, and deep engineering & tech—with practitioner profiles, primary sources, ready-made and custom learning paths, and agent specs kept apart from human lessons.",
   "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/test.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
@@ -97,7 +97,7 @@
         },
         {
           "slug": "explosions-fire-and-smoke",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Explosions, fire and smoke",
           "chapter": "environment",
@@ -142,10 +142,10 @@
       "items": [
         {
           "slug": "tabletop-roots-of-video-games",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "From tabletop and wargames to digital systems",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "intro",
           "summary": "How chess, Kriegsspiel, Dungeons & Dragons, and board-game economies created hit points, turns, fog of war, and stats before CPUs existed.",
           "sources": [
@@ -161,10 +161,10 @@
         },
         {
           "slug": "arcade-grammar-and-constraints",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "How arcade constraints invented the core loop",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "intro",
           "summary": "Three-minute sessions, one-screen readability, escalating risk, and coin-op pacing that shaped Space Invaders, Pac-Man, and Donkey Kong.",
           "sources": [
@@ -176,10 +176,10 @@
         },
         {
           "slug": "genre-inventions-and-design-grammar",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "How landmark games invented modern genres",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "core",
           "summary": "Trace concrete design breakthroughs—Super Mario Bros.'s World 1-1, Zelda's open world, Half-Life's seamless storytelling, Dark Souls's bonfire loop—and why they still work.",
           "sources": [
@@ -195,10 +195,10 @@
         },
         {
           "slug": "hardware-limits-as-creative-catalysts",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "When technical limits created iconic design",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "core",
           "summary": "How fog in Silent Hill, speed ramps in Space Invaders, and tile reuse in NES games turned hardware ceilings into defining artistic choices.",
           "sources": [
@@ -217,10 +217,10 @@
       "items": [
         {
           "slug": "rules-state-and-formal-systems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Rules, game state, and formal systems",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "Every game is a state machine governed by rules and goals. Model objects, attributes, relationships, and state transitions before writing code.",
           "sources": [
@@ -232,10 +232,10 @@
         },
         {
           "slug": "agency-and-meaningful-choices",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Agency, decisions, and meaningful choices",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "Why fake choices feel hollow: discerning awareness, consequences, trade-offs, and dominant strategies in player decision trees.",
           "sources": [
@@ -251,10 +251,10 @@
         },
         {
           "slug": "affordances-signifiers-and-mental-models",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Affordances, signifiers, and player mental models",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "intro",
           "summary": "How players predict what an object does before touching it, why broken mental models cause frustration, and how signifiers replace tutorials.",
           "sources": [
@@ -266,10 +266,10 @@
         },
         {
           "slug": "information-uncertainty-and-randomness",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Information, uncertainty, and input vs. output randomness",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "core",
           "summary": "Perfect vs. imperfect information, hidden state, fog of war, and why randomness before a player's choice feels tactical while randomness after feels unfair.",
           "sources": [
@@ -285,10 +285,10 @@
         },
         {
           "slug": "time-space-and-game-logic",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Turn-based, real-time, and hybrid game logic",
-          "chapter": "design",
+          "chapter": "rules",
           "level": "core",
           "summary": "How discrete turns, simultaneous resolution, active pause, and continuous time change cognitive load, clarity, and system design.",
           "sources": [
@@ -307,7 +307,7 @@
       "items": [
         {
           "slug": "onboarding-tutorials",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Teaching by design: tutorials",
           "chapter": "design",
@@ -326,7 +326,7 @@
         },
         {
           "slug": "forgiveness-mechanics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Forgiveness beyond coyote time",
           "chapter": "feel",
@@ -341,7 +341,7 @@
         },
         {
           "slug": "combat-lethality",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Lethality and combat balance",
           "chapter": "design",
@@ -356,7 +356,7 @@
         },
         {
           "slug": "melee-enemy-behaviour",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Designing melee enemies",
           "chapter": "design",
@@ -371,7 +371,7 @@
         },
         {
           "slug": "frame-data-balance",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Frame data for asymmetric balance",
           "chapter": "feel",
@@ -386,7 +386,7 @@
         },
         {
           "slug": "value-chains",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Value chains in game economies",
           "chapter": "sysdesign",
@@ -401,7 +401,7 @@
         },
         {
           "slug": "systemic-feedback",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Systemic feedback in competitive games",
           "chapter": "sysdesign",
@@ -423,9 +423,10 @@
       "items": [
         {
           "slug": "loops-and-arcs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Loops and arcs",
+          "chapter": "design-problems",
           "level": "intro",
           "summary": "Some parts of a game are repeated and mastered; others are used once. Know which one you are making.",
           "sources": [
@@ -437,9 +438,10 @@
         },
         {
           "slug": "cursed-design-problems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Cursed design problems",
+          "chapter": "design-problems",
           "level": "deep",
           "summary": "Some goals contradict each other. Recognize them, then choose what to give up.",
           "sources": [
@@ -451,9 +453,10 @@
         },
         {
           "slug": "optimizing-the-fun-out",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Players optimize the fun out",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "If the best strategy is boring, players will use it anyway. Find it first and change the reward.",
           "sources": [
@@ -465,9 +468,10 @@
         },
         {
           "slug": "metrics-driven-balance",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Balancing with player data",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Use pick rates and win rates to find problems, and know what the numbers cannot tell you.",
           "sources": [
@@ -483,9 +487,10 @@
         },
         {
           "slug": "showing-enemy-intent",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Showing what will happen next",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "What changes in a strategy game when the player can see the next enemy move.",
           "sources": [
@@ -497,9 +502,10 @@
         },
         {
           "slug": "puzzle-design",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Designing puzzles",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Teach one idea at a time, then combine them, so the solution feels like the player’s own discovery.",
           "sources": [
@@ -511,9 +517,10 @@
         },
         {
           "slug": "skill-based-matchmaking",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Skill ratings and matchmaking",
+          "chapter": "design-problems",
           "level": "deep",
           "summary": "Estimate a player’s skill, and how sure you are about it, from match results.",
           "sources": [
@@ -525,9 +532,10 @@
         },
         {
           "slug": "dark-patterns",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Dark patterns",
+          "chapter": "design-problems",
           "level": "core",
           "summary": "Tricks that make people spend or play more than they meant to. How to recognize them and what to do instead.",
           "sources": [
@@ -546,13 +554,14 @@
     {
       "id": "next-level-design",
       "title": "Next: level design",
-      "description": "Only one lesson covers level design today.",
+      "description": "Lessons on building levels, from the first blockout to multiplayer maps.",
       "items": [
         {
           "slug": "level-blockout",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Blockouts",
+          "chapter": "levels",
           "level": "intro",
           "summary": "Build the level from plain boxes and play it before any art exists.",
           "sources": [
@@ -568,9 +577,10 @@
         },
         {
           "slug": "guiding-with-shape-and-light",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Guiding players with shape and light",
+          "chapter": "levels",
           "level": "core",
           "summary": "Lead the eye with openings, landmarks and light instead of arrows.",
           "sources": [
@@ -582,9 +592,10 @@
         },
         {
           "slug": "level-flow",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Level flow",
+          "chapter": "levels",
           "level": "core",
           "summary": "Loops, dead ends and choices: how a layout decides the way people move.",
           "sources": [
@@ -600,9 +611,10 @@
         },
         {
           "slug": "encounter-design",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Combat encounters",
+          "chapter": "levels",
           "level": "core",
           "summary": "Place cover, enemies and entrances so a fight has a beginning, a middle and an end.",
           "sources": [
@@ -614,9 +626,10 @@
         },
         {
           "slug": "multiplayer-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multiplayer maps",
+          "chapter": "levels",
           "level": "deep",
           "summary": "One map that works for casual and competitive players.",
           "sources": [
@@ -628,9 +641,10 @@
         },
         {
           "slug": "level-design-principles",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Principles of good level design",
+          "chapter": "levels",
           "level": "intro",
           "summary": "A short checklist for judging a level, tested on one small example.",
           "sources": [
@@ -649,10 +663,10 @@
       "items": [
         {
           "slug": "diegetic-and-non-diegetic",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Diegetic vs. non-diegetic UI, audio, and world cues",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "intro",
           "summary": "The four-quadrant model (diegetic, non-diegetic, spatial, meta): when Dead Space's spine health bar or dynamic music beats a HUD overlay, and when clarity wins over immersion.",
           "sources": [
@@ -668,10 +682,10 @@
         },
         {
           "slug": "environmental-storytelling",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Environmental storytelling & spatial narrative",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "intro",
           "summary": "Telling stories through prop placement, architecture, wear, and sightlines so players deduce what happened instead of reading lore logs.",
           "sources": [
@@ -683,25 +697,25 @@
         },
         {
           "slug": "ludonarrative-alignment",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Ludonarrative harmony and dissonance",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "core",
           "summary": "Aligning what the mechanics reward with what the story claims—so gameplay verbs reinforce theme instead of contradicting cutscenes.",
           "sources": [
             {
               "title": "Clint Hocking, Ludonarrative Dissonance in Bioshock",
-              "url": "https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html"
+              "url": "http://web.archive.org/web/20201215090936/https://clicknothing.typepad.com/click_nothing/2007/10/ludonarrative-d.html"
             }
           ]
         },
         {
           "slug": "narrative-pacing-and-framing",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Narrative pacing, tension, and interactive arcs",
-          "chapter": "narrative",
+          "chapter": "story",
           "level": "core",
           "summary": "Balancing player-controlled pacing with dramatic structure, beats, quiet valleys, and payoffs across open and linear games.",
           "sources": [
@@ -713,9 +727,10 @@
         },
         {
           "slug": "branching-structures",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Shapes of branching stories",
+          "chapter": "story",
           "level": "intro",
           "summary": "Time cave, gauntlet, branch and bottleneck: what each shape costs to write and how it feels.",
           "sources": [
@@ -727,9 +742,10 @@
         },
         {
           "slug": "storylets",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Storylets",
+          "chapter": "story",
           "level": "core",
           "summary": "Small pieces of story that appear when their conditions are met, instead of one fixed tree.",
           "sources": [
@@ -745,9 +761,10 @@
         },
         {
           "slug": "dynamic-dialogue-rules",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Dialogue that reacts to the world",
+          "chapter": "story",
           "level": "deep",
           "summary": "Match facts about the game against thousands of lines and pick the most specific one.",
           "sources": [
@@ -759,9 +776,10 @@
         },
         {
           "slug": "dialogue-scripting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Writing dialogue in a script language",
+          "chapter": "story",
           "level": "core",
           "summary": "Let writers work in text files with choices and variables, and keep the game code separate.",
           "sources": [
@@ -780,7 +798,7 @@
       "items": [
         {
           "slug": "composition-and-focal-point",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Composition, focal points, and leading lines",
           "chapter": "art",
@@ -799,7 +817,7 @@
         },
         {
           "slug": "areas-of-rest-and-detail-density",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Detail density, areas of rest, and visual noise",
           "chapter": "art",
@@ -833,7 +851,7 @@
         },
         {
           "slug": "tangents-and-depth-clarity",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Tangents, overlap, and depth readability",
           "chapter": "art",
@@ -848,7 +866,7 @@
         },
         {
           "slug": "scale-proportion-and-consistency",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Scale, proportion, and consistent art direction",
           "chapter": "art",
@@ -863,7 +881,7 @@
         },
         {
           "slug": "lighting-for-readability-and-mood",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Lighting for readability, framing, and mood",
           "chapter": "art",
@@ -889,7 +907,7 @@
       "items": [
         {
           "slug": "xrd-2d-look-3d",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "A 2D look from 3D: Guilty Gear Xrd",
           "chapter": "art3d",
@@ -979,7 +997,7 @@
         },
         {
           "slug": "vr-stereo-tricks",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stereo rendering tricks",
           "chapter": "vr",
@@ -1050,7 +1068,7 @@
         },
         {
           "slug": "line-and-column-scroll",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mega Drive line and column scroll",
           "chapter": "history",
@@ -1065,7 +1083,7 @@
         },
         {
           "slug": "saturn-quads",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Sega Saturn's quad rendering",
           "chapter": "landmark-engines",
@@ -1080,7 +1098,7 @@
         },
         {
           "slug": "n64-rdp",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Nintendo 64 RDP and its texture cache",
           "chapter": "landmark-engines",
@@ -1162,7 +1180,7 @@
       "items": [
         {
           "slug": "solver-comparison",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Rigid-body solvers compared",
           "chapter": "physics",
@@ -1177,7 +1195,7 @@
         },
         {
           "slug": "multicore-physics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multicore physics architecture",
           "chapter": "physics",
@@ -1192,7 +1210,7 @@
         },
         {
           "slug": "simd-contact-solving",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "SIMD contact solving",
           "chapter": "physics",
@@ -1207,7 +1225,7 @@
         },
         {
           "slug": "vertex-block-descent",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Vertex Block Descent",
           "chapter": "physics",
@@ -1222,7 +1240,7 @@
         },
         {
           "slug": "xpbd-rigid-bodies",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "XPBD rigid bodies",
           "chapter": "physics",
@@ -1237,7 +1255,7 @@
         },
         {
           "slug": "phase-functioned-nn",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Phase-functioned neural networks",
           "chapter": "animation",
@@ -1252,7 +1270,7 @@
         },
         {
           "slug": "camera-mistakes",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Camera design pitfalls",
           "chapter": "systems",
@@ -1297,7 +1315,7 @@
         },
         {
           "slug": "mcts",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Monte Carlo tree search",
           "chapter": "ai",
@@ -1312,7 +1330,7 @@
         },
         {
           "slug": "constraint-level-gen",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Constraint-based level generation",
           "chapter": "procgen",
@@ -1327,7 +1345,7 @@
         },
         {
           "slug": "mission-space-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Mission and space graph grammars",
           "chapter": "procgen",
@@ -1342,7 +1360,7 @@
         },
         {
           "slug": "text-grammars",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text and quest grammars",
           "chapter": "procgen",
@@ -1514,7 +1532,7 @@
         },
         {
           "slug": "deformable-snow",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Deformable snow and mud",
           "chapter": "environment",
@@ -1563,10 +1581,10 @@
         },
         {
           "slug": "svgf-denoising",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Temporal denoising of ray-traced light",
-          "chapter": "perf",
+          "chapter": "light",
           "level": "deep",
           "summary": "Spatiotemporal variance-guided filtering.",
           "sources": [
@@ -1578,7 +1596,7 @@
         },
         {
           "slug": "work-graphs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "GPU work graphs",
           "chapter": "gpu",
@@ -1593,7 +1611,7 @@
         },
         {
           "slug": "decoupled-lookback-scan",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Single-pass decoupled look-back scan",
           "chapter": "gpu",
@@ -1608,7 +1626,7 @@
         },
         {
           "slug": "tile-based-gpus",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Tile-based GPUs and load/store",
           "chapter": "perf",
@@ -1623,7 +1641,7 @@
         },
         {
           "slug": "nubis-cubed",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Voxel clouds: Nubis³",
           "chapter": "environment",
@@ -1645,9 +1663,10 @@
       "items": [
         {
           "slug": "roles-on-a-game-team",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Who does what on a game team",
+          "chapter": "production",
           "level": "intro",
           "summary": "One door needs a designer, an artist, a programmer, a sound designer and more. Follow one feature through the whole team.",
           "sources": [
@@ -1659,9 +1678,10 @@
         },
         {
           "slug": "scope-and-cutting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Scope: what to cut and when",
+          "chapter": "production",
           "level": "intro",
           "summary": "Spot a plan that does not fit the time left, and cut whole features early instead of polish late.",
           "sources": [
@@ -1677,9 +1697,10 @@
         },
         {
           "slug": "one-page-design-docs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "One-page designs",
+          "chapter": "production",
           "level": "intro",
           "summary": "Put a system on a single page that the team will really read.",
           "sources": [
@@ -1695,9 +1716,10 @@
         },
         {
           "slug": "preproduction-first-playable",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Preproduction and the first playable",
+          "chapter": "production",
           "level": "core",
           "summary": "Find the fun before building the whole game, and know when you are ready for full production.",
           "sources": [
@@ -1713,9 +1735,10 @@
         },
         {
           "slug": "vertical-slice",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Vertical slices: what they prove",
+          "chapter": "production",
           "level": "core",
           "summary": "One small part at final quality. What it proves, what it costs, and when it misleads you.",
           "sources": [
@@ -1731,9 +1754,10 @@
         },
         {
           "slug": "small-mixed-teams",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Small mixed teams: the Cabal",
+          "chapter": "production",
           "level": "core",
           "summary": "How Valve designed Half-Life with small groups drawn from several disciplines, and how that changed for a bigger sequel.",
           "sources": [
@@ -1749,9 +1773,10 @@
         },
         {
           "slug": "fixed-time-variable-scope",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Fixed time, variable scope",
+          "chapter": "production",
           "level": "core",
           "summary": "Give work a deadline and let its size change, instead of guessing how long a fixed list will take.",
           "sources": [
@@ -1763,7 +1788,7 @@
         },
         {
           "slug": "finishing-a-game",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Finishing a game",
           "level": "intro",
@@ -1777,7 +1802,7 @@
         },
         {
           "slug": "learning-from-postmortems",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Learning from postmortems",
           "level": "core",
@@ -1795,7 +1820,7 @@
         },
         {
           "slug": "version-control-for-games",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Version control for games",
           "level": "core",
@@ -1817,7 +1842,7 @@
         },
         {
           "slug": "build-automation",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Automatic builds",
           "level": "core",
@@ -1835,7 +1860,7 @@
         },
         {
           "slug": "store-page-and-wishlists",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Store pages, wishlists and demos",
           "level": "intro",
@@ -1853,7 +1878,7 @@
         },
         {
           "slug": "early-access",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Early access",
           "level": "core",
@@ -1867,7 +1892,7 @@
         },
         {
           "slug": "age-ratings",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Age ratings",
           "level": "core",
@@ -1896,7 +1921,7 @@
       "items": [
         {
           "slug": "running-a-playtest",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Running a playtest",
           "level": "intro",
@@ -1914,7 +1939,7 @@
         },
         {
           "slug": "bug-reports-and-triage",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Bug reports and triage",
           "level": "intro",
@@ -1932,7 +1957,7 @@
         },
         {
           "slug": "embedded-qa",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Testers inside the team",
           "level": "core",
@@ -1950,7 +1975,7 @@
         },
         {
           "slug": "automated-gameplay-tests",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Automated gameplay tests",
           "level": "deep",
@@ -1972,7 +1997,7 @@
         },
         {
           "slug": "store-review-and-compatibility",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Store review and compatibility checks",
           "level": "core",
@@ -1993,13 +2018,14 @@
     {
       "id": "next-accessibility",
       "title": "Next: accessibility and localization",
-      "description": "Let more people play. The course has no lessons on either yet.",
+      "description": "Let more people play: accessibility options, and text that is ready for translation.",
       "items": [
         {
           "slug": "planning-accessibility",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Accessibility from the start",
+          "chapter": "access",
           "level": "intro",
           "summary": "Which barriers stop people from playing, and which options remove them.",
           "sources": [
@@ -2015,9 +2041,10 @@
         },
         {
           "slug": "readable-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text people can read",
+          "chapter": "access",
           "level": "intro",
           "summary": "Size, contrast and spacing on a TV, a monitor and a handheld.",
           "sources": [
@@ -2029,9 +2056,10 @@
         },
         {
           "slug": "subtitles-and-captions",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Subtitles and captions",
+          "chapter": "access",
           "level": "intro",
           "summary": "Show speech and important sounds clearly: speaker names, line length and background.",
           "sources": [
@@ -2043,9 +2071,10 @@
         },
         {
           "slug": "more-than-one-cue",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "More than color, more than sound",
+          "chapter": "access",
           "level": "core",
           "summary": "Never put important information in only one color or only one sound.",
           "sources": [
@@ -2057,9 +2086,10 @@
         },
         {
           "slug": "remappable-controls",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Controls people can change",
+          "chapter": "access",
           "level": "core",
           "summary": "Remapping, hold or toggle, and playing without fast presses.",
           "sources": [
@@ -2071,9 +2101,10 @@
         },
         {
           "slug": "photosensitivity",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Flashing and photosensitivity",
+          "chapter": "access",
           "level": "core",
           "summary": "Which flashes are dangerous, and how to measure them in your own game.",
           "sources": [
@@ -2085,9 +2116,10 @@
         },
         {
           "slug": "localization-ready-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text that survives translation",
+          "chapter": "access",
           "level": "core",
           "summary": "Longer words, plurals and word order: prepare strings before translators see them.",
           "sources": [
@@ -2103,9 +2135,10 @@
         },
         {
           "slug": "pseudolocalization",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Pseudolocalization",
+          "chapter": "access",
           "level": "core",
           "summary": "Fake a translation to find layout problems before paying for a real one.",
           "sources": [

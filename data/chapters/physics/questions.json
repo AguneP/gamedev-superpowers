@@ -84,6 +84,93 @@
   ],
   "why": "A negative increment can undo an excessive warm start while the total contact force remains repulsive."
  },
+ "solver-comparison": {
+  "question": "A crane's 2,000 kg load on a chain of 5 kg links stretches badly. Solver time is already at budget. What do you try first?",
+  "answers": [
+   "Spend the same solver time as more substeps with one solve each",
+   "Spend the same solver time as more iterations inside one long step",
+   "Raise the contact push-out frequency well above the physics rate"
+  ],
+  "why": "At equal work, shorter steps usually reduce stretch more than extra iterations. The mass ratio stays the root problem, so measure stretch after the change and consider heavier links.",
+  "practice": [
+   {
+    "question": "Solver B beats solver A at 4 iterations each, but B visits every constraint twice as often per iteration. What is the fair test?",
+    "answers": [
+     "Give both the same solver milliseconds and compare the same failure metrics",
+     "Give both the same iteration count and compare how stable the stacks look",
+     "Give both the same substep count and compare which one uses less memory"
+    ],
+    "why": "An iteration is not a unit of work. Match the time, then compare overlap, stretch and energy."
+   },
+   {
+    "question": "Soft contacts push overlap out well, but boxes leave a resting pile with a small hop. Which part is most likely missing?",
+    "answers": [
+     "A second solve with the bias off, so the push-out speed does not persist",
+     "A higher contact frequency, so the push-out finishes within one substep",
+     "A fresh contact search each substep, so the anchors never go out of date"
+    ],
+    "why": "The soft bias gives bodies separating speed. The relax pass removes it from the velocities after positions have moved."
+   }
+  ]
+ },
+ "multicore-physics": {
+  "question": "Moving from 4 to 16 cores barely helps your demolition scene, where one collapsed tower touches everything. What is the likely limit?",
+  "answers": [
+   "The tower is one island, so its constraints need splitting into batches",
+   "The broadphase is one tree, so its pairs cannot be found on other cores",
+   "The islands are numbered serially, so that loop now fills the whole step"
+  ],
+  "why": "Island-level jobs give nothing when there is one island. Split it into groups of constraints that write different bodies, or break the contact between parts of the pile.",
+  "practice": [
+   {
+    "question": "AI raycasts on worker threads stall while a streamed block is added to the world. What change addresses the cause?",
+    "answers": [
+     "Build the block's tree off thread and link it in without a world lock",
+     "Add the block one body per frame so that each lock is held more briefly",
+     "Move all raycasts to the main thread so that they never overlap physics"
+    ],
+    "why": "Bulk building off thread and a short atomic link keeps queries running. One body at a time gives a badly shaped tree."
+   },
+   {
+    "question": "A replay desyncs only on machines with more cores. Contacts are solved in the order narrowphase jobs report them. What do you fix?",
+    "answers": [
+     "Sort contacts and constraints by stable ids before building the solve",
+     "Pin every narrowphase job to one core so that they finish in one order",
+     "Raise the iteration count until any solve order converges to one answer"
+    ],
+    "why": "Gauss-Seidel results depend on order. Make the order a function of the data, not of scheduling."
+   }
+  ]
+ },
+ "simd-contact-solving": {
+  "question": "Your wide solver is correct on a pyramid but jitters randomly when many crates rest on one moving platform. What do you check?",
+  "answers": [
+   "Whether lanes write velocity to the platform, which the colors ignore",
+   "Whether the lane width is too large for the number of crates resting on it",
+   "Whether the coloring is rebuilt often enough while the platform is moving"
+  ],
+  "why": "Bodies the coloring treats as unwritable can appear many times in a color. Any store to them is a race, so scatter to dynamic bodies only.",
+  "practice": [
+   {
+    "question": "A wrecking ball touches 300 pieces of debris at once. What should the coloring do with its contacts?",
+    "answers": [
+     "Fill the available colors and solve the rest in a serial overflow set",
+     "Add one color per contact so that every one of them can stay in a wide lane",
+     "Solve all of them in one color and average the changes to the ball's velocity"
+    ],
+    "why": "One body can appear once per color, so 300 contacts need 300 colors. A capped count plus a serial remainder keeps the sync cost bounded."
+   },
+   {
+    "question": "AVX2 gave 14% over SSE2 although it is twice as wide. What is the sensible next step?",
+    "answers": [
+     "Profile gather, scatter and memory stalls before going any wider",
+     "Move to 16 lanes so that the arithmetic share of the frame keeps falling",
+     "Drop back to scalar code, since the width of the registers has not mattered"
+    ],
+    "why": "Random access to body data does not get wider. Both SIMD versions were far ahead of scalar."
+   }
+  ]
+ },
  "position-based-dynamics": {
   "question": "An isolated XPBD spring still stiffens on every extra pass. The multiplier starts at zero inside the pass loop. Where should it reset?",
   "answers": [
@@ -92,6 +179,35 @@
    "Only when the spring returns to its rest length"
   ],
   "why": "The multiplier records corrections already made during this substep. Losing it makes the next pass forget the compliant balance."
+ },
+ "xpbd-rigid-bodies": {
+  "question": "In your XPBD solver a 10 kg crate slides a tenth as far as a 1 kg crate on the same floor. Where do you look?",
+  "answers": [
+   "The friction velocity change, which needs the generalized inverse mass",
+   "The static friction test, which needs the previous step's normal force",
+   "The substep count, which needs to grow with the mass of the sliding body"
+  ],
+  "why": "Friction impulse grows with mass and the velocity change is that impulse times inverse mass, so sliding distance must not depend on mass.",
+  "practice": [
+   {
+    "question": "Two bodies joined at a point drift apart faster every step, although each correction has the right size. What is the likely fault?",
+    "answers": [
+     "The error vector points from body 1 to body 2 instead of the reverse",
+     "The compliance is zero, so the multiplier has nothing to damp it with",
+     "The quaternion is renormalized too often, which undoes each rotation"
+    ],
+    "why": "The update moves body 1 against the error vector. A reversed error makes every correction add to the gap."
+   },
+   {
+    "question": "A marble sculpture is correct, but a resting stack of crates in the same solver slowly buzzes apart. What fits the method's limits?",
+    "answers": [
+     "Damping or a velocity solver for piles, since current normals can jitter them",
+     "Fewer substeps for the whole scene, so that the stack receives less motion",
+     "A larger restitution cutoff only, since bounce is the single source of energy"
+    ],
+    "why": "The authors list stacking stability under updated constraint directions as an open problem. Test piles early."
+   }
+  ]
  },
  "cloth-simulation": {
   "question": "A flag collapses sideways although every horizontal and vertical thread is the right length. What is underconstrained?",
@@ -130,5 +246,34 @@
    "Sum unsigned triangle areas once after the final frame"
   ],
   "why": "A global sum can hide one local fold. Winding changes sign at inversion, making it a useful per-cell diagnostic."
+ },
+ "vertex-block-descent": {
+  "question": "A VBD chain of soft springs joined by a few springs 10,000 times stiffer stretches far too much at 100 iterations. Why?",
+  "answers": [
+   "Large stiffness ratios converge slowly when each vertex is solved alone",
+   "Large mass ratios converge slowly when each vertex is solved on its own",
+   "Large time steps make the implicit energy lose its minimum for stiff springs"
+  ],
+  "why": "The paper shows exactly this failure for stiffness ratios, while mass ratios are handled well. Reduce the ratio, add substeps or use an augmented method.",
+  "practice": [
+   {
+    "question": "Soft blocks resting on the floor sink into it at the start of every step when you guess x = y. What is the better guess?",
+    "answers": [
+     "Add only as much gravity as the vertex actually accelerated by last step",
+     "Start from the previous position for every vertex, whether it is falling",
+     "Add gravity twice so that the contact springs load up in the first pass"
+    ],
+    "why": "A resting vertex did not accelerate, so it starts where it was. A falling one did, so it starts where gravity takes it."
+   },
+   {
+    "question": "You add collisions found during play and do not want to recolor. What keeps the parallel loop free of races?",
+    "answers": [
+     "Write each color into a second buffer and copy it back after the pass",
+     "Lock both vertices of a contact while either of them is being solved",
+     "Skip the contact force whenever the two vertices happen to share a color"
+    ],
+    "why": "Readers see last positions of same-colored neighbors, which is a local Jacobi step. The paper finds such pairs rare."
+   }
+  ]
  }
 }

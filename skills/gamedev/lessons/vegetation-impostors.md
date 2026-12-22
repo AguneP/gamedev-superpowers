@@ -51,3 +51,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Billboard Renderer component reference](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity Technologies, 2025). Unity's built-in billboard LOD for trees and how it plugs into the LOD Group.
 - [Visibility ranges (HLOD)](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) (Godot Engine, 2025). Swapping a mesh for a cheaper stand-in by distance with fade margins, Godot's way of building impostor LOD.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 13 Beyond Polygons (impostors and billboards)). The textbook treatment of billboards, impostors and their error metrics.
+- [Rendering the World of Far Cry 4](https://www.youtube.com/watch?v=rD6KcxcCl_8) (Stephen McAuley (Ubisoft Montreal), 2015, From 30:30). A shipped tree impostor: views from around and above, albedo, normals and material so it lights like the mesh, and a tessellated card displaced by the captured depth.
+
+Shipped games:
+
+- **Far Cry 4**: Each tree is captured from eight sides and from above, storing albedo, normals, material and depth. The impostor is a 16×16 grid displaced by that depth, which helps side lighting and blends intersecting trees better. [Rendering the World of Far Cry 4](https://www.youtube.com/watch?v=rD6KcxcCl_8)

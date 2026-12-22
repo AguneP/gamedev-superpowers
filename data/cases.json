@@ -153,14 +153,16 @@
    "network-interpolation",
    "fixed-timestep",
    "data-oriented-design",
-   "entity-component-system"
+   "entity-component-system",
+   "untangling-the-update-loop"
   ],
-  "takeaway": "An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter.",
-  "problem": "Fast-paced abilities and competitive hit detection fall apart when client prediction and server reconciliation cannot cleanly rewind gameplay state.",
-  "tradeoff": "Pairing a fixed simulation tick with an ECS layout makes resimulation clean and predictable, but requires every gameplay system to be built around clean state separation."
+  "takeaway": "An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame.",
+  "problem": "Fast abilities and competitive hit detection need a game state that can be rewound and simulated again. Some systems also kept state of their own behind global accessors, and when the killcam added a second game world, that code broke.",
+  "tradeoff": "The rules force problems to be solved in particular ways, and every gameplay system has to follow them. Ford's case is that the result is consistent, decoupled code that can be maintained."
  },
  {
   "game": "Marvel's Spider-Man",
+  "console": "playstation-4",
   "studio": "Insomniac Games",
   "title": "'Marvel's Spider-Man': A Technical Postmortem",
   "by": "Elan Ruskin",
@@ -178,6 +180,7 @@
  },
  {
   "game": "Ghost of Tsushima",
+  "console": "playstation-4",
   "studio": "Sucker Punch Productions",
   "title": "Zen of Streaming: Building and Loading 'Ghost of Tsushima'",
   "by": "Adrian Bentley",
@@ -195,6 +198,7 @@
  },
  {
   "game": "Horizon Zero Dawn",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "GPU-Based Run-Time Procedural Placement in 'Horizon: Zero Dawn'",
   "by": "Jaap van Muijden",
@@ -303,6 +307,7 @@
  },
  {
   "game": "Halo: Reach",
+  "console": "xbox-360",
   "studio": "Bungie",
   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
   "by": "David Aldridge",
@@ -339,6 +344,7 @@
  },
  {
   "game": "The Last of Us",
+  "console": "playstation-3",
   "studio": "Naughty Dog",
   "title": "Aural Immersion: Audio Technology in The Last of Us",
   "by": "Jonathan Lanier",
@@ -384,7 +390,8 @@
    "render-scale",
    "reprojection",
    "frame-budget",
-   "vr-frame-budget"
+   "vr-frame-budget",
+   "vr-stereo-tricks"
   ],
   "takeaway": "Fixed foveated rendering, radial density masking, adaptive quality and reprojection keep a VR app at 90 fps across a range of GPUs.",
   "problem": "Dropping below 90 fps in VR causes immediate visual discomfort, yet stereo rendering multiplies pixel shading work.",
@@ -729,7 +736,8 @@
    "frame-budget",
    "anti-aliasing",
    "vr-frame-budget",
-   "motion-to-photon"
+   "motion-to-photon",
+   "vr-stereo-tricks"
   ],
   "takeaway": "Instanced stereo halves API calls, a stencil hidden-area mesh skips pixels you cannot see, and starting submission 2 ms before vsync ('running start') fills GPU bubbles at 90 Hz.",
   "problem": "Rendering two high-resolution eyes separately doubles CPU draw overhead and wastes shading on headset lens corners you cannot see.",
@@ -850,7 +858,8 @@
   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
   "concepts": [
    "coyote-time",
-   "input-buffering"
+   "input-buffering",
+   "forgiveness-mechanics"
   ],
   "takeaway": "Late jumps count, early presses are remembered, and gravity halves at the peak of a held jump. Thorson lists each forgiveness trick and the mistake it absorbs.",
   "problem": "Strict frame-exact jump checks punish human reaction latency and make players blame the controls instead of themselves.",
@@ -881,6 +890,7 @@
   "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences",
   "concepts": [
    "simulation-islands",
+   "multicore-physics",
    "rigid-bodies"
   ],
   "takeaway": "Jolt splits physics work into jobs. Independent groups can make progress in parallel, while one large connected group needs a different scheduling strategy.",
@@ -920,6 +930,7 @@
  },
  {
   "game": "Call of Duty: Advanced Warfare",
+  "console": "xbox-one",
   "studio": "Sledgehammer Games / Activision",
   "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
   "by": "Jorge Jimenez",
@@ -953,6 +964,7 @@
  },
  {
   "game": "Killzone Shadow Fall",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "Reflections and Volumetrics of Killzone Shadow Fall",
   "by": "Michal Valient",
@@ -969,6 +981,7 @@
  },
  {
   "game": "Dreams",
+  "console": "playstation-4",
   "studio": "Media Molecule",
   "title": "Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for Dreams PS4",
   "by": "Alex Evans",
@@ -984,6 +997,7 @@
  },
  {
   "game": "Horizon Zero Dawn",
+  "console": "playstation-4",
   "studio": "Guerrilla Games",
   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
   "by": "Andrew Schneider, Nathan Vos",
@@ -1147,7 +1161,8 @@
   "year": 2015,
   "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
   "concepts": [
-   "toon-shading"
+   "toon-shading",
+   "xrd-2d-look-3d"
   ],
   "problem": "A small change in a surface normal can flip a whole patch of a face from light to dark when shading has only two tones.",
   "takeaway": "The artists edited the direction of the normals and used a vertex color channel to move the shadow threshold. Follow the edge of a cheek shadow as the head turns to see why both controls matter.",
@@ -1171,6 +1186,7 @@
  },
  {
   "game": "The Order: 1886",
+  "console": "playstation-4",
   "studio": "Ready At Dawn",
   "title": "The Order: 1886 – A closer look at Ready At Dawn’s stunning PS4 exclusive",
   "by": "Fred Dutton interviewing Ru Weerasuriya",
@@ -1322,6 +1338,7 @@
  },
  {
   "game": "Uncharted: Drake’s Fortune",
+  "console": "playstation-3",
   "studio": "Naughty Dog",
   "title": "Creating a Character in Uncharted: Drake’s Fortune",
   "by": "Christian Gyrling",
@@ -1349,5 +1366,994 @@
   "problem": "Adding more captured movements made the animation tree harder to manage. Actors could not record every possible way of joining those movements.",
   "takeaway": "Choreograph let the team search captured motion for reusable segments and stitch them together. A player could move from a walk to a jog without a separate rule for each possible starting pose.",
   "tradeoff": "Storing more motion increases memory use. Ubisoft discusses learned motion matching as a research direction in this interview and explicitly distinguishes it from the system shipped in Far Cry 6."
+ },
+ {
+  "game": "Mortal Kombat X and Injustice 2",
+  "studio": "NetherRealm Studios",
+  "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+  "by": "Michael Stallone",
+  "venue": "GDC",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=7jb0FOcImdg",
+  "concepts": [
+   "rollback-netcode"
+  ],
+  "problem": "With lockstep, input delay followed the connection and in the studio's previous game swung between 5 and 20 frames. Mortal Kombat X had to move to rollback in a patch.",
+  "takeaway": "The games send only pad input, hold input latency at 3 frames and ride out round trips of up to 333 ms. A 7-frame rollback means simulating 8 frames in 16.66 ms, so cosmetic work such as particles and cloth stopped rerunning on resimulated frames. Gameplay systems should drive what is on screen and never depend on it.",
+  "tradeoff": "The first release took four to twelve engineers nine months. CPU time at idle went from 9–10 ms to about 30 ms before optimization, and shipped Injustice 2 ran a 7-frame rollback in about 13 ms. Saving state only for the confirmed frame helped the worst case and made the average worse."
+ },
+ {
+  "game": "VALORANT",
+  "studio": "Riot Games",
+  "title": "VALORANT's 128-Tick Servers",
+  "by": "Brent Randall",
+  "venue": "Riot Games Tech Blog",
+  "year": 2020,
+  "url": "https://technology.riotgames.com/news/valorants-128-tick-servers",
+  "concepts": [
+   "tick-rate-bandwidth"
+  ],
+  "problem": "So that a defender has time to react to someone rounding a corner, the team required 128-tick servers. Hosting them affordably meant a 2.34 ms budget per frame, and early builds took 50 ms.",
+  "takeaway": "Give each subsystem a budget and track it. Sending remote procedure calls when state changes, in place of polling replicated variables, was often 100 to 10,000 times faster. The server animates every fourth frame, interpolates when it rewinds to check a hit, and skips animation during the buy phase.",
+  "tradeoff": "With remote calls, designers and engineers have to think harder about where each one goes and handle cases such as a reconnecting player."
+ },
+ {
+  "game": "Overwatch",
+  "studio": "Blizzard Entertainment",
+  "title": "Overwatch - The Elusive Goal: Play by Sound",
+  "by": "Scott Lawlor and Tomas Neumann",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+  "concepts": [
+   "hrtf-spatial-audio",
+   "sound-occlusion"
+  ],
+  "problem": "Sound had to tell a player where the danger was. On-or-off occlusion could not: an enemy a few meters above, in another room, was still heard, and players spun around looking for them.",
+  "takeaway": "Using the path data built for flying AI, the game compares the walkable route to a sound with the straight line and muffles by the length of the detour: 6 m counts as 30% and 20 m as fully occluded. For direction on headphones it added Dolby Atmos, so players can pick out an enemy above them.",
+  "tradeoff": "Atmos over headphones took about a year of work with Audiokinetic and Dolby, and at the time of the talk it was PC only and about to enter beta."
+ },
+ {
+  "game": "INSIDE",
+  "studio": "Playdead",
+  "title": "Temporal Reprojection Anti-Aliasing in INSIDE",
+  "by": "Lasse Jon Fuglsang Pedersen",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+  "concepts": [
+   "temporal-reprojection"
+  ],
+  "problem": "Fine geometry, stacked transparent layers and a camera that never quite stops made the image crawl. Reusing past frames calms it, but history can be wrong, and the transparent layers have no motion vectors.",
+  "takeaway": "Reproject with a velocity buffer, taking the velocity of the closest sample in a 3×3 neighborhood so that edges move with the object in front. Clip the history color to the colors around the current pixel, and jitter with 16 samples of a Halton (2,3) sequence.",
+  "tradeoff": "Clipping could drop history for a frame on fast motion at low resolution or frame rate, which they hid with motion blur that fades in from a velocity of 2 to full at 15. The pass cost about 1.7 ms on Xbox One, with room left to optimize."
+ },
+ {
+  "game": "Dead Cells",
+  "studio": "Motion Twin",
+  "title": "Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells",
+  "by": "Thomas Vasseur",
+  "venue": "Game Developer",
+  "year": 2018,
+  "url": "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-",
+  "concepts": [
+   "sprite-sheet-animation"
+  ],
+  "problem": "For a year one artist made all of the game's art and could not redraw animations by hand each time the design changed.",
+  "takeaway": "Model the character roughly in 3D, animate it from key poses, and let a small in-house tool render it at about 50 pixels tall without antialiasing, exporting each frame as a PNG with a normal map for a toon shader. Retiming an attack means moving keys, and new monsters reuse old parts.",
+  "tradeoff": "Pixels flicker, which the team had not solved, and there is less detail than in hand-drawn art. They chose movement over detail."
+ },
+ {
+  "game": "Return of the Obra Dinn",
+  "studio": "Lucas Pope",
+  "title": "Return of the Obra Dinn devlog: dithering",
+  "by": "Lucas Pope",
+  "venue": "TIGSource devlog",
+  "year": 2017,
+  "url": "https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742",
+  "concepts": [
+   "ordered-dithering"
+  ],
+  "problem": "The game renders in 8-bit grayscale and thresholds to 1-bit. With the pattern fixed to the screen, anything that moved dissolved into swimming pixels, which was uncomfortable at full screen.",
+  "takeaway": "Map the dither pattern onto a sphere around the camera so that it stays on the scene as the view turns, then threshold at twice the resolution and downsample to control the aliasing. An 8×8 Bayer matrix and 128×128 blue noise serve different surfaces.",
+  "tradeoff": "The pattern holds when the camera turns, not when it moves. Dots grow toward the screen edges and the downsampled image is no longer strictly 1-bit. Pope put about 100 hours into it."
+ },
+ {
+  "game": "Micro Mages",
+  "studio": "Morphcat Games",
+  "title": "How we fit an NES game into 40 Kilobytes",
+  "by": "Morphcat Games",
+  "venue": "Morphcat Games on YouTube",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=ZWQ0591PAxM",
+  "concepts": [
+   "tiles-and-sprites",
+   "tile-reuse"
+  ],
+  "problem": "A four-player climbing platformer with large bosses had to fit the 40 KB an NES sees without bank switching, 8 KB of it graphics, and the console draws at most eight sprites on a line.",
+  "takeaway": "Small player sprites stay under the line limit and leave tile space. A boss is split into parts that reuse and flip tiles, taking its top from 16 tiles to 4. Levels are tiles built of smaller tiles, 60 bytes a screen instead of 960, and mirroring halves that to 30.",
+  "tradeoff": "Plain mirroring made levels bland, so spare bits shift the mirror axis row by row. Hard mode changes palettes and a few key tiles, about 7 bytes a screen, because new levels would not fit."
+ },
+ {
+  "game": "Diablo",
+  "studio": "Blizzard North",
+  "title": "'Diablo': A Classic Game Postmortem",
+  "by": "David Brevik",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+  "concepts": [
+   "prerendered-views",
+   "palette-tricks"
+  ],
+  "problem": "Art modeled in 3D had to be drawn as 2D sprites in 256 colors, and dungeons had to be lit square by square.",
+  "takeaway": "Render the models into sprite sheets and map them onto a fixed palette: 128 colors for backgrounds and 128 for everything else, arranged in 16-color ramps from dark to light. Lighting becomes a byte lookup, with up to 16 light levels and the upper half of a color's index giving its hue.",
+  "tradeoff": "Brevik thinks the even split was probably unbalanced, and that something like 64 colors for backgrounds would have left more for the characters and effects."
+ },
+ {
+  "game": "Another World",
+  "studio": "Éric Chahi / Delphine Software",
+  "title": "Classic Game Postmortem - Another World",
+  "by": "Eric Chahi",
+  "venue": "GDC",
+  "year": 2011,
+  "url": "https://www.youtube.com/watch?v=JFaOYYSxSEA",
+  "concepts": [
+   "palette-tricks"
+  ],
+  "problem": "Chahi wanted large cinematic pictures from little memory, with only 16 colors on screen.",
+  "takeaway": "Draw with polygons, which cover much of the screen with little data, and treat the palette as design work: the first one took a full week, colors serve both scenery and characters (the hero's skin tone is also the sunset), and a special transparency color produces light effects.",
+  "tradeoff": "Sixteen colors are very restrictive, so each has to be used to the full."
+ },
+ {
+  "game": "Shovel Knight",
+  "studio": "Yacht Club Games",
+  "title": "Breaking the NES for Shovel Knight",
+  "by": "David D'Angelo",
+  "venue": "Game Developer",
+  "year": 2014,
+  "url": "https://www.gamedeveloper.com/design/breaking-the-nes-for-shovel-knight",
+  "concepts": [
+   "parallax-layers"
+  ],
+  "problem": "The team wanted an NES look with modern play. On the real console, scrolling backgrounds at different speeds took tricks such as bands that never overlap or animated tiles.",
+  "takeaway": "Break the rule on purpose: an average of five to six background layers. The depth made the gameplay layer easier to read and gave the 3DS version's stereoscopic screen more to show.",
+  "tradeoff": "This is more than an NES did. The team accepted it because it felt like the next step the console would have taken."
+ },
+ {
+  "game": "F-Zero",
+  "studio": "Nintendo",
+  "title": "Nintendo Classic Mini: SNES developer interview – Volume 2: F-ZERO",
+  "by": "Kazunobu Shimizu, Yasunari Nishida and Takaya Imamura",
+  "venue": "Nintendo UK",
+  "year": 2017,
+  "url": "https://www.nintendo.co.uk/News/2017/September/Nintendo-Classic-Mini-SNES-developer-interview-Volume-2-F-ZERO-1277331.html",
+  "concepts": [
+   "mode-7"
+  ],
+  "problem": "A new console could rotate and scale a background, but the team could not render 3D buildings or polygon vehicles for a futuristic racer.",
+  "takeaway": "Rotate the Mode 7 track in the bottom four-fifths of the screen and show distant scenery in the top fifth. Design around what is missing: a course floating above a city needs no building shadows, and round guard beams look the same from every angle.",
+  "tradeoff": "Each vehicle was drawn by hand from many angles. Turning tyres would have multiplied the frames, so the machines lost their tyres and hover."
+ },
+ {
+  "game": "Halo 2600",
+  "studio": "Ed Fries (homebrew)",
+  "title": "Interview: Ed Fries reveals Halo 2600",
+  "by": "Ed Fries",
+  "venue": "Video Games Daily",
+  "year": 2010,
+  "url": "https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2",
+  "concepts": [
+   "racing-the-beam"
+  ],
+  "problem": "The Atari 2600 has 128 bytes of RAM and no picture in memory: code sets graphics registers as each line is drawn, with 76 CPU cycles a line. The whole game had about 4 KB.",
+  "takeaway": "Most rooms use a two-line kernel. The boss room switches to a one-line kernel, which halves the hero's height and makes the room feel big. Three boss missiles share one hardware missile by taking turns over three frames, and writing HMOVE at cycle 74 removes the black marks at the left edge.",
+  "tradeoff": "The one-line kernel has to do its work in 76 cycles instead of two lines' worth, and the shared missiles flicker. The game filled its space, so each fix meant rewriting code to be smaller."
+ },
+ {
+  "game": "Pong",
+  "studio": "Atari",
+  "title": "Transcript of an interview with Allan E. Alcorn",
+  "by": "Allan Alcorn",
+  "venue": "Smithsonian Lemelson Center",
+  "year": 2018,
+  "url": "https://www.si.edu/media/NMAH/NMAH-AC1498_Transcript_AllanAlcorn.pdf",
+  "concepts": [
+   "arcade-hardware"
+  ],
+  "problem": "Paddles, net, score and a bouncing ball, as first specified, were no fun: a slow ball was boring and a faster one could not be started.",
+  "takeaway": "A circuit counts paddle hits and raises the ball's horizontal speed in three steps. For sound, Alcorn gated out tones that already existed in the circuit that generates the television sync signal.",
+  "tradeoff": "A quirk of how a 555 timer was used stopped the paddles short of the top of the screen. Alcorn knew the fix and left the gap in, because without it two good players could play forever and hold the machine."
+ },
+ {
+  "game": "Crash Bandicoot",
+  "studio": "Naughty Dog",
+  "title": "Making Crash Bandicoot – part 3",
+  "by": "Andy Gavin",
+  "venue": "All Things Andy Gavin",
+  "year": 2011,
+  "url": "https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/",
+  "concepts": [
+   "hardware-generations"
+  ],
+  "problem": "Artists built levels of 8 to 16 MB for a console with 2 MB of RAM, and the sharp 512×240 video mode the team chose left little memory for textures.",
+  "takeaway": "A virtual memory system fitted the levels into RAM, compressors of about 10:1 helped bring 128 MB of level data down to 12, and a custom packer arranged the textures. Characters were mostly shaded polygons without textures, which looked better at their size.",
+  "tradeoff": "The machinery was complex and slow to work with: levels often took several hours to process on a farm of five to eight machines."
+ },
+ {
+  "game": "Tennis for Two",
+  "studio": "Brookhaven National Laboratory",
+  "title": "The First Video Game?",
+  "by": "Brookhaven National Laboratory, quoting William Higinbotham",
+  "venue": "Brookhaven National Laboratory",
+  "year": 2008,
+  "url": "https://www.bnl.gov/about/history/firstvideo.php",
+  "concepts": [
+   "first-video-games"
+  ],
+  "problem": "Higinbotham saw that most science exhibits just sat there, and wanted something visitors could play with at the lab's 1958 open day.",
+  "takeaway": "An analog computer whose manual showed how to plot a bouncing ball did the physics. Four amplifiers moved the ball, six detected the ground and net and passed control to the other player, and transistors switched court, net and ball on an oscilloscope at 36 Hz so that they looked like one picture.",
+  "tradeoff": "The three parts of the picture had to take turns on the scope. The design took about two hours to lay out and the machine about three weeks to build."
+ },
+ {
+  "game": "Spacewar!",
+  "studio": "MIT",
+  "title": "The Origin of Spacewar",
+  "by": "J. M. Graetz",
+  "venue": "Creative Computing",
+  "year": 1981,
+  "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+  "concepts": [
+   "spacewar-gravity"
+  ],
+  "problem": "A star with gravity gave the game strategy, but the calculation pushed the computer past a flicker-free display.",
+  "takeaway": "Dan Edwards bought the time back by compiling each ship's outline into a short program at the start of a game, in place of reading the outline table every frame. Only as much gravity as the machine could afford went in: the pull on two ships.",
+  "tradeoff": "Torpedoes ignore the star, so a shot passes straight through it. Whipping around the star also gave a ship more energy than physics allows, and it stayed because it made the game more interesting."
+ },
+ {
+  "game": "Streets of Rage 2",
+  "studio": "Ancient",
+  "title": "3Dベア・ナックルＩＩ配信記念特別企画【パート１】",
+  "by": "Ancient",
+  "venue": "Ancient company blog (Japanese)",
+  "year": 2015,
+  "url": "http://ancgames.blog28.fc2.com/blog-entry-55.html",
+  "concepts": [
+   "crt-blending",
+   "pixel-aspect-ratio"
+  ],
+  "problem": "The Mega Drive allowed four palettes of 16 colors and no translucency, its pixels at 320×224 are slightly tall, and the art would be seen on televisions that blur.",
+  "takeaway": "The design documents told artists to draw 107×100 pixels to get a square. Spotlights are a checkerboard of solid and clear pixels that a television blends into a see-through beam, and bold colors plus that bleed gave the picture contrast.",
+  "tradeoff": "On a sharp modern screen the checkerboard no longer blends and looks dirty."
+ },
+ {
+  "game": "Marvel’s Spider-Man",
+  "studio": "Insomniac Games",
+  "title": "Concrete Jungle Gym: Building Traversal in Marvel's Spider-Man",
+  "by": "Doug Sheahan",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=OEaGEaCUq3g",
+  "concepts": [
+   "what-is-game-feel"
+  ],
+  "problem": "The first physics-based swing worked as designed, yet players felt they had little control. The pendulum kept pulling them toward the side of the street where the web was attached, and they zigzagged.",
+  "takeaway": "Insomniac kept the physics and added assists meant to go unnoticed. The simulation swings from a pivot moved away from the wall while the web still touches it, and camera pitch and field of view change to sell the arc and the speed.",
+  "tradeoff": "The cheats had a limit: Sheahan reports that players noticed, and often disliked, help that strayed too far from real physics. The camera roll on turns had to stay small because of motion sickness, with an option to turn it off."
+ },
+ {
+  "game": "Move or Die",
+  "studio": "Those Awesome Guys",
+  "title": "Game Feel: Why Your Death Animation Sucks",
+  "by": "Nicolae Berbece",
+  "venue": "GDC Europe 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=pmSAG51BybY",
+  "concepts": [
+   "juice-and-feedback-layers"
+  ],
+  "problem": "Stripped to movement and a death rule, as the talk starts, a stomped player just vanishes and beating an opponent does not feel rewarding.",
+  "takeaway": "Berbece rebuilds the death one layer at a time: animation, stacked impact sounds, paint that stays on the level, particles, screen shake, a shockwave and controller rumble. The loud effects also tell players that someone died elsewhere on the screen.",
+  "tradeoff": "More was not always better. Berbece tones the shake down, keeps repeated movement sounds quiet and pitch-varied, and leaves out footsteps because four small, fast characters would make too much noise."
+ },
+ {
+  "game": "Dreamscaper",
+  "studio": "Afterburner Studios",
+  "title": "Dreamscaper: Killer Combat on an Indie Budget",
+  "by": "Ian Cofino",
+  "venue": "GDC 2022",
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+  "concepts": [
+   "hit-stop",
+   "screen-shake",
+   "invincibility-frames"
+  ],
+  "problem": "A small team chose a distant, fixed combat camera to limit scope, and it weakened the impact of player feedback. Combat also had to stay fair when players needed to get out of trouble.",
+  "takeaway": "Player hits freeze attacker and target for about 115 ms while effects and camera keep moving, eased in and out by a curve. Shake depends on the kind of attack, and the dodge is invincible from the start, for a generous time.",
+  "tradeoff": "Stopping everything dead felt disruptive, so only the two characters freeze and the transition is eased. Shake when the player is hit is much weaker than when an enemy is. Cofino advises letting players adjust or disable it."
+ },
+ {
+  "game": "Tiny Thor",
+  "studio": "Asylum Square",
+  "title": "Camera Logic in a 2D Platformer",
+  "by": "Jochen Heizmann",
+  "venue": "Game Developer blog",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer",
+  "concepts": [
+   "camera-deadzone",
+   "camera-look-ahead"
+  ],
+  "problem": "A camera fixed on the player scrolls up with each jump, which can cause nausea, and feels rough when the player starts or stops running.",
+  "takeaway": "The horizontal zone lets small moves pass, and it shifts with facing and speed to show more ahead. Vertically the camera waits for the player to land, unless a high jump or long fall crosses one of two panic lines.",
+  "tradeoff": "Smoothing makes the camera lag, which is why the zone has to shift. Heizmann estimates the rules work 95% of the time; level rectangles that lock an axis or move the focus handle the rest."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+  "by": "Chris Zimmerman",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+  "concepts": [
+   "attack-phases-and-cancel-windows",
+   "melee-enemy-behaviour"
+  ],
+  "problem": "Enemy wind-ups were slow enough to react to and the quick attack was fast, so players could poke enemies during their wind-ups and win by mashing.",
+  "takeaway": "An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times.",
+  "tradeoff": "No single rule fixed it. The team added shield bearers who block quick attacks, brutes too big to interrupt and many smaller changes, to keep the quick attack fast and strong."
+ },
+ {
+  "game": "Psychonauts 2",
+  "studio": "Double Fine Productions",
+  "title": "Behind the Code: Designing Raz's Jump",
+  "by": "Devin Kelly-Sneed",
+  "venue": "Double Fine blog",
+  "year": 2024,
+  "url": "https://www.doublefine.com/news/devin-article-raz-jump",
+  "concepts": [
+   "jump-arcs-from-height-and-time"
+  ],
+  "problem": "The jump had to reach the height the levels were built around. With one gravity and one launch speed, that height came out floaty and sluggish, or too quick to cover distance and steer.",
+  "takeaway": "Raz's jump is split into launch, two float and fall phases, tuned apart. The shipped ground jump uses 1.45 times default gravity on the way up, 0.26 while floating and 1.5 in the drop.",
+  "tradeoff": "Level designers build on the measured height and distance, so a new move that reaches further can invalidate earlier layouts. The game shipped with about 80 jump assets, each tuned for its own use."
+ },
+ {
+  "game": "Crawl",
+  "studio": "Powerhoof",
+  "title": "Game Design Deep Dive: Creating the striking pixel art of Crawl",
+  "by": "Barney Cumming",
+  "venue": "Game Developer",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-",
+  "concepts": [
+   "easing",
+   "pixel-scaling"
+  ],
+  "problem": "One artist had to draw and animate more than fifty monsters, and the result had to stand out from other pixel-art games.",
+  "takeaway": "Draw screens only about 150 pixels high and spend the time saved on movement. Few of the in-between frames sit halfway between two poses. Most stay close to the pose before or after, with a smear where the blade travels, so each strike snaps. Sprites are also scaled, rotated and placed off the pixel grid on purpose.",
+  "tradeoff": "Leaving the grid gives up the strict retro look. The studio wanted a mix of old and modern, and small drawings were quick enough to throw away and animate again."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Procedural Grass in 'Ghost of Tsushima'",
+  "by": "Eric Wohllaib",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=Ibe1JBF5i5Y",
+  "concepts": [
+   "grass-rendering"
+  ],
+  "problem": "Grass cards tied the wind animation to a whole card and caused too much overdraw at the density Sucker Punch wanted.",
+  "takeaway": "A compute shader writes data for each blade, and each blade is a Bézier curve with 15 vertices near the camera and 7 farther away. A scene considers just over a million blades and draws about 83,000 in about 2.5 ms. Blades are grouped into Voronoi clumps, because random variation alone looked like a golf course.",
+  "tradeoff": "The blades write no velocity, so ambient occlusion is a value that varies along the blade instead of temporal SSAO. Most grass shadows come from raising the terrain in the shadow map and adding screen-space shadows, which can leave hard edges."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'",
+  "by": "Bill Rockenbeck",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=d61_o4CGQd8",
+  "concepts": [
+   "foliage-wind"
+  ],
+  "problem": "The wind guides the player and gameplay can turn it at any time, so the motion of trees and plants could not be baked.",
+  "takeaway": "The wind is mostly one vector toward the goal, its strength varied by Perlin noise, with no fluid simulation. The vertex shader bends each tree on three levels of branches, using branch end points stored in the vertices and a phase taken from each branch's position so neighbors do not sway in step.",
+  "tradeoff": "The extra branch data makes vertices fairly large. In return a tree can have a very large number of branches, and the same sway runs on nearly all greenery, including most distant tree impostors."
+ },
+ {
+  "game": "Atlas",
+  "studio": "Grapeshot Games",
+  "title": "Wakes, Explosions and Lighting: Interactive Water Simulation in 'Atlas'",
+  "by": "Mark Mihelich and Tim Tcheblokov",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=Dqld965-Vv0",
+  "concepts": [
+   "ocean-waves"
+  ],
+  "problem": "In a pirate MMO, every client and a grid of servers had to agree on the same sea, and ships had to float on large waves.",
+  "takeaway": "An FFT ocean that depends only on time and the wave spectrum gives every machine the same surface. Four frequency bands use small FFTs, and the large waves distort the small tiles enough to hide their repeats.",
+  "tradeoff": "Pure physics buoyancy was noisy and unstable, so each ship follows a plane fitted to sampled wave heights through a spring. Water simply tapers off at the shore: prototype Gerstner shore waves were held back because they made docking rafts hard."
+ },
+ {
+  "game": "Far Cry 6",
+  "studio": "Ubisoft",
+  "title": "Simulating Tropical Weather in 'Far Cry 6'",
+  "by": "Emily Zhou and Colin Weick",
+  "venue": "GDC 2022",
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=mGHCOOnI5aE",
+  "concepts": [
+   "weather-effects"
+  ],
+  "problem": "An open island needed sun, fog and storms that change at any time of day, on nine platforms.",
+  "takeaway": "A weather manager reads an hourly forecast of presets for each region. Static props get wet in the deferred lighting pass, masked by a wetness shadow map so covered surfaces stay dry. Characters, weapons and vehicles check their exposure to rain with ray casts.",
+  "tradeoff": "The baked light probes know nothing about clouds, so indirect light fades out under heavy cloud cover. Overcast scenes could look flat, so the team faded fog with cloud cover and capped cumulus coverage at 0.8 even in storms."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft Toronto",
+  "title": "Water Rendering in 'Far Cry 5'",
+  "by": "Branislav Grujic and Cristian Cutocheras",
+  "venue": "GDC 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=4oDtGnQNCx4",
+  "concepts": [
+   "water-shading"
+  ],
+  "problem": "Montana needed fast rivers, rapids and dozens of waterfalls, and flat water with a normal map could not show sloped water.",
+  "takeaway": "Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a color. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it.",
+  "tradeoff": "Writing depth means keeping two depth buffers, with and without water, which the talk warns causes many bugs. The budget was 2 ms of GPU time, and reaching about 1.34 ms with async compute assumes the frame has gaps for that work."
+ },
+ {
+  "game": "Far Cry 4",
+  "studio": "Ubisoft Montreal",
+  "title": "Rendering the World of Far Cry 4",
+  "by": "Stephen McAuley",
+  "venue": "GDC 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=rD6KcxcCl_8",
+  "concepts": [
+   "vegetation-impostors"
+  ],
+  "problem": "Trees needed more detail up close and good impostors far away.",
+  "takeaway": "Each tree is captured from eight sides and from above, storing albedo, normals, material and depth. The impostor is a 16×16 grid displaced by that depth, which helps side lighting and blends intersecting trees better.",
+  "tradeoff": "The captures take a lot of textures for each tree. The impostors looked flat and lifeless next to the simulated near trees, so sine waves move their vertices and per-pixel noise fakes leaf motion."
+ },
+ {
+  "game": "Red Dead Redemption 2",
+  "studio": "Rockstar Games",
+  "title": "Creating the Atmospheric World of Red Dead Redemption 2",
+  "by": "Fabian Bauer",
+  "venue": "SIGGRAPH 2019",
+  "year": 2019,
+  "url": "https://advances.realtimerendering.com/s2019/slides_public_release.pptx",
+  "concepts": [
+   "atmospheric-scattering"
+  ],
+  "problem": "The sky is the main source of natural light, and it had to follow time of day and weather inside a 30 fps frame budget.",
+  "takeaway": "Sky scattering uses precomputed lookup tables with support for the earth's shadow, updated over several frames. Along each ray it is applied once, at a depth weighted by transmittance, and a separate visibility term keeps the light shafts.",
+  "tradeoff": "Applying scattering at every sample would be correct but too expensive. The speaker calls the light shaft shortcut not physically correct, but plausible for very little added cost."
+ },
+ {
+  "game": "The Witcher 3: Wild Hunt",
+  "studio": "CD Projekt Red",
+  "title": "Landscape creation and rendering in REDengine 3",
+  "by": "Marcin Gollent",
+  "venue": "GDC 2014",
+  "year": 2014,
+  "url": "https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf",
+  "concepts": [
+   "terrain-clipmaps"
+  ],
+  "problem": "The engine had to stream height maps larger than 16,384 samples on a side, with less than 0.5 m between vertices.",
+  "takeaway": "Height, control and color data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures.",
+  "tradeoff": "Cave entrances need holes, and a discard turns off early depth rejection. Only the tessellation blocks that contain a hole use it, in a separate draw call, and the rest of the terrain keeps the faster path."
+ },
+ {
+  "game": "Battlefield V",
+  "studio": "EA DICE",
+  "title": "It Just Works: Ray-Traced Reflections in Battlefield V",
+  "by": "Johannes Deligiannis and Jan Schmid",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=ncUNLDQZMzQ",
+  "concepts": [
+   "ray-tracing",
+   "bvh-construction"
+  ],
+  "problem": "Ray-traced reflections went in over about ten months, in the middle of production. The first version was noisy and slow, and keeping every object of one level in the acceleration structure took 64 ms of GPU time to build.",
+  "takeaway": "Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut most of the bottom-level rebuilds. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms.",
+  "tradeoff": "The culling causes occasional popping and missing objects. Alpha-tested trees remained by far the slowest thing to trace."
+ },
+ {
+  "game": "Cyberpunk 2077",
+  "studio": "CD Projekt Red",
+  "title": "Cyberpunk 2077 Ray Tracing: Overdrive Mode - CD PROJEKT RED, RTX Inside The Game Interview",
+  "by": "Jakub Knapik, interviewed by NVIDIA",
+  "venue": "NVIDIA GeForce News",
+  "year": 2023,
+  "url": "https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-mode-interview/",
+  "concepts": [
+   "path-tracing"
+  ],
+  "problem": "The earlier global illumination used probes, mostly 1.5 to 4 m apart, and only a chosen few lights could cast shadows, so other light passed through walls and characters.",
+  "takeaway": "Path tracing lets every light, sometimes hundreds, cast shadows with NVIDIA's RTXDI, and adds indirect diffuse and specular light without a probe grid. Two bounces were chosen as the balance between quality and performance.",
+  "tradeoff": "It began as an idea for Photo Mode until newer NVIDIA technology made real-time play look possible. It needs very powerful hardware and was released as a technology preview."
+ },
+ {
+  "game": "Killzone Shadow Fall",
+  "studio": "Guerrilla Games",
+  "title": "Lighting Killzone: Shadow Fall",
+  "by": "Michal Drobot",
+  "venue": "Digital Dragons 2013",
+  "year": 2013,
+  "url": "https://d3d3g8mu99pzk9.cloudfront.net/MichalDrobot/drobotlightingofkillzoneshadowfall.pdf",
+  "concepts": [
+   "area-lights"
+  ],
+  "problem": "A PlayStation 4 launch game moved to physically based lighting, where every light source has a size and a shape that a point light cannot show.",
+  "takeaway": "Give every light a shape: spheres, discs, rectangles and textured rectangles, each integrated over its area for highlights. Guerrilla reported an easier workflow and high-quality results, and said it was time to say goodbye to point lights.",
+  "tradeoff": "The move to physically based lighting was a big step for the studio: artists had to adapt, with training and workshops."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft Montreal",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5",
+  "by": "Stephen McAuley",
+  "venue": "SIGGRAPH 2018",
+  "year": 2018,
+  "url": "https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "concepts": [
+   "light-units"
+  ],
+  "problem": "Physical light values gave so much contrast that some areas were nearly unplayable, and artists moved lights out of their fixtures and made them too dim.",
+  "takeaway": "Find the cause instead of darkening the sun. Real values show it: a full moon is barely brighter than a 500-lumen bulb 100 m away. Ubisoft made the moon brighter, and used local tone mapping driven by average indirect light to tame the gap between interiors and outdoors.",
+  "tradeoff": "Darkening the sun would also have darkened the sky and the bounce light. The 13 stops available in SDR could not hold the whole range at night, and HDR output helped."
+ },
+ {
+  "game": "The Witness",
+  "studio": "Thekla",
+  "title": "Lightmap Optimizations for iOS",
+  "by": "Ignacio Castaño",
+  "venue": "Ludicon blog",
+  "year": 2017,
+  "url": "https://www.ludicon.com/castano/blog/2017/10/lightmap-optimizations-ios/",
+  "concepts": [
+   "lightmaps"
+  ],
+  "problem": "The PC lightmaps did not fit in the memory budget for iOS.",
+  "takeaway": "Encode them as ETC2 with RGBM, lower the resolution, pack tighter and bake per-vertex light by least squares for small meshes used many times, such as pebbles. At the most expensive location lightmap memory fell from 234 MB to 60 MB, and in the package from 1781 MB to 304 MB.",
+  "tradeoff": "Per-vertex baking exposed bad samples that had stayed hidden before. A stricter threshold caused new artifacts from sloppy geometry, which cost artists time to clean up."
+ },
+ {
+  "game": "Crysis",
+  "studio": "Crytek",
+  "title": "Finding Next Gen: CryEngine 2",
+  "by": "Martin Mittring",
+  "venue": "SIGGRAPH 2007",
+  "year": 2007,
+  "url": "https://advances.realtimerendering.com/s2007/Mittring-Finding_NextGen_CryEngine2(Siggraph07%20Course%20Notes).pdf",
+  "concepts": [
+   "ambient-occlusion"
+  ],
+  "problem": "Precomputed ambient occlusion worked but had trouble with dynamic situations.",
+  "takeaway": "Estimate occlusion from the depth already in a texture, in one full-screen pass. All opaque objects are handled alike in constant time and memory, and reflecting the samples about a random plane at each pixel keeps their number low.",
+  "tradeoff": "It only picks up nearby occluders, and it worked best applied to ambient light alone, because darkening diffuse and specular light changed the look."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima",
+  "by": "Jasmin Patry",
+  "venue": "SIGGRAPH 2021",
+  "year": 2021,
+  "url": "https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf",
+  "concepts": [
+   "image-based-lighting"
+  ],
+  "problem": "Infamous: Second Son's 230 static reflection probes already pushed memory, and Tsushima needed 235 that could be relit as the sky changes.",
+  "takeaway": "Capture albedo, normals and depth cubes offline, then relight one probe a frame in async compute. Far shadow maps could not shadow interiors, so the depth cube is traced for occlusion with 4×4 filtering, which the talk calls crude but cheap.",
+  "tradeoff": "Relighting data is 1.5 times the size of a compressed lit probe, so probes are streamed and at most 128 are relit at a time."
+ },
+ {
+  "engine": "unreal",
+  "game": "Fortnite Battle Royale",
+  "studio": "Epic Games",
+  "title": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4",
+  "by": "Andrew Lauritzen and Ola Olsson",
+  "venue": "Unreal Engine tech blog",
+  "year": 2023,
+  "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4",
+  "concepts": [
+   "shadow-resolution"
+  ],
+  "problem": "A mix of cascades, distance field shadows and a far cascade left distant shadows blurry, with visible transitions.",
+  "takeaway": "Virtual Shadow Maps replaced the whole mix with one path, paired with Nanite. Epic converted most geometry to Nanite, and kept shadow proxy meshes for trees, which still typically have over 60,000 triangles.",
+  "tradeoff": "Caching sun shadows could not always work, so to hold 60 fps they render uncached at about half the resolution target of earlier demos. Epic notes that other games may choose differently."
+ },
+ {
+  "game": "Call of Duty: Black Ops Cold War",
+  "studio": "Treyarch",
+  "title": "Shadows of Cold War: A Scalable Approach to Shadowing",
+  "by": "Kevin Myers",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://research.activision.com/publications/2021/10/shadows-of-cold-war--a-scalable-approach-to-shadowing",
+  "concepts": [
+   "soft-shadows"
+  ],
+  "problem": "The game launched across several generations of hardware, from the original Xbox One and PS4 to newer consoles and PC.",
+  "takeaway": "Scale shadow quality automatically: true ray-traced shadows at the high end, falling back to dynamic-resolution shadow maps that support plausible contact hardening.",
+  "tradeoff": "The shadow map path works within a fixed memory budget and performance target, so resolution goes where it is needed across any number of lights."
+ },
+ {
+  "game": "Tom Clancy's The Division",
+  "studio": "Ubisoft Massive",
+  "title": "Global Illumination in Tom Clancy's The Division",
+  "by": "Nikolay Stefanov",
+  "venue": "GDC 2016",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=04YUZ3bWAyg",
+  "concepts": [
+   "light-probes"
+  ],
+  "problem": "An open Manhattan of more than 6 km², full of instanced objects, made lightmaps unfeasible, and the day and night cycle needed indirect light that follows the sun.",
+  "takeaway": "Probes store precomputed radiance transfer: which surfaces each one sees and how much sky. The GPU relights them from the current sun, sky and local lights, in about 1 ms on Xbox One, so lights change with no rebake.",
+  "tradeoff": "Only one bounce is precomputed, with further bounces approximated from the previous frame. Light leaked through walls until indoor and outdoor volumes were separated."
+ },
+ {
+  "engine": "unreal",
+  "game": "Fortnite Battle Royale",
+  "studio": "Epic Games",
+  "title": "Lumen brings real-time global illumination to Fortnite Battle Royale Chapter 4",
+  "by": "Daniel Wright and Krzysztof Narkowicz",
+  "venue": "Unreal Engine tech blog",
+  "year": 2023,
+  "url": "https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4",
+  "concepts": [
+   "dynamic-gi"
+  ],
+  "problem": "On new consoles the only ambient lighting technique was distance field ambient occlusion, so blue skylight leaked into buildings.",
+  "takeaway": "Lumen computes global illumination and reflections in real time, within an average budget of 4 ms at 60 fps on next-generation consoles, at an average internal resolution of 55 to 60% of 4K.",
+  "tradeoff": "Scaled down to 1/16 of a ray per pixel, indirect light is less stable and noisier in dark areas. A little skylight is deliberately leaked back indoors to hide the noise and limit the exposure range, alongside automatic and local exposure."
+ },
+ {
+  "game": "Cyberpunk 2077",
+  "studio": "CD Projekt Red",
+  "title": "Cyberpunk 2077 – Ray Tracing: Overdrive, ReSTIR Integration",
+  "by": "Pawel Kozlowski and Giovanni De Francesco",
+  "venue": "SIGGRAPH 2023",
+  "year": 2023,
+  "url": "https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Cyberpunk_2077_Integration.pdf",
+  "concepts": [
+   "restir"
+  ],
+  "problem": "Adding ReSTIR through RTXDI met engine limits: light indices changed between frames, and the streamer did not load every light.",
+  "takeaway": "A translation pass maps light indices from one frame to the next. Primitive lights go through ReSTIR with uniform sampling, emissive surfaces and the sky use BRDF sampling, and spatial samples are not fed back into the temporal loop.",
+  "tradeoff": "Fixing the streamer was prohibitively expensive. ReSTIR's denser output let the denoiser skip its pre-blur and keep a shorter history, but rewiring that took many code changes."
+ },
+ {
+  "game": "Metro Exodus",
+  "studio": "4A Games",
+  "title": "Exploring Raytraced Future in Metro Exodus",
+  "by": "Oles Shyshkovtsov, Sergei Karmalsky, Benjamin Archard and Dmitry Zhdan",
+  "venue": "GTC 2019",
+  "year": 2019,
+  "url": "https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf",
+  "concepts": [
+   "denoising"
+  ],
+  "problem": "Global illumination traced with as few rays as possible is very noisy, so the look depends on the denoiser.",
+  "takeaway": "Accumulate over time before filtering, then run two spatial passes whose radius shrinks with distance, low variance and dark corners. The wider first pass ignores normals and the second uses them, and each output is mixed with its noisy input to keep small details.",
+  "tradeoff": "The tuning is fragile: a small change can ruin image quality. On an RTX 2080 at 1440p, denoising the global illumination took about 1.6 ms on High and 2.1 ms on Ultra."
+ },
+ {
+  "game": "Warhammer 40,000: Space Marine",
+  "studio": "Relic Entertainment",
+  "title": "Screen Space Decals in Warhammer 40,000: Space Marine",
+  "by": "Pope Kim",
+  "venue": "SIGGRAPH 2012",
+  "year": 2012,
+  "url": "https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854",
+  "concepts": [
+   "decals"
+  ],
+  "problem": "A traditional decal needs its own patch of mesh cut to fit the surface under it. That costs memory and iteration time, adds overdraw, and makes the UVs hard to lay out on complex shapes.",
+  "takeaway": "Relic draws a box instead. The shader reads the scene depth, rebuilds the position under each pixel and clips what falls outside the box, so artists can drop a decal on any geometry. They used it all over the game, not only for effects.",
+  "tradeoff": "The shader rejects surfaces whose normal turns more than about 60 degrees from the box, and the stencil buffer keeps decals off dynamic objects. Cost follows screen coverage: about five large decals from exploding Orks, stacked, came close to five fullscreen passes and took the frame rate down to 25 FPS."
+ },
+ {
+  "game": "Company of Heroes 2",
+  "studio": "Relic Entertainment",
+  "title": "Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2",
+  "by": "Daniel Barrero",
+  "venue": "KGC 2013",
+  "year": 2013,
+  "url": "https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech",
+  "concepts": [
+   "weathering-masks"
+  ],
+  "problem": "Snow painted into textures means a new set of textures for every model, and the amount of snow cannot change in a realistic way while the game runs.",
+  "takeaway": "Relic builds the mask in the shader. Surfaces whose normal points up collect snow, and a top-down depth map limits it to the topmost surface, so nothing gets snow under a roof. Filtering that map and adding noise thins the snow toward the edges.",
+  "tradeoff": "The top-down map has to be high resolution and is expensive to generate every frame. Relic also dropped extruded geometry for snow caps, because of its cost and special cases, and faked the thickness in shaders, which looks almost the same from the game camera."
+ },
+ {
+  "game": "Call of Duty: Black Ops",
+  "studio": "Treyarch",
+  "title": "Physically-based lighting in Call of Duty: Black Ops",
+  "by": "Dimitar Lazarov",
+  "venue": "SIGGRAPH 2011 Advances in Real-Time Rendering",
+  "year": 2011,
+  "url": "https://advances.realtimerendering.com/s2011/Lazarov-Physically-Based-Lighting-in-Black-Ops%20(Siggraph%202011%20Advances%20in%20Real-Time%20Rendering%20Course).pptx",
+  "concepts": [
+   "surface-finish"
+  ],
+  "problem": "With physically based specular, large distant surfaces behaved like giant mirrors. Normal map mips average the bumps away while the gloss stays as sharp as it was authored.",
+  "takeaway": "Treyarch measures the variance of the normal map when textures are built and folds it into the authored gloss, so a surface gets rougher as its bumps disappear into the mips. This solved most of their specular intensity problems and tends to reduce specular aliasing.",
+  "tradeoff": "Normals and gloss both have to be known when the textures are converted, and variance from vertex normals is not covered. Gloss maps turned out to be perhaps the most important textures and also the most difficult to author."
+ },
+ {
+  "game": "A Short Hike",
+  "studio": "Adam Robinson-Yu",
+  "title": "Crafting A Tiny Open World: A Short Hike Postmortem",
+  "by": "Adam Robinson-Yu",
+  "venue": "GDC 2020",
+  "year": 2020,
+  "url": "https://www.youtube.com/watch?v=ZW8gWgpptI8",
+  "concepts": [
+   "triplanar-mapping"
+  ],
+  "problem": "A terrain textured by hand has to be retextured when a valley or a mountain changes shape, which gets in the way of a level that is still being designed.",
+  "takeaway": "A triplanar shader picks each texture from the mesh normal, so reshaping the ground with Unity's terrain tools retextures it. The same shader takes Unity's terrain painting on top, for beaches and paths.",
+  "tradeoff": "The blending code had to be changed to get the sharp edges between textures that the art style called for."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft Montreal",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5: Blending Materials",
+  "by": "Stephen McAuley",
+  "venue": "SIGGRAPH 2018 Advances in Real-Time Rendering",
+  "year": 2018,
+  "url": "https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "concepts": [
+   "height-blending"
+  ],
+  "problem": "A mask painted uniquely over a building lets artists put wear where it belongs, but its resolution is low. Multiplying it by a tiling detail mask fails: even at full strength the result still follows the detail mask and never shows the second material completely.",
+  "takeaway": "Ubisoft combines the two masks in one equation where 0 gives the first material, 1 gives the second, and in between the detail mask decides which parts change first. On painted wood, paint flakes off in the cracks between planks first.",
+  "tradeoff": "The unique mask alone is too coarse, so it takes a second, tiling mask made to follow the structure of the material. An extra offset on the unique mask biases the blend and can be animated to show weathering."
+ },
+ {
+  "game": "Call of Duty",
+  "studio": "High Moon Studios",
+  "title": "Large Scale Terrain Rendering in Call of Duty",
+  "by": "Stephane Etienne",
+  "venue": "SIGGRAPH 2023 Advances in Real-Time Rendering",
+  "year": 2023,
+  "url": "https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf",
+  "concepts": [
+   "anti-tiling"
+  ],
+  "problem": "A terrain layer used over a large part of the map shows its repetition.",
+  "takeaway": "Each terrain vertex gets one of 16 rotations, chosen from its world position, and the material is sampled with rotated UVs. The team calls it tile hiding and found it very effective.",
+  "tradeoff": "Layers with different rotations can no longer be merged. A pixel between four grass vertices used to sample grass once and now usually samples it four times. The team judged the quality worth that cost."
+ },
+ {
+  "game": "Battlefield 3",
+  "studio": "DICE",
+  "title": "Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look",
+  "by": "Colin Barré-Brisebois and Marc Bouchard",
+  "venue": "GDC 2011",
+  "year": 2011,
+  "url": "https://www.slideshare.net/slideshow/colin-barrebrisebois-gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurfacescattering-look-7170855/7170855",
+  "concepts": [
+   "subsurface-scattering"
+  ],
+  "problem": "The team wanted light to show through objects without paying for extra depth maps or texture-space blurs.",
+  "takeaway": "A thickness map is baked by computing ambient occlusion with the normals inverted and then inverting the result. A short shader term uses it so thin parts let more light through.",
+  "tradeoff": "Full screen it cost 0.6 ms on Xbox 360, 1.0 ms on PlayStation 3 and 0.03 ms on a Radeon 6970. The baked thickness misses some concavities, works best on convex shapes and does not work for morphing or animated objects."
+ },
+ {
+  "game": "Call of Duty: Black Ops II",
+  "studio": "Treyarch",
+  "title": "Getting More Physical in Call of Duty: Black Ops II",
+  "by": "Dimitar Lazarov",
+  "venue": "SIGGRAPH 2013 Physically Based Shading course",
+  "year": 2013,
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf",
+  "concepts": [
+   "microfacet-brdf"
+  ],
+  "problem": "Environment reflections did not match the direct highlights, and artists complained that they were too bright, mostly on dielectrics and low-gloss surfaces.",
+  "takeaway": "Treyarch kept a Cook-Torrance microfacet model with a Blinn-Phong distribution, used cheaper Fresnel and visibility approximations, and fitted a new environment BRDF so reflections follow the same model as lights. Check a material by comparing its highlight from a lamp with its reflection of the room.",
+  "tradeoff": "The fitted environment BRDF takes 5 pixel instructions for dielectrics and 7 in full, against 8 for the older empirical Fresnel. The cheaper direct-light approximations are close but drift from the reference at large angles."
+ },
+ {
+  "game": "The Order: 1886",
+  "studio": "Ready at Dawn",
+  "title": "Crafting a Next-Gen Material Pipeline for The Order: 1886",
+  "by": "David Neubelt and Matt Pettineo",
+  "venue": "SIGGRAPH 2013 Physically Based Shading course",
+  "year": 2013,
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf",
+  "concepts": [
+   "material-lobes"
+  ],
+  "problem": "Artists could not get convincing cloth out of the default microfacet model. It assumes a surface of small mirrors, while textiles seen up close are made of fibers.",
+  "takeaway": "Alongside GGX, the game has a cloth BRDF based on Ashikhmin's velvet distribution, with a soft broad lobe and fuzz toward the rim, and separate models for surfaces such as skin, hair and anisotropic materials.",
+  "tradeoff": "Compositing cloth with GGX, which allows water on fabric, means evaluating both and blending them, which is expensive. Ambient specular needed its own probes convolved for cloth, and the authors still wanted a closer fit."
+ },
+ {
+  "game": "The Last of Us Part II",
+  "studio": "Naughty Dog",
+  "title": "The Technical Art of The Last of Us Part II",
+  "by": "Waylon Brinck and Qingzhou Tang",
+  "venue": "SIGGRAPH 2020",
+  "year": 2020,
+  "url": "https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx",
+  "concepts": [
+   "eye-shading"
+  ],
+  "problem": "The eyes in the reveal trailer looked cartoony and only looked good under certain lighting and from certain angles.",
+  "takeaway": "Naughty Dog shot its own reference and rebuilt the shader: a diffuse normal for the inner iris and a specular normal for the cornea, a computed limbus, screen-space shadows from lids and lashes, and a caustic tuned by hand.",
+  "tradeoff": "The eyes' final forward pass is very expensive per pixel, but eyes cover little of the screen. The whole eye shader stayed under a millisecond of GPU time even in close-ups."
+ },
+ {
+  "game": "Indiana Jones and the Great Circle",
+  "studio": "MachineGames",
+  "title": "Strand-based hair and fur in “Indiana Jones and the Great Circle”",
+  "by": "Sergei Kulikov",
+  "venue": "SIGGRAPH 2025 Advances in Real-Time Rendering",
+  "year": 2025,
+  "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+  "concepts": [
+   "hair-shading"
+  ],
+  "problem": "The first-person view and about four hours of cutscenes put faces close to the camera, and hair cards were slow to make and place.",
+  "takeaway": "Most hair and fur is rendered as strands, shaded per vertex with the Marschner model's three paths (R, TT and TRT). Self-shadowing matters because the R and TT paths are very bright.",
+  "tradeoff": "The budget was about 2 ms for the worst close-ups, with at most 2 million segments a frame and 32,000 or 65,000 strands depending on the platform. A couple of assets, such as dogs, stayed on cards."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft",
+  "title": "Procedural World Generation of Far Cry 5",
+  "by": "Etienne Carrier",
+  "venue": "GDC 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=JBp8zvLVsgg",
+  "concepts": [
+   "procedural-scattering",
+   "splines"
+  ],
+  "problem": "The terrain kept changing over two and a half years, and a forest painted by hand stopped making sense each time it did.",
+  "takeaway": "Vegetation is generated from the terrain: each species gets a viability score from data such as altitude and water flow, and a priority radius decides who keeps a spot. Artists draw splines for rivers, roads, fences and power lines, and the tools build along them and clear trees out of the way. A nightly build regenerates the world, giving the same result for the same inputs.",
+  "tradeoff": "The art direction wanted a dense forest that AI and large animals could not move through, so the team shipped the densest one that did not hurt gameplay. Some things, such as houses and vehicles, were still placed by hand."
+ },
+ {
+  "game": "Bad North",
+  "studio": "Plausible Concept",
+  "title": "Wave Function Collapse in Bad North",
+  "by": "Oskar Stålberg",
+  "venue": "Everything Procedural Conference 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=0bcZb-SsnrA",
+  "concepts": [
+   "wave-function-collapse"
+  ],
+  "problem": "Wave Function Collapse makes neighboring modules fit, but it does not know that it is making a level, or whether troops can walk from the beach to the houses.",
+  "takeaway": "The island is collapsed from about 300 modules, starting with rules such as sky around the outside and water at the bottom. Each module carries a simple idea of how it can be walked, a heuristic keeps the walkable area growing, and islands without enough beach are discarded.",
+  "tradeoff": "On a contradiction the generator does not backtrack. It reloads the state reached by the initial rules and collapses again. Generation time grows much faster than island size, which hurts less on small islands."
+ },
+ {
+  "game": "Dead Cells",
+  "studio": "Motion Twin",
+  "title": "Building the Level Design of a procedurally generated Metroidvania: a hybrid approach.",
+  "by": "Sébastien Bénard",
+  "venue": "Game Developer",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-",
+  "concepts": [
+   "designed-randomness"
+  ],
+  "problem": "Building every level by hand was too slow for a small team, and the procedural levels that replaced it felt illogical and chaotic.",
+  "takeaway": "The world layout is fixed by hand, rooms are designed by hand for each biome, and a graph per biome sets the length, the special rooms and how maze-like it is. For each node the generator tries random rooms until one fits. The number of monsters follows the length of the combat rooms.",
+  "tradeoff": "Each biome needs its own graph and its own rooms: a room built for the prison is not reused in the sewers."
+ },
+ {
+  "game": "No Man's Sky",
+  "studio": "Hello Games",
+  "title": "Building Worlds in No Man's Sky Using Math(s)",
+  "by": "Sean Murray",
+  "venue": "GDC 2017",
+  "year": 2017,
+  "url": "https://www.youtube.com/watch?v=C9RyEiEzMiU",
+  "concepts": [
+   "gradient-noise-fbm"
+  ],
+  "problem": "Plain Perlin noise gave repetitive shapes with a nearly constant slope, and noise driven by real elevation data looked realistic but dull.",
+  "takeaway": "Hello Games layers several kinds of noise with domain warping and uses the analytical derivative to vary detail with slope, which imitates erosion. Keeping the first octave weak avoids the same mountains repeating.",
+  "tradeoff": "A voxel is generated without querying its neighbors, so real erosion and rivers that flow from one feature into the next are very hard. The noise has to suggest them."
+ },
+ {
+  "game": "The Witness",
+  "studio": "Thekla",
+  "title": "The Color of Noise",
+  "by": "Casey Muratori",
+  "venue": "Author's blog",
+  "year": 2014,
+  "url": "https://caseymuratori.com/blog_0010",
+  "concepts": [
+   "poisson-disk-sampling"
+  ],
+  "problem": "The grass planter threw random points and rejected the ones too close to another. It left gaps, and every rejected point had already paid for a raycast against the world.",
+  "takeaway": "Muratori sampled around points already placed instead: try candidates between one and two radii away, and retire a point after many failures. The pattern looks much the same and takes far fewer samples.",
+  "tradeoff": "Blue noise can still line up into rows that show gaps from certain camera angles. Muratori later found a staggered concentric pattern that hid them, and was not sure it was worth the complexity to put it in the game."
+ },
+ {
+  "game": "Realm of the Mad God",
+  "studio": "Wild Shadow Studios",
+  "title": "Polygonal Map Generation for Games",
+  "by": "Amit Patel",
+  "venue": "Author's article",
+  "year": 2010,
+  "url": "https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/",
+  "concepts": [
+   "voronoi-and-worley"
+  ],
+  "problem": "Players start on the beach and gather on a mountaintop to fight bosses, so elevation stands for difficulty and has to rise steadily inland.",
+  "takeaway": "Patel built maps from about 1,000 Voronoi polygons instead of a million tiles, ran Lloyd relaxation twice to even out the random points, and set elevation from the distance to the coast. The game uses elevation and moisture to place monsters and vegetation.",
+  "tradeoff": "Voronoi is more complex than a square or hexagonal grid. The game is tile based, so each map is rasterized into tiles afterwards."
+ },
+ {
+  "game": "Galak-Z",
+  "studio": "17-Bit",
+  "title": "Galak-Z: Forever: Building Space-Dungeons Organically",
+  "by": "Zach Aikman",
+  "venue": "GDC 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=38xLmlomvyE",
+  "concepts": [
+   "dungeon-generation",
+   "room-templates"
+  ],
+  "problem": "Cellular automata made good caves but gave no control over where to put treasure, patrols and hazards. Splitting space into rooms and joining them along a spanning tree gave messy corridors.",
+  "takeaway": "Rooms sit on a grid, ordered along a Hilbert curve. Sampling a random window of a larger curve keeps the path from being recognizable, and leftover neighbor cells become dead ends for treasure and objectives. Cellular automata only shape each fixed-size room, from templates that designers paint over.",
+  "tradeoff": "A layout without enough dead ends is thrown away and generated again, which is fast. A template can turn out differently in play, so the editor has to build and preview it in several zone styles."
+ },
+ {
+  "game": "Spelunky",
+  "studio": "Mossmouth",
+  "title": "The Spelunky HD Postmortem",
+  "by": "Derek Yu and Andy Hull",
+  "venue": "GDC 2011",
+  "year": 2011,
+  "url": "https://www.youtube.com/watch?v=RiDy6CgBKqs",
+  "concepts": [
+   "room-templates"
+  ],
+  "problem": "Platform games depend on designed platforms, while a roguelike needs a level that changes on every run.",
+  "takeaway": "A level is a grid of 4 by 4 rooms. The game draws a path from the entrance at the top to the exit at the bottom, then picks a hand-made template for each room according to the area and whether it is on the path. Random chunks inside a template add variety, and monsters, treasure and traps go in last.",
+  "tradeoff": "Every area and room role needs its own set of templates. The speakers describe the method as the simplest, most brute-force way they found to make a level that works."
+ },
+ {
+  "game": "Halo Wars",
+  "studio": "Ensemble Studios",
+  "title": "The Terrain of Halo Wars",
+  "by": "Colt McAnlis",
+  "venue": "GDC 2009",
+  "year": 2009,
+  "url": "https://www.youtube.com/watch?v=In1wzUDopLM",
+  "concepts": [
+   "hydraulic-erosion"
+  ],
+  "problem": "Noise filters did not look like terrain, which gets its shape from water and weather moving soil.",
+  "takeaway": "McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with.",
+  "tradeoff": "It took about four months of work spread over years, and tuning the parameters was the hard part. A 2K terrain took roughly 20 to 30 seconds to erode, by an untimed estimate, and the author says the result was probably not the best-looking erosion."
  }
 ]

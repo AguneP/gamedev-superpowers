@@ -57,10 +57,11 @@ Face the camera POSITION (look-at), not the camera rotation, or labels roll when
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
 - [Billboards](http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/) (opengl-tutorial.org). Four ways to do it with code, including one that turns only around the vertical axis for trees and lamps.
+- [DOOM source: r_things.c — sprite rotations](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c) (id Software, 1997). Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.
 - [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The modern step beyond billboards for distant props: capture many views into an atlas and blend between them.
 - [Billboard Renderer component](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity, 2024). Engine-side billboarding used for SpeedTree-style distant trees.
+- [Spherical Billboards and their Application to Rendering Explosions](https://graphicsinterface.org/proceedings/gi2006/gi2006-8) (Tamás Umenhoffer, László Szirmay-Kalos, Gábor Szijártó, 2006). Treats each particle card as a sphere in the pixel shader, against the hard cut where a billboard meets geometry and the pop when the camera flies into smoke.
 
 Shipped games:
 

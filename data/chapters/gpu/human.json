@@ -316,6 +316,46 @@
   ]
  },
  {
+  "slug": "decoupled-lookback-scan",
+  "num": "538",
+  "name": "Single-pass scan with decoupled look-back",
+  "level": "deep",
+  "tagline": "publish what you know, then add up the neighbors behind you until one has the answer",
+  "text": "The usual GPU prefix sum touches the data more than once: scan each block, scan the block totals, then go back and add. Memory traffic is what it costs, so the dream is one pass, reading each item once and writing it once.\n\nThe obvious single pass chains the blocks. Each waits for the one before to say what the running total is, adds its own and passes it on. That serializes the machine on message delay. Merrill and Garland's example, a Tesla C2050 with 600 cycles to pass a message and blocks of 256 numbers, tops out near 490 million items a second where the memory could take about 18 billion.\n\n==Decoupled look-back== breaks the chain. A block first publishes the sum of its own items, which needs nothing from anyone. To find its starting value it walks backwards: if a predecessor has only its ==local sum==, add it and step further back; once one has a full ==inclusive prefix==, add that and stop. Some additions are done twice, and in exchange nobody waits for a long line. NVIDIA's CUB library uses the method, and its authors report throughput close to plain memory copy.\n\nThe catch is that a block may spin on a flag that another block has yet to set. If the GPU does not promise that the other block will ever run again, the dispatch can hang. That promise, ==forward progress==, is missing from several graphics APIs and devices, which is why portable code needs a fallback.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when scan, compaction or radix sort over millions of items shows up in your profile and you control which GPUs run it, or can carry a fallback. For small arrays, or where the plain three-pass version already fits the budget, keep the simple one: it cannot hang."
+   ],
+   [
+    "Implementation example",
+    "```\n// state[p] holds a flag (NONE, AGGREGATE, PREFIX) and a value\np     = atomicAdd(nextPartition, 1)       // ids follow the order blocks start\nlocal = reduceTile(p)\nstate[p] = (p == 0) ? PREFIX|local : AGGREGATE|local\nprev = 0; j = p - 1\nwhile p > 0:\n    s = load(state[j])                    // acquire\n    if flag(s) == PREFIX:    prev += value(s); break\n    if flag(s) == AGGREGATE: prev += value(s); j -= 1\n    else if ++spins > LIMIT: prev += reduceTile(j); j -= 1; spins = 0   // fallback\n    if j < 0: break\nstate[p] = PREFIX|(prev + local)           // release\nwriteScan(tile p, starting at prev)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Writing the flag before the value is visible, so a reader takes a stale number. Numbering blocks by dispatch index, so a running block waits for one that has never been started. Spinning with no limit on hardware without a progress guarantee. Packing flag and value into 32 bits and letting the sum overflow the bits left for it. Testing on one vendor only, where the hang never shows."
+   ]
+  ],
+  "related": [
+   [
+    "parallel-prefix-sum",
+    "Parallel prefix sum (scan)"
+   ],
+   [
+    "gpu-radix-sort",
+    "GPU radix sort"
+   ],
+   [
+    "gpu-architecture",
+    "How a GPU runs your code"
+   ],
+   [
+    "webgpu",
+    "WebGPU for games"
+   ]
+  ]
+ },
+ {
   "slug": "gpu-driven-rendering",
   "num": "143",
   "name": "GPU-driven rendering",
@@ -461,5 +501,45 @@
     }
    ]
   }
+ },
+ {
+  "slug": "work-graphs",
+  "num": "537",
+  "name": "GPU work graphs",
+  "level": "deep",
+  "tagline": "let a shader hand work to the next shader without going back to the CPU",
+  "text": "A procedural wall needs ivy. One compute pass decides where branches start, but how many leaves each branch will grow is only known once it has been grown. With plain dispatches the CPU records every pass in advance, so you reserve buffers for the worst case, put a barrier between passes and launch passes that may find nothing to do.\n\n==ExecuteIndirect== helps: a shader writes the size of the next dispatch into a buffer and the GPU reads it. The chain of passes is still fixed by the CPU, though. In a ==work graph== you describe ==nodes==, which are shaders, and the links between them. A node writes a small ==record== for another node, and the GPU's scheduler runs it as soon as there is room, with no CPU round trip. A node may also send records to itself, which gives you bounded recursion.\n\nKuth and colleagues (AMD and Coburg University, 2024) used this to generate ivy, market stalls and ground clutter while drawing, and reported 79,710 instances generated in 3.74 ms on a Radeon RX 7900 XTX. Merging those requests into fewer draws mattered more for them than generating them: render time fell from 27.74 ms to 0.62 ms in one of their tests.\n\nThe cost is portability and control. You need a recent GPU and driver, a ==backing memory== buffer the scheduler uses to park records, a graph at most 32 nodes deep, and output limits declared for every node. The order in which records run is not fixed, so anything that depends on order needs help from you.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when work fans out by amounts known only on the GPU and runs through several stages: procedural placement, recursive subdivision, sorting pixels or objects into many material shaders, variable-size culling hierarchies. Use ordinary dispatch and ExecuteIndirect when the number of stages is fixed and the sizes are easy to bound, or when you must run on phones, the web or older GPUs."
+   ],
+   [
+    "Implementation example",
+    "```\nstruct Branch { float3 p; float3 dir; uint depth; };\n\n[Shader(\"node\")] [NodeLaunch(\"thread\")] [NodeMaxRecursionDepth(6)]\nvoid Grow(ThreadNodeInputRecord<Branch> input,\n          [MaxRecords(2)] NodeOutput<Branch> Grow,\n          [MaxRecords(8)] NodeOutput<Leaf> Leaves)\n{\n    Branch b = input.Get();\n    // decide here how many children and leaves, then allocate only those records\n    uint children = (GetRemainingRecursionLevels() > 0) ? CountForks(b) : 0;\n    ThreadNodeOutputRecords<Branch> forks = Grow.GetThreadNodeOutputRecords(children);\n    for (uint i = 0; i < children; i++) forks.Get(i) = Fork(b, i);\n    forks.OutputComplete();\n}\n```"
+   ],
+   [
+    "Common mistakes",
+    "Declaring huge output limits to be safe, which inflates the memory the graph reserves and can exceed the limits. Sending one tiny record per item to a node that launches a whole thread group for it. Relying on records arriving in order, or on every producer having finished, since there is no built-in join. Reusing one backing memory for two queues at once. Shipping with no path for GPUs without support."
+   ]
+  ],
+  "related": [
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "compute-shaders",
+    "Compute shaders"
+   ],
+   [
+    "mesh-shaders",
+    "Meshlets and mesh shaders"
+   ],
+   [
+    "procedural-scattering",
+    "Procedural scattering and biomes"
+   ]
+  ]
  }
 ]

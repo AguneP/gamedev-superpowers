@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "running-a-playtest",
+  "num": "425",
+  "name": "Running a playtest",
+  "level": "intro",
+  "tagline": "Watch them get stuck and do not help",
+  "text": "You know where the door is, because you put it there. A stranger does not. That gap is why you ==playtest==: every choice in your design is a guess about what a player will do, and the way to check a guess is to watch one.\n\nSit someone down, tell them only what the game itself would, and stay quiet. Write down what they do, not only what they say.\n\nIn tests of Halo 3, reports showed players running out of rifle ammunition, although the designers had left plenty lying around. The video showed why: people were firing from too far away. Bungie made the aiming circle turn red when an enemy was in range.\n\nThe cost is time, people, and the discipline to sit still while someone walks past your best idea.",
+  "brain": {
+   "fact": "People often cannot report accurately what influenced their own judgments. Asked why, they tend to answer with a plausible theory of why someone would do that. So a player's explanation is a lead to check against what you saw, not a finding on its own.",
+   "source": {
+    "kind": "paper",
+    "title": "Telling more than we can know: Verbal reports on mental processes",
+    "by": "Richard E. Nisbett, Timothy D. Wilson",
+    "year": 1977,
+    "venue": "Psychological Review 84(3)",
+    "doi": "10.1037/0033-295X.84.3.231",
+    "why": "The classic review of experiments where people confidently gave reasons that did not match what had actually changed their behaviour."
+   }
+  },
+  "sections": [
+   [
+    "When to use it",
+    "Playtest as soon as something can be played, a paper version or a gray box included, and again after any change to what a player has to understand. A round of about five people is enough to find places where players get stuck; then fix and run another round. That number comes from usability research. It is about finding problems, not about proving that the game is fun or balanced, which takes many more players or logged data. Skip the watched session when the only question is whether the code works. That is a test, not a playtest."
+   ],
+   [
+    "Implementation example",
+    "```\nBefore\n  one question for this round: do players find the grapple on their own?\n  build number, fresh save, screen recording on, consent to record\n\nSay once\n  \"We are testing the game, not you. Think out loud if you can.\n   I will not answer questions while you play.\"\n\nWatch and write, one line each\n  04:12  saw the ledge, tried to jump it 6 times, never looked up\n  06:30  said \"is this broken?\"\n\nStep in only if the session would end without help, and write down that you did\n\nAfter\n  ask \"What did you think the game wanted at the ledge?\"\n  not \"Was that part confusing?\"\n\nSame day\n  count how many players hit each problem, fix the worst, test again\n```"
+   ],
+   [
+    "Common mistakes",
+    "Explaining the game while the player plays, or rescuing them at the first hesitation, so you never learn where the game fails to explain itself. Testing only with friends, teammates and people who watched it grow. Asking \"did you like it?\" or \"would you like a map?\", which invite polite or made-up answers. Writing down the player's suggested fix instead of the problem that made them suggest it. Waiting until the game looks finished, when changing the level that confused everyone costs too much."
+   ]
+  ],
+  "related": [
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "bug-reports-and-triage",
+    "Bug reports and triage"
+   ],
+   [
+    "debug-visualization",
+    "Debug drawing and in-game tools"
+   ]
+  ]
+ },
+ {
+  "slug": "bug-reports-and-triage",
+  "num": "426",
+  "name": "Bug reports and triage",
+  "level": "intro",
+  "tagline": "Steps anyone can follow, then what to fix first",
+  "text": "\"The boss is broken\" is a complaint. \"Pause while the boss is jumping, unpause, and it never lands, 3 tries out of 3\" is a ==bug report==. Someone else can make it happen, and a bug that can be made to happen is far easier to fix.\n\nThen the reports pile up and you meet the second problem: you will not fix them all. ==Triage== is sorting them: how bad is it, how many players will meet it, and what does it cost to fix now compared with later. For some the answer is \"not now\" or \"never\", written down with a reason.\n\nRare paired automated tests on Sea of Thieves with a rule that new bugs came before new features. Its open bug count peaked at 214, against nearly 3,000 on their earlier Banjo-Kazooie: Nuts & Bolts.",
+  "sections": [
+   [
+    "When to use it",
+    "Write a report for anything you will not fix in the next few minutes, even when you work alone: in a week you will not remember the steps. Start triage as soon as the list is longer than what you can fix before the next release. A weekend jam game needs neither; fix what stops people playing and ship. Keep the severity scale short. If nobody would act differently on two of its levels, merge them."
+   ],
+   [
+    "Implementation example",
+    "```\nTitle     Boss never lands if you pause during its jump\nBuild     0.9.3, Windows            Tries  3 of 3\nSteps     1. Load the checkpoint before the first boss\n          2. Wait for the jump attack\n          3. Pause while the boss is in the air, then unpause\nExpected  The boss lands and attacks again\nActual    The boss stays in the air and the fight cannot be finished\nAttached  save file, 20 s video, player log\n\nTriage\n  crash, lost save, cannot finish        fix before release\n  feature broken, a way around exists    fix if the cost allows\n  looks wrong, play is unaffected        fix when you are in that code\n```"
+   ],
+   [
+    "Common mistakes",
+    "A title such as \"crash\" or \"it's broken\" that nobody can search for. Writing your theory of the cause in place of what you saw. Leaving out the build, so a programmer hunts a bug that was fixed last week. Sorting by how annoying a bug felt instead of how many players meet it and what it costs them. Keeping every bug open for ever until nobody reads the list. Marking a bug fixed because the code changed, without running the steps again on a new build."
+   ]
+  ],
+  "related": [
+   [
+    "running-a-playtest",
+    "Running a playtest"
+   ],
+   [
+    "embedded-qa",
+    "Testers inside the team"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "automated-gameplay-tests",
+    "Automated gameplay tests"
+   ]
+  ]
+ },
+ {
+  "slug": "embedded-qa",
+  "num": "427",
+  "name": "Testers inside the team",
+  "level": "core",
+  "tagline": "A tester at the first design talk, not only at the end",
+  "text": "Picture a dialogue system that is built, recorded and handed to testers a month later. They find that leaving mid-sentence breaks the quest, and fixing it needs new lines from the studio booth. The flaw was in the plan from the first day.\n\n==Embedded QA== puts a tester in the team that builds a feature, where they can ask what happens if the player walks away before anyone records a thing. BioWare worked this way on Mass Effect 3 and reported that testers found problems in the narrative pipeline early, which made costly late changes to content easier to avoid.\n\nThe price is that a tester close to one team sees less of the whole game, so someone still has to look at it with fresh eyes.",
+  "sections": [
+   [
+    "When to use it",
+    "Put a tester inside a feature that crosses several systems or is expensive to change later: recorded narrative, saves, online play, anything a platform will review. On a team of two the tester is a role rather than a person: before building, one of you spends ten minutes asking how the other's feature breaks and writes down the checks. Do not seat a tester with a team and leave them out of design talks. That is the old process with a new desk."
+   ],
+   [
+    "Why it matters today",
+    "Automated tests changed what testers spend time on. Rare had 50 full-time testers when Kinect Sports Rivals shipped and 17 on Sea of Thieves, a more complex game. Programmers wrote tests for their own changes, and the smaller group worked closer to the team and judged the game as players would."
+   ],
+   [
+    "Common mistakes",
+    "Treating the embedded tester as the only person who tests, so developers stop trying their own work. Bringing them in when the feature is called finished. Letting the person who helped design a feature be the only one to sign it off. Measuring testers by how many bugs they file, which rewards finding problems late over stopping them early."
+   ]
+  ],
+  "related": [
+   [
+    "bug-reports-and-triage",
+    "Bug reports and triage"
+   ],
+   [
+    "automated-gameplay-tests",
+    "Automated gameplay tests"
+   ],
+   [
+    "running-a-playtest",
+    "Running a playtest"
+   ],
+   [
+    "debug-visualization",
+    "Debug drawing and in-game tools"
+   ]
+  ]
+ },
+ {
+  "slug": "automated-gameplay-tests",
+  "num": "428",
+  "name": "Automated gameplay tests",
+  "level": "deep",
+  "tagline": "Change the jump and see what notices",
+  "text": "A change makes the skeletons forget you the moment you step behind a wall. The programmer misses it, because the test level is flat and empty. The testers miss it too. Weeks later players say the skeletons got dumber, and thousands of changes stand between the cause and the report.\n\nRare tells this story about ==Sea of Thieves==, and their answer was to test gameplay with code. A test builds a small situation, runs the real game for a few frames and checks the outcome. Most are tiny and fast. A few load a map and play a feature from start to finish.\n\nThe price is real: tests take time to write, slow ones clog the queue, and a ==flaky test== that fails at random teaches everyone to ignore red.",
+  "sections": [
+   [
+    "When to use it",
+    "Test the rules that break quietly and cost the most: damage, saves, inventory, quest state, movement numbers, anything two systems share. Add a test when you fix a bug that could come back. Hold off while you are still looking for the fun, because tests for code that changes every hour are thrown away; Rare's team prototyped on a separate branch without them. Looks, sound and feel still need a person."
+   ],
+   [
+    "Implementation example",
+    "```\ntest \"a 6 m fall hurts\":\n    world  = new_world(seed = 1)\n    player = world.spawn(Player, height = 6.0)\n\n    # wait for the event, never for a number of seconds\n    run_until(player.on_ground, timeout = 5 s)\n\n    assert player.health < player.max_health\n```"
+   ],
+   [
+    "Common mistakes",
+    "Waiting a fixed two seconds instead of waiting for the thing to happen, so the test fails on a slow machine and wastes time on a fast one. Checking how the code works instead of what the game does, so a harmless cleanup breaks it. Loading a full level for every check. Leaving a random failure in place until people stop reading the results. Keeping a test for a fix that was never seen to fail without the fix."
+   ]
+  ],
+  "related": [
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "simulation-determinism",
+    "Deterministic simulation"
+   ],
+   [
+    "fixed-timestep",
+    "Fixed timestep"
+   ],
+   [
+    "bug-reports-and-triage",
+    "Bug reports and triage"
+   ]
+  ]
+ },
+ {
+  "slug": "store-review-and-compatibility",
+  "num": "429",
+  "name": "Store review and compatibility",
+  "level": "core",
+  "tagline": "Fail your own review before the store does",
+  "text": "Your game is done, you press submit, and it comes back: the controller dropped out during play and the game never accepted another one.\n\nConsole makers and most big stores check builds against written rules before players get them. The rules cover things you seldom try on your own machine, such as a ==clean install==, waking from sleep, a lost controller, or text read on a handheld screen. Microsoft publishes which Xbox checks fail most often, and the first on the list is plain stability.\n\nSo run the list yourself, early, as a normal part of testing. It costs a few dull hours per platform and some code you would rather not write. A rejection costs a new submission, and sometimes the launch date.",
+  "sections": [
+   [
+    "When to use it",
+    "Read the rules of every store you target before you design menus, saves and input, then run the checks on each release candidate. Apple reviews every update, so for an app they come back each time. A web game on your own site has no review, but the same list still finds what players will hit. Some console documents sit behind a developer agreement, so take the current list from your platform's own pages."
+   ],
+   [
+    "Implementation example",
+    "```\nUse a release build, installed the way a player gets it\n\nStart and stop\n  new machine or new user account: installs and starts with no manual steps\n  quit from the menu, quit during a load, close the window\nController only\n  reach every screen and finish the first level, no mouse or keyboard\n  unplug mid-fight and plug back: the game asks, then carries on\n  button prompts match the pad in your hands\nInterruptions\n  sleep for five minutes and wake, switch to another app and back\n  cut the network while something online is loading\nScreen\n  smallest target resolution: read every label\n  a phone with a notch, a TV that crops the edges\nSettings and saves\n  change every setting, restart, check that each held\n  load a save made by the previous version\n```"
+   ],
+   [
+    "Common mistakes",
+    "Testing only from the editor or the build folder, never from a clean install through the store. Reading the rules for the first time in release week. Showing keyboard prompts while a controller is in use. Listing a feature or a language on the store page that the build does not fully support. Shrinking menu text until it fits and never reading it on the smallest screen. Shipping a placeholder screen or an image that names a competing platform."
+   ]
+  ],
+  "related": [
+   [
+    "bug-reports-and-triage",
+    "Bug reports and triage"
+   ],
+   [
+    "embedded-qa",
+    "Testers inside the team"
+   ],
+   [
+    "automated-gameplay-tests",
+    "Automated gameplay tests"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ]
+  ]
+ }
+]

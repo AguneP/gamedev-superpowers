@@ -279,5 +279,539 @@
     "role": "Animator & author",
     "knownFor": "The Illusion of Life (12 Principles of Animation)",
     "bio": "Co-author of The Illusion of Life, codifying the timing, arcs, and exaggeration principles still used to make game characters readable."
+  },
+  {
+    "slug": "shigeru-miyamoto",
+    "name": "Shigeru Miyamoto",
+    "discipline": "design",
+    "role": "Game designer & producer at Nintendo",
+    "knownFor": "Super Mario, The Legend of Zelda, Donkey Kong",
+    "bio": "Japanese designer at Nintendo and creator of Mario, Zelda and Donkey Kong, who joined the company in 1977. The Iwata Asks interviews record how the early Mario games took shape."
+  },
+  {
+    "slug": "satoru-iwata",
+    "name": "Satoru Iwata",
+    "discipline": "design",
+    "role": "Former global president of Nintendo",
+    "knownFor": "Iwata Asks",
+    "bio": "Former global president of Nintendo who interviewed the company's own developers in the Iwata Asks series, including the teams behind Super Mario."
+  },
+  {
+    "slug": "toru-iwatani",
+    "name": "Toru Iwatani",
+    "discipline": "design",
+    "role": "Game designer, formerly at Namco",
+    "knownFor": "Pac-Man, Point Blank, Alpine Racer",
+    "bio": "Joined Namco in Japan in 1977 and led the game and visual design of Pac-Man. A 2005 postmortem explains who the game was meant for and how its ideas came together."
+  },
+  {
+    "slug": "marc-leblanc",
+    "name": "Marc LeBlanc",
+    "discipline": "design",
+    "role": "Game designer & workshop teacher",
+    "knownFor": "MDA framework, Formal Design Tools",
+    "bio": "Co-author with Robin Hunicke and Robert Zubek of the MDA framework, which grew out of the Game Design and Tuning Workshop at GDC. Also wrote on feedback systems and the dramatic structure of competition."
+  },
+  {
+    "slug": "stone-librande",
+    "name": "Stone Librande",
+    "discipline": "design",
+    "role": "Game designer & teacher",
+    "knownFor": "One-Page Designs, SimCity",
+    "bio": "Known for GDC talks on fitting a game design onto a single illustrated page, including how the method was used on SimCity."
+  },
+  {
+    "slug": "alex-jaffe",
+    "name": "Alex Jaffe",
+    "aliases": [
+      "Alexander Jaffe"
+    ],
+    "discipline": "design",
+    "role": "Game designer in R&D at Riot Games (2019)",
+    "knownFor": "Cursed Problems in Game Design",
+    "bio": "Studied competitive balance with restricted play as a researcher at the University of Washington, then gave the GDC 2019 talk on design problems that cannot be solved as posed."
+  },
+  {
+    "slug": "david-shaver",
+    "name": "David Shaver",
+    "discipline": "levels",
+    "role": "Level designer",
+    "knownFor": "Invisible Intuition",
+    "bio": "Level designer whose GDC 2018 session showed how blockmesh, lighting and scripting guide a player, drawing on work at Naughty Dog and Respawn. Has since led level design at Epic Games."
+  },
+  {
+    "slug": "robert-yang",
+    "name": "Robert Yang",
+    "discipline": "levels",
+    "role": "Level designer & writer",
+    "knownFor": "How to Light a Level",
+    "bio": "Shared the GDC 2018 \"Invisible Intuition\" session with David Shaver and published the lighting half, a primer for level designers, on the Radiator Blog."
+  },
+  {
+    "slug": "joel-burgess",
+    "name": "Joel Burgess",
+    "discipline": "levels",
+    "role": "Senior designer at Bethesda Game Studios (2013)",
+    "knownFor": "Skyrim, Fallout 3",
+    "bio": "Level designer whose GDC talk transcripts explain the modular kits behind Skyrim and the iterative process used to ship Fallout 3 and Skyrim."
+  },
+  {
+    "slug": "andrew-yoder",
+    "name": "Andrew Yoder",
+    "discipline": "levels",
+    "role": "Level designer",
+    "knownFor": "Paladins, The Door Problem of Combat Design",
+    "bio": "Designed maps for Paladins at Hi-Rez Studios and wrote about them, about multiplayer maps that serve casual and competitive players, and about why players fight from doorways."
+  },
+  {
+    "slug": "dan-taylor",
+    "name": "Dan Taylor",
+    "discipline": "levels",
+    "role": "Level designer",
+    "knownFor": "Ten Principles of Good Level Design",
+    "bio": "Set out ten principles of level design, modeled on Dieter Rams' principles for product design, after creating levels at several studios."
+  },
+  {
+    "slug": "sebastien-benard",
+    "name": "Sébastien Bénard",
+    "aliases": [
+      "Sebastien Benard"
+    ],
+    "discipline": "levels",
+    "role": "Lead designer on Dead Cells (2017)",
+    "knownFor": "Dead Cells",
+    "bio": "Explained how Dead Cells keeps its world layout fixed, hand-designs tiles of rooms and lets procedural generation assemble them."
+  },
+  {
+    "slug": "emily-short",
+    "name": "Emily Short",
+    "discipline": "narrative",
+    "role": "Narrative designer & interactive fiction writer",
+    "knownFor": "Storylets, quality-based narrative",
+    "bio": "Writes and consults on narrative systems. Her blog is a standard reference on storylets, quality-based and salience-based structures, and pacing them."
+  },
+  {
+    "slug": "matthias-worch",
+    "name": "Matthias Worch",
+    "discipline": "narrative",
+    "role": "Game designer",
+    "knownFor": "What Happened Here? Environmental Storytelling",
+    "bio": "Designer born in Germany who later worked in California. Gave the GDC 2010 talk with Harvey Smith on how players piece together a story from the environment."
+  },
+  {
+    "slug": "harvey-smith",
+    "name": "Harvey Smith",
+    "discipline": "narrative",
+    "role": "Designer at Arkane Studios (2010)",
+    "knownFor": "What Happened Here? Environmental Storytelling",
+    "bio": "Co-presented the GDC 2010 talk with Matthias Worch on environments that invite the player to work out what happened in them."
+  },
+  {
+    "slug": "steve-gaynor",
+    "name": "Steve Gaynor",
+    "discipline": "narrative",
+    "role": "Designer & writer at Fullbright",
+    "knownFor": "Gone Home",
+    "bio": "Designer and writer of Gone Home. With Kate Craig, showed at GDC 2015 how layout, decoration and research brought the house and its story to life."
+  },
+  {
+    "slug": "joseph-humfrey",
+    "name": "Joseph Humfrey",
+    "discipline": "narrative",
+    "role": "Art & code director at inkle",
+    "knownFor": "Ink, 80 Days, Sorcery!",
+    "bio": "Co-founded inkle in Cambridge after six years in console development at Rare and Sony, and presented the ink scripting language behind 80 Days and Sorcery! at GDC 2016."
+  },
+  {
+    "slug": "don-carson",
+    "name": "Don Carson",
+    "discipline": "narrative",
+    "role": "Designer & conceptual illustrator",
+    "knownFor": "Environmental Storytelling, Splash Mountain",
+    "bio": "Former senior show designer at Walt Disney Imagineering whose article carried theme park techniques for telling a story through space into 3D games."
+  },
+  {
+    "slug": "sam-kabo-ashwell",
+    "name": "Sam Kabo Ashwell",
+    "discipline": "narrative",
+    "role": "Interactive fiction writer & critic",
+    "knownFor": "Standard Patterns in Choice-Based Games",
+    "bio": "Named the recurring branching structures of choice-based games, such as the time cave and the gauntlet, after analyzing choose-your-own-adventure books."
+  },
+  {
+    "slug": "elan-ruskin",
+    "name": "Elan Ruskin",
+    "discipline": "narrative",
+    "role": "Programmer (Valve, Insomniac Games)",
+    "knownFor": "AI-driven Dynamic Dialog, Marvel's Spider-Man",
+    "bio": "Presented Valve's fuzzy rule matching for context-aware dialog at GDC 2012, and later spoke on streaming and the technical postmortem of Marvel's Spider-Man at Insomniac."
+  },
+  {
+    "slug": "james-gurney",
+    "name": "James Gurney",
+    "discipline": "art",
+    "role": "Painter, illustrator & author",
+    "knownFor": "Dinotopia, Color and Light",
+    "bio": "Creator of Dinotopia whose book and Gurney Journey blog teach color, light and composition, including gamut masks and tangencies."
+  },
+  {
+    "slug": "moby-francke",
+    "name": "Moby Francke",
+    "discipline": "art",
+    "role": "Artist at Valve",
+    "knownFor": "Team Fortress 2",
+    "bio": "Co-authored the paper with Jason Mitchell and Dhabih Eng on the illustrative style of Team Fortress 2, where art choices and shading keep characters readable."
+  },
+  {
+    "slug": "junya-c-motomura",
+    "name": "Junya C. Motomura",
+    "aliases": [
+      "Junya Christopher Motomura",
+      "Junya Motomura"
+    ],
+    "discipline": "art",
+    "role": "Technical artist at Arc System Works",
+    "knownFor": "Guilty Gear Xrd",
+    "bio": "Technical artist and character modeler who explained at GDC 2015 how Guilty Gear Xrd keeps the charm of 2D animation using 3D models, and later wrote on controlling its toon lines."
+  },
+  {
+    "slug": "thomas-vasseur",
+    "name": "Thomas Vasseur",
+    "discipline": "art",
+    "role": "Artist at Motion Twin",
+    "knownFor": "Dead Cells",
+    "bio": "Was the only artist on Dead Cells for a year and wrote up the pipeline that renders 3D models and animation into pixel art."
+  },
+  {
+    "slug": "kate-craig",
+    "name": "Kate Craig",
+    "discipline": "art",
+    "role": "Environment artist",
+    "knownFor": "Gone Home",
+    "bio": "Environment artist on Gone Home who co-presented its level design at GDC 2015, covering the art and research behind the house."
+  },
+  {
+    "slug": "marcos-mateu-mestre",
+    "name": "Marcos Mateu-Mestre",
+    "discipline": "art",
+    "role": "Artist & teacher",
+    "knownFor": "Framed Ink",
+    "bio": "Author of Framed Ink, a guide to drawing and composing shots that tell a story, drawn from work in comics, film studios and teaching."
+  },
+  {
+    "slug": "scott-robertson",
+    "name": "Scott Robertson",
+    "discipline": "art",
+    "role": "Drawing teacher & author",
+    "knownFor": "How To Draw",
+    "bio": "Co-author with Thomas Bertling of How To Draw, which builds objects and environments from imagination out of perspective fundamentals."
+  },
+  {
+    "slug": "simon-clavet",
+    "name": "Simon Clavet",
+    "discipline": "animation",
+    "role": "Programmer at Ubisoft Montreal (2016)",
+    "knownFor": "Motion Matching",
+    "bio": "Introduced motion matching at GDC 2016: search long motion-capture takes at runtime for the frame that fits the current pose and the planned path."
+  },
+  {
+    "slug": "david-bollo",
+    "name": "David Bollo",
+    "discipline": "animation",
+    "role": "Programmer at The Coalition, Microsoft",
+    "knownFor": "Inertialization, Gears of War 4",
+    "bio": "Presented inertialization at GDC 2018, a way to switch animations without evaluating the old and new states together."
+  },
+  {
+    "slug": "michael-gleicher",
+    "name": "Michael Gleicher",
+    "discipline": "animation",
+    "role": "Graphics researcher, University of Wisconsin",
+    "knownFor": "Motion retargeting, footskate cleanup",
+    "bio": "Researcher whose 1998 SIGGRAPH paper on retargeting motion to new characters and 2002 work on footskate cleanup address problems animation systems still face."
+  },
+  {
+    "slug": "nicholas-frechette",
+    "name": "Nicholas Frechette",
+    "discipline": "animation",
+    "role": "Consulting programmer",
+    "knownFor": "Animation Compression Library",
+    "bio": "Author of the open-source Animation Compression Library and of a blog series that explains animation compression step by step."
+  },
+  {
+    "slug": "winifred-phillips",
+    "name": "Winifred Phillips",
+    "discipline": "audio",
+    "role": "Video game composer",
+    "knownFor": "Assassin's Creed Liberation, Sackboy: A Big Adventure",
+    "bio": "BAFTA-nominated composer who wrote A Composer's Guide to Game Music and published her GDC 2021 talk on interactive music as a series of articles."
+  },
+  {
+    "slug": "nikunj-raghuvanshi",
+    "name": "Nikunj Raghuvanshi",
+    "discipline": "audio",
+    "role": "Researcher at Microsoft Research",
+    "knownFor": "Project Triton",
+    "bio": "Works on precomputed wave acoustics: Project Triton, presented at GDC 2017 for Gears of War 4, models how sound bends around obstacles and reverberates in a level."
+  },
+  {
+    "slug": "damian-kastbauer",
+    "name": "Damian Kastbauer",
+    "discipline": "audio",
+    "role": "Game audio designer & writer",
+    "knownFor": "Footsteps: Informal Game Sound Study",
+    "bio": "Studied how games build footstep and movement sound as a system, in an article for his Lost Chocolate Lab."
+  },
+  {
+    "slug": "scott-lawlor",
+    "name": "Scott Lawlor",
+    "discipline": "audio",
+    "role": "Sound designer at Blizzard Entertainment",
+    "knownFor": "Overwatch",
+    "bio": "Co-presented the GDC 2016 talk on making Overwatch playable by ear, with a mix that tells you what matters around you."
+  },
+  {
+    "slug": "tomas-neumann",
+    "name": "Tomas Neumann",
+    "discipline": "audio",
+    "role": "Audio programmer at Blizzard Entertainment",
+    "knownFor": "Overwatch",
+    "bio": "Co-presented the GDC 2016 talk on the technology behind Overwatch's audio, including its sound importance system and occlusion."
+  },
+  {
+    "slug": "jonathan-lanier",
+    "name": "Jonathan Lanier",
+    "discipline": "audio",
+    "role": "Audio programmer at Naughty Dog",
+    "knownFor": "The Last of Us",
+    "bio": "Presented the audio technology of The Last of Us at GDC 2014."
+  },
+  {
+    "slug": "matthew-florianz",
+    "name": "Matthew Florianz",
+    "discipline": "audio",
+    "role": "Principal audio designer at Frontier Developments",
+    "knownFor": "Planet Zoo, Elite: Dangerous",
+    "bio": "Spoke at GDC 2021 on mixing thousands of sounds by their context and the impression they should give, not by distance alone."
+  },
+  {
+    "slug": "ross-bencina",
+    "name": "Ross Bencina",
+    "discipline": "audio",
+    "role": "Audio software developer",
+    "knownFor": "Real-time audio programming 101",
+    "bio": "Wrote the widely linked article on why an audio callback must never wait on locks, memory allocation or anything else with unbounded time."
+  },
+  {
+    "slug": "derek-yu",
+    "name": "Derek Yu",
+    "discipline": "production",
+    "role": "Independent game developer",
+    "knownFor": "Spelunky, Aquaria",
+    "bio": "Made Spelunky and co-developed Aquaria, and wrote \"Finishing a Game\", practical advice on getting a project over the line."
+  },
+  {
+    "slug": "mark-cerny",
+    "name": "Mark Cerny",
+    "discipline": "production",
+    "role": "Game developer & consultant",
+    "knownFor": "Myth vs. Method, Crash Bandicoot, Marble Madness",
+    "bio": "Set out with Michael John in 2002 a method that separates open-ended preproduction, ending in playable levels, from scheduled production."
+  },
+  {
+    "slug": "ken-birdwell",
+    "name": "Ken Birdwell",
+    "discipline": "production",
+    "role": "Senior designer at Valve (1999)",
+    "knownFor": "Half-Life, the Cabal process",
+    "bio": "Described how Valve scrapped its first version of Half-Life and rebuilt it with a small cross-discipline design group called the Cabal."
+  },
+  {
+    "slug": "liz-england",
+    "name": "Liz England",
+    "discipline": "production",
+    "role": "Game designer",
+    "knownFor": "The Door Problem",
+    "bio": "Wrote \"The Door Problem\", which explains what a game designer does by following everything one door asks of each role on a team."
+  },
+  {
+    "slug": "ryan-singer",
+    "name": "Ryan Singer",
+    "discipline": "production",
+    "role": "Product designer & author",
+    "knownFor": "Shape Up",
+    "bio": "Author of Shape Up, Basecamp's method of shaping work, betting on it in fixed cycles and cutting scope to finish on time."
+  },
+  {
+    "slug": "jafar-soltani",
+    "name": "Jafar Soltani",
+    "discipline": "production",
+    "role": "Software engineer at Rare (2018)",
+    "knownFor": "Sea of Thieves",
+    "bio": "Explained at GDC 2018 how Rare adopted continuous delivery on Sea of Thieves, which reduced crunch and kept new features reaching players."
+  },
+  {
+    "slug": "tom-francis",
+    "name": "Tom Francis",
+    "discipline": "production",
+    "role": "Designer, writer & programmer at Suspicious Developments",
+    "knownFor": "Gunpoint, Heat Signature",
+    "bio": "Compared the scope of his own two games at GDC 2018 to show how to spot a difficult project before it gets out of control."
+  },
+  {
+    "slug": "john-carmack",
+    "name": "John Carmack",
+    "discipline": "engines",
+    "role": "Programmer at id Software",
+    "knownFor": "Doom, Quake",
+    "bio": "Engine programmer behind id Software's Doom and Quake engines, whose interviews and writing on latency remain primary sources."
+  },
+  {
+    "slug": "juan-linietsky",
+    "name": "Juan Linietsky",
+    "discipline": "engines",
+    "role": "Co-creator of Godot",
+    "knownFor": "Godot Engine",
+    "bio": "Built Godot with Ariel Manzur, first as consultants in Argentina, and released it as open source in 2014."
+  },
+  {
+    "slug": "ron-gilbert",
+    "name": "Ron Gilbert",
+    "discipline": "engines",
+    "role": "Game designer & programmer",
+    "knownFor": "SCUMM, Maniac Mansion, Monkey Island",
+    "bio": "Created Maniac Mansion with Gary Winnick at Lucasfilm Games and developed the SCUMM engine during its production. Also wrote on puzzle dependency charts."
+  },
+  {
+    "slug": "aric-wilmunder",
+    "name": "Aric Wilmunder",
+    "discipline": "engines",
+    "role": "Programmer, co-creator of SCUMM",
+    "knownFor": "SCUMM",
+    "bio": "Built SCUMM with Ron Gilbert and recounted how the adventure game engine grew across the LucasArts classics."
+  },
+  {
+    "slug": "andy-gavin",
+    "name": "Andy Gavin",
+    "discipline": "engines",
+    "role": "Co-founder of Naughty Dog",
+    "knownFor": "Crash Bandicoot",
+    "bio": "Wrote the engine and tool pipeline for Crash Bandicoot on the PlayStation and documented the work in a series of posts."
+  },
+  {
+    "slug": "ian-hamilton",
+    "name": "Ian Hamilton",
+    "discipline": "accessibility",
+    "role": "Game accessibility specialist",
+    "knownFor": "Subtitle guidelines, accessibility advocacy",
+    "bio": "Consultant and advocate for disabled players who works with studios and platforms, and writes and speaks on subtitles and low-budget accessibility."
+  },
+  {
+    "slug": "karen-stevens",
+    "name": "Karen Stevens",
+    "discipline": "accessibility",
+    "role": "Accessibility specialist at EA Sports (2017)",
+    "knownFor": "Madden NFL accessibility",
+    "bio": "Presented the visual accessibility settings of Madden NFL 17, including a colorblind solution that needed no new game art, and later spoke on mobility."
+  },
+  {
+    "slug": "johnnemann-nordhagen",
+    "name": "Johnnemann Nordhagen",
+    "discipline": "accessibility",
+    "role": "Developer at The Fullbright Company (2014)",
+    "knownFor": "Gone Home localization",
+    "bio": "Explained how a four-person team got Gone Home translated into more than ten languages by supporting translations made by fans."
+  },
+  {
+    "slug": "masataka-okabe",
+    "name": "Masataka Okabe",
+    "discipline": "accessibility",
+    "role": "Scientist at Jikei Medical School, Japan",
+    "knownFor": "Color Universal Design",
+    "bio": "Co-wrote Color Universal Design with Kei Ito, a guide to figures and palettes that colorblind readers can tell apart."
+  },
+  {
+    "slug": "kei-ito",
+    "name": "Kei Ito",
+    "discipline": "accessibility",
+    "role": "Scientist at the University of Tokyo",
+    "knownFor": "Color Universal Design",
+    "bio": "Co-wrote Color Universal Design with Masataka Okabe, a guide to figures and palettes that colorblind readers can tell apart."
+  },
+  {
+    "slug": "gustavo-m-machado",
+    "name": "Gustavo M. Machado",
+    "aliases": [
+      "Gustavo Machado"
+    ],
+    "discipline": "accessibility",
+    "role": "Researcher at UFRGS, Brazil",
+    "knownFor": "Color vision deficiency simulation",
+    "bio": "Lead author of the 2009 physiologically based model for simulating color vision deficiencies, written with Manuel Oliveira and Leandro Fernandes."
+  },
+  {
+    "slug": "manuel-m-oliveira",
+    "name": "Manuel M. Oliveira",
+    "aliases": [
+      "Manuel Oliveira"
+    ],
+    "discipline": "accessibility",
+    "role": "Graphics researcher at UFRGS, Brazil",
+    "knownFor": "Color vision deficiency simulation",
+    "bio": "Co-authored the 2009 physiologically based model for simulating color vision deficiencies and wrote on relief mapping for real-time surfaces."
+  },
+  {
+    "slug": "jorrit-rouwe",
+    "name": "Jorrit Rouwe",
+    "discipline": "engineering",
+    "role": "Lead game tech at Guerrilla",
+    "knownFor": "Jolt Physics, Killzone, Horizon",
+    "bio": "Wrote the open-source Jolt Physics engine, which started as a personal project, and explained at GDC 2022 why Horizon Forbidden West switched to it."
+  },
+  {
+    "slug": "matthias-muller",
+    "name": "Matthias Müller",
+    "aliases": [
+      "Matthias Muller"
+    ],
+    "discipline": "engineering",
+    "role": "Physics researcher at NVIDIA",
+    "knownFor": "Position Based Dynamics, Ten Minute Physics",
+    "bio": "Co-author of Position Based Dynamics and XPBD who teaches the methods with short demos in Ten Minute Physics."
+  },
+  {
+    "slug": "miles-macklin",
+    "name": "Miles Macklin",
+    "discipline": "engineering",
+    "role": "Physics researcher at NVIDIA",
+    "knownFor": "XPBD, Small Steps",
+    "bio": "Lead author of XPBD, which makes stiffness in position-based simulation independent of time step and iteration count, and of the work on using many small substeps."
+  },
+  {
+    "slug": "casey-muratori",
+    "name": "Casey Muratori",
+    "discipline": "engineering",
+    "role": "Programmer & educator",
+    "knownFor": "Handmade Hero, GJK",
+    "bio": "Teaches engine programming from first principles, including a widely used explanation of GJK collision detection and the Handmade Hero series."
+  },
+  {
+    "slug": "sebastien-lagarde",
+    "name": "Sébastien Lagarde",
+    "aliases": [
+      "Sebastien Lagarde"
+    ],
+    "discipline": "rendering",
+    "role": "Senior principal graphics programmer",
+    "knownFor": "Physically based rendering in Frostbite",
+    "bio": "Co-wrote the 2014 course on moving Frostbite to physically based rendering and a series of articles on rendering rain and wet surfaces."
+  },
+  {
+    "slug": "eric-heitz",
+    "name": "Eric Heitz",
+    "discipline": "rendering",
+    "role": "Graphics researcher",
+    "knownFor": "Linearly Transformed Cosines",
+    "bio": "Researcher at Unity from 2015 to 2023 and at Intel since, co-author of the linearly transformed cosines method for shading area lights in real time."
   }
 ]

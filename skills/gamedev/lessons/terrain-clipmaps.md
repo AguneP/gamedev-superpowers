@@ -51,3 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [CDLOD: Continuous Distance-Dependent Level of Detail for Rendering Heightmaps](https://github.com/fstrugar/CDLOD) (Filip Strugar, 2009). The quadtree alternative with the same vertex morphing idea, with paper and full source.
 - [Terrain3D](https://github.com/TokisanGames/Terrain3D) (Tokisan Games and contributors, 2024). An open-source Godot 4 terrain built on geometry clipmaps, so you can read a production implementation.
 - [Terrain Settings reference](https://docs.unity3d.com/Manual/terrain-OtherSettings.html) (Unity Technologies, 2025). Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD.
+
+Shipped games:
+
+- **The Witcher 3: Wild Hunt**: Height, control and color data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures. [Landscape creation and rendering in REDengine 3](https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf)

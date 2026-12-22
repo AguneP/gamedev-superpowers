@@ -7,6 +7,7 @@ export function mountLessonList(root: HTMLElement) {
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-list-chapter]')];
   const areas = [...root.querySelectorAll<HTMLElement>('[data-list-area]')];
   const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]')];
+  const consoles = [...root.querySelectorAll<HTMLElement>('[data-list-consoles] li')];
   const search = find<HTMLInputElement>('[data-list-search]');
   const jump = find<HTMLSelectElement>('[data-list-jump]');
   const level = find<HTMLSelectElement>('[data-list-level]');
@@ -48,6 +49,10 @@ export function mountLessonList(root: HTMLElement) {
       row.hidden = !match;
       if (match) count++;
     });
+    // Consoles answer words only: a level or a progress filter is about lessons.
+    const named = terms.join('').length > 1 && !level.value && !show.value;
+    consoles.forEach((item) => (item.hidden = !(named && terms.every((term) => item.dataset.search!.includes(term)))));
+    find('[data-list-consoles]').hidden = consoles.every((item) => item.hidden);
     chapters.forEach((chapter) => (chapter.hidden = !chapter.querySelector('.lesson-row:not([hidden])')));
     areas.forEach((area) => (area.hidden = !area.querySelector('[data-list-chapter]:not([hidden])')));
     links.forEach((link) => (link.parentElement!.hidden = document.getElementById(link.dataset.chapterLink!)!.hidden));

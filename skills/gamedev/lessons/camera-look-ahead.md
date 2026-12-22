@@ -48,3 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and) (Itay Keren (Untame), 2015). The talk that catalogs side-scroller camera techniques: position locking, camera windows, platform snapping, forward focus, dual forward focus and more.
 - [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) (Itay Keren, 2015). The illustrated written version of the talk, with an animated example of each technique from shipped games.
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). The math for smoothing, trauma-based shake and framing several targets, with frame-rate independent filters.
+
+Shipped games:
+
+- **Tiny Thor**: The horizontal zone lets small moves pass, and it shifts with facing and speed to show more ahead. Vertically the camera waits for the player to land, unless a high jump or long fall crosses one of two panic lines. [Camera Logic in a 2D Platformer](https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer)

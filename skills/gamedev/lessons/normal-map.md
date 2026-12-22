@@ -59,8 +59,8 @@ Normal maps look flat up close in stereo because the parallax is missing. Use re
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [MikkTSpace](https://github.com/mmikk/MikkTSpace) (Morten S. Mikkelsen). Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.
 - [Normal Mapping](https://learnopengl.com/Advanced-Lighting/Normal-Mapping) (Joey de Vries). Builds tangent space step by step, with pictures of a brick wall before and after and the shader that does it.
+- [MikkTSpace](https://github.com/mmikk/MikkTSpace) (Morten S. Mikkelsen). Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.
 - [Simulation of Wrinkled Surfaces](https://doi.org/10.1145/965139.507101) (James F. Blinn, 1978). Bump mapping: perturbing the normal to fake detail without geometry.
 - [Appearance-Preserving Simplification](https://doi.org/10.1145/280814.280832) (Jonathan Cohen, Marc Olano, Dinesh Manocha, 1998). Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses.
 - [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf) (Jason L. Mitchell, Gary McTaggart, Chris Green, 2006). Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction.

@@ -1,0 +1,234 @@
+{
+ "diegetic-and-non-diegetic": {
+  "question": "A third-person game shows health as a glowing strip on the hero's back. A first-person mode is planned. What has to be solved first?",
+  "answers": [
+   "The strip is out of view, so health needs another place the player can see",
+   "The strip breaks the fiction, so health has to move into a corner overlay",
+   "The strip is a spatial element, so health has to become a screen effect"
+  ],
+  "why": "A diegetic display only works while the camera can see it. The fiction and the kind of element did not change; the view did.",
+  "practice": [
+   {
+    "question": "Players keep running dry because they miss the ammo number on the side of the rifle in fights. What do you try first?",
+    "answers": [
+     "Add a second cue for low ammo, such as a sound and a light on the gun",
+     "Move health and the map onto the rifle so players learn to look there",
+     "Enlarge the rifle on screen until the number is as big as a HUD counter"
+    ],
+    "why": "A cue that does not need reading arrives in the middle of a fight. Crowding the gun or blowing it up costs view and attention."
+   },
+   {
+    "question": "Testing shows experienced players enjoy the game more with no HUD, while new players get lost. What is the best plan?",
+    "answers": [
+     "Start with the HUD on and let each part be switched off in the options",
+     "Ship with no HUD, since experienced players are the ones who stay longest",
+     "Ship only the full HUD, since options double the screens you must test"
+    ],
+    "why": "The two groups need different things. A default for newcomers and a choice for the rest serves both."
+   }
+  ]
+ },
+ "environmental-storytelling": {
+  "question": "Testers cross your wrecked laboratory without noticing that the scientists sealed themselves in. What do you change first?",
+  "answers": [
+   "Put the barricade in the view from the entrance and light the chain of traces",
+   "Add a note on the first desk that says the scientists sealed themselves in",
+   "Fill the room with more broken equipment so the disaster feels far larger"
+  ],
+  "why": "A clue nobody sees cannot be read. A note replaces the scene, and more debris buries the chain that carries the event.",
+  "practice": [
+   {
+    "question": "The code for a locked vault is written only in blood on a wall that some players never pass. What is the best fix?",
+    "answers": [
+     "Keep the wall and give the code a second route that players cannot skip",
+     "Keep it as it is, since finding it is the reward for looking with care",
+     "Delete the wall and show the code in a pop-up when the player arrives"
+    ],
+    "why": "Required information needs more than a scene that can be missed. The wall can stay as the richer of two routes."
+   },
+   {
+    "question": "An artist wants a guard frozen mid-fall through a glass floor. The player's weapons cannot break any floor. What is the risk?",
+    "answers": [
+     "Players will try to break floors, and learn the world is only painted on",
+     "Players will not understand the fall without a line of dialogue about it",
+     "Players will find the scene too grim for a game that has combat in it"
+    ],
+    "why": "A scene that shows a verb suggests the player has it. Make it clearly something else, or let floors break."
+   }
+  ]
+ },
+ "branching-structures": {
+  "question": "Your story has a choice in every scene and all paths meet two scenes later. Players say nothing they do matters. What fixes it cheapest?",
+  "answers": [
+   "Record what they chose and have later scenes and characters react to it",
+   "Stop the paths from meeting, so that every choice leads to new scenes",
+   "Cut most of the choices, so that the few left feel more like events"
+  ],
+  "why": "Merging is fine when the game remembers. Never merging multiplies the writing, and fewer choices does not make the rest matter.",
+  "practice": [
+   {
+    "question": "A small team wants twelve endings and a long story about a captain whose character forms over time. Which shape fits?",
+    "answers": [
+     "Branch and bottleneck, with state that decides which ending you reach",
+     "A time cave, with a fresh set of scenes after every one of the choices",
+     "A sorting hat, with one long separate story written for every ending"
+    ],
+    "why": "Shared events keep the writing affordable while state carries who the captain became. The other two need far more text than a small team can write."
+   },
+   {
+    "question": "Testers enjoy their first run but quit the second in the opening hour, which barely differs. What do you change first?",
+    "answers": [
+     "Let them skip seen text and move one real difference into the opening",
+     "Add more endings, so that a second run has a bigger reward at the end",
+     "Remove the shared scenes, so that no two runs ever see the same text"
+    ],
+    "why": "Early runs look alike in a shape with bottlenecks. Faster replay and an early difference address it without rewriting the story."
+   }
+  ]
+ },
+ "storylets": {
+  "question": "Players of your storylet game meet 'the reunion' before 'the farewell'. What is the clean fix?",
+  "answers": [
+   "Give the storyline one number, and let each part require and then raise it",
+   "Put the farewell's file before the reunion's, so it is checked first",
+   "Lower the reunion's weight until it is very unlikely to be drawn early"
+  ],
+  "why": "Order has to be a condition. File order and low weights leave the wrong sequence possible.",
+  "practice": [
+   {
+    "question": "Your harbor runs out of events after an hour and shows an empty menu. What do you add first?",
+    "answers": [
+     "A repeatable fallback with no conditions, then count which places run dry",
+     "A cooldown on every storylet, so that each one comes back a little later",
+     "Looser conditions everywhere, so that any storylet can appear anywhere"
+    ],
+    "why": "A fallback removes the empty state at once, and the count shows where to write. Cooldowns alone can still leave nothing, and loose conditions break sense."
+   },
+   {
+    "question": "A six-hour thriller has one plot with one order of reveals, plus flavor scenes around town. How do you structure it?",
+    "answers": [
+     "Keep the plot as a fixed sequence and make the town scenes storylets",
+     "Make every plot beat a storylet and let the weights produce the order",
+     "Write one large branching tree that holds the plot and the town scenes"
+    ],
+    "why": "Each tool where it is strong: a sequence guarantees the reveals, and storylets absorb whatever the player does in between."
+   }
+  ]
+ },
+ "dialogue-scripting": {
+  "question": "After a patch that inserts a few lines, old saves resume in the wrong part of conversations. What is the likely cause?",
+  "answers": [
+   "The save stores a position in the file instead of the script's own state",
+   "The new lines were written in a different language from the older ones",
+   "The script was compiled during the build instead of parsed at run time"
+  ],
+  "why": "A position moves when the file changes. The runtime's state and named points survive edits.",
+  "practice": [
+   {
+    "question": "A writer asks for dialogue that changes a door, a quest and the music. How do you let the script do it?",
+    "answers": [
+     "Give it a few named commands that the game registers and checks on load",
+     "Let it call any method on any object, so the writer is never held back",
+     "Have the game read each sentence and react to the words that it finds"
+    ],
+    "why": "A short list of commands keeps writers free and breaks loudly, in one place, when the game changes."
+   },
+   {
+    "question": "The game ships in one language now, maybe five later. What must be in place from the first line of dialogue?",
+    "answers": [
+     "A stable ID on every line, separate from the words that are in that line",
+     "Finished translations of the first chapter, to test the length of strings",
+     "A separate copy of every script for each language you might later add"
+    ],
+    "why": "IDs cost almost nothing early and are painful to add later. Copies of scripts drift apart."
+   }
+  ]
+ },
+ "ludonarrative-alignment": {
+  "question": "A story about a gentle doctor gives the most experience for killing patrols. Playtesters kill everyone. What do you change first?",
+  "answers": [
+   "The reward, so that avoiding or helping pays at least as well as killing",
+   "The dialogue, so that the doctor says each death was hard but needed",
+   "The patrols, so that they die faster and the violence takes less time"
+  ],
+  "why": "Players follow what the rules pay for. Words over an unchanged reward widen the gap.",
+  "practice": [
+   {
+    "question": "Your heist game's crew are 'family', but leaving one behind has no effect. How do you make the theme felt?",
+    "answers": [
+     "Make a left crew member change what you can do in every later job",
+     "Add a long cutscene of the crew sharing a meal before the last job",
+     "Show a message saying the crew will remember that you left someone"
+    ],
+    "why": "A loss the player has to play around says it. A scene or a notice only claims it."
+   },
+   {
+    "question": "A horror game wants you to feel helpless, but players love the shotgun you gave them. What fits the theme without removing the fun?",
+    "answers": [
+     "Make shells rare, and make each shot bring something worse to the room",
+     "Keep shells plentiful and write notes about how frightened the hero is",
+     "Take the shotgun away in a cutscene at the moment it starts being fun"
+    ],
+    "why": "The weapon stays satisfying while its use deepens the danger. Taking it away by script tells the player their tools are not theirs."
+   }
+  ]
+ },
+ "narrative-pacing-and-framing": {
+  "question": "Testers miss the key plot line because it plays as an ambush starts. What is the best fix?",
+  "answers": [
+   "Hold the line until the fight ends, and let a new fight interrupt and resume it",
+   "Play the line louder than the guns, so that the players cannot fail to hear it",
+   "Freeze the whole fight until the line ends, so that nothing competes with it"
+  ],
+  "why": "Story belongs in the valley. Volume does not buy attention, and freezing the game breaks the fight.",
+  "practice": [
+   {
+    "question": "A roguelite's players quit after a few deaths, saying each one wipes out their evening. What do you try first?",
+    "answers": [
+     "Make each death move something in the story, and get them playing again fast",
+     "Show a longer death scene, so that the loss carries real dramatic weight",
+     "Remove the deaths from later floors, so that progress can never be lost"
+    ],
+    "why": "A death that changes something is part of the run's value. A longer scene adds cost to the moment they already dislike."
+   },
+   {
+    "question": "Your director keeps spawning until a clock says to rest, and strong and weak teams both complain. What should drive it?",
+    "answers": [
+     "A measure of how much stress the players are under, checked as they play",
+     "A shorter clock, so that both kinds of team are given rests more often",
+     "A difficulty menu that sets the length of the clock before the level starts"
+    ],
+    "why": "The same minute of combat is easy for one team and crushing for another. The signal has to come from them."
+   }
+  ]
+ },
+ "dynamic-dialogue-rules": {
+  "question": "Coach's special line for helping Nick never plays. Your matcher uses the most specific passing rule. What do you check first?",
+  "answers": [
+   "Which of its tests fails at that moment, using a log of the query facts",
+   "Whether it sits above the general line in the file that holds the rules",
+   "Whether the general line was recorded louder and so hides the special one"
+  ],
+  "why": "A rule with more tests wins only if every one passes. Order in the file plays no part.",
+  "practice": [
+   {
+    "question": "Ellis finishes agreeing about a rock band while being clawed by a zombie. How do you stop such replies?",
+    "answers": [
+     "Match the reply when the first line ends, with a test that Ellis is safe",
+     "Choose both lines together at the start, so that they always fit each other",
+     "Add a conversation object that locks both characters until it has finished"
+    ],
+    "why": "Matched late, the reply reads the world as it is, and its own test rejects it. No conversation object is needed."
+   },
+   {
+    "question": "Writers keep asking a programmer for new hooks each time they want a line for a new circumstance. What is the fix?",
+    "answers": [
+     "Send all the state you have with each query, and let rules test any of it",
+     "Give each writer a longer list of events, with a line to fill for every one",
+     "Let writers call any function in the game from inside their rule tests"
+    ],
+    "why": "A rich query lets a writer add a test without new code. A longer list of events is the same bottleneck made bigger."
+   }
+  ]
+ }
+}

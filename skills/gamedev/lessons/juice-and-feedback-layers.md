@@ -76,3 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience](https://doi.org/10.1145/3311350.3347171) (Kieran Hicks, Kathrin Gerling, Patrick Dickinson, Vero Vanden Abeele, 2019). Two studies with three games. Added effects raised visual appeal every time, but the feeling of competence only under specific circumstances.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish chapter (effects that sell impacts)). Explains polish as the layer that emphasizes interactions without changing the simulation.
 - [Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) (W3C Web Accessibility Initiative, 2025). The accessibility rule behind the flash cap: no more than three flashes in any one second, unless they are small or dim enough.
+
+Shipped games:
+
+- **Move or Die**: Berbece rebuilds the death one layer at a time: animation, stacked impact sounds, paint that stays on the level, particles, screen shake, a shockwave and controller rumble. The loud effects also tell players that someone died elsewhere on the screen. [Game Feel: Why Your Death Animation Sucks](https://www.youtube.com/watch?v=pmSAG51BybY)

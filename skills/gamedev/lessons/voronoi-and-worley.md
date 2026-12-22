@@ -50,3 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Voronoi diagrams: a survey of a fundamental geometric data structure](https://doi.org/10.1145/116873.116880) (Franz Aurenhammer, 1991). The standard survey: properties, construction algorithms and uses across science.
 - [Voronoi - distances](https://iquilezles.org/articles/voronoilines/) (Inigo Quilez). How to get exact border distances (not just F2 − F1) for clean, even-width cell walls in a shader.
 - [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel, 2015). Shows where Voronoi regions fit next to noise when building game maps.
+
+Shipped games:
+
+- **Realm of the Mad God**: Patel built maps from about 1,000 Voronoi polygons instead of a million tiles, ran Lloyd relaxation twice to even out the random points, and set elevation from the distance to the coast. The game uses elevation and moisture to place monsters and vegetation. [Polygonal Map Generation for Games](https://theory.stanford.edu/~amitp/game-programming/polygon-map-generation/)

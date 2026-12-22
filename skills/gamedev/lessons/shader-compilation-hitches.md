@@ -52,6 +52,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Reducing stutter from shader (pipeline) compilations](https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html) (Godot Engine, 2026). Godot 4's approach: ubershaders and background pipeline compilation, plus what the developer still has to do.
 - [Ubershaders: A Ridiculous Solution to an Impossible Problem](https://dolphin-emu.org/blog/2017/07/30/ubershaders/) (Dolphin Emulator team, 2017). Clear explanation of the problem and of the ubershader alternative: run one generic shader while the specialized pipeline compiles in the background.
 - [Managing Graphics Pipeline State in Direct3D 12](https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12) (Microsoft, 2026). The API-level definition of a pipeline state object and why switching to a new one is not free.
+- [Reduce Draw Time Hitching with Vulkan Graphics Pipeline Library Extension](https://www.khronos.org/developers/linkto/improving-hitching-with-vk-ext-graphics-pipeline-library) (Chris Glover (Google), with Dan Ginsburg (Valve) and Tobias Hector (AMD), 2022). Slides on compiling pipeline stages ahead, linking them at draw time and optimizing the result in a background job, for when materials and other assets multiply pipelines past what you can build ahead.
 
 Shipped games:
 

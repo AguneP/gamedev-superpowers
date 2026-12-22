@@ -147,5 +147,74 @@
    "Michael Abrash",
    "PVS"
   ]
+ },
+ "saturn-quads": {
+  "prompt": "Put a switch between two renderers over the same scene of four-cornered faces. Mode A, ordinary: split each quad into two triangles with a depth buffer. Mode B, forward mapped: for each quad, step n times along edge A-D and edge B-C, with n at least the longer of the two edges in pixels, interpolate both end points, and rasterize the line between them while stepping the texture's u from 0 to 1 and v by the step. Where two successive lines leave a diagonal gap, plot the extra pixel and count it. Sort quads by average depth, far to near, with no depth buffer. Add a half-transparent quad and a view that colors each pixel by how many times it was written. Render at 320 x 224 and scale up with nearest filtering. Offer the mesh pattern (draw only pixels where x + y is even) as the second way to see through.",
+  "symptoms": [
+   "Make my game look like a Sega Saturn game",
+   "Emulate Saturn VDP1 distorted sprites",
+   "Half-transparent quads show dotted or double-blended pixels",
+   "Quads with two merged corners look wrong"
+  ],
+  "engines": {
+   "unity": "Mode B needs its own rasterizer: a compute shader writing to a RenderTexture, or C# into a Texture2D for a small scene. MeshTopology.Quads is only a way to submit geometry and keeps triangle texturing.",
+   "unreal": "Write the forward mapper into a render target from C++ or a compute shader. A material on triangles cannot reproduce the double writes.",
+   "godot": "A compute shader through RenderingDevice, or an Image filled from script, shown with nearest filtering. ArrayMesh triangles give the ordinary mode."
+  },
+  "vr": "Keep this inside a virtual screen. Painter's order and dropped pixels differ between the eyes and are uncomfortable in stereo.",
+  "avoid": "Do not build a forward mapper for a game that only wants a chunky look: low-resolution rendering, nearest filtering and vertex snapping give most of it on ordinary triangles. Do not copy the painter's sort into a scene with intersecting surfaces unless the wrong order is the point.",
+  "verify": "Draw an opaque checker quad and confirm there are no holes at any rotation. Draw it half-transparent and confirm the write-count view shows pixels written twice along skewed lines. Pinch two corners together and count the writes at the point. Cross two quads and check that the order flips as a whole, not per pixel.",
+  "terms": [
+   "Sega Saturn",
+   "VDP1",
+   "VDP2",
+   "distorted sprite",
+   "forward texture mapping",
+   "painter's algorithm",
+   "mesh transparency",
+   "SGL"
+  ],
+  "levers": [
+   "Texel stepping versus pixel stepping: where holes and double writes come from",
+   "Quad size on screen compared with its texture: how much work lands on the same pixels",
+   "Draw order: which surface wins without a depth buffer",
+   "Layer chosen for the job: flat floors and skies can go to a background plane instead of quads",
+   "Blending mode: true half-transparency or a dot pattern"
+  ]
+ },
+ "n64-rdp": {
+  "prompt": "Imitate the look with a switchable material and a budget tool. Sampling: point-sample the four texels around the coordinate, then blend only three, the two on the diagonal plus the one on the same side of it as the sample: with f = fract(uv * size - 0.5), if f.x + f.y < 1 use t00 + f.x * (t10 - t00) + f.y * (t01 - t00), else t11 + (1 - f.x) * (t01 - t11) + (1 - f.y) * (t10 - t11). Offer bilinear beside it. Budget: for each texture compute width * height * bits / 8, allow 4096 bytes, or 2048 for palette textures, add the mip chain when mipmaps are on, and list what does not fit. Count texture loads per frame as material changes in draw order, then sort draws by texture and count again. Render at 320 x 240 with perspective-correct coordinates and a depth buffer.",
+  "symptoms": [
+   "Make my game look like a Nintendo 64 game",
+   "Retro 3D textures look too sharp or too modern",
+   "N64 homebrew texture does not fit or draws wrong",
+   "Three-point filtering shader"
+  ],
+  "engines": {
+   "unity": "Import the texture with FilterMode.Point and do the three-texel blend in a custom shader.",
+   "unreal": "Set the texture's Filter to Nearest and build the three samples in a Custom node.",
+   "godot": "Declare the sampler with filter_nearest in a spatial shader and do the three-texel blend in fragment()."
+  },
+  "vr": "Use it on world materials only, and check for shimmer in the headset: small textures without mipmaps crawl more when the head never stops.",
+  "avoid": "Do not apply the 4 KB budget to a modern game as a performance rule. Do not reproduce the video output's blur over the interface, where text must stay readable.",
+  "verify": "Magnify a 2 x 2 texture and compare with bilinear: three-point blending shows a diagonal crease. Check that a list of the game's textures against the budget matches a hand calculation for one of them. Compare load counts before and after sorting by texture.",
+  "terms": [
+   "Nintendo 64",
+   "RDP",
+   "RCP",
+   "TMEM",
+   "three-point filtering",
+   "texture cache",
+   "color-indexed texture",
+   "perspective correction"
+  ],
+  "levers": [
+   "Texel format: bits per texel decide how large an image fits",
+   "Palette textures: more texels, fewer colors, half the memory taken",
+   "Mipmaps: less aliasing at the cost of the largest size",
+   "Vertex colors: smooth variation with no texture at all",
+   "Draw order: each texture change is a new load from main memory",
+   "Filter: three texels, four or one change the look and the pattern"
+  ]
  }
 }

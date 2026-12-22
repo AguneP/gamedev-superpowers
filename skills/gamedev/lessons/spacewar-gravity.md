@@ -55,3 +55,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Spacewar! Real-Time Capability of the PDP-1](https://www.masswerk.at/spacewar/decus1962/) (J. M. Graetz, 1962, The Game and The Heavy Star). The contemporary paper spells out which objects the star pulls and what happens near its center.
 - [Inside Spacewar! — Part 6: Fatal Attraction – Gravity](https://www.masswerk.at/spacewar/inside/insidespacewar-pt6-gravity.html) (Norbert Landsteiner, 2014, The Code and A Final Note on Gravity). Traces the original arithmetic, collision radius and later hardware changes.
 - [Spacewar!](https://www.computerhistory.org/pdp-1/spacewar/) (Computer History Museum, Whole page). Who wrote Spacewar!, when, and how much computation it needed on the PDP-1.
+
+Shipped games:
+
+- **Spacewar!**: Dan Edwards bought the time back by compiling each ship's outline into a short program at the start of a game, in place of reading the outline table every frame. Only as much gravity as the machine could afford went in: the pull on two ships. [The Origin of Spacewar](https://www.masswerk.at/spacewar/SpacewarOrigin.html)

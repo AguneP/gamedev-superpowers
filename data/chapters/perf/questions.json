@@ -361,5 +361,34 @@
    "Draw the clusters on a border at both levels, so that one always covers the gap in the other"
   ],
   "why": "If each cluster moves its own border vertices during simplification, two neighbours at different levels no longer share an edge. Nanite simplifies groups of clusters and locks the group boundary, then regroups differently at the next level so no edge stays locked forever."
+ },
+ "tile-based-gpus": {
+  "question": "A mobile game's main pass loads depth at the start and stores it at the end. No other pass reads depth. What do you set?",
+  "answers": [
+   "Clear it on load and do not store it at the end",
+   "Load it as before and store it at half the size",
+   "Clear it on load and store it for the next frame"
+  ],
+  "why": "Old depth is never needed and new depth is never read, so neither trip to memory is.",
+  "practice": [
+   {
+    "question": "Turning on 4x MSAA on a phone costs far more than expected. The capture shows a resolve after the pass. What do you change?",
+    "answers": [
+     "Resolve inside the pass and discard the sample images",
+     "Drop to 2x and keep the resolve where it is now",
+     "Move the resolve after the post-processing passes"
+    ],
+    "why": "Samples that stay in tile memory are cheap. Writing them all out and reading them back is what hurts."
+   },
+   {
+    "question": "A distortion effect copies the screen halfway through the frame. It is fine on desktop and slow on a headset. Why?",
+    "answers": [
+     "The pass breaks, so tiles are stored and then loaded again",
+     "The copy shades each screen pixel twice in each eye's buffer",
+     "The headset sorts the triangles again after every copy"
+    ],
+    "why": "A tiler can only keep an image local while the same pass goes on. Reading it elsewhere sends it through main memory."
+   }
+  ]
  }
 }

@@ -48,3 +48,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Spelunky Generator Lessons](http://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive breakdown of Spelunky's generator, step by step: the path walk, room types 0–3, templates and probabilistic tiles.
 - [Procedural Content Generation in Games](https://pcgbook.com/) (Noor Shaker, Julian Togelius, Mark J. Nelson, 2016). Chapter 3 covers constructive generation and chapter 5 grammars that, like room templates, separate structure from content.
 - [Practical Procedural Generation for Everyone](https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for) (Kate Compton, 2017). Why authored pieces plus generated structure produce more interesting results than raw randomness.
+
+Shipped games:
+
+- **Galak-Z**: Rooms sit on a grid, ordered along a Hilbert curve. Sampling a random window of a larger curve keeps the path from being recognizable, and leftover neighbor cells become dead ends for treasure and objectives. Cellular automata only shape each fixed-size room, from templates that designers paint over. [Galak-Z: Forever: Building Space-Dungeons Organically](https://www.youtube.com/watch?v=38xLmlomvyE)
+- **Spelunky**: A level is a grid of 4 by 4 rooms. The game draws a path from the entrance at the top to the exit at the bottom, then picks a hand-made template for each room according to the area and whether it is on the path. Random chunks inside a template add variety, and monsters, treasure and traps go in last. [The Spelunky HD Postmortem](https://www.youtube.com/watch?v=RiDy6CgBKqs)

@@ -1,0 +1,456 @@
+[
+ {
+  "slug": "level-blockout",
+  "num": "438",
+  "name": "Blockouts",
+  "level": "intro",
+  "tagline": "play the boxes before you build the art",
+  "text": "A level can look right on paper and feel wrong the moment you walk it. The door is tight, the jump is a hair too far, the hallway goes on and on. If you find that out after the art is in, fixing it means throwing finished work away.\n\nA ==blockout== (also called a greybox or blockmesh) is the level built from plain boxes and ramps, with real collision, so you can play it before any art exists. Stand a ==scale figure== the size of the player next to your walls. Then walk the space with the game's real speed and gravity instead of flying around in the editor. Delete and rebuild freely: rough geometry is cheap.\n\nBethesda built Fallout 3 and Skyrim this way, in ==passes==. First came a short written concept, then a layout made from kit pieces with no enemies, lighting or clutter, then gameplay, then the rest of the content, and art polish last. Each pass went through every level before the next one started. The reason was blunt: no amount of theorizing replaced reacting to something playable.\n\nThe catch is that gray boxes cannot answer every question. Campo Santo found that a blockout of Firewatch did not tell them whether the game worked, because the experience lived in its scenery and voices. A small, finished slice did.",
+  "sections": [
+   [
+    "When to use it",
+    "Any level where space affects play: jumping, cover, stealth, navigation, sense of scale. Start before the art and before the story of the place is fixed. When the open question is mood, writing or art direction, build one small finished slice and test that instead."
+   ],
+   [
+    "Implementation example",
+    "```\nplayer = measured in the running game: height, width, run speed, jump height and length\ntest_room: one of each gap, step, door and corridor, labelled with its size\n\nblockout:\n  ground plane + scale figure\n  walls about 1.5 to 2 times player height\n  doorways and halls at least 2 times player width\n  grid texture, one flat colour per surface role (floor, wall, climbable)\n\nloop:\n  walk it with real collision, speed and gravity\n  hand it to someone who has not seen it, and say nothing\n  write down where they stopped, fell or turned back\n  change the geometry, repeat\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging scale from the editor camera instead of walking it. Adding art, lighting detail or clutter before the layout holds up. Sizing rooms like real architecture, which tends to make a level feel too big. Bending a modular piece to hide a layout problem. Only ever testing it yourself."
+   ]
+  ],
+  "related": [
+   [
+    "level-design-principles",
+    "Principles of good level design"
+   ],
+   [
+    "modular-kits",
+    "Modular kits"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid prototyping"
+   ],
+   [
+    "jump-arcs-from-height-and-time",
+    "Jump arcs from height and time"
+   ]
+  ]
+ },
+ {
+  "slug": "level-design-principles",
+  "num": "443",
+  "name": "Principles of good level design",
+  "level": "intro",
+  "tagline": "a checklist you answer by playing",
+  "text": "You finish a level, play it, and something is off. Is it confusing, flat, too hard, too long? Without words for what a level should do, the only fix is to move things around and hope.\n\nDan Taylor, a level designer, wrote ten ==design principles== modelled on Dieter Rams's rules for product design. A good level is fun to navigate, does not rely on words to tell its story, says ==what to do but not how==, keeps teaching something new, surprises, makes the player feel powerful, lets them choose their difficulty, uses its space efficiently, aims at an emotion and grows out of the game's mechanics.\n\nTreat them as questions to ask of one small level. In Halo 3's mission The Ark, Master Chief fights along a long stretch of desert and then all the way back, this time in a tank: one space, two very different fights. ==Backtracking==, often listed as a fault, passes the efficiency question when something changes on the way back.\n\nThe cost is that principles pull against each other. The maze-like Favela level in Modern Warfare 2 is not easy to find your way out of, and Taylor praises it because that is what makes it tense. A principle tells you what to look at. Only watching people play tells you whether the trade worked.",
+  "sections": [
+   [
+    "When to use it",
+    "Reviewing a level before and after a playtest, giving another designer feedback, or deciding what to fix first. Pick the two or three principles that matter for this level; a horror maze and a first tutorial do not share a list."
+   ],
+   [
+    "Implementation example",
+    "```\ngoal = one sentence: what the player should feel and learn here\npick the 3 principles that serve the goal\nfor each, write a question you can answer by watching:\n  navigation:   did anyone stop, turn back or ask where to go?\n  what not how: did testers use more than one approach?\n  difficulty:   did anyone take the optional risky route, and could others skip it?\nplaytest with new people, no hints\nchange one thing, test again\n```"
+   ],
+   [
+    "Common mistakes",
+    "Grading a level against all ten at once. Arguing about a principle instead of watching someone play. Optional challenges the player cannot see, or cannot tell are risky. Reusing an area with nothing changed. Carrying a rule from one genre into another without asking what the level is for."
+   ]
+  ],
+  "related": [
+   [
+    "level-blockout",
+    "Blockouts"
+   ],
+   [
+    "level-flow",
+    "Level flow"
+   ],
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting and kill your darlings"
+   ]
+  ]
+ },
+ {
+  "slug": "guiding-with-shape-and-light",
+  "num": "439",
+  "name": "Guiding players with shape and light",
+  "level": "core",
+  "tagline": "make the way forward the thing they look at",
+  "text": "A player stands in your room and cannot find the door. The quick fix is an arrow on the HUD. It works, and now the player watches the arrow instead of your level.\n\nThe level can do the pointing. Players look where they are moving, and toward ==contrast== in color, shape, light and movement. So give the way forward the strongest contrast: a brighter doorway, a frame aimed at the next ==landmark==, lines on floor and walls that run toward it. Do the opposite for false ways: block, darken or visibly break whatever should not invite.\n\nWhen you leave the train station in Half-Life 2, the doorway faces the Citadel as a flock of birds takes off upward, because players rarely look up unless something draws the eye. At Naughty Dog, playtests record every place a tester tries to grab something that cannot be grabbed. Covering it with foliage, so that it no longer looks climbable, makes those attempts disappear.\n\nThe cost is testing. Many players miss a subtle cue, so start subtle and add stronger ones only where testers still get lost. Color alone also fails colorblind players, so back it with ==shape and value== (how light or dark it is).",
+  "sections": [
+   [
+    "When to use it",
+    "Any place where the player has to find an exit, an objective or a climbable edge without a marker. Not where getting lost, or working out the route, is the point of the game."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each decision point on the main route:\n  screenshot from eye height, in the direction players actually arrive\n  turn it grayscale: what stands out first?\n  make that the way forward:\n    brightness contrast at the exit\n    a frame or leading line that points at it\n    one consistent mark for things you can climb or use\n  close the false ways: block, break the edge, darken\n  playtest: log first direction walked and time to leave\n  strengthen only the views where people fail\n```"
+   ],
+   [
+    "Common mistakes",
+    "Lighting everything evenly so that nothing leads. Using the climbing color on something that cannot be climbed. Relying on color alone. Stopping players with invisible walls instead of a visible reason. Placing lights without knowing which way the player will arrive."
+   ]
+  ],
+  "related": [
+   [
+    "level-blockout",
+    "Blockouts"
+   ],
+   [
+    "level-flow",
+    "Level flow"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "shape-language",
+    "Shape language"
+   ]
+  ],
+  "brain": {
+   "fact": "In a virtual maze of corridors, light level and surface detail both went with the paths people chose, and eye tracking suggested that a relatively brighter corridor draws the gaze first. When both varied at once, detail had the stronger effect. The study was small, with 15 participants.",
+   "source": {
+    "kind": "paper",
+    "title": "Beyond Depth Cues: Lighting and visual complexity as factors in navigation",
+    "by": "Hugo Loydell, Sean Hanna",
+    "year": 2024,
+    "venue": "14th International Space Syntax Symposium",
+    "url": "https://discovery.ucl.ac.uk/10194320/1/sss142024_final_paper_39.pdf",
+    "why": "Route choice and eye tracking at more than 1,800 junction decisions, with light and surface detail varied."
+   }
+  },
+  "family": {
+   "intro": "Each cue does a different job and fails in a different way. Strong rooms use two or three that agree.",
+   "rows": [
+    {
+     "name": "Affordance mark",
+     "when": "climbable and usable things",
+     "idea": "One color or shape means you can climb or use this, everywhere in the game.",
+     "cost": "a rule the whole team has to keep",
+     "good": "read at a glance once learned",
+     "bad": "one false use breaks the trust in all of them",
+     "src": {
+      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+     }
+    },
+    {
+     "name": "Light and contrast",
+     "when": "the player arrives from a known side",
+     "idea": "The exit is the brightest or most contrasted thing in view.",
+     "cost": "lighting has to be in the blockout and follow the approach direction",
+     "good": "cheap and needs no teaching",
+     "bad": "stops working when the player arrives from another side",
+     "src": {
+      "ref": "GDC 2018: How To Light A Level, slides and transcript"
+     }
+    },
+    {
+     "name": "Landmark",
+     "when": "large or open areas",
+     "idea": "A large shape, visible from far away, gives a direction to walk in.",
+     "cost": "sightlines kept open for it",
+     "good": "orients the player across a whole area",
+     "bad": "says where the goal is, not which path reaches it",
+     "src": {
+      "ref": "The Level Design Book: Wayfinding"
+     }
+    },
+    {
+     "name": "Openings and leading lines",
+     "when": "the first blockout",
+     "idea": "Doorways, pinches and lines in the geometry aim the eye and the feet.",
+     "cost": "shapes the layout, so decide early",
+     "good": "works in gray boxes",
+     "bad": "clutter added later can bury the line",
+     "src": {
+      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+     }
+    },
+    {
+     "name": "Partial reveal",
+     "when": "open terrain and exploration",
+     "idea": "A hill or block hides what is behind it and shows the top of the next thing worth visiting.",
+     "cost": "terrain shaped around what is hidden",
+     "good": "pulls players off the straight line and rewards going around",
+     "bad": "can hide the way forward as easily as a surprise",
+     "src": {
+      "ref": "An inline image version of Matt Walker's translation of CEDEC 2017 talks by Nintendo"
+     }
+    },
+    {
+     "name": "Movement",
+     "when": "a static cue was missed",
+     "idea": "Birds, a swinging door or a flickering lamp catch the eye.",
+     "cost": "an effect or animation to build",
+     "good": "noticed even at the edge of view",
+     "bad": "easy to overuse, and a sign the static layout missed",
+     "src": {
+      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "level-flow",
+  "num": "440",
+  "name": "Level flow",
+  "level": "core",
+  "tagline": "the layout decides how people move",
+  "text": "Two levels with the same rooms can feel nothing alike. In one you keep moving and always have somewhere to go. In the other you hit a dead end, turn around, cross the same empty hall again and lose track of where you were.\n\n==Flow== is how it feels to move through a level: how fast, how smoothly, and how many choices you have. A ==loop== lets you circle back without turning around. A dead end can hide a reward or waste a walk. A one-way drop commits you. Draw the line a player would like to take to the goal, then compare it with the path your geometry forces on them.\n\nIn early tests of Halo 3, testers on the Jungle level wandered. Dots marking where each one stood every five seconds were scattered all over the map. Bungie changed the ground so that in places you had to drop down a ledge to go on, with no climbing back. In the next test the dots sat in tight clusters along the route.\n\nSmoother is not always better. On de_dust2, a pair of doors forces a sharp zig-zag where an enemy may be waiting, and that awkward turn is part of the map's tension. Choose the movement the moment needs, then check it by ==playing the blockout==.",
+  "sections": [
+   [
+    "When to use it",
+    "Planning any level the player moves through, and when testers get lost, hang back, or complain about walking. Decide on paper where the loops and dead ends go, then confirm the feel in a blockout."
+   ],
+   [
+    "Implementation example",
+    "```\ngraph: rooms as nodes, connections as edges (mark one-way, locked, optional)\ncheck:\n  every dead end holds something (reward, secret, story) or is deleted\n  after a key or switch, a short way leads back (loop or shortcut)\n  the main route never asks for a 180 to find the next exit\nplaytest:\n  sample position every few seconds, draw the dots\n  scattered = lost, revisits = backtracking, empty = unused\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging flow from the floor plan without walking it. Dead ends that cost a long walk and give nothing. A route you can only see by turning round. Loops so many that every corner looks the same. Gating backtracking with a drop before the player has had what is behind it."
+   ]
+  ],
+  "related": [
+   [
+    "guiding-with-shape-and-light",
+    "Guiding players with shape and light"
+   ],
+   [
+    "multiplayer-maps",
+    "Multiplayer maps"
+   ],
+   [
+    "dungeon-generation",
+    "Dungeon generation"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ]
+  ],
+  "family": {
+   "intro": "Layouts repeat a few shapes. Each sets how much the player chooses and how much you can predict.",
+   "rows": [
+    {
+     "name": "Corridor",
+     "when": "story beats and controlled pacing",
+     "idea": "One way through a sequence of spaces.",
+     "cost": "little choice",
+     "good": "strong control of pacing and what the player sees",
+     "bad": "can feel like being led along",
+     "src": {
+      "ref": "The Level Design Book: Typology"
+     }
+    },
+    {
+     "name": "Loop back",
+     "when": "linear levels that should feel like places",
+     "idea": "A linear route that ends near where it began, often through a shortcut that opens late.",
+     "cost": "both ends have to be built to meet",
+     "good": "feels like a place, not a tube",
+     "bad": "a too convenient shortcut looks contrived",
+     "src": {
+      "ref": "The Level Design Book: Typology"
+     }
+    },
+    {
+     "name": "Hub and spoke",
+     "when": "several areas with one theme",
+     "idea": "A central area with branches that each return to it.",
+     "cost": "the hub has to change as the game goes on",
+     "good": "gives the branches one identity and a place to rest",
+     "bad": "plain backtracking if the hub stays the same",
+     "src": {
+      "ref": "The Level Design Book: Typology"
+     }
+    },
+    {
+     "name": "Ring around cover",
+     "when": "small combat spaces",
+     "idea": "A small space circling something solid.",
+     "cost": "very little space",
+     "good": "keeps a fight moving",
+     "bad": "can become running in circles",
+     "src": {
+      "ref": "The Level Design Book: Typology"
+     }
+    },
+    {
+     "name": "Arena",
+     "when": "set fights and points of interest",
+     "idea": "An open area with several routes across it and cover in the middle.",
+     "cost": "often needs gates to hold the player in or out",
+     "good": "room for many tactics",
+     "bad": "players hang back at the entrance",
+     "src": {
+      "ref": "The Level Design Book: Typology"
+     }
+    },
+    {
+     "name": "Lanes",
+     "when": "multiplayer maps",
+     "idea": "A few main routes, mostly one to three, that link now and then.",
+     "cost": "has to be balanced as a whole",
+     "good": "players can predict where others are and go around them",
+     "bad": "too many lanes read as a maze",
+     "src": {
+      "ref": "The Level Design Book: Circulation"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "encounter-design",
+  "num": "441",
+  "name": "Combat encounters",
+  "level": "core",
+  "tagline": "give every fight a beginning, a middle and an end",
+  "text": "You build a fine arena with cover and three routes, add enemies, and watch a tester back into the doorway and shoot them one by one as they file in. Nothing you built gets used. Level designer Andrew Yoder calls this the ==door problem==.\n\nAn ==encounter== is a fight with a shape. Before it starts, give the player a moment and a place to read the room. Offer a ==foothold==, cover inside the arena that is better than the door. Then change the situation as the fight goes: enemies fall back, flank or get reinforcements. At the end, make clear that it is over.\n\nBungie's Damián Isla described a basic Halo 3 encounter this way. Enemies hold a territory, get pushed to a ==fallback== point, then to a last stand, and then the player breaks them and finishes them off, with snipers, turrets or dropships as spice. Mission designers told squads which ground to hold and how aggressive to be, and the AI worked out the rest.\n\nThe catch is that a layout does not do what you meant just because you meant it. In a study where 39 people played purpose-built shooter levels, choke points changed the pace as intended, but the ones meant to raise tension and challenge did not. Record where players actually stand and what actually hurts them.",
+  "sections": [
+   [
+    "When to use it",
+    "Single-player and co-op fights in shooters, action games and RPGs, wherever position matters. A scripted set piece with one outcome needs staging more than this, and a fight between players needs the balance work of a multiplayer map."
+   ],
+   [
+    "Implementation example",
+    "```\nbefore the fight:\n  the player can see the arena and at least one good cover spot inside it\n  start it one of three ways:\n    player ambushes unaware enemies, more arrive when it begins\n    enemies ambush, triggered when the player is well inside\n    player watches from a high point, then drops in\nduring:\n  2 or 3 enemy types with different jobs\n  hold, fall back, last stand (or waves from entrances the player can see)\n  no single spot that sees everything\nafter:\n  last enemy down -> a clear signal: the music stops, a door opens\nlog: where the player stood, what damaged them, how long it took, deaths\n```"
+   ],
+   [
+    "Common mistakes",
+    "A doorway that is the safest place in the fight. One piece of cover that controls the whole arena. So many enemy types that none can be read. Hard ambushes that can only be learned by dying. A powerup as the only reason to step inside. Adding enemies to fix a fight whose problem is the layout."
+   ]
+  ],
+  "related": [
+   [
+    "level-flow",
+    "Level flow"
+   ],
+   [
+    "multiplayer-maps",
+    "Multiplayer maps"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "ai-director",
+    "AI director"
+   ]
+  ]
+ },
+ {
+  "slug": "multiplayer-maps",
+  "num": "442",
+  "name": "Multiplayer maps",
+  "level": "deep",
+  "tagline": "arrival times, sightlines and routes, checked on real matches",
+  "text": "In a multiplayer map every route is run hundreds of times by people trying to break it. One long ==sightline==, one point the enemy always reaches first, one lane nobody enters, and match after match goes the same way.\n\nStart with ==timing==. Measure how long each team takes to run from spawn to every objective and choke point, because whoever arrives first gets to choose a position. On Dirty Bomb, Splash Damage looked for 8 to 12 seconds from spawning to an objective. Longer, and players resented the run back after dying. Shorter, and the map risked feeling too small for 8 against 8. Those seconds belong to their speed and team size, so measure your own.\n\nThen shape the sightlines, which decide who can shoot whom and from how far. Give each weapon range a place, and cut the lines that let one position watch everything. Dave Johnston, who made Dust 2, writes that the arches of the Dust maps pinch the routes between objectives and block unwanted lines of sight. Johnston also set out to give Dust 2 a place for close fights and a place for long sniper duels.\n\nFinally, measure ==matches==. Bungie's heatmap of the Halo 3 map Valhalla showed deaths skewed toward the base on the left, which meant attackers from the right had a slight edge, and the designers reshaped the terrain. The cost is many hours of real play, and one map rarely serves casual and competitive players equally. Andrew Yoder found that competitive play on Paladins demanded such a strict formula that the later Siege maps were all variations of one C-shaped layout.",
+  "sections": [
+   [
+    "When to use it",
+    "Maps where players fight other players, in teams or free for all. Decide the main mode and the audience first, because the same map cannot be fully tuned for casual and competitive play."
+   ],
+   [
+    "Implementation example",
+    "```\nfor each team, for each objective and choke point:\n  t = path_length(spawn, point) / run_speed     // then time it in game\n  note who arrives first and by how much\n\nfor each pair of places players can stand:\n  if they see each other from beyond your longest intended range: add cover or a bend\n\nfor each held position:\n  count the separate ways in; add one if attackers only have one\n\nper match, log: death position, killer position, time from spawn to first contact, winning side\nplot each side, find the difference, change one thing, play again\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging balance from the top view. Trusting a team that knows every angle. Reading a heatmap without knowing where the shooters stood. Copying another game's seconds and distances when your speed and weapons differ. Letting the art pass add cover, darkness or strong color that changes what players can see, after the layout was balanced."
+   ]
+  ],
+  "related": [
+   [
+    "level-flow",
+    "Level flow"
+   ],
+   [
+    "encounter-design",
+    "Combat encounters"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ],
+   [
+    "lag-compensation",
+    "Lag compensation"
+   ]
+  ],
+  "family": {
+   "intro": "Teams measure maps in different ways, and each way answers a different question. None replaces the others.",
+   "rows": [
+    {
+     "name": "Timed runs",
+     "when": "before the first playtest",
+     "idea": "Plot the main routes and time them from spawn to objective.",
+     "cost": "minutes per change, no players needed",
+     "good": "catches arrival and respawn problems in gray boxes",
+     "bad": "says nothing about who wins the fight on arrival",
+     "src": {
+      "ref": "Blocktober: Dirty Bomb"
+     }
+    },
+    {
+     "name": "Watching engagements",
+     "when": "early playtests",
+     "idea": "Watch where players meet and stop to shoot, and whether they find each other at all.",
+     "cost": "playtests and an attentive designer",
+     "good": "finds empty areas and overlooks that are too strong",
+     "bad": "impressions from a small group who know the map",
+     "src": {
+      "ref": "Deathmatch Map Design: The Architecture of Flow"
+     }
+    },
+    {
+     "name": "Death heatmaps",
+     "when": "once many matches are played",
+     "idea": "Plot where players die across many matches.",
+     "cost": "logging and enough matches to mean something",
+     "good": "shows a side or position that is favored",
+     "bad": "shows where, not why: you still need the shooter's position and the footage",
+     "src": {
+      "ref": "Halo 3: How Microsoft Labs Invented a New Science of Play"
+     }
+    },
+    {
+     "name": "Telemetry around patterns",
+     "when": "testing a design idea",
+     "idea": "Record what players do near a choke point, arena or sniper spot and compare it with what you intended.",
+     "cost": "instrumentation and a designed comparison",
+     "good": "tests the design idea itself",
+     "bad": "results depend on the other features of the spot",
+     "src": {
+      "ref": "The Science of Level Design: Design Patterns and Analysis of Player Behavior in First-Person Shooter Levels"
+     }
+    },
+    {
+     "name": "Public test queue",
+     "when": "gray boxes, before art",
+     "idea": "Put gray-box maps in front of live players before art starts.",
+     "cost": "players willing to play unfinished maps",
+     "good": "results your own team would not have predicted",
+     "bad": "designers end up reading data, and players judge rough maps",
+     "src": {
+      "ref": "Level Design Workshop: The Holy Grail of Multiplayer Level Design: Maps for Casual and Competitive Play"
+     }
+    }
+   ]
+  }
+ }
+]

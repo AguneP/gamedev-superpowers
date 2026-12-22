@@ -42,3 +42,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting](https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct) (Bitterli et al., 2020). Check reservoir normalization, reuse and bias in direct lighting.
 - [RTXDI](https://github.com/NVIDIA-RTX/RTXDI) (NVIDIA). Trace the initial, temporal and spatial passes in a real implementation.
 - [ReSTIR GI: Path Resampling for Real-Time Path Tracing](https://doi.org/10.1111/cgf.14378) (Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni, 2021). Extends ReSTIR from direct light to indirect bounces by reusing secondary path samples.
+
+Shipped games:
+
+- **Cyberpunk 2077**: A translation pass maps light indices from one frame to the next. Primitive lights go through ReSTIR with uniform sampling, emissive surfaces and the sky use BRDF sampling, and spatial samples are not fed back into the temporal loop. [Cyberpunk 2077 – Ray Tracing: Overdrive, ReSTIR Integration](https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Cyberpunk_2077_Integration.pdf)

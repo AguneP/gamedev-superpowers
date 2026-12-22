@@ -100,6 +100,50 @@
   ]
  },
  {
+  "slug": "camera-mistakes",
+  "num": "505",
+  "name": "Third-person camera mistakes",
+  "level": "core",
+  "tagline": "A good camera goes unnoticed: check the ways it gets noticed",
+  "text": "You run past a pillar and the screen jumps forward. You push the stick left and the camera pushes back. Players only talk about a camera when it fails, and John Nesky, who designed Journey's, filled a GDC 2014 talk with fifty ways it does.\n\nThe first is using a moving camera when a fixed one would do. If you need it, most of the work is keeping the ==line of sight== to the character clear without surprising anyone. A ray to the character that pulls the camera forward when blocked is a start, but that jump is jarring. Nesky casts extra rays to the sides, called whiskers, and turns away before the wall arrives. If the player is steering toward the wall, their input wins and the camera moves closer instead. A thin column may simply pass in front.\n\nThen there is what the player needs to see: where they are running, the drop past a ledge, the landing spot under a jump. And there is the stomach: narrow views, shake, head bob and fast changes of field of view make some people ill, so those need options.\n\nThe cost is that these rules pull against each other. Nesky advises against one solver that weighs them all, because you cannot predict it. Rank them, per axis, so you know which wins.",
+  "sections": [
+   [
+    "When to use it",
+    "Any 3D game with a camera that follows a character or vehicle. Fixed and first-person cameras avoid most of the list. For choosing between several cameras and blending them, see camera selection; for 2D, the dead zone and look-ahead lessons."
+   ],
+   [
+    "Implementation example",
+    "```\nif stick_active:\n    yaw += stick.x * turn_speed * dt          # the player wins on this axis\n    hands_off = 0\nelse:\n    hands_off += dt\n    if hands_off > delay and speed > 0:\n        yaw = turn_toward(yaw, heading(velocity), dt)\n    yaw += whisker_push() * dt                # steer away before occlusion\ndistance = min(wanted, sphere_cast_distance())  # last resort: move closer\n```"
+   ],
+   [
+    "Common mistakes",
+    "Snapping forward every time a post crosses the view. A scripted look that grabs control back the moment the stick is released. Turning to face two nearby targets instead of pulling back to show both. The near plane slicing through the character against a wall. No invert option."
+   ]
+  ],
+  "related": [
+   [
+    "camera-system",
+    "Camera selection and blending"
+   ],
+   [
+    "camera-look-ahead",
+    "Camera look-ahead and forward focus"
+   ],
+   [
+    "camera-deadzone",
+    "Camera deadzone"
+   ],
+   [
+    "screen-shake",
+    "Screen shake"
+   ],
+   [
+    "vr-comfort",
+    "VR comfort"
+   ]
+  ]
+ },
+ {
   "slug": "particle-system",
   "num": "24",
   "name": "Particle system",

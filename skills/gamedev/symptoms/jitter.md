@@ -14,9 +14,17 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Vertices jitter when the camera moves: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
+## Where engines come from
+
+- the open world stutters when driving fast: [RAGE: the engine Rockstar built](../lessons/rage-engine-history.md)
+
 ## Game feel
 
 - camera jitters with every small movement: [Camera deadzone](../lessons/camera-deadzone.md)
+
+## 3D modeling
+
+- Stepped animation looks choppy instead of drawn: [A 2D look from 3D: Guilty Gear Xrd](../lessons/xrd-2d-look-3d.md)
 
 ## Game loop & time
 
@@ -29,6 +37,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Physics engines
 
 - stacked boxes jitter or slowly sink: [Constraints and solvers](../lessons/constraint-solvers.md)
+- stacks jitter after I raised the solver stiffness: [Rigid-body solvers compared](../lessons/solver-comparison.md)
 
 ## Animation
 

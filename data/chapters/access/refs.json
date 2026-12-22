@@ -1,0 +1,491 @@
+{
+ "planning-accessibility": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Why and how",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/why-and-how/",
+   "why": "Short case for doing this at all, and why reviewing at the design stage costs far less than adding it later."
+  },
+  {
+   "kind": "docs",
+   "title": "Basic guidelines",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/basic/",
+   "why": "The easiest and widest-reaching items, with the four that players complain about most and a warning that loud complaints are not the same as need."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guidelines",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xbox-accessibility-guidelines",
+   "why": "Guidelines written for design and test teams, with examples from shipped games. They say themselves that they are not a compliance checklist."
+  },
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Naughty Dog",
+   "year": 2020,
+   "venue": "PlayStation.Blog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "why": "A full list of what one large game shipped, grouped into presets. Read it as a menu of ideas, not a minimum."
+  },
+  {
+   "kind": "article",
+   "title": "The Small But Important Change 'Celeste' Made to Its Celebrated Assist Mode",
+   "by": "Vice",
+   "url": "https://www.vice.com/en/article/celeste-assist-mode-change-and-accessibility",
+   "why": "How a player's feedback changed the wording that introduces an assist mode, and why wording is part of the design."
+  },
+  {
+   "kind": "article",
+   "title": "Why The Very Hard 'Celeste' is Perfectly Fine With You Breaking Its Rules",
+   "by": "Vice",
+   "url": "https://www.vice.com/en/article/celeste-difficulty-assist-mode",
+   "why": "Where the assist mode came from and why it stopped being called Cheat Mode."
+  },
+  {
+   "kind": "talk",
+   "title": "Independent Games Summit: Accessibility on a Shoestring",
+   "by": "Ian Hamilton",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.gdcvault.com/play/1027451/Independent-Games-Summit-Accessibility-on",
+   "why": "Accessibility for a team with little money. The public page has only the summary."
+  }
+ ],
+ "readable-text": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 101: Text display",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-101-text-display",
+   "why": "Minimum body heights for console, PC, VR and handheld screens, how to measure them, and spacing and line length for blocks of text."
+  },
+  {
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 102: Contrast",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-102-contrast",
+   "why": "Which ratio applies to which element, what counts as large text and how to measure over a background that is not flat."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum)",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "why": "The definition of the contrast ratio that game guidelines borrow, with its exceptions."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.4: Resize Text",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+   "why": "Why text should grow to 200% without losing content, the test a size slider has to pass."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Deck and Steam Machine Compatibility Review",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+   "why": "The text size a handheld is reviewed against, in pixels at its own resolution."
+  },
+  {
+   "kind": "docs",
+   "title": "Human Interface Guidelines: Typography",
+   "by": "Apple",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "why": "Default and minimum sizes in points for phone, desktop, TV and headset, which shows how far the right size moves with the screen."
+  },
+  {
+   "kind": "docs",
+   "title": "Canvas Scaler",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-CanvasScaler.html",
+   "why": "How uGUI sizes follow the screen, the first thing to check when text is right on one resolution only."
+  }
+ ],
+ "subtitles-and-captions": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 104: Subtitles and captions",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-104-subtitles-captions",
+   "why": "What to transcribe, how to label speakers, how long a line may be and what the player must be able to change."
+  },
+  {
+   "kind": "docs",
+   "title": "BBC Subtitle Guidelines",
+   "by": "BBC",
+   "url": "https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/",
+   "why": "Reading speed, line breaks, speaker colors and labels from a broadcaster that has done this for decades. Written for video, so adapt it to a screen where the reader is also playing."
+  },
+  {
+   "kind": "article",
+   "title": "How to do subtitles well: basics and good practices",
+   "by": "Ian Hamilton",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices",
+   "why": "The same questions asked for games, with contrast, line length and timing side by side."
+  },
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Naughty Dog",
+   "year": 2020,
+   "venue": "PlayStation.Blog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "why": "The subtitle options one game shipped, in a table."
+  },
+  {
+   "kind": "docs",
+   "title": "Timed Text Style Guide: General Requirements",
+   "by": "Netflix",
+   "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements",
+   "why": "Minimum and maximum time on screen and where to break a line."
+  },
+  {
+   "kind": "talk",
+   "title": "Subtitles Are Changing, Don't Be Left Behind",
+   "by": "Ian Hamilton",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://www.gdcvault.com/play/1025738/Subtitles-Are-Changing-Don-t",
+   "why": "Why subtitles became something most players use. The public page has only the summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Subtitles and Closed Captions Plugin",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/subtitles-and-closed-captions-plugin-in-unreal-engine",
+   "why": "Unreal's own data type for subtitle lines, with priority and type on each."
+  }
+ ],
+ "more-than-one-cue": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 103: Additional channels for visual and audio cues",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103",
+   "why": "The rule of a second channel for color, sight and sound, shown on shipped games."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.1: Use of Color",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+   "why": "When a difference in lightness is enough and when color needs a real partner."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.11: Non-text Contrast",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+   "why": "The contrast icons, control states and other graphics need to be seen at all."
+  },
+  {
+   "kind": "article",
+   "title": "Color Universal Design",
+   "by": "Masataka Okabe and Kei Ito",
+   "url": "https://jfly.uni-koeln.de/color/",
+   "why": "How colors look with each deficiency, a palette that survives them and why shapes and patterns should carry the same message."
+  },
+  {
+   "kind": "paper",
+   "title": "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+   "by": "Gustavo Machado, Manuel Oliveira and Leandro Fernandes",
+   "year": 2009,
+   "url": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+   "why": "Ready-made matrices by type and severity, to test screenshots in a script."
+  },
+  {
+   "kind": "article",
+   "title": "Color Blindness",
+   "by": "National Eye Institute",
+   "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness",
+   "why": "What the deficiencies are and how common they are."
+  },
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Naughty Dog",
+   "year": 2020,
+   "venue": "PlayStation.Blog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "why": "Indicators, vibration and audio cues and color options working together in one game."
+  },
+  {
+   "kind": "talk",
+   "title": "Game Accessibility: Practical Visual Fixes from EA's 'Madden NFL' Franchise",
+   "by": "Karen Stevens",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1024114/Game-Accessibility-Practical-Visual-Fixes",
+   "why": "Color blindness support added to a yearly franchise without changing game assets. The public page has only the summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Set Color Vision Deficiency Type",
+   "by": "Epic Games",
+   "url": "https://docs.unrealengine.com/4.26/BlueprintAPI/Widget/Accessibility/SetColorVisionDeficiencyType/",
+   "why": "The engine node for simulating and correcting color vision deficiencies."
+  }
+ ],
+ "remappable-controls": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 107: Input",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input",
+   "why": "A checklist for remapping, holds, rapid and simultaneous presses, sensitivity and touch targets."
+  },
+  {
+   "kind": "article",
+   "title": "The Last of Us Part II: Accessibility features detailed",
+   "by": "Naughty Dog",
+   "year": 2020,
+   "venue": "PlayStation.Blog",
+   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "why": "Remapping, hold to toggle and one-handed schemes as one shipped game offers them."
+  },
+  {
+   "kind": "docs",
+   "title": "Input Bindings",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html",
+   "why": "Binding overrides and how to save and load them in the Input System."
+  },
+  {
+   "kind": "docs",
+   "title": "InputActionRebindingExtensions",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionRebindingExtensions.html",
+   "why": "The call that listens for the player's next input during a rebind."
+  },
+  {
+   "kind": "docs",
+   "title": "UEnhancedInputUserSettings",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings",
+   "why": "Unreal's store for player key mappings and input settings."
+  },
+  {
+   "kind": "docs",
+   "title": "InputMap",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html",
+   "why": "How to change the events behind an action at run time."
+  },
+  {
+   "kind": "docs",
+   "title": "InputEventKey",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html",
+   "why": "The difference between physical keycode, keycode and the label on the key, with a drawing of two layouts."
+  },
+  {
+   "kind": "docs",
+   "title": "KeyboardEvent: code property",
+   "by": "MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
+   "why": "The same trap on the web: the physical key is not the letter printed on it."
+  },
+  {
+   "kind": "talk",
+   "title": "Accessibility Best Practices: Mobility Considerations",
+   "by": "Karen Stevens",
+   "year": 2021,
+   "venue": "GDC 2021",
+   "url": "https://www.gdcvault.com/play/1027139/Accessibility-Best-Practices-Mobility",
+   "why": "Adapted devices, assists and simpler controls. The public page has only the summary."
+  }
+ ],
+ "photosensitivity": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 118: Photosensitivity",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-118-photosensitivity",
+   "why": "Luminance, red and pattern failures written for games, and what to change for each."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "why": "The exact definitions of a general flash and a red flash, and how area is worked out from the visual field."
+  },
+  {
+   "kind": "docs",
+   "title": "Recommendation ITU-R BT.1702-3",
+   "by": "International Telecommunication Union",
+   "year": 2023,
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1702-3-202311-I!!PDF-E.pdf",
+   "why": "The broadcast recommendation, including patterns and the note that risk cannot be removed for the most susceptible viewers."
+  },
+  {
+   "kind": "code",
+   "title": "IRIS: EA's photosensitivity analysis tool",
+   "by": "Electronic Arts",
+   "url": "https://github.com/electronicarts/IRIS",
+   "why": "Open source analyzer for video. Its default rules are in the readme, with a warning that it certifies nothing."
+  },
+  {
+   "kind": "article",
+   "title": "EA open sources photosensitivity tool and adds more patents to pledge",
+   "by": "Can I Play That?",
+   "year": 2023,
+   "url": "https://caniplaythat.com/2023/12/04/ea-open-sources-photosensitivity-tool-and-adds-more-patents-to-pledge/",
+   "why": "The release of the analyzer, what it is for and why a warning screen is not enough."
+  },
+  {
+   "kind": "article",
+   "title": "Photosensitive epilepsy",
+   "by": "Epilepsy Action",
+   "url": "https://www.epilepsy.org.uk/info/seizure-triggers/photosensitive-epilepsy",
+   "why": "What the condition is, who it affects and which flash rates are most often a trigger."
+  },
+  {
+   "kind": "article",
+   "title": "Photosensitivity and Seizures",
+   "by": "Epilepsy Foundation",
+   "url": "https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity",
+   "why": "The same from a second organization, including why people may not know they are at risk."
+  },
+  {
+   "kind": "docs",
+   "title": "Photosensitive Epilepsy Analysis Tool (PEAT)",
+   "by": "Trace Research and Development Center",
+   "url": "https://trace.umd.edu/peat/",
+   "why": "Read this before using it: it is free for web and software work and prohibited for games."
+  }
+ ],
+ "localization-ready-text": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Text size in translation",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/article-text-size",
+   "why": "How much text grows by length, with examples, and why short labels are the hard case."
+  },
+  {
+   "kind": "docs",
+   "title": "Formatting Messages",
+   "by": "ICU Documentation",
+   "url": "https://unicode-org.github.io/icu/userguide/format_parse/messages/",
+   "why": "Placeholders, plural and select inside one whole message, the model most tools follow."
+  },
+  {
+   "kind": "docs",
+   "title": "Plural Rules",
+   "by": "Unicode CLDR",
+   "url": "https://cldr.unicode.org/index/cldr-spec/plural-rules",
+   "why": "The plural categories and why one and other are not enough."
+  },
+  {
+   "kind": "article",
+   "title": "Working with Composite Messages",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/composite-messages/",
+   "why": "Worked examples of how joining pieces breaks on gender, articles and word order."
+  },
+  {
+   "kind": "docs",
+   "title": "Internationalizing games",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html",
+   "why": "tr, contexts, plurals, placeholders and containers in one page."
+  },
+  {
+   "kind": "docs",
+   "title": "Text Localization in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/text-localization-in-unreal-engine",
+   "why": "FText, named arguments, plural forms and advice on what not to build from parts."
+  },
+  {
+   "kind": "docs",
+   "title": "Plural Localization Formatter",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Smart/Plural-Formatter.html",
+   "why": "The plural syntax of Smart Strings and the rules behind it."
+  },
+  {
+   "kind": "talk",
+   "title": "Crowdsourcing the Localization of Gone Home",
+   "by": "Johnnemann Nordhagen",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020482/Crowdsourcing-the-Localization-of-Gone",
+   "why": "A tiny team that opened its game to fan translators. The public page has only the summary."
+  }
+ ],
+ "pseudolocalization": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Pseudo-Localization – A Must in Video Gaming",
+   "by": "Adolfo Gómez-Urda",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming",
+   "why": "When to start, how much to pad by string length and screenshots of bugs it caught in a shipped game."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudo-Localization",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.4/manual/Pseudo-Localization.html",
+   "why": "What the built-in pseudo-locale finds, with a button that overflows and its fix."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudo-Localization Methods",
+   "by": "Unity Technologies",
+   "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Pseudo-Localization-Methods.html",
+   "why": "Each transformation and how much the expander adds by string length."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudolocalization",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization",
+   "why": "What accents, padding and delimiters each reveal, and why it does not replace testing real translations."
+  },
+  {
+   "kind": "docs",
+   "title": "Test your app with pseudolocales",
+   "by": "Android Developers",
+   "url": "https://developer.android.com/guide/topics/resources/pseudolocales",
+   "why": "An accented and a right-to-left pseudo-locale on a platform that builds them in."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudolocalization",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html",
+   "why": "Every setting of Godot's version and how to change it at run time."
+  },
+  {
+   "kind": "docs",
+   "title": "Debugging Localization Keys",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-localization-keys-in-unreal-engine",
+   "why": "How to show keys instead of text to find what is not localized."
+  },
+  {
+   "kind": "article",
+   "title": "Localization basics in Unreal Engine 5",
+   "by": "Game Foundry",
+   "year": 2025,
+   "url": "https://crdg.jp/studio-tech-1/en/2025/07/10/3588/",
+   "why": "A studio's notes on the workflow, including Unreal's leetspeak test switch."
+  }
+ ]
+}

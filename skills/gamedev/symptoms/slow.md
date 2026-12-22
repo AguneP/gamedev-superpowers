@@ -14,6 +14,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Rooms behind walls still cost draw calls; Indoor level is slow although I only see one room: [Build and the view through a door](../lessons/build-portals.md)
 
+## How play was invented
+
+- frame time runs out when you look into the distance: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
+
 ## Systems design
 
 - late-game resources grow without bound: [Resource flow diagrams (Machinations)](../lessons/resource-flow-diagrams.md)
@@ -37,6 +41,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Collisions & queries
 
 - collision or proximity checks scale as N²; 'find enemies near me' is slow; frame time grows with object count: [Spatial partitioning](../lessons/spatial-partitioning.md)
+
+## Physics engines
+
+- large piles are too slow on the CPU: [SIMD contact solving](../lessons/simd-contact-solving.md)
+- deformables too slow on the GPU because of constraint colors: [Vertex Block Descent](../lessons/vertex-block-descent.md)
 
 ## Animation
 
@@ -96,6 +105,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - rain particles are too expensive: [Rain, snow and wet weather](../lessons/weather-effects.md)
 - forests cost too many triangles: [Vegetation impostors](../lessons/vegetation-impostors.md)
+- frame rate drops in explosions: [Explosions, fire and smoke](../lessons/explosions-fire-and-smoke.md)
 
 ## Performance
 
@@ -112,6 +122,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - one CPU core is busy while the rest are idle: [Multithreading and job systems](../lessons/multithreading.md)
 - the frame is slow but i do not know which pass costs the most; gpu bound at native resolution but the cpu profiler shows nothing; i optimized a shader and the frame time did not change; stat unit shows the gpu near the frame time and i need to know why: [GPU frame captures](../lessons/gpu-frame-captures.md)
 - a simple post effect got much slower at 4K; the game is slow on handhelds or phones but fine on desktop; GPU time does not drop when shaders get cheaper; G-buffer pass is expensive; profiler shows high DRAM traffic or memory-bound passes: [Memory bandwidth budgets](../lessons/memory-bandwidth.md)
+- Game is slow on a phone or Quest although the scene is simple; MSAA is very expensive on mobile: [Tile-based GPUs: what to load and store](../lessons/tile-based-gpus.md)
 - objects behind walls still cost draw calls; occlusion queries stall the CPU; frame time does not drop indoors: [Hi-Z occlusion culling](../lessons/hi-z-occlusion-culling.md)
 - pixel shading cost dominates the GPU frame; 4K output is too expensive: [Variable rate shading](../lessons/variable-rate-shading.md)
 - GPU-driven culling is per object and too coarse; need to generate geometry on the GPU: [Meshlets and mesh shaders](../lessons/mesh-shaders.md)
@@ -126,10 +137,17 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - need to pack live items without a CPU round trip; GPU scan gives wrong results at tile boundaries; compaction is the slowest pass in a GPU pipeline; need per-item output offsets on the GPU: [Parallel prefix sum (scan)](../lessons/parallel-prefix-sum.md)
 - GPU profiler shows units idle during shadow or depth passes; async compute made the frame slower; frame time did not improve after moving work to a compute queue: [Async compute](../lessons/async-compute.md)
 - sorting on the CPU stalls the frame; GPU sort result is almost sorted but wrong: [GPU radix sort](../lessons/gpu-radix-sort.md)
+- GPU scan is limited by memory bandwidth and reads the data twice; single-pass scan hangs or triggers a device reset on some GPUs: [Single-pass scan with decoupled look-back](../lessons/decoupled-lookback-scan.md)
 - render thread is saturated by draw calls and culling while the gpu is not busy; culling tens of thousands of instances takes milliseconds on the cpu; draw calls grow with the number of objects even after instancing; frame time is dominated by triangles smaller than a pixel; dense city or forest scene runs out of draw call budget: [GPU-driven rendering](../lessons/gpu-driven-rendering.md)
+- a long chain of compute passes spends its time on barriers and idle GPU; the CPU reads back a count to size the next dispatch; recursive subdivision or generation on the GPU needs a fixed number of passes: [GPU work graphs](../lessons/work-graphs.md)
 
 ## VR
 
 - CPU render thread doubles in VR; draw calls twice as high as the flat build: [Single-pass stereo](../lessons/single-pass-stereo.md)
 - GPU-bound in VR even though the scene is simple; standalone headset too hot or dropping frames on fill-rate heavy scenes: [Foveated rendering](../lessons/foveated-rendering.md)
 - VR frame rate drops: [VR frame budgets](../lessons/vr-frame-budget.md)
+- VR frame time varies a lot between scenes and headsets; VR GPU bound on pixel shading: [Pixels a headset never shows](../lessons/vr-stereo-tricks.md)
+
+## Making the game
+
+- the repository is huge and slow to clone: [Version control for games](../lessons/version-control-for-games.md)

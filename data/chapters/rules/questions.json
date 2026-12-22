@@ -1,0 +1,147 @@
+{
+ "rules-state-and-formal-systems": {
+  "question": "A tactics game saves every unit's position and health. After loading, a unit that had already moved this turn can move again. What is the real fault?",
+  "answers": [
+   "What each unit has done this turn is part of the state, and the save leaves it out",
+   "The load code should restore units in turn order so their actions replay correctly",
+   "The movement rule should be checked by the interface when a unit is selected again"
+  ],
+  "why": "State is everything needed to decide what may happen next. Whether a unit has moved changes which moves are legal, so it must be saved, like the castling right in chess.",
+  "practice": [
+   {
+    "question": "You are adding 'the door opens while both pressure plates are held' to a puzzle game. Which note settles the most before coding?",
+    "answers": [
+     "What it reads, every event that can change that, and what happens on release",
+     "Which animation the door plays, how long it takes, and what the plates sound like",
+     "Which class owns the door, and whether plates or door should hold the reference"
+    ],
+    "why": "A rule is a condition and a change of state. Listing what can change the condition finds the cases, such as a crate pushed off a plate, that code written for the happy path misses."
+   },
+   {
+    "question": "A new card lets a player take back their last discard. The game only stores the hands and the draw deck. What should change?",
+    "answers": [
+     "Add the discard pile, in order, to the state, since a rule now depends on it",
+     "Let the card search the action log for the most recent message about a discard",
+     "Have the interface remember the last card it animated into the discard area"
+    ],
+    "why": "History belongs in the state when a rule reads it. A log or an animation is a record for people, and a rule built on it breaks when the display changes or a game is reloaded."
+   }
+  ]
+ },
+ "agency-and-meaningful-choices": {
+  "question": "An action game offers a sword (10 damage, one swing a second) or a dagger (4 damage, two swings a second). Nearly everyone takes the sword. What is the most useful next change?",
+  "answers": [
+   "Give the dagger something the sword lacks, such as striking while on the move",
+   "Raise the dagger to 5 damage so that both weapons deal the same damage a second",
+   "Show both weapons' damage a second on the pickup screen so players can compare"
+  ],
+  "why": "Equal numbers give no reason to prefer either, and a clearer display only confirms the sword. A decision is interesting when the better option depends on the situation.",
+  "practice": [
+   {
+    "question": "A story game offers 'spare the thief' or 'report the thief'. Testers call it fake, although it changes a scene four hours later. What would help most?",
+    "answers": [
+     "Show a reaction at once, and have the later scene refer to what the player did",
+     "Add a third option and a countdown so that the moment carries more pressure",
+     "Warn players before they choose that this decision will matter later in the story"
+    ],
+    "why": "A consequence the player cannot perceive or trace to their action does the work of none. Respond now, then make the link visible when it pays off."
+   },
+   {
+    "question": "Strategy players found that building and demolishing one hut yields endless wood. It takes many clicks and it is the fastest way to win. What should the team do first?",
+    "answers": [
+     "Change the rule so that demolishing returns less wood than the hut cost to build",
+     "Leave it in, since players are free to ignore a tactic that they find repetitive",
+     "Add an automation button that runs the build and demolish loop for the player"
+    ],
+    "why": "Players take a tedious route when it is the best one, and then the other economic decisions stop mattering. Remove the profit instead of asking for restraint."
+   }
+  ]
+ },
+ "affordances-signifiers-and-mental-models": {
+  "question": "Testers walk past a breakable wall that is the only way on. It looks like every other wall, and a hint in the pause menu mentions it. What fixes it best?",
+  "answers": [
+   "Give breakable walls a visible crack, and use it on every wall that can be broken",
+   "Show a large button prompt as soon as the player stands in front of this wall",
+   "Have a companion say the solution aloud once the player has been stuck for a while"
+  ],
+  "why": "The cue has to be on the object, visible where the player decides, and consistent. A prompt or a spoken hint solves this wall and teaches nothing about the next one.",
+  "practice": [
+   {
+    "question": "Every climbable ledge is painted yellow. An artist adds yellow hazard stripes to a stack of crates, and testers keep jumping at it. What should happen?",
+    "answers": [
+     "Repaint the crates, because yellow has become a promise that a thing can be climbed",
+     "Keep the stripes and add a prompt on real ledges so players can tell them apart",
+     "Let the crates be climbed for a moment, then slide the player back down again"
+    ],
+    "why": "A signifier is useful only while it holds. Each exception teaches players to doubt the cue everywhere else."
+   },
+   {
+    "question": "A game opens doors with a button. Walking into one does nothing, and most testers bump a door and decide it is locked. What is going on?",
+    "answers": [
+     "They bring a habit from other games, so the bump has to open it or answer",
+     "They skipped the tutorial, so the button should be shown again at the first door",
+     "They miss the handle, so doors need a brighter material and a light above them"
+    ],
+    "why": "Players predict from what they already know. Open on contact, or make the bump produce a response that names the action. A brighter door does not change what they expect from walking into it."
+   }
+  ]
+ },
+ "information-uncertainty-and-randomness": {
+  "question": "Testers call a tactics game unfair: they plan with care, an 80% attack misses and the plan collapses. The team wants to keep surprise. What is the best change to try?",
+  "answers": [
+   "Roll each turn's weapon conditions before the player moves, then make attacks land",
+   "Raise every attack to 95% so that misses still exist but hardly ever come up",
+   "Show the exact odds of each attack with a breakdown of every modifier behind it"
+  ],
+  "why": "Moving the draw ahead of the decision keeps turns different and lets the plan answer them. Higher odds make the rare miss sting more, and a detailed number does not change when the luck arrives.",
+  "practice": [
+   {
+    "question": "A card duel has no chance after the shuffle, and both decks are face up. Experts say openings are now memorized. What helps while keeping skill decisive?",
+    "answers": [
+     "Vary the starting market or setup each match, and show it before anyone acts",
+     "Give every played card a 20% chance of having no effect when it resolves",
+     "Hide both decks and hands so that neither player can plan more than one turn"
+    ],
+    "why": "Randomness ahead of the decisions breaks memorized lines and leaves every result to choices, as shuffling the back rank does in Chess960."
+   },
+   {
+    "question": "An online shooter hides enemies behind walls by not drawing them. Cheaters still see everyone. Which fix addresses the cause?",
+    "answers": [
+     "Have the server withhold enemies a client cannot see, with a little look-ahead",
+     "Encrypt the position packets so that another program cannot read them in transit",
+     "Draw enemies with a depth test that overlay software finds harder to turn off"
+    ],
+    "why": "If the client has the position, a cheat on that machine can read it. Information is hidden only if it is never sent, and the look-ahead covers latency so enemies do not pop in at corners."
+   }
+  ]
+ },
+ "time-space-and-game-logic": {
+  "question": "A co-op dungeon game has strict turns. With four players, testers look at their phones between turns, though they praise the combat planning. What would you try first?",
+  "answers": [
+   "Have everyone choose at the same time, then resolve all of the actions together",
+   "Switch to real-time combat so that nobody ever has to wait for anybody else",
+   "Give each turn a 10 second timer and skip any player who runs out of time"
+  ],
+  "why": "Choosing at once keeps the planning and removes most of the waiting, at the price of collision rules. Real time or a short timer trades the planning testers like for speed.",
+  "practice": [
+   {
+    "question": "A real-time squad game is praised for its tension, but new players cannot handle four characters. Which change keeps the tension?",
+    "answers": [
+     "Let players pause to give orders, then let the action run on in real time",
+     "Make each fight turn-based, with unlimited time for every character's move",
+     "Halve enemy damage so that characters nobody is watching survive much longer"
+    ],
+    "why": "A pause lowers the load and leaves the running clock in place, as in FTL. Turns replace the experience, and weaker enemies drain the tension."
+   },
+   {
+    "question": "In a simultaneous-turn game, two units are ordered into one empty square, and whoever joined the match first always gets it. What is the right fix?",
+    "answers": [
+     "Resolve all orders from one starting state, with a written rule for collisions",
+     "Alternate whose orders are processed first between odd and even turns",
+     "Process first whichever player's orders reached the server the earliest"
+    ],
+    "why": "Processing order is an accident of the code. Read every order against one snapshot and apply a stated rule, as Diplomacy does when equal forces meet."
+   }
+  ]
+ }
+}

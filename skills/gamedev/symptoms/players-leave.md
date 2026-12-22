@@ -6,10 +6,21 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## How play was invented
+
+- runs end in seconds and new players quit; a good player can play forever and gets bored: [What the coin slot asked for](../lessons/arcade-grammar-and-constraints.md)
+
+## What a game is made of
+
+- players always pick the same option; players stop reading the options: [Agency and meaningful choices](../lessons/agency-and-meaningful-choices.md)
+- playtesters ask which doors open; players never discover that a move works on an object: [Affordances and signifiers](../lessons/affordances-signifiers-and-mental-models.md)
+- a 90% shot misses and the player quits: [Information and randomness](../lessons/information-uncertainty-and-randomness.md)
+
 ## Game design
 
 - playtesters ask what they are supposed to be doing: [Core loop and verbs](../lessons/core-loop-and-verbs.md)
 - players forget a mechanic two levels later; players skip tutorial text; playtesters solve a puzzle by accident and cannot repeat it: [Teaching through level design](../lessons/teaching-through-level-design.md)
+- players quit in the first ten minutes; players skip the tutorial and then ask how to play; players never use a mechanic that was explained at the start; experienced players complain about being held by the hand: [Onboarding and tutorials](../lessons/onboarding-tutorials.md)
 - players mash dodge constantly instead of reacting: [Telegraphing attacks](../lessons/telegraphing.md)
 - new players quit in the first level; experienced players are bored for hours: [Flow and difficulty curves](../lessons/flow-and-difficulty.md)
 - players always pick the safe option; the optional challenge room is never entered; one strategy dominates every run; players quit after one big loss; players feel cheated by near misses: [Risk and reward](../lessons/risk-reward.md)
@@ -38,10 +49,27 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - players farm the same boss for hours with no reward: [Loot tables and pity systems](../lessons/loot-tables-and-pity.md)
 - one stat dominates every build: [Damage formulas and armor](../lessons/damage-formulas.md)
 - each balance patch introduces a new dominant option: [Balancing with spreadsheets and simulation](../lessons/balancing-with-simulation.md)
+- players surrender or quit early: [Feedback across a competitive match](../lessons/systemic-feedback.md)
+
+## Level design
+
+- players miss the door: [Guiding players with shape and light](../lessons/guiding-with-shape-and-light.md)
+
+## Design problems
+
+- players skip or complain about the same dialogue after every death: [Loops and arcs](../lessons/loops-and-arcs.md)
+- players stop planning and attack whatever is nearest: [Showing what will happen next](../lessons/showing-enemy-intent.md)
+- players stop playing ranked to protect their number: [Skill ratings and matchmaking](../lessons/skill-based-matchmaking.md)
+
+## Story & dialogue
+
+- players miss the in-world indicator: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)
+- players skip all the dialogue: [Narrative pacing and framing](../lessons/narrative-pacing-and-framing.md)
 
 ## Visual foundations
 
 - Players miss the objective: [Value grouping](../lessons/value-grouping.md)
+- players miss the way forward in a dark area: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
 - color-blind players miss enemies: [Color and value hierarchy](../lessons/color-value-hierarchy.md)
 
 ## AI & navigation

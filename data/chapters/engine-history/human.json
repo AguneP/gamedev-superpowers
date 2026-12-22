@@ -1,0 +1,547 @@
+[
+ {
+  "slug": "what-a-game-engine-does",
+  "num": "475",
+  "name": "What a game engine does",
+  "level": "intro",
+  "tagline": "Walk into a crate and count the parts that answer",
+  "text": "Walk a character into a stack of crates. A button is read, the character moves, something notices the touch, the crates topple, a thud plays and a new picture appears. None of that is special to your game. A game about dragons needs the same chain as a game about forklifts.\n\nThe shared machinery is the ==game engine==. Its usual parts are a platform layer that talks to the operating system and the hardware, then rendering, physics, audio and input, a way to hold the world as objects in scenes, scripting, an importer that turns artists' files into data the game can load and, often, an editor. Every frame the running parts take their turns in a loop. What makes your forklift a forklift is ==game code== and content.\n\nThe line between the two is never perfectly clean, because an engine has opinions about what a game is. Ron Gilbert recalls that the first engine behind the adventure game Maniac Mansion had the kids' names, their text colors and the verbs built into it. Later games moved those out into scripts.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the list of parts when you start a project or join one. Mark which parts the engine gives you, which come from a library and which your team writes. A part with no mark is a surprise waiting for you."
+   ],
+   [
+    "Implementation example",
+    "The same crate scene, in the words of three engines:\n\n```\n                     Unity                 Unreal                Godot\nOne thing            GameObject            Actor                 Node\nWhat it can do       Component             Component             Child node\nA piece of world     Scene                 Level                 Scene\nYour behavior        MonoBehaviour script  C++ or Blueprint      Script on a node\nRuns every frame     Update                Tick                  _process\nRuns with physics    FixedUpdate           Tick groups           _physics_process\n```\n\nThe crate is one thing with a shape to draw, a shape to collide with and a way to fall. Your code only says what happens when the character hits it."
+   ],
+   [
+    "Why it matters today",
+    "People say “the engine” and mean three different things. A ==library== does one job when your code calls it: Jolt and Havok do physics. An engine owns the loop and calls your code. An editor is the program where you place things and press play. Unity, Unreal and Godot ship an engine and an editor together, with libraries inside. Ask which one is meant before you argue about it."
+   ],
+   [
+    "Common mistakes",
+    "Writing a system the engine already has. Editing the engine to hold one game's rules. Relying on the order your objects happen to update in: Unity, for one, does not promise which of two objects gets its Update call first. You can set an order between script types, not between two copies of one script."
+   ],
+   [
+    "Common myths",
+    "“The engine is the thing that draws.” Rendering is one part. A game with a fine renderer and no way to load a level, hear an input or keep time does not run."
+   ]
+  ],
+  "related": [
+   [
+    "anatomy-of-a-frame",
+    "What happens in a frame?"
+   ],
+   [
+    "first-game-engines",
+    "How one game's code became an engine"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "component-composition",
+    "Component composition over inheritance"
+   ]
+  ]
+ },
+ {
+  "slug": "first-game-engines",
+  "num": "476",
+  "name": "How one game's code became an engine",
+  "level": "intro",
+  "tagline": "Keep the program, swap the files, get another game",
+  "text": "Many early computer games were written from scratch: rules, rooms and drawing code in one program. The next game started close to zero. The way out was to split the program from what it plays.\n\nIn 1979 Joel Berez and Marc Blank designed the Z-machine for Infocom, an imaginary computer that Zork was written for. Each real home computer only needed an ==interpreter== that could imitate it. In 1987 Lucasfilm's Maniac Mansion brought SCUMM: designers wrote scripts and an interpreter ran them. Aric Wilmunder, one of its builders, explains that a line such as “walk dr-fred to laboratory-door” was packed into four bytes, and the interpreter never knew who Dr. Fred was.\n\nThen came id Software. John Romero's tile editor TEd ended up on 33 shipped games. The team called the code behind its Commander Keen games the Keen engine, and in 1991 held a seminar to sell it. One order came. DOOM in 1993 kept its ==engine== apart from its art and levels, so players could make their own and other studios could build games on it. The word stuck.\n\nReuse has a price. Shared code fits games that are alike. Wilmunder says SCUMM was designed to do one thing, build adventure games, and some designers found it confining.",
+  "sections": [
+   [
+    "When to use it",
+    "Split data from code when a second level, a second writer or a second game will use the same code. For one short game by one programmer, plain code is often quicker."
+   ],
+   [
+    "Implementation example",
+    "A level as data, and the small program that plays it:\n\n```\n# cellar.txt\nwalk  guard  door\nsay   guard  \"Closed.\"\nwait  2\n\n# runtime: it knows verbs, and nothing about guards or cellars\nverbs = {\"walk\": walk, \"say\": say, \"wait\": wait}\n\ndef step(script, world):\n    if script.busy(world):        # still walking or waiting\n        return\n    name, *args = script.next_line()\n    verbs[name](script, world, *args)\n```\n\nEach script keeps its own place, so a ticking clock and a walking guard can run side by side. SCUMM did this: a script could sleep or wait for an actor and pick up where it left off."
+   ],
+   [
+    "Why it matters today",
+    "The engines you use now keep the same split: the program ships once, and levels, dialogue and tuning are files beside it. A fix in the shared part reaches every game on it. When LucasArts merged its video system into SCUMM, adding Japanese or Korean text once served both kinds of game."
+   ],
+   [
+    "Common mistakes",
+    "Naming a character or a level inside the shared code. Designing an engine before you have built the game it comes from: id's grew out of games it was already making. Building the runtime and leaving the people who make content without a good tool. Romero's first advice is to write the tool for the person who will use it."
+   ],
+   [
+    "Timeline",
+    "1979|Berez and Blank design the first Z-machine for Infocom.\n1987|Maniac Mansion ships with SCUMM.\n1991|id holds a seminar for buyers of the Keen engine.\n1992|A December press release from id, ahead of DOOM, speaks of the “DOOM engine”.\n1993|DOOM ships."
+   ],
+   [
+    "Common myths",
+    "“id was the first to reuse one game's code.” Infocom and LucasArts ran adventure after adventure on their interpreters before DOOM. What id gave the industry was a name for the reusable core, and a game whose art and levels others could replace."
+   ]
+  ],
+  "related": [
+   [
+    "script-vm",
+    "A tiny scripting VM"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "engine-family-trees",
+    "Engine family trees"
+   ],
+   [
+    "doom-renderer",
+    "Inside the DOOM renderer"
+   ]
+  ]
+ },
+ {
+  "slug": "engine-family-trees",
+  "num": "477",
+  "name": "Engine family trees",
+  "level": "core",
+  "tagline": "One flickering lamp leads from Quake to Source",
+  "text": "Open world.cpp in the code Valve published for Half-Life. The notice at the top says the product contains technology licensed from id Software, dated 1996. Further down is a lamp: the string \"mmnmmommommnonmmonqnmmo\", where each letter is a brightness, from a for dark to z for brightest. The same string, with the same note about a and z, is in Quake's game script and in Valve's Source SDK 2013.\n\nThat is what a ==fork== leaves behind: a team copies a codebase and carries it on separately. Valve licensed Quake's engine and rewrote large parts of it for Half-Life, including the AI, the skeletal animation and the game logic. Around launch it split the code again and grew one side into Source. id changed its own line too: Quake III was mostly an evolution of the Quake II engine with a new renderer and new networking, and Carmack first wrote the Doom 3 renderer in C inside the Quake III framework, then moved most of it to C++.\n\nForks fork. Amazon built its Lumberyard engine on a version of CryEngine. In 2016 the makers of Star Citizen moved over from CryEngine, and said both branches came from exactly the same build. In 2021 an updated Lumberyard became the Open 3D Engine.\n\nA fork gives you years of working code on the first day. It also gives you choices made for another game, and each change of your own makes the next update from the original harder to take.",
+  "sections": [
+   [
+    "When to use it",
+    "Read the lineage before you fix an inherited quirk, take an update from the original, or ship anything built on code you found."
+   ],
+   [
+    "Implementation example",
+    "Three questions for a codebase you did not start, and where to look:\n\n```\n# What did we change since we copied it?\ngit remote add upstream <url of the original>\ngit fetch upstream --tags\ngit diff --stat <tag we started from> -- engine/\n\n# Who owns this file, and on what terms?\nhead -30 engine/world.cpp\nls LICENSE* */LICENSE*\n\n# What still depends on the odd part?\ngrep -rn \"LightStyle\" engine/ game/ maps/\n```"
+   ],
+   [
+    "Why it matters today",
+    "Being able to read code tells you little about what you may do with it. A ==licensed== engine comes on terms you agree to, with or without source. ==Source-available== code can be read and changed within limits: the Half-Life file above may only be used for non-commercial changes to Valve products. ==Open source== may not forbid business use. Quake's code is under the GPL, so you may sell what you make if you publish your source, but Quake's art and levels stay id's. The Open 3D Engine uses the more permissive Apache license."
+   ],
+   [
+    "Common mistakes",
+    "Deleting an odd constant that old levels depend on. Changing engine files for one game's rule, then finding that every update conflicts. Copying a file from a public repository without reading its header."
+   ],
+   [
+    "Timeline",
+    "1996|Quake's code carries this year's id notice.\n1998|Half-Life ships on a heavily changed Quake engine.\n2004|Half-Life 2 ships on Source, and Doom 3 on id's next engine.\n2021|Amazon contributes an updated Lumberyard as the Open 3D Engine."
+   ],
+   [
+    "Common myths",
+    "“A released SDK is the engine's source.” Valve's SDKs hold game code that plugs into an engine you do not get. A line that survives in them shows shared history in that code, not how much of the engine underneath is old."
+   ]
+  ],
+  "related": [
+   [
+    "what-a-game-engine-does",
+    "What a game engine does"
+   ],
+   [
+    "first-game-engines",
+    "How one game's code became an engine"
+   ],
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ],
+   [
+    "renderware-and-middleware",
+    "RenderWare and the engine you rent"
+   ]
+  ]
+ },
+ {
+  "slug": "renderware-and-middleware",
+  "num": "478",
+  "name": "RenderWare and the engine you rent",
+  "level": "core",
+  "tagline": "Your supplier can be bought by your competitor",
+  "text": "Grand Theft Auto III, Vice City and San Andreas ran on RenderWare, technology from a British company called Criterion. Renting it made sense. The PlayStation 2 was considerably more complex than the first PlayStation, many studios struggled with the step, and ready-made technology got them moving. By 2004, a news report said, every major publisher used it.\n\nRenderWare was ==middleware==: a part you license and build into your own game. Its manual calls the graphics package a library for programmers, extended through plugins, with audio, AI and physics offered beside it. It was not a whole game. Obbe Vermeij, a former technical director at Rockstar North, says engines like it really only handled rendering, and Adam Fowler, its technical director, recalls rewriting chunks of it so that a large world could stream in.\n\nIn 2004 Electronic Arts, a competitor of Rockstar, agreed to buy Criterion. EA said it would keep licensing RenderWare. Rockstar co-founder Jamie King remembers the reaction anyway: the company needed an engine of its own. The price of a rented part includes the day its owner changes.",
+  "sections": [
+   [
+    "When to use it",
+    "Rent a part when it is not what makes your game different and a good one exists. First write down what you still have to build, what the license costs, whether you get the source, and what you will do if the supplier is bought, changes its terms or stops."
+   ],
+   [
+    "Implementation example",
+    "Keep the supplier behind a door that you own:\n\n```\n# The project owns this. Game code imports nothing else.\nclass Physics:\n    def add_body(self, shape, mass): ...\n    def raycast(self, start, end): ...\n    def step(self, dt): ...\n\n# One file per supplier, and the only file that knows its types.\nclass RentedPhysics(Physics): ...\n```\n\nThe door hides names, not behavior. Two physics libraries will not stack the same crates the same way, so swapping still means testing and tuning again."
+   ],
+   [
+    "Why it matters today",
+    "You can still buy one part at a time. Havok sells physics, cloth and navigation to studios with their own engines and to Unreal users. Guerrilla swapped a commercial physics engine for the open-source Jolt during Horizon Forbidden West, and reports saving memory and doubling the simulation rate while using less CPU time. A 2013 account of Rockstar North lists bought parts such as Euphoria, Scaleform and Bink beside its own technology."
+   ],
+   [
+    "Common mistakes",
+    "Letting the supplier's types into game code, save files and level files, so that leaving means touching everything. Assuming the rented part does what your game needs most. Adopting it without asking who owns the supplier and who that owner competes with."
+   ],
+   [
+    "Timeline",
+    "1993|Canon sets up Criterion Software.\n2000|RenderWare 3 arrives, with the PlayStation 2 among its targets.\n2004|EA agrees to buy Criterion.\n2006|Rockstar releases Table Tennis on an engine of its own."
+   ],
+   [
+    "Common myths",
+    "“EA stopped licensing RenderWare when it bought it.” It announced that licensing would continue. A later trade analysis says the licensing business died quickly all the same, because other companies would not rest a core part of their work on their biggest rival."
+   ]
+  ],
+  "related": [
+   [
+    "what-a-game-engine-does",
+    "What a game engine does"
+   ],
+   [
+    "rage-engine-history",
+    "RAGE: the engine Rockstar built"
+   ],
+   [
+    "engine-family-trees",
+    "Engine family trees"
+   ]
+  ]
+ },
+ {
+  "slug": "rage-engine-history",
+  "num": "479",
+  "name": "RAGE: the engine Rockstar built",
+  "level": "core",
+  "tagline": "A table tennis match before the open world",
+  "text": "Rockstar says little in public about ==RAGE==, its own engine. This is what named developers have said.\n\nCo-founder Jamie King dates it to the news that Electronic Arts had bought the company behind RenderWare. King recalls stepping off a plane to Sam Houser saying that Rockstar now had to make its own engine, and helping to bring people from Rockstar Vienna and Rockstar North to Rockstar San Diego to build it. Before the big game came a small one. King calls Table Tennis a way to prove the engine's physics on new consoles with something nice, small and realistic.\n\nGrand Theft Auto IV moved to RAGE next. Vermeij says San Diego helped so much that the engine did not feel separate, and that North had never used shaders before. Aaron Garbut of Rockstar North says what they started from was a set of components, a basic renderer and physics, and never a game engine. It was standardized over the years of Grand Theft Auto V's development, and from Max Payne 3 on, Rockstar's studios shared one full engine.\n\nAn engine for a few huge worlds can make bets that a general engine cannot: that the world never fits in memory, that the sky belongs to one vast map, and that the team knows which consoles it ships on.",
+  "sections": [
+   [
+    "When to use it",
+    "Use this story when a team is about to replace its engine or a core system. Name what forces the change, prove the riskiest part on something small that can ship, and write down what the small thing does not prove."
+   ],
+   [
+    "Implementation example",
+    "An open world has to load ahead of the player. This is a generic sketch, not RAGE code:\n\n```\nevery half second:\n    soon   = position + velocity * 3 seconds\n    wanted = cells near position or near soon\n    request the missing ones in the background, nearest first\n    unload cells beyond a larger radius than the loading one\n```\n\nThe larger unload radius stops a player on a border from loading and dropping the same cell over and over."
+   ],
+   [
+    "Why it matters today",
+    "Outsiders can study what RAGE draws. Fabian Bauer's SIGGRAPH talk on Red Dead Redemption 2 describes a cloud map covering 32 by 32 km and a fog map over the 8 by 8 km playable area, inside a 30 fps frame budget. Adrian Courrèges took a Grand Theft Auto V frame apart and found, among other things, very low-poly scenery drawn for reflections. Adam Fowler calls streaming the backbone of the work and says many engines were not designed for large streaming worlds."
+   ],
+   [
+    "Common mistakes",
+    "Taking a small proof as proof of everything. A table tennis match can exercise physics, animation and close-up rendering, and says nothing about streaming a city, traffic or a day and night cycle. Changing engine at a bad moment: Vermeij says the timing was good because new consoles meant much had to change anyway, and that switching in the middle of the PlayStation 2 era would have been much harder."
+   ],
+   [
+    "Timeline",
+    "2004|EA agrees to buy Criterion, maker of RenderWare.\n2006|Rockstar releases Table Tennis.\n2013|Grand Theft Auto V ships.\n2019|Fabian Bauer presents the sky of Red Dead Redemption 2 at SIGGRAPH."
+   ],
+   [
+    "Common myths",
+    "“RAGE began as a complete engine.” Garbut says it began as components. “RAGE grew out of the older Angel Game Engine.” You will read this often, but none of the developer statements behind this lesson says so, so treat it as unconfirmed. “A frame capture shows how the engine is built.” It shows what one frame asked of the graphics chip, not the code that asked."
+   ]
+  ],
+  "related": [
+   [
+    "renderware-and-middleware",
+    "RenderWare and the engine you rent"
+   ],
+   [
+    "chunk-streaming",
+    "Chunk streaming"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ],
+   [
+    "volumetric-clouds",
+    "Volumetric clouds"
+   ]
+  ]
+ },
+ {
+  "slug": "unreal-engine-history",
+  "num": "480",
+  "name": "Unreal: the editor came first",
+  "level": "intro",
+  "tagline": "Change a level, play it at once: the wish that shaped an engine",
+  "text": "In 1991 Tim Sweeney released ZZT, a game drawn in text characters that came with the editor used to make it. You could change a board, play it and change it again with a few keystrokes, and a small scripting language made things happen. The editor shipped in the free shareware version, so anyone could build. Sweeney has said that ZZT already had the core feature set of the Unreal Engine.\n\nAround 1995 a teammate had a 3D renderer and was building its level data by hand. Sweeney wrote an editor for it, with a Visual Basic interface that sent text commands to the C++ engine. You could move a solid shape and the ==BSP tree==, the structure that lets the renderer draw the level, was rebuilt while you watched.\n\nOther studios licensed the engine two years before Unreal shipped, and their fees kept Epic going. Deus Ex, a game about stealth, talk and character skills, was built on it by a team with three programmers. The editor and the scripting language let them build a lot. But the AI, pathfinding and sound had been made for a shooter, and the team was still patching them at the end.\n\nThe lesson is about ==iteration time==: how long it takes from a change to seeing it in the game. The cost of an engine that gives you this is a shape you inherit. Unreal still thinks in ==actors== placed in levels, with separate classes for the rules, the player and the body, and that shape fits some games better than others.",
+  "sections": [
+   [
+    "When to use it",
+    "Read this before you work in an Unreal project, or when you plan editor tools of your own. Put each job in the framework class that already has the right lifetime, and keep the loop from change to playtest short. A small prototype needs few of the classes: take the ones the game uses."
+   ],
+   [
+    "Why it matters today",
+    "In Unreal Engine 3, programmers wrote game logic in UnrealScript, a language with time, state and networking built in, and level designers wired up what happened in a level with Kismet, a visual tool. Both are gone. Since Unreal Engine 4, ==C++== defines systems and ==Blueprint== scripts behavior, visually enough for artists and designers. The framework remains: a game instance that lives as long as the program, a game mode that holds the rules of a level, controllers that decide and pawns that are the bodies. For very large numbers of similar things, Epic added MassEntity, which keeps data in packed chunks and processes it in batches instead of treating each one as an actor."
+   ],
+   [
+    "Timeline",
+    "1991|ZZT releases with its editor and scripting language.\n1995|Sweeney builds the first Unreal editor, with a Visual Basic interface.\n2000|Deus Ex ships on Unreal Tournament code.\n2014|Developers moving to Unreal Engine 4 find Blueprint and C++ in place of Kismet and UnrealScript."
+   ],
+   [
+    "Common mistakes",
+    "Keeping data that must survive a level change in an object the level owns. Putting the rules of a match in the player's character. Giving every bullet or crowd member its own ticking actor and finding out at full scale. Moving a Blueprint to C++ for speed without a profile that shows it costs anything."
+   ],
+   [
+    "Common myths",
+    "That Unreal was a renderer which got its tools later. The editor grew with the engine, and Sweeney says that making level designers fast was the goal from the start."
+   ]
+  ],
+  "related": [
+   [
+    "hot-reload",
+    "Hot reload and live tuning"
+   ],
+   [
+    "script-vm",
+    "A tiny scripting VM"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "in-house-engines",
+    "One engine for a whole company"
+   ]
+  ]
+ },
+ {
+  "slug": "unity-engine-history",
+  "num": "481",
+  "name": "Unity: the failed game that became an engine",
+  "level": "intro",
+  "tagline": "GooBall did not sell. The tools behind it did",
+  "text": "In spring 2005 three developers in Copenhagen released GooBall. It was far too hard and did not catch on. They saw that they were better at building tools than hit games, and in June they offered their engine to Mac developers.\n\nThree choices shaped what came next. They built the engine ==editor first==, so that importing art and trying it took little work. They sold it on their website, for 200 dollars or 1,500, when licensing an engine usually meant a phone call and a large fee. And they kept adding places a game could go: Windows and the web, the Wii with its 88 MB of memory, then the iPhone, soon after Apple opened the App Store in 2008. Small teams rushed to phones while big studios and other engines still ignored them.\n\nIn 2010 came the ==Asset Store==, where you buy a forest or a tool that somebody else made and skip making it.\n\nThe cost of renting your tools is that the terms are not yours. In September 2023 Unity announced a fee for each install, which would also have covered games made with older versions. After ten days of anger it apologized and cut the plan back, and a year later it canceled the fee for games.",
+  "sections": [
+   [
+    "When to use it",
+    "Read this before you change the version, the plan or the architecture of a Unity project. The editor version decides which features and packages you have, and license terms can be tied to it. GameObjects with components are the ordinary way to build. The Entities package is a second way, for very large numbers of similar things."
+   ],
+   [
+    "Why it matters today",
+    "You still build by adding components to a GameObject: a light, a collider, a script. Unity's own engineers wrote that this idea aged well and its first implementation did not, because objects scattered across memory keep the processor waiting. Their answer, an ==entity component system==, stores the data of similar things side by side. Terms read on 22 December 2026: Unity Personal is free, a company above 200,000 dollars in revenue or funding needs Pro, and above 25 million it needs Enterprise. Read Unity's pricing page again before you rely on this."
+   ],
+   [
+    "Timeline",
+    "2004|The company is incorporated in Copenhagen as Over The Edge Entertainment.\n2005|GooBall releases; the Unity engine launches in June, for Mac OS X.\n2008|Export to the iPhone follows the App Store.\n2010|Android export and the Asset Store arrive.\n2023|Unity announces the Runtime Fee, then cuts it back.\n2024|Unity cancels the fee for games."
+   ],
+   [
+    "Common mistakes",
+    "Upgrading the editor in passing, in the middle of other work. Moving to Entities because it is faster, when the frame is spent drawing. Adding a store package without checking that it still gets updates for your version."
+   ],
+   [
+    "Common myths",
+    "That Unity was planned as an engine business alone. The founders set out to make a game studio whose technology could also be licensed, and bet the company on the engine after GooBall."
+   ]
+  ],
+  "related": [
+   [
+    "component-composition",
+    "Component composition over inheritance"
+   ],
+   [
+    "entity-component-system",
+    "Entity Component System (ECS)"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "choosing-an-engine",
+    "Use an engine, switch, or build your own"
+   ]
+  ]
+ },
+ {
+  "slug": "godot-engine-history",
+  "num": "482",
+  "name": "Godot: a private engine goes public",
+  "level": "intro",
+  "tagline": "Years of client work in Argentina, then free for everyone",
+  "text": "Juan Linietsky and Ariel Manzur worked as game technology consultants in Argentina and made tools for their clients. Those tools became Godot. For years it was an ==in-house engine==: a feature appeared when the next game needed it.\n\nIn January 2014 they released the code under the ==MIT license==, which lets anyone use, change and sell it as long as the license notice goes along. Then users arrived and complained that it was hard to use. That makes sense for a tool only its makers and licensees had worked with. Several releases went into fixing it.\n\nThe next problem was old code. While commercial games depended on it, large parts could not change. Once no such promise was left, the team rewrote most of it for Godot 3.0 in January 2018. It became much easier to use, and many users' projects broke, which they hated. ==Backward compatibility== protects the people already there and can hold back the ones still to come.\n\nWhat you get today is an engine you can see the parts of. A game is a tree of nodes saved as scenes, the nodes talk through signals, and the editor itself runs on the same engine. The studio Linietsky and Manzur joined, Okam, used it for client work and for its own game, Dog Mendonça.",
+  "sections": [
+   [
+    "When to use it",
+    "Read this before you upgrade Godot, copy code from an older tutorial or plan a console release. Check the major version first, because Godot 3 and Godot 4 differ in ways that break projects."
+   ],
+   [
+    "Why it matters today",
+    "A free engine still has to be paid for. Donations first let Linietsky work on it full time, and the Godot Foundation, a Dutch non-profit formed in 2022, now takes them and hires developers. Consoles work differently from the rest. As read on 22 December 2026, the project ships no export for Switch, PlayStation or Xbox, for legal, cost and license reasons. Other companies sell the ports, and W4 Games offers ready middleware versions."
+   ],
+   [
+    "Timeline",
+    "2014|The first public release appears in January under the MIT license; version 1.0 follows in December.\n2016|Godot 2.0 releases in February.\n2018|Godot 3.0 releases in January and breaks compatibility.\n2022|The Godot Foundation is formed in August."
+   ],
+   [
+    "Common mistakes",
+    "Pasting Godot 3 code into a Godot 4 project. Treating nodes as components and hanging everything on one of them. Shipping without the Godot copyright and license notice in the credits or documentation. Planning a console release in the last month."
+   ],
+   [
+    "Common myths",
+    "That a free engine makes a console release free. You still register with the console maker, buy a development kit and pass their approval, and you port the game or pay someone to."
+   ]
+  ],
+  "related": [
+   [
+    "component-composition",
+    "Component composition over inheritance"
+   ],
+   [
+    "event-bus",
+    "Event bus and observer"
+   ],
+   [
+    "unity-engine-history",
+    "Unity: the failed game that became an engine"
+   ],
+   [
+    "choosing-an-engine",
+    "Use an engine, switch, or build your own"
+   ]
+  ]
+ },
+ {
+  "slug": "in-house-engines",
+  "num": "483",
+  "name": "One engine for a whole company",
+  "level": "core",
+  "tagline": "An engine made for shooters meets a role-playing game",
+  "text": "A studio that owns its engine can build exactly what its game needs. The trouble starts when the next game needs something else.\n\nDICE built ==Frostbite== for Battlefield. Electronic Arts, tired of paying for many different engines, spread it across the company, and BioWare asked to use it for Dragon Age: Inquisition. Before that, the engine could only animate creatures on two legs, so the team added horses. It had no systems for skills or attack stats, so they built those too, and the game took longer than their usual 28 months. In 2013 BioWare's Aaryn Flynn expected the next role-playing team to build on that work. Looking back in 2019, Flynn called the engine delicate and very hard to manage.\n\nGuerrilla made a similar jump with its own engine, Decima, from the Killzone shooters to the open world of Horizon Zero Dawn. With the old tools, a designer could wait 20 to 30 minutes in a bad case to see a change. A tools team of four to six, serving about 220 people, rebuilt them while the game was in production. They started with one small audio team, stopped adding features to the old tools and moved others over as the new ones caught up.\n\nA shared engine saves money only when somebody pays for the ==tools==, support and features that the second game needs. Graphics are the part everyone sees, and often the part that was already good.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when a studio plans to share an engine across genres, or when you join a project on a private engine. List what the new game needs that the engine has never done, and say who builds and who supports each item."
+   ],
+   [
+    "Why it matters today",
+    "Capcom started its RE Engine in April 2014 with about 20 people, sitting on the same floor as the team making Resident Evil 7, and built what that game needed first. By 2023 about 150 people worked on it in units by speciality, and it was behind almost every title in development. At EA the position changed the other way: in December 2023 the company wrote that its teams are free to use any engine, and that it is Frostbite's job to be the best choice."
+   ],
+   [
+    "Implementation example",
+    "```\nNeed the new game has     In the engine?       Who builds it    Needed by\nfour-legged mounts        no, two legs only    animation        first ride prototype\nskills and attack stats   no                   gameplay         first combat test\nquest editor              no                   tools            before quests are written\nedit-to-play in seconds   no, minutes          tools            before content scales\n```"
+   ],
+   [
+    "Timeline",
+    "2008|Battlefield: Bad Company is the first game on Frostbite.\n2013|EA describes moving its teams onto Frostbite.\n2017|Guerrilla explains how it rebuilt its tools during Horizon Zero Dawn.\n2023|EA says its game teams may use any engine."
+   ],
+   [
+    "Common mistakes",
+    "Judging a private engine by its screenshots. Counting the features a new genre needs and forgetting the tools to make their content. Starting full production on tools that take minutes to show a change. Building general systems for games nobody has planned."
+   ]
+  ],
+  "related": [
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "hot-reload",
+    "Hot reload and live tuning"
+   ],
+   [
+    "unreal-engine-history",
+    "Unreal: the editor came first"
+   ],
+   [
+    "choosing-an-engine",
+    "Use an engine, switch, or build your own"
+   ]
+  ]
+ },
+ {
+  "slug": "choosing-an-engine",
+  "num": "484",
+  "name": "Use an engine, switch, or build your own",
+  "level": "core",
+  "tagline": "Start from the hardest thing in your game, and test it before you commit",
+  "text": "“Which engine should we use?” has no answer until you say what the game is. Start with the hardest thing in it. Noita simulates sand, liquids and gases pixel by pixel, and Nolla Games wrote their own engine, Falling Everything, to do it. A game shaped like many others is a different case: an existing engine already does most of the work. Writing your own suits an unusual need like Noita's, or a game so small and fixed in scope that a few libraries cover it. Learning is a fair reason too, when learning is the goal, though Josh Petrie argues that even then you do better to finish a game and pull the reusable code out of it.\n\nThen ask who builds it, where it must run, whether you need the ==source code==, what the license costs at your revenue and what it would cost to leave.\n\nBig studios do change their minds. In 2024 the makers of Halo announced a move from their own Slipspace engine to Unreal. A large part of the staff had been needed just to keep it going, and new hires had to learn it first. CD Projekt had announced the same move in 2022, after adapting REDengine for every new game, with a plan to work with Epic on open worlds.\n\nBefore you commit, build the ==riskiest part== of your game in the engine you favor, at the quality you mean to ship. Halo Studios set that standard for its own test, Project Foundry, and built three Halo landscapes as carefully as for a shipped game. A weekend with a tutorial tells you whether an engine is pleasant. It does not tell you whether it can make your game. And if you already have a game in progress, the bar for leaving is far higher: a bug is a reason to fix the bug.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it at the start of a project, before there is code to lose, and when someone proposes a switch. In a running project the default is the engine it already uses. A bug or a slow frame is something to solve inside that engine first."
+   ],
+   [
+    "Why it matters today",
+    "Terms differ in kind, and they change. Read on 22 December 2026: Unreal games pay a 5% royalty on lifetime gross revenue above 1 million dollars per product, with Epic Games Store sales exempt. Unity Personal is free, and Pro is required above 200,000 dollars in revenue or funding. Godot is MIT licensed, with no fee, and asks you to include its notice. Read each engine's own page again before you decide. In 2023 Unity announced a per-install fee, and in 2024 it canceled it. Licensing also has a cost that no price list shows: the Deus Ex team saved the work of building an engine and then spent much of that time learning someone else's."
+   ],
+   [
+    "Implementation example",
+    "```\nQuestion         What to write down, for each option\nhardest feature  what the spike showed, with frame time on the target device\nteam             who has shipped with it\nplatforms        which are built in, which need a port you pay for\nsource code      can we fix an engine bug ourselves?\nlicense          cost at our expected revenue, and the date we read it\nleaving          what survives a move (design, art, data) and what is rewritten (code)\n```"
+   ],
+   [
+    "Timeline",
+    "2019|Nolla Games explains the custom engine behind Noita.\n2022|CD Projekt announces its move to Unreal Engine 5.\n2023|Unity announces a per-install fee.\n2024|Unity cancels it in September; Halo Studios announces Unreal in October."
+   ],
+   [
+    "Common mistakes",
+    "Choosing by screenshots or an argument online. Writing an engine before a game: Josh Petrie's advice is to finish games and pull the shared code out of them. Switching to escape a bug nobody has understood. Counting the license fee and not the months of rewriting. Testing only the easy part of the game."
+   ],
+   [
+    "Common myths",
+    "That a switch throws everything away. CD Projekt's Cyberpunk 2077 director said that methods and lessons from their engine carry over to the new one. The code still has to be written again."
+   ]
+  ],
+  "related": [
+   [
+    "in-house-engines",
+    "One engine for a whole company"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ],
+   [
+    "unreal-engine-history",
+    "Unreal: the editor came first"
+   ]
+  ],
+  "family": {
+   "intro": "Four ways to get an engine. None wins everywhere: each moves the cost to a different place.",
+   "rows": [
+    {
+     "name": "Commercial engine",
+     "when": "Deus Ex, 2000",
+     "idea": "License a maintained engine and spend your people on the game.",
+     "cost": "royalty or seats, and time learning code you did not write",
+     "good": "tools, platforms and people who already know it",
+     "bad": "terms can change; systems may be built for another genre",
+     "src": {
+      "ref": "Postmortem: Ion Storm's Deus Ex"
+     }
+    },
+    {
+     "name": "Open-source engine",
+     "when": "Godot, 2014",
+     "idea": "Use an engine whose source you may change and ship.",
+     "cost": "no license fee; console ports are bought or built",
+     "good": "you can read and fix it, and keep the version you have",
+     "bad": "a major version can break your project",
+     "src": {
+      "ref": "A decade in retrospective and future"
+     }
+    },
+    {
+     "name": "Studio engine",
+     "when": "Slipspace, to 2024",
+     "idea": "Keep an engine built around your own games.",
+     "cost": "a standing engine and tools team",
+     "good": "shaped by the games you make",
+     "bad": "new hires must learn it; upkeep competes with the game",
+     "src": {
+      "ref": "Halo Studios: New Name, New Engine, New Games, New Philosophy - XBOX Wire"
+     }
+    },
+    {
+     "name": "Small custom engine",
+     "when": "Noita, 2019",
+     "idea": "Write what an unusual game needs, on top of libraries.",
+     "cost": "you build the tools and every port",
+     "good": "full control of the hard feature",
+     "bad": "easy to build an engine and never finish the game",
+     "src": {
+      "ref": "Exploring the Tech and Design of Noita"
+     }
+    }
+   ]
+  }
+ }
+]

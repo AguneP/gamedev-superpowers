@@ -327,6 +327,16 @@
    "year": 2026,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine",
    "why": "How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain."
+  },
+  {
+   "kind": "talk",
+   "title": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile",
+   "by": "Lichuan Wang, Hang Jiao (TiMi Studio Group, Tencent Games)",
+   "year": 2025,
+   "venue": "GDC 2025",
+   "url": "https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf",
+   "where": "Slides 66 and 82",
+   "why": "Gives a height-blend formula with painted weight and sharpness, then shows it turning blocky in the distance, where high mips lose height precision, and the fade to a linear blend that fixes it."
   }
  ],
  "anti-tiling": [

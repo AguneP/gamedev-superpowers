@@ -15,6 +15,14 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
+## Where engines come from
+
+- buildings and textures pop in late: [RAGE: the engine Rockstar built](../lessons/rage-engine-history.md)
+
+## How play was invented
+
+- things pop in at the far edge: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
+
 ## Visual foundations
 
 - Arms disappear against the body: [Silhouette readability](../lessons/silhouette-readability.md)
@@ -69,6 +77,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Environment rendering
 
+- trails disappear behind the player: [Deformable snow and mud](../lessons/deformable-snow.md)
 - grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - visible popping ring where trees switch LOD: [Vegetation impostors](../lessons/vegetation-impostors.md)
 - god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../lessons/volumetric-fog.md)
@@ -90,3 +99,12 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - a custom shader only shows in one eye; post effect is offset or missing in the right eye: [Single-pass stereo](../lessons/single-pass-stereo.md)
+
+## Making the game
+
+- someone's scene changes disappeared after a merge: [Version control for games](../lessons/version-control-for-games.md)
+
+## Accessibility & localization
+
+- HUD text disappears against the sky: [Text people can read](../lessons/readable-text.md)
+- text is cut off in other languages: [Pseudolocalization](../lessons/pseudolocalization.md)

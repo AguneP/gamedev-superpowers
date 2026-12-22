@@ -105,5 +105,150 @@
    "Add an HDR bloom pass so the robot's bright panels stand out clearly over the foliage"
   ],
   "why": "Contrast between light and dark works for every player and also in grayscale; hue alone fails for color-blind players. A muted, narrow-value background leaves the extremes for the robot, while bloom brightens everything bright, including the foliage."
+ },
+ "composition-and-focal-point": {
+  "question": "Testers keep missing a lit exit door. The wall beside it has a bright neon sign, a spinning fan and a red banner. What should you try first?",
+  "answers": [
+   "Dim and simplify the sign, fan and banner so the door wins the contrast",
+   "Raise the light on the door until it is clearly brighter than the neon sign",
+   "Add a floor line of small lights that runs from the entrance to the door"
+  ],
+  "why": "The door already has light. It is losing to three louder neighbors, so taking contrast away from them is the cheapest fix. Making the door brighter starts an arms race, and a floor line helps only once nothing else is shouting.",
+  "practice": [
+   {
+    "question": "A vista frames a distant tower beautifully from the doorway, but half the testers never notice the tower. They sidle in along the left wall. What next?",
+    "answers": [
+     "Compose for the path they walk, or shape the entrance so they arrive centered",
+     "Make the tower larger and brighter so that it reads from every point inside",
+     "Hold the camera on the tower for a few seconds when they first enter"
+    ],
+    "why": "A composition only works from where players actually stand. Change the view or the approach. A bigger tower may still be hidden from the wall, and a forced camera shot takes control away for something layout can do."
+   },
+   {
+    "question": "A fork has a main route and an optional one. Both are lit the same, and testers feel they are guessing. Which change helps most?",
+    "answers": [
+     "Rank them: brighter or warmer light and a leading line for the main route",
+     "Put a small sign at the fork with arrows that name the two destinations",
+     "Make the optional route dark so that only one opening can be seen at all"
+    ],
+    "why": "Players need a hierarchy, not one choice. Ranked light and lines say which is the way on while keeping the side path visible. A sign works but reads as UI, and a black opening removes the choice."
+   }
+  ]
+ },
+ "areas-of-rest-and-detail-density": {
+  "question": "Players lose enemies against a detailed brick arena wall. The enemies already have a rim light. What should you change first?",
+  "answers": [
+   "Lower the contrast of the bricks and normal map where enemies stand",
+   "Make the rim light on enemies brighter and wider than it already is",
+   "Blur the background with depth of field whenever an enemy is near"
+  ],
+  "why": "The wall is the source of the noise, so calm it where it sits behind the action. A stronger rim fights the noise and starts to look like a glow. A blur hides information the player may need and comes and goes with combat.",
+  "practice": [
+   {
+    "question": "A ruined village looks empty in the middle of the street, so an artist wants to scatter debris across it. The street is where fights happen. What do you suggest?",
+    "answers": [
+     "Cluster debris against walls and corners and keep the fighting floor calm",
+     "Scatter the debris evenly but make every piece small and low in contrast",
+     "Add the debris and give enemies a stronger outline to stay visible on it"
+    ],
+    "why": "Grouped detail at the edges dresses the street and leaves rest where eyes must work. An even scatter, however faint, adds edges everywhere, and an outline treats the symptom."
+   },
+   {
+    "question": "Which surface can carry the most detail without hurting play?",
+    "answers": [
+     "A shrine that players walk up to in a quiet room with no enemies",
+     "The floor of a narrow bridge where most of the ambushes take place",
+     "The distant mountain that sits behind the main sniping position"
+    ],
+    "why": "Detail pays off where the player is close and nothing urgent competes. The bridge floor sits behind the fight, and detail on the distant mountain becomes noise exactly where someone is searching for a target."
+   }
+  ]
+ },
+ "tangents-and-depth-clarity": {
+  "question": "In a side-view platformer, players fall short of one ledge far more than the others. Its far edge lines up with a rooftop painted in the background. What is the best fix?",
+  "answers": [
+   "Break the alignment and give the ledge a value the rooftop does not share",
+   "Widen the collision of the ledge so that short jumps still land on it",
+   "Add a small arrow over the gap to show where the ledge actually ends"
+  ],
+  "why": "The picture lies about where the platform stops, so fix the picture. A wider collision makes the lie bigger, and an arrow asks the player to trust a symbol over what they see.",
+  "practice": [
+   {
+    "question": "A statue in a fixed-camera room touches the doorway behind it, and testers think it blocks the exit. Which change is most reliable?",
+    "answers": [
+     "Move the statue so it covers part of the frame of the door, or clears it",
+     "Blur the doorway with depth of field so that it falls behind the statue",
+     "Make the statue one shade darker while keeping it exactly where it is"
+    ],
+    "why": "Overlap or a gap states the depth order outright. Blur and a small value change add weaker cues while the confusing touch is still there."
+   },
+   {
+    "question": "A third-person game has a free camera. A tester screenshots a lamp post growing out of the hero's head. What should the art lead do?",
+    "answers": [
+     "Keep characters separated by value and rim light, and move on",
+     "Reposition every lamp post so the angle in the screenshot cannot happen",
+     "Lock the camera to angles where no prop can ever touch the hero"
+    ],
+    "why": "With a free camera some tangents always happen for a moment. Make the hero separate from any backdrop, and fix placements only in views players sit in."
+   }
+  ]
+ },
+ "scale-proportion-and-consistency": {
+  "question": "In a third-person game, a house built from real measurements feels cramped, and the camera keeps jumping through walls. What is the best first step?",
+  "answers": [
+   "Enlarge the rooms and doors to suit the camera, then lock those sizes",
+   "Widen the field of view until the rooms feel as large as the real ones",
+   "Shrink the character until the rooms around them feel comfortably large"
+  ],
+  "why": "The camera needs room, so the building has to give it. A wide field of view distorts the picture and leaves the camera colliding, and a smaller character drags jumps, speeds and animation with it.",
+  "practice": [
+   {
+    "question": "A new asset pack looks wrong beside your own props even after you scale it to the right height. Its wood grain is huge and its edges look soft and fat. Why?",
+    "answers": [
+     "Hand scaling also scaled its texture size and bevel width out of step",
+     "The pack uses a different color palette, which makes it read as bigger",
+     "Its meshes have more polygons than yours, so its edges catch more light"
+    ],
+    "why": "Scaling a mesh carries its texture and bevels with it. Match units at import, then fix texel density and bevels, or the height is the only thing that agrees."
+   },
+   {
+    "question": "Your top-down game has accurate human proportions, and testers cannot tell who holds which weapon. What should you change first?",
+    "answers": [
+     "Enlarge weapons and hands until they read at the gameplay camera distance",
+     "Move the camera much closer so that accurate proportions can still be seen",
+     "Add a name label over every unit that states which weapon it is carrying"
+    ],
+    "why": "Proportion exists to serve the view it is seen from. A closer camera shrinks the area the player can plan over, and labels add clutter for something a shape can say."
+   }
+  ]
+ },
+ "lighting-for-readability-and-mood": {
+  "question": "A dark-suited hero vanishes in a night alley. The alley mood is approved. What should you try first?",
+  "answers": [
+   "Add a rim or back light on the hero and leave the alley dark",
+   "Raise the ambient light of the alley until the suit stands out",
+   "Brighten the suit texture until it reads under the present light"
+  ],
+  "why": "An edge of light separates the hero and keeps the night. Ambient flattens the whole scene to rescue one figure, and a brighter texture changes the character in every other level too.",
+  "practice": [
+   {
+    "question": "A rim light makes a boss look great from the arena entrance. From the far side, the boss is a glaring white figure. Why?",
+    "answers": [
+     "From that side the back light has become a key light on the boss",
+     "The exposure adapts to the far wall and overdrives the whole boss",
+     "The boss material is too glossy to be lit by a light from behind"
+    ],
+    "why": "A light is a rim only relative to the viewer. With a moving camera, plan the light for the approach, weaken it, or move to a view-dependent rim in the shader."
+   },
+   {
+    "question": "A level has six lit doorways, all equally bright, and testers wander. What is the best change?",
+    "answers": [
+     "Rank them so the way forward is brighter or warmer than the others",
+     "Switch off the light in the five doorways that are not the way forward",
+     "Make all six brighter so that every option is easy to see from afar"
+    ],
+    "why": "Guidance comes from difference. Ranking keeps side rooms visible while naming the main route; black doorways remove exploration, and six brighter doors are still six equal doors."
+   }
+  ]
  }
 }

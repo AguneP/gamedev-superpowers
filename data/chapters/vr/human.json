@@ -419,5 +419,53 @@
     "Reprojection and missed frames"
    ]
   ]
+ },
+ {
+  "slug": "vr-stereo-tricks",
+  "num": "496",
+  "name": "Pixels a headset never shows",
+  "level": "deep",
+  "tagline": "Mask what the lenses hide, thin out what they blur, and lower quality before a frame is late.",
+  "text": "Drawing both eyes with one call saves CPU time and not one pixel. The GPU still has to fill two large images every 11.1 ms at 90 Hz, and part of what it fills can never be seen.\n\nA lens shows a roughly round window of a rectangular panel, so the corners are wasted. A ==hidden-area mesh== is drawn into the stencil or depth buffer before anything else, and the hardware rejects those pixels before shading them. The headset's runtime hands you the mesh. In Alex Vlachos's figures for the Vive developer edition, it cut the shaded pixels from about 2.5 million per eye to 2.1 million, a 17% saving.\n\nThe optics waste more: a flat projection puts its densest pixels at the edge, where the lens shows the least detail. Valve's ==radial density masking== skips a checker pattern of 2 × 2 pixel blocks in the outer region and rebuilds them from their neighbors with a filter. In their Aperture Robot Repair demo it saved 5 to 15%, and if the filter costs more than the skipped shading it saves nothing.\n\nLast, players can walk up to anything, so no fixed setting holds. ==Adaptive quality== reads the GPU time of recent frames and moves along a ladder of MSAA levels and resolutions. It drops fast and climbs slowly, so that a heavy view costs sharpness for a moment instead of a missed frame. Text is the limit at the bottom of the ladder, because it stops being readable long before the scene does.",
+  "sections": [
+   [
+    "Implementation example",
+    "Vlachos's ladder keeps GPU time between 70% and 90% of the frame. At 90 Hz that is 7.8 to 10 ms. A frame above 10 ms drops two levels at once. Three frames in a row under 7.8 ms raise one level. A frame above 9.4 ms that is climbing drops two before it is late. After any change, wait two frames, because timings arrive late."
+   ],
+   [
+    "When to use it",
+    "Turn on the hidden-area mesh in every VR game. Add adaptive quality when content or players can change the load. Try radial density masking when the pixel shader is the bottleneck and the platform offers no foveation."
+   ],
+   [
+    "Why it matters today",
+    "Foveated rendering through variable rate shading or fragment density maps now does the job of density masking in hardware on many headsets. The ladder and the mask cost little and still apply."
+   ],
+   [
+    "Common mistakes",
+    "Testing on one headset and assuming its mask and resolution. Letting a full-screen pass ignore the stencil and shade the corners anyway. Timing only the game's own draws and missing the runtime's distortion and overlays. Relying on reprojection to hold the frame rate."
+   ]
+  ],
+  "related": [
+   [
+    "single-pass-stereo",
+    "Single-pass stereo"
+   ],
+   [
+    "foveated-rendering",
+    "Foveated rendering"
+   ],
+   [
+    "vr-frame-budget",
+    "VR frame budget"
+   ],
+   [
+    "render-scale",
+    "Dynamic resolution"
+   ],
+   [
+    "reprojection",
+    "Reprojection"
+   ]
+  ]
  }
 ]

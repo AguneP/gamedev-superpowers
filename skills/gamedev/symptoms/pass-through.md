@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Ceiling leaks through a doorway: [Inside the DOOM renderer](../lessons/doom-renderer.md)
 
+## What a game is made of
+
+- cheaters see through walls or read the opponent's cards: [Information and randomness](../lessons/information-uncertainty-and-randomness.md)
+
 ## 2D game art
 
 - frames bleed into each other: [Sprite sheet animation](../lessons/sprite-sheet-animation.md)
@@ -28,6 +32,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - raycasts miss thin or fast targets; bullets go through walls when the gun touches them: [Raycasting](../lessons/raycasting.md)
 - bullets or fast objects pass through walls; thin colliders are ignored at high speed: [Tunneling](../lessons/tunneling.md)
+
+## Gameplay systems
+
+- the camera clips through walls: [Third-person camera mistakes](../lessons/camera-mistakes.md)
 
 ## AI & navigation
 
@@ -52,3 +60,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - hands go through walls and tables; held weapons pass through shields and enemies: [Physics hands](../lessons/physics-hands.md)
+
+## Accessibility & localization
+
+- deaf players can't hear enemies coming: [Subtitles and captions](../lessons/subtitles-and-captions.md)

@@ -56,8 +56,8 @@ Walkable-slope rules matter for artificial locomotion and teleport targets: vali
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Illumination for Computer Generated Pictures](https://doi.org/10.1145/360825.360839) (Bui Tuong Phong, 1975). Interpolating normals across a face, the basis of smooth shading.
 - [Vector math](https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html) (Godot contributors). Unit vectors, normals, bouncing and the dot product, each with a drawing and a few lines of code.
+- [Illumination for Computer Generated Pictures](https://doi.org/10.1145/360825.360839) (Bui Tuong Phong, 1975). Interpolating normals across a face, the basis of smooth shading.
 - [Applying Transformations](https://pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations) (Pharr, Jakob and Humphreys). Section 3.10.3 shows with a picture why a scaled surface needs the inverse transpose for its normals.
 - [Mathematics for 3D Game Programming and Computer Graphics, 3rd ed.](https://mathfor3dgameprogramming.com/) (Eric Lengyel, 2011, Ch. 1–2 Vectors and transforms (normal transformation by the inverse transpose)). Why normals transform differently from positions under non-uniform scale, the bug behind most broken lighting after scaling.
 - [Weights for Computing Vertex Normals from Facet Normals](https://doi.org/10.1080/10867651.1999.10487501) (Nelson Max, 1999). How to weight face normals when building vertex normals, which is why some imported meshes shade badly.

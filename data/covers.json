@@ -475,5 +475,304 @@
   "shells": [
    "#933f2f"
   ]
+ },
+ "A Short Hike": {
+  "steam": 1055540,
+  "slug": "a-short-hike",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Atlas": {
+  "steam": 834910,
+  "slug": "atlas",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Bad North": {
+  "steam": 688420,
+  "slug": "bad-north",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Battlefield 3": {
+  "steam": 1238820,
+  "slug": "battlefield-3",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Battlefield V": {
+  "steam": 1238810,
+  "slug": "battlefield-v",
+  "shells": [
+   "#2f3f93"
+  ]
+ },
+ "Call of Duty: Black Ops": {
+  "steam": 42700,
+  "slug": "call-of-duty-black-ops",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Call of Duty: Black Ops Cold War": {
+  "steam": 1985810,
+  "slug": "call-of-duty-black-ops-cold-war",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Call of Duty: Black Ops II": {
+  "steam": 202970,
+  "slug": "call-of-duty-black-ops-ii",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Company of Heroes 2": {
+  "steam": 231430,
+  "slug": "company-of-heroes-2",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Crawl": {
+  "steam": 293780,
+  "slug": "crawl",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Dead Cells": {
+  "steam": 588650,
+  "slug": "dead-cells",
+  "shells": [
+   "#932f3f",
+   "#2f8293"
+  ]
+ },
+ "Dreamscaper": {
+  "steam": 1040420,
+  "slug": "dreamscaper",
+  "shells": [
+   "#2f8293"
+  ]
+ },
+ "Far Cry 4": {
+  "steam": 298110,
+  "slug": "far-cry-4",
+  "shells": [
+   "#2f6193"
+  ]
+ },
+ "Far Cry 5": {
+  "steam": 552520,
+  "slug": "far-cry-5",
+  "shells": [
+   "#2f8293",
+   "#bf7022",
+   "#34363a",
+   "#c9c4b8"
+  ]
+ },
+ "Galak-Z": {
+  "steam": 300580,
+  "slug": "galak-z",
+  "shells": [
+   "#2f3f93"
+  ]
+ },
+ "Indiana Jones and the Great Circle": {
+  "steam": 2677660,
+  "slug": "indiana-jones-and-the-great-circle",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Marvel’s Spider-Man": {
+  "steam": 1817070,
+  "slug": "marvel-s-spider-man",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Metro Exodus": {
+  "steam": 412020,
+  "slug": "metro-exodus",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Micro Mages": {
+  "steam": 1065020,
+  "slug": "micro-mages",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Move or Die": {
+  "steam": 323850,
+  "slug": "move-or-die",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "No Man's Sky": {
+  "steam": 275850,
+  "slug": "no-man-s-sky",
+  "shells": [
+   "#2f9382"
+  ]
+ },
+ "Psychonauts 2": {
+  "steam": 607080,
+  "slug": "psychonauts-2",
+  "shells": [
+   "#2f9382"
+  ]
+ },
+ "Realm of the Mad God": {
+  "steam": 200210,
+  "slug": "realm-of-the-mad-god",
+  "shells": [
+   "#933f2f"
+  ]
+ },
+ "Red Dead Redemption 2": {
+  "steam": 1174180,
+  "slug": "red-dead-redemption-2",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Return of the Obra Dinn": {
+  "steam": 653530,
+  "slug": "return-of-the-obra-dinn",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Shovel Knight": {
+  "steam": 250760,
+  "slug": "shovel-knight",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "The Last of Us Part II": {
+  "steam": 2531310,
+  "slug": "the-last-of-us-part-ii",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "The Witcher 3: Wild Hunt": {
+  "steam": 292030,
+  "slug": "the-witcher-3-wild-hunt",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "The Witness": {
+  "steam": 210970,
+  "slug": "the-witness",
+  "shells": [
+   "#2f6193",
+   "#34363a"
+  ]
+ },
+ "Tiny Thor": {
+  "steam": 541310,
+  "slug": "tiny-thor",
+  "shells": [
+   "#2f6193"
+  ]
+ },
+ "Tom Clancy's The Division": {
+  "steam": 365590,
+  "slug": "tom-clancy-s-the-division",
+  "shells": [
+   "#bf7022"
+  ]
+ },
+ "Warhammer 40,000: Space Marine": {
+  "steam": 55150,
+  "slug": "warhammer-40-000-space-marine",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Halo Wars": {
+  "steam": 459220,
+  "slug": "halo-wars",
+  "shells": [
+   "#2f8293"
+  ]
+ },
+ "Another World": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Another_World_Coverart.png",
+  "slug": "another-world",
+  "shells": [
+   "#bfa522"
+  ]
+ },
+ "Crash Bandicoot": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/4/44/Crash_Bandicoot_Cover.png",
+  "slug": "crash-bandicoot",
+  "shells": [
+   "#bfa522"
+  ]
+ },
+ "Crysis": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/e/e9/Crysis_Cover.jpg",
+  "slug": "crysis",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Diablo": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/3/3a/Diablo_Coverart.png",
+  "slug": "diablo",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "F-Zero": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/9/9b/SNES_F-Zero_boxart.jpg",
+  "slug": "f-zero",
+  "shells": [
+   "#932f3f"
+  ]
+ },
+ "Halo 2600": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/5/50/Halo_2600_box_art.jpg",
+  "slug": "halo-2600",
+  "shells": [
+   "#2f6193"
+  ]
+ },
+ "Mortal Kombat X and Injustice 2": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/d/d0/Mortal_Kombat_X_Cover_Art.png",
+  "slug": "mortal-kombat-x-and-injustice-2",
+  "shells": [
+   "#34363a"
+  ]
+ },
+ "Streets of Rage 2": {
+  "image": "https://upload.wikimedia.org/wikipedia/en/2/26/Streets_of_Rage_2.jpg",
+  "slug": "streets-of-rage-2",
+  "shells": [
+   "#2f3f93"
+  ]
+ },
+ "Tennis for Two": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg",
+  "slug": "tennis-for-two",
+  "shells": [
+   "#34363a"
+  ]
  }
 }

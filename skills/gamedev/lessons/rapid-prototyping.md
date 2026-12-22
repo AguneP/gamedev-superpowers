@@ -44,8 +44,8 @@ Graybox directly inside the headset from day one — flat-screen scale, reach an
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapters 7 & 8, Prototyping & Digital Prototyping). Step-by-step workflow for paper and graybox prototypes focused on testing one core question fast.
 - [How to Prototype a Game in Under 7 Days](https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days) (Kyle Gray, Kyle Gabler, Shalin Shodhan, Matt Kucic, 2005). Four students made more than 50 games in one semester, each in under a week. What they learned about setup, dead ends and why polish cannot save a dull idea.
+- [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapters 7 & 8, Prototyping & Digital Prototyping). Step-by-step workflow for paper and graybox prototypes focused on testing one core question fast.
 - [The psychology of sunk cost](https://doi.org/10.1016/0749-5978(85)90049-4) (Hal R. Arkes, Catherine Blumer, 1985, Experiments 1–3). Explains the cognitive bias that makes polished assets emotionally impossible to discard.
 - [Designing Games: A Guide to Engineering Experiences](https://tynansylvester.com/book/) (Tynan Sylvester, 2013, Part Three, on the process of design). How far ahead to plan when nobody knows yet whether the idea works, and how to iterate with the right people.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, The pages on the first, free version). Derek Yu on how a small, rough game became Spelunky, told by the person who made it.

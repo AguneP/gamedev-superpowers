@@ -77,3 +77,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Texturing Material Functions in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/texturing-material-functions-in-unreal-engine) (Epic Games, 2025). Reference for WorldAlignedTexture, WorldAlignedNormal, WorldCoordinate3Way and LocalAlignedTexture: inputs, outputs and the transition contrast control.
 - [UE5 Triplanar Deep Dive: From WorldAlignedTexture to High-Quality Normals (Part 1)](https://80.lv/articles/ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals-part-1) (Alina Ledeneva (80 Level), 2025). Why a naive triplanar normal in Unreal lights a sphere like a cube, how to remap each projection's normal into world space, and why to normalize after blending and handle object scale for local space.
 - [Standard Material 3D and ORM Material 3D (Triplanar Mapping)](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot Engine contributors, 2025). Godot's built-in triplanar for UV1 and UV2, the World Triplanar switch, and the picture of one material continuing across several meshes.
+
+Shipped games:
+
+- **A Short Hike**: A triplanar shader picks each texture from the mesh normal, so reshaping the ground with Unity's terrain tools retextures it. The same shader takes Unity's terrain painting on top, for beaches and paths. [Crafting A Tiny Open World: A Short Hike Postmortem](https://www.youtube.com/watch?v=ZW8gWgpptI8)

@@ -48,3 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database, ongoing). Quotes from artists of the era on drawing for televisions.
 - [CRT shaders](https://docs.libretro.com/shader/crt/) (Libretro, docs). The shader families emulators use to model CRT blur, scanlines and masks.
 - [slang-shaders](https://github.com/libretro/slang-shaders) (Libretro, GitHub). Source of widely used CRT and NTSC shaders to study or adapt.
+
+Shipped games:
+
+- **Streets of Rage 2**: The design documents told artists to draw 107×100 pixels to get a square. Spotlights are a checkerboard of solid and clear pixels that a television blends into a see-through beam, and bold colors plus that bleed gave the picture contrast. [3Dベア・ナックルＩＩ配信記念特別企画【パート１】](http://ancgames.blog28.fc2.com/blog-entry-55.html)

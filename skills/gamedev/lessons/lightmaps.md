@@ -54,3 +54,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Understanding Lightmapping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-lightmapping-in-unreal-engine) (Epic Games, 2025). Why every face needs unique, padded lightmap UV space and how Unreal generates lightmap UVs on import.
 - [GPU Lightmass Global Illumination in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine) (Epic Games, 2025). Unreal's GPU path-traced lightmap baker, the faster replacement for CPU Lightmass.
 - [Using Lightmap global illumination](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html) (Godot Engine contributors, 2024). Godot's LightmapGI: GPU baking, the UV2 slot it reserves, and how it compares with VoxelGI and SDFGI.
+
+Shipped games:
+
+- **The Witness**: Encode them as ETC2 with RGBM, lower the resolution, pack tighter and bake per-vertex light by least squares for small meshes used many times, such as pebbles. At the most expensive location lightmap memory fell from 234 MB to 60 MB, and in the package from 1781 MB to 304 MB. [Lightmap Optimizations for iOS](https://www.ludicon.com/castano/blog/2017/10/lightmap-optimizations-ios/)

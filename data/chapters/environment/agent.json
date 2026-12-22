@@ -352,5 +352,152 @@
    "Terrain3D",
    "terrain rendering"
   ]
+ },
+ "explosions-fire-and-smoke": {
+  "prompt": "Build the explosion as separate emitters under one trigger, each with its own delay and lifetime: flash with a short dynamic light, ground shock or dust ring, fireball, sparks, debris, smoke, embers and a scorch decal. Keep the fire short and let the smoke last several times longer. Color fire and smoke through a ramp indexed by age over a gray texture, and erode them (raise the black point or a dissolve threshold with age) as well as fading alpha. Vary size, rotation, speed, start frame and lifetime per particle. Light the smoke so it has a lit and a shadow side. Use irregular chunk meshes or textured streaks for debris, never primitive cubes. Fade sprites by the depth difference to the scene (soft particles) and keep every texture transparent at its border. Sort alpha-blended smoke by view depth, and use additive blending for flash, sparks and embers, where draw order does not change the result. Spawn many sparks and let only a small share collide. Scale the visible radius to the gameplay radius, then budget overdraw with several explosions on screen.",
+  "symptoms": [
+   "explosion looks like an orange ball",
+   "smoke looks flat and gray",
+   "debris is boxes",
+   "hard line where the effect meets the floor",
+   "square edges on sprites",
+   "explosion has no weight",
+   "frame rate drops in explosions",
+   "players cannot see during a fight"
+  ],
+  "engines": {
+   "unity": "Particle System: Texture Sheet Animation for flipbooks, the Lights module (set Maximum Lights), Collision for a few debris pieces, and the Renderer module Sort Mode for draw order. The URP particle shaders offer Soft Particles (needs the Depth Texture) and Flip-Book Blending. VFX Graph has a Six-Way Smoke Lit output in URP and HDRP.",
+   "unreal": "One Niagara system with an emitter per layer: Sprite Renderer with Sub UV for flipbooks and Sort Mode View Depth for translucent smoke, Mesh Renderer for debris, Light Renderer for the flash. Use the DepthFade material expression where translucent sprites meet opaque geometry.",
+   "godot": "One GPUParticles3D per layer with a ParticleProcessMaterial for spread, damping, turbulence, color ramp and collision, with draw_order set to View Depth on translucent smoke. On the draw material use BaseMaterial3D billboard_mode Particle Billboard, the particles_anim frame settings for flipbooks and proximity_fade_enabled for soft edges. Flash with an OmniLight3D animated down."
+  },
+  "vr": "Flat billboards show their flatness in stereo, above all up close, and they turn visibly with the head. Keep near effects built from small pieces and meshes, cut screen-filling flashes, and remember that overdraw is paid for both eyes.",
+  "avoid": "Do not render debris or fine sparks into a low-resolution particle buffer: thin, sharp shapes suffer. Do not use more than three flashes in any second over a large part of the screen, and offer a setting that reduces flashes and camera shake. In player-against-player games, keep blasts smaller, dimmer and more transparent than you would against computer enemies, and draw any area that blocks sight with a clear edge that looks the same on every quality setting.",
+  "verify": "Capture the effect frame by frame: flash, fire, sparks, debris and smoke appear and end at different times. Freeze mid-effect from a low camera beside a wall and look for hard intersections and square edges. Orbit the camera: no sprite should pop in front of another. Trigger the worst realistic number at once, close to the camera, on the target hardware, and record GPU time and overdraw. Check flash size and rate against the Xbox photosensitivity guideline. Ask a tester to name what else was on screen during the blast.",
+  "terms": [
+   "flipbook",
+   "soft particles",
+   "erosion",
+   "color ramp",
+   "six-way lighting",
+   "overdraw",
+   "motion vectors",
+   "photosensitivity"
+  ],
+  "levers": [
+   "Timing: delay, lifetime and growth curve of each layer. Often the whole difference between a puff and a blast.",
+   "Shape: silhouette of the fire and smoke textures, and erosion over life.",
+   "Color and intensity: a ramp from hot to cold, with HDR values and bloom for the hottest part only.",
+   "Light on the world: a short light, lit smoke, a scorch mark.",
+   "Motion: initial speed, drag, gravity, turbulence and variation per particle.",
+   "Debris and sparks: count, irregular shapes, a few bounces.",
+   "Camera and sound: shake, hit-stop and audio carry much of the weight.",
+   "Cost: screen size, overlap, particle count, off-screen low resolution and how many run at once."
+  ],
+  "bar": {
+   "shipped": "Separate layers that build in order (fireballs, then light beams, billowing smoke, sparks and debris); fire that breaks into shapes as it dies instead of only fading; color from a ramp over a gray texture where one bitmap must give many looks; dynamic lights, sounds and models as parts of the effect; lots of sparks of which only a few collide; and lingering smoke removed where overdraw or gameplay suffers.",
+   "tells": [
+    "One expanding sphere or one emitter, all of it starting and ending together.",
+    "Fire that only turns transparent as it dies.",
+    "Smoke as flat gray circles that ignore the lights around them.",
+    "Cubes for debris, or no debris at all.",
+    "A straight line where a sprite cuts the floor, or a visible square edge.",
+    "No light on the surroundings."
+   ],
+   "source": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
+  }
+ },
+ "deformable-snow": {
+  "prompt": "Make characters and physics objects leave trails in snow or mud. Keep one trail texture (start with 512 x 512 around the player, about 5 cm a texel) holding pressed depth 0..1, double buffered. Each update: render only the pressers with an orthographic camera placed below the surface looking up, turn depth under the surface into press amount, blur it lightly, combine with the previous map using max, and subtract a refill rate times dt. Anchor the map to world space: move it in whole texels and clear the texels that newly came into range. In the snow material, lower vertices by depth times snow height where the mesh is dense enough (tessellation or a dense patch that follows the player), recompute normals from height differences, and blend to a packed-snow material. Add a raised rim only after the dent reads well. Show the trail texture on screen as a debug view.",
+  "symptoms": [
+   "footprints are decals that repeat and ignore how the character moves",
+   "trails slide or jump when the player moves",
+   "snow trails look flat or cannot be seen",
+   "a character's whole body prints into the snow while only the feet touch it",
+   "trails disappear behind the player"
+  ],
+  "engines": {
+   "unity": "An orthographic Camera with a culling mask for the pressers renders into a RenderTexture; accumulate in a Custom Render Texture with Double Buffered enabled, or in a compute shader with two textures. HDRP has a Lit Tessellation shader; elsewhere displace a dense patch in the vertex stage.",
+   "unreal": "A SceneCaptureComponent2D set to orthographic writes a mask into a Render Target; accumulate between two targets and sample in the landscape material. Nanite Tessellation can displace a Nanite landscape from the material; Runtime Virtual Texturing caches landscape material layers.",
+   "godot": "A SubViewport with an orthogonal Camera3D (PROJECTION_ORTHOGONAL, cull_mask set to the pressers) feeds the accumulation; a SubViewport with render_target_clear_mode set to CLEAR_MODE_NEVER keeps its content, or use a compute shader through RenderingDevice. Displace a dense MeshInstance3D grid in a spatial shader's vertex function."
+  },
+  "vr": "Players look down at their own hands and feet from close by, so parallax or relief tricks that pass on a third-person camera look flat in a headset. Displace real geometry near the player and keep the capture and accumulation out of the per-eye passes: one update serves both eyes.",
+  "avoid": "Do not build it when the camera is far enough that a normal map reads the same, or when only boots touch snow and decals are enough. Do not use a world-sized texture at trail resolution: keep a window around the player, or tiles that are saved. Do not read the trail map back to the CPU each frame to drive gameplay; stamp the same events into a small CPU grid for that.",
+  "verify": "Walk a straight line, stop, and pan the camera: prints stay fixed in the world. Walk out of the window and back and confirm no old trail reappears at another place. Drop a sphere and a box: only the parts below the surface leave marks. With refill on, a trail fades in the time you set, at 30 and at 120 frames per second. Capture the GPU time of the capture plus accumulation passes and the texture memory, and compare with your budget.",
+  "terms": [
+   "trail map",
+   "heightmap deformation",
+   "displacement",
+   "relief mapping",
+   "orthographic capture",
+   "render target accumulation",
+   "snow deformation",
+   "mud deformation"
+  ],
+  "levers": [
+   "Texel size of the trail map: how small a detail a print can hold, and how much ground fits",
+   "Mesh density or tessellation factor: whether the dent is real geometry or only shading",
+   "Normal reconstruction: whether the dent is visible under flat or low light",
+   "Refill rate: how long the past stays readable",
+   "Packed-snow material: color and roughness contrast that shows a trail at a distance",
+   "Raised rim: the light and shadow pair that makes a print read as a print",
+   "Sun angle and shadows: a trail can be correct and still invisible at noon"
+  ],
+  "bar": {
+   "shipped": "Batman: Arkham Origins captured any snow-affecting object from below, blurred the result, added it to the previous height map and subtracted a little for new snowfall, gave height maps only to surfaces that needed them, updated two surfaces per frame, and blended the normals of the deformed and clean snow with reoriented normal mapping.",
+   "tells": [
+    "Prints are a binary mask with a hard edge",
+    "The same footprint stamp everywhere",
+    "The dent has the lighting of flat snow"
+   ],
+   "cost": "Height map updates under 1 ms of GPU time on PS3 and Xbox 360, and about 2 MB of memory on PS3, Xbox 360 and Wii U, for the rooftop surfaces in the talk.",
+   "source": "Deformable Snow Rendering in Batman: Arkham Origins (talk video)"
+  }
+ },
+ "nubis-cubed": {
+  "prompt": "Add flyable voxel clouds on top of a working volumetric cloud pass. Bake a coarse grid (start at 256 x 256 x 64) holding dimensional profile, detail type and density scale, plus a signed distance field of the cloud surface. In the march, step by max(sdf distance, a step that grows with the square root of distance), sample the modeling data only inside, and up-rez the profile with a 128^3 tiling noise (value erosion, wisps blending to billows), with a noise mip chosen by distance. Cache summed light density toward the sun in a low-resolution grid updated over several frames. Show debug views for SDF, profile, step count and light grid. Measure before raising resolution.",
+  "symptoms": [
+   "clouds fall apart or look flat when the player flies into them",
+   "clouds cannot have caves, arches or a specific silhouette",
+   "voxel cloud memory explodes with resolution",
+   "the ray march spends most steps in empty sky",
+   "distant clouds boil with noise"
+  ],
+  "engines": {
+   "unity": "HDRP's volumetric clouds are a layer system; voxel clouds need your own pass (Custom Pass or a renderer feature) marching a Texture3D, with BC-compressed 3D textures where the platform supports them.",
+   "unreal": "The Volumetric Cloud material can sample volume textures for the density; Sparse Volume Textures hold imported VDB data for heterogeneous volumes. Check cost and support for your version.",
+   "godot": "No built-in voxel clouds: march a Texture3D in a CompositorEffect compute pass with your own history."
+  },
+  "vr": "A flying headset view makes the cloud's interior and parallax matter and also doubles the march. Render at reduced resolution and check that reprojection artifacts and per-eye noise do not shimmer. On standalone headsets use imposters or a painted sky.",
+  "avoid": "Do not use it for ground-only skies, on mobile or for a painted style. Do not start with a dense high-resolution grid: the memory grows with the cube of resolution, and detail should come from noise. Do not copy millisecond figures from a talk into a budget without measuring on your target.",
+  "verify": "Fly a fixed camera path into, through and out of a cloud and record GPU time of the cloud pass at the target resolution. Show step counts: empty sky should take few. Compare the distance-field march against a fixed-step march for missed thin parts. Report texture memory per cloudscape. Look for popping between noise mips and boiling at distance.",
+  "terms": [
+   "voxel clouds",
+   "Nubis",
+   "dimensional profile",
+   "up-rez",
+   "NVDF",
+   "signed distance field",
+   "value erosion",
+   "volumetric clouds"
+  ],
+  "levers": [
+   "Voxel resolution: memory against how much shape survives without noise",
+   "Noise set and mip distance: detail up close and shimmer far away",
+   "Distance field precision: steps wasted against surface artifacts",
+   "Adaptive step growth: cost against missed thin wisps",
+   "Cached light grid: render time against light that updates late",
+   "Render resolution and near/far split: fill cost",
+   "Art: a few reused, rotated cloud pieces can fill a sky"
+  ],
+  "bar": {
+   "shipped": "Nubis³ grew and composited clouds offline, up-rezzed a coarse profile with a 128^3 four-channel noise, skipped empty space with a compressed distance field, cached summed sun density every 8 frames (also improving long shadows), and rendered clouds closer than 200 m at 480 x 270 and the rest at 960 x 540.",
+   "tells": [
+    "Density stored as one blurry 3D texture with no up-rez",
+    "The same step size through empty sky and dense cloud",
+    "Cloud interiors that look like fog"
+   ],
+   "cost": "2.2 to 4 ms for the voxel cloud ray march, and 25.166 MB for the voxel method's cloudscape, as given on the talk's slides for Guerrilla's development build.",
+   "source": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds"
+  }
  }
 }

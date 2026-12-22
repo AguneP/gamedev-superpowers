@@ -28,6 +28,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - dither pattern swims or shimmers when the camera moves: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)
 
+## 3D modeling
+
+- Shadows on the face flicker or look blotchy: [A 2D look from 3D: Guilty Gear Xrd](../lessons/xrd-2d-look-3d.md)
+
 ## Collisions & queries
 
 - my GJK loops forever or flickers when shapes just touch: [GJK and EPA](../lessons/gjk-epa.md)
@@ -93,3 +97,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - blocky or shimmering pixels at the edge of the headset view: [Foveated rendering](../lessons/foveated-rendering.md)
+
+## Accessibility & localization
+
+- subtitles flash by too fast: [Subtitles and captions](../lessons/subtitles-and-captions.md)
+- the screen flashes a lot; add a reduce flashing option: [Flashing and photosensitivity](../lessons/photosensitivity.md)

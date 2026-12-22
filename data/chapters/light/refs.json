@@ -628,6 +628,15 @@
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
    "why": "Inspect clipmaps, page requests and cache invalidation.",
    "kind": "docs"
+  },
+  {
+   "kind": "talk",
+   "title": "Sample Distribution Shadow Maps",
+   "by": "Andrew Lauritzen",
+   "year": 2010,
+   "venue": "SIGGRAPH 2010 Advances in Real-Time Rendering",
+   "url": "https://www.advances.realtimerendering.com/s2010/Lauritzen-SDSM(SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course).pdf",
+   "why": "Places cascade splits and tightens each cascade's bounds from the pixels the camera actually sees that frame, in place of hand-tuned split distances."
   }
  ],
  "ray-tracing": [
@@ -1034,6 +1043,72 @@
    "url": "https://github.com/Raikiri/RadianceCascadesPaper",
    "why": "The source for this lesson: the penumbra condition, cascade spacing and intervals, merging, the per-cascade cost and the Radiant 2D and Path of Exile 2 notes. The author says the paper was never submitted to a journal. The PDF is in the out_latexmk2 folder.",
    "first": true
+  }
+ ],
+ "svgf-denoising": [
+  {
+   "first": true,
+   "kind": "paper",
+   "title": "Spatiotemporal Variance-Guided Filtering (paper)",
+   "by": "Christoph Schied, Anton Kaplanyan, Chris Wyman and others",
+   "year": 2017,
+   "venue": "High Performance Graphics 2017",
+   "url": "https://cg.ivd.kit.edu/publications/2017/svgf/svgf_preprint.pdf",
+   "why": "The whole algorithm with its constants, timings and a frank limitations section."
+  },
+  {
+   "kind": "code",
+   "title": "Falcor SVGF pass: reprojection shader",
+   "by": "NVIDIA",
+   "year": 2023,
+   "venue": "GitHub",
+   "url": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFReproject.ps.slang",
+   "why": "The history tests, the retry with a wider search and the moment accumulation as working code."
+  },
+  {
+   "kind": "code",
+   "title": "Falcor SVGF pass: a-trous shader",
+   "by": "NVIDIA",
+   "year": 2023,
+   "venue": "GitHub",
+   "url": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFAtrous.ps.slang",
+   "why": "The edge-stopping weights and how variance rides in the alpha channel."
+  },
+  {
+   "kind": "paper",
+   "title": "Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering",
+   "by": "Holger Dammertz, Daniel Sewtz, Johannes Hanika, Hendrik P. A. Lensch",
+   "year": 2010,
+   "venue": "High Performance Graphics 2010",
+   "url": "https://jo.dreggn.org/home/2010_atrous.pdf",
+   "why": "The spatial filter SVGF builds on."
+  },
+  {
+   "kind": "paper",
+   "title": "Gradient Estimation for Real-Time Adaptive Temporal Filtering",
+   "by": "Christoph Schied, Christoph Peters, Carsten Dachsbacher",
+   "year": 2018,
+   "venue": "Proceedings of the ACM on Computer Graphics and Interactive Techniques (HPG 2018)",
+   "url": "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf",
+   "why": "A-SVGF: drops stale history where the light changed, the fix for SVGF's lag."
+  },
+  {
+   "kind": "code",
+   "title": "NVIDIA Real-Time Denoisers (NRD)",
+   "by": "NVIDIA",
+   "year": 2026,
+   "venue": "GitHub",
+   "url": "https://raw.githubusercontent.com/NVIDIA-RTX/NRD/master/README.md",
+   "why": "What a production denoiser asks for as input, with current timings."
+  },
+  {
+   "kind": "code",
+   "title": "Q2RTX",
+   "by": "NVIDIA",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/NVIDIA/Q2RTX",
+   "why": "A complete game whose path tracer is denoised by a descendant of this filter."
   }
  ]
 }

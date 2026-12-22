@@ -450,5 +450,114 @@
    "Camera: a shake or short push scaled with the hit.",
    "Contact pause: its length per attack weight, and whether the attacker, the target or both hold."
   ]
+ },
+ "forgiveness-mechanics": {
+  "prompt": "Find where players fail by a small margin, then forgive that case only. Timing: coyote time and buffered presses. Position: when an upward move hits a corner, test sideways offsets up to a few pixels and move there if the path is clear, keeping the speed; when a dash clips a ledge, lift the body onto it the same way. Apex: scale gravity down (0.5 in Celeste) while the jump is held and vertical speed is small. Shapes: shrink hazard hurt areas inside the drawing, grow pickup areas outside it, and check the favorable result of a contact before the harmful one. Require a short hold for costly buttons such as restart. Express every distance relative to the character's size and put each in data with a toggle.",
+  "symptoms": [
+   "I jumped and hit the corner and fell",
+   "my dash stops just short of the ledge",
+   "the character gets stuck on tiny lips and edges",
+   "I fall into one-tile gaps I should run over",
+   "spikes kill me when I did not touch them",
+   "players restart the level by accident",
+   "jumping feels unfair even with coyote time"
+  ],
+  "engines": {
+   "unity": "Before a move, probe with Physics2D.BoxCast or CapsuleCast at the offset positions and move the Rigidbody2D only to a clear one; use separate child colliders for hurt and pickup areas on their own layers.",
+   "unreal": "Sweep the capsule at offset positions before committing (capsule trace by channel); CharacterMovementComponent already has Max Step Height and Perch Radius Threshold for lips and ledges, so tune those first.",
+   "godot": "In CharacterBody2D, use test_move from offset transforms to find a clear position before move_and_slide; floor_snap_length handles small drops; give hazards an Area2D shape smaller than the sprite."
+  },
+  "vr": "Do not move the view sideways to correct a near miss: unrequested motion can cause sickness. Forgive with larger grab and interaction volumes and by snapping the hand or object, not the player.",
+  "avoid": "Don't add assists before measuring where players fail: a floaty or unresponsive complaint can come from latency, acceleration or the camera. Don't use them where precision is the challenge the player chose, or in competitive play without the same rule for everyone. Don't correct positions without checking the whole path for walls and moving solids.",
+  "verify": "Log each time a correction fires, with its offset, and each death with the distance to the nearest ledge or hazard edge. Replay the same recorded inputs with the rules off and on and count deaths. Test every correction next to walls, moving platforms and one-way platforms, at the lowest and highest frame rate you support.",
+  "terms": [
+   "forgiveness",
+   "corner correction",
+   "edge correction",
+   "ledge assist",
+   "apex hang",
+   "apex modifier",
+   "half gravity peak",
+   "hitbox shrinking",
+   "item magnetism",
+   "lenient input",
+   "game feels unfair",
+   "near miss"
+  ],
+  "levers": [
+   "coyote window: late presses after a ledge",
+   "input buffer: early presses before landing",
+   "corner correction distance: head bonks and clipped dashes",
+   "apex gravity scale and speed threshold: time to steer at the top",
+   "hurt area size: how close a hazard can be passed",
+   "pickup area and magnetism: how precise collecting must be",
+   "collision shape pinch: lips and one-tile gaps",
+   "hold time on destructive buttons: accidental restarts"
+  ],
+  "bar": {
+   "shipped": "Beyond coyote time and jump buffering: corner correction on upward and dash movement, half gravity at the apex while jump is held, popping up onto one-way platforms, stored momentum from moving platforms and wider wall-jump windows.",
+   "tells": [
+    "A head bonk on a corner kills all upward speed",
+    "A dash ends against the top pixel of a ledge",
+    "Coyote time is the only assist",
+    "Hazards hurt exactly at the edge of their sprite"
+   ],
+   "source": "Celeste & Forgiveness"
+  }
+ },
+ "frame-data-balance": {
+  "prompt": "Keep every move as data at a fixed simulation rate: first active frame, active frames, recovery, hit stun, block stun, damage, pushback, range and cancel list. Generate from it a table of advantage on hit and block, every link, every punish per matchup with a range check, and every chain that returns to itself. State the startup convention once. Give each character a few strengths and stated weaknesses as target numbers, then change one value at a time and re-run the table. Drive the game and the table from the same files, and show boxes and frame counts in a training mode.",
+  "symptoms": [
+   "one character is obviously stronger",
+   "players found an infinite combo",
+   "a move is spammed and cannot be punished",
+   "nobody uses most of the moves",
+   "blocking is never rewarded",
+   "the new character feels unfair and we cannot say why"
+  ],
+  "engines": {
+   "unity": "Move data in ScriptableObjects, counted in FixedUpdate at a fixed step; drive hitboxes from that counter and treat Animation Events as presentation only.",
+   "unreal": "Data Tables or Data Assets per move, counted in a fixed-rate combat tick; Anim Notify States can show windows in the editor but the data should own them.",
+   "godot": "Move Resources counted in _physics_process; sample the AnimationPlayer from the frame counter with manual process mode so animation cannot drift from the data."
+  },
+  "vr": "Frame-exact exchanges rarely fit: the player's body sets the startup. Balance by speed thresholds, reach and recovery on the game's side.",
+  "avoid": "Don't chase identical numbers or a flat tier list: it removes the reason to pick a character. Don't balance from the table alone; it cannot see spacing, projectiles, mix-ups or execution. Don't change frame data for a complaint that is really an unreadable animation or network delay.",
+  "verify": "Unit test the table against the game: script two characters, land and block each move, and compare the measured advantage with the computed one. Assert that no combo loop lasts past its limit. Review use rate and win rate per move and per matchup at several skill levels, and remove one strong move from a bot to see how much it depended on it.",
+  "terms": [
+   "frame data",
+   "frame advantage",
+   "startup active recovery",
+   "on block",
+   "on hit",
+   "plus frames",
+   "minus frames",
+   "punishable",
+   "link combo",
+   "hit stun",
+   "block stun",
+   "fighting game balance",
+   "asymmetric balance"
+  ],
+  "levers": [
+   "first active frame: who wins when both press",
+   "recovery: whether a miss or a block is punished",
+   "hit stun and block stun: advantage and which links exist",
+   "pushback: whether the follow-up or punish reaches",
+   "range and hitbox shape: which matchups the move works in",
+   "damage and scaling: what winning the exchange is worth",
+   "cancel list: what turns a safe hit into a combo",
+   "input difficulty: how often players get the move's value",
+   "animation and sound: whether the opponent can read it"
+  ],
+  "bar": {
+   "shipped": "A published table for every move with startup, active range, recovery, advantage on hit and on block, cancel options, damage, scaling and meter effects.",
+   "tells": [
+    "Timings that live only inside animation clips",
+    "No record of advantage on block",
+    "Balance changes argued from feel alone",
+    "Every character's light attack with the same numbers"
+   ],
+   "source": "Street Fighter 6: Ryu frame data"
+  }
  }
 }
