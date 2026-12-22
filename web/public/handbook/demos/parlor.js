@@ -1,6 +1,6 @@
 // Environmental storytelling. A room at night, seen from its door. Five things in it can be as they were or as something left
 // them, and one lamp decides which of them can be seen. Twelve people look in and say what happened. Then the room goes back to
-// how it was, and figures of light act out what most of them said. The set comes from media/demo-art/places.py.
+// how it was, and figures of light act out what most of them said. The set comes from media/demo-art/rooms.py.
 // needs: levels
 (() => {
   const { U, GL, Levels, define } = window.Demo;

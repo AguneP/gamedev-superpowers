@@ -1,6 +1,6 @@
 // Multiplayer maps. A town as a white plaster model. Two teams start at their camps, and the time each needs to reach a place
 // floods the streets as ink: a spot takes the color of the team that gets there first. You move the camps, open and close
-// gates and put crates in the way. 200 rounds are played ahead of the picture. The set comes from media/demo-art/places.py.
+// gates and put crates in the way. 200 rounds are played ahead of the picture. The set comes from media/demo-art/rooms.py.
 // needs: levels
 (() => {
   const { U, GL, Levels, define } = window.Demo;

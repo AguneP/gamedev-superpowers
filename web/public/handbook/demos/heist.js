@@ -1,6 +1,6 @@
 // Principles of good level design. A house at night, open like a doll's house. A raccoon wants the cake in the attic and has
 // to carry it home. Four questions from the checklist are switches on the level. After every switch 30 raccoons play the
-// house, and what they did is the answer. You can play it too. The set comes from media/demo-art/places.py.
+// house, and what they did is the answer. You can play it too. The set comes from media/demo-art/rooms.py.
 // needs: levels
 (() => {
   const { U, GL, Levels, define } = window.Demo;

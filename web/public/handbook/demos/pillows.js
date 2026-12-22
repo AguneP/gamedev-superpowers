@@ -1,6 +1,6 @@
 // Combat encounters. A pillow fight between toys. A rabbit comes in by the door and picks the safest place to throw from.
 // You drag the cushions and the bears, and see where the fight happens. The same fight is played 16 times ahead of the
-// picture, which gives the glow on the rug and the lines below. The set comes from media/demo-art/places.py.
+// picture, which gives the glow on the rug and the lines below. The set comes from media/demo-art/rooms.py.
 // needs: levels
 (() => {
   const { U, GL, Levels, define } = window.Demo;
