@@ -1,0 +1,352 @@
+---
+import ConsolePhoto from '../../components/ConsolePhoto.astro';
+import Base from '../../layouts/Base.astro';
+import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { consoles, getLesson, type ConsoleRecord } from '../../lib/handbook';
+import { renderInline } from '../../lib/markdown';
+import { consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return consoles.map((item, index) => ({
+    params: { slug: item.slug },
+    props: { item, previous: consoles[index - 1], next: consoles[index + 1] },
+  }));
+}
+
+interface Props {
+  item: ConsoleRecord;
+  previous?: ConsoleRecord;
+  next?: ConsoleRecord;
+}
+
+const { item, previous, next } = Astro.props;
+const year = releaseYear(item);
+const generation = generations.find(({ number }) => number === item.generation)!;
+const specs = (Object.keys(SPEC_LABEL) as (keyof typeof SPEC_LABEL)[]).filter((key) => item.specs[key]);
+const { photo } = item;
+const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Console: ${item.name}`, labels: 'consoles' })}`;
+---
+
+<Base
+  title={`${item.name} (${year}): specs, release and hardware | GameDev Superpowers`}
+  description={`${item.name} by ${item.maker}, ${year}. ${item.tagline} Release dates, processor, graphics, memory and sales, with sources.`}
+>
+  <article class="container console">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('consoles/')}>Consoles</a>
+      <span aria-hidden="true">/</span>
+      <span>{item.name}</span>
+    </nav>
+
+    <header class="hero">
+      <figure>
+        <div class="stage"><ConsolePhoto item={item} widths={[480, 960]} sizes="(width < 60rem) 92vw, 44rem" eager /></div>
+        <figcaption>
+          Photo: <a href={photo.page}>{photo.author}</a>{' · '}
+          {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+          {' · '}cut out and resized
+        </figcaption>
+      </figure>
+      <div class="intro">
+        <p class="kicker">{KIND_LABEL[item.kind]} · {generation.name}</p>
+        <h1 class="page-title">{item.name}</h1>
+        {item.alsoCalled && <p class="also">Also sold as {item.alsoCalled}</p>}
+        <p class="lead">{item.tagline}</p>
+        <dl class="facts">
+          <div><dt>Maker</dt><dd>{item.maker}</dd></div>
+          {
+            item.released.map(({ region, date }) => (
+              <div><dt>{region}</dt><dd>{formatDate(date)}</dd></div>
+            ))
+          }
+          {item.price && <div><dt>Launch price</dt><dd>{item.price}</dd></div>}
+          {item.discontinued && <div><dt>Discontinued</dt><dd>{item.discontinued}</dd></div>}
+          {
+            item.sold && (
+              <div>
+                <dt>Sold</dt>
+                <dd>
+                  {formatSold(item.sold.millions)}
+                  {item.sold.note && <small>{item.sold.note}</small>}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="columns">
+      <div class="main">
+        <section>
+          <h2>What it meant for its games</h2>
+          <p class="prose" set:html={renderInline(item.text)} />
+        </section>
+        <section>
+          <h2>Lessons behind it</h2>
+          <ul class="lessons">
+            {
+              item.lessons.map(getLesson).map((lesson) => (
+                <li>
+                  <a href={lessonPageUrl(lesson.slug)}>
+                    <strong>{lesson.name}</strong>
+                    <span set:html={renderInline(lesson.tagline)} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="side">
+        <section>
+          <h2>Hardware</h2>
+          <dl class="specs">
+            {specs.map((key) => <div><dt>{SPEC_LABEL[key]}</dt><dd>{item.specs[key]}</dd></div>)}
+          </dl>
+        </section>
+        {
+          item.models && (
+            <section>
+              <h2>Later models</h2>
+              <ol class="models">
+                {item.models.map((model) => <li><span>{model.year}</span>{model.name}</li>)}
+              </ol>
+            </section>
+          )
+        }
+        <section>
+          <h2>Sources</h2>
+          <ul class="sources">
+            {
+              item.refs.map((ref) => (
+                <li><a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title} ↗</a>{ref.by && <span>{ref.by}</span>}</li>
+              ))
+            }
+          </ul>
+          <p class="report"><a href={report}>Report a mistake or add a source</a></p>
+        </section>
+      </div>
+    </div>
+
+    <nav class="turn" aria-label="More consoles">
+      {previous && <a href={consolePageUrl(previous.slug)} rel="prev"><span>← {releaseYear(previous)}</span>{previous.name}</a>}
+      {next && <a href={consolePageUrl(next.slug)} rel="next"><span>{releaseYear(next)} →</span>{next.name}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .console {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .crumbs a,
+  figcaption a {
+    color: inherit;
+  }
+
+  .crumbs a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .hero,
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6) var(--space-7);
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-panel);
+    background: var(--console-stage);
+  }
+
+  .stage :global(img) {
+    display: block;
+    width: 100%;
+    height: var(--console-photo-large);
+    object-fit: contain;
+    filter: drop-shadow(var(--console-shadow));
+  }
+
+  figcaption,
+  .also {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .facts,
+  .specs {
+    display: grid;
+  }
+
+  .facts > div,
+  .specs > div {
+    display: grid;
+    grid-template-columns: var(--console-label) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .main,
+  .side {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    font: var(--weight-strong) var(--headline-small) / var(--leading-tight) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .prose {
+    font-family: var(--font-serif);
+    font-size: var(--text-prose);
+    line-height: var(--leading-prose);
+  }
+
+  .lessons {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .lessons a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  .lessons a:hover {
+    border-color: var(--color-accent-line);
+  }
+
+  .lessons span,
+  .sources span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .models,
+  .sources {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-body);
+  }
+
+  .models span {
+    margin-right: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .sources li {
+    display: grid;
+  }
+
+  .report {
+    font-size: var(--text-small);
+  }
+
+  .turn {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  .turn a {
+    display: grid;
+    gap: var(--space-1);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  .turn a:hover {
+    color: var(--signal);
+  }
+
+  .turn [rel='next'] {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .turn span {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: var(--weight-regular);
+  }
+
+  @media (width < 60rem) {
+    .hero,
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage {
+      padding: var(--space-5);
+    }
+
+    .stage :global(img) {
+      height: calc(var(--console-photo-large) * 0.6);
+    }
+  }
+</style>

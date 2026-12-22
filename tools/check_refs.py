@@ -1,16 +1,19 @@
 """Verify every reference: DOIs against Crossref (title match), URLs by fetching them.
-Usage: python tools/check_refs.py  -> writes data/verification.json and prints failures."""
+Usage: python tools/check_refs.py        -> writes data/verification.json and prints failures
+       python tools/check_refs.py --new  -> checks only the sources that file does not hold yet."""
 from urllib.parse import urlparse
-import json, re, sys, difflib, urllib.request, urllib.error, concurrent.futures as cf
+import json, re, sys, time, difflib, urllib.request, urllib.error, concurrent.futures as cf
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+BOT_UA = "game-reference-checker/1.0"  # Wikipedia refuses scripts that pose as a browser
 
 def norm(s): return re.sub(r"[^a-z0-9 ]", "", s.lower())
 
 def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    agent = BOT_UA if urlparse(url).netloc.endswith("wikipedia.org") else UA
+    req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept": "*/*"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.geturl(), r.read(200000)
@@ -20,7 +23,6 @@ def fetch(url, timeout=25):
         return 0, url, str(e).encode()
 
 def check_doi(ref):
-    import time
     for attempt in range(4):
         st, _, body = fetch("https://api.crossref.org/works/" + ref["doi"])
         if st == 200:
@@ -40,7 +42,11 @@ def check_doi(ref):
     return {"ok": score > 0.6, "how": "crossref", "found_title": title, "found_year": year, "score": round(score, 2)}
 
 def check_url(url):
-    st, final, body = fetch(url)
+    for wait in (0, 2, 4, 8):
+        time.sleep(wait)
+        st, final, body = fetch(url)
+        if st != 429:
+            break
     ok = 200 <= st < 400
     res = {"ok": ok, "how": "http", "status": st, "final": final, "blocked": st in (401, 403, 429, 503, 999) or (st == 400 and "developers.meta.com" in url)}  # Meta answers scripts with 400; pages confirmed by search
     # a deep link that lands on a shallow page (e.g. an article redirecting to a homepage) is a dead article
@@ -78,12 +84,17 @@ def main():
     cp = ROOT / "data/cases.json"
     for k in (json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else []):
         jobs.setdefault(k.get("doi") or k["url"], k)
+    for console in json.loads((ROOT / "data/consoles.json").read_text(encoding="utf-8")):
+        for r in console["refs"]:
+            jobs.setdefault(r["url"], r)
     for b in lib.values():
         jobs.setdefault(b["url"], b)
     for docs in json.loads((ROOT / "data/engines.json").read_text(encoding="utf-8")).values():
         for title, url, *_ in docs:
             jobs.setdefault(url, {"title": title})
-    out = {}
+    store = ROOT / "data/verification.json"
+    out = json.loads(store.read_text(encoding="utf-8")) if "--new" in sys.argv else {}
+    jobs = {k: r for k, r in jobs.items() if k not in out}
     with cf.ThreadPoolExecutor(12) as ex:
         futs = {ex.submit(check_doi if (r.get("doi") == k) else check_url, r if r.get("doi") == k else k): k for k, r in jobs.items()}
         for fu in cf.as_completed(futs):
@@ -93,7 +104,7 @@ def main():
         for k, v in json.loads(man.read_text(encoding="utf-8")).items():
             if k in out and not out[k]["ok"]:
                 out[k] = v
-    (ROOT / "data/verification.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    store.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     bad = {k: v for k, v in out.items() if not v["ok"]}
     print(f"{len(out)} checked, {len(out)-len(bad)} ok, {len(bad)} not ok")
     for k, v in sorted(bad.items()):

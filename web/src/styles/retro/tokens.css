@@ -124,6 +124,12 @@
   --duration-tune-in: 430ms;
   --label: clamp(.7rem, .85vw, .84rem);
   --spaced: .13em;
+  --console-stage: radial-gradient(ellipse 75% 80% at 50% 38%, light-dark(#fff, #787c80), light-dark(#e9e6df, #3c3f42) 62%, light-dark(#dad6cd, #2a2c2e));
+  --console-shadow: 0 .6rem .55rem light-dark(#342d2640, #0009);
+  --console-photo: 11rem;
+  --console-photo-large: 24rem;
+  --console-table: 62rem;
+  --console-label: 8rem;
   --pc-size: min(71vw, 99svh, 76rem);
   --floor: light-dark(#7a7a7a5c, #d6d6d63d);
   --mist: light-dark(#76757140, #d3d6d837);

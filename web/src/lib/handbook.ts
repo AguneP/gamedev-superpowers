@@ -35,6 +35,30 @@ export interface PersonRecord {
   totalWorks: number;
 }
 
+export type ConsoleKind = 'home' | 'handheld' | 'hybrid';
+
+export interface ConsoleRecord {
+  slug: string;
+  name: string;
+  alsoCalled?: string;
+  maker: string;
+  kind: ConsoleKind;
+  generation: number;
+  tagline: string;
+  text: string;
+  /** Dates are YYYY, YYYY-MM or YYYY-MM-DD, as exact as the source. */
+  released: { region: string; date: string }[];
+  discontinued?: string;
+  price?: string;
+  sold?: { millions: number; note?: string };
+  specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'media' | 'storage', string>>;
+  ramBytes?: number;
+  models?: { name: string; year: number }[];
+  lessons: string[];
+  refs: { title: string; url: string; by?: string }[];
+  photo: { author: string; license: string; licenseUrl?: string; page: string };
+}
+
 export interface SourceLessonLink {
   slug: string;
   name: string;
@@ -166,6 +190,7 @@ interface Handbook {
   sources: SourceRow[];
   books: BookRow[];
   people: PersonRecord[];
+  consoles: ConsoleRecord[];
 }
 
 const data = JSON.parse(readFileSync(resolve('src/generated/handbook.json'), 'utf8')) as Handbook;
@@ -177,6 +202,7 @@ export const library = data.library;
 export const canonicalSources = data.sources;
 export const canonicalBooks = data.books;
 export const peopleRecords = data.people;
+export const consoles = data.consoles;
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]));
 

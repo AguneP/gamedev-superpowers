@@ -486,13 +486,6 @@
   "blocked": false,
   "page_title": "Spring-It-On: The Game Developer&#39;s Spring-Roll-Call"
  },
- "https://en.wikipedia.org/wiki/The_Illusion_of_Life": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
-  "blocked": true
- },
  "https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html": {
   "ok": true,
   "how": "http",
@@ -1164,13 +1157,6 @@
   "found_title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
   "found_year": 2018,
   "score": 1.0
- },
- "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
-  "blocked": true
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine": {
   "ok": true,
@@ -4068,20 +4054,6 @@
   "final": "https://en.wikipedia.org/wiki/Exposure_value",
   "blocked": false,
   "page_title": "Exposure value - Wikipedia"
- },
- "https://en.wikipedia.org/wiki/Candela_per_square_metre": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Candela_per_square_metre",
-  "blocked": true
- },
- "https://en.wikipedia.org/wiki/Lux": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Lux",
-  "blocked": true
  },
  "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html": {
   "ok": true,
@@ -7002,13 +6974,6 @@
   "blocked": false,
   "page_title": "Ditherpunk — The article I wish I had about monochrome image dithering — surma.dev"
  },
- "https://en.wikipedia.org/wiki/Cinepak": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Cinepak",
-  "blocked": true
- },
  "https://www.bartwronski.com/2016/10/30/dithering-part-three-real-world-2d-quantization-dithering/": {
   "ok": true,
   "how": "http",
@@ -7048,13 +7013,6 @@
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
   "blocked": false,
   "page_title": "Virtual Texturing in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
- },
- "https://en.wikipedia.org/wiki/Donkey_Kong_Country": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Donkey_Kong_Country",
-  "blocked": true
  },
  "https://wiki.amplify.pt/index.php?title=Unity_Products:Amplify_Impostors": {
   "ok": true,
@@ -8270,13 +8228,6 @@
   "blocked": false,
   "page_title": null
  },
- "https://en.wikipedia.org/wiki/Ordered_dithering": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Ordered_dithering",
-  "blocked": true
- },
  "https://mmacklin.com/smallsteps.pdf": {
   "ok": true,
   "how": "http",
@@ -8284,13 +8235,6 @@
   "final": "https://mmacklin.com/smallsteps.pdf",
   "blocked": false,
   "page_title": null
- },
- "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering",
-  "blocked": true
  },
  "https://doi.org/10.1145/1230100.1230119": {
   "ok": false,
@@ -11912,5 +11856,765 @@
   "final": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/Fairchild_Channel_F": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Fairchild_Channel_F",
+  "blocked": false,
+  "page_title": "Fairchild Channel F - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_2600": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_2600",
+  "blocked": false,
+  "page_title": "Atari 2600 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Vectrex": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Vectrex",
+  "blocked": false,
+  "page_title": "Vectrex - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/pc-engine/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/pc-engine/",
+  "blocked": false,
+  "page_title": "PC Engine / TurboGrafx-16 Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Sega_Genesis": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Sega_Genesis",
+  "blocked": false,
+  "page_title": "Sega Genesis - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_Lynx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_Lynx",
+  "blocked": false,
+  "page_title": "Atari Lynx - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System",
+  "blocked": false,
+  "page_title": "Super Nintendo Entertainment System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/CD-i": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/CD-i",
+  "blocked": false,
+  "page_title": "CD-i - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_Jaguar": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_Jaguar",
+  "blocked": false,
+  "page_title": "Atari Jaguar - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/3DO": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/3DO",
+  "blocked": false,
+  "page_title": "3DO - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/neogeo/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/neogeo/",
+  "blocked": false,
+  "page_title": "Neo Geo Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Sega_Saturn": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Sega_Saturn",
+  "blocked": false,
+  "page_title": "Sega Saturn - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/game-boy/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/game-boy/",
+  "blocked": false,
+  "page_title": "Game Boy / Color Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Virtual_Boy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Virtual_Boy",
+  "blocked": false,
+  "page_title": "Virtual Boy - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PC-FX": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PC-FX",
+  "blocked": false,
+  "page_title": "PC-FX - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/master-system/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/master-system/",
+  "blocked": false,
+  "page_title": "Sega Master System Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/mega-drive-genesis/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+  "blocked": false,
+  "page_title": "Mega Drive / Genesis Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/dreamcast/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/dreamcast/",
+  "blocked": false,
+  "page_title": "Dreamcast Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_2",
+  "blocked": false,
+  "page_title": "PlayStation 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/GameCube": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/GameCube",
+  "blocked": false,
+  "page_title": "GameCube - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/virtual-boy/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/virtual-boy/",
+  "blocked": false,
+  "page_title": "Virtual Boy Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/sega-saturn/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/sega-saturn/",
+  "blocked": false,
+  "page_title": "Sega Saturn Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_DS",
+  "blocked": false,
+  "page_title": "Nintendo DS - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/xbox-360/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/xbox-360/",
+  "blocked": false,
+  "page_title": "Xbox 360 Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/xbox/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/xbox/",
+  "blocked": false,
+  "page_title": "Xbox Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/wii/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/wii/",
+  "blocked": false,
+  "page_title": "Wii Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/nintendo-3ds/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nintendo-3ds/",
+  "blocked": false,
+  "page_title": "Nintendo 3DS Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/wiiu/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/wiiu/",
+  "blocked": false,
+  "page_title": "Wii U Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_Vita": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_Vita",
+  "blocked": false,
+  "page_title": "PlayStation Vita - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/gamecube/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/gamecube/",
+  "blocked": false,
+  "page_title": "GameCube Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-portable/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-portable/",
+  "blocked": false,
+  "page_title": "PlayStation Portable (PSP) Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/game-boy-advance/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/game-boy-advance/",
+  "blocked": false,
+  "page_title": "Game Boy Advance Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-vita/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-vita/",
+  "blocked": false,
+  "page_title": "PlayStation Vita Architecture (Part 1) | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/nintendo-ds/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nintendo-ds/",
+  "blocked": false,
+  "page_title": "Nintendo DS Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Ouya": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Ouya",
+  "blocked": false,
+  "page_title": "Ouya - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-3/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-3/",
+  "blocked": false,
+  "page_title": "PlayStation 3 Architecture | A Practical Analysis"
+ },
+ "https://sonyinteractive.com/en/our-company/business-data-sales/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sonyinteractive.com/en/our-company/business-data-sales/",
+  "blocked": false,
+  "page_title": "Sony Interactive Entertainment Business Data &amp; Sales"
+ },
+ "https://en.wikipedia.org/wiki/Steam_Deck": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Steam_Deck",
+  "blocked": false,
+  "page_title": "Steam Deck - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Playdate_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Playdate_(console)",
+  "blocked": false,
+  "page_title": "Playdate (console) - Wikipedia"
+ },
+ "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/",
+  "blocked": false,
+  "page_title": "Nintendo Switch 2 Tech Specs - Nintendo US"
+ },
+ "https://play.date/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://play.date/",
+  "blocked": false,
+  "page_title": "Playdate"
+ },
+ "https://www.steamdeck.com/en/tech": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.steamdeck.com/en/tech",
+  "blocked": false,
+  "page_title": "Steam Deck :: Tech Specs"
+ },
+ "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+  "blocked": false,
+  "page_title": "IR Information : Sales Data - Dedicated Video Game Sales Units"
+ },
+ "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+  "blocked": false,
+  "page_title": "Unveiling New Details of PlayStation 5: Hardware Technical Specs [UPDATED] &#8211; PlayStation.Blog"
+ },
+ "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+  "blocked": false,
+  "page_title": "The Animator's Survival Kit - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Intellivision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Intellivision",
+  "blocked": false,
+  "page_title": "Intellivision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Donkey_Kong_Country": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Donkey_Kong_Country",
+  "blocked": false,
+  "page_title": "Donkey Kong Country - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Pong": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Pong",
+  "blocked": false,
+  "page_title": "Pong - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/RCA_Studio_II": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/RCA_Studio_II",
+  "blocked": false,
+  "page_title": "RCA Studio II - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Ordered_dithering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Ordered_dithering",
+  "blocked": false,
+  "page_title": "Ordered dithering - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering",
+  "blocked": false,
+  "page_title": "Floyd–Steinberg dithering - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Microvision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Microvision",
+  "blocked": false,
+  "page_title": "Microvision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_&_Watch": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_&_Watch",
+  "blocked": false,
+  "page_title": "Game &amp; Watch - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/The_Illusion_of_Life": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
+  "blocked": false,
+  "page_title": "Disney Animation: The Illusion of Life - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Color_TV-Game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Color_TV-Game",
+  "blocked": false,
+  "page_title": "Color TV-Game - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_5200": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_5200",
+  "blocked": false,
+  "page_title": "Atari 5200 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+  "blocked": false,
+  "page_title": "Nintendo Entertainment System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Arcadia_2001": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Arcadia_2001",
+  "blocked": false,
+  "page_title": "Arcadia 2001 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/ColecoVision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/ColecoVision",
+  "blocked": false,
+  "page_title": "ColecoVision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_7800": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_7800",
+  "blocked": false,
+  "page_title": "Atari 7800 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Cinepak": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Cinepak",
+  "blocked": false,
+  "page_title": "Cinepak - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Magnavox_Odyssey": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Magnavox_Odyssey",
+  "blocked": false,
+  "page_title": "Magnavox Odyssey - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2",
+  "blocked": false,
+  "page_title": "Magnavox Odyssey 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/SG-1000": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/SG-1000",
+  "blocked": false,
+  "page_title": "SG-1000 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Master_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Master_System",
+  "blocked": false,
+  "page_title": "Master System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Gear": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Gear",
+  "blocked": false,
+  "page_title": "Game Gear - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/TurboGrafx-16": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/TurboGrafx-16",
+  "blocked": false,
+  "page_title": "TurboGrafx-16 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_64": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_64",
+  "blocked": false,
+  "page_title": "Nintendo 64 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_(console)",
+  "blocked": false,
+  "page_title": "PlayStation (console) - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game.com": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game.com",
+  "blocked": false,
+  "page_title": "Game.com - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy",
+  "blocked": false,
+  "page_title": "Game Boy - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Neo_Geo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Neo_Geo",
+  "blocked": false,
+  "page_title": "Neo Geo - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Dreamcast": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dreamcast",
+  "blocked": false,
+  "page_title": "Dreamcast - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Apple_Pippin": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Apple_Pippin",
+  "blocked": false,
+  "page_title": "Apple Pippin - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Neo_Geo_Pocket": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket",
+  "blocked": false,
+  "page_title": "Neo Geo Pocket - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Color": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Color",
+  "blocked": false,
+  "page_title": "Game Boy Color - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_(console)",
+  "blocked": false,
+  "page_title": "Xbox (console) - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/WonderSwan": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/WonderSwan",
+  "blocked": false,
+  "page_title": "WonderSwan - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/N-Gage_(device)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/N-Gage_(device)",
+  "blocked": false,
+  "page_title": "N-Gage - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Advance": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Advance",
+  "blocked": false,
+  "page_title": "Game Boy Advance - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_360": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_360",
+  "blocked": false,
+  "page_title": "Xbox 360 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_Portable": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_Portable",
+  "blocked": false,
+  "page_title": "PlayStation Portable - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_3DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_3DS",
+  "blocked": false,
+  "page_title": "Nintendo 3DS - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_3",
+  "blocked": false,
+  "page_title": "PlayStation 3 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Wii_U": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Wii_U",
+  "blocked": false,
+  "page_title": "Wii U - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_4",
+  "blocked": false,
+  "page_title": "PlayStation 4 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Wii": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Wii",
+  "blocked": false,
+  "page_title": "Wii - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/ROG_Xbox_Ally": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/ROG_Xbox_Ally",
+  "blocked": false,
+  "page_title": "ROG Xbox Ally - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_5": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_5",
+  "blocked": false,
+  "page_title": "PlayStation 5 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_One": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_One",
+  "blocked": false,
+  "page_title": "Xbox One - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Switch_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
+  "blocked": false,
+  "page_title": "Nintendo Switch 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Switch": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Switch",
+  "blocked": false,
+  "page_title": "Nintendo Switch - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+  "blocked": false,
+  "page_title": "Xbox Series X and Series S - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Steam_Machine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Steam_Machine",
+  "blocked": false,
+  "page_title": "Steam Machine - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Amiga_CD32": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Amiga_CD32",
+  "blocked": false,
+  "page_title": "Amiga CD32 - Wikipedia"
  }
 }

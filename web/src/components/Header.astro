@@ -7,6 +7,7 @@ const links = [
   { label: 'Build', href: url('build/') },
   { label: 'Case Studies', href: url('case-studies/') },
   { label: 'People', href: url('people/') },
+  { label: 'Consoles', href: url('consoles/') },
   { label: 'Sources', href: url('sources/'), match: [url('sources/'), url('books/')] },
   { label: 'Daily', href: url('daily/') },
 ];
@@ -123,7 +124,7 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isMenuOpen()) setMenuOpen(false, true);
   });
-  matchMedia('(min-width: 68.01rem)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 74.01rem)').addEventListener('change', (event) => {
     if (event.matches && isMenuOpen()) setMenuOpen(false);
   });
 </script>
@@ -159,8 +160,8 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
   }
   .github { white-space: nowrap; padding: var(--space-2); }
   .github span { opacity: .6; }
-  @media (width <= 68rem) { .github { display: none; } }
-  @media (68rem < width < 76rem) { .retro .desktop-nav { gap: var(--space-3); } }
+  @media (width <= 74rem) { .github { display: none; } }
+  @media (74rem < width < 80rem) { .retro .desktop-nav { gap: var(--space-3); } }
   .search {
     display: flex;
     align-items: center;
@@ -354,7 +355,7 @@ const isCurrent = (matches?: string[]) => Boolean(matches?.some((m) => pathname.
     transform: none;
   }
 
-  @media (max-width: 68rem) {
+  @media (max-width: 74rem) {
     .bar {
       gap: var(--space-3);
     }

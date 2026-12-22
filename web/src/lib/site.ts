@@ -11,4 +11,5 @@ export const lessonUrl = lessonPageUrl;
 export const chapterUrl = (id: string) => url(`learn/#${id}`);
 export const buildPageUrl = (slug: string) => url(`build/${slug}/`);
 export const personPageUrl = (slug: string) => url(`people/${slug}/`);
+export const consolePageUrl = (slug: string) => url(`consoles/${slug}/`);
 export const newsletterEndpoint = 'https://uydmwnqsnoeozvkzqiyo.supabase.co/functions/v1/newsletter';

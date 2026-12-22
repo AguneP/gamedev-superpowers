@@ -53,7 +53,7 @@ Keep slugs as they are. Links, bookmarks, and saved progress point at them.
 
 | Reader | Fields | Write it as |
 | --- | --- | --- |
-| Person, on the site | `tagline`, `text`, `brain`, questions, `data/lessons/`, `data/people.json`, and the sections `Implementation example`, `Why it matters today`, `Timeline` and `Common myths` | A teacher: the problem, the idea, the cost |
+| Person, on the site | `tagline`, `text`, `brain`, questions, `data/lessons/`, `data/people.json`, `data/consoles.json`, and the sections `Implementation example`, `Why it matters today`, `Timeline` and `Common myths` | A teacher: the problem, the idea, the cost |
 | Both | `family`, `refs.json`, `data/cases.json`, `data/builds.json`, and the sections `When to use it` and `Common mistakes` | Plain and concrete |
 | Agent, in someone's project | Everything in `agent.json`, `data/gamedev/`, `data/translator.json`, `data/symptoms.json`, `data/verify/`, `hooks/` | Imperative and checkable: what to build, what to measure, when not to |
 
@@ -98,7 +98,8 @@ Run the checks for what you changed, once, at the end. Do not run a passing chec
 | A demo | `python tools/demo_shot.py <slug> out.png` and look at the PNG |
 | The look of a page | `python tools/page_shots.py <folder> --pages home,lessons/coyote-time` for desktop and phone, dark and light |
 | A game in `data/cases.json` | Name its cover in `data/covers.json`, then `python tools/covers.py --only "<game>"`. A game without a cover gets a printed label |
-| A source | `python tools/check_refs.py`. It fetches every source again and rewrites `data/verification.json` |
+| A console in `data/consoles.json` | Name its Wikimedia Commons photo in `data/console-photos.json`, run `python tools/consoles.py --only <slug>` and look at the picture |
+| A source | `python tools/check_refs.py --new` checks the sources `data/verification.json` does not hold yet. Without `--new` it fetches every source again and rewrites the file |
 | Ready for a pull request | `python tools/test.py`. It runs every demo and tries the plugin's search and hook |
 
 Browser tests share the computer with the person using it. Start the browser with `--enable-gpu`, run one browser at a time, and stop when pages time out or draw slowly. Software drawing (`--use-angle=swiftshader`) can take most of the CPU for a single page.

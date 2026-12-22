@@ -1,7 +1,8 @@
 ---
 import CartridgeFan from './CartridgeFan.astro';
+import ConsoleStack from './ConsoleStack.astro';
 import StudioObject from './StudioObject.astro';
-interface Props { art: 'learn' | 'cases' | 'people' | 'sources' | 'daily'; label: string }
+interface Props { art: 'learn' | 'cases' | 'people' | 'consoles' | 'sources' | 'daily'; label: string }
 const {art, label} = Astro.props;
 ---
 <header class="cover" data-art={art}>
@@ -9,7 +10,7 @@ const {art, label} = Astro.props;
     <p class="issue">{label}</p>
     <slot />
   </div>
-  {art === 'cases' ? <CartridgeFan /> : <StudioObject art={art} eager />}
+  {art === 'cases' ? <CartridgeFan /> : art === 'consoles' ? <ConsoleStack /> : <StudioObject art={art} eager />}
 </header>
 
 <style>
@@ -64,5 +65,6 @@ const {art, label} = Astro.props;
     .cover > div:first-child { gap: var(--space-4); }
     .issue { min-height: min(20vw, var(--space-section)); font-size: var(--text-tiny); max-width: 66%; }
     .cover > :global(:last-child) { position: absolute; width: min(34%,var(--mobile-art)); right: 0; top: 0; }
+    .cover[data-art="consoles"] > :global(:last-child) { width: min(27%,var(--mobile-art)); }
   }
 </style>

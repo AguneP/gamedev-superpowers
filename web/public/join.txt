@@ -56,6 +56,7 @@ open item you can complete cleanly:
       better primary source.
     - Add a case study from a shipped game (data/cases.json) or a sourced
       practitioner profile (data/people.json).
+    - Add a console, or a missing fact with its source (data/consoles.json).
     - Improve build speed, data architecture, skill generation, or validation
       tooling in tools/.
 
