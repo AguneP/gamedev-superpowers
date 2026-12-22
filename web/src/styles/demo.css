@@ -100,6 +100,16 @@ body.noscroll {
 .demo[data-slug="guiding-with-shape-and-light"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="level-flow"] canvas { touch-action: pan-y; cursor: pointer; }
 .demo[data-slug="level-flow"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-design-principles"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 34%; }
+.demo[data-slug="encounter-design"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="encounter-design"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="encounter-design"] .demo-turn { bottom: 29%; }
+.demo[data-slug="multiplayer-maps"] canvas { touch-action: pan-y; }
+.demo[data-slug="multiplayer-maps"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="multiplayer-maps"] .demo-turn { bottom: 26%; }
+.demo[data-slug="environmental-storytelling"] canvas { touch-action: pan-y; }
+.demo[data-slug="environmental-storytelling"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="environmental-storytelling"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 48%; }
 .demo[data-slug="puzzle-design"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }
