@@ -135,14 +135,14 @@
   ];
   const card = (k) => [6 + (k % 2) * 317, VIEW + 5 + (k >> 1) * 73, 311, 67];
   function init() {
-    const S = { t: 0, on: [false, false, false, false], trial: null, before: null, flood: -1, tour: 0, next: 9, world: null, hand: null, over: -1, note: 0, cam: 0, runs: 0, won: 0, mine: false, last: null, bits: [] };
-    S.trial = newTrial(S.on); trial(S.trial, CROWD); S.world = newWorld(5, S.on); S.world.nerve = 0.35; S.world.wish = 0.2; return S;
+    const S = { t: 0, on: [false, false, false, true], trial: null, before: null, flood: -1, tour: 0, next: 24, world: null, hand: null, over: -1, note: 0, cam: 0, runs: 0, won: 0, mine: false, last: null, bits: [] };
+    S.trial = newTrial(S.on); trial(S.trial, CROWD); S.world = newWorld(5, S.on); Object.assign(S.world, { nerve: 0.35, wish: 0.2, at: [13, 0.05], x: 1.5, y: TOP, room: 6 }); S.world.granny.x = 2; [0, 3, 4, 6].forEach((k) => S.world.seen.add(k)); S.world.rooms = 4; return S;  // it starts a step away from the cake
   }
   function flip(S, k) { S.on[k] = !S.on[k]; S.before = S.trial.done ? S.trial : S.before; S.trial = newTrial(S.on); S.flood = 0; S.flipped = k; S.note = 3.2; }
   function again(S, mine) { S.mine = mine; S.runs++; S.world = newWorld(S.runs * 3 + 2, S.on, !mine); S.world.nerve = 0.2 + 0.4 * U.hash(S.runs, 4); S.world.wish = U.hash(S.runs, 9); }
   const camera = new T.PerspectiveCamera(20, W / VIEW, 5, 90);
   const under = (mx, my) => { const v = new T.Vector3((mx / W) * 2 - 1, 1 - (my / VIEW) * 2, 0.5).unproject(camera).sub(camera.position), k = (0.6 - camera.position.z) / v.z; return [camera.position.x + v.x * k, camera.position.y + v.y * k]; };
-  const TOUR = [0, 1, 2, 3, -1];
+  const TOUR = [0, 1, 2, -1];
   function update(S, dt, P, I) {
     S.t += dt; const m = I.mouse; S.note = Math.max(0, S.note - dt); if (!S.trial.done) trial(S.trial, 4); S.over = -1; S.hand = null;
     if (m.inside) for (let k = 0; k < 4; k++) { const [x, y, w, h] = card(k); if (m.x > x && m.x < x + w && m.y > y && m.y < y + h) S.over = k; }
@@ -159,7 +159,7 @@
       }
     } else if (S.flood < 0 && S.trial.done) {
       S.next -= dt; const k = TOUR[S.tour % TOUR.length]; if (S.next < 1.6 && S.next > -1) { const [x, y] = k >= 0 ? card(k) : card(0), v = soft((1.6 - S.next) / 1.1); S.hand = [lerp(W / 2, x + 24, v), lerp(VIEW - 60, y + 34, v), clamp((1.6 - S.next) * 3, 0, 1)]; }
-      if (S.next <= 0) { S.tour++; S.next = 20; if (k >= 0 && !S.on[k]) flip(S, k); else if (k < 0) { S.on = [true, true, true, true]; flip(S, 0); } }
+      if (S.next <= 0) { S.tour++; S.next = 20; if (k >= 0 && !S.on[k]) flip(S, k); else if (k < 0) flip(S, 0); }
     }
     if (S.flood < 0) { step(w, dt); if (w.over) { S.end = (S.end || 0) + dt; if (S.end < dt * 2) { S.last = { rooms: w.rooms, way: w.way, cheese: w.cheese, mine: S.mine, t: 0 }; for (let k = 0; k < 70; k++) S.bits.push({ x: -8.9, y: 1.3, vx: (Math.random() - 0.5) * 7, vy: 3 + Math.random() * 5, life: 2, k }); } if (S.end > 2.4) { S.end = 0; again(S, S.mine && !I.auto); } } else S.end = 0; }
     if (S.last) S.last.t += dt; if (S.ping) { S.ping.t += dt; if (S.ping.t > 0.7) S.ping = null; }
