@@ -13271,5 +13271,20 @@
   "final": "https://www.youtube.com/watch?v=rD6KcxcCl_8",
   "blocked": false,
   "page_title": null
+ },
+ "https://developer.download.nvidia.com/presentations/2010/gdc/DirectCompute_Performance.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.download.nvidia.com/presentations/2010/gdc/DirectCompute_Performance.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "10.1145/3589334.3645395": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "FusionRender: Harnessing WebGPU's Power for Enhanced Graphics Performance on Web Browsers",
+  "found_year": 2024,
+  "score": 1.0
  }
 }
