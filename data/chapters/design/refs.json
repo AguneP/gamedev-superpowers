@@ -1,29 +1,16 @@
 {
  "core-loop-and-verbs": [
   {
-   "kind": "article",
-   "title": "The Chemistry Of Game Design",
-   "by": "Daniel Cook",
-   "year": 2007,
-   "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+   "source": "the-chemistry-of-game-design",
    "first": true,
    "why": "Introduces skill atoms: the loop of action, simulation, feedback and the player's updated model, and how atoms chain into a game."
   },
   {
-   "kind": "article",
-   "title": "Loops and Arcs",
-   "by": "Daniel Cook",
-   "year": 2012,
-   "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/",
+   "source": "loops-and-arcs",
    "why": "Cook on loops (repeatable systems the player learns) versus arcs (one-time content such as story), and how games combine them."
   },
   {
-   "kind": "paper",
-   "title": "MDA: A Formal Approach to Game Design and Game Research",
-   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
-   "year": 2004,
-   "venue": "AAAI Workshop on Challenges in Game AI",
-   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "source": "mda-a-formal-approach-to-game-design-and-game-research",
    "why": "Mechanics, dynamics and aesthetics: verbs and rules are mechanics, and the loop is the dynamic that play produces."
   },
   {
@@ -34,21 +21,12 @@
  ],
  "mda-framework": [
   {
-   "kind": "paper",
-   "title": "MDA: A Formal Approach to Game Design and Game Research",
-   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
-   "year": 2004,
-   "venue": "AAAI Workshop on Challenges in Game AI",
-   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "source": "mda-a-formal-approach-to-game-design-and-game-research",
    "first": true,
    "why": "The original five-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples."
   },
   {
-   "kind": "article",
-   "title": "The Chemistry Of Game Design",
-   "by": "Daniel Cook",
-   "year": 2007,
-   "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+   "source": "the-chemistry-of-game-design",
    "why": "Skill atoms give a concrete way to model dynamics as loops the player learns."
   },
   {
@@ -101,41 +79,21 @@
    "why": "Meta-analysis of the spacing effect: spaced practice beats massed practice for retention."
   },
   {
-   "kind": "talk",
-   "title": "Valve's Design Process for Creating Half-Life 2",
-   "by": "David Speyrer, Brian Jacobson",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "source": "valves-design-process-for-creating-half-life-2",
    "why": "How Valve playtested and iterated HL2's levels, including introducing a mechanic safely before testing the player on it."
   },
   {
-   "kind": "talk",
-   "title": "Integrating Narrative and Design: A Portal Post-Mortem",
-   "by": "Kim Swift, Erik Wolpaw",
-   "year": 2008,
-   "venue": "GDC 2008",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf",
+   "source": "integrating-narrative-and-design",
    "why": "Portal's makers on weekly playtesting, teaching one portal idea per test chamber, and fitting the story around the puzzles."
   },
   {
-   "kind": "article",
-   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
-   "by": "Ken Birdwell",
-   "year": 1999,
-   "venue": "Gamasutra / Game Developer",
-   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "source": "the-cabal-valves-design-process-for-creating-half-life",
    "why": "How small cross-discipline 'cabal' groups designed Half-Life's chapters and kept iterating them through playtests."
   }
  ],
  "telegraphing": [
   {
-   "kind": "paper",
-   "title": "Principles of traditional animation applied to 3D computer animation",
-   "by": "John Lasseter",
-   "year": 1987,
-   "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
-   "doi": "10.1145/37402.37407",
+   "source": "lasseter-principles-of-animation",
    "why": "Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph."
   },
   {
@@ -148,12 +106,7 @@
    "why": "Single features (color, motion, orientation) pop out in parallel; combinations need serial attention. This is why a tell should differ in one strong feature."
   },
   {
-   "kind": "paper",
-   "title": "Factors influencing the latency of simple reaction time",
-   "by": "David L. Woods, John M. Wyma, E. William Yund, Timothy J. Herron, Bruce Reed",
-   "year": 2015,
-   "venue": "Frontiers in Human Neuroscience 9",
-   "doi": "10.3389/fnhum.2015.00131",
+   "source": "factors-influencing-the-latency-of-simple-reaction-time",
    "why": "Calibrated reaction-time test on 1,469 adults: mean visual simple RT of 213 ms after correcting for hardware delay, slower with age."
   },
   {
@@ -171,12 +124,7 @@
    "why": "Limiting how many enemies attack at once so each attack can be read and answered."
   },
   {
-   "kind": "article",
-   "title": "Anatomy of an Enemy Attack in Dark Souls 3",
-   "by": "Jerry Zhang",
-   "year": 2022,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+   "source": "anatomy-of-an-enemy-attack-in-dark-souls-3",
    "why": "Takes one enemy attack apart into opening pose, signal and strike, with the time each one gives the player.",
    "first": true
   }
@@ -238,33 +186,18 @@
    "why": "Intentional binding: a voluntary action and its effect are perceived as closer together in time than they really are."
   },
   {
-   "kind": "docs",
-   "title": "Reflex SDK",
-   "by": "NVIDIA",
-   "year": 2020,
-   "venue": "NVIDIA Developer",
-   "url": "https://developer.nvidia.com/performance-rendering-tools/reflex",
+   "source": "nvidia-reflex-sdk",
    "why": "Low Latency mode syncs CPU and GPU for just-in-time rendering so the frame queue does not add delay; Frame Warp re-samples the mouse late. Also has tools to measure click-to-photon latency."
   }
  ],
  "flow-and-difficulty": [
   {
-   "kind": "paper",
-   "title": "Flow in games (and everything else)",
-   "by": "Jenova Chen",
-   "year": 2007,
-   "venue": "Communications of the ACM 50(4)",
-   "doi": "10.1145/1232743.1232769",
+   "source": "flow-in-games-and-everything-else",
    "why": "Short, readable take on the flow channel and on letting players choose their own difficulty through play (flOw).",
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "The case for dynamic difficulty adjustment in games",
-   "by": "Robin Hunicke",
-   "year": 2005,
-   "venue": "ACE 2005 (ACM SIGCHI Advances in Computer Entertainment)",
-   "doi": "10.1145/1178477.1178573",
+   "source": "the-case-for-dynamic-difficulty-adjustment-in-games",
    "why": "The Hamlet system: watching player state (health, misses) and quietly adjusting supply and enemies, plus the design risks of doing it visibly."
   },
   {
@@ -277,12 +210,7 @@
    "why": "Turns Csikszentmihalyi's flow conditions into a checklist of game criteria: challenge, skill, control, clear goals, feedback."
   },
   {
-   "kind": "article",
-   "title": "The Designer's Notebook: Difficulty Modes and Dynamic Difficulty Adjustment",
-   "by": "Ernest Adams",
-   "year": 2008,
-   "venue": "Game Developer (Gamasutra)",
-   "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment",
+   "source": "adams-difficulty-modes",
    "why": "A designer's view of difficulty modes versus automatic adjustment, and when DDA feels like cheating."
   },
   {
@@ -295,12 +223,7 @@
    "why": "fMRI study comparing flow with boredom and overload; difficulty was adjusted continuously to each subject's skill."
   },
   {
-   "kind": "talk",
-   "title": "Integrating Narrative and Design: A Portal Post-Mortem",
-   "by": "Kim Swift, Erik Wolpaw",
-   "year": 2008,
-   "venue": "GDC 2008",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf",
+   "source": "integrating-narrative-and-design",
    "why": "Portal's makers on weekly playtesting, teaching one portal idea per test chamber, and fitting the story around the puzzles."
   },
   {
@@ -406,12 +329,7 @@
    "why": "Argues dopamine signals 'wanting' (incentive salience) rather than pleasure: the useful correction to 'dopamine hit' talk."
   },
   {
-   "kind": "paper",
-   "title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
-   "by": "David Zendle, Paul Cairns",
-   "year": 2018,
-   "venue": "PLOS ONE 13(11)",
-   "doi": "10.1371/journal.pone.0206767",
+   "source": "loot-boxes-and-problem-gambling",
    "why": "Survey of 7,422 gamers: loot-box spending correlated with problem-gambling severity. Read before shipping paid random rewards."
   },
   {
@@ -450,12 +368,7 @@
    "why": "A review by the same group: how games satisfy the three needs, and what that means for well-being, immersion and disordered play."
   },
   {
-   "kind": "paper",
-   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
-   "by": "Richard M. Ryan, Edward L. Deci",
-   "year": 2000,
-   "venue": "American Psychologist 55(1)",
-   "doi": "10.1037/0003-066X.55.1.68",
+   "source": "self-determination-theory",
    "why": "The core statement of self-determination theory and the evidence that external rewards can undermine intrinsic motivation."
   }
  ],
@@ -471,29 +384,15 @@
    "why": "Hamlet: DDA in Half-Life that adjusts item supply and enemy demand using inventory theory, designed to intervene as little as possible."
   },
   {
-   "kind": "paper",
-   "title": "The case for dynamic difficulty adjustment in games",
-   "by": "Robin Hunicke",
-   "year": 2005,
-   "venue": "ACE 2005",
-   "doi": "10.1145/1178477.1178573",
+   "source": "the-case-for-dynamic-difficulty-adjustment-in-games",
    "why": "What a hidden adjustment must respect so that it does not spoil the game, the Hamlet system, and first results on whether players feel cheated."
   },
   {
-   "kind": "article",
-   "title": "The Designer's Notebook: Difficulty Modes and Dynamic Difficulty Adjustment",
-   "by": "Ernest Adams",
-   "year": 2008,
-   "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment",
+   "source": "adams-difficulty-modes",
    "why": "A designer's view of difficulty modes versus DDA, and the exploits and trust problems DDA can cause."
   },
   {
-   "kind": "paper",
-   "title": "Flow in games (and everything else)",
-   "by": "Jenova Chen",
-   "year": 2007,
-   "venue": "Communications of the ACM 50(4)",
-   "doi": "10.1145/1232743.1232769",
+   "source": "flow-in-games-and-everything-else",
    "why": "Flow and the case for letting players choose their own challenge, an alternative to automatic adjustment."
   }
  ],
@@ -651,12 +550,7 @@
    "why": "Onboarding a very complex live game, past the first tutorial into the early player journey."
   },
   {
-   "kind": "talk",
-   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
-   "by": "Chris Zimmerman (Sucker Punch)",
-   "year": 2021,
-   "venue": "GDC 2021",
-   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "source": "ghost-of-tsushima-melee-combat",
    "why": "Makes a new ability's first use easy and rewarding, trained at a moment that suits it.",
    "where": "Minutes 31 to 35"
   }
@@ -699,21 +593,12 @@
    "why": "The far end of lethality: one hit for player and boss, and what had to carry the difficulty instead."
   },
   {
-   "kind": "talk",
-   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
-   "by": "Chris Zimmerman (Sucker Punch)",
-   "year": 2021,
-   "venue": "GDC 2021",
-   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "source": "ghost-of-tsushima-melee-combat",
    "why": "Keeping fast attacks powerful while stopping them from winning every fight.",
    "where": "Minutes 7 to 11"
   },
   {
-   "kind": "article",
-   "title": "Level 3: Transitive Mechanics and Cost Curves",
-   "by": "Ian Schreiber",
-   "year": 2010,
-   "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/",
+   "source": "level-3-transitive-mechanics-and-cost-curves",
    "why": "Keeping cost and power in step, which upgrades that change hit counts have to do."
   }
  ],
@@ -738,12 +623,7 @@
    "where": "Minutes 16 to 24 on roles and encounters, 39 to 43 on tokens"
   },
   {
-   "kind": "talk",
-   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
-   "by": "Chris Zimmerman (Sucker Punch)",
-   "year": 2021,
-   "venue": "GDC 2021",
-   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "source": "ghost-of-tsushima-melee-combat",
    "why": "Overlapping wind-ups with separate impacts, enemy types that blunt one strategy, and archers announced by sound.",
    "where": "Minutes 7 to 9 and 23 to 26"
   },
@@ -756,12 +636,7 @@
    "why": "Report on Ming-Lun Chou's GDC 2021 talk: attacks and behaviors as data, longer tells and a dodge."
   },
   {
-   "kind": "slides",
-   "title": "Building a Better Battle: The Halo 3 AI Objectives System",
-   "by": "Damián Isla",
-   "year": 2008,
-   "venue": "GDC 2008",
-   "url": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf",
+   "source": "halo-3-ai-objectives",
    "why": "The layer above single attackers: where a squad holds and when it falls back."
   },
   {

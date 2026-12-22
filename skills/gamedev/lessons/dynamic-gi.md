@@ -62,7 +62,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields](https://jcgt.org/published/0008/02/01/) (Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire, 2019). DDGI: ray-traced probe grid with irradiance and distance in octahedral maps, visibility tests to stop leaks, and hysteresis to spread cost over frames. The basis of RTXGI.
 - [RTXGI-DDGI](https://github.com/NVIDIAGameWorks/RTXGI-DDGI) (NVIDIA). Inspect probe update shaders and visibility weighting.
 - [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf) (Daniel Wright et al., 2022). Compare the surface cache with the screen probes used in the final gather.
-- [Lumen Technical Details](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine) (Epic Games). Find uncovered surfaces and compare tracing modes.
+- [Lumen Technical Details in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine) (Epic Games). Find uncovered surfaces and compare tracing modes.
 
 Shipped games:
 

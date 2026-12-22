@@ -141,7 +141,7 @@
      "good": "read at a glance once learned",
      "bad": "one false use breaks the trust in all of them",
      "src": {
-      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+      "source": "invisible-intuition"
      }
     },
     {
@@ -152,7 +152,7 @@
      "good": "cheap and needs no teaching",
      "bad": "stops working when the player arrives from another side",
      "src": {
-      "ref": "GDC 2018: How To Light A Level, slides and transcript"
+      "source": "gdc-2018-how-to-light-a-level-slides-and-transcript"
      }
     },
     {
@@ -163,7 +163,7 @@
      "good": "orients the player across a whole area",
      "bad": "says where the goal is, not which path reaches it",
      "src": {
-      "ref": "The Level Design Book: Wayfinding"
+      "source": "level-design-book-wayfinding"
      }
     },
     {
@@ -174,7 +174,7 @@
      "good": "works in gray boxes",
      "bad": "clutter added later can bury the line",
      "src": {
-      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+      "source": "invisible-intuition"
      }
     },
     {
@@ -196,7 +196,7 @@
      "good": "noticed even at the edge of view",
      "bad": "easy to overuse, and a sign the static layout missed",
      "src": {
-      "ref": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players"
+      "source": "invisible-intuition"
      }
     }
    ]
@@ -403,7 +403,7 @@
      "good": "catches arrival and respawn problems in gray boxes",
      "bad": "says nothing about who wins the fight on arrival",
      "src": {
-      "ref": "Blocktober: Dirty Bomb"
+      "source": "blocktober-dirty-bomb"
      }
     },
     {
@@ -414,7 +414,7 @@
      "good": "finds empty areas and overlooks that are too strong",
      "bad": "impressions from a small group who know the map",
      "src": {
-      "ref": "Deathmatch Map Design: The Architecture of Flow"
+      "source": "deathmatch-map-design-the-architecture-of-flow"
      }
     },
     {
@@ -425,7 +425,7 @@
      "good": "shows a side or position that is favored",
      "bad": "shows where, not why: you still need the shooter's position and the footage",
      "src": {
-      "ref": "Halo 3: How Microsoft Labs Invented a New Science of Play"
+      "source": "halo-3-how-microsoft-labs-invented-a-new-science-of-play"
      }
     },
     {
@@ -436,7 +436,7 @@
      "good": "tests the design idea itself",
      "bad": "results depend on the other features of the spot",
      "src": {
-      "ref": "The Science of Level Design: Design Patterns and Analysis of Player Behavior in First-Person Shooter Levels"
+      "source": "hullett-science-of-level-design"
      }
     },
     {

@@ -44,7 +44,7 @@ Players inspect props at 20 cm in VR. Give hand-held items much higher texel den
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [UVs (Blender Manual)](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation, manual). Practical unwrapping workflow: seams, islands, packing, texel density.
+- [UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation). Practical unwrapping workflow: seams, islands, packing, texel density.
 - [Mesh Parameterization Methods and Their Applications](https://doi.org/10.1561/0600000011) (Alla Sheffer, Emil Praun, Kenneth Rose, 2006). A survey for programmers of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams.
 - [Least Squares Conformal Maps for Automatic Texture Atlas Generation](https://doi.org/10.1145/566654.566590) (Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot, 2002). LSCM, which Blender offers as the Conformal method of its Unwrap command.
 - [xatlas](https://github.com/jpcy/xatlas) (Jonathan Young, 2024). Open-source auto-unwrap and chart packing library used by Godot and many tools for lightmap UVs.

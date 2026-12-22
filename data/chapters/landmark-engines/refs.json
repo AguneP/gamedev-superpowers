@@ -1,12 +1,7 @@
 {
  "raycast-rendering": [
   {
-   "kind": "code",
-   "title": "WL_DR_A.ASM",
-   "by": "id Software",
-   "year": "",
-   "venue": "raw.githubusercontent.com",
-   "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM",
+   "source": "wolf3d-source-wl-dr-a",
    "where": "AsmRefresh, vertentry and horizentry",
    "why": "Follow alternating grid intercepts and tile lookups in the original assembly."
   },
@@ -117,12 +112,7 @@
    "why": "Shows where integer screen coordinates and an average depth for the ordering table come from."
   },
   {
-   "kind": "article",
-   "title": "PlayStation Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/playstation/",
+   "source": "playstation-architecture-a-practical-analysis",
    "where": "Model, memory and graphics",
    "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion."
   },
@@ -178,12 +168,7 @@
    "why": "Shows plane grouping, overlap handling and the conversion to horizontal spans."
   },
   {
-   "kind": "code",
-   "title": "r_main.c",
-   "by": "id Software",
-   "year": "",
-   "venue": "raw.githubusercontent.com",
-   "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c",
+   "source": "doom-source-r-main-c",
    "where": "R_InitLightTables and R_ExecuteSetViewSize",
    "why": "Shows light tables indexed by distance or scale."
   },
@@ -203,10 +188,7 @@
    "why": "The original developers recall designing the game around its evolving capabilities."
   },
   {
-   "kind": "article",
-   "title": "Doom Engine source code review",
-   "by": "Fabien Sanglard",
-   "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+   "source": "doom-engine-source-code-review",
    "where": "From designer screen to player screen, and the big picture of runtime",
    "why": "Follows the first level from the editor through the tree to the screen, with pictures and videos of every pass.",
    "first": true
@@ -235,12 +217,7 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Inside Quake: Visible-Surface Determination",
-   "by": "Michael Abrash",
-   "year": "",
-   "venue": "valvedev.info",
-   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "source": "inside-quake-visible-surface-determination",
    "where": "Potentially visible set",
    "why": "Explains preprocessing, bit vectors and rejecting entire regions before drawing."
   },
@@ -303,24 +280,14 @@
    "why": "Developers' complaints about quads, with links to the interviews they come from."
   },
   {
-   "kind": "article",
-   "title": "PlayStation Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/playstation/",
+   "source": "playstation-architecture-a-practical-analysis",
    "where": "Graphics",
    "why": "The rival that drew triangles, for a side-by-side view of the two choices."
   }
  ],
  "n64-rdp": [
   {
-   "kind": "article",
-   "title": "Nintendo 64 Architecture | A Practical Analysis",
-   "by": "Rodrigo Copetti",
-   "year": "",
-   "venue": "www.copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+   "source": "nintendo-64-architecture-a-practical-analysis",
    "where": "Graphics and Texture memory",
    "why": "The chips, the three-point filter and what 4 KB did to the games.",
    "first": true
@@ -409,12 +376,7 @@
    "why": "Machine code generated ahead of time to stretch a texture strip to each height."
   },
   {
-   "kind": "code",
-   "title": "WL_DR_A.ASM",
-   "by": "id Software",
-   "year": 1992,
-   "venue": "github.com",
-   "url": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM",
+   "source": "wolf3d-source-wl-dr-a",
    "where": "pixxloop",
    "why": "The next step: a ray for every screen column."
   },
@@ -482,12 +444,7 @@
    "why": "Release dates and why levels are built from deformable cubes."
   },
   {
-   "kind": "article",
-   "title": "Visible-Surface Determination",
-   "by": "Michael Abrash",
-   "year": "",
-   "venue": "valvedev.info",
-   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "source": "inside-quake-visible-surface-determination",
    "where": "Portals",
    "why": "Where portal clipping sat among the options id weighed for Quake."
   }
@@ -555,12 +512,7 @@
    "why": "The server uses the same data to pick entities to send."
   },
   {
-   "kind": "article",
-   "title": "Visible-Surface Determination",
-   "by": "Michael Abrash",
-   "year": "",
-   "venue": "valvedev.info",
-   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "source": "inside-quake-visible-surface-determination",
    "where": "Precalculating potential visibility",
    "why": "Why id chose a precomputed set, its size and its overdraw."
   }

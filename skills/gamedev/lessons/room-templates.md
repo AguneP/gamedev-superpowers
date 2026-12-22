@@ -45,7 +45,7 @@ Side-view room grids do not translate directly to VR, but the structure-first id
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Spelunky Generator Lessons](http://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive breakdown of Spelunky's generator, step by step: the path walk, room types 0–3, templates and probabilistic tiles.
+- [Spelunky Generator Lessons](https://tinysubversions.com/spelunkyGen/) (Darius Kazemi, 2013). An interactive breakdown of Spelunky's generator, step by step: the path walk, room types 0–3, templates and probabilistic tiles.
 - [Procedural Content Generation in Games](https://pcgbook.com/) (Noor Shaker, Julian Togelius, Mark J. Nelson, 2016). Chapter 3 covers constructive generation and chapter 5 grammars that, like room templates, separate structure from content.
 - [Practical Procedural Generation for Everyone](https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for) (Kate Compton, 2017). Why authored pieces plus generated structure produce more interesting results than raw randomness.
 

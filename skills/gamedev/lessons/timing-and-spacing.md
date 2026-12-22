@@ -56,7 +56,7 @@ Never ease the camera or the player's view; spacing tricks belong to objects and
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Principles of Traditional Animation Applied to 3D Computer Animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). The twelve principles, including timing and slow in and slow out, restated for computer animation.
+- [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). The twelve principles, including timing and slow in and slow out, restated for computer animation.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, The twelve principles of animation). The original account of timing, spacing and slow in and slow out.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Timing and spacing chapters). Charts showing how spacing, not frame count, sets the feel of a move.
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Easing and tweening applied to a simple game, before and after.

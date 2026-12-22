@@ -1,0 +1,3081 @@
+{
+ "1500-archers": {
+  "kind": "article",
+  "title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
+  "by": "Paul Bettner and Mark Terrano",
+  "year": 2001,
+  "venue": "GDC 2001; Game Developer",
+  "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond"
+ },
+ "155-postmortems-analysis": {
+  "kind": "paper",
+  "title": "\"What Went Right and What Went Wrong\": An Analysis of 155 Postmortems from Game Development",
+  "by": "Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird",
+  "year": 2016,
+  "venue": "ICSE 2016 Companion",
+  "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+  "doi": "10.1145/2889160.2889253"
+ },
+ "8-bit-8-bitish-graphics-outside-the-box": {
+  "kind": "talk",
+  "title": "8 Bit & '8 Bitish' Graphics-Outside the Box",
+  "by": "Mark Ferrari",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.youtube.com/watch?v=aMcJ1Jvtef0"
+ },
+ "8-frames-in-16ms": {
+  "kind": "talk",
+  "title": "8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'",
+  "by": "Michael Stallone (NetherRealm Studios)",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback"
+ },
+ "a-data-driven-game-object-system": {
+  "kind": "talk",
+  "title": "A Data-Driven Game Object System",
+  "by": "Scott Bilas",
+  "year": 2002,
+  "venue": "GDC 2002",
+  "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf"
+ },
+ "a-decade-in-retrospective-and-future": {
+  "kind": "article",
+  "title": "A decade in retrospective and future",
+  "by": "Juan Linietsky",
+  "year": 2020,
+  "venue": "godotengine.org",
+  "url": "https://godotengine.org/article/retrospective-and-future/"
+ },
+ "a-survey-of-temporal-antialiasing-techniques": {
+  "kind": "paper",
+  "title": "A Survey of Temporal Antialiasing Techniques",
+  "by": "Lei Yang, Shiqiu Liu, Marco Salvi",
+  "year": 2020,
+  "venue": "Eurographics 2020 (STAR), Computer Graphics Forum",
+  "doi": "10.1111/cgf.14018"
+ },
+ "a-trip-through-the-graphics-pipeline-2011": {
+  "kind": "article",
+  "title": "A trip through the Graphics Pipeline 2011",
+  "by": "Fabian Giesen",
+  "year": 2011,
+  "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/"
+ },
+ "adams-difficulty-modes": {
+  "kind": "article",
+  "title": "The Designer's Notebook: Difficulty Modes and Dynamic Difficulty Adjustment",
+  "by": "Ernest Adams",
+  "year": 2008,
+  "venue": "Game Developer (Gamasutra)",
+  "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment"
+ },
+ "adams-machinations-column": {
+  "kind": "article",
+  "title": "The Designer's Notebook: Machinations, A New Way to Design Game Mechanics",
+  "by": "Ernest Adams",
+  "year": 2012,
+  "url": "https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics"
+ },
+ "adding-counters-traces-to-unreal-insights-stats-system": {
+  "kind": "article",
+  "title": "Adding Counters & Traces to Unreal Insights & Stats System",
+  "by": "Tom Looman",
+  "year": 2026,
+  "venue": "tomlooman.com",
+  "url": "https://tomlooman.com/unreal-engine-profiling-stat-commands/"
+ },
+ "adopting-continuous-delivery-in-sea-of-thieves": {
+  "kind": "talk",
+  "title": "Adopting Continuous Delivery (In Sea of Thieves)",
+  "by": "Jafar Soltani",
+  "year": 2018,
+  "venue": "GDC",
+  "url": "https://www.youtube.com/watch?v=cKfz2nEgaX8"
+ },
+ "advanced-character-physics": {
+  "kind": "paper",
+  "title": "Advanced Character Physics",
+  "by": "Thomas Jakobsen (IO Interactive)",
+  "year": 2001,
+  "venue": "GDC 2001",
+  "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+ },
+ "advanced-collision-detection": {
+  "kind": "docs",
+  "title": "Advanced Collision Detection",
+  "by": "NVIDIA PhysX",
+  "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
+ },
+ "advanced-vr-rendering": {
+  "kind": "slides",
+  "title": "Advanced VR Rendering",
+  "by": "Alex Vlachos (Valve)",
+  "year": 2015,
+  "venue": "GDC 2015",
+  "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+ },
+ "advanced-vr-rendering-performance": {
+  "kind": "slides",
+  "title": "Advanced VR Rendering Performance",
+  "by": "Alex Vlachos (Valve)",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
+ },
+ "adventures-in-level-design": {
+  "kind": "paper",
+  "title": "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games",
+  "by": "Joris Dormans",
+  "year": 2010,
+  "venue": "PCGames 2010 workshop",
+  "url": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf"
+ },
+ "alpha-tested-magnification": {
+  "kind": "paper",
+  "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
+  "by": "Chris Green",
+  "year": 2007,
+  "venue": "SIGGRAPH 2007 Courses",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
+  "doi": "10.1145/1281500.1281665"
+ },
+ "an-image-synthesizer": {
+  "kind": "paper",
+  "title": "An Image Synthesizer",
+  "by": "Ken Perlin",
+  "year": 1985,
+  "venue": "SIGGRAPH 1985",
+  "doi": "10.1145/325165.325247"
+ },
+ "anatomy-of-an-enemy-attack-in-dark-souls-3": {
+  "kind": "article",
+  "title": "Anatomy of an Enemy Attack in Dark Souls 3",
+  "by": "Jerry Zhang",
+  "year": 2022,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3"
+ },
+ "animation-compression-library-acl": {
+  "kind": "code",
+  "title": "Animation Compression Library (ACL)",
+  "by": "Nicholas Frechette",
+  "year": 2017,
+  "url": "https://github.com/nfrechette/acl"
+ },
+ "animation-compression-table-of-contents": {
+  "kind": "article",
+  "title": "Animation Compression: Table of Contents",
+  "by": "Nicholas Frechette",
+  "year": 2016,
+  "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc"
+ },
+ "appearance-preserving-simplification": {
+  "kind": "paper",
+  "title": "Appearance-Preserving Simplification",
+  "by": "Jonathan Cohen, Marc Olano, Dinesh Manocha",
+  "year": 1998,
+  "venue": "SIGGRAPH 1998",
+  "doi": "10.1145/280814.280832"
+ },
+ "architecting-jolt-physics-for-horizon-forbidden-west": {
+  "kind": "talk",
+  "title": "Architecting Jolt Physics for 'Horizon Forbidden West'",
+  "by": "Jorrit Rouwe",
+  "year": 2022,
+  "url": "https://gdcvault.com/play/1027891/Canadian-Gaming-Technology-Conferences"
+ },
+ "architecture-of-jolt-physics": {
+  "kind": "docs",
+  "title": "Architecture of Jolt Physics",
+  "by": "Jolt Physics",
+  "url": "https://jrouwe.github.io/JoltPhysics/"
+ },
+ "asset-systems-and-scalability": {
+  "kind": "talk",
+  "title": "Asset Systems and Scalability",
+  "by": "Chris Butcher (Bungie), with Casey Muratori",
+  "year": 2016,
+  "venue": "Handmade Con 2016",
+  "url": "https://guide.handmadehero.org/hmcon/2016/03/"
+ },
+ "atari-video-computer-system-2600": {
+  "kind": "article",
+  "title": "Atari Video Computer System 2600",
+  "by": "Marko Mäkelä",
+  "venue": "www.ktverkko.fi",
+  "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html"
+ },
+ "automated-testing-for-league-of-legends": {
+  "kind": "article",
+  "title": "Automated Testing for League of Legends",
+  "by": "Jim Merrill (Riot Games)",
+  "year": 2016,
+  "venue": "Riot Games tech blog",
+  "url": "https://www.riotgames.com/en/news/automated-testing-league-legends"
+ },
+ "automated-testing-of-gameplay-features-in-sea-of-thieves": {
+  "kind": "talk",
+  "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+  "by": "Robert Masella (Rare)",
+  "year": 2019,
+  "venue": "GDC 2019 slides",
+  "url": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf"
+ },
+ "background-physics-and-math-of-shading": {
+  "kind": "paper",
+  "title": "Background: Physics and Math of Shading",
+  "by": "Naty Hoffman",
+  "year": 2013,
+  "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf"
+ },
+ "barycentrics-directx-shader-extension-samples": {
+  "kind": "docs",
+  "title": "Barycentrics DirectX® Shader Extension Samples",
+  "by": "AMD GPUOpen",
+  "url": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/"
+ },
+ "bernier-latency-compensation": {
+  "kind": "article",
+  "title": "Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization",
+  "by": "Yahn W. Bernier (Valve)",
+  "year": 2001,
+  "venue": "GDC 2001; Valve Developer Community",
+  "url": "https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization"
+ },
+ "best-practices-for-profiling-game-performance": {
+  "kind": "article",
+  "title": "Best practices for profiling game performance",
+  "by": "Unity Technologies",
+  "url": "https://unity.com/how-to/best-practices-for-profiling-game-performance"
+ },
+ "beyond-branching-narrative-structures": {
+  "kind": "article",
+  "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
+  "by": "Emily Short",
+  "year": 2016,
+  "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/"
+ },
+ "blender-editing-normals": {
+  "kind": "docs",
+  "title": "Editing Normals",
+  "by": "Blender Foundation",
+  "venue": "Blender manual",
+  "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html"
+ },
+ "blender-uvs": {
+  "kind": "docs",
+  "title": "UVs",
+  "by": "Blender Foundation",
+  "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+ },
+ "blending-in-detail": {
+  "kind": "article",
+  "title": "Blending in Detail",
+  "by": "Colin Barré-Brisebois and Stephen Hill",
+  "year": 2012,
+  "url": "https://blog.selfshadow.com/publications/blending-in-detail/"
+ },
+ "blocktober-dirty-bomb": {
+  "kind": "article",
+  "title": "Blocktober: Dirty Bomb",
+  "by": "Splash Damage",
+  "year": 2020,
+  "url": "https://splashdamage.com/?p=5172"
+ },
+ "bounding-volume-hierarchies": {
+  "kind": "book",
+  "title": "Bounding Volume Hierarchies",
+  "by": "Pharr, Jakob and Humphreys",
+  "url": "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies"
+ },
+ "box2d-collision-docs": {
+  "kind": "docs",
+  "title": "Collision",
+  "by": "Box2D",
+  "url": "https://box2d.org/documentation/md_collision.html"
+ },
+ "box2d-determinism": {
+  "kind": "docs",
+  "title": "Determinism",
+  "by": "Erin Catto",
+  "url": "https://box2d.org/posts/2024/08/determinism/"
+ },
+ "box2d-distance-c": {
+  "kind": "code",
+  "title": "Box2D distance.c",
+  "by": "Box2D",
+  "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
+ },
+ "box2d-documentation-simulation": {
+  "kind": "docs",
+  "title": "Box2D documentation: Simulation",
+  "by": "Erin Catto",
+  "year": 2024,
+  "url": "https://box2d.org/documentation/md_simulation.html"
+ },
+ "box2d-v3-solver-c": {
+  "kind": "code",
+  "title": "Box2D v3 solver.c",
+  "by": "Erin Catto",
+  "year": 2024,
+  "url": "https://github.com/erincatto/box2d/blob/main/src/solver.c"
+ },
+ "bsp-visible-surface-generation": {
+  "kind": "paper",
+  "title": "On visible surface generation by a priori tree structures",
+  "by": "Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor",
+  "year": 1980,
+  "venue": "ACM SIGGRAPH Computer Graphics 14(3) (SIGGRAPH '80)",
+  "doi": "10.1145/965105.807481"
+ },
+ "building-a-better-jump": {
+  "kind": "talk",
+  "title": "Math for Game Programmers: Building a Better Jump",
+  "by": "Kyle Pittman (Minor Key Games)",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building"
+ },
+ "building-a-better-jump-talk": {
+  "kind": "talk",
+  "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+  "by": "Squirrel Eiserloh",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing"
+ },
+ "burgess-iterative-level-design": {
+  "kind": "talk",
+  "title": "Joel Burgess: GDC 2014 Transcript: The Iterative Level Design Process Used to Ship Fallout 3 and Skyrim",
+  "by": "Joel Burgess",
+  "year": 2014,
+  "venue": "GDC 2014",
+  "url": "http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html"
+ },
+ "bx3d-engine-for-nes": {
+  "kind": "article",
+  "title": "BX3D Engine for NES",
+  "by": "Benj Edwards",
+  "year": 2026,
+  "venue": "BX Foundry",
+  "url": "https://www.bxfoundry.com/bx3d/"
+ },
+ "call-of-duty-advanced-warfare-post-processing": {
+  "kind": "talk",
+  "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
+  "by": "Jorge Jimenez (Activision)",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
+  "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare"
+ },
+ "capcom-sf-seminar-attack-composition": {
+  "kind": "article",
+  "title": "SF Seminar, Hour 9: The Basics of Attacking — Attack Composition",
+  "by": "Capcom (Shadaloo C.R.I.)",
+  "year": 2019,
+  "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en"
+ },
+ "car-physics-for-games": {
+  "kind": "article",
+  "title": "Car Physics for Games",
+  "by": "Marco Monster",
+  "year": 2003,
+  "url": "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html"
+ },
+ "cascaded-shadow-maps": {
+  "kind": "article",
+  "title": "Cascaded Shadow Maps",
+  "by": "Microsoft",
+  "year": 2020,
+  "venue": "Windows DirectX technical articles",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps"
+ },
+ "catto-computing-distance": {
+  "kind": "talk",
+  "title": "Computing Distance",
+  "by": "Erin Catto",
+  "year": 2010,
+  "url": "https://box2d.org/files/ErinCatto_GJK_GDC2010.pdf"
+ },
+ "catto-continuous-collision": {
+  "kind": "slides",
+  "title": "Continuous Collision",
+  "by": "Erin Catto (Box2D)",
+  "year": 2013,
+  "venue": "GDC 2013 Physics Tutorial",
+  "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf"
+ },
+ "celeste-forgiveness": {
+  "kind": "article",
+  "title": "Celeste & Forgiveness",
+  "by": "Maddy Thorson",
+  "year": 2020,
+  "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"
+ },
+ "celeste-player-cs": {
+  "kind": "code",
+  "title": "Celeste Player.cs",
+  "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
+  "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"
+ },
+ "chapter-32-broad-phase-collision-detection-with-cuda": {
+  "kind": "docs",
+  "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
+  "by": "NVIDIA",
+  "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
+ },
+ "cheat-proof-playout": {
+  "kind": "paper",
+  "title": "Cheat-Proof Playout for Centralized and Distributed Online Games",
+  "by": "Nathaniel E. Baughman, Brian Neil Levine",
+  "year": 2001,
+  "venue": "IEEE INFOCOM 2001",
+  "url": "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf",
+  "doi": "10.1109/INFCOM.2001.916692"
+ },
+ "clarity-in-league": {
+  "kind": "article",
+  "title": "Clarity in League",
+  "by": "Riot Games",
+  "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+ },
+ "clark-hierarchical-geometric-models": {
+  "kind": "paper",
+  "title": "Hierarchical Geometric Models for Visible Surface Algorithms",
+  "by": "James H. Clark",
+  "year": 1976,
+  "venue": "Communications of the ACM 19(10)",
+  "doi": "10.1145/360349.360354"
+ },
+ "classic-game-postmortem-maniac-mansion": {
+  "kind": "video",
+  "title": "Classic Game Postmortem: Maniac Mansion",
+  "by": "Ron Gilbert",
+  "year": 2011,
+  "venue": "GDC",
+  "url": "https://www.youtube.com/watch?v=WD64ExGHBWE"
+ },
+ "classic-tools-retrospective-unreal-editor": {
+  "kind": "article",
+  "title": "Classic Tools Retrospective: Tim Sweeney on the first version of the Unreal Editor",
+  "by": "David Lightbown",
+  "year": 2018,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/classic-tools-retrospective-tim-sweeney-on-the-first-version-of-the-unreal-editor"
+ },
+ "clustered-deferred-and-forward-shading": {
+  "kind": "paper",
+  "title": "Clustered Deferred and Forward Shading",
+  "by": "Ola Olsson, Markus Billeter, Ulf Assarsson",
+  "year": 2012,
+  "venue": "High-Performance Graphics 2012",
+  "url": "https://www.cse.chalmers.se/~uffe/clustered_shading_preprint.pdf",
+  "doi": "10.2312/EGGH/HPG12/087-096"
+ },
+ "clustered-shading-many-lights": {
+  "kind": "paper",
+  "title": "Real-time many-light management and shadows with clustered shading",
+  "by": "Ola Olsson, Emil Persson, Markus Billeter",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015 Courses",
+  "doi": "10.1145/2776880.2792712"
+ },
+ "code-vs-data-driven-displacement": {
+  "kind": "article",
+  "title": "Code vs Data Driven Displacement",
+  "by": "Daniel Holden",
+  "year": 2021,
+  "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement"
+ },
+ "common-techniques-to-improve-shadow-depth-maps": {
+  "kind": "article",
+  "title": "Common Techniques to Improve Shadow Depth Maps",
+  "by": "Microsoft",
+  "year": 2020,
+  "venue": "Windows DirectX technical articles",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps"
+ },
+ "comprehensible-rendering-of-3-d-shapes": {
+  "kind": "paper",
+  "title": "Comprehensible rendering of 3-D shapes",
+  "by": "Takafumi Saito, Tokiichiro Takahashi",
+  "year": 1990,
+  "venue": "SIGGRAPH 1990 (Computer Graphics 24(4))",
+  "doi": "10.1145/97880.97901"
+ },
+ "compute-based-gpu-particle-systems": {
+  "kind": "talk",
+  "title": "Advanced Visual Effects with DirectX 11: Compute-Based GPU Particle Systems",
+  "by": "Gareth Thomas (AMD)",
+  "year": 2014,
+  "venue": "GDC 2014",
+  "url": "https://www.gdcvault.com/play/1020002/Advanced-Visual-Effects-with-DirectX"
+ },
+ "computer-history-museum-spacewar": {
+  "kind": "article",
+  "title": "Spacewar!",
+  "by": "Computer History Museum",
+  "venue": "PDP-1 Restoration Project",
+  "url": "https://www.computerhistory.org/pdp-1/spacewar/"
+ },
+ "configurable-joint-unity-manual": {
+  "kind": "docs",
+  "title": "Configurable Joint (Unity manual)",
+  "by": "Unity Technologies",
+  "year": 2026,
+  "url": "https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/joints-section/create-configurable-joint/class-configurable-joint"
+ },
+ "copetti-nes-architecture": {
+  "kind": "article",
+  "title": "NES / Famicom Architecture",
+  "by": "Rodrigo Copetti",
+  "venue": "www.copetti.org",
+  "url": "https://www.copetti.org/writings/consoles/nes/"
+ },
+ "cyberpunk-2077-rt-overdrive": {
+  "kind": "talk",
+  "title": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further",
+  "by": "NVIDIA, CD PROJEKT RED",
+  "year": 2024,
+  "venue": "GDC 2024 (NVIDIA On-Demand)",
+  "url": "https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/"
+ },
+ "ddgi-ray-traced-irradiance-fields": {
+  "kind": "paper",
+  "title": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields",
+  "by": "Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, Morgan McGuire",
+  "year": 2019,
+  "venue": "Journal of Computer Graphics Techniques 8(2)",
+  "url": "https://jcgt.org/published/0008/02/01/"
+ },
+ "dead-blending": {
+  "kind": "article",
+  "title": "Dead Blending",
+  "by": "Daniel Holden",
+  "year": 2023,
+  "url": "https://www.theorangeduck.com/page/dead-blending"
+ },
+ "dealing-with-scope-change-in-heat-signature-and-gunpoint": {
+  "kind": "talk",
+  "title": "Dealing with Scope Change in Heat Signature and Gunpoint",
+  "by": "Tom Francis",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://www.youtube.com/watch?v=r4-O_7wSyAQ"
+ },
+ "deathmatch-map-design-the-architecture-of-flow": {
+  "kind": "article",
+  "title": "Deathmatch Map Design: The Architecture of Flow",
+  "by": "James Holloway",
+  "year": 2013,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow"
+ },
+ "decide-when-to-stop": {
+  "kind": "book-chapter",
+  "title": "Decide When to Stop",
+  "by": "Ryan Singer",
+  "venue": "Shape Up",
+  "url": "https://basecamp.com/shapeup/3.5-chapter-14"
+ },
+ "decoupled-look-back-prefix-scan": {
+  "kind": "paper",
+  "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back",
+  "by": "Duane Merrill, Michael Garland (NVIDIA)",
+  "year": 2016,
+  "venue": "NVIDIA Technical Report NVR-2016-002",
+  "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back"
+ },
+ "delta-force-terrain-and-biome": {
+  "kind": "talk",
+  "title": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile",
+  "by": "Lichuan Wang, Hang Jiao (TiMi Studio Group, Tencent Games)",
+  "year": 2025,
+  "venue": "GDC 2025",
+  "url": "https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf"
+ },
+ "deserts-of-kharak-determinism": {
+  "kind": "talk",
+  "title": "The Great Divide: Unique Visuals and Deterministic Gameplay in Deserts of Kharak",
+  "by": "Yossarian King (Blackbird Interactive)",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.youtube.com/watch?v=wwLW6CjswxM"
+ },
+ "destiny-2-asset-pipeline": {
+  "kind": "talk",
+  "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
+  "by": "Brandon Moro (Bungie)",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s"
+ },
+ "determinism-in-league-of-legends": {
+  "kind": "article",
+  "title": "Determinism in League of Legends: Fixing Divergences",
+  "by": "Rick Hoskinson",
+  "year": 2018,
+  "url": "https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences"
+ },
+ "deterministic-lockstep": {
+  "kind": "article",
+  "title": "Deterministic Lockstep",
+  "by": "Glenn Fiedler",
+  "year": 2014,
+  "venue": "Gaffer On Games",
+  "url": "https://gafferongames.com/post/deterministic_lockstep/"
+ },
+ "developers-speak-on-designing-game-artwork-for-crts": {
+  "kind": "article",
+  "title": "Developers Speak on Designing Game Artwork for CRTs",
+  "by": "CRT Database",
+  "url": "https://crtdatabase.com/articles/art-design"
+ },
+ "developing-your-own-replay-system": {
+  "kind": "article",
+  "title": "Developing Your Own Replay System",
+  "by": "Cyrille Wagner",
+  "year": 2004,
+  "venue": "Gamasutra (Game Developer)",
+  "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system"
+ },
+ "diablo-3-ragdolls": {
+  "kind": "talk",
+  "title": "Diablo 3 Ragdolls",
+  "by": "Erin Catto",
+  "year": 2012,
+  "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf"
+ },
+ "diablo-a-classic-game-postmortem": {
+  "kind": "talk",
+  "title": "'Diablo': A Classic Game Postmortem",
+  "by": "David Brevik",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.youtube.com/watch?v=VscdPA6sUkc"
+ },
+ "do-you-copy-dialog-system-and-tools-in-firewatch": {
+  "kind": "talk",
+  "title": "Do You Copy? Dialog System and Tools in 'Firewatch'",
+  "by": "William Armstrong, Patrick Ewing",
+  "year": 2017,
+  "venue": "GDC",
+  "url": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System"
+ },
+ "doom-2016-graphics-study": {
+  "kind": "article",
+  "title": "DOOM (2016) - Graphics Study",
+  "by": "Adrian Courrèges",
+  "year": 2016,
+  "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/"
+ },
+ "doom-engine-source-code-review": {
+  "kind": "article",
+  "title": "Doom Engine source code review",
+  "by": "Fabien Sanglard",
+  "year": 2010,
+  "venue": "fabiensanglard.net",
+  "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php"
+ },
+ "doom-source-d-net-c-lockstep-netplay": {
+  "kind": "code",
+  "title": "DOOM source: d_net.c — lockstep netplay",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c"
+ },
+ "doom-source-g-game-c": {
+  "kind": "code",
+  "title": "DOOM source: g_game.c",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c"
+ },
+ "doom-source-r-bsp-c-bsp-walk-and-solidsegs": {
+  "kind": "code",
+  "title": "DOOM source: r_bsp.c — BSP walk and solidsegs",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c"
+ },
+ "doom-source-r-main-c": {
+  "kind": "code",
+  "title": "DOOM source: r_main.c",
+  "by": "id Software",
+  "year": 1997,
+  "venue": "GitHub (id-Software/DOOM)",
+  "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c"
+ },
+ "dormans-engineering-emergence": {
+  "kind": "paper",
+  "title": "Engineering Emergence: Applied Theory for Game Design (PhD thesis, chapters on Machinations)",
+  "by": "Joris Dormans",
+  "year": 2012,
+  "venue": "University of Amsterdam",
+  "url": "https://eprints.illc.uva.nl/id/document/11998"
+ },
+ "dota-2-workshop-character-art-guide": {
+  "kind": "docs",
+  "title": "Dota 2 Workshop — Character Art Guide",
+  "by": "Valve",
+  "venue": "Steam Support",
+  "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935"
+ },
+ "dreamscaper-killer-combat-on-an-indie-budget": {
+  "kind": "talk",
+  "title": "Dreamscaper: Killer Combat on an Indie Budget",
+  "by": "Ian Cofino (Afterburner Studios)",
+  "year": 2022,
+  "venue": "GDC 2022",
+  "url": "https://www.youtube.com/watch?v=3Omb5exWpd4"
+ },
+ "dungeon-generation-in-unexplored": {
+  "kind": "article",
+  "title": "Dungeon Generation in Unexplored",
+  "by": "Boris the Brave",
+  "year": 2021,
+  "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/"
+ },
+ "edge-avoiding-a-trous-wavelet-transform-for-fast-global": {
+  "kind": "paper",
+  "title": "Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering",
+  "by": "Holger Dammertz, Daniel Sewtz, Johannes Hanika, Hendrik P. A. Lensch",
+  "year": 2010,
+  "venue": "High Performance Graphics 2010",
+  "url": "https://jo.dreggn.org/home/2010_atrous.pdf"
+ },
+ "efficient-gpu-screen-space-ray-tracing": {
+  "kind": "paper",
+  "title": "Efficient GPU Screen-Space Ray Tracing",
+  "by": "Morgan McGuire, Michael Mara",
+  "year": 2014,
+  "venue": "Journal of Computer Graphics Techniques 3(4)",
+  "url": "https://jcgt.org/published/0003/04/04/"
+ },
+ "evaluating-competitive-game-balance-with-restricted-play": {
+  "kind": "paper",
+  "title": "Evaluating Competitive Game Balance with Restricted Play",
+  "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popović",
+  "year": 2012,
+  "venue": "AIIDE 2012",
+  "url": "https://homes.cs.washington.edu/~zoran/jaffe2012ecg.pdf",
+  "doi": "10.1609/aiide.v8i1.12513"
+ },
+ "evidence-based-scheduling": {
+  "kind": "article",
+  "title": "Evidence Based Scheduling",
+  "by": "Joel Spolsky",
+  "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/"
+ },
+ "exploring-htn-planners-through-example": {
+  "kind": "book-chapter",
+  "title": "Exploring HTN Planners through Example",
+  "by": "Troy Humphreys",
+  "year": 2013,
+  "venue": "Game AI Pro, ch. 12",
+  "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
+ },
+ "exploring-raytraced-future-in-metro-exodus": {
+  "kind": "slides",
+  "title": "Exploring Raytraced Future in Metro Exodus",
+  "by": "Oles Shyshkovtsov, Sergei Karmalsky, Benjamin Archard (4A Games) and Dmitry Zhdan (NVIDIA)",
+  "year": 2019,
+  "venue": "GDC/GTC 2019 slides (NVIDIA)",
+  "url": "https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf"
+ },
+ "exploring-the-planning-fallacy": {
+  "kind": "paper",
+  "title": "Exploring the \"Planning Fallacy\": Why People Underestimate Their Task Completion Times",
+  "by": "Roger Buehler, Dale Griffin and Michael Ross",
+  "year": 1994,
+  "venue": "Journal of Personality and Social Psychology 67(3)",
+  "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+  "doi": "10.1037/0022-3514.67.3.366"
+ },
+ "fabrik-paper": {
+  "kind": "paper",
+  "title": "FABRIK: A fast, iterative solver for the Inverse Kinematics problem",
+  "by": "Andreas Aristidou, Joan Lasenby",
+  "year": 2011,
+  "venue": "Graphical Models",
+  "url": "http://www.andreasaristidou.com/publications/papers/FABRIK.pdf",
+  "doi": "10.1016/j.gmod.2011.05.003"
+ },
+ "factors-influencing-the-latency-of-simple-reaction-time": {
+  "kind": "paper",
+  "title": "Factors influencing the latency of simple reaction time",
+  "by": "David L. Woods, John M. Wyma, E. William Yund, Timothy J. Herron, Bruce Reed",
+  "year": 2015,
+  "venue": "Frontiers in Human Neuroscience 9",
+  "doi": "10.3389/fnhum.2015.00131"
+ },
+ "fast-and-simple-physics-using-sequential-impulses": {
+  "kind": "talk",
+  "title": "Fast and Simple Physics using Sequential Impulses",
+  "by": "Erin Catto (Crystal Dynamics)",
+  "year": 2006,
+  "venue": "GDC 2006",
+  "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf"
+ },
+ "fast-poisson-disk-sampling-in-arbitrary-dimensions": {
+  "kind": "paper",
+  "title": "Fast Poisson disk sampling in arbitrary dimensions",
+  "by": "Robert Bridson",
+  "year": 2007,
+  "venue": "SIGGRAPH 2007 sketches",
+  "url": "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf"
+ },
+ "fear-three-states-and-a-plan": {
+  "kind": "paper",
+  "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+  "by": "Jeff Orkin",
+  "year": 2006,
+  "venue": "GDC 2006",
+  "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf"
+ },
+ "fidelityfx-super-resolution-2-fsr2-technique-guide": {
+  "kind": "docs",
+  "title": "FidelityFX Super Resolution 2 (FSR2) technique guide",
+  "by": "AMD GPUOpen",
+  "year": 2026,
+  "venue": "FidelityFX SDK manual",
+  "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/"
+ },
+ "filmic-tonemapping-operators": {
+  "kind": "article",
+  "title": "Filmic Tonemapping Operators",
+  "by": "John Hable",
+  "year": 2010,
+  "url": "http://filmicworlds.com/blog/filmic-tonemapping-operators/"
+ },
+ "finishing-a-game": {
+  "kind": "article",
+  "title": "Finishing a Game",
+  "by": "Derek Yu",
+  "venue": "Make Games",
+  "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game"
+ },
+ "finishing-the-first-tree": {
+  "kind": "talk",
+  "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+  "by": "David Wehle",
+  "year": 2019,
+  "venue": "GDC",
+  "url": "https://www.youtube.com/watch?v=g5f7yixtQPc"
+ },
+ "fix-your-timestep": {
+  "kind": "article",
+  "title": "Fix Your Timestep!",
+  "by": "Glenn Fiedler",
+  "year": 2004,
+  "url": "https://gafferongames.com/post/fix_your_timestep/"
+ },
+ "flatbuffers-evolution": {
+  "kind": "docs",
+  "title": "Evolution",
+  "by": "FlatBuffers",
+  "url": "https://flatbuffers.dev/evolution/"
+ },
+ "floating-point-determinism": {
+  "kind": "article",
+  "title": "Floating Point Determinism",
+  "by": "Glenn Fiedler",
+  "year": 2010,
+  "venue": "Gaffer On Games",
+  "url": "https://gafferongames.com/post/floating_point_determinism/"
+ },
+ "flow-in-games-and-everything-else": {
+  "kind": "paper",
+  "title": "Flow in games (and everything else)",
+  "by": "Jenova Chen",
+  "year": 2007,
+  "venue": "Communications of the ACM 50(4)",
+  "doi": "10.1145/1232743.1232769"
+ },
+ "footskate-cleanup-for-motion-capture-editing": {
+  "kind": "paper",
+  "title": "Footskate Cleanup for Motion Capture Editing",
+  "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
+  "year": 2002,
+  "venue": "Symposium on Computer Animation 2002",
+  "url": "https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/",
+  "doi": "10.1145/545261.545277"
+ },
+ "forgiveness-mechanics": {
+  "kind": "talk",
+  "title": "Forgiveness Mechanics: Reading Minds for Responsive Gameplay",
+  "by": "Seth Coster (Butterscotch Shenanigans)",
+  "year": 2020,
+  "venue": "GDC 2020",
+  "url": "https://www.youtube.com/watch?v=HCnZhs-92j0"
+ },
+ "formal-abstract-design-tools": {
+  "kind": "article",
+  "title": "Formal Abstract Design Tools",
+  "by": "Doug Church",
+  "year": 1999,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/formal-abstract-design-tools"
+ },
+ "frame-pacing-library": {
+  "kind": "docs",
+  "title": "Frame Pacing library",
+  "by": "Android Developers",
+  "url": "https://developer.android.com/games/sdk/frame-pacing"
+ },
+ "friday-facts-366-the-only-way-to-go-fast-is-to-go-well": {
+  "kind": "article",
+  "title": "Friday Facts #366 - The only way to go fast, is to go well!",
+  "by": "kovarex (Wube Software)",
+  "year": 2021,
+  "venue": "Factorio blog",
+  "url": "https://factorio.com/blog/post/fff-366"
+ },
+ "gag-no-information-by-sound-alone": {
+  "kind": "article",
+  "title": "Ensure no essential information is conveyed by sounds alone",
+  "by": "Game Accessibility Guidelines",
+  "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/"
+ },
+ "game-accessibility-guidelines-full-list": {
+  "kind": "article",
+  "title": "Game Accessibility Guidelines: Full list",
+  "by": "Game Accessibility Guidelines",
+  "url": "https://gameaccessibilityguidelines.com/full-list/"
+ },
+ "game-industry-problems-gray-literature": {
+  "kind": "paper",
+  "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+  "by": "Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc",
+  "year": 2020,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2009.02440"
+ },
+ "gamefest-how-halo-3s-lots-and-lots-of-sparks-got-made": {
+  "kind": "article",
+  "title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made",
+  "by": "Christian Nutt, Chris Remo, on a talk by Steve Scott (Bungie)",
+  "year": 2008,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made"
+ },
+ "gdc-2005-proceeding-handling-complexity-in-the-halo-2-ai": {
+  "kind": "article",
+  "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
+  "by": "Damian Isla",
+  "year": 2005,
+  "venue": "Game Developer (Gamasutra)",
+  "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai"
+ },
+ "gdc-2018-how-to-light-a-level-slides-and-transcript": {
+  "kind": "article",
+  "title": "GDC 2018: How To Light A Level, slides and transcript",
+  "by": "Robert Yang",
+  "year": 2018,
+  "url": "https://www.blog.radiator.debacle.us/2018/03/gdc-2018-how-to-light-level-slides-and.html"
+ },
+ "gdc-sid-meiers-lessons-on-gamer-psychology": {
+  "kind": "article",
+  "title": "GDC: Sid Meier's Lessons On Gamer Psychology",
+  "by": "Kris Graft",
+  "year": 2010,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology"
+ },
+ "gears-of-war-inertialization": {
+  "kind": "talk",
+  "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
+  "by": "David Bollo (Microsoft)",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation"
+ },
+ "geometry-clipmaps": {
+  "kind": "paper",
+  "title": "Geometry clipmaps: terrain rendering using nested regular grids",
+  "by": "Frank Losasso, Hugues Hoppe",
+  "year": 2004,
+  "venue": "ACM Transactions on Graphics 23(3), SIGGRAPH 2004",
+  "url": "https://hhoppe.com/proj/geomclipmap/",
+  "doi": "10.1145/1015706.1015799"
+ },
+ "get-one-piece-done": {
+  "kind": "book-chapter",
+  "title": "Get One Piece Done",
+  "by": "Ryan Singer",
+  "venue": "Shape Up",
+  "url": "https://basecamp.com/shapeup/3.2-chapter-11"
+ },
+ "ggpo-developer-guide": {
+  "kind": "docs",
+  "title": "GGPO Developer Guide",
+  "by": "Tony Cannon and GGPO contributors",
+  "year": 2019,
+  "venue": "GitHub (pond3r/ggpo)",
+  "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md"
+ },
+ "ggpo-good-game-peace-out-rollback-network-sdk": {
+  "kind": "code",
+  "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
+  "by": "Tony Cannon and GGPO contributors",
+  "venue": "GitHub (pond3r/ggpo)",
+  "url": "https://github.com/pond3r/ggpo"
+ },
+ "ghost-of-tsushima-melee-combat": {
+  "kind": "talk",
+  "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+  "by": "Chris Zimmerman (Sucker Punch)",
+  "year": 2021,
+  "venue": "GDC 2021",
+  "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I"
+ },
+ "godot-characterbody2d": {
+  "kind": "docs",
+  "title": "CharacterBody2D",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html"
+ },
+ "godot-environment-and-post-processing": {
+  "kind": "docs",
+  "title": "Environment and post-processing",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html"
+ },
+ "godot-exporting-projects": {
+  "kind": "docs",
+  "title": "Exporting projects",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html"
+ },
+ "godot-high-level-multiplayer": {
+  "kind": "docs",
+  "title": "High-level multiplayer",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+ },
+ "godot-idle-and-physics-processing": {
+  "kind": "docs",
+  "title": "Idle and Physics Processing",
+  "by": "Godot Engine",
+  "venue": "Godot Engine documentation",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+ },
+ "godot-inputmap": {
+  "kind": "docs",
+  "title": "InputMap",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
+ },
+ "godot-license": {
+  "kind": "docs",
+  "title": "License",
+  "by": "Godot Engine contributors",
+  "year": 2026,
+  "venue": "godotengine.org",
+  "url": "https://godotengine.org/license/"
+ },
+ "godot-multiple-resolutions": {
+  "kind": "docs",
+  "title": "Multiple resolutions",
+  "by": "Godot Engine",
+  "venue": "Godot manual",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+ },
+ "godot-overview-of-debugging-tools": {
+  "kind": "docs",
+  "title": "Overview of debugging tools",
+  "by": "Godot Engine contributors",
+  "year": 2026,
+  "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html"
+ },
+ "godot-overview-of-renderers": {
+  "kind": "docs",
+  "title": "Overview of renderers",
+  "by": "Godot Engine contributors",
+  "year": 2024,
+  "venue": "Godot Engine documentation",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html"
+ },
+ "godot-ragdoll-system": {
+  "kind": "docs",
+  "title": "Ragdoll System (Godot manual)",
+  "by": "Godot Engine contributors",
+  "year": 2026,
+  "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
+ },
+ "godot-saving-games": {
+  "kind": "docs",
+  "title": "Saving games",
+  "by": "Godot Engine",
+  "year": 2026,
+  "venue": "Godot Engine (stable) documentation",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+ },
+ "godot-spatial-shaders": {
+  "kind": "docs",
+  "title": "Spatial shaders",
+  "by": "Godot Engine contributors",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+ },
+ "godot-using-signals": {
+  "kind": "docs",
+  "title": "Using signals",
+  "by": "Godot Engine contributors",
+  "venue": "Godot Engine documentation",
+  "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"
+ },
+ "godot-vehiclewheel3d": {
+  "kind": "docs",
+  "title": "Godot: VehicleWheel3D",
+  "by": "Godot Engine",
+  "url": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html"
+ },
+ "gooch-technical-illustration-lighting": {
+  "kind": "paper",
+  "title": "A non-photorealistic lighting model for automatic technical illustration",
+  "by": "Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen",
+  "year": 1998,
+  "venue": "SIGGRAPH 1998",
+  "doi": "10.1145/280814.280950"
+ },
+ "gpp-game-loop": {
+  "kind": "book-chapter",
+  "title": "Game Loop",
+  "by": "Robert Nystrom",
+  "year": 2014,
+  "venue": "Game Programming Patterns (web edition)",
+  "url": "https://gameprogrammingpatterns.com/game-loop.html"
+ },
+ "gpp-state": {
+  "kind": "book-chapter",
+  "title": "State",
+  "by": "Robert Nystrom",
+  "year": 2014,
+  "venue": "Game Programming Patterns (web edition)",
+  "url": "https://gameprogrammingpatterns.com/state.html"
+ },
+ "gpp-type-object": {
+  "kind": "book-chapter",
+  "title": "Type Object",
+  "by": "Robert Nystrom",
+  "year": 2014,
+  "venue": "Game Programming Patterns (web edition)",
+  "url": "https://gameprogrammingpatterns.com/type-object.html"
+ },
+ "gpp-update-method": {
+  "kind": "book",
+  "title": "Update Method",
+  "by": "Robert Nystrom",
+  "year": 2014,
+  "venue": "Game Programming Patterns (web edition)",
+  "url": "https://gameprogrammingpatterns.com/update-method.html"
+ },
+ "gpu-driven-rendering-pipelines": {
+  "kind": "slides",
+  "title": "GPU-Driven Rendering Pipelines",
+  "by": "Ulrich Haar, Sebastian Aaltonen (Ubisoft)",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+ },
+ "gradient-estimation-adaptive-temporal-filtering": {
+  "kind": "paper",
+  "title": "Gradient Estimation for Real-time Adaptive Temporal Filtering",
+  "by": "Christoph Schied, Christoph Peters, Carsten Dachsbacher",
+  "year": 2018,
+  "venue": "Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(2) (HPG 2018)",
+  "url": "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf",
+  "doi": "10.1145/3233301"
+ },
+ "gta-iv-euphoria": {
+  "kind": "article",
+  "title": "Product: Grand Theft Auto IV Using NaturalMotion's Euphoria",
+  "by": "Brandon Boyer",
+  "year": 2007,
+  "url": "https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria"
+ },
+ "guilty-gear-toon-line-control-techniques-eng-ver": {
+  "kind": "slides",
+  "title": "Guilty Gear Toon Line Control Techniques [ENG ver.]",
+  "by": "Junya C. Motomura (Arc System Works)",
+  "year": 2025,
+  "venue": "ASW Academy",
+  "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng"
+ },
+ "guiltygear-xrds-art-style": {
+  "kind": "talk",
+  "title": "GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D",
+  "by": "Junya Christopher Motomura (Arc System Works)",
+  "year": 2015,
+  "venue": "GDC 2015",
+  "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E"
+ },
+ "hades-narrative-rewards": {
+  "kind": "article",
+  "title": "How Supergiant weaves narrative rewards into Hades' cycle of perpetual death",
+  "by": "Alissa McAloon",
+  "year": 2020,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death"
+ },
+ "hairibar-ragdoll-powered-ragdolls-for-unity": {
+  "kind": "code",
+  "title": "Hairibar.Ragdoll: powered ragdolls for Unity",
+  "by": "Aitor Iribar",
+  "year": 2021,
+  "url": "https://github.com/hairibar/Hairibar.Ragdoll"
+ },
+ "half-life-2-valve-source-shading": {
+  "kind": "talk",
+  "title": "Half-Life 2 / Valve Source Shading",
+  "by": "Gary McTaggart",
+  "year": 2004,
+  "venue": "GDC 2004",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf"
+ },
+ "half-life-sdk-schedule-cpp": {
+  "kind": "code",
+  "title": "Half-Life SDK: schedule.cpp",
+  "by": "Valve",
+  "year": 1999,
+  "venue": "GitHub (ValveSoftware/halflife)",
+  "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp"
+ },
+ "halo-3-ai-objectives": {
+  "kind": "slides",
+  "title": "Building a Better Battle: The Halo 3 AI Objectives System",
+  "by": "Damián Isla",
+  "year": 2008,
+  "venue": "GDC 2008, slides",
+  "url": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf"
+ },
+ "halo-3-how-microsoft-labs-invented-a-new-science-of-play": {
+  "kind": "article",
+  "title": "Halo 3: How Microsoft Labs Invented a New Science of Play",
+  "by": "Clive Thompson",
+  "year": 2007,
+  "venue": "Wired",
+  "url": "https://www.wired.com/2007/08/ff-halo-2/"
+ },
+ "handbook-for-new-employees": {
+  "kind": "docs",
+  "title": "Handbook for New Employees",
+  "by": "Valve",
+  "year": 2012,
+  "url": "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf"
+ },
+ "hierarchical-z-buffer-visibility": {
+  "kind": "paper",
+  "title": "Hierarchical Z-Buffer Visibility",
+  "by": "Ned Greene, Michael Kass, Gavin Miller",
+  "year": 1993,
+  "venue": "SIGGRAPH 1993",
+  "doi": "10.1145/166117.166147"
+ },
+ "hierarchical-z-map-based-occlusion-culling": {
+  "kind": "article",
+  "title": "Hierarchical-Z map based occlusion culling",
+  "by": "Daniel Rákos (RasterGrid)",
+  "year": 2010,
+  "url": "https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/"
+ },
+ "high-quality-temporal-supersampling": {
+  "kind": "slides",
+  "title": "High Quality Temporal Supersampling",
+  "by": "Brian Karis (Epic Games)",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2014/epic/TemporalAA.pptx"
+ },
+ "high-speed-off-screen-particles-gpu-gems-3-ch-23": {
+  "kind": "book-chapter",
+  "title": "High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)",
+  "by": "Iain Cantlay (NVIDIA)",
+  "year": 2007,
+  "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles"
+ },
+ "horizon-zero-dawn-cloudscapes": {
+  "kind": "talk",
+  "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
+  "by": "Andrew Schneider and Nathan Vos (Guerrilla)",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf"
+ },
+ "how-to-prototype-a-game-in-under-7-days": {
+  "kind": "article",
+  "title": "How to Prototype a Game in Under 7 Days",
+  "by": "Kyle Gray, Kyle Gabler, Shalin Shodhan, Matt Kucic",
+  "year": 2005,
+  "url": "https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days"
+ },
+ "hullett-science-of-level-design": {
+  "kind": "paper",
+  "title": "The Science of Level Design: Design Patterns and Analysis of Player Behavior in First-Person Shooter Levels",
+  "by": "Kenneth M. Hullett",
+  "year": 2012,
+  "venue": "University of California, Santa Cruz",
+  "url": "https://escholarship.org/uc/item/1m25b5j5.pdf"
+ },
+ "hybrid-rendering-for-real-time-ray-tracing": {
+  "kind": "chapter",
+  "title": "Hybrid Rendering for Real-Time Ray Tracing",
+  "by": "Colin Barre-Brisebois, Henrik Halen, Graham Wihlidal, Andrew Lauritzen, Jasper Bekkers, Tomasz Stachowiak, Johan Andersson",
+  "year": 2019,
+  "venue": "Ray Tracing Gems, ch. 25 (SEED / EA)",
+  "url": "https://media.contentapi.ea.com/content/dam/ea/seed/presentations/2019-ray-tracing-gems-chapter-25-barre-brisebois-et-al.pdf"
+ },
+ "i-shot-you-first-gdc-vault": {
+  "kind": "talk",
+  "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+  "by": "David Aldridge (Bungie)",
+  "year": 2011,
+  "venue": "GDC 2011",
+  "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking"
+ },
+ "i-shot-you-first-video": {
+  "kind": "talk",
+  "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
+  "by": "David Aldridge (Bungie)",
+  "year": 2011,
+  "venue": "GDC 2011",
+  "url": "https://www.youtube.com/watch?v=h47zZrqjgLc"
+ },
+ "idtech-666": {
+  "kind": "talk",
+  "title": "The devil is in the details: idTech 666",
+  "by": "Tiago Sousa, Jean Geffroy",
+  "year": 2016,
+  "venue": "SIGGRAPH 2016 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf"
+ },
+ "illumination-for-computer-generated-pictures": {
+  "kind": "paper",
+  "title": "Illumination for computer generated pictures",
+  "by": "Bui Tuong Phong",
+  "year": 1975,
+  "venue": "Communications of the ACM 18(6)",
+  "doi": "10.1145/360825.360839"
+ },
+ "improving-ai-decision-modeling-through-utility-theory": {
+  "kind": "talk",
+  "title": "Improving AI Decision Modeling Through Utility Theory",
+  "by": "Dave Mark, Kevin Dill",
+  "year": 2010,
+  "venue": "GDC 2010 AI Summit",
+  "url": "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through"
+ },
+ "improving-noise": {
+  "kind": "paper",
+  "title": "Improving Noise",
+  "by": "Ken Perlin",
+  "year": 2002,
+  "venue": "SIGGRAPH 2002",
+  "doi": "10.1145/566654.566636"
+ },
+ "indiana-jones-strand-hair": {
+  "kind": "talk",
+  "title": "Strand-based hair and fur in Indiana Jones and the Great Circle",
+  "by": "Sergei Kulikov",
+  "year": 2025,
+  "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+  "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf"
+ },
+ "inside-quake-visible-surface-determination": {
+  "kind": "book-chapter",
+  "title": "Inside Quake: Visible-Surface Determination",
+  "by": "Michael Abrash",
+  "year": 1997,
+  "venue": "Graphics Programming Black Book, Ch. 64",
+  "url": "https://valvedev.info/archives/abrash/chap64.html"
+ },
+ "inside-rockstar-north-the-tech": {
+  "kind": "article",
+  "title": "Inside Rockstar North - Part 3: The Tech",
+  "by": "MCV/DEVELOP, with Adam Fowler and Phil Hooker",
+  "year": 2013,
+  "url": "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/"
+ },
+ "integrating-narrative-and-design": {
+  "kind": "talk",
+  "title": "Integrating Narrative and Design: A Portal Post-Mortem",
+  "by": "Kim Swift, Erik Wolpaw",
+  "year": 2008,
+  "venue": "GDC 2008",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf"
+ },
+ "integrating-realistic-soft-shadows-into-your-game-engine": {
+  "kind": "whitepaper",
+  "title": "Integrating Realistic Soft Shadows Into Your Game Engine",
+  "by": "Kevin Myers, Randima Fernando and Louis Bavoil",
+  "year": 2008,
+  "url": "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf"
+ },
+ "integration-basics": {
+  "kind": "article",
+  "title": "Integration Basics",
+  "by": "Glenn Fiedler",
+  "year": 2004,
+  "url": "https://gafferongames.com/post/integration_basics/"
+ },
+ "into-the-breach-road-to-the-igf": {
+  "kind": "article",
+  "title": "Road to the IGF: Subset Games' Into the Breach",
+  "by": "Joel Couture, with Justin Ma",
+  "year": 2018,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-"
+ },
+ "introduction-to-turing-mesh-shaders": {
+  "kind": "article",
+  "title": "Introduction to Turing Mesh Shaders",
+  "by": "Christoph Kubisch (NVIDIA)",
+  "year": 2018,
+  "venue": "NVIDIA Technical Blog",
+  "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/"
+ },
+ "inverse-kinematics-returns-to-godot-4-6": {
+  "kind": "article",
+  "title": "Inverse Kinematics Returns to Godot 4.6",
+  "by": "Silc Renew",
+  "year": 2025,
+  "url": "https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/"
+ },
+ "invisible-intuition": {
+  "kind": "talk",
+  "title": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players",
+  "by": "David Shaver",
+  "year": 2018,
+  "venue": "GDC 2018, director's cut slides",
+  "url": "http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf"
+ },
+ "irradiance-environment-maps": {
+  "kind": "paper",
+  "title": "An Efficient Representation for Irradiance Environment Maps",
+  "by": "Ravi Ramamoorthi, Pat Hanrahan",
+  "year": 2001,
+  "venue": "SIGGRAPH 2001",
+  "url": "https://graphics.stanford.edu/papers/envmap/",
+  "doi": "10.1145/383259.383317"
+ },
+ "jolt-physics-documentation-constraint-motors": {
+  "kind": "docs",
+  "title": "Jolt Physics documentation: constraint motors",
+  "by": "Jorrit Rouwe",
+  "url": "https://jrouwe.github.io/JoltPhysics/#constraint-motors"
+ },
+ "jolt-physics-ragdoll-h": {
+  "kind": "code",
+  "title": "Jolt Physics: Ragdoll.h",
+  "by": "Jorrit Rouwe",
+  "year": 2026,
+  "url": "https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Ragdoll/Ragdoll.h"
+ },
+ "juice-it-or-lose-it-gdc-vault": {
+  "kind": "talk",
+  "title": "Juice It or Lose It",
+  "by": "Martin Jonasson, Petri Purho",
+  "year": 2012,
+  "venue": "GDC Europe 2012",
+  "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose"
+ },
+ "juice-it-or-lose-it-video": {
+  "kind": "talk",
+  "title": "Juice It or Lose It",
+  "by": "Martin Jonasson, Petri Purho",
+  "year": 2012,
+  "venue": "GDC Europe / Nordic Game",
+  "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg"
+ },
+ "karras-parallel-bvh-construction": {
+  "kind": "paper",
+  "title": "Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees",
+  "by": "Tero Karras",
+  "year": 2012,
+  "venue": "High-Performance Graphics 2012",
+  "doi": "10.2312/EGGH/HPG12/033-037"
+ },
+ "lasseter-principles-of-animation": {
+  "kind": "paper",
+  "title": "Principles of traditional animation applied to 3D computer animation",
+  "by": "John Lasseter",
+  "year": 1987,
+  "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
+  "doi": "10.1145/37402.37407"
+ },
+ "learned-motion-matching": {
+  "kind": "paper",
+  "title": "Learned Motion Matching",
+  "by": "Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa",
+  "year": 2020,
+  "venue": "SIGGRAPH 2020",
+  "url": "https://theorangeduck.com/page/learned-motion-matching",
+  "doi": "10.1145/3386569.3392440"
+ },
+ "learnopengl-hdr": {
+  "kind": "article",
+  "title": "HDR",
+  "by": "Joey de Vries",
+  "year": 2016,
+  "url": "https://learnopengl.com/Advanced-Lighting/HDR"
+ },
+ "leblanc-feedback-systems": {
+  "kind": "slides",
+  "title": "Formal Design Tools: Feedback Systems and the Dramatic Structure of Competition",
+  "by": "Marc LeBlanc",
+  "year": 1999,
+  "venue": "GDC 1999",
+  "url": "http://algorithmancy.8kindsoffun.com/cgdc99.ppt"
+ },
+ "level-2-numeric-relationships": {
+  "kind": "article",
+  "title": "Level 2: Numeric Relationships",
+  "by": "Ian Schreiber",
+  "year": 2010,
+  "venue": "Game Balance Concepts (online course)",
+  "url": "https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/"
+ },
+ "level-3-transitive-mechanics-and-cost-curves": {
+  "kind": "article",
+  "title": "Level 3: Transitive Mechanics and Cost Curves",
+  "by": "Ian Schreiber",
+  "year": 2010,
+  "venue": "Game Balance Concepts (online course)",
+  "url": "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/"
+ },
+ "level-design-book-blockout": {
+  "kind": "book-chapter",
+  "title": "The Level Design Book: Blockout",
+  "by": "The Level Design Book",
+  "venue": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/blockout"
+ },
+ "level-design-book-lighting": {
+  "kind": "article",
+  "title": "The Level Design Book: Lighting",
+  "by": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/lighting"
+ },
+ "level-design-book-metrics": {
+  "kind": "article",
+  "title": "The Level Design Book: Metrics",
+  "by": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/blockout/metrics"
+ },
+ "level-design-book-playtesting": {
+  "kind": "article",
+  "title": "The Level Design Book: Playtesting",
+  "by": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/blockout/playtesting"
+ },
+ "level-design-book-playtesting-article": {
+  "kind": "article",
+  "title": "The Level Design Book: Flow",
+  "by": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/layout/flow"
+ },
+ "level-design-book-wayfinding": {
+  "kind": "article",
+  "title": "The Level Design Book: Wayfinding",
+  "by": "The Level Design Book",
+  "url": "https://book.leveldesignbook.com/process/blockout/wayfinding"
+ },
+ "linearly-transformed-cosines": {
+  "kind": "paper",
+  "title": "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines",
+  "by": "Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt",
+  "year": 2016,
+  "venue": "ACM SIGGRAPH 2016",
+  "url": "https://eheitzresearch.wordpress.com/415-2/"
+ },
+ "loops-and-arcs": {
+  "kind": "article",
+  "title": "Loops and Arcs",
+  "by": "Daniel Cook",
+  "year": 2012,
+  "venue": "Lostgarden",
+  "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/"
+ },
+ "loot-boxes-and-problem-gambling": {
+  "kind": "paper",
+  "title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
+  "by": "David Zendle, Paul Cairns",
+  "year": 2018,
+  "venue": "PLOS ONE 13(11)",
+  "doi": "10.1371/journal.pone.0206767"
+ },
+ "ltc-code-ltc-reference-implementation-and-webgl-demos": {
+  "kind": "code",
+  "title": "ltc_code: LTC reference implementation and WebGL demos",
+  "by": "Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt",
+  "url": "https://github.com/selfshadow/ltc_code"
+ },
+ "lumen-siggraph-2022": {
+  "kind": "talk",
+  "title": "Lumen: Real-time Global Illumination in Unreal Engine 5",
+  "by": "Daniel Wright et al.",
+  "year": 2022,
+  "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf"
+ },
+ "machinations-documentation": {
+  "kind": "docs",
+  "title": "Machinations documentation",
+  "by": "Machinations",
+  "year": 2024,
+  "venue": "docs.machinations.io",
+  "url": "https://docs.machinations.io/"
+ },
+ "making-maps-with-noise-functions": {
+  "kind": "article",
+  "title": "Making maps with noise functions",
+  "by": "Amit Patel",
+  "year": 2015,
+  "url": "https://www.redblobgames.com/maps/terrain-from-noise/"
+ },
+ "mali-tile-based-rendering": {
+  "kind": "article",
+  "title": "The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering",
+  "by": "Peter Harris (Arm)",
+  "year": 2014,
+  "venue": "Arm Community blog",
+  "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering"
+ },
+ "mda-a-formal-approach-to-game-design-and-game-research": {
+  "kind": "paper",
+  "title": "MDA: A Formal Approach to Game Design and Game Research",
+  "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+  "year": 2004,
+  "venue": "AAAI Workshop on Challenges in Game AI",
+  "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf"
+ },
+ "meshoptimizer": {
+  "kind": "code",
+  "title": "meshoptimizer",
+  "by": "Arseny Kapoulkine",
+  "url": "https://github.com/zeux/meshoptimizer"
+ },
+ "microsoft-rasterization-rules": {
+  "kind": "docs",
+  "title": "Rasterization Rules",
+  "by": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules"
+ },
+ "missions-and-spaces-for-adaptable-play": {
+  "kind": "paper",
+  "title": "Generating Missions and Spaces for Adaptable Play Experiences",
+  "by": "Joris Dormans, Sander Bakkes",
+  "year": 2011,
+  "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+  "doi": "10.1109/TCIAIG.2011.2149523"
+ },
+ "modular-tactical-influence-maps": {
+  "kind": "book-chapter",
+  "title": "Modular Tactical Influence Maps",
+  "by": "Dave Mark",
+  "year": 2015,
+  "venue": "Game AI Pro 2, ch. 30",
+  "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf"
+ },
+ "motion-graphs": {
+  "kind": "paper",
+  "title": "Motion graphs",
+  "by": "Lucas Kovar, Michael Gleicher, Frédéric Pighin",
+  "year": 2002,
+  "venue": "SIGGRAPH 2002",
+  "doi": "10.1145/566654.566605"
+ },
+ "motion-matching-and-the-road-to-next-gen-animation": {
+  "kind": "talk",
+  "title": "Motion Matching and The Road to Next-Gen Animation",
+  "by": "Simon Clavet (Ubisoft Montreal)",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road"
+ },
+ "motion-matching-learned-motion-matching-example": {
+  "kind": "code",
+  "title": "Motion-Matching (Learned Motion Matching example)",
+  "by": "Daniel Holden",
+  "year": 2021,
+  "url": "https://github.com/orangeduck/Motion-Matching"
+ },
+ "moving-frostbite-to-physically-based-rendering-3-0": {
+  "kind": "course-notes",
+  "title": "Moving Frostbite to Physically Based Rendering 3.0",
+  "by": "Sébastien Lagarde, Charles de Rousiers (EA Frostbite)",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014 course",
+  "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf"
+ },
+ "myth-vs-method": {
+  "kind": "article",
+  "title": "Myth vs. Method",
+  "by": "Mark Cerny and Michael John",
+  "year": 2002,
+  "venue": "Game Developer magazine",
+  "url": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf"
+ },
+ "myths-and-misconceptions-of-frame-pacing": {
+  "kind": "talk",
+  "title": "Myths and Misconceptions of Frame Pacing",
+  "by": "Alen Ladavac (Croteam)",
+  "year": 2019,
+  "venue": "Reboot Develop Blue 2019",
+  "url": "https://www.youtube.com/watch?v=n0zT8YSSFzw"
+ },
+ "nanite-a-deep-dive": {
+  "kind": "slides",
+  "title": "Nanite: A Deep Dive",
+  "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
+  "year": 2021,
+  "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf"
+ },
+ "nesdev-mmc5": {
+  "kind": "docs",
+  "title": "MMC5",
+  "by": "NESdev Wiki contributors",
+  "venue": "NESdev Wiki",
+  "url": "https://www.nesdev.org/wiki/MMC5"
+ },
+ "nintendo-64-architecture-a-practical-analysis": {
+  "kind": "article",
+  "title": "Nintendo 64 Architecture | A Practical Analysis",
+  "by": "Rodrigo Copetti",
+  "venue": "www.copetti.org",
+  "url": "https://www.copetti.org/writings/consoles/nintendo-64/"
+ },
+ "nubis-cubed": {
+  "kind": "talk",
+  "title": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds",
+  "by": "Andrew Schneider (Guerrilla)",
+  "year": 2023,
+  "venue": "SIGGRAPH 2023, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf"
+ },
+ "nubis-evolved": {
+  "kind": "talk",
+  "title": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX",
+  "by": "Andrew Schneider (Guerrilla)",
+  "year": 2022,
+  "venue": "SIGGRAPH 2022, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf"
+ },
+ "nvidia-reflex-sdk": {
+  "kind": "docs",
+  "title": "Reflex SDK",
+  "by": "NVIDIA",
+  "venue": "NVIDIA Developer",
+  "url": "https://developer.nvidia.com/performance-rendering-tools/reflex"
+ },
+ "oblique-view-frustum-depth-projection-and-clipping": {
+  "kind": "paper",
+  "title": "Oblique View Frustum Depth Projection and Clipping",
+  "by": "Eric Lengyel",
+  "year": 2005,
+  "venue": "Journal of Game Development 1(2), March 2005",
+  "url": "https://terathon.com/lengyel/Lengyel-Oblique.pdf"
+ },
+ "octahedral-impostors": {
+  "kind": "article",
+  "title": "Octahedral Impostors",
+  "by": "Ryan Brucks",
+  "year": 2018,
+  "venue": "Shader Bits",
+  "url": "https://shaderbits.com/blog/octahedral-impostors"
+ },
+ "onesweep": {
+  "kind": "paper",
+  "title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs",
+  "by": "Andy Adinets, Duane Merrill (NVIDIA)",
+  "year": 2022,
+  "venue": "arXiv 2206.01784",
+  "url": "https://arxiv.org/abs/2206.01784"
+ },
+ "optimized-centers-of-rotation-skinning": {
+  "kind": "paper",
+  "title": "Real-time skeletal skinning with optimized centers of rotation",
+  "by": "Binh Huy Le, Jessica K. Hodgins",
+  "year": 2016,
+  "venue": "SIGGRAPH 2016",
+  "doi": "10.1145/2897824.2925959"
+ },
+ "optimizing-the-graphics-pipeline-with-compute": {
+  "kind": "talk",
+  "title": "Optimizing the Graphics Pipeline With Compute",
+  "by": "Graham Wihlidal (Frostbite / EA)",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With"
+ },
+ "overwatch-architecture-netcode-gdc-vault": {
+  "kind": "talk",
+  "title": "'Overwatch' Gameplay Architecture and Netcode",
+  "by": "Timothy Ford (Blizzard)",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and"
+ },
+ "overwatch-architecture-netcode-video": {
+  "kind": "talk",
+  "title": "Overwatch Gameplay Architecture and Netcode",
+  "by": "Timothy Ford (Blizzard)",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.youtube.com/watch?v=W3aieHjyNvw"
+ },
+ "overwatch-the-elusive-goal-play-by-sound": {
+  "kind": "talk",
+  "title": "Overwatch: The Elusive Goal: Play by Sound",
+  "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
+  "year": 2016,
+  "venue": "GDC 2016",
+  "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA"
+ },
+ "parallax-corrected-cubemaps": {
+  "kind": "article",
+  "title": "Image-based Lighting approaches and parallax-corrected cubemap",
+  "by": "Sebastien Lagarde",
+  "year": 2012,
+  "venue": "Blog",
+  "url": "https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/"
+ },
+ "parallel-prefix-sum-scan-with-cuda-gpu-gems-3-chapter-39": {
+  "kind": "book-chapter",
+  "title": "Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39",
+  "by": "Mark Harris, Shubhabrata Sengupta, John D. Owens",
+  "year": 2007,
+  "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda"
+ },
+ "parallel-split-shadow-maps-on-programmable-gpus": {
+  "kind": "book",
+  "title": "Parallel-Split Shadow Maps on Programmable GPUs",
+  "by": "NVIDIA",
+  "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus"
+ },
+ "parallelizing-the-naughty-dog-engine-using-fibers": {
+  "kind": "talk",
+  "title": "Parallelizing the Naughty Dog Engine Using Fibers",
+  "by": "Christian Gyrling",
+  "year": 2015,
+  "venue": "GDC 2015",
+  "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine"
+ },
+ "peak-performance-percentage-method": {
+  "kind": "article",
+  "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload",
+  "by": "Louis Bavoil (NVIDIA)",
+  "year": 2019,
+  "venue": "NVIDIA Technical Blog",
+  "url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/"
+ },
+ "pegi-interactive-risk-categories": {
+  "kind": "article",
+  "title": "PEGI expands age rating criteria with interactive risk categories",
+  "by": "PEGI",
+  "year": 2026,
+  "venue": "PEGI",
+  "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories"
+ },
+ "phase-functioned-neural-networks-for-character-control": {
+  "kind": "paper",
+  "title": "Phase-Functioned Neural Networks for Character Control",
+  "by": "Daniel Holden, Taku Komura, Jun Saito",
+  "year": 2017,
+  "venue": "ACM Transactions on Graphics 36(4), SIGGRAPH 2017",
+  "url": "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf",
+  "doi": "10.1145/3072959.3073663"
+ },
+ "physically-based-rendering-in-filament": {
+  "kind": "docs",
+  "title": "Physically Based Rendering in Filament",
+  "by": "Romain Guy, Mathias Agopian (Google)",
+  "year": 2018,
+  "url": "https://google.github.io/filament/Filament.md.html"
+ },
+ "physically-based-shading-at-disney": {
+  "kind": "course-notes",
+  "title": "Physically-Based Shading at Disney",
+  "by": "Brent Burley (Walt Disney Animation Studios)",
+  "year": 2012,
+  "venue": "SIGGRAPH 2012 course notes",
+  "url": "https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf"
+ },
+ "physics-driven-ragdolls-and-animation-at-ea": {
+  "kind": "talk",
+  "title": "Physics Driven Ragdolls and Animation at EA: From Sports to Star Wars",
+  "by": "Jalpesh Sachania",
+  "year": 2018,
+  "url": "https://www.gdcvault.com/play/1025210/Physics-Driven-Ragdolls-and-Animation"
+ },
+ "physx-5-4-1-vehicles": {
+  "kind": "docs",
+  "title": "PhysX 5.4.1: Vehicles",
+  "by": "NVIDIA",
+  "year": 2024,
+  "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html"
+ },
+ "pixel-art-tutorials": {
+  "kind": "docs",
+  "title": "Pixel Art Tutorials",
+  "by": "Lospec",
+  "url": "https://lospec.com/pixel-art-tutorials"
+ },
+ "pixel-shader-stage": {
+  "kind": "docs",
+  "title": "Pixel Shader Stage",
+  "by": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage"
+ },
+ "platformer-toolkit": {
+  "kind": "interactive",
+  "title": "Platformer Toolkit",
+  "by": "Mark Brown (Game Maker's Toolkit)",
+  "year": 2022,
+  "url": "https://gmtk.itch.io/platformer-toolkit"
+ },
+ "playstation-architecture-a-practical-analysis": {
+  "kind": "article",
+  "title": "PlayStation Architecture | A Practical Analysis",
+  "by": "Rodrigo Copetti",
+  "venue": "www.copetti.org",
+  "url": "https://www.copetti.org/writings/consoles/playstation/"
+ },
+ "pose-space-deformation": {
+  "kind": "paper",
+  "title": "Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation",
+  "by": "J.P. Lewis, Matt Cordner, Nickson Fong",
+  "year": 2000,
+  "venue": "SIGGRAPH 2000",
+  "doi": "10.1145/344779.344862"
+ },
+ "position-based-dynamics": {
+  "kind": "paper",
+  "title": "Position Based Dynamics",
+  "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
+  "year": 2006,
+  "venue": "VRIPHYS 2006",
+  "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
+ },
+ "postmortem-ion-storms-deus-ex": {
+  "kind": "article",
+  "title": "Postmortem: Ion Storm's Deus Ex",
+  "by": "Warren Spector",
+  "year": 2000,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-"
+ },
+ "practical-multiple-scattering-compensation": {
+  "kind": "paper",
+  "title": "Practical multiple scattering compensation for microfacet models",
+  "by": "Emmanuel Turquin (Industrial Light & Magic)",
+  "year": 2019,
+  "url": "https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf"
+ },
+ "practical-procedural-generation-gdc-vault": {
+  "kind": "talk",
+  "title": "Practical Procedural Generation for Everyone",
+  "by": "Kate Compton",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for"
+ },
+ "practical-procedural-generation-video": {
+  "kind": "talk",
+  "title": "Practical Procedural Generation for Everyone",
+  "by": "Kate Compton",
+  "year": 2017,
+  "venue": "GDC 2017",
+  "url": "https://www.youtube.com/watch?v=WumyfLEa6bU"
+ },
+ "prefix-sum-on-portable-compute-shaders": {
+  "kind": "article",
+  "title": "Prefix sum on portable compute shaders",
+  "by": "Raph Levien",
+  "year": 2021,
+  "url": "https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html"
+ },
+ "procedural-content-generation-in-games": {
+  "kind": "book-chapter",
+  "title": "Procedural Content Generation in Games",
+  "by": "Noor Shaker, Julian Togelius, Mark J. Nelson",
+  "year": 2016,
+  "url": "https://pcgbook.com/"
+ },
+ "project-orion": {
+  "kind": "article",
+  "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
+  "by": "Tom Looman",
+  "year": 2026,
+  "venue": "tomlooman.com",
+  "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/"
+ },
+ "q2rtx": {
+  "kind": "code",
+  "title": "Q2RTX",
+  "by": "NVIDIA",
+  "year": 2019,
+  "venue": "GitHub",
+  "url": "https://github.com/NVIDIA/Q2RTX"
+ },
+ "quake-3-source-code-review-network": {
+  "kind": "article",
+  "title": "Quake 3 Source Code Review: Network Model",
+  "by": "Fabien Sanglard",
+  "year": 2012,
+  "venue": "fabiensanglard.net",
+  "url": "https://fabiensanglard.net/quake3/network.php"
+ },
+ "quake-source-code-review-rendition": {
+  "kind": "article",
+  "title": "Quake Source Code Review: rendition",
+  "by": "Fabien Sanglard",
+  "year": 2009,
+  "venue": "fabiensanglard.net",
+  "url": "https://fabiensanglard.net/quakeSource/quakeSourceRendition.php"
+ },
+ "quilez-distance-functions": {
+  "kind": "article",
+  "title": "Distance functions",
+  "by": "Inigo Quilez",
+  "year": 2011,
+  "venue": "iquilezles.org",
+  "url": "https://iquilezles.org/articles/distfunctions/"
+ },
+ "randomness-and-game-design": {
+  "kind": "article",
+  "title": "Randomness and Game Design",
+  "by": "Keith Burgun",
+  "year": 2014,
+  "venue": "Game Developer community blog",
+  "url": "https://www.gamedeveloper.com/design/randomness-and-game-design"
+ },
+ "ray-tracing-gems": {
+  "kind": "book",
+  "title": "Ray Tracing Gems",
+  "by": "Eric Haines, Tomas Akenine-Moller (eds.)",
+  "year": 2019,
+  "venue": "Apress (open access)",
+  "doi": "10.1007/978-1-4842-4427-2"
+ },
+ "rdna-performance-guide": {
+  "kind": "article",
+  "title": "RDNA Performance Guide",
+  "by": "AMD GPUOpen",
+  "year": 2023,
+  "venue": "AMD GPUOpen",
+  "url": "https://gpuopen.com/learn/rdna-performance-guide/"
+ },
+ "real-shading-4": {
+  "kind": "course-notes",
+  "title": "Real Shading in Unreal Engine 4",
+  "by": "Brian Karis (Epic Games)",
+  "year": 2013,
+  "venue": "SIGGRAPH 2013, Physically Based Shading in Theory and Practice",
+  "url": "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf"
+ },
+ "real-time-cameras": {
+  "kind": "book",
+  "title": "Real-Time Cameras",
+  "by": "Mark Haigh-Hutchinson",
+  "year": 2009,
+  "venue": "Morgan Kaufmann, ISBN 9780123116345",
+  "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras"
+ },
+ "realistic-rendering-of-car-paint": {
+  "kind": "paper",
+  "title": "Efficient Acquisition and Realistic Rendering of Car Paint",
+  "by": "Johannes Günther, Tongbo Chen, Michael Goesele, Ingo Wald, Hans-Peter Seidel",
+  "year": 2005,
+  "url": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf"
+ },
+ "reciprocal-velocity-obstacles": {
+  "kind": "paper",
+  "title": "Reciprocal Velocity Obstacles for Real-Time Multi-Agent Navigation",
+  "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
+  "year": 2008,
+  "venue": "IEEE ICRA 2008",
+  "doi": "10.1109/ROBOT.2008.4543489"
+ },
+ "releasing-box2d-3-0": {
+  "kind": "article",
+  "title": "Releasing Box2D 3.0",
+  "by": "Erin Catto",
+  "year": 2024,
+  "venue": "box2d.org",
+  "url": "https://box2d.org/posts/2024/08/releasing-box2d-3.0/"
+ },
+ "rendering-the-hellscape-of-doom-eternal": {
+  "kind": "talk",
+  "title": "Rendering the Hellscape of Doom Eternal",
+  "by": "Jean Geffroy, Axel Gneiting, Yixin Wang (id Software)",
+  "year": 2020,
+  "venue": "SIGGRAPH 2020, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf"
+ },
+ "republique-postmortem": {
+  "kind": "article",
+  "title": "République: Episode 1 Postmortem",
+  "by": "Camouflaj",
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem"
+ },
+ "restir": {
+  "kind": "paper",
+  "title": "Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct lighting",
+  "by": "Benedikt Bitterli, Chris Wyman, Matt Pharr, Peter Shirley, Aaron Lefohn, Wojciech Jarosz",
+  "year": 2020,
+  "venue": "ACM Transactions on Graphics 39(4) (SIGGRAPH 2020)",
+  "url": "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct",
+  "doi": "10.1145/3386569.3392481"
+ },
+ "restir-gi-path-resampling-for-real-time-path-tracing": {
+  "kind": "paper",
+  "title": "ReSTIR GI: Path Resampling for Real-Time Path Tracing",
+  "by": "Y. Ouyang, S. Liu, M. Kettunen, M. Pharr, J. Pantaleoni",
+  "year": 2021,
+  "venue": "Computer Graphics Forum 40(8) (HPG 2021)",
+  "doi": "10.1111/cgf.14378"
+ },
+ "revisiting-physically-based-shading-at-imageworks": {
+  "kind": "talk",
+  "title": "Revisiting Physically Based Shading at Imageworks",
+  "by": "Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks)",
+  "year": 2017,
+  "venue": "SIGGRAPH 2017 course",
+  "url": "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf"
+ },
+ "rigid-bodies-with-xpbd": {
+  "kind": "paper",
+  "title": "Detailed Rigid Body Simulation with Extended Position Based Dynamics",
+  "by": "Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim",
+  "year": 2020,
+  "venue": "SCA 2020",
+  "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf"
+ },
+ "rigid-body-collision": {
+  "kind": "docs",
+  "title": "Rigid Body Collision",
+  "by": "NVIDIA PhysX",
+  "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
+ },
+ "rigid-body-dynamics": {
+  "kind": "docs",
+  "title": "Rigid Body Dynamics",
+  "by": "NVIDIA PhysX",
+  "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
+ },
+ "rocket-league-physics": {
+  "kind": "talk",
+  "title": "It IS Rocket Science! The Physics of Rocket League Detailed",
+  "by": "Jared Cone (Psyonix)",
+  "year": 2018,
+  "venue": "GDC 2018",
+  "url": "https://www.youtube.com/watch?v=ueEmiDM94IE"
+ },
+ "rockstar-founder-reveals-the-truth-about-table-tennis": {
+  "kind": "article",
+  "title": "Rockstar founder reveals the truth about Table Tennis",
+  "by": "Gamereactor, quoting Jamie King",
+  "url": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/"
+ },
+ "scroll-back-side-scroller-cameras": {
+  "kind": "article",
+  "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+  "by": "Itay Keren",
+  "year": 2015,
+  "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
+ },
+ "self-determination-theory": {
+  "kind": "paper",
+  "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+  "by": "Richard M. Ryan, Edward L. Deci",
+  "year": 2000,
+  "venue": "American Psychologist 55(1)",
+  "doi": "10.1037/0003-066X.55.1.68"
+ },
+ "shading-in-valves-source-engine": {
+  "kind": "paper",
+  "title": "Shading in Valve's Source Engine",
+  "by": "Jason L. Mitchell, Gary McTaggart, Chris Green",
+  "year": 2006,
+  "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
+  "doi": "10.1145/1185657.1185832"
+ },
+ "shape-up-set-boundaries": {
+  "kind": "book-chapter",
+  "title": "Set Boundaries",
+  "by": "Ryan Singer",
+  "venue": "Shape Up",
+  "url": "https://basecamp.com/shapeup/1.2-chapter-03"
+ },
+ "shared-world-shooter-destinys-networked-mission": {
+  "kind": "talk",
+  "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
+  "by": "Justin Truman (Bungie)",
+  "year": 2015,
+  "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+ },
+ "shared-world-shooter-destinys-networked-mission-slides": {
+  "kind": "slides",
+  "title": "Shared World Shooter: Destiny's Networked Mission Architecture (slides)",
+  "by": "Justin Truman (Bungie)",
+  "year": 2015,
+  "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+ },
+ "simbicon-simple-biped-locomotion-control": {
+  "kind": "paper",
+  "title": "SIMBICON: Simple Biped Locomotion Control",
+  "by": "KangKang Yin, Kevin Loken, Michiel van de Panne",
+  "year": 2007,
+  "venue": "SIGGRAPH 2007",
+  "url": "https://www.cs.ubc.ca/~van/papers/Simbicon.htm",
+  "doi": "10.1145/1276377.1276509"
+ },
+ "simulating-a-city-one-page-at-a-time": {
+  "kind": "slides",
+  "title": "Simulating a City, One Page at a Time",
+  "by": "Stone Librande",
+  "year": 2013,
+  "venue": "GDC 2013",
+  "url": "https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf"
+ },
+ "simulating-mechanics-to-study-emergence-in-games": {
+  "kind": "paper",
+  "title": "Simulating Mechanics to Study Emergence in Games",
+  "by": "Joris Dormans",
+  "year": 2011,
+  "venue": "AIIDE 2011 workshop (AI in the Game Design Process)",
+  "doi": "10.1609/aiide.v7i3.12477"
+ },
+ "simulation-of-wrinkled-surfaces": {
+  "kind": "paper",
+  "title": "Simulation of Wrinkled Surfaces",
+  "by": "James F. Blinn",
+  "year": 1978,
+  "venue": "SIGGRAPH 1978",
+  "doi": "10.1145/965139.507101"
+ },
+ "sketching-a-map-of-the-storylets-design-space": {
+  "kind": "paper",
+  "title": "Sketching a Map of the Storylets Design Space",
+  "by": "Max Kreminski, Noah Wardrip-Fruin",
+  "year": 2018,
+  "venue": "ICIDS",
+  "url": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf"
+ },
+ "skinning-real-time-shape-deformation": {
+  "kind": "course-notes",
+  "title": "Skinning: Real-time Shape Deformation",
+  "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, JP Lewis",
+  "year": 2014,
+  "venue": "SIGGRAPH 2014 course",
+  "url": "https://skinning.org/"
+ },
+ "skinning-with-dual-quaternions": {
+  "kind": "paper",
+  "title": "Skinning with Dual Quaternions",
+  "by": "Ladislav Kavan, Steven Collins, Jiří Žára, Carol O'Sullivan",
+  "year": 2007,
+  "venue": "I3D 2007",
+  "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+  "doi": "10.1145/1230100.1230107"
+ },
+ "slay-the-spire-data-balancing": {
+  "kind": "article",
+  "title": "How Slay the Spire's devs use data to balance their roguelike deck-builder",
+  "by": "Game Developer",
+  "year": 2018,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder"
+ },
+ "slippery-slope-and-perpetual-comeback": {
+  "kind": "article",
+  "title": "Slippery Slope and Perpetual Comeback",
+  "by": "David Sirlin",
+  "url": "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback"
+ },
+ "small-steps-in-physics-simulation": {
+  "kind": "paper",
+  "title": "Small Steps in Physics Simulation",
+  "by": "Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Müller",
+  "year": 2019,
+  "venue": "SCA 2019",
+  "url": "https://mmacklin.com/smallsteps.pdf",
+  "doi": "10.1145/3309486.3340247"
+ },
+ "snapshot-interpolation": {
+  "kind": "article",
+  "title": "Snapshot Interpolation",
+  "by": "Glenn Fiedler",
+  "year": 2014,
+  "venue": "Gaffer On Games",
+  "url": "https://gafferongames.com/post/snapshot_interpolation/"
+ },
+ "soft-particles": {
+  "kind": "paper",
+  "title": "Soft Particles",
+  "by": "Tristan Lorach (NVIDIA)",
+  "year": 2007,
+  "venue": "NVIDIA DirectX 10 SDK white paper",
+  "url": "https://developer.download.nvidia.com/whitepapers/2007/SDK10/SoftParticles_hi.pdf"
+ },
+ "solver2d": {
+  "kind": "article",
+  "title": "Solver2D",
+  "by": "Erin Catto",
+  "year": 2024,
+  "venue": "box2d.org",
+  "url": "https://box2d.org/posts/2024/02/solver2d/"
+ },
+ "source-multiplayer-networking": {
+  "kind": "docs",
+  "title": "Source Multiplayer Networking",
+  "by": "Valve",
+  "venue": "Valve Developer Community",
+  "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+ },
+ "sparse-virtual-textures": {
+  "kind": "talk",
+  "title": "Sparse Virtual Textures",
+  "by": "Sean Barrett",
+  "year": 2008,
+  "venue": "GDC 2008",
+  "url": "https://silverspaceship.com/src/svt/"
+ },
+ "spelunky-generator-lessons": {
+  "kind": "article",
+  "title": "Spelunky Generator Lessons",
+  "by": "Darius Kazemi",
+  "year": 2013,
+  "url": "https://tinysubversions.com/spelunkyGen/"
+ },
+ "sphere-tracing": {
+  "kind": "paper",
+  "title": "Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces",
+  "by": "John C. Hart",
+  "year": 1996,
+  "venue": "The Visual Computer 12(10)",
+  "doi": "10.1007/s003710050084"
+ },
+ "spring-it-on-the-game-developers-spring-roll-call": {
+  "kind": "article",
+  "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+  "by": "Daniel Holden",
+  "year": 2021,
+  "url": "https://theorangeduck.com/page/spring-roll-call"
+ },
+ "springs-dampers-part-one": {
+  "kind": "article",
+  "title": "Springs & Dampers, Part One",
+  "by": "Matt Giaraffa (OptimumG)",
+  "url": "http://downloads.optimumg.com/Technical_Papers/Springs&Dampers_Tech_Tip_1.pdf"
+ },
+ "stabilizer-bars": {
+  "kind": "article",
+  "title": "The stabilizer bars: creating physically realistic, stable vehicles",
+  "by": "Edy (Vehicle Physics)",
+  "year": 2011,
+  "url": "https://www.edy.es/dev/2011/10/the-stabilizer-bars-creating-physically-realistic-stable-vehicles/"
+ },
+ "stable-proportional-derivative-controllers": {
+  "kind": "paper",
+  "title": "Stable Proportional-Derivative Controllers",
+  "by": "Jie Tan, Karen Liu, Greg Turk",
+  "year": 2011,
+  "venue": "IEEE Computer Graphics and Applications",
+  "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf",
+  "doi": "10.1109/MCG.2011.30"
+ },
+ "state-synchronization": {
+  "kind": "article",
+  "title": "State Synchronization",
+  "by": "Glenn Fiedler",
+  "year": 2015,
+  "venue": "Gaffer On Games",
+  "url": "https://gafferongames.com/post/state_synchronization/"
+ },
+ "statecharts-a-visual-formalism-for-complex-systems": {
+  "kind": "paper",
+  "title": "Statecharts: A Visual Formalism for Complex Systems",
+  "by": "David Harel",
+  "year": 1987,
+  "venue": "Science of Computer Programming 8(3)",
+  "doi": "10.1016/0167-6423(87)90035-9"
+ },
+ "steam-audio": {
+  "kind": "docs",
+  "title": "Steam Audio",
+  "by": "Valve",
+  "venue": "Steam Audio documentation",
+  "url": "https://valvesoftware.github.io/steam-audio/"
+ },
+ "steamworks-release-process": {
+  "kind": "docs",
+  "title": "Release Process",
+  "by": "Valve",
+  "venue": "Steamworks Documentation",
+  "url": "https://partner.steamgames.com/doc/store/releasing"
+ },
+ "steamworks-review-process": {
+  "kind": "docs",
+  "title": "Review Process",
+  "by": "Valve",
+  "venue": "Steamworks Documentation",
+  "url": "https://partner.steamgames.com/doc/store/review_process"
+ },
+ "steamworks-steam-deck-compatibility-review": {
+  "kind": "docs",
+  "title": "Steam Deck and Steam Machine Compatibility Review",
+  "by": "Valve",
+  "venue": "Steamworks Documentation",
+  "url": "https://partner.steamgames.com/doc/steamdeck/compat"
+ },
+ "steamworks-steam-playtest": {
+  "kind": "docs",
+  "title": "Steam Playtest",
+  "by": "Valve",
+  "venue": "Steamworks Documentation",
+  "url": "https://partner.steamgames.com/doc/features/playtest"
+ },
+ "stochastic-screen-space-reflections": {
+  "kind": "talk",
+  "title": "Stochastic Screen-Space Reflections",
+  "by": "Tomasz Stachowiak (Frostbite, EA)",
+  "year": 2015,
+  "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
+  "url": "https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx"
+ },
+ "stochastic-texture-filtering": {
+  "kind": "paper",
+  "title": "Stochastic Texture Filtering",
+  "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+  "year": 2023,
+  "venue": "arXiv 2305.05810",
+  "url": "https://arxiv.org/abs/2305.05810"
+ },
+ "stupid-spherical-harmonics-sh-tricks": {
+  "kind": "paper",
+  "title": "Stupid Spherical Harmonics (SH) Tricks",
+  "by": "Peter-Pike Sloan",
+  "year": 2008,
+  "venue": "GDC 2008",
+  "url": "https://www.ppsloan.org/publications/StupidSH36.pdf"
+ },
+ "sunset-overdrive-ultimate-trim": {
+  "kind": "talk",
+  "title": "The Ultimate Trim: Texturing Techniques of Sunset Overdrive",
+  "by": "Morten Olsen (Insomniac Games)",
+  "year": 2015,
+  "url": "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques"
+ },
+ "super-nintendo-famicom-architecture-a-practical-analysis": {
+  "kind": "article",
+  "title": "Super Nintendo / Famicom Architecture | A Practical Analysis",
+  "by": "Rodrigo Copetti",
+  "venue": "www.copetti.org",
+  "url": "https://www.copetti.org/writings/consoles/super-nintendo/"
+ },
+ "survey-on-position-based-dynamics": {
+  "kind": "paper",
+  "title": "A Survey on Position Based Dynamics, 2017",
+  "by": "Jan Bender, Matthias Müller, Miles Macklin",
+  "year": 2017,
+  "url": "https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf"
+ },
+ "team-fortress-2-illustrative-rendering": {
+  "kind": "paper",
+  "title": "Illustrative Rendering in Team Fortress 2",
+  "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+  "year": 2007,
+  "venue": "NPAR 2007",
+  "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+  "doi": "10.1145/1274871.1274883"
+ },
+ "ten-minute-physics": {
+  "kind": "video",
+  "title": "Ten Minute Physics",
+  "by": "Matthias Muller",
+  "year": 2022,
+  "url": "https://matthias-research.github.io/pages/tenMinutePhysics/index.html"
+ },
+ "ten-minute-physics-cloth": {
+  "kind": "article",
+  "title": "Ten Minute Physics 14: The secret of cloth simulation (notes and demo)",
+  "by": "Matthias Muller",
+  "year": 2022,
+  "url": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf"
+ },
+ "texels-per-meter": {
+  "kind": "docs",
+  "title": "Texels Per Meter",
+  "by": "Crytek",
+  "url": "https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429"
+ },
+ "text-size-in-translation": {
+  "kind": "article",
+  "title": "Text size in translation",
+  "by": "W3C Internationalization",
+  "url": "https://www.w3.org/International/articles/article-text-size"
+ },
+ "the-ai-systems-of-left-4-dead": {
+  "kind": "talk",
+  "title": "The AI Systems of Left 4 Dead",
+  "by": "Michael Booth",
+  "year": 2009,
+  "venue": "AIIDE 2009",
+  "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf"
+ },
+ "the-art-of-screenshake": {
+  "kind": "talk",
+  "title": "The Art of Screenshake",
+  "by": "Jan Willem Nijman (Vlambeer)",
+  "year": 2013,
+  "venue": "INDIGO Classes 2013",
+  "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U"
+ },
+ "the-behavior-tree-starter-kit": {
+  "kind": "book-chapter",
+  "title": "The Behavior Tree Starter Kit",
+  "by": "Alex J. Champandard, Philip Dunstan",
+  "year": 2013,
+  "venue": "Game AI Pro, chapter 6",
+  "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf"
+ },
+ "the-cabal-valves-design-process-for-creating-half-life": {
+  "kind": "article",
+  "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+  "by": "Ken Birdwell",
+  "year": 1999,
+  "venue": "Gamasutra / Game Developer",
+  "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-"
+ },
+ "the-case-for-dynamic-difficulty-adjustment-in-games": {
+  "kind": "paper",
+  "title": "The case for dynamic difficulty adjustment in games",
+  "by": "Robin Hunicke",
+  "year": 2005,
+  "venue": "ACE 2005",
+  "doi": "10.1145/1178477.1178573"
+ },
+ "the-chemistry-of-game-design": {
+  "kind": "article",
+  "title": "The Chemistry Of Game Design",
+  "by": "Daniel Cook",
+  "year": 2007,
+  "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design"
+ },
+ "the-cipic-hrtf-database": {
+  "kind": "paper",
+  "title": "The CIPIC HRTF Database",
+  "by": "V. Ralph Algazi, Richard O. Duda, Dennis M. Thompson, Carlos Avendano",
+  "year": 2001,
+  "venue": "IEEE WASPAA 2001",
+  "doi": "10.1109/ASPAA.2001.969552"
+ },
+ "the-last-of-us-part-ii-accessibility": {
+  "kind": "article",
+  "title": "The Last of Us Part II: Accessibility features detailed",
+  "by": "Naughty Dog",
+  "year": 2020,
+  "venue": "PlayStation.Blog",
+  "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed"
+ },
+ "the-legends-of-runeterra-ci-cd-pipeline": {
+  "kind": "article",
+  "title": "The Legends Of Runeterra CI/CD Pipeline",
+  "by": "Guy Kisel",
+  "venue": "Riot Games",
+  "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline"
+ },
+ "the-origin-of-spacewar": {
+  "kind": "article",
+  "title": "The Origin of Spacewar!",
+  "by": "J. M. Graetz",
+  "year": 1981,
+  "venue": "www.masswerk.at",
+  "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html"
+ },
+ "the-role-of-skill-in-matchmaking": {
+  "kind": "whitepaper",
+  "title": "The Role of Skill in Matchmaking",
+  "by": "Activision",
+  "year": 2024,
+  "venue": "Call of Duty Matchmaking Series",
+  "url": "https://www.activision.com/cdn/research/CallofDuty_Matchmaking_Series_2.pdf"
+ },
+ "the-technical-art-of-sea-of-thieves": {
+  "kind": "paper",
+  "title": "The Technical Art of Sea of Thieves",
+  "by": "Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin",
+  "year": 2018,
+  "venue": "SIGGRAPH 2018 Talks",
+  "url": "https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf",
+  "doi": "10.1145/3214745.3214820"
+ },
+ "the-tribes-engine-networking-model": {
+  "kind": "paper",
+  "title": "The TRIBES Engine Networking Model",
+  "by": "Mark Frohnmayer, Tim Gift (Dynamix)",
+  "venue": "GDC",
+  "url": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf"
+ },
+ "tracy-profiler": {
+  "kind": "code",
+  "title": "Tracy Profiler",
+  "by": "Bartosz Taudul",
+  "venue": "GitHub",
+  "url": "https://github.com/wolfpld/tracy"
+ },
+ "twisting-the-system-seeds": {
+  "kind": "article",
+  "title": "Twisting the system seeds",
+  "by": "Mark Moxon",
+  "venue": "elite.bbcelite.com",
+  "url": "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html"
+ },
+ "understanding-bcn-texture-compression-formats": {
+  "kind": "article",
+  "title": "Understanding BCn Texture Compression Formats",
+  "by": "Nathan Reed",
+  "year": 2012,
+  "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/"
+ },
+ "understanding-constraints": {
+  "kind": "talk",
+  "title": "Understanding Constraints",
+  "by": "Erin Catto (Blizzard)",
+  "year": 2014,
+  "venue": "GDC 2014",
+  "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf"
+ },
+ "understanding-game-balance-with-quantitative-methods": {
+  "kind": "paper",
+  "title": "Understanding Game Balance with Quantitative Methods",
+  "by": "Alexander Jaffe",
+  "year": 2013,
+  "venue": "PhD thesis, University of Washington",
+  "url": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download"
+ },
+ "understanding-slerp-then-not-using-it": {
+  "kind": "article",
+  "title": "Understanding Slerp, Then Not Using It",
+  "by": "Jonathan Blow",
+  "year": 2004,
+  "url": "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/"
+ },
+ "unexploreds-secret-cyclic-dungeon-generation": {
+  "kind": "article",
+  "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
+  "by": "Tommy Thompson",
+  "year": 2021,
+  "venue": "Game Developer",
+  "url": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-"
+ },
+ "unite-austin-2017-game-architecture-with-scriptable": {
+  "kind": "video",
+  "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
+  "by": "Ryan Hipple (Unity)",
+  "year": 2017,
+  "venue": "Unite Austin 2017 (YouTube)",
+  "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk"
+ },
+ "unity-6-way-smoke-lighting": {
+  "kind": "article",
+  "title": "Realistic smoke lighting with 6-way lighting in VFX Graph",
+  "by": "Mathieu Muller (Unity)",
+  "year": 2023,
+  "venue": "Unity blog",
+  "url": "https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph"
+ },
+ "unity-billboard-renderer-component-reference": {
+  "kind": "docs",
+  "title": "Billboard Renderer component reference",
+  "by": "Unity Technologies",
+  "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html"
+ },
+ "unity-entities-overview": {
+  "kind": "docs",
+  "title": "Entities overview",
+  "by": "Unity Technologies",
+  "venue": "Unity Entities 1.3 manual",
+  "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html"
+ },
+ "unity-event-function-execution-order": {
+  "kind": "docs",
+  "title": "Event function execution order",
+  "by": "Unity Technologies",
+  "venue": "Unity 6 Manual",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html"
+ },
+ "unity-forward-and-forward-rendering-paths-in-urp": {
+  "kind": "docs",
+  "title": "Forward and Forward+ rendering paths in URP",
+  "by": "Unity Technologies",
+  "year": 2024,
+  "venue": "Unity 6 Manual",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/rendering/forward-plus-rendering-path.html"
+ },
+ "unity-is-canceling-the-runtime-fee": {
+  "kind": "article",
+  "title": "Unity is Canceling the Runtime Fee",
+  "by": "Matt Bromberg",
+  "year": 2024,
+  "venue": "unity.com",
+  "url": "https://unity.com/blog/unity-is-canceling-the-runtime-fee"
+ },
+ "unity-pixel-perfect-camera-component-reference-for-urp": {
+  "kind": "docs",
+  "title": "Pixel Perfect Camera component reference for URP",
+  "by": "Unity Technologies",
+  "venue": "Unity manual",
+  "url": "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html"
+ },
+ "unity-plans-pricing": {
+  "kind": "docs",
+  "title": "Unity Plans & Pricing",
+  "by": "Unity Technologies",
+  "year": 2026,
+  "venue": "unity.com",
+  "url": "https://unity.com/products/pricing-updates"
+ },
+ "unity-resources-loadasync": {
+  "kind": "docs",
+  "title": "Resources.LoadAsync",
+  "by": "Unity",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Resources.LoadAsync.html"
+ },
+ "unity-terrain-shaders-sample-performance-comparison": {
+  "kind": "docs",
+  "title": "Terrain Shaders sample: Performance Comparison",
+  "by": "Unity Technologies",
+  "year": 2026,
+  "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html"
+ },
+ "unity-the-mipmap-streaming-system": {
+  "kind": "docs",
+  "title": "The Mipmap Streaming system",
+  "by": "Unity",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html"
+ },
+ "unreal-ai-perception": {
+  "kind": "docs",
+  "title": "AI Perception in Unreal Engine",
+  "by": "Epic Games",
+  "year": 2024,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine"
+ },
+ "unreal-animation-pose-snapshot": {
+  "kind": "docs",
+  "title": "Animation Pose Snapshot",
+  "by": "Epic Games",
+  "year": 2026,
+  "url": "https://dev.epicgames.com/documentation/unreal-engine/animation-pose-snapshot-in-unreal-engine"
+ },
+ "unreal-automation-test-framework": {
+  "kind": "docs",
+  "title": "Automation Test Framework in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine"
+ },
+ "unreal-color-grading-and-the-filmic-tonemapper": {
+  "kind": "docs",
+  "title": "Color Grading and the Filmic Tonemapper",
+  "by": "Epic Games",
+  "year": 2025,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine"
+ },
+ "unreal-creating-and-applying-a-physical-animation-profile": {
+  "kind": "docs",
+  "title": "Creating and applying a Physical Animation Profile",
+  "by": "Epic Games",
+  "year": 2026,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-physical-animation-profile-in-unreal-engine"
+ },
+ "unreal-digital-humans": {
+  "kind": "docs",
+  "title": "Digital Humans",
+  "by": "Epic Games",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27"
+ },
+ "unreal-engine-game-optimization-on-a-budget": {
+  "kind": "article",
+  "title": "Unreal Engine Game Optimization on a Budget",
+  "by": "Tom Looman",
+  "year": 2022,
+  "venue": "tomlooman.com",
+  "url": "https://tomlooman.com/unreal-engine-optimization-talk/"
+ },
+ "unreal-fabrik-animation-blueprint": {
+  "kind": "docs",
+  "title": "FABRIK Animation Blueprint in Unreal Engine",
+  "by": "Epic Games",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
+ },
+ "unreal-hardware-ray-tracing": {
+  "kind": "docs",
+  "title": "Hardware Ray Tracing in Unreal Engine",
+  "by": "Epic Games",
+  "year": 2024,
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine"
+ },
+ "unreal-lumen-technical-details": {
+  "kind": "docs",
+  "title": "Lumen Technical Details in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine"
+ },
+ "unreal-nanite-virtualized-geometry": {
+  "kind": "docs",
+  "title": "Nanite Virtualized Geometry in Unreal Engine",
+  "by": "Epic Games",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine"
+ },
+ "unreal-overview-of-mass-entity": {
+  "kind": "docs",
+  "title": "Overview of Mass Entity in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine"
+ },
+ "unreal-pose-warping": {
+  "kind": "docs",
+  "title": "Pose Warping in Unreal Engine",
+  "by": "Epic Games",
+  "year": 2026,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine"
+ },
+ "unreal-post-process-effects": {
+  "kind": "docs",
+  "title": "Post Process Effects in Unreal Engine",
+  "by": "Epic Games",
+  "year": 2025,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine"
+ },
+ "unreal-rectangular-area-lights": {
+  "kind": "docs",
+  "title": "Rectangular Area Lights in Unreal Engine",
+  "by": "Epic Games",
+  "year": 2026,
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/rectangular-area-lights-in-unreal-engine"
+ },
+ "unreal-runtime-virtual-texturing": {
+  "kind": "docs",
+  "title": "Runtime Virtual Texturing",
+  "by": "Epic Games",
+  "year": 2026,
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine"
+ },
+ "unreal-streaming-virtual-texturing": {
+  "kind": "docs",
+  "title": "Streaming Virtual Texturing",
+  "by": "Epic Games",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine"
+ },
+ "unreal-taking-back-control-of-gc": {
+  "kind": "article",
+  "title": "Taking back control of Garbage Collection in Unreal Engine",
+  "by": "Tom Looman",
+  "year": 2026,
+  "venue": "tomlooman.com",
+  "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/"
+ },
+ "unreal-temporal-super-resolution": {
+  "kind": "docs",
+  "title": "Temporal Super Resolution in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine"
+ },
+ "unreal-using-derived-data-cache": {
+  "kind": "docs",
+  "title": "Using Derived Data Cache in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine Documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine"
+ },
+ "unreal-virtual-shadow-maps": {
+  "kind": "docs",
+  "title": "Virtual Shadow Maps in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine"
+ },
+ "unreal-volumetric-cloud-component": {
+  "kind": "docs",
+  "title": "Volumetric Cloud Component in Unreal Engine",
+  "by": "Epic Games",
+  "venue": "Unreal Engine documentation",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine"
+ },
+ "valorant-shaders-and-gameplay-clarity": {
+  "kind": "article",
+  "title": "VALORANT Shaders and Gameplay Clarity",
+  "by": "Brandon Wang, Riot Games",
+  "url": "https://technology.riotgames.com/news/valorant-shaders-and-gameplay-clarity"
+ },
+ "value-chains": {
+  "kind": "article",
+  "title": "Value chains: A method for creating and balancing faucet-and-drain game economies",
+  "by": "Daniel Cook",
+  "year": 2021,
+  "venue": "Lost Garden",
+  "url": "https://lostgarden.com/2021/12/12/value-chains/"
+ },
+ "valve-lag-compensation": {
+  "kind": "docs",
+  "title": "Lag Compensation",
+  "by": "Valve",
+  "venue": "Valve Developer Community",
+  "url": "https://developer.valvesoftware.com/wiki/Lag_Compensation"
+ },
+ "valve-lag-compensation-article": {
+  "kind": "article",
+  "title": "Lag Compensation",
+  "by": "Gabriel Gambetta",
+  "year": 2017,
+  "venue": "Fast-Paced Multiplayer (series)",
+  "url": "https://www.gabrielgambetta.com/lag-compensation.html"
+ },
+ "valve-pvs": {
+  "kind": "docs",
+  "title": "PVS",
+  "by": "Valve",
+  "year": 2026,
+  "venue": "Valve Developer Community",
+  "url": "https://developer.valvesoftware.com/wiki/PVS"
+ },
+ "valves-design-process-for-creating-half-life-2": {
+  "kind": "slides",
+  "title": "Valve's Design Process for Creating Half-Life 2",
+  "by": "David Speyrer, Brian Jacobson",
+  "year": 2006,
+  "venue": "GDC 2006",
+  "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf"
+ },
+ "virtual-economies-design-and-analysis": {
+  "kind": "book",
+  "title": "Virtual Economies: Design and Analysis",
+  "by": "Vili Lehdonvirta, Edward Castronova",
+  "year": 2014,
+  "venue": "MIT Press",
+  "doi": "10.7551/mitpress/9525.001.0001"
+ },
+ "virtual-shadow-maps-in-fortnite-battle-royale-chapter-4": {
+  "kind": "article",
+  "title": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4",
+  "by": "Andrew Lauritzen and Ola Olsson (Epic Games)",
+  "year": 2023,
+  "venue": "Unreal Engine tech blog",
+  "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4"
+ },
+ "visibility-buffer": {
+  "kind": "paper",
+  "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
+  "by": "Christopher A. Burns, Warren A. Hunt",
+  "year": 2013,
+  "venue": "Journal of Computer Graphics Techniques (JCGT), vol. 2, no. 2",
+  "url": "https://jcgt.org/published/0002/02/04/"
+ },
+ "visibility-preprocessing-for-interactive-walkthroughs": {
+  "kind": "paper",
+  "title": "Visibility preprocessing for interactive walkthroughs",
+  "by": "Seth J. Teller, Carlo H. Séquin",
+  "year": 1991,
+  "venue": "ACM SIGGRAPH Computer Graphics 25(4) (SIGGRAPH '91)",
+  "doi": "10.1145/127719.122725"
+ },
+ "water-drop-1-observe-rainy-world": {
+  "kind": "article",
+  "title": "Water drop 1 - Observe rainy world",
+  "by": "Sébastien Lagarde (Dontnod)",
+  "year": 2012,
+  "url": "https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/"
+ },
+ "water-drop-2b-dynamic-rain-and-its-effects": {
+  "kind": "article",
+  "title": "Water drop 2b - Dynamic rain and its effects",
+  "by": "Sébastien Lagarde",
+  "year": 2013,
+  "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/"
+ },
+ "water-finds-a-crack": {
+  "kind": "article",
+  "title": "Game Developer Column 17: Water Finds a Crack",
+  "by": "Soren Johnson",
+  "year": 2011,
+  "venue": "Designer Notes",
+  "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/"
+ },
+ "wcag-three-flashes": {
+  "kind": "docs",
+  "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+  "by": "W3C Web Accessibility Initiative",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+ },
+ "webgl-model-view-projection": {
+  "kind": "docs",
+  "title": "WebGL model view projection",
+  "by": "MDN contributors",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection"
+ },
+ "what-programmers-need-to-know-about-networking": {
+  "kind": "article",
+  "title": "What Every Programmer Needs To Know About Game Networking",
+  "by": "Glenn Fiedler",
+  "year": 2010,
+  "venue": "Gaffer On Games",
+  "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+ },
+ "why-rockstar-dropped-renderware": {
+  "kind": "article",
+  "title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA",
+  "by": "Gameranx, quoting Obbe Vermeij",
+  "url": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/"
+ },
+ "wolf3d-source-wl-dr-a": {
+  "kind": "code",
+  "title": "WL_DR_A.ASM",
+  "by": "id Software",
+  "venue": "GitHub (id-Software/wolf3d)",
+  "url": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM"
+ },
+ "writing-with-ink": {
+  "kind": "docs",
+  "title": "Writing with ink",
+  "by": "inkle",
+  "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md"
+ },
+ "xbox-accessibility-guideline-103": {
+  "kind": "docs",
+  "title": "XBOX Accessibility Guideline 103",
+  "by": "Microsoft",
+  "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues"
+ },
+ "xpbd": {
+  "kind": "paper",
+  "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+  "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
+  "year": 2016,
+  "venue": "Motion in Games 2016",
+  "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+  "doi": "10.1145/2994258.2994272"
+ },
+ "yarn-spinner-saliency": {
+  "kind": "docs",
+  "title": "Saliency",
+  "by": "Yarn Spinner",
+  "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency"
+ }
+}

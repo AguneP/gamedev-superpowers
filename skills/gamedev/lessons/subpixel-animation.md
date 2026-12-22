@@ -45,7 +45,7 @@ Pixel art shown on panels in VR is resampled by the lens distortion anyway; auth
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Game Development: Pixel Art Sub-Pixel Animation](https://tinywarriorgames.com/2019/01/04/game-development-pixel-art-sub-pixel-animation/) (Tiny Warrior Games, 2019). Shows the same small motion with and without in-between pixels, step by step.
-- [Pixel Perfect Camera component reference for URP](https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html) (Unity, manual). Why positions must snap to the art grid, and how the camera does it.
+- [Pixel Perfect Camera component reference for URP](https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html) (Unity Technologies). Why positions must snap to the art grid, and how the camera does it.
 - [Pixelblog catalogue](https://www.slynyrd.com/pixelblog-catalogue) (Raymond Schlitter (Slynyrd), ongoing). Tutorials on pixel-art animation, including anti-aliasing and small-scale motion.
-- [Pixel Art Tutorials](https://lospec.com/pixel-art-tutorials) (Lospec, ongoing). Collected tutorials on anti-aliasing and sub-pixel animation.
-- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine, stable). Pixel snapping and native-resolution viewports for pixel art.
+- [Pixel Art Tutorials](https://lospec.com/pixel-art-tutorials) (Lospec). Collected tutorials on anti-aliasing and sub-pixel animation.
+- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine). Pixel snapping and native-resolution viewports for pixel art.

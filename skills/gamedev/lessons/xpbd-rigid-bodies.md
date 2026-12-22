@@ -65,7 +65,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Detailed Rigid Body Simulation with Extended Position Based Dynamics](https://matthias-research.github.io/pages/publications/PBDBodies.pdf) (Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim, 2020). The full solver: rigid updates, joints, limits, contacts and the velocity pass. Start here, with the sign and unit checks in this lesson.
 - [XPBD: Position-Based Simulation of Compliant Constrained Dynamics](https://matthias-research.github.io/pages/publications/XPBD.pdf) (Miles Macklin, Matthias Muller, Nuttapong Chentanez, 2016). Compliance and the multiplier update the rigid version builds on.
-- [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) (Miles Macklin et al., 2019). Why one iteration over many substeps.
+- [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) (Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Müller, 2019). Why one iteration over many substeps.
 - [Solver2D](https://box2d.org/posts/2024/02/solver2d/) (Erin Catto, 2024). An independent implementation compared with impulse solvers, with its friction and precision problems.
 - [Ten Minute Physics](https://matthias-research.github.io/pages/tenMinutePhysics/index.html) (Matthias Muller, 2022). Short tutorials with runnable code, including a position-based rigid body simulator.
-- [Position Based Dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) (Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff, 2006). The particle method being extended: predict, project, derive velocity.
+- [Position Based Dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) (Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff, 2006). The particle method being extended: predict, project, derive velocity.

@@ -447,7 +447,7 @@
     "Material cost grows with the number of materials even when they are off screen",
     "Blended or displaced surfaces are missing"
    ],
-   "source": "A Deep Dive into Nanite Virtualized Geometry"
+   "source": "Nanite: A Deep Dive"
   }
  },
  "bsp-trees": {
@@ -495,7 +495,7 @@
     "The same pixels are drawn many times over in dense views",
     "Rooms behind walls are still submitted"
    ],
-   "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
+   "source": "Inside Quake: Visible-Surface Determination"
   }
  }
 }

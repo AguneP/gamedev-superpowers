@@ -18,12 +18,8 @@
    "url": "https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/"
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering",
-   "by": "Alex Vlachos (Valve)",
-   "year": "GDC 2015",
-   "why": "Latency, prediction and the rendering choices that keep it low.",
-   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+   "source": "advanced-vr-rendering",
+   "why": "Latency, prediction and the rendering choices that keep it low."
   },
   {
    "kind": "docs",
@@ -31,7 +27,7 @@
    "by": "Khronos",
    "year": "1.1",
    "why": "The frame loop and predicted display time that standard runtimes expose.",
-   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html"
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#xrWaitFrame"
   }
  ],
  "vr-comfort": [
@@ -139,7 +135,7 @@
    "by": "Khronos Group",
    "year": 2024,
    "venue": "OpenXR 1.1 specification",
-   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XrHapticVibration",
    "why": "The standard vibration action: duration, frequency and amplitude, as exposed by every OpenXR runtime."
   }
  ],
@@ -200,12 +196,8 @@
    "url": "https://developers.meta.com/horizon/essentials/horizon-os-panel-sizing/"
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering Performance",
-   "by": "Alex Vlachos (Valve)",
-   "year": "GDC 2016",
-   "why": "Page 45 is about text: at 0.65 of the normal resolution it becomes very hard to read, so Valve stops at about 0.8 when a game has text.",
-   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
+   "source": "advanced-vr-rendering-performance",
+   "why": "Page 45 is about text: at 0.65 of the normal resolution it becomes very hard to read, so Valve stops at about 0.8 when a game has text."
   }
  ],
  "single-pass-stereo": [
@@ -229,12 +221,7 @@
    "why": "The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix."
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering",
-   "by": "Alex Vlachos (Valve)",
-   "year": 2015,
-   "venue": "GDC 2015",
-   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "source": "advanced-vr-rendering",
    "why": "Page 12 ranks four ways to draw two eyes. Valve shipped the third, sending the commands twice, and names instancing as better: half the API calls."
   },
   {
@@ -295,12 +282,7 @@
    "why": "The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation."
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering Performance",
-   "by": "Alex Vlachos (Valve)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "source": "advanced-vr-rendering-performance",
    "why": "A shipped case of fixed foveation without eye tracking: skip checkerboard blocks at the edge, reconstruct them, and measure the saving."
   }
  ],
@@ -316,12 +298,7 @@
    "first": true
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering Performance",
-   "by": "Alex Vlachos (Valve)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "source": "advanced-vr-rendering-performance",
    "why": "Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback."
   },
   {
@@ -345,12 +322,8 @@
  ],
  "vr-frame-budget": [
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering",
-   "by": "Alex Vlachos (Valve)",
-   "year": "GDC 2015",
+   "source": "advanced-vr-rendering",
    "why": "Stereo rendering, MSAA, the hidden-area mesh (17% fewer pixels) and choosing the render target size for a 90 Hz budget.",
-   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
    "first": true
   },
   {
@@ -362,12 +335,8 @@
    "url": "https://www.gdcvault.com/play/1021771/Advanced-VR"
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering Performance",
-   "by": "Alex Vlachos (Valve)",
-   "year": "GDC 2016",
-   "why": "Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame, with the exact rules on page 42. Also fixed foveation and radial density masking.",
-   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
+   "source": "advanced-vr-rendering-performance",
+   "why": "Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame, with the exact rules on page 42. Also fixed foveation and radial density masking."
   },
   {
    "kind": "docs",
@@ -388,22 +357,12 @@
  ],
  "vr-stereo-tricks": [
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering Performance",
-   "by": "Alex Vlachos (Valve)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "source": "advanced-vr-rendering-performance",
    "why": "Pages 41 to 47: how late the timer is, the three rules with their thresholds, the level tables, the floor for text and the memory each size takes.",
    "first": true
   },
   {
-   "kind": "slides",
-   "title": "Advanced VR Rendering",
-   "by": "Alex Vlachos (Valve)",
-   "year": 2015,
-   "venue": "GDC 2015",
-   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "source": "advanced-vr-rendering",
    "why": "Page 59 shows the hidden-area mesh and its 17% saving at 1512x1680 per eye. Pages 60 to 64 cut the same corners from the lens warp pass."
   },
   {

@@ -40,7 +40,7 @@ Signs of the first-try version, to look for in a render or a run:
 - The same pixels are drawn many times over in dense views
 - Rooms behind walls are still submitted
 
-From [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html).
+From [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html).
 
 ## Targets and checks
 
@@ -73,7 +73,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Graphics Programming Black Book, Ch. 60: Compiling BSP Trees](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-60.md) (Michael Abrash, 1997). How a tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits.
 - [DOOM source: r_bsp.c — BSP walk and solidsegs](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c) (id Software, 1997). R_RenderBSPNode walks the tree front to back, R_CheckBBox skips whole subtrees whose bounding box is hidden, and the solidsegs array records screen columns already covered.
 - [Thinking Parallel, Part III: Tree Construction on the GPU](https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/) (Tero Karras, 2012). How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees.
-- [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997). How Quake went from BSP order and beam trees to a precomputed visible set, told while the engine was being built.
+- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997). How Quake went from BSP order and beam trees to a precomputed visible set, told while the engine was being built.
 
 Shipped games:
 

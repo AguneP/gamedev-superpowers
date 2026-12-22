@@ -68,8 +68,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Latency Mitigation Strategies](https://danluu.com/latency-mitigation/) (John Carmack, 2013). Where VR latency comes from and the strategies (late latching, prediction, time warp) that reduce it.
 - [The Latent Power of Prediction](https://developers.meta.com/horizon/blog/the-latent-power-of-prediction/) (Meta, developer blog). How the runtime predicts head pose for the display time and why short frames make prediction accurate.
-- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), GDC 2015). Latency, prediction and the rendering choices that keep it low.
-- [OpenXR Specification (xrWaitFrame, xrLocateViews)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html) (Khronos, 1.1). The frame loop and predicted display time that standard runtimes expose.
+- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), 2015). Latency, prediction and the rendering choices that keep it low.
+- [OpenXR Specification (xrWaitFrame, xrLocateViews)](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#xrWaitFrame) (Khronos, 1.1). The frame loop and predicted display time that standard runtimes expose.
 
 Shipped games:
 

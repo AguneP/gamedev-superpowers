@@ -173,10 +173,7 @@
      "good": "Smooth shading and far fewer palette clashes",
      "bad": "Needs the mapper chip",
      "src": {
-      "kind": "docs",
-      "title": "MMC5",
-      "by": "NESdev Wiki contributors",
-      "url": "https://www.nesdev.org/wiki/MMC5"
+      "source": "nesdev-mmc5"
      }
     },
     {
@@ -412,11 +409,7 @@
      "good": "32 views of a 3D scene in one cartridge",
      "bad": "Needs per-tile banks or palettes to exceed 256 tiles",
      "src": {
-      "kind": "article",
-      "title": "BX3D Engine for NES",
-      "by": "Benj Edwards",
-      "year": 2026,
-      "url": "https://www.bxfoundry.com/bx3d/"
+      "source": "bx3d-engine-for-nes"
      }
     },
     {
@@ -427,11 +420,7 @@
      "good": "Enormous unique textures in small memory",
      "bad": "Streaming latency and a more complex pipeline",
      "src": {
-      "kind": "talk",
-      "title": "Sparse Virtual Textures",
-      "by": "Sean Barrett",
-      "year": 2008,
-      "url": "https://silverspaceship.com/src/svt/"
+      "source": "sparse-virtual-textures"
      }
     }
    ]
@@ -517,11 +506,7 @@
      "good": "Cheap and readable",
      "bad": "Pops between 8 angles, no vertical angle",
      "src": {
-      "kind": "book-chapter",
-      "title": "Game Engine Black Book: DOOM",
-      "by": "Fabien Sanglard",
-      "year": 2018,
-      "url": "https://fabiensanglard.net/gebbdoom/"
+      "book": "gebb-doom"
      }
     },
     {
@@ -547,11 +532,7 @@
      "good": "One quad stands in for a whole tree at any angle",
      "bad": "Blurry up close; memory grows with N squared",
      "src": {
-      "kind": "article",
-      "title": "Octahedral Impostors",
-      "by": "Ryan Brucks",
-      "year": 2018,
-      "url": "https://shaderbits.com/blog/octahedral-impostors"
+      "source": "octahedral-impostors"
      }
     },
     {
@@ -562,11 +543,7 @@
      "good": "Interactive 3D on hardware with no 3D",
      "bad": "A fixed set of angles and positions",
      "src": {
-      "kind": "article",
-      "title": "BX3D Engine for NES",
-      "by": "Benj Edwards",
-      "year": 2026,
-      "url": "https://www.bxfoundry.com/bx3d/"
+      "source": "bx3d-engine-for-nes"
      }
     }
    ]

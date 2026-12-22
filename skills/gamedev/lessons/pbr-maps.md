@@ -69,10 +69,10 @@ Specular aliasing (sparkling highlights on bumpy shiny surfaces) is very visible
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Real Shading in Unreal Engine 4](https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf) (Brian Karis (Epic Games), 2013). The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation.
+- [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) (Brian Karis (Epic Games), 2013). The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation.
 - [Background: Physics and Math of Shading](https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf) (Naty Hoffman, 2013). The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers.
-- [Physically-Based Shading at Disney](https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley, 2012). Where the artist-friendly base color/metallic/roughness parameterisation comes from.
-- [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) (Sébastien Lagarde, Charles de Rousiers, 2014). The production side: valid albedo ranges, units for lights, and validation tools for artists.
+- [Physically-Based Shading at Disney](https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley (Walt Disney Animation Studios), 2012). Where the artist-friendly base color/metallic/roughness parameterisation comes from.
+- [Moving Frostbite to Physically Based Rendering 3.0](https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf) (Sébastien Lagarde, Charles de Rousiers (EA Frostbite), 2014). The production side: valid albedo ranges, units for lights, and validation tools for artists.
 - [A Reflectance Model for Computer Graphics](https://doi.org/10.1145/357290.357293) (Robert L. Cook, Kenneth E. Torrance, 1982). The microfacet specular model underneath every modern PBR shader.
 
 Shipped games:

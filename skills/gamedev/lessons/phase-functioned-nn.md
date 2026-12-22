@@ -72,6 +72,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Phase-Functioned Neural Networks: project page](https://theorangeduck.com/page/phase-functioned-neural-networks-character-control) (Daniel Holden, 2017). Video, slides, demo and code links.
 - [Character Control with Neural Networks and Machine Learning](https://www.youtube.com/watch?v=o-QLSjSSyVk) (Daniel Holden (Ubisoft), 2018). From state machines to motion matching to the phase function, with what you give up; the network starts near 34:50.
 - [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, 2022). The follow-up research code: PFNN demo, mode-adaptive networks and Neural State Machine, with a non-commercial license.
-- [Learned Motion Matching](https://theorangeduck.com/page/learned-motion-matching) (Daniel Holden et al., 2020). Where the same author went next, keeping motion matching's behavior.
+- [Learned Motion Matching](https://theorangeduck.com/page/learned-motion-matching) (Daniel Holden, Oussama Kanoun, Maksym Perepichka, Tiberiu Popa, 2020). Where the same author went next, keeping motion matching's behavior.
 - [Neural Network Engine in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine) (Epic Games, 2024). Running a trained model inside Unreal.
 - [Unity Inference Engine](https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html) (Unity Technologies, 2025). Running an ONNX model inside Unity.

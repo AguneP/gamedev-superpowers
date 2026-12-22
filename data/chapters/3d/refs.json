@@ -1,26 +1,17 @@
 {
  "triangle-to-pixel": [
   {
-   "by": "Microsoft",
-   "title": "Rasterization Rules",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
-   "why": "Check sample coverage and the top-left tie rule.",
-   "kind": "docs"
+   "source": "microsoft-rasterization-rules",
+   "why": "Check sample coverage and the top-left tie rule."
   },
   {
-   "by": "MDN contributors",
-   "title": "WebGL model view projection",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+   "source": "webgl-model-view-projection",
    "why": "Follow one vertex through a working WebGL example.",
-   "kind": "docs",
    "first": true
   },
   {
-   "by": "Microsoft",
-   "title": "Pixel Shader Stage",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
-   "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
-   "kind": "docs"
+   "source": "pixel-shader-stage",
+   "why": "Check interpolated inputs and the outputs of one pixel shader invocation."
   },
   {
    "by": "Nathan Reed",
@@ -56,11 +47,8 @@
    "kind": "docs"
   },
   {
-   "by": "MDN contributors",
-   "title": "WebGL model view projection",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
-   "why": "Follow one vertex through a working WebGL example.",
-   "kind": "docs"
+   "source": "webgl-model-view-projection",
+   "why": "Follow one vertex through a working WebGL example."
   },
   {
    "kind": "talk",
@@ -74,11 +62,8 @@
  ],
  "coordinate-spaces": [
   {
-   "by": "MDN contributors",
-   "title": "WebGL model view projection",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+   "source": "webgl-model-view-projection",
    "why": "Follow one vertex through a working WebGL example.",
-   "kind": "docs",
    "first": true
   },
   {
@@ -108,12 +93,7 @@
  ],
  "normals": [
   {
-   "kind": "paper",
-   "title": "Illumination for Computer Generated Pictures",
-   "by": "Bui Tuong Phong",
-   "year": 1975,
-   "venue": "Communications of the ACM 18(6)",
-   "doi": "10.1145/360825.360839",
+   "source": "illumination-for-computer-generated-pictures",
    "why": "Interpolating normals across a face, the basis of smooth shading."
   },
   {
@@ -167,19 +147,11 @@
    "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images."
   },
   {
-   "kind": "article",
-   "title": "Octahedral Impostors",
-   "by": "Ryan Brucks",
-   "year": 2018,
-   "url": "https://shaderbits.com/blog/octahedral-impostors",
+   "source": "octahedral-impostors",
    "why": "The modern step beyond billboards for distant props: capture many views into an atlas and blend between them."
   },
   {
-   "kind": "docs",
-   "title": "Billboard Renderer component",
-   "by": "Unity",
-   "year": 2024,
-   "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
+   "source": "unity-billboard-renderer-component-reference",
    "why": "Engine-side billboarding used for SpeedTree-style distant trees."
   },
   {
@@ -211,11 +183,8 @@
    "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs."
   },
   {
-   "by": "Microsoft",
-   "title": "Pixel Shader Stage",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
-   "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
-   "kind": "docs"
+   "source": "pixel-shader-stage",
+   "why": "Check interpolated inputs and the outputs of one pixel shader invocation."
   },
   {
    "book": "bos",
@@ -224,12 +193,7 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "An Image Synthesizer",
-   "by": "Ken Perlin",
-   "year": 1985,
-   "venue": "SIGGRAPH 1985",
-   "doi": "10.1145/325165.325247",
+   "source": "an-image-synthesizer",
    "why": "Introduced per-pixel procedural shading languages and noise as an artistic primitive."
   }
  ],
@@ -244,37 +208,20 @@
    "why": "The original shadow-map paper: render depth from the light and compare."
   },
   {
-   "by": "Kevin Myers, Randima Fernando and Louis Bavoil",
-   "title": "Integrating Realistic Soft Shadows Into Your Game Engine",
-   "url": "https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf",
-   "why": "Turn a blocker search into a variable filter radius.",
-   "kind": "whitepaper",
-   "year": 2008
+   "source": "integrating-realistic-soft-shadows-into-your-game-engine",
+   "why": "Turn a blocker search into a variable filter radius."
   },
   {
-   "by": "NVIDIA",
-   "title": "Parallel-Split Shadow Maps on Programmable GPUs",
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus",
-   "why": "Compare uniform and logarithmic split distributions.",
-   "kind": "book"
+   "source": "parallel-split-shadow-maps-on-programmable-gpus",
+   "why": "Compare uniform and logarithmic split distributions."
   },
   {
-   "kind": "article",
-   "title": "Common Techniques to Improve Shadow Depth Maps",
-   "by": "Microsoft",
-   "year": 2020,
-   "venue": "Windows DirectX technical articles",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps",
+   "source": "common-techniques-to-improve-shadow-depth-maps",
    "why": "Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Cascaded Shadow Maps",
-   "by": "Microsoft",
-   "year": 2020,
-   "venue": "Windows DirectX technical articles",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps",
+   "source": "cascaded-shadow-maps",
    "why": "Splitting the view into cascades, fitting and stabilising them."
   },
   {
@@ -344,11 +291,7 @@
    "why": "Thorough free treatment of slerp, squad and the double-cover (q and -q) issue behind 'take the short way'."
   },
   {
-   "kind": "article",
-   "title": "Understanding Slerp, Then Not Using It",
-   "by": "Jonathan Blow",
-   "year": 2004,
-   "url": "http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/",
+   "source": "understanding-slerp-then-not-using-it",
    "why": "When normalized lerp (nlerp) is the better, cheaper choice, which it often is in animation blending."
   },
   {
@@ -374,21 +317,11 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "A Survey of Temporal Antialiasing Techniques",
-   "by": "Lei Yang, Shiqiu Liu, Marco Salvi",
-   "year": 2020,
-   "venue": "Computer Graphics Forum (Eurographics 2020 STAR)",
-   "doi": "10.1111/cgf.14018",
+   "source": "a-survey-of-temporal-antialiasing-techniques",
    "why": "How TAA works, why it ghosts and blurs, and the fixes used in shipped engines."
   },
   {
-   "kind": "slides",
-   "title": "High Quality Temporal Supersampling",
-   "by": "Brian Karis (Epic Games)",
-   "year": 2014,
-   "venue": "SIGGRAPH 2014 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2014/epic/TemporalAA.pptx",
+   "source": "high-quality-temporal-supersampling",
    "why": "Unreal's TAA: jitter, history reprojection and neighborhood clamping."
   },
   {
@@ -401,13 +334,7 @@
    "why": "The cheap post-process filter that made AA possible on deferred renderers."
   },
   {
-   "kind": "paper",
-   "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
-   "by": "Chris Green",
-   "year": 2007,
-   "venue": "SIGGRAPH 2007 Courses",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
-   "doi": "10.1145/1281500.1281665",
+   "source": "alpha-tested-magnification",
    "why": "Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows."
   },
   {
@@ -440,11 +367,8 @@
  ],
  "rasterization": [
   {
-   "by": "Microsoft",
-   "title": "Rasterization Rules",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
+   "source": "microsoft-rasterization-rules",
    "why": "Check sample coverage and the top-left tie rule.",
-   "kind": "docs",
    "first": true
   },
   {
@@ -456,19 +380,12 @@
    "year": 2013
   },
   {
-   "by": "AMD GPUOpen",
-   "title": "Barycentrics DirectX® Shader Extension Samples",
-   "url": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/",
-   "why": "See how a shader can access triangle weights.",
-   "kind": "docs"
+   "source": "barycentrics-directx-shader-extension-samples",
+   "why": "See how a shader can access triangle weights."
   },
   {
-   "by": "Christopher A. Burns and Warren A. Hunt",
-   "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
-   "url": "https://jcgt.org/published/0002/02/04/",
-   "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs.",
-   "kind": "paper",
-   "year": 2013
+   "source": "visibility-buffer",
+   "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs."
   }
  ],
  "z-fighting": [
@@ -522,54 +439,30 @@
  ],
  "visibility-buffer": [
   {
-   "by": "Christopher A. Burns and Warren A. Hunt",
-   "title": "The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading",
-   "url": "https://jcgt.org/published/0002/02/04/",
+   "source": "visibility-buffer",
    "why": "Compare attribute bandwidth with reconstructing the visible surface from IDs.",
-   "kind": "paper",
-   "year": 2013,
    "first": true
   },
   {
-   "by": "AMD GPUOpen",
-   "title": "Barycentrics DirectX® Shader Extension Samples",
-   "url": "https://gpuopen.com/learn/barycentrics12-dx12-gcnshader-ext-sample/",
-   "why": "See how a shader can access triangle weights.",
-   "kind": "docs"
+   "source": "barycentrics-directx-shader-extension-samples",
+   "why": "See how a shader can access triangle weights."
   },
   {
-   "by": "Microsoft",
-   "title": "Rasterization Rules",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
-   "why": "Check sample coverage and the top-left tie rule.",
-   "kind": "docs"
+   "source": "microsoft-rasterization-rules",
+   "why": "Check sample coverage and the top-left tie rule."
   },
   {
-   "by": "Microsoft",
-   "title": "Pixel Shader Stage",
-   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
-   "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
-   "kind": "docs"
+   "source": "pixel-shader-stage",
+   "why": "Check interpolated inputs and the outputs of one pixel shader invocation."
   },
   {
-   "kind": "slides",
-   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
-   "title": "A Deep Dive into Nanite Virtualized Geometry",
-   "year": 2021,
-   "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "source": "nanite-a-deep-dive",
    "why": "The 64-bit buffer, the atomic write and the material pass of a shipped engine."
   }
  ],
  "bsp-trees": [
   {
-   "kind": "paper",
-   "title": "On visible surface generation by a priori tree structures",
-   "by": "Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor",
-   "year": 1980,
-   "venue": "ACM SIGGRAPH Computer Graphics 14(3) (SIGGRAPH '80)",
-   "url": "https://doi.org/10.1145/965105.807481",
-   "doi": "10.1145/965105.807481",
+   "source": "bsp-visible-surface-generation",
    "why": "The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply."
   },
   {
@@ -592,12 +485,7 @@
    "why": "How a tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: r_bsp.c — BSP walk and solidsegs",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c",
+   "source": "doom-source-r-bsp-c-bsp-walk-and-solidsegs",
    "why": "R_RenderBSPNode walks the tree front to back, R_CheckBBox skips whole subtrees whose bounding box is hidden, and the solidsegs array records screen columns already covered."
   },
   {
@@ -610,12 +498,7 @@
    "why": "How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees."
   },
   {
-   "kind": "article",
-   "title": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination",
-   "by": "Michael Abrash",
-   "year": 1997,
-   "venue": "Graphics Programming Black Book",
-   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "source": "inside-quake-visible-surface-determination",
    "why": "How Quake went from BSP order and beam trees to a precomputed visible set, told while the engine was being built."
   }
  ]

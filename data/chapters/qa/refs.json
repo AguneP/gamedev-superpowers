@@ -11,12 +11,7 @@
    "why": "Treats every design decision as a hypothesis and compares watching, think aloud, interviews, surveys and logged data, with what each gets wrong."
   },
   {
-   "kind": "article",
-   "title": "Halo 3: How Microsoft Labs Invented a New Science of Play",
-   "by": "Clive Thompson",
-   "year": 2007,
-   "venue": "WIRED",
-   "url": "https://www.wired.com/2007/08/ff-halo-2/",
+   "source": "halo-3-how-microsoft-labs-invented-a-new-science-of-play",
    "why": "Shows a playtest lab at work: video, position maps, and the fixes for lost players, wasted ammunition and tank self-kills."
   },
   {
@@ -47,12 +42,7 @@
    "why": "The Microsoft practice of fixing a problem as soon as it and its solution are clear, then testing the fix on the next participant."
   },
   {
-   "kind": "docs",
-   "title": "Steam Playtest",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Steamworks Documentation",
-   "url": "https://partner.steamgames.com/doc/features/playtest",
+   "source": "steamworks-steam-playtest",
    "why": "How to hand a separate playtest build to strangers through Steam, and what it does not provide."
   },
   {
@@ -65,10 +55,7 @@
    "why": "A large studio's account of how playtests shaped a shipped game."
   },
   {
-   "kind": "article",
-   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
-   "by": "Ken Birdwell",
-   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "source": "the-cabal-valves-design-process-for-creating-half-life",
    "why": "Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total."
   },
   {
@@ -145,12 +132,7 @@
    "why": "The game studio version: find, report, assign, fix and check again, with severity classes."
   },
   {
-   "kind": "article",
-   "title": "Friday Facts #366 - The only way to go fast, is to go well!",
-   "by": "kovarex (Wube Software)",
-   "year": 2021,
-   "venue": "Factorio blog",
-   "url": "https://factorio.com/blog/post/fff-366",
+   "source": "friday-facts-366-the-only-way-to-go-fast-is-to-go-well",
    "why": "Factorio's rule that a found bug gets a test before it gets a fix."
   },
   {
@@ -168,10 +150,7 @@
    "why": "Priority as a promise about when: this release, the next ones, the backlog, or never."
   },
   {
-   "kind": "article",
-   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
-   "by": "Ken Birdwell",
-   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "source": "the-cabal-valves-design-process-for-creating-half-life",
    "why": "Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix."
   }
  ],
@@ -205,12 +184,7 @@
    "why": "Why BioWare kept investing in analysts who work inside development teams."
   },
   {
-   "kind": "talk",
-   "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
-   "by": "Robert Masella (Rare)",
-   "year": 2019,
-   "venue": "GDC 2019 slides",
-   "url": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf",
+   "source": "automated-testing-of-gameplay-features-in-sea-of-thieves",
    "why": "How test automation moved routine checks to developers and changed what a much smaller test team did."
   },
   {
@@ -232,42 +206,22 @@
    "why": "The case against testing as a wall at the end of the pipeline, and for testers in the feature team."
   },
   {
-   "kind": "article",
-   "title": "Automated Testing for League of Legends",
-   "by": "Jim Merrill (Riot Games)",
-   "year": 2016,
-   "venue": "Riot Games tech blog",
-   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "source": "automated-testing-for-league-of-legends",
    "why": "What automation left for QA to do: harder destructive testing and stopping defects earlier."
   }
  ],
  "automated-gameplay-tests": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
-   "by": "Robert Masella (Rare)",
-   "year": 2019,
-   "venue": "GDC 2019 slides",
-   "url": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf",
+   "source": "automated-testing-of-gameplay-features-in-sea-of-thieves",
    "why": "Test sizes, timings, flaky test handling and counts from a shipped online game, with speaker notes."
   },
   {
-   "kind": "article",
-   "title": "Automated Testing for League of Legends",
-   "by": "Jim Merrill (Riot Games)",
-   "year": 2016,
-   "venue": "Riot Games tech blog",
-   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "source": "automated-testing-for-league-of-legends",
    "why": "Tests that drive a whole game, why sleeps were banned, and how new tests earn a place in the blocking set."
   },
   {
-   "kind": "article",
-   "title": "Friday Facts #366 - The only way to go fast, is to go well!",
-   "by": "kovarex (Wube Software)",
-   "year": 2021,
-   "venue": "Factorio blog",
-   "url": "https://factorio.com/blog/post/fff-366",
+   "source": "friday-facts-366-the-only-way-to-go-fast-is-to-go-well",
    "why": "Factorio's tests, down to clicking through its interface with simulated input."
   },
   {
@@ -288,12 +242,7 @@
    "why": "The causes of flaky tests and the cure for each: isolation, polling, clocks, and quarantine with a limit."
   },
   {
-   "kind": "docs",
-   "title": "Automation Test Framework in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2026,
-   "venue": "Unreal Engine documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+   "source": "unreal-automation-test-framework",
    "why": "Unreal's test types and its rules for tests that do not depend on each other."
   },
   {
@@ -318,21 +267,11 @@
  "store-review-and-compatibility": [
   {
    "first": true,
-   "kind": "docs",
-   "title": "Review Process",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Steamworks Documentation",
-   "url": "https://partner.steamgames.com/doc/store/review_process",
+   "source": "steamworks-review-process",
    "why": "What Steam reviewers do with a build and a store page, and the common reasons they send one back."
   },
   {
-   "kind": "docs",
-   "title": "Steam Deck and Steam Machine Compatibility Review",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Steamworks Documentation",
-   "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+   "source": "steamworks-steam-deck-compatibility-review",
    "why": "Testable rules for controller support, glyphs, text size and default frame rate."
   },
   {

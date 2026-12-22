@@ -71,7 +71,7 @@
    "title": "Shading language: global uniforms",
    "by": "Godot Engine contributors",
    "year": 2026,
-   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html#global-uniforms",
    "why": "Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from."
   }
  ],
@@ -86,19 +86,11 @@
    "why": "The weather-system article: top-down depth map for splashes and roof occlusion, the four-layer cylinder for rain streaks, camera lens droplets, the rain-intensity glossary, with costs on PS3 and Xbox 360 and pseudo-code."
   },
   {
-   "kind": "article",
-   "title": "Water drop 2b – Dynamic rain and its effects",
-   "by": "Sébastien Lagarde (Dontnod)",
-   "year": 2013,
-   "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/",
+   "source": "water-drop-2b-dynamic-rain-and-its-effects",
    "why": "Wet level, puddles from vertex-color paint and heightmaps, flood levels, procedural ripples that need enough water, rain fog, and the table that ties light, moderate and heavy rain to every parameter."
   },
   {
-   "kind": "article",
-   "title": "Water drop 1 – Observe rainy world",
-   "by": "Sébastien Lagarde (Dontnod)",
-   "year": 2012,
-   "url": "https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/",
+   "source": "water-drop-1-observe-rainy-world",
    "why": "Photos and observations of what rain actually does to a city, which is the checklist for what your system must show."
   },
   {
@@ -394,11 +386,7 @@
  "vegetation-impostors": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Octahedral Impostors",
-   "by": "Ryan Brucks (Epic Games)",
-   "year": 2018,
-   "url": "https://shaderbits.com/blog/octahedral-impostors",
+   "source": "octahedral-impostors",
    "why": "The technique as used in Fortnite: hemi- and full-octahedral layouts, frame blending, depth-based parallax and the Unreal Impostor Baker."
   },
   {
@@ -410,11 +398,7 @@
    "why": "Impostors that ray-march a stored height field per pixel, so a quad shows real parallax: the upper end of impostor quality."
   },
   {
-   "kind": "docs",
-   "title": "Billboard Renderer component reference",
-   "by": "Unity Technologies",
-   "year": 2025,
-   "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
+   "source": "unity-billboard-renderer-component-reference",
    "why": "Unity's built-in billboard LOD for trees and how it plugs into the LOD Group."
   },
   {
@@ -621,13 +605,7 @@
    "why": "A readable Unity build of sine, then Gerstner waves: why each point also moves sideways, direction control, combining several waves, and recomputing normals."
   },
   {
-   "kind": "paper",
-   "title": "The Technical Art of Sea of Thieves",
-   "by": "Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin",
-   "year": 2018,
-   "venue": "SIGGRAPH 2018 Talks",
-   "doi": "10.1145/3214745.3214820",
-   "url": "https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf",
+   "source": "the-technical-art-of-sea-of-thieves",
    "why": "A shipped game on Tessendorf's FFT: water color from view angle, sun and a wave-peak mask from the FFT chop, foam at peaks and where objects cut the surface, calm, normal and stormy foam settings, and Snell's window from below."
   },
   {
@@ -684,12 +662,7 @@
  "volumetric-clouds": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
-   "by": "Andrew Schneider and Nathan Vos (Guerrilla)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf",
+   "source": "horizon-zero-dawn-cloudscapes",
    "why": "The original recipe, with the speaker notes: Perlin-Worley 128³ and Worley 32³ textures, a curl-noise texture, height gradients per cloud type, Beer's law plus Henyey-Greenstein plus the powdered-sugar term, 64 to 128 steps with 6 cone samples toward the sun, 20 ms naive and about 2 ms with 1-in-16 temporal updates."
   },
   {
@@ -702,21 +675,11 @@
    "why": "The lighting model as an attenuation model with three probabilities: two Henyey-Greenstein lobes combined with max() for the silver lining, two Beer terms combined with max() for multiple scattering, and an in-scatter term for dark edges and bases. Also how artists author cloud types and weather maps."
   },
   {
-   "kind": "talk",
-   "title": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX",
-   "by": "Andrew Schneider (Guerrilla)",
-   "year": 2022,
-   "venue": "SIGGRAPH 2022, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf",
+   "source": "nubis-evolved",
    "why": "The vertical profile model for skies (density = profile × coverage, then erode with noise), the distance-based step size (3 m near, plus 60 m at 16,384 m), a multiple-scattering term in the direct light, and the envelope model for clouds you can fly through."
   },
   {
-   "kind": "talk",
-   "title": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds",
-   "by": "Andrew Schneider (Guerrilla)",
-   "year": 2023,
-   "venue": "SIGGRAPH 2023, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf",
+   "source": "nubis-cubed",
    "why": "Where it goes next: clouds modeled or grown with fluid simulation into voxel grids (BC4-compressed at 0.5 byte per voxel), then sampled at render time, plus cone-step and distance-step marching that cut one test scene from 4.2 ms to 1.3 ms."
   },
   {
@@ -754,11 +717,7 @@
    "why": "Cloud Control modes (Simple, Advanced, Manual), the cloud map and lookup table channels, Num Primary Steps, Num Light Steps, Temporal Accumulation Factor, Powder Effect Intensity, Multi Scattering and cloud shadows."
   },
   {
-   "kind": "docs",
-   "title": "Volumetric Cloud Component in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2025,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine",
+   "source": "unreal-volumetric-cloud-component",
    "why": "The material-driven cloud volume, multiple-scattering octaves, ray-marched versus Beer shadow maps, sky light capture, and r.VolumetricRenderTarget.Mode 0, 1 and 2 (quarter or half resolution trace plus reconstruction)."
   },
   {
@@ -773,12 +732,7 @@
  "terrain-clipmaps": [
   {
    "first": true,
-   "kind": "paper",
-   "title": "Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids",
-   "by": "Frank Losasso, Hugues Hoppe",
-   "year": 2004,
-   "venue": "SIGGRAPH 2004 (ACM Transactions on Graphics)",
-   "url": "https://hhoppe.com/proj/geomclipmap/",
+   "source": "geometry-clipmaps",
    "why": "The original paper: nested grids centered on the viewer, incremental updates, transition regions and compression of the height pyramid."
   },
   {
@@ -825,11 +779,7 @@
  ],
  "explosions-fire-and-smoke": [
   {
-   "kind": "article",
-   "title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made",
-   "by": "Christian Nutt, Chris Remo, on a talk by Steve Scott (Bungie)",
-   "year": 2008,
-   "url": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+   "source": "gamefest-how-halo-3s-lots-and-lots-of-sparks-got-made",
    "why": "Bungie's effects lead on Halo 3: fire that erodes, ramped color, layered fireballs, sparks on a budget and cutting smoke for performance.",
    "first": true
   },
@@ -858,19 +808,11 @@
    "why": "What game effects artists do, with restraint and gameplay clarity up front."
   },
   {
-   "kind": "paper",
-   "title": "Soft Particles",
-   "by": "Tristan Lorach (NVIDIA)",
-   "year": 2007,
-   "url": "http://developer.download.nvidia.com/SDK/10/direct3d/Source/SoftParticles/doc/SoftParticles_hi.pdf",
+   "source": "soft-particles",
    "why": "Why sprites show hard edges against geometry and the depth fade that removes them."
   },
   {
-   "kind": "book-chapter",
-   "title": "Chapter 23. High-Speed, Off-Screen Particles",
-   "by": "Iain Cantlay (NVIDIA)",
-   "year": 2007,
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles",
+   "source": "high-speed-off-screen-particles-gpu-gems-3-ch-23",
    "why": "Measures explosion overdraw and what a low-resolution particle buffer saves and breaks."
   },
   {
@@ -882,11 +824,7 @@
    "why": "Makes a short flipbook play far longer without stutter."
   },
   {
-   "kind": "article",
-   "title": "Realistic smoke with 6-way lighting in VFX Graph",
-   "by": "Mathieu Muller, Unity",
-   "year": "engine blog",
-   "url": "https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph",
+   "source": "unity-6-way-smoke-lighting",
    "why": "Lighting sprite smoke so it has volume, what it costs and where it still looks flat."
   },
   {
@@ -979,12 +917,7 @@
  "nubis-cubed": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds",
-   "by": "Andrew Schneider (Guerrilla)",
-   "year": 2023,
-   "venue": "SIGGRAPH 2023, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20(Advances%202023).pdf",
+   "source": "nubis-cubed",
    "why": "Modeling, up-rez code, lighting cache, distance-field marching and the memory and time tables."
   },
   {
@@ -996,12 +929,7 @@
    "why": "The team's own summary of what the voxel system had to do and how long it took."
   },
   {
-   "kind": "talk",
-   "title": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX",
-   "by": "Andrew Schneider (Guerrilla)",
-   "year": 2022,
-   "venue": "SIGGRAPH 2022, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-NubisEvolved-NoVideos.pdf",
+   "source": "nubis-evolved",
    "why": "The vertical profile and envelope methods the voxel version grows from."
   },
   {
@@ -1014,19 +942,11 @@
    "why": "Storm clouds, internal lightning and faster-moving clouds in the layer system."
   },
   {
-   "kind": "talk",
-   "title": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn",
-   "by": "Andrew Schneider and Nathan Vos (Guerrilla)",
-   "year": 2015,
-   "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
-   "url": "https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf",
+   "source": "horizon-zero-dawn-cloudscapes",
    "why": "Where the noise shapes and lighting terms started."
   },
   {
-   "kind": "article",
-   "title": "Understanding BCn Texture Compression Formats",
-   "by": "Nathan Reed",
-   "url": "https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/",
+   "source": "understanding-bcn-texture-compression-formats",
    "why": "What the block formats used for the voxel data cost in bytes and quality."
   }
  ]

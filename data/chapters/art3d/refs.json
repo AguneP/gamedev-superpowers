@@ -30,20 +30,12 @@
    "why": "How a shader turns the surface normal into matte and shiny light, and how normal maps change it."
   },
   {
-   "kind": "paper",
-   "title": "Illumination for computer generated pictures",
-   "by": "Bui Tuong Phong",
-   "year": "1975",
-   "why": "Interpolating normals, not colors, across each polygon.",
-   "doi": "10.1145/360825.360839"
+   "source": "illumination-for-computer-generated-pictures",
+   "why": "Interpolating normals, not colors, across each polygon."
   },
   {
-   "kind": "docs",
-   "title": "Normals",
-   "by": "Blender",
-   "year": "manual",
-   "why": "How Blender stores normals, and how to edit them by hand on hard-surface models.",
-   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html"
+   "source": "blender-editing-normals",
+   "why": "How Blender stores normals, and how to edit them by hand on hard-surface models."
   }
  ],
  "beveled-edges": [
@@ -64,22 +56,13 @@
    "why": "Explains how roughness and the direction of a surface decide how wide and how bright its highlight is."
   },
   {
-   "kind": "docs",
-   "title": "Normals (Split & Weighted Normals)",
-   "by": "Blender Foundation",
-   "year": "",
-   "venue": "Blender manual",
-   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html",
+   "source": "blender-editing-normals",
    "where": "Custom split & weighted normals",
    "why": "Shows how a 1-segment bevel plus face-weighted normals gives clean rounded edges without baking a normal map."
   },
   {
-   "kind": "talk",
-   "title": "The Ultimate Trim: Texturing Techniques of Sunset Overdrive",
-   "by": "Morten Olsen (Insomniac Games)",
-   "year": "GDC 2015",
-   "why": "Beveled edges faked in normal maps across a whole city.",
-   "url": "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques"
+   "source": "sunset-overdrive-ultimate-trim",
+   "why": "Beveled edges faked in normal maps across a whole city."
   }
  ],
  "uv-mapping": [
@@ -110,11 +93,7 @@
    "why": "Open-source auto-unwrap and chart packing library used by Godot and many tools for lightmap UVs."
   },
   {
-   "kind": "docs",
-   "title": "UVs (Blender Manual)",
-   "by": "Blender Foundation",
-   "year": "manual",
-   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html",
+   "source": "blender-uvs",
    "why": "Practical unwrapping workflow: seams, islands, packing, texel density.",
    "first": true
   },
@@ -154,12 +133,8 @@
  ],
  "texel-density": [
   {
-   "kind": "docs",
-   "title": "Texels Per Meter",
-   "by": "Crytek",
-   "year": "CRYENGINE 5 docs",
+   "source": "texels-per-meter",
    "why": "A studio target for texel density and how it was applied across assets.",
-   "url": "https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429",
    "first": true
   },
   {
@@ -171,12 +146,8 @@
    "url": "https://learn.foundry.com/modo/content/help/pages/uving/texel_density.html"
   },
   {
-   "kind": "docs",
-   "title": "UVs",
-   "by": "Blender",
-   "year": "manual",
-   "why": "UV layout tools used to scale islands to a target density.",
-   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+   "source": "blender-uvs",
+   "why": "UV layout tools used to scale islands to a target density."
   },
   {
    "kind": "docs",
@@ -194,12 +165,8 @@
  ],
  "trim-sheets": [
   {
-   "kind": "talk",
-   "title": "The Ultimate Trim: Texturing Techniques of Sunset Overdrive",
-   "by": "Morten Olsen (Insomniac Games)",
-   "year": "GDC 2015",
+   "source": "sunset-overdrive-ultimate-trim",
    "why": "A standard trim layout, a UV script and beveled normals used across an open-world city.",
-   "url": "https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques",
    "first": true
   },
   {
@@ -211,38 +178,22 @@
    "url": "https://www.beyondextent.com/deep-dives/trimsheets"
   },
   {
-   "kind": "docs",
-   "title": "Texels Per Meter",
-   "by": "Crytek",
-   "year": "CRYENGINE 5 docs",
-   "why": "The density target trims must match so pieces line up.",
-   "url": "https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429"
+   "source": "texels-per-meter",
+   "why": "The density target trims must match so pieces line up."
   },
   {
-   "kind": "docs",
-   "title": "UVs",
-   "by": "Blender",
-   "year": "manual",
-   "why": "Tools for snapping UV strips onto a sheet.",
-   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+   "source": "blender-uvs",
+   "why": "Tools for snapping UV strips onto a sheet."
   }
  ],
  "topology-for-deformation": [
   {
-   "kind": "paper",
-   "title": "Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation",
-   "by": "Lewis, Cordner, Fong",
-   "year": "2000",
-   "why": "Shows the collapse and candy-wrapper artifacts of linear blend skinning and corrective shapes that fix them.",
-   "doi": "10.1145/344779.344862"
+   "source": "pose-space-deformation",
+   "why": "Shows the collapse and candy-wrapper artifacts of linear blend skinning and corrective shapes that fix them."
   },
   {
-   "kind": "paper",
-   "title": "Skinning with Dual Quaternions",
-   "by": "Kavan, Collins, Žára, O'Sullivan",
-   "year": "2007",
-   "why": "A skinning method that keeps volume at twisting joints.",
-   "doi": "10.1145/1230100.1230107"
+   "source": "skinning-with-dual-quaternions",
+   "why": "A skinning method that keeps volume at twisting joints."
   },
   {
    "kind": "docs",
@@ -258,24 +209,15 @@
    "why": "How engines skin vertices and why joints collapse."
   },
   {
-   "kind": "article",
-   "title": "Skinning: Real-time Shape Deformation",
-   "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, JP Lewis",
-   "year": 2014,
-   "venue": "ACM SIGGRAPH 2014 Course",
-   "url": "https://skinning.org/",
+   "source": "skinning-real-time-shape-deformation",
    "why": "Free course notes with pictures of the collapsing joint, why weights cannot fix it, and what can.",
    "first": true
   }
  ],
  "normal-map-baking": [
   {
-   "kind": "paper",
-   "title": "Appearance-Preserving Simplification",
-   "by": "Cohen, Olano, Manocha",
-   "year": "1998",
-   "why": "The original idea of storing a detailed surface's normals in a map on a simplified mesh.",
-   "doi": "10.1145/280814.280832"
+   "source": "appearance-preserving-simplification",
+   "why": "The original idea of storing a detailed surface's normals in a map on a simplified mesh."
   },
   {
    "kind": "docs",
@@ -310,12 +252,7 @@
  ],
  "xrd-2d-look-3d": [
   {
-   "kind": "video",
-   "title": "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)",
-   "by": "Junya C. Motomura",
-   "year": "2015",
-   "venue": "GDC 2015",
-   "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E",
+   "source": "guiltygear-xrds-art-style",
    "where": "15:28 shading, 24:17 inner lines, 29:03 limited animation, Q&A from 36:53",
    "why": "The talk itself, with live edits of normals and UVs and the animation compared with and without in-betweens.",
    "first": true
@@ -341,12 +278,7 @@
    "why": "The team's goal in their own summary."
   },
   {
-   "kind": "slides",
-   "title": "Guilty Gear Toon Line Control Techniques",
-   "by": "Junya C. Motomura",
-   "year": "2025",
-   "venue": "ASW Academy",
-   "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng",
+   "source": "guilty-gear-toon-line-control-techniques-eng-ver",
    "where": "Whole deck",
    "why": "A later, detailed account of how the studio controls its outlines."
   },

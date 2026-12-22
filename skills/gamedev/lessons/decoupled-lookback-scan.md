@@ -56,9 +56,9 @@ No VR-specific concerns, except that a hang or a long spin in a compute pass cos
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Single-pass Parallel Prefix Scan with Decoupled Look-back](https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf) (Duane Merrill, Michael Garland (NVIDIA), 2016). The protocol, the latency argument with numbers, and the deadlock fix for virtual processors.
+- [Single-pass Parallel Prefix Scan with Decoupled Look-back](https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back) (Duane Merrill, Michael Garland (NVIDIA), 2016). The protocol, the latency argument with numbers, and the deadlock fix for virtual processors.
 - [Prefix sum on portable compute shaders](https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html) (Raph Levien, 2021). Where the method failed across Vulkan, DX12, Metal and WebGPU, and why, as of late 2021.
 - [GPUPrefixSums](https://github.com/b0nes164/GPUPrefixSums) (Thomas Smith, 2024). Reduce-then-scan, look-back and Decoupled Fallback in D3D12, CUDA, Unity and wgpu.
 - [Decoupled Fallback: A Portable Single-Pass GPU Scan](https://doi.org/10.1145/3694906.3743326) (Thomas Smith, Raph Levien, John D. Owens, 2025). The published form of the fallback for GPUs without forward-progress guarantees.
 - [Parallel Prefix Sum (Scan) with CUDA, GPU Gems 3 chapter 39](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda) (Mark Harris, Shubhabrata Sengupta, John D. Owens, 2007). The multi-pass scan this method replaces.
-- [Onesweep: A Faster Least Significant Digit Radix Sort for GPUs](https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus) (Andy Adinets, Duane Merrill, 2022). The same single-pass idea applied to sorting.
+- [Onesweep: A Faster Least Significant Digit Radix Sort for GPUs](https://arxiv.org/abs/2206.01784) (Andy Adinets, Duane Merrill (NVIDIA), 2022). The same single-pass idea applied to sorting.

@@ -43,7 +43,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Quake’s Lighting Model: Surface Caching](https://valvedev.info/archives/abrash/chap68.html) (Michael Abrash, Building and reusing surfaces). Explains light samples, texture-space shading and the cost of rebuilding.
 - [d_surf.c](https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c) (id Software, D_CacheSurface). Inspect the mip slot, texture, light adjustments and dynamic-light flags that determine a hit.
-- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, Potentially visible set). Explains preprocessing, bit vectors and rejecting entire regions before drawing.
+- [Inside Quake: Visible-Surface Determination](https://valvedev.info/archives/abrash/chap64.html) (Michael Abrash, 1997, Potentially visible set). Explains preprocessing, bit vectors and rejecting entire regions before drawing.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Chapters 64 and 68). The collected explanations of visibility and caching from a member of the renderer team.
 - [Quake](https://store.steampowered.com/app/2310/QUAKE?l=english) (id Software, Release date). Dates the original game to 1996.
 

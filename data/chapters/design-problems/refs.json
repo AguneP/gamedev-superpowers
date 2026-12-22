@@ -1,12 +1,7 @@
 {
  "loops-and-arcs": [
   {
-   "kind": "article",
-   "title": "Loops and Arcs",
-   "by": "Daniel Cook",
-   "year": 2012,
-   "venue": "Lostgarden",
-   "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/",
+   "source": "loops-and-arcs",
    "why": "Defines both shapes, shows how games mix them and gives the question to ask of any design: what repeats and what does not.",
    "first": true
   },
@@ -37,11 +32,7 @@
    "why": "A time loop where the only thing carried forward is what the player has learned."
   },
   {
-   "kind": "article",
-   "title": "How Supergiant weaves narrative rewards into Hades' cycle of perpetual death",
-   "by": "Game Developer",
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+   "source": "hades-narrative-rewards",
    "why": "Authored scenes placed inside a repeating loop and chosen from what happened in the run."
   },
   {
@@ -63,12 +54,7 @@
  ],
  "optimizing-the-fun-out": [
   {
-   "kind": "article",
-   "title": "Game Developer Column 17: Water Finds a Crack",
-   "by": "Soren Johnson",
-   "year": 2011,
-   "venue": "Designer Notes",
-   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "source": "water-finds-a-crack",
    "why": "The source of the phrase, with Civilization's own cracks and how they were closed.",
    "first": true
   },
@@ -125,12 +111,7 @@
  ],
  "metrics-driven-balance": [
   {
-   "kind": "article",
-   "title": "How Slay the Spire's devs use data to balance their roguelike deck-builder",
-   "by": "Game Developer",
-   "year": 2018,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+   "source": "slay-the-spire-data-balancing",
    "why": "What was logged, the two numbers that mattered most and a card that data and feel changed twice.",
    "first": true
   },
@@ -161,12 +142,7 @@
    "why": "Why a raw percentage misleads on small samples, and the Wilson lower bound with code."
   },
   {
-   "kind": "paper",
-   "title": "Evaluating Competitive Game Balance with Restricted Play",
-   "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popović",
-   "year": 2012,
-   "venue": "AIIDE 2012",
-   "url": "https://homes.cs.washington.edu/~zoran/jaffe2012ecg.pdf",
+   "source": "evaluating-competitive-game-balance-with-restricted-play",
    "why": "Measure balance before there are players, by pitting a restricted agent against a normal one."
   },
   {
@@ -181,11 +157,7 @@
  ],
  "showing-enemy-intent": [
   {
-   "kind": "article",
-   "title": "Road to the IGF: Subset Games' Into the Breach",
-   "by": "Game Developer",
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+   "source": "into-the-breach-road-to-the-igf",
    "why": "Why Subset telegraphs attacks, and how one extra enemy changes a fight.",
    "first": true
   },
@@ -216,12 +188,7 @@
    "why": "The design history, including how much randomness to keep."
   },
   {
-   "kind": "article",
-   "title": "Randomness and Game Design",
-   "by": "Keith Burgun",
-   "year": 2014,
-   "venue": "Game Developer community blog",
-   "url": "https://www.gamedeveloper.com/design/randomness-and-game-design",
+   "source": "randomness-and-game-design",
    "why": "Input and output randomness, the distinction behind showing intent."
   },
   {
@@ -350,12 +317,7 @@
    "why": "Layered currencies and undisclosed odds in a proposed settlement."
   },
   {
-   "kind": "article",
-   "title": "PEGI expands age rating criteria with interactive risk categories",
-   "by": "PEGI",
-   "year": 2026,
-   "venue": "pegi.info",
-   "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+   "source": "pegi-interactive-risk-categories",
    "why": "How timed offers, paid random items and daily play rewards now raise a European age rating."
   }
  ],
@@ -397,21 +359,11 @@
    "why": "Lesson one is that fighting human nature is a losing battle, the reason some promises cannot be argued with."
   },
   {
-   "kind": "whitepaper",
-   "title": "The Role of Skill in Matchmaking",
-   "by": "Activision",
-   "year": 2024,
-   "venue": "Call of Duty Matchmaking Series",
-   "url": "https://www.activision.com/cdn/research/CallofDuty_Matchmaking_Series_2.pdf",
+   "source": "the-role-of-skill-in-matchmaking",
    "why": "A measured case of two wishes pulling apart: loosening skill matching helped the best players and lost many others."
   },
   {
-   "kind": "article",
-   "title": "Game Developer Column 17: Water Finds a Crack",
-   "by": "Soren Johnson",
-   "year": 2011,
-   "venue": "Designer Notes",
-   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "source": "water-finds-a-crack",
    "why": "The difference between an exploit you can patch and a tension between what is fun and what wins."
   }
  ],
@@ -488,12 +440,7 @@
    "why": "Elo as run today: the K values, the floor for new players and the cap on rating differences."
   },
   {
-   "kind": "whitepaper",
-   "title": "The Role of Skill in Matchmaking",
-   "by": "Activision",
-   "year": 2024,
-   "venue": "Call of Duty Matchmaking Series",
-   "url": "https://www.activision.com/cdn/research/CallofDuty_Matchmaking_Series_2.pdf",
+   "source": "the-role-of-skill-in-matchmaking",
    "why": "What happened to returning players and match outcomes when skill matching was loosened in a live test."
   },
   {

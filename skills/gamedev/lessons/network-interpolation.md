@@ -77,10 +77,10 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) (Glenn Fiedler, 2014). Buffering snapshots and rendering in the past: how much delay you need for a given send rate and packet loss.
   - Verified fact: Rule of thumb from the article: hold enough delay to lose two packets in a row. Three times the send interval worked best at 2 to 5% loss, plus one or two 60 fps frames for jitter: 350 ms at 10 packets per second, 150 ms at 30 and 85 ms at 60.
-- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve, 2004). Interpolation delay (cl_interp), extrapolation limits, prediction and lag compensation as shipped in the Source engine.
+- [Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking) (Valve). Interpolation delay (cl_interp), extrapolation limits, prediction and lag compensation as shipped in the Source engine.
 - [Entity Interpolation](https://www.gabrielgambetta.com/entity-interpolation.html) (Gabriel Gambetta, 2017). A clear, interactive explanation of interpolation versus prediction and why remote entities are shown in the past.
-- [Overwatch Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Prediction, interpolation and rollback in a shipped competitive shooter.
-- [Lag Compensation](https://developer.valvesoftware.com/wiki/Lag_Compensation) (Valve, 2007). The server-side rewind of player hitboxes in Source, with the coding side of it.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Prediction, interpolation and rollback in a shipped competitive shooter.
+- [Lag Compensation](https://developer.valvesoftware.com/wiki/Lag_Compensation) (Valve). The server-side rewind of player hitboxes in Source, with the coding side of it.
 - [Quake 3 Source Code Review: Network Model](https://fabiensanglard.net/quake3/network.php) (Fabien Sanglard, 2012). Snapshots delta-compressed against the last acknowledged state, a clean contrast to DOOM's input-only lockstep.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Ch. 8 Improved Latency Handling: Client Side Interpolation). Rendering remote objects slightly in the past to hide jitter.
 

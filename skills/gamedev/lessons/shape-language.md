@@ -46,7 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Art Direction Bootcamp: Building Worlds Through Shape Language](https://www.gdcvault.com/play/1025897) (Patrick Faulwetter, GDC 2019). How a consistent set of shapes builds a believable culture across costumes, architecture and props.
 - [Shape Language (educator resource)](https://waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf) (The Walt Disney Family Museum, 2020). Circle, square and triangle personalities as taught from the animation tradition.
-- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games, dev blog). Silhouette and ability clarity as the first test of a champion design.
+- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games). Silhouette and ability clarity as the first test of a champion design.
 - [The Illusion of Life: Disney Animation](https://en.wikipedia.org/wiki/The_Illusion_of_Life) (Frank Thomas, Ollie Johnston, 1981, Character design and appeal). The animation studio practice that shape language comes from.
 
 Shipped games:

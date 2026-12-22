@@ -59,7 +59,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Parallel-Split Shadow Maps on Programmable GPUs](https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus) (NVIDIA). Compare uniform and logarithmic split distributions.
 - [Cascaded Shadow Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps) (Microsoft, 2020). Splitting the view into cascades, fitting and stabilising them.
-- [Virtual Shadow Maps](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine) (Epic Games). Inspect clipmaps, page requests and cache invalidation.
+- [Virtual Shadow Maps in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine) (Epic Games). Inspect clipmaps, page requests and cache invalidation.
 - [Sample Distribution Shadow Maps](https://www.advances.realtimerendering.com/s2010/Lauritzen-SDSM(SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course).pdf) (Andrew Lauritzen, 2010). Places cascade splits and tightens each cascade's bounds from the pixels the camera actually sees that frame, in place of hand-tuned split distances.
 - [Virtual Shadow Maps in Fortnite Battle Royale Chapter 4](https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4) (Andrew Lauritzen and Ola Olsson (Epic Games), 2023). What it took to ship one shadow path from the player's feet to the horizon at 60 fps: resolution cuts, caching given up, shadow proxies and grass.
 

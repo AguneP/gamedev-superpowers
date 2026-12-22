@@ -156,11 +156,7 @@
      "good": "No extra tooling, logic changes without a restart",
      "bad": "Non-serialized state can reset or go stale; engine rules differ",
      "src": {
-      "kind": "docs",
-      "title": "Overview of debugging tools",
-      "by": "Godot Engine contributors",
-      "year": 2026,
-      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html"
+      "source": "godot-overview-of-debugging-tools"
      }
     },
     {

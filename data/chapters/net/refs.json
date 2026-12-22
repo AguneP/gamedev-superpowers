@@ -10,12 +10,8 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "What Every Programmer Needs To Know About Game Networking",
-   "by": "Glenn Fiedler",
-   "year": "2010",
-   "why": "Peer-to-peer lockstep versus client/server, and why games moved to an authoritative server.",
-   "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+   "source": "what-programmers-need-to-know-about-networking",
+   "why": "Peer-to-peer lockstep versus client/server, and why games moved to an authoritative server."
   },
   {
    "kind": "docs",
@@ -26,12 +22,8 @@
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine"
   },
   {
-   "kind": "docs",
-   "title": "High-level multiplayer",
-   "by": "Godot Engine",
-   "year": "stable",
-   "why": "Multiplayer authority per node and RPC permissions.",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+   "source": "godot-high-level-multiplayer",
+   "why": "Multiplayer authority per node and RPC permissions."
   },
   {
    "book": "mgp",
@@ -39,12 +31,7 @@
    "why": "Client-server versus peer-to-peer topologies and who owns what."
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
-   "by": "David Aldridge (Bungie)",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "source": "i-shot-you-first-video",
    "why": "Authority decided in a shipped shooter: the host keeps almost all of it against cheating, and one grenade throw is worked through three ways, ending with the client predicting the animation and the host creating the grenade.",
    "where": "Minute 12 on authority, minutes 26 to 34 on the grenade"
   }
@@ -75,40 +62,22 @@
    "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
   },
   {
-   "kind": "docs",
-   "title": "High-level multiplayer",
-   "by": "Godot Engine",
-   "year": "stable",
-   "why": "RPC modes, authority and MultiplayerSynchronizer for replicated state.",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+   "source": "godot-high-level-multiplayer",
+   "why": "RPC modes, authority and MultiplayerSynchronizer for replicated state."
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
-   "by": "David Aldridge (Bungie)",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "source": "i-shot-you-first-video",
    "why": "State and events as two promises: the newest state arrives eventually, while an event may be dropped and only explains why something changed. Good for choosing between a replicated value and a call.",
    "where": "Minutes 14 to 17"
   },
   {
-   "kind": "paper",
-   "title": "The TRIBES Engine Networking Model",
-   "by": "Mark Frohnmayer, Tim Gift (Dynamix)",
-   "venue": "GDC",
-   "url": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+   "source": "the-tribes-engine-networking-model",
    "why": "The design Bungie's talk builds on: data sorted by the delivery it needs, from never resent to guaranteed in order to only the latest value."
   }
  ],
  "network-interpolation": [
   {
-   "kind": "article",
-   "title": "Snapshot Interpolation",
-   "by": "Glenn Fiedler",
-   "year": 2014,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/snapshot_interpolation/",
+   "source": "snapshot-interpolation",
    "why": "Buffering snapshots and rendering in the past: how much delay you need for a given send rate and packet loss.",
    "first": true,
    "facts": [
@@ -116,12 +85,7 @@
    ]
   },
   {
-   "kind": "article",
-   "title": "Source Multiplayer Networking",
-   "by": "Valve",
-   "year": 2004,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "source": "source-multiplayer-networking",
    "why": "Interpolation delay (cl_interp), extrapolation limits, prediction and lag compensation as shipped in the Source engine."
   },
   {
@@ -134,30 +98,15 @@
    "why": "A clear, interactive explanation of interpolation versus prediction and why remote entities are shown in the past."
   },
   {
-   "kind": "talk",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford (Blizzard)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "Prediction, interpolation and rollback in a shipped competitive shooter."
   },
   {
-   "kind": "docs",
-   "title": "Lag Compensation",
-   "by": "Valve",
-   "year": 2007,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Lag_Compensation",
+   "source": "valve-lag-compensation",
    "why": "The server-side rewind of player hitboxes in Source, with the coding side of it."
   },
   {
-   "kind": "article",
-   "title": "Quake 3 Source Code Review: Network Model",
-   "by": "Fabien Sanglard",
-   "year": 2012,
-   "venue": "fabiensanglard.net",
-   "url": "https://fabiensanglard.net/quake3/network.php",
+   "source": "quake-3-source-code-review-network",
    "why": "Snapshots delta-compressed against the last acknowledged state, a clean contrast to DOOM's input-only lockstep."
   },
   {
@@ -182,57 +131,27 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Lag Compensation",
-   "by": "Gabriel Gambetta",
-   "year": 2017,
-   "venue": "Fast-Paced Multiplayer (series)",
-   "url": "https://www.gabrielgambetta.com/lag-compensation.html",
+   "source": "valve-lag-compensation-article",
    "why": "Why the server rewinds other players to what the shooter saw, and the 'shot behind cover' trade-off that comes with it."
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford (Blizzard)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "Deterministic fixed-tick simulation, input prediction, rollback and resimulation in a shipped competitive shooter."
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
-   "by": "David Aldridge (Bungie)",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+   "source": "i-shot-you-first-gdc-vault",
    "why": "How a console shooter decides what to predict, what to make authoritative and how to prioritize replication on limited bandwidth."
   },
   {
-   "kind": "article",
-   "title": "What Every Programmer Needs To Know About Game Networking",
-   "by": "Glenn Fiedler",
-   "year": 2010,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/",
+   "source": "what-programmers-need-to-know-about-networking",
    "why": "The history from peer-to-peer lockstep to client/server with prediction, and why each model was adopted."
   },
   {
-   "kind": "article",
-   "title": "Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization",
-   "by": "Yahn W. Bernier (Valve)",
-   "year": 2001,
-   "venue": "GDC 2001; Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization",
+   "source": "bernier-latency-compensation",
    "why": "The classic Half-Life netcode paper: client-side prediction of your own movement plus server-side lag compensation that rewinds other players when you shoot."
   },
   {
-   "kind": "docs",
-   "title": "Source Multiplayer Networking",
-   "by": "Valve",
-   "year": 2009,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "source": "source-multiplayer-networking",
    "why": "How Source sends snapshots at a tick rate, interpolates entities about 100 ms in the past, predicts the local player, and rewinds for hit checks."
   },
   {
@@ -250,12 +169,7 @@
    "why": "Predicting the local player, reconciling with the server, and rewinding to judge hits."
   },
   {
-   "kind": "talk",
-   "title": "8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'",
-   "by": "Michael Stallone (NetherRealm Studios)",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback",
+   "source": "8-frames-in-16ms",
    "why": "Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.",
    "facts": [
     "Decouple simulation state from rendering/audio so resimulating N rollback frames skips draw/audio submission until the final confirmed frame.",
@@ -263,32 +177,19 @@
    ]
   },
   {
-   "kind": "talk",
-   "title": "It IS Rocket Science! The Physics of 'Rocket League' Detailed",
-   "by": "Jared Cone (Psyonix)",
-   "year": 2018,
-   "venue": "GDC 2018",
-   "url": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+   "source": "rocket-league-physics",
    "why": "A shipped physics game predicts every car and the ball on the client, buffers input on the server and reruns the whole scene on correction."
   }
  ],
  "tick-rate-bandwidth": [
   {
-   "kind": "docs",
-   "title": "Source Multiplayer Networking",
-   "by": "Valve",
-   "year": "wiki",
+   "source": "source-multiplayer-networking",
    "why": "Tick rate, update rate, rate limits and the default 100 ms interpolation.",
-   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": "GDC 2017",
-   "why": "A fixed-tick simulation and how the game sends and predicts state.",
-   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and"
+   "source": "overwatch-architecture-netcode-gdc-vault",
+   "why": "A fixed-tick simulation and how the game sends and predicts state."
   },
   {
    "kind": "article",
@@ -346,12 +247,8 @@
    "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
   },
   {
-   "kind": "article",
-   "title": "State Synchronization",
-   "by": "Glenn Fiedler",
-   "year": "2015",
-   "why": "Priority accumulators that decide which objects fit in each packet.",
-   "url": "https://gafferongames.com/post/state_synchronization/"
+   "source": "state-synchronization",
+   "why": "Priority accumulators that decide which objects fit in each packet."
   },
   {
    "kind": "article",
@@ -364,49 +261,24 @@
  ],
  "lag-compensation": [
   {
-   "kind": "article",
-   "title": "Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization",
-   "by": "Yahn W. Bernier (Valve)",
-   "year": 2001,
-   "venue": "GDC 2001; Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization",
+   "source": "bernier-latency-compensation",
    "why": "The classic Half-Life netcode paper: client prediction plus server-side lag compensation, including the case where a lagged shooter hits someone who already ducked behind a crate.",
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "Lag Compensation",
-   "by": "Valve",
-   "year": 2026,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Lag_Compensation",
+   "source": "valve-lag-compensation",
    "why": "Source's implementation: by default only players are rewound, with one second of location and animation history; sv_unlag and sv_maxunlag control it."
   },
   {
-   "kind": "docs",
-   "title": "Source Multiplayer Networking",
-   "by": "Valve",
-   "year": 2009,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "source": "source-multiplayer-networking",
    "why": "How Source sends snapshots at a tick rate, interpolates entities about 100 ms in the past, predicts the local player and rewinds for hit checks."
   },
   {
-   "kind": "article",
-   "title": "Lag Compensation",
-   "by": "Gabriel Gambetta",
-   "year": 2017,
-   "venue": "Fast-Paced Multiplayer (series)",
-   "url": "https://www.gabrielgambetta.com/lag-compensation.html",
+   "source": "valve-lag-compensation-article",
    "why": "Why the server rewinds other players to what the shooter saw, and the 'shot behind cover' trade-off that comes with it."
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "Blizzard's ECS gameplay architecture and how its networked simulation leverages determinism to stay responsive and accurate in a fast shooter."
   },
   {
@@ -473,28 +345,16 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Snapshot Interpolation",
-   "by": "Glenn Fiedler",
-   "year": "2014",
-   "why": "Why the client needs a buffer of snapshots and what loss does to it.",
-   "url": "https://gafferongames.com/post/snapshot_interpolation/"
+   "source": "snapshot-interpolation",
+   "why": "Why the client needs a buffer of snapshots and what loss does to it."
   },
   {
-   "kind": "article",
-   "title": "State Synchronization",
-   "by": "Glenn Fiedler",
-   "year": "2015",
-   "why": "Sending state with priority accumulators when the full snapshot does not fit.",
-   "url": "https://gafferongames.com/post/state_synchronization/"
+   "source": "state-synchronization",
+   "why": "Sending state with priority accumulators when the full snapshot does not fit."
   },
   {
-   "kind": "article",
-   "title": "Quake 3 Source Code Review: Network Model",
-   "by": "Fabien Sanglard",
-   "year": "2012",
-   "why": "How Quake 3 delta-compressed snapshots against the last acknowledged one.",
-   "url": "https://fabiensanglard.net/quake3/network.php"
+   "source": "quake-3-source-code-review-network",
+   "why": "How Quake 3 delta-compressed snapshots against the last acknowledged one."
   },
   {
    "book": "mgp",
@@ -502,99 +362,51 @@
    "why": "Bit packing and compression of replicated state."
   },
   {
-   "kind": "paper",
-   "title": "The TRIBES Engine Networking Model",
-   "by": "Mark Frohnmayer, Tim Gift (Dynamix)",
-   "venue": "GDC",
-   "url": "https://www.gamedevs.org/uploads/tribes-networking-model.pdf",
+   "source": "the-tribes-engine-networking-model",
    "why": "The other way to send only what changed: a mask of changed fields per object and per client, and notice of lost packets, so a lost field is sent again only if nothing newer has gone out.",
    "where": "Ghost Stream Manager, pages 8 to 11"
   }
  ],
  "deterministic-lockstep": [
   {
-   "kind": "paper",
-   "title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
-   "by": "Paul Bettner, Mark Terrano",
-   "year": 2001,
-   "venue": "GDC 2001; Game Developer",
-   "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond",
+   "source": "1500-archers",
    "why": "How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.",
    "first": true
   },
   {
-   "kind": "code",
-   "title": "DOOM source: d_net.c — lockstep netplay",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c",
+   "source": "doom-source-d-net-c-lockstep-netplay",
    "why": "Peers swap only ticcmds kept in a BACKUPTICS ring buffer; no game tic runs until every player's input for it has arrived."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: g_game.c — demos and consistency check",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c",
+   "source": "doom-source-g-game-c",
+   "where": "Demos and the consistency check",
    "why": "Demos record each tic's ticcmd; in netgames each command carries a consistancy value (player x position or the random index) and a mismatch stops the game with 'consistency failure'."
   },
   {
-   "kind": "book",
-   "title": "Game Engine Black Book: DOOM",
-   "by": "Fabien Sanglard",
-   "year": 2018,
-   "venue": "self-published",
-   "url": "https://fabiensanglard.net/gebbdoom/",
+   "book": "gebb-doom",
    "why": "Book-length walkthrough of DOOM's engine and the early-90s PC it had to run on, including the 35 Hz tic loop and input-only netplay."
   },
   {
-   "kind": "article",
-   "title": "Deterministic Lockstep",
-   "by": "Glenn Fiedler",
-   "year": 2014,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/deterministic_lockstep/",
+   "source": "deterministic-lockstep",
    "why": "Networks a physics simulation by sending only inputs, with a playout delay buffer to hide jitter; shows why it only works if the simulation is exactly deterministic."
   },
   {
-   "kind": "article",
-   "title": "Floating Point Determinism",
-   "by": "Glenn Fiedler",
-   "year": 2010,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "source": "floating-point-determinism",
    "why": "Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point."
   },
   {
-   "kind": "code",
-   "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
-   "by": "GroundStorm Studios",
-   "year": 2019,
-   "venue": "GitHub (pond3r/ggpo)",
-   "url": "https://github.com/pond3r/ggpo",
+   "source": "ggpo-good-game-peace-out-rollback-network-sdk",
    "why": "Rollback on top of a deterministic simulation: predict remote inputs, run ahead, and re-simulate when the real inputs arrive."
   },
   {
-   "kind": "paper",
-   "title": "Cheat-Proof Playout for Centralized and Distributed Online Games",
-   "by": "Nathaniel E. Baughman, Brian Neil Levine",
-   "year": 2001,
-   "venue": "IEEE INFOCOM 2001",
-   "url": "https://forensics.umass.edu/pubs/baughman.infocom01.pdf",
-   "doi": "10.1109/INFCOM.2001.916692",
+   "source": "cheat-proof-playout",
    "why": "What a peer can cheat at when everyone waits for everyone's moves, and protocols with provable guarantees against it, with their cost in speed."
   }
  ],
  "rollback-netcode": [
   {
-   "kind": "code",
-   "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
-   "by": "Tony Cannon",
-   "year": "GitHub",
+   "source": "ggpo-good-game-peace-out-rollback-network-sdk",
    "why": "The rollback library many fighting games adopted, with its API for save, load and advance.",
-   "url": "https://github.com/pond3r/ggpo",
    "facts": [
     "Core rollback contract: deterministic save_game_state(frame), load_game_state(frame), and advance_frame(inputs) with identical step order and checksums per frame.",
     "On mispredicted remote input at frame T < current_frame: load snapshot at T, overwrite remote input at T, and resimulate T..current_frame without emitting audio/render side effects until caught up."
@@ -602,12 +414,8 @@
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'",
-   "by": "Michael Stallone (NetherRealm Studios)",
-   "year": "GDC 2018",
-   "why": "Moving a shipped engine from lockstep to rollback, and fitting re-simulation into one frame.",
-   "url": "https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback"
+   "source": "8-frames-in-16ms",
+   "why": "Moving a shipped engine from lockstep to rollback, and fitting re-simulation into one frame."
   },
   {
    "kind": "docs",
@@ -626,12 +434,8 @@
    "url": "https://words.infil.net/w02-netcode.html"
   },
   {
-   "kind": "article",
-   "title": "Deterministic Lockstep",
-   "by": "Glenn Fiedler",
-   "year": "2014",
-   "why": "The determinism rollback depends on, and input-only networking.",
-   "url": "https://gafferongames.com/post/deterministic_lockstep/"
+   "source": "deterministic-lockstep",
+   "why": "The determinism rollback depends on, and input-only networking."
   }
  ],
  "server-transfer": [
@@ -646,13 +450,9 @@
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "Shared World Shooter: Destiny’s Networked Mission Architecture",
-   "by": "Justin Truman",
-   "year": 2015,
+   "source": "shared-world-shooter-destinys-networked-mission",
    "where": "GDC 2015 · Public bubbles and physics hosts",
-   "why": "Bungie separates mission continuity from the machines simulating a local encounter.",
-   "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+   "why": "Bungie separates mission continuity from the machines simulating a local encounter."
   },
   {
    "book": "mgp",
@@ -660,12 +460,8 @@
    "why": "Covers server authority handoffs, session state and cross-zone persistence."
   },
   {
-   "kind": "slides",
-   "title": "Shared World Shooter: Destiny's Networked Mission Architecture (slides)",
-   "by": "Justin Truman (Bungie)",
-   "year": "GDC 2015",
-   "why": "Slides on moving players between activity hosts and the shared world.",
-   "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+   "source": "shared-world-shooter-destinys-networked-mission-slides",
+   "why": "Slides on moving players between activity hosts and the shared world."
   }
  ],
  "host-migration": [
@@ -680,13 +476,9 @@
    "first": true
   },
   {
-   "kind": "slides",
-   "title": "Shared World Shooter: Destiny’s Networked Mission Architecture — slides",
-   "by": "Justin Truman",
-   "year": 2015,
+   "source": "shared-world-shooter-destinys-networked-mission-slides",
    "where": "Slides 48–53 and speaker notes",
-   "why": "Follow what happens when a player hosting physics leaves a public area.",
-   "url": "https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf"
+   "why": "Follow what happens when a player hosting physics leaves a public area."
   },
   {
    "book": "mgp",
@@ -694,31 +486,19 @@
    "why": "Client-server and peer-to-peer topologies, and what it means when one player's machine is the server."
   },
   {
-   "kind": "talk",
-   "title": "Shared World Shooter: Destiny's Networked Mission Architecture",
-   "by": "Justin Truman (Bungie)",
-   "year": "GDC 2015",
-   "why": "Host migration of mission hosts in a shipped console game.",
-   "url": "https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s"
+   "source": "shared-world-shooter-destinys-networked-mission",
+   "why": "Host migration of mission hosts in a shipped console game."
   }
  ],
  "state-sync-priority": [
   {
-   "kind": "article",
-   "title": "State Synchronization",
-   "by": "Glenn Fiedler",
-   "year": 2015,
+   "source": "state-synchronization",
    "why": "The technique with worked numbers: state updates that carry velocity, a priority accumulator, a bandwidth limit, skip-if-it-does-not-fit packing and resetting only the objects that were sent.",
-   "url": "https://gafferongames.com/post/state_synchronization/",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Snapshot Interpolation",
-   "by": "Glenn Fiedler",
-   "year": 2014,
-   "why": "The strategy state synchronization departs from: send every object in every snapshot and let clients interpolate. Read it when deciding between the two.",
-   "url": "https://gafferongames.com/post/snapshot_interpolation/"
+   "source": "snapshot-interpolation",
+   "why": "The strategy state synchronization departs from: send every object in every snapshot and let clients interpolate. Read it when deciding between the two."
   },
   {
    "kind": "docs",
@@ -748,24 +528,14 @@
    "url": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html"
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of HALO: REACH",
-   "by": "David Aldridge (Bungie)",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "source": "i-shot-you-first-video",
    "why": "A shipped shooter's priority system: what raises an object's score for each client, and the special cases players forced."
   }
  ],
  "ecs-netcode": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "source": "overwatch-architecture-netcode-video",
    "why": "The source of this lesson: the ECS rules, singletons and deferment from minute 1, the clock, prediction and input loss from minute 25, hit registration from minute 35."
   },
   {
@@ -787,81 +557,41 @@
    "why": "Which systems belong in the predicted group and which entities a resimulated tick touches."
   },
   {
-   "kind": "docs",
-   "title": "Overview of Mass Entity",
-   "by": "Epic Games",
-   "year": "UE 5",
-   "venue": "Unreal Engine Documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "source": "unreal-overview-of-mass-entity",
    "why": "Unreal's data-oriented framework: fragments hold data, processors are stateless. Read what it gives you before planning netcode on it."
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
-   "by": "David Aldridge",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "source": "i-shot-you-first-video",
    "why": "A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature."
   }
  ],
  "who-shot-first": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
-   "by": "David Aldridge",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://www.youtube.com/watch?v=h47zZrqjgLc",
+   "source": "i-shot-you-first-video",
    "why": "The source of this lesson. Protocols from minute 15, priority from 21, grenade, armor lock and assassinations from 26, the four design rules from 52, tools and savings from 57."
   },
   {
-   "kind": "talk",
-   "title": "I Shot You First (GDC Vault page)",
-   "by": "David Aldridge",
-   "year": 2011,
-   "venue": "GDC 2011",
-   "url": "https://gdcvault.com/play/1014345/I-Shot-You-First-Networking",
+   "source": "i-shot-you-first-gdc-vault",
    "why": "The session's own page, with the official summary."
   },
   {
-   "kind": "talk",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "source": "overwatch-architecture-netcode-video",
    "why": "The dedicated-server contrast: it predicts abilities and hits and takes mispredictions back."
   },
   {
-   "kind": "article",
-   "title": "Source Multiplayer Networking",
-   "by": "Valve",
-   "year": 2024,
-   "venue": "Valve Developer Community",
-   "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking",
+   "source": "source-multiplayer-networking",
    "why": "Prediction, interpolation and lag compensation in another shipped engine, and the oddities each one causes."
   },
   {
-   "kind": "article",
-   "title": "State Synchronization",
-   "by": "Glenn Fiedler",
-   "year": 2015,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/state_synchronization/",
+   "source": "state-synchronization",
    "why": "A small, complete version of ranking state updates into a packet."
   }
  ],
  "using-ggpo": [
   {
    "first": true,
-   "kind": "docs",
-   "title": "GGPO Developer Guide",
-   "by": "Tony Cannon and GGPO contributors",
-   "year": 2019,
-   "venue": "GitHub (pond3r/ggpo)",
-   "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+   "source": "ggpo-developer-guide",
    "why": "The integration in order: callbacks, the per-frame calls, frame delay, keeping state apart and the sync test."
   },
   {
@@ -874,12 +604,7 @@
    "why": "Every call and callback with its contract, and the limits: 4 players, 8 predicted frames, 32 spectators."
   },
   {
-   "kind": "code",
-   "title": "GGPO: Good Game, Peace Out Rollback Network SDK",
-   "by": "Tony Cannon and GGPO contributors",
-   "year": 2019,
-   "venue": "GitHub (pond3r/ggpo)",
-   "url": "https://github.com/pond3r/ggpo",
+   "source": "ggpo-good-game-peace-out-rollback-network-sdk",
    "why": "The source, the Vector War sample and the MIT license."
   },
   {

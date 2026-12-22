@@ -48,7 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Automated Testing of Gameplay Features in 'Sea of Thieves'](https://www.gdcvault.com/play/1026366/Automated-Testing-of-Gameplay-Features) (Robert Masella, 2019). How Rare wrote thousands of unit, integration and gameplay tests for a live game, ran them on every check-in and kept them fast and reliable.
 - [Augmenting automated game testing with deep reinforcement learning](https://doi.org/10.1109/CoG47356.2020.9231552) (Joakim Bergdahl, Camilo Gordillo, Konrad Tollmar, Linus Gisslén, 2020). EA SEED's agents that explore levels to find unreachable areas, exploits and stuck spots that scripted bots miss.
-- [Automation Test Framework in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine) (Epic Games, 2024). Unreal's unit, feature and functional tests, run from the editor or headless on a build machine.
+- [Automation Test Framework in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine) (Epic Games). Unreal's unit, feature and functional tests, run from the editor or headless on a build machine.
 - [Unity Test Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html) (Unity Technologies, 2024). Edit Mode and Play Mode tests with NUnit, run from the command line in CI.
 
 Shipped games:

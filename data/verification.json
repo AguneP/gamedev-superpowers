@@ -22054,5 +22054,92 @@
   "ok": true,
   "how": "manual",
   "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html#global-uniforms": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html#global-uniforms",
+  "blocked": false,
+  "page_title": "Shading language &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#transparency": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#transparency",
+  "blocked": false,
+  "page_title": "Standard Material 3D and ORM Material 3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping",
+  "blocked": false,
+  "page_title": "Standard Material 3D and ORM Material 3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://jrouwe.github.io/JoltPhysics/#constraint-motors": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jrouwe.github.io/JoltPhysics/#constraint-motors",
+  "blocked": false,
+  "page_title": "Jolt Physics: Architecture of Jolt Physics"
+ },
+ "10.1145/1274871.1274883": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Illustrative rendering in\n            <i>Team Fortress 2</i>",
+  "found_year": 2007,
+  "score": 0.86
+ },
+ "https://github.com/tranek/GASDocumentation#concepts-ge-ec": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/tranek/GASDocumentation#concepts-ge-ec",
+  "blocked": false,
+  "page_title": "GitHub - tranek/GASDocumentation: My understanding of Unreal Engine 5&#39;s GameplayAbilitySystem plugin with a simple m"
+ },
+ "https://github.com/tranek/GASDocumentation#concepts-ge-mods": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/tranek/GASDocumentation#concepts-ge-mods",
+  "blocked": false,
+  "page_title": "GitHub - tranek/GASDocumentation: My understanding of Unreal Engine 5&#39;s GameplayAbilitySystem plugin with a simple m"
+ },
+ "https://www.pcgbook.com/chapter03.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgbook.com/chapter03.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XrHapticVibration": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XrHapticVibration",
+  "blocked": false,
+  "page_title": "The OpenXR™ 1.1.65 Specification (with all registered extensions)"
+ },
+ "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#xrWaitFrame": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#xrWaitFrame",
+  "blocked": false,
+  "page_title": "The OpenXR™ 1.1.65 Specification (with all registered extensions)"
+ },
+ "https://www.pcgbook.com/chapter05.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgbook.com/chapter05.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

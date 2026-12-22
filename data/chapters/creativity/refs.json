@@ -6,20 +6,11 @@
    "why": "A definition of games that shows exactly what a toy lacks: an outcome and the rules that make it uncertain."
   },
   {
-   "kind": "article",
-   "title": "The Chemistry Of Game Design",
-   "by": "Daniel Cook",
-   "year": 2007,
-   "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design",
+   "source": "the-chemistry-of-game-design",
    "why": "Skill atoms: an action, a rule, its feedback and what the player learns from it. It explains why an action stops being fun once there is nothing left to learn."
   },
   {
-   "kind": "paper",
-   "title": "MDA: A Formal Approach to Game Design and Game Research",
-   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
-   "year": 2004,
-   "venue": "AAAI Workshop on Challenges in Game AI",
-   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "source": "mda-a-formal-approach-to-game-design-and-game-research",
    "why": "Shows how the same mechanics produce different dynamics and feelings once goals and limits are added."
   },
   {
@@ -28,11 +19,7 @@
    "why": "Schell's advice to make the core of a game fun to play with before adding goals."
   },
   {
-   "kind": "article",
-   "title": "How to Prototype a Game in Under 7 Days",
-   "by": "Kyle Gray, Kyle Gabler, Shalin Shodhan, Matt Kucic",
-   "year": 2005,
-   "url": "https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days",
+   "source": "how-to-prototype-a-game-in-under-7-days",
    "why": "The section Build the Toy First says it in two paragraphs: a core mechanic with no way to win, tuned until it is fun to touch, and only then goals.",
    "first": true
   }
@@ -90,11 +77,7 @@
    "why": "Explains the cognitive bias that makes polished assets emotionally impossible to discard."
   },
   {
-   "kind": "article",
-   "title": "How to Prototype a Game in Under 7 Days",
-   "by": "Kyle Gray, Kyle Gabler, Shalin Shodhan, Matt Kucic",
-   "year": 2005,
-   "url": "https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days",
+   "source": "how-to-prototype-a-game-in-under-7-days",
    "why": "Four students made more than 50 games in one semester, each in under a week. What they learned about setup, dead ends and why polish cannot save a dull idea.",
    "first": true
   },
@@ -162,12 +145,7 @@
    "why": "Foundational analysis of how simple coupled rules generate rich complexity without scripted bloat."
   },
   {
-   "kind": "paper",
-   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
-   "by": "Richard M. Ryan, Edward L. Deci",
-   "year": 2000,
-   "venue": "American Psychologist 55(1)",
-   "doi": "10.1037/0003-066x.55.1.68",
+   "source": "self-determination-theory",
    "where": "Autonomy and competence",
    "why": "Psychological grounding for why player-invented solutions create deeper motivation than linear triggers."
   },

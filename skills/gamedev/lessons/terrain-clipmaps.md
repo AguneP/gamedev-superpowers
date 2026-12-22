@@ -70,7 +70,7 @@ Clipmap terrain suits VR well because its vertex cost is fixed; render both eyes
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids](https://hhoppe.com/proj/geomclipmap/) (Frank Losasso, Hugues Hoppe, 2004). The original paper: nested grids centered on the viewer, incremental updates, transition regions and compression of the height pyramid.
+- [Geometry clipmaps: terrain rendering using nested regular grids](https://hhoppe.com/proj/geomclipmap/) (Frank Losasso, Hugues Hoppe, 2004). The original paper: nested grids centered on the viewer, incremental updates, transition regions and compression of the height pyramid.
 - [Terrain Rendering Using GPU-Based Geometry Clipmaps, GPU Gems 2 chapter 2](https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry) (Arul Asirvatham, Hugues Hoppe, 2005). The GPU version: vertex texture fetch, toroidal height textures, the block, fix-up and trim layout, and the transition blend of width n/10.
 - [CDLOD: Continuous Distance-Dependent Level of Detail for Rendering Heightmaps](https://github.com/fstrugar/CDLOD) (Filip Strugar, 2009). The quadtree alternative with the same vertex morphing idea, with paper and full source.
 - [Terrain3D](https://github.com/TokisanGames/Terrain3D) (Tokisan Games and contributors, 2024). An open-source Godot 4 terrain built on geometry clipmaps, so you can read a production implementation.

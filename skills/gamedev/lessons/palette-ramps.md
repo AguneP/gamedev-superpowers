@@ -46,7 +46,7 @@ Pixel art in VR is usually shown on large in-world panels; hue-shifted ramps hel
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Pixelblog 1: Color Palettes](https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes) (Raymond Schlitter (Slynyrd), 2018). Building palettes from crossing hue-shifted ramps, with worked examples.
-- [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) (Mark Ferrari, GDC 2016). How a professional pixel artist plans palettes and ramps for limited hardware.
+- [8 Bit & '8 Bitish' Graphics-Outside the Box](https://www.youtube.com/watch?v=aMcJ1Jvtef0) (Mark Ferrari, 2016). How a professional pixel artist plans palettes and ramps for limited hardware.
 - [Palette List](https://lospec.com/palette-list) (Lospec, ongoing). Hundreds of published game palettes to study how ramps are shared.
-- [Pixel Art Tutorials](https://lospec.com/pixel-art-tutorials) (Lospec, ongoing). Index of ramp, shading and palette tutorials by working pixel artists.
+- [Pixel Art Tutorials](https://lospec.com/pixel-art-tutorials) (Lospec). Index of ramp, shading and palette tutorials by working pixel artists.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Warm light, cool shadow). Why light and shadow shift in hue in the real world.

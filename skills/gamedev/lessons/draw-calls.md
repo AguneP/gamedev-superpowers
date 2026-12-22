@@ -77,8 +77,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015). Moving culling and draw submission to the GPU, the approach behind Unity's GPU Resident Drawer and Nanite.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, §18.4 Optimization (API calls, batching, instancing)). Where draw-call cost comes from and the ordering of fixes.
 - [GPU Gems 2: Programming Techniques for High-Performance Graphics and General-Purpose Computation](https://developer.nvidia.com/gpugems/gpugems2/copyright) (Matt Pharr (ed.), 2005, Ch. 3 Inside Geometry Instancing). The instancing methods (and their trade-offs) that cut per-object draw cost for repeated meshes.
-- [Optimizing the Graphics Pipeline With Compute](https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost.
-- [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) (Jean Geffroy, Yixin Wang and Axel Gneiting, 2020). How a shipped 60 fps shooter merged geometry and culled triangles on the GPU to get rid of most opaque draw calls.
+- [Optimizing the Graphics Pipeline With Compute](https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost.
+- [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) (Jean Geffroy, Axel Gneiting, Yixin Wang (id Software), 2020). How a shipped 60 fps shooter merged geometry and culled triangles on the GPU to get rid of most opaque draw calls.
 
 Shipped games:
 

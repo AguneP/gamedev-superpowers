@@ -46,7 +46,7 @@ Close-up inspection in VR exposes bake errors and missing parallax; combine norm
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [The Toolbag Baking Tutorial](https://marmoset.co/posts/toolbag-baking-tutorial/) (Marmoset, tutorial). The best place to start: cages, skew, hard edges and UV splits, with pictures of every fault.
-- [Appearance-Preserving Simplification](https://doi.org/10.1145/280814.280832) (Cohen, Olano, Manocha, 1998). The original idea of storing a detailed surface's normals in a map on a simplified mesh.
+- [Appearance-Preserving Simplification](https://doi.org/10.1145/280814.280832) (Jonathan Cohen, Marc Olano, Dinesh Manocha, 1998). The original idea of storing a detailed surface's normals in a map on a simplified mesh.
 - [MikkTSpace](http://www.mikktspace.com/) (Morten S. Mikkelsen, site). The tangent space standard that bakers and engines share to avoid shading seams.
 - [Render Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) (Blender, manual). Selected-to-active baking with cage and extrusion settings.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Section 6.7, Bump Mapping). How tangent-space normal maps are sampled and lit at runtime.

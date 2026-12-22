@@ -44,7 +44,9 @@ Every claim needs a source a reader can open. Prefer the original over a summary
 4. Postmortems and interviews with the people who built it.
 5. Books, by chapter (`data/library.json`).
 
-Run `python tools/check_refs.py` after adding a source. Never invent a URL, a page number or a quote.
+A source that another lesson already cites goes in `data/sources.json` once and is cited by id ([`AGENTS.md`](../AGENTS.md)).
+
+Run `python tools/check_refs.py --new` after adding a source. Never invent a URL, a page number or a quote.
 
 ## Voice
 

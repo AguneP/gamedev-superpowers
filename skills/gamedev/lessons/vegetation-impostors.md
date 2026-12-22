@@ -70,9 +70,9 @@ Impostors look flat in stereo up close, because both eyes see the same picture; 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks (Epic Games), 2018). The technique as used in Fortnite: hemi- and full-octahedral layouts, frame blending, depth-based parallax and the Unreal Impostor Baker.
+- [Octahedral Impostors](https://shaderbits.com/blog/octahedral-impostors) (Ryan Brucks, 2018). The technique as used in Fortnite: hemi- and full-octahedral layouts, frame blending, depth-based parallax and the Unreal Impostor Baker.
 - [True Impostors, GPU Gems 3 chapter 21](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-21-true-impostors) (Eric Risser, 2007). Impostors that ray-march a stored height field per pixel, so a quad shows real parallax: the upper end of impostor quality.
-- [Billboard Renderer component reference](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity Technologies, 2025). Unity's built-in billboard LOD for trees and how it plugs into the LOD Group.
+- [Billboard Renderer component reference](https://docs.unity3d.com/Manual/class-BillboardRenderer.html) (Unity Technologies). Unity's built-in billboard LOD for trees and how it plugs into the LOD Group.
 - [Visibility ranges (HLOD)](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) (Godot Engine, 2025). Swapping a mesh for a cheaper stand-in by distance with fade margins, Godot's way of building impostor LOD.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 13 Beyond Polygons (impostors and billboards)). The textbook treatment of billboards, impostors and their error metrics.
 - [Rendering the World of Far Cry 4](https://www.youtube.com/watch?v=rD6KcxcCl_8) (Stephen McAuley (Ubisoft Montreal), 2015, From 30:30). A shipped tree impostor: views from around and above, albedo, normals and material so it lights like the mesh, and a tessellated card displaced by the captured depth.

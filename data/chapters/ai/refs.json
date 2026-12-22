@@ -1,11 +1,7 @@
 {
  "sense-think-act": [
   {
-   "kind": "article",
-   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
-   "by": "Damian Isla",
-   "year": 2005,
-   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "source": "gdc-2005-proceeding-handling-complexity-in-the-halo-2-ai",
    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.",
    "first": true
   },
@@ -19,20 +15,11 @@
    "why": "The robotics paper behind layered sense-act control, where simple layers react to the world directly; the root of many game AI architectures."
   },
   {
-   "kind": "docs",
-   "title": "AI Perception in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2024,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+   "source": "unreal-ai-perception",
    "why": "Unreal's sense layer: sight, hearing and damage senses that report stimuli to an AI controller, separate from the behavior tree that decides."
   },
   {
-   "kind": "talk",
-   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
-   "by": "Jeff Orkin",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "source": "fear-three-states-and-a-plan",
    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
   }
  ],
@@ -62,12 +49,7 @@
    "why": "Full C++ implementation of the Reynolds behaviors and how to combine them (weighted sum vs prioritised)."
   },
   {
-   "kind": "paper",
-   "title": "Reciprocal Velocity Obstacles for Real-Time Multi-Agent Navigation",
-   "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
-   "year": 2008,
-   "venue": "IEEE ICRA 2008",
-   "doi": "10.1109/ROBOT.2008.4543489",
+   "source": "reciprocal-velocity-obstacles",
    "why": "RVO, the avoidance model behind engine crowd systems, for when separation alone causes jitter."
   },
   {
@@ -125,69 +107,35 @@
  ],
  "hierarchical-state-machines": [
   {
-   "kind": "paper",
-   "title": "Statecharts: a visual formalism for complex systems",
-   "by": "David Harel",
-   "year": 1987,
-   "venue": "Science of Computer Programming",
-   "doi": "10.1016/0167-6423(87)90035-9",
+   "source": "statecharts-a-visual-formalism-for-complex-systems",
    "why": "The paper that added depth (nested states), history and orthogonal regions to state machines. Every HFSM descends from it.",
    "first": true
   },
   {
-   "kind": "book",
-   "title": "State",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/state.html",
+   "source": "gpp-state",
    "why": "A game-focused walk from flags to a state machine, then hierarchical and pushdown machines, with the heroine's jump and duck states."
   },
   {
-   "kind": "article",
-   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
-   "by": "Damian Isla",
-   "year": 2005,
-   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "source": "gdc-2005-proceeding-handling-complexity-in-the-halo-2-ai",
    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
   },
   {
-   "kind": "talk",
-   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
-   "by": "Jeff Orkin",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "source": "fear-three-states-and-a-plan",
    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game."
   }
  ],
  "behavior-trees": [
   {
-   "kind": "book-chapter",
-   "title": "The Behavior Tree Starter Kit",
-   "by": "Alex J. Champandard, Philip Dunstan",
-   "year": 2013,
-   "venue": "Game AI Pro, chapter 6",
-   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+   "source": "the-behavior-tree-starter-kit",
    "why": "A practical implementation guide: node types, memory layout and event-driven ticking.",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
-   "by": "Damian Isla (Bungie)",
-   "year": 2005,
-   "venue": "Game Developer (Gamasutra)",
-   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "source": "gdc-2005-proceeding-handling-complexity-in-the-halo-2-ai",
    "why": "The talk that popularised behavior trees in games: prioritised behaviors, impulses and stimulus."
   },
   {
-   "kind": "talk",
-   "title": "Improving AI Decision Modeling Through Utility Theory",
-   "by": "Dave Mark, Kevin Dill",
-   "year": 2010,
-   "venue": "GDC 2010 AI Summit",
-   "url": "https://gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+   "source": "improving-ai-decision-modeling-through-utility-theory",
    "why": "Response curves, scoring and normalization for utility-based AI."
   },
   {
@@ -223,12 +171,7 @@
    "why": "Why he moved from Unreal's Behavior Tree to utility scoring for some decisions, with an implementation outline. Good for the 'when a BT is the wrong tool' question."
   },
   {
-   "kind": "code",
-   "title": "Half-Life SDK: schedule.cpp",
-   "by": "Valve",
-   "year": 1999,
-   "venue": "GitHub (ValveSoftware/halflife)",
-   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/schedule.cpp",
+   "source": "half-life-sdk-schedule-cpp",
    "why": "Monsters run schedules (lists of tasks); condition bits such as 'hear sound' interrupt a schedule and let the AI pick a new one."
   },
   {
@@ -239,12 +182,7 @@
  ],
  "utility-ai": [
   {
-   "kind": "talk",
-   "title": "Improving AI Decision Modeling Through Utility Theory",
-   "by": "Dave Mark, Kevin Dill",
-   "year": 2010,
-   "venue": "GDC 2010",
-   "url": "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through",
+   "source": "improving-ai-decision-modeling-through-utility-theory",
    "why": "The GDC talk that popularized utility AI in games: response curves, normalizing inputs and combining considerations.",
    "first": true
   },
@@ -258,12 +196,7 @@
    "why": "A free chapter that builds a utility system from scratch, with curve types and the problem of oscillation."
   },
   {
-   "kind": "book-chapter",
-   "title": "Modular Tactical Influence Maps",
-   "by": "Dave Mark",
-   "year": 2015,
-   "venue": "Game AI Pro 2, ch. 30",
-   "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+   "source": "modular-tactical-influence-maps",
    "why": "Influence maps as inputs to utility scores: where threats and allies are, combined into positions worth moving to."
   }
  ],
@@ -279,19 +212,11 @@
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "AI Perception in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2024,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+   "source": "unreal-ai-perception",
    "why": "Sight with peripheral angle and lose-sight radius, hearing from noise events, and how stimuli age in memory."
   },
   {
-   "kind": "article",
-   "title": "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI",
-   "by": "Damian Isla",
-   "year": 2005,
-   "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+   "source": "gdc-2005-proceeding-handling-complexity-in-the-halo-2-ai",
    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
   },
   {
@@ -365,12 +290,7 @@
  ],
  "ai-director": [
   {
-   "kind": "talk",
-   "title": "The AI Systems of Left 4 Dead",
-   "by": "Michael Booth",
-   "year": 2009,
-   "venue": "AIIDE 2009 keynote",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+   "source": "the-ai-systems-of-left-4-dead",
    "why": "The director's intensity tracking, the build-up, peak, fade and relax cycle, and procedural population ahead of the survivors.",
    "first": true
   },
@@ -384,12 +304,7 @@
    "why": "The design side: structured unpredictability, adaptive dramatic pacing and why the director serves cooperation."
   },
   {
-   "kind": "paper",
-   "title": "The case for dynamic difficulty adjustment in games",
-   "by": "Robin Hunicke",
-   "year": 2005,
-   "venue": "ACE 2005",
-   "doi": "10.1145/1178477.1178573",
+   "source": "the-case-for-dynamic-difficulty-adjustment-in-games",
    "why": "Hamlet, an early system that adjusted supply and demand of items from player state, and the design risks of adjusting behind the player's back."
   }
  ],
@@ -432,12 +347,7 @@
  ],
  "goap-planning": [
   {
-   "kind": "talk",
-   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
-   "by": "Jeff Orkin",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "source": "fear-three-states-and-a-plan",
    "why": "Slides of the GDC 2006 talk: a three-state machine (Goto, Animate, UseSmartObject) driven by a STRIPS-style planner, with the world-state facts and action costs from the shipped game.",
    "first": true
   },
@@ -451,12 +361,7 @@
    "why": "The planner GOAP descends from: states as facts, operators with preconditions, add and delete lists."
   },
   {
-   "kind": "book-chapter",
-   "title": "Exploring HTN Planners through Example",
-   "by": "Troy Humphreys",
-   "year": 2013,
-   "venue": "Game AI Pro, ch. 12",
-   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+   "source": "exploring-htn-planners-through-example",
    "why": "The hierarchical alternative: compound tasks broken down by methods, with a full troll example and how replanning works."
   },
   {
@@ -481,12 +386,7 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Reciprocal Velocity Obstacles for real-time multi-agent navigation",
-   "by": "Jur van den Berg, Ming Lin, Dinesh Manocha",
-   "year": 2008,
-   "venue": "ICRA 2008",
-   "doi": "10.1109/ROBOT.2008.4543489",
+   "source": "reciprocal-velocity-obstacles",
    "why": "The reciprocal idea: each agent takes half the avoidance, which removes the oscillation of plain velocity obstacles."
   },
   {
@@ -508,12 +408,7 @@
  ],
  "influence-maps": [
   {
-   "kind": "book-chapter",
-   "title": "Modular Tactical Influence Maps",
-   "by": "Dave Mark",
-   "year": 2015,
-   "venue": "Game AI Pro 2, ch. 30",
-   "url": "http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf",
+   "source": "modular-tactical-influence-maps",
    "why": "The technique with its formulas: linear and polynomial falloff, precomputed templates, combining maps by adding, multiplying and inverting, and the interest template that picks the nearest good cell.",
    "first": true
   },
@@ -538,31 +433,16 @@
  ],
  "htn-planning": [
   {
-   "kind": "book-chapter",
-   "title": "Exploring HTN Planners through Example",
-   "by": "Troy Humphreys",
-   "year": 2013,
-   "venue": "Game AI Pro, ch. 12",
-   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf",
+   "source": "exploring-htn-planners-through-example",
    "why": "The source for this lesson: compound and primitive tasks, methods with conditions, the task stack with rollback, re-planning triggers, expected effects and priority checks, with a full example from Transformers: Fall of Cybertron.",
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "Three States and a Plan: The A.I. of F.E.A.R.",
-   "by": "Jeff Orkin",
-   "year": 2006,
-   "venue": "GDC 2006",
-   "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf",
+   "source": "fear-three-states-and-a-plan",
    "why": "The goal-driven planner an HTN is usually compared with: facts, actions with preconditions, effects and costs, searched with A*."
   },
   {
-   "kind": "book-chapter",
-   "title": "The Behavior Tree Starter Kit",
-   "by": "Alex J. Champandard, Philip Dunstan",
-   "year": 2013,
-   "venue": "Game AI Pro, chapter 6",
-   "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+   "source": "the-behavior-tree-starter-kit",
    "why": "The reactive alternative: how a behavior tree ticks and chooses, to compare with deciding a whole plan ahead of time."
   }
  ],

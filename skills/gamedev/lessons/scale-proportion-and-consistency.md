@@ -58,10 +58,10 @@ Stereo and head tracking expose cheats that a flat screen hides. Start near real
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Metrics](https://book.leveldesignbook.com/process/blockout/metrics) (The Level Design Book, online book). Player and building metrics, why game spaces are exaggerated, the camera's part and building a metrics test map.
+- [The Level Design Book: Metrics](https://book.leveldesignbook.com/process/blockout/metrics) (The Level Design Book). Player and building metrics, why game spaces are exaggerated, the camera's part and building a metrics test map.
 - [Why are the doors so big in video games? Some developers explain](https://www.gamesradar.com/why-are-the-doors-so-big-in-video-games-some-developers-explain) (GamesRadar+, article). Developers on camera, field of view, collision capsules and scale drift.
 - [UE5: Complete Guide to Player Scale, Environment Dimensions and Creating to Proportions](https://www.worldofleveldesign.com/categories/ue5/guide-to-scale-dimensions-proportions.php) (World of Level Design, guide). Concrete starting sizes for characters, doors and walls in Unreal units.
-- [Illustrative rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007). Character proportions, gear and clothing designed so that each class reads by silhouette.
+- [Illustrative Rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007). Character proportions, gear and clothing designed so that each class reads by silhouette.
 - [Introduction to 3D](https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html) (Godot Engine, docs). The unit convention in Godot and the ruler for measuring in the editor.
 - [Preparing your model files for export to Unity](https://docs.unity3d.com/6000.0/Documentation/Manual/models-preparing.html) (Unity Technologies, docs). Unit conversion at import, where scale errors usually start.
 - [Units of Measurement in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine) (Epic Games, docs). The centimeter convention and the other units the engine assumes.

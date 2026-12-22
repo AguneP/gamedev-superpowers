@@ -23,49 +23,26 @@
    "why": "Swink's earlier essay on how input, response and context combine into the feeling of handling a virtual object."
   },
   {
-   "kind": "talk",
-   "title": "Juice It or Lose It",
-   "by": "Martin Jonasson, Petri Purho",
-   "year": 2012,
-   "venue": "GDC Europe 2012",
-   "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+   "source": "juice-it-or-lose-it-gdc-vault",
    "why": "The classic live demo: one plain breakout clone gains feel one effect at a time."
   },
   {
-   "kind": "interactive",
-   "title": "Platformer Toolkit",
-   "by": "Mark Brown (Game Maker's Toolkit)",
-   "year": 2022,
-   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "source": "platformer-toolkit",
    "why": "Playable sandbox that changes acceleration, jump and gravity values while you play; the quickest way to feel what each number does."
   }
  ],
  "juice-and-feedback-layers": [
   {
-   "kind": "talk",
-   "title": "Juice It or Lose It",
-   "by": "Martin Jonasson, Petri Purho",
-   "year": 2012,
-   "venue": "GDC Europe 2012",
-   "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+   "source": "juice-it-or-lose-it-gdc-vault",
    "first": true,
    "why": "Builds a breakout clone from flat to juicy one effect at a time, which is exactly the layering this lesson's demo does."
   },
   {
-   "kind": "talk",
-   "title": "The Art of Screenshake",
-   "by": "Jan Willem Nijman (Vlambeer)",
-   "year": 2013,
-   "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+   "source": "the-art-of-screenshake",
    "why": "Nijman adds around thirty small tricks to a shooter live, from bigger bullets to permanence and camera kick, and shows the effect of each."
   },
   {
-   "kind": "article",
-   "title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made",
-   "by": "Christian Nutt, Chris Remo",
-   "year": 2008,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+   "source": "gamefest-how-halo-3s-lots-and-lots-of-sparks-got-made",
    "why": "Bungie's lead effects artist Steve Scott takes a big enemy death apart layer by layer, and explains the fade and the spark trick that make fire and debris look solid."
   },
   {
@@ -83,70 +60,40 @@
    "why": "Explains polish as the layer that emphasizes interactions without changing the simulation."
   },
   {
-   "kind": "docs",
-   "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
-   "by": "W3C Web Accessibility Initiative",
-   "year": 2025,
-   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "source": "wcag-three-flashes",
    "why": "The accessibility rule behind the flash cap: no more than three flashes in any one second, unless they are small or dim enough."
   }
  ],
  "coyote-time": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Celeste & Forgiveness",
-   "by": "Maddy Thorson",
-   "year": 2020,
-   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "source": "celeste-forgiveness",
    "why": "A shipped game's list of forgiveness mechanics (coyote time, jump buffering, corner correction, halved gravity at the apex) with the reasoning behind each."
   },
   {
-   "kind": "code",
-   "title": "Celeste Player.cs",
-   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
-   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "source": "celeste-player-cs",
    "why": "The shipped value: the grace timer and the jump check that reads it.",
    "facts": [
     "JumpGraceTime = 0.1 s: the timer is reset to it while on the ground, counts down in the air, and a jump press works while it is above zero."
    ]
   },
   {
-   "kind": "talk",
-   "title": "Math for Game Programmers: Building a Better Jump",
-   "by": "Kyle Pittman (Minor Key Games)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "source": "building-a-better-jump",
    "why": "Derives jump velocity and gravity from designer terms (height, distance to peak), the clean way to set up the jump that coyote time extends."
   },
   {
-   "kind": "interactive",
-   "title": "Platformer Toolkit",
-   "by": "Mark Brown (Game Maker's Toolkit)",
-   "year": 2022,
-   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "source": "platformer-toolkit",
    "why": "Playable sandbox: toggle coyote time and jump buffer and feel the difference immediately. Good for convincing designers."
   }
  ],
  "screen-shake": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
-   "by": "Squirrel Eiserloh",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "source": "building-a-better-jump-talk",
    "why": "Origin of the trauma model: shake = trauma² × noise, translational vs rotational shake, and why Perlin noise beats random offsets. Also covers smoothing and framing."
   },
   {
-   "kind": "talk",
-   "title": "The Art of Screenshake",
-   "by": "Jan Willem Nijman (Vlambeer)",
-   "year": 2013,
-   "venue": "INDIGO Classes 2013",
-   "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+   "source": "the-art-of-screenshake",
    "why": "Shows shake as one of about 30 small feedback tweaks that change how a shooter feels, and how much is too much."
   },
   {
@@ -174,20 +121,11 @@
    "why": "Exact acceleration, deceleration, friction and air values of the Genesis games, including the 'braking is stronger than friction' rule."
   },
   {
-   "kind": "talk",
-   "title": "Math for Game Programmers: Building a Better Jump",
-   "by": "Kyle Pittman",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "source": "building-a-better-jump",
    "why": "Expressing motion parameters in designer-friendly units (time to peak, distance) instead of raw accelerations."
   },
   {
-   "kind": "interactive",
-   "title": "Platformer Toolkit",
-   "by": "Mark Brown (Game Maker's Toolkit)",
-   "year": 2022,
-   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "source": "platformer-toolkit",
    "why": "Sliders for acceleration, deceleration and turn speed to feel each one."
   }
  ],
@@ -235,19 +173,11 @@
  "input-buffering": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Celeste & Forgiveness",
-   "by": "Maddy Thorson",
-   "year": 2020,
-   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "source": "celeste-forgiveness",
    "why": "Jump buffering explained alongside coyote time, from a game where both were tuned frame by frame."
   },
   {
-   "kind": "article",
-   "title": "SF Seminar, Hour 9: The Basics of Attacking — Attack Composition",
-   "by": "Capcom (Shadaloo C.R.I.)",
-   "year": 2019,
-   "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+   "source": "capcom-sf-seminar-attack-composition",
    "why": "Fighting-game view of startup/active/recovery frames, the timeline that input buffers are designed around."
   },
   {
@@ -283,29 +213,15 @@
  "camera-deadzone": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
-   "by": "Itay Keren",
-   "year": 2015,
-   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "source": "scroll-back-side-scroller-cameras",
    "why": "Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk."
   },
   {
-   "kind": "talk",
-   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
-   "by": "Squirrel Eiserloh",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "source": "building-a-better-jump-talk",
    "why": "Smoothing, framing and multi-target cameras that build on a deadzone."
   },
   {
-   "kind": "book",
-   "title": "Real-Time Cameras",
-   "by": "Mark Haigh-Hutchinson",
-   "year": 2009,
-   "venue": "Morgan Kaufmann, ISBN 9780123116345",
-   "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+   "source": "real-time-cameras",
    "why": "A whole book on game cameras (3D and 2D): dead zones, damping, collision, look-at."
   }
  ],
@@ -321,30 +237,17 @@
    "why": "The talk that catalogs side-scroller camera techniques: position locking, camera windows, platform snapping, forward focus, dual forward focus and more."
   },
   {
-   "kind": "article",
-   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
-   "by": "Itay Keren",
-   "year": 2015,
-   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "source": "scroll-back-side-scroller-cameras",
    "why": "The illustrated written version of the talk, with an animated example of each technique from shipped games."
   },
   {
-   "kind": "talk",
-   "title": "Math for Game Programmers: Juicing Your Cameras With Math",
-   "by": "Squirrel Eiserloh",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+   "source": "building-a-better-jump-talk",
    "why": "The math for smoothing, trauma-based shake and framing several targets, with frame-rate independent filters."
   }
  ],
  "attack-phases-and-cancel-windows": [
   {
-   "kind": "article",
-   "title": "SF Seminar, Hour 9: The Basics of Attacking – Attack Composition",
-   "by": "Capcom (Shadaloo C.R.I.)",
-   "year": 2019,
-   "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+   "source": "capcom-sf-seminar-attack-composition",
    "first": true,
    "why": "Capcom's own explanation of startup, active and recovery frames and how they decide which attacks are safe."
   },
@@ -358,31 +261,17 @@
    "why": "Sucker Punch on building Ghost of Tsushima's melee: commitment, enemy attack timing, and making hard fights readable."
   },
   {
-   "kind": "article",
-   "title": "Anatomy of an Enemy Attack in Dark Souls 3",
-   "by": "Jerry Zhang",
-   "year": 2022,
-   "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+   "source": "anatomy-of-an-enemy-attack-in-dark-souls-3",
    "why": "Breaks a Dark Souls 3 enemy attack into anticipation, attack and recovery phases and explains how each gives the player a choice."
   },
   {
-   "kind": "paper",
-   "title": "Principles of traditional animation applied to 3D computer animation",
-   "by": "John Lasseter",
-   "year": 1987,
-   "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
-   "doi": "10.1145/37402.37407",
+   "source": "lasseter-principles-of-animation",
    "why": "Anticipation, follow-through and timing from traditional animation; the wind-up and recovery phases are these principles applied to combat."
   }
  ],
  "jump-arcs-from-height-and-time": [
   {
-   "kind": "talk",
-   "title": "Math for Game Programmers: Building a Better Jump",
-   "by": "Kyle Pittman (Minor Key Games)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.gdcvault.com/play/1023148/Math-for-Game-Programmers-Building",
+   "source": "building-a-better-jump",
    "first": true,
    "why": "Derives launch speed and gravity from height and time (or distance) to the apex, plus fall gravity and variable jump height. The source of every formula here.",
    "facts": [
@@ -391,18 +280,11 @@
    ]
   },
   {
-   "kind": "article",
-   "title": "Celeste & Forgiveness",
-   "by": "Maddy Thorson",
-   "year": 2020,
-   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "source": "celeste-forgiveness",
    "why": "Celeste's jump details: variable height, halved gravity near the apex while the button is held, and other forgiveness rules around the jump."
   },
   {
-   "kind": "code",
-   "title": "Celeste Player.cs",
-   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
-   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "source": "celeste-player-cs",
    "why": "The shipped numbers behind the article: gravity, launch speed, fall cap, the half-gravity rule at the peak and the hold window for variable height.",
    "facts": [
     "Gravity is multiplied by 0.5 while the absolute vertical speed is under 40 (HalfGravThreshold) and jump is held. The constants are Gravity = 900, JumpSpeed = -105 and MaxFall = 160, in pixels and seconds.",
@@ -410,11 +292,7 @@
    ]
   },
   {
-   "kind": "interactive",
-   "title": "Platformer Toolkit",
-   "by": "Mark Brown (Game Maker's Toolkit)",
-   "year": 2022,
-   "url": "https://gmtk.itch.io/platformer-toolkit",
+   "source": "platformer-toolkit",
    "why": "Playable: change jump height, duration and fall gravity while you play and see the arc."
   },
   {
@@ -442,12 +320,7 @@
    "why": "Compare eight ways to shape the pause around a hit. Try one change at a time on the same attack."
   },
   {
-   "kind": "talk",
-   "title": "Juice It or Lose It",
-   "by": "Martin Jonasson, Petri Purho",
-   "year": 2012,
-   "venue": "GDC Europe / Nordic Game",
-   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+   "source": "juice-it-or-lose-it-video",
    "why": "Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution."
   },
   {
@@ -464,30 +337,18 @@
    "why": "Frames hit stop as 'polish' that changes perceived physicality without changing the simulation."
   },
   {
-   "kind": "talk",
-   "title": "Dreamscaper: Killer Combat on an Indie Budget",
-   "by": "Ian Cofino (Afterburner Studios)",
-   "year": 2022,
-   "venue": "GDC 2022",
-   "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+   "source": "dreamscaper-killer-combat-on-an-indie-budget",
    "why": "A shipped action game's numbers: a stop of about 115 ms on the attacker and target only, eased by a curve while effects and camera keep going."
   }
  ],
  "forgiveness-mechanics": [
   {
-   "kind": "article",
-   "title": "Celeste & Forgiveness",
-   "by": "Maddy Thorson",
-   "year": 2020,
-   "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+   "source": "celeste-forgiveness",
    "why": "Ten forgiveness rules from a shipped precision platformer, in a few lines each.",
    "first": true
   },
   {
-   "kind": "code",
-   "title": "Celeste Player.cs",
-   "by": "Noel Berry, Maddy Thorson (Extremely OK Games)",
-   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+   "source": "celeste-player-cs",
    "why": "The shipped constants and the collision code that applies the corrections.",
    "facts": [
     "UpwardCornerCorrection = 4 and DashCornerCorrection = 4 pixels; JumpGraceTime = 0.1 s.",
@@ -495,20 +356,12 @@
    ]
   },
   {
-   "kind": "talk",
-   "title": "Forgiveness Mechanics: Reading Minds for Responsive Gameplay",
-   "by": "Seth Coster (Butterscotch Shenanigans)",
-   "year": 2020,
-   "venue": "GDC 2020",
-   "url": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+   "source": "forgiveness-mechanics",
    "why": "Late, early and accidental inputs, pinched collision shapes, generous pickups and a benefit-of-the-doubt order for contacts.",
    "where": "Minutes 8 to 11 on buffering and resets, 14 to 16 on a hold to restart, 16 to 27 on shapes"
   },
   {
-   "kind": "docs",
-   "title": "CharacterBody2D",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+   "source": "godot-characterbody2d",
    "why": "move_and_slide, floor snapping and the safe margin that a custom correction has to work with."
   },
   {
@@ -536,28 +389,15 @@
    "why": "The shipped numbers: every move with startup, active, recovery and advantage on hit and block."
   },
   {
-   "kind": "article",
-   "title": "Slippery Slope and Perpetual Comeback",
-   "by": "David Sirlin",
-   "url": "https://sirlin.net/articles/slippery-slope-and-perpetual-comeback",
+   "source": "slippery-slope-and-perpetual-comeback",
    "why": "Why a few frames of advantage after a good block or knockdown is a useful, temporary lead."
   },
   {
-   "kind": "paper",
-   "title": "Understanding Game Balance with Quantitative Methods",
-   "by": "Alexander Jaffe",
-   "year": 2013,
-   "venue": "PhD thesis, University of Washington",
-   "url": "https://digital.lib.washington.edu/bitstreams/9817c1be-4389-4a4d-8f6f-8a5077d78330/download",
+   "source": "understanding-game-balance-with-quantitative-methods",
    "why": "Restricted play: forbid an action or a starting choice to an agent and measure what it was worth."
   },
   {
-   "kind": "talk",
-   "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
-   "by": "Chris Zimmerman (Sucker Punch)",
-   "year": 2021,
-   "venue": "GDC 2021",
-   "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+   "source": "ghost-of-tsushima-melee-combat",
    "why": "Human reaction time against attack speed, which limits what a startup number means.",
    "where": "Minutes 4 to 6"
   },

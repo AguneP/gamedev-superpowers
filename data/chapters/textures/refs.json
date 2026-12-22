@@ -24,13 +24,7 @@
    "why": "Rigorous treatment of filter footprints and ray differentials."
   },
   {
-   "kind": "paper",
-   "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
-   "by": "Chris Green",
-   "year": 2007,
-   "venue": "SIGGRAPH 2007 Courses",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
-   "doi": "10.1145/1281500.1281665",
+   "source": "alpha-tested-magnification",
    "why": "Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows."
   },
   {
@@ -54,11 +48,8 @@
    "why": "Why atlases cut state changes, plus the mip-bleed and wrap-mode pitfalls and how padding solves them."
   },
   {
-   "by": "Epic Games",
-   "title": "Streaming Virtual Texturing",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
-   "why": "Inspect feedback latency, tile borders and the page table.",
-   "kind": "docs"
+   "source": "unreal-streaming-virtual-texturing",
+   "why": "Inspect feedback latency, tile borders and the page table."
   },
   {
    "kind": "report",
@@ -80,11 +71,8 @@
    "why": "The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels."
   },
   {
-   "by": "Unity",
-   "title": "The Mipmap Streaming system",
-   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html",
-   "why": "Set priorities, a memory budget and cameras for preloading.",
-   "kind": "docs"
+   "source": "unity-the-mipmap-streaming-system",
+   "why": "Set priorities, a memory budget and cameras for preloading."
   },
   {
    "kind": "article",
@@ -165,39 +153,19 @@
  "pbr-maps": [
   {
    "first": true,
-   "kind": "course-notes",
-   "title": "Real Shading in Unreal Engine 4",
-   "by": "Brian Karis (Epic Games)",
-   "year": 2013,
-   "venue": "SIGGRAPH 2013 Physically Based Shading course",
-   "url": "https://cdn2.unrealengine.com/Resources/files/2013SiggraphPresentationsNotes-26915738.pdf",
+   "source": "real-shading-4",
    "why": "The metallic/roughness model most engines adopted, including the split-sum image-based lighting approximation."
   },
   {
-   "kind": "paper",
-   "title": "Background: Physics and Math of Shading",
-   "by": "Naty Hoffman",
-   "year": 2013,
-   "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
-   "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
+   "source": "background-physics-and-math-of-shading",
    "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
   },
   {
-   "kind": "course-notes",
-   "title": "Physically-Based Shading at Disney",
-   "by": "Brent Burley",
-   "year": 2012,
-   "venue": "SIGGRAPH 2012 course",
-   "url": "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf",
+   "source": "physically-based-shading-at-disney",
    "why": "Where the artist-friendly base color/metallic/roughness parameterisation comes from."
   },
   {
-   "kind": "course-notes",
-   "title": "Moving Frostbite to Physically Based Rendering 3.0",
-   "by": "Sébastien Lagarde, Charles de Rousiers",
-   "year": 2014,
-   "venue": "SIGGRAPH 2014 course",
-   "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf",
+   "source": "moving-frostbite-to-physically-based-rendering-3-0",
    "why": "The production side: valid albedo ranges, units for lights, and validation tools for artists."
   },
   {
@@ -219,40 +187,19 @@
    "why": "Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker."
   },
   {
-   "kind": "paper",
-   "title": "Simulation of Wrinkled Surfaces",
-   "by": "James F. Blinn",
-   "year": 1978,
-   "venue": "SIGGRAPH 1978",
-   "doi": "10.1145/965139.507101",
+   "source": "simulation-of-wrinkled-surfaces",
    "why": "Bump mapping: perturbing the normal to fake detail without geometry."
   },
   {
-   "kind": "paper",
-   "title": "Appearance-Preserving Simplification",
-   "by": "Jonathan Cohen, Marc Olano, Dinesh Manocha",
-   "year": 1998,
-   "venue": "SIGGRAPH 1998",
-   "doi": "10.1145/280814.280832",
+   "source": "appearance-preserving-simplification",
    "why": "Baking a high-poly model's normals into a map for a low-poly mesh, the workflow every game uses."
   },
   {
-   "kind": "paper",
-   "title": "Shading in Valve's Source Engine",
-   "by": "Jason L. Mitchell, Gary McTaggart, Chris Green",
-   "year": 2006,
-   "venue": "SIGGRAPH 2006 Course: Advanced Real-Time Rendering in 3D Graphics and Games",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf",
-   "doi": "10.1145/1185657.1185832",
+   "source": "shading-in-valves-source-engine",
    "why": "Radiosity normal mapping (baked light stored in three basis directions so normal maps still respond to it), the ambient cube for characters, HDR and color correction."
   },
   {
-   "kind": "talk",
-   "title": "Half-Life 2 / Valve Source Shading",
-   "by": "Gary McTaggart",
-   "year": 2004,
-   "venue": "GDC 2004",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2004/GDC2004_Half-Life2_Shading.pdf",
+   "source": "half-life-2-valve-source-shading",
    "why": "The original slides for radiosity normal mapping, the lighting equation for models, shader permutations and water reflection/refraction."
   },
   {
@@ -371,18 +318,12 @@
    "first": true
   },
   {
-   "by": "Unity",
-   "title": "The Mipmap Streaming system",
-   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html",
-   "why": "Set priorities, a memory budget and cameras for preloading.",
-   "kind": "docs"
+   "source": "unity-the-mipmap-streaming-system",
+   "why": "Set priorities, a memory budget and cameras for preloading."
   },
   {
-   "by": "Epic Games",
-   "title": "Streaming Virtual Texturing",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
-   "why": "Inspect feedback latency, tile borders and the page table.",
-   "kind": "docs"
+   "source": "unreal-streaming-virtual-texturing",
+   "why": "Inspect feedback latency, tile borders and the page table."
   },
   {
    "by": "Godot contributors",
@@ -404,24 +345,12 @@
  ],
  "signed-distance-fields": [
   {
-   "kind": "paper",
-   "title": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects",
-   "by": "Chris Green",
-   "year": 2007,
-   "venue": "SIGGRAPH 2007 Courses",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
-   "doi": "10.1145/1281500.1281665",
+   "source": "alpha-tested-magnification",
    "why": "Store a distance field in a low-res texture's alpha and alpha-test it at 0.5: sharp text and decals from a 64x64 or 128x128 texture, plus soft edges, outlines, glows and drop shadows from the same data.",
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces",
-   "by": "John C. Hart",
-   "year": 1996,
-   "venue": "The Visual Computer 12(10)",
-   "url": "https://doi.org/10.1007/s003710050084",
-   "doi": "10.1007/s003710050084",
+   "source": "sphere-tracing",
    "why": "Ray marching by distance: step along a ray by the distance-field value, which can never overshoot a surface. The basis of SDF ray marching in shaders."
   },
   {
@@ -444,12 +373,7 @@
    "why": "The multi-channel SDF method behind msdfgen: three distance channels and a median keep sharp corners that single-channel SDFs round off."
   },
   {
-   "kind": "article",
-   "title": "Distance functions",
-   "by": "Inigo Quilez",
-   "year": 2011,
-   "venue": "iquilezles.org",
-   "url": "https://iquilezles.org/articles/distfunctions/",
+   "source": "quilez-distance-functions",
    "why": "The standard reference list of SDFs for 3D primitives plus union, subtraction, smooth blending and repetition operators used for ray-marched scenes."
   },
   {
@@ -481,12 +405,8 @@
  ],
  "virtual-texturing": [
   {
-   "by": "Sean Barrett",
-   "title": "Sparse Virtual Textures",
-   "url": "https://silverspaceship.com/src/svt/",
+   "source": "sparse-virtual-textures",
    "why": "Follow a sparse lookup through an indirection texture and a physical cache.",
-   "kind": "talk",
-   "year": 2008,
    "first": true
   },
   {
@@ -497,21 +417,13 @@
    "kind": "talk"
   },
   {
-   "by": "Epic Games",
-   "title": "Streaming Virtual Texturing",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
-   "why": "Inspect feedback latency, tile borders and the page table.",
-   "kind": "docs"
+   "source": "unreal-streaming-virtual-texturing",
+   "why": "Inspect feedback latency, tile borders and the page table."
   }
  ],
  "stochastic-texture-filtering": [
   {
-   "kind": "paper",
-   "title": "Stochastic Texture Filtering",
-   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
-   "year": 2023,
-   "venue": "arXiv 2305.05810",
-   "url": "https://arxiv.org/pdf/2305.05810",
+   "source": "stochastic-texture-filtering",
    "why": "Filtering after shading, the sampling estimators, anisotropy and bicubic filters, and the measured costs.",
    "first": true
   },
@@ -610,12 +522,7 @@
    "why": "The disk-only route: a network that outputs block-compressed data at load time."
   },
   {
-   "kind": "paper",
-   "title": "Stochastic Texture Filtering",
-   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
-   "year": 2023,
-   "venue": "arXiv 2305.05810",
-   "url": "https://arxiv.org/pdf/2305.05810",
+   "source": "stochastic-texture-filtering",
    "why": "How to filter a format that yields one texel per decode."
   }
  ]

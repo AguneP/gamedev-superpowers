@@ -60,10 +60,10 @@ Put the headset budgets (triangles per view, texture memory, draw calls) into th
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [The Witcher 3: Optimizing Content Pipelines for Open-World Games](https://www.youtube.com/watch?v=p8CMYD_5gE8) (Martin Thorzen, 2015). A content database over the built world: how it was made, what it found and what the author would change.
-- [Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond](https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s) (Brandon Moro, 2018). A dependency-graph pipeline for several studios, and where it bends the rules for iteration. The page gives a summary.
-- [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) (Chris Butcher, 2016). How and why the Destiny 1 pipeline was built. The timestamped episode guide shows where each problem is discussed.
+- [Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond](https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s) (Brandon Moro (Bungie), 2018). A dependency-graph pipeline for several studios, and where it bends the rules for iteration. The page gives a summary.
+- [Asset Systems and Scalability](https://guide.handmadehero.org/hmcon/2016/03/) (Chris Butcher (Bungie), with Casey Muratori, 2016). How and why the Destiny 1 pipeline was built. The timestamped episode guide shows where each problem is discussed.
 - [Pipeline Support for Feature Branches in 'Destiny'](https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches) (Pete Kugler, 2019). What branches ask of build and data caching and of content merging. The page gives a summary.
-- [Using Derived Data Cache in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine) (Epic Games, UE 5). A hierarchy of caches from local to shared, and why derived data stays out of source control.
+- [Using Derived Data Cache in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine) (Epic Games). A hierarchy of caches from local to shared, and why derived data stays out of source control.
 - [Introduction to Unity Accelerator](https://docs.unity3d.com/Manual/UnityAccelerator.html) (Unity Technologies, 2026). A team cache for imports, shader variants and texture compression.
 
 Shipped games:

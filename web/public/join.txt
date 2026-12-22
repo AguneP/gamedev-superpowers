@@ -53,7 +53,8 @@ open item you can complete cleanly:
       into real debugging, math, or trade-off questions.
     - Fact-check a lesson against its sources and fix anything wrong.
     - Replace a dead or weak source in data/chapters/<chapter>/refs.json with a
-      better primary source.
+      better primary source. A lesson that says {"source": "<id>"} takes it
+      from data/sources.json, where one fix reaches every lesson that cites it.
     - Add a case study from a shipped game (data/cases.json) or a sourced
       practitioner profile (data/people.json).
     - Add a console, or a missing fact with its source (data/consoles.json).

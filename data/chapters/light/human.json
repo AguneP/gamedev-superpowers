@@ -109,7 +109,7 @@
      "good": "smooth, tiny storage",
      "bad": "only low-frequency light; no sharp bounces",
      "src": {
-      "ref": "An efficient representation for irradiance environment maps"
+      "source": "irradiance-environment-maps"
      }
     },
     {
@@ -147,7 +147,7 @@
      "good": "dynamic, leak-resistant, scalable",
      "bad": "still low-frequency; needs probe placement care",
      "src": {
-      "ref": "Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields"
+      "source": "ddgi-ray-traced-irradiance-fields"
      }
     },
     {
@@ -174,7 +174,7 @@
      "good": "dynamic GI and reflections without baking",
      "bad": "noise and lag after fast lighting changes; heavy on low-end hardware",
      "src": {
-      "ref": "Lumen: Real-time Global Illumination in Unreal Engine 5"
+      "source": "lumen-siggraph-2022"
      }
     },
     {
@@ -201,7 +201,7 @@
      "good": "closest to ground truth, unified lighting",
      "bad": "few samples per pixel leave noise, so real-time versions often need denoising and upscaling",
      "src": {
-      "ref": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further"
+      "source": "cyberpunk-2077-rt-overdrive"
      }
     }
    ]
@@ -277,7 +277,7 @@
      "good": "cheap, stable, the base of every renderer",
      "bad": "no source shape in the highlight, hard shadows from a single visibility test",
      "src": {
-      "ref": "Moving Frostbite to Physically Based Rendering 3.0"
+      "source": "moving-frostbite-to-physically-based-rendering-3-0"
      }
     },
     {
@@ -288,7 +288,7 @@
      "good": "keeps the BRDF unchanged, bulbs and tubes with real highlight shapes, cheap enough for many lights",
      "bad": "only simple shapes; highlights are approximate; no shadows",
      "src": {
-      "ref": "Real Shading in Unreal Engine 4"
+      "source": "real-shading-4"
      }
     },
     {
@@ -299,7 +299,7 @@
      "good": "noise-free, accurate for rectangles and polygons, also handles textured lights",
      "bad": "needs a separate shadow test, horizon handling and tables fitted to the chosen material response",
      "src": {
-      "ref": "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines"
+      "source": "linearly-transformed-cosines"
      }
     },
     {
@@ -558,12 +558,7 @@
      "good": "stops reflection probes from glowing inside crevices, using AO you already have",
      "bad": "an empirical fit, not physical; on very smooth surfaces SSR or ray-traced reflections are a better answer",
      "src": {
-      "kind": "talk",
-      "title": "Moving Frostbite to Physically Based Rendering 3.0",
-      "by": "Sébastien Lagarde, Charles de Rousiers",
-      "year": 2014,
-      "venue": "SIGGRAPH 2014, Physically Based Shading in Theory and Practice",
-      "url": "https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf"
+      "source": "moving-frostbite-to-physically-based-rendering-3-0"
      }
     },
     {
@@ -633,7 +628,7 @@
      "good": "correct for off-screen and hidden geometry, moving objects included",
      "bad": "needs RT hardware and a denoiser; noise and ghosting if under-sampled",
      "src": {
-      "ref": "Ray Tracing Gems"
+      "source": "ray-tracing-gems"
      }
     }
    ]
@@ -717,7 +712,7 @@
      "good": "convincing interiors from baked probes",
      "bad": "only correct for box-like rooms; static content",
      "src": {
-      "ref": "Image-based Lighting approaches and parallax-corrected cubemap"
+      "source": "parallax-corrected-cubemaps"
      }
     },
     {
@@ -737,7 +732,7 @@
      "good": "dynamic, contact-correct reflections of what is on screen",
      "bad": "anything off screen or hidden is missing; needs a probe fallback",
      "src": {
-      "ref": "Efficient GPU Screen-Space Ray Tracing"
+      "source": "efficient-gpu-screen-space-ray-tracing"
      }
     },
     {
@@ -764,7 +759,7 @@
      "good": "glossy reflections that match the material roughness",
      "bad": "screen-space limits remain; temporal noise",
      "src": {
-      "ref": "Stochastic Screen-Space Reflections"
+      "source": "stochastic-screen-space-reflections"
      }
     },
     {
@@ -775,7 +770,7 @@
      "good": "off-screen and hidden objects reflect correctly",
      "bad": "shading the hit points is expensive; needs simplified materials and a denoiser",
      "src": {
-      "ref": "Hybrid Rendering for Real-Time Ray Tracing"
+      "source": "hybrid-rendering-for-real-time-ray-tracing"
      }
     },
     {
@@ -786,12 +781,7 @@
      "good": "off-screen and hidden surfaces appear, and on-screen detail stays sharp",
      "bad": "visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning",
      "src": {
-      "kind": "docs",
-      "title": "Lumen Technical Details in Unreal Engine",
-      "by": "Epic Games",
-      "year": 2026,
-      "venue": "Unreal Engine documentation",
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine"
+      "source": "unreal-lumen-technical-details"
      }
     }
    ]
@@ -909,7 +899,7 @@
      "good": "about 1 percent average error for diffuse, easy to blend and to store per object or per probe",
      "bad": "diffuse only; can ring and go negative next to a very bright source",
      "src": {
-      "ref": "An Efficient Representation for Irradiance Environment Maps"
+      "source": "irradiance-environment-maps"
      }
     },
     {
@@ -920,7 +910,7 @@
      "good": "believable glossy and rough reflections of the whole sky from one cubemap",
      "bad": "assumes n = v = r, so reflections lose their long stretch at grazing angles; only correct at the capture point",
      "src": {
-      "ref": "Real Shading in Unreal Engine 4"
+      "source": "real-shading-4"
      }
     },
     {
@@ -931,7 +921,7 @@
      "good": "reflections and ambient light that match the room instead of the sky",
      "bad": "box-shaped rooms only; static unless recaptured; placement work",
      "src": {
-      "ref": "Image-based Lighting approaches and parallax-corrected cubemap"
+      "source": "parallax-corrected-cubemaps"
      }
     },
     {
@@ -942,7 +932,7 @@
      "good": "image-based light that follows time of day and weather",
      "bad": "the sun must be handled separately; update lag and prefilter cost",
      "src": {
-      "ref": "Moving Frostbite to Physically Based Rendering 3.0"
+      "source": "moving-frostbite-to-physically-based-rendering-3-0"
      }
     }
    ]
@@ -1431,12 +1421,7 @@
      "good": "stateless: no motion vectors, no history, so no ghosting",
      "bad": "blurs detail and contact shadows; blotchy at one sample per pixel; blurs textures if the albedo is not separated",
      "src": {
-      "kind": "paper",
-      "title": "Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering",
-      "by": "Holger Dammertz, Daniel Sewtz, Johannes Hanika, Hendrik P. A. Lensch",
-      "year": 2010,
-      "venue": "HPG 2010",
-      "url": "https://jo.dreggn.org/home/2010_atrous.pdf"
+      "source": "edge-avoiding-a-trous-wavelet-transform-for-fast-global"
      }
     },
     {
@@ -1458,7 +1443,7 @@
      "good": "much less lag and ghosting when lights move, while static areas stay stable",
      "bad": "the renderer must cooperate by controlling its random numbers and re-shading samples; more complex than SVGF",
      "src": {
-      "ref": "Gradient Estimation for Real-time Adaptive Temporal Filtering"
+      "source": "gradient-estimation-adaptive-temporal-filtering"
      }
     },
     {

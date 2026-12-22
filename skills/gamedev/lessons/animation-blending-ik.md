@@ -45,14 +45,14 @@ Full-body avatars are driven by IK from the head and hands (and estimated legs);
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [FABRIK: A fast, iterative solver for the Inverse Kinematics problem](https://doi.org/10.1016/j.gmod.2011.05.003) (Andreas Aristidou, Joan Lasenby, 2011). A simple, fast IK solver for chains, widely used for feet, hands and spines in games.
-- [Motion Graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frédéric Pighin, 2002). Blending and transitioning between captured clips; the groundwork for blend trees and motion matching.
-- [Motion Matching and The Road to Next-Gen Animation](https://gdcvault.com/play/1023280/Motion-Matching-and-The-Road) (Simon Clavet (Ubisoft), 2016). Where blend trees run out and how searching a pose database replaces them.
+- [FABRIK: A fast, iterative solver for the Inverse Kinematics problem](http://www.andreasaristidou.com/publications/papers/FABRIK.pdf) (Andreas Aristidou, Joan Lasenby, 2011). A simple, fast IK solver for chains, widely used for feet, hands and spines in games.
+- [Motion graphs](https://doi.org/10.1145/566654.566605) (Lucas Kovar, Michael Gleicher, Frédéric Pighin, 2002). Blending and transitioning between captured clips; the groundwork for blend trees and motion matching.
+- [Motion Matching and The Road to Next-Gen Animation](https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road) (Simon Clavet (Ubisoft Montreal), 2016). Where blend trees run out and how searching a pose database replaces them.
 - [Blend Trees](https://docs.unity3d.com/Manual/class-BlendTree.html) (Unity, 2024). 1D and 2D blend trees, threshold setup and foot-timing considerations.
 - [Half-Life SDK: StudioModelRenderer.cpp](https://github.com/ValveSoftware/halflife/blob/master/cl_dll/StudioModelRenderer.cpp) (Valve, 1999). Skeletal models: bones set up per frame, with StudioSlerpBones blending two animations by spherical interpolation of bone rotations.
 - [Faceposer](https://developer.valvesoftware.com/wiki/Faceposer) (Valve, 2026). Valve's tool for authoring HL2's facial animation and choreographed scenes: phoneme-driven lip sync blended with FACS-style expressions.
 - [FABRIK Animation Blueprint in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine) (Epic Games). Compare precision, chain roots and iteration caps.
-- [Inertialization: High-Performance Animation Transitions in 'Gears of War'](https://gdcvault.com/play/1025331/Inertialization-High-Performance-Animation-Transitions) (David Bollo (The Coalition), 2018). Why a transition does not need two sets of clips, and the curve that carries the old motion into the new pose. The method in the long read.
+- [Inertialization: High-Performance Animation Transitions in 'Gears of War'](https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation) (David Bollo (Microsoft), 2018). Why a transition does not need two sets of clips, and the curve that carries the old motion into the new pose. The method in the long read.
 - [Skinning with Dual Quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html) (Ladislav Kavan, Steven Collins, Jiří Žára, Carol O'Sullivan, 2007). The skinning method that keeps a twisted wrist from collapsing, with the paper and sample code.
 
 Shipped games:

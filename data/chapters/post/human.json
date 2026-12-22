@@ -131,11 +131,7 @@
      "good": "Wide, smooth, energy-conserving glow with no pop.",
      "bad": "Less control over the glow shape; needs firefly protection.",
      "src": {
-      "kind": "talk",
-      "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
-      "by": "Jorge Jimenez",
-      "year": 2014,
-      "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare"
+      "source": "call-of-duty-advanced-warfare-post-processing"
      }
     }
    ]
@@ -199,11 +195,7 @@
      "good": "Trivial, smooth highlight roll-off.",
      "bad": "Flat contrast and grayed color, and the white point never quite reaches 1.",
      "src": {
-      "kind": "article",
-      "title": "HDR",
-      "by": "Joey de Vries",
-      "year": 2016,
-      "url": "https://learnopengl.com/Advanced-Lighting/HDR"
+      "source": "learnopengl-hdr"
      }
     },
     {
@@ -214,11 +206,7 @@
      "good": "Deeper darks and a pleasing highlight shoulder; shipped in a AAA game.",
      "bad": "Six constants to tune by eye; per-channel hue shifts.",
      "src": {
-      "kind": "article",
-      "title": "Filmic Tonemapping Operators",
-      "by": "John Hable",
-      "year": 2010,
-      "url": "http://filmicworlds.com/blog/filmic-tonemapping-operators/"
+      "source": "filmic-tonemapping-operators"
      }
     },
     {
@@ -536,11 +524,7 @@
      "good": "Shows shape without losing color in shadow; good for technical drawings.",
      "bad": "Not a flat cel look by itself.",
      "src": {
-      "kind": "paper",
-      "title": "A non-photorealistic lighting model for automatic technical illustration",
-      "by": "Gooch et al.",
-      "year": 1998,
-      "url": "https://doi.org/10.1145/280814.280950"
+      "source": "gooch-technical-illustration-lighting"
      }
     },
     {
@@ -566,11 +550,7 @@
      "good": "Matches hand-drawn frames closely, even with an animated 3D face.",
      "bad": "Every character needs tuned data; no automatic result.",
      "src": {
-      "kind": "talk",
-      "title": "GuiltyGear Xrd's Art Style: The X Factor Between 2D and 3D",
-      "by": "Motomura",
-      "year": 2015,
-      "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E"
+      "source": "guiltygear-xrds-art-style"
      }
     }
    ]
@@ -649,11 +629,7 @@
      "good": "Every edge and crease, no mesh work, works for the whole world.",
      "bad": "Grazing-angle false lines, noisy with normal maps, width in pixels only.",
      "src": {
-      "kind": "paper",
-      "title": "Comprehensible rendering of 3-D shapes",
-      "by": "Saito, Takahashi",
-      "year": 1990,
-      "url": "https://doi.org/10.1145/97879.97901"
+      "source": "comprehensible-rendering-of-3-d-shapes"
      }
     },
     {
@@ -679,11 +655,7 @@
      "good": "Hand-drawn quality lines with per-vertex control.",
      "bad": "Every character needs painted data.",
      "src": {
-      "kind": "talk",
-      "title": "Guilty Gear Toon Line Control Techniques [ENG ver.]",
-      "by": "Arc System Works",
-      "year": 2025,
-      "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng"
+      "source": "guilty-gear-toon-line-control-techniques-eng-ver"
      }
     }
    ]

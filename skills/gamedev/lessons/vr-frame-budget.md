@@ -69,9 +69,9 @@ This lesson is VR-specific; missed frames are a comfort problem, not only a visu
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), GDC 2015). Stereo rendering, MSAA, the hidden-area mesh (17% fewer pixels) and choosing the render target size for a 90 Hz budget.
+- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), 2015). Stereo rendering, MSAA, the hidden-area mesh (17% fewer pixels) and choosing the render target size for a 90 Hz budget.
 - [Advanced VR Rendering](https://www.gdcvault.com/play/1021771/Advanced-VR) (Alex Vlachos (Valve), GDC 2015). The recorded talk for the slides above.
-- [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), GDC 2016). Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame, with the exact rules on page 42. Also fixed foveation and radial density masking.
+- [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), 2016). Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame, with the exact rules on page 42. Also fixed foveation and radial density masking.
 - [Rendering best practices](https://developers.meta.com/horizon/resources/bp-rendering) (Meta, Horizon developer resources). Frame budgets, MSAA and post-processing guidance for standalone headsets.
 - [VRWorks](https://developer.nvidia.com/vrworks) (NVIDIA, developer). Multi-view and variable-rate shading features for VR rendering on PC GPUs.
 

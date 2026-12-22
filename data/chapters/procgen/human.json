@@ -322,7 +322,7 @@
      "good": "Simple, and gives true Poisson-disk statistics.",
      "bad": "Gets very slow near saturation and is awkward to make tile-safe.",
      "src": {
-      "ref": "Fast Poisson Disk Sampling in Arbitrary Dimensions"
+      "source": "fast-poisson-disk-sampling-in-arbitrary-dimensions"
      }
     },
     {
@@ -333,7 +333,7 @@
      "good": "Fast, simple, works in any dimension.",
      "bad": "Inherently sequential and order-dependent, so tile borders need care.",
      "src": {
-      "ref": "Fast Poisson Disk Sampling in Arbitrary Dimensions"
+      "source": "fast-poisson-disk-sampling-in-arbitrary-dimensions"
      }
     },
     {
@@ -568,11 +568,7 @@
      "good": "Always finishable and still hand-made in feel",
      "bad": "A fixed room grid limits the shapes",
      "src": {
-      "kind": "article",
-      "title": "Spelunky Generator Lessons",
-      "by": "Darius Kazemi",
-      "year": 2013,
-      "url": "https://tinysubversions.com/spelunkyGen/"
+      "source": "spelunky-generator-lessons"
      }
     },
     {
@@ -583,11 +579,7 @@
      "good": "Keys, locks and shortcuts by design; levels have pacing",
      "bad": "Real design work up front",
      "src": {
-      "kind": "article",
-      "title": "Dungeon Generation in Unexplored",
-      "by": "Boris the Brave",
-      "year": 2021,
-      "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/"
+      "source": "dungeon-generation-in-unexplored"
      }
     }
    ]

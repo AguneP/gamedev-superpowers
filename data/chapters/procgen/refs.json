@@ -1,12 +1,7 @@
 {
  "designed-randomness": [
   {
-   "kind": "talk",
-   "title": "Practical Procedural Generation for Everyone",
-   "by": "Kate Compton",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for",
+   "source": "practical-procedural-generation-gdc-vault",
    "why": "A tour of generators as authored possibility spaces: what to make by hand, what to leave to chance and how to judge the output.",
    "first": true
   },
@@ -19,19 +14,11 @@
    "why": "Start from examples of what you want, list the parts and constraints, then pick a method. The best short guide to designing a generator rather than coding one."
   },
   {
-   "kind": "article",
-   "title": "Spelunky Generator Lessons",
-   "by": "Darius Kazemi",
-   "year": 2013,
-   "url": "http://tinysubversions.com/spelunkyGen/",
+   "source": "spelunky-generator-lessons",
    "why": "An interactive walk through Spelunky's level code: the room path, the hand-made room templates and the random tweaks on top."
   },
   {
-   "kind": "book-chapter",
-   "title": "Procedural Content Generation in Games",
-   "by": "Noor Shaker, Julian Togelius, Mark J. Nelson",
-   "year": 2016,
-   "url": "https://pcgbook.com/",
+   "source": "procedural-content-generation-in-games",
    "why": "The textbook: chapter 1 frames generators by what they guarantee, chapter 3 covers constructive generation with chunks."
   }
  ],
@@ -108,27 +95,17 @@
    "title": "Procedural Content Generation in Games, Ch. 5 Grammars and L-systems with applications to vegetation and levels",
    "by": "Julian Togelius, Noor Shaker, Joris Dormans",
    "year": 2016,
-   "url": "https://pcgbook.com/",
+   "url": "https://www.pcgbook.com/chapter05.pdf",
    "why": "A textbook chapter that puts L-systems next to other grammars, including how they were used for levels."
   }
  ],
  "gradient-noise-fbm": [
   {
-   "kind": "paper",
-   "title": "An image synthesizer",
-   "by": "Ken Perlin",
-   "year": 1985,
-   "venue": "SIGGRAPH 1985",
-   "doi": "10.1145/325165.325247",
+   "source": "an-image-synthesizer",
    "why": "The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves)."
   },
   {
-   "kind": "paper",
-   "title": "Improving noise",
-   "by": "Ken Perlin",
-   "year": 2002,
-   "venue": "SIGGRAPH 2002",
-   "doi": "10.1145/566654.566636",
+   "source": "improving-noise",
    "why": "Two fixes to the 1985 function: the quintic fade curve and a fixed gradient set. Two pages, worth reading whole."
   },
   {
@@ -164,23 +141,14 @@
    "why": "What gain and lacunarity do to the spectrum of fBm, with pictures for each setting."
   },
   {
-   "kind": "article",
-   "title": "Making maps with noise functions",
-   "by": "Amit Patel",
-   "year": 2015,
-   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "source": "making-maps-with-noise-functions",
    "why": "Interactive: octaves, redistribution with a power curve, and biomes from two noise maps.",
    "first": true
   }
  ],
  "poisson-disk-sampling": [
   {
-   "kind": "paper",
-   "title": "Fast Poisson disk sampling in arbitrary dimensions",
-   "by": "Robert Bridson",
-   "year": 2007,
-   "venue": "SIGGRAPH 2007 sketches",
-   "url": "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf",
+   "source": "fast-poisson-disk-sampling-in-arbitrary-dimensions",
    "why": "The one-page algorithm: background grid, active list, k tries in the annulus. Linear time in any dimension.",
    "first": true
   },
@@ -202,11 +170,7 @@
    "why": "An animated Bridson sampler next to uniform random and best-candidate sampling, with the active list drawn."
   },
   {
-   "kind": "article",
-   "title": "Making maps with noise functions",
-   "by": "Amit Patel",
-   "year": 2015,
-   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "source": "making-maps-with-noise-functions",
    "why": "The tree placement section compares noise-based and blue-noise placement on a map."
   }
  ],
@@ -238,11 +202,7 @@
    "why": "How to get exact border distances (not just F2 − F1) for clean, even-width cell walls in a shader."
   },
   {
-   "kind": "article",
-   "title": "Making maps with noise functions",
-   "by": "Amit Patel",
-   "year": 2015,
-   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "source": "making-maps-with-noise-functions",
    "why": "Shows where Voronoi regions fit next to noise when building game maps."
   }
  ],
@@ -258,20 +218,11 @@
    "why": "How a shipped open world places all its nature: artist-painted world data, ecotopes, density maps, a dither pattern with thresholds to discretize density into objects, and layered dithering to avoid collisions. The talk gives the numbers (500+ assets, 100,000+ objects, about 250 microseconds, about 4 MB per km2)."
   },
   {
-   "kind": "paper",
-   "title": "Fast Poisson Disk Sampling in Arbitrary Dimensions",
-   "by": "Robert Bridson",
-   "year": 2007,
-   "venue": "SIGGRAPH 2007 Sketches",
-   "url": "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf",
+   "source": "fast-poisson-disk-sampling-in-arbitrary-dimensions",
    "why": "One page, the whole algorithm: a background grid with cells of r/√n, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension."
   },
   {
-   "kind": "article",
-   "title": "Making maps with noise functions",
-   "by": "Amit Patel (Red Blob Games)",
-   "year": 2015,
-   "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+   "source": "making-maps-with-noise-functions",
    "why": "Elevation and moisture noise turned into biomes with a lookup table, the banding problem of using elevation alone, and why the Whittaker triangle can be stretched into a square for a table or a GPU texture."
   },
   {
@@ -408,36 +359,19 @@
  "dungeon-generation": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Spelunky Generator Lessons",
-   "by": "Darius Kazemi",
-   "year": 2013,
-   "url": "https://tinysubversions.com/spelunkyGen/",
+   "source": "spelunky-generator-lessons",
    "why": "A working copy of Spelunky that shows how a 4 by 4 grid of rooms gets a guaranteed solution path first, and the rest of the rooms second."
   },
   {
-   "kind": "article",
-   "title": "Dungeon Generation in Unexplored",
-   "by": "Boris the Brave",
-   "year": 2021,
-   "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "source": "dungeon-generation-in-unexplored",
    "why": "How the graph rewriting rules of Unexplored build lock-and-key dungeons, with the rule examples."
   },
   {
-   "kind": "article",
-   "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
-   "by": "Tommy Thompson",
-   "year": 2021,
-   "url": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+   "source": "unexploreds-secret-cyclic-dungeon-generation",
    "why": "A readable account of Joris Dormans's cycles: why loops make better levels than trees and how the locked-door pattern is built."
   },
   {
-   "kind": "paper",
-   "title": "Generating Missions and Spaces for Adaptable Play Experiences",
-   "by": "Joris Dormans, Sander Bakkes",
-   "year": 2011,
-   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
-   "doi": "10.1109/TCIAIG.2011.2149523",
+   "source": "missions-and-spaces-for-adaptable-play",
    "why": "The research behind cyclic generation: a mission graph first, then a space built to fit it."
   },
   {
@@ -475,7 +409,7 @@
    "title": "Procedural Content Generation in Games, Ch. 3 Constructive generation methods for dungeons and levels",
    "by": "Noor Shaker, Antonios Liapis, Julian Togelius, Ricardo Lopes, Rafael Bidarra",
    "year": 2016,
-   "url": "https://pcgbook.com/",
+   "url": "https://www.pcgbook.com/chapter03.pdf",
    "why": "A free textbook chapter that compares the carving methods and shows how to combine them."
   },
   {
@@ -486,29 +420,16 @@
  ],
  "room-templates": [
   {
-   "kind": "article",
-   "title": "Spelunky Generator Lessons",
-   "by": "Darius Kazemi",
-   "year": 2013,
-   "url": "http://tinysubversions.com/spelunkyGen/",
+   "source": "spelunky-generator-lessons",
    "why": "An interactive breakdown of Spelunky's generator, step by step: the path walk, room types 0–3, templates and probabilistic tiles.",
    "first": true
   },
   {
-   "kind": "book-chapter",
-   "title": "Procedural Content Generation in Games",
-   "by": "Noor Shaker, Julian Togelius, Mark J. Nelson",
-   "year": 2016,
-   "url": "https://pcgbook.com/",
+   "source": "procedural-content-generation-in-games",
    "why": "Chapter 3 covers constructive generation and chapter 5 grammars that, like room templates, separate structure from content."
   },
   {
-   "kind": "talk",
-   "title": "Practical Procedural Generation for Everyone",
-   "by": "Kate Compton",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024213/Practical-Procedural-Generation-for",
+   "source": "practical-procedural-generation-gdc-vault",
    "why": "Why authored pieces plus generated structure produce more interesting results than raw randomness."
   }
  ],
@@ -684,47 +605,24 @@
  ],
  "mission-space-grammars": [
   {
-   "kind": "paper",
-   "title": "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games",
-   "by": "Joris Dormans",
-   "year": 2010,
-   "venue": "PCGames workshop",
-   "url": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf",
+   "source": "adventures-in-level-design",
    "why": "The idea with its rules: graph grammars for the mission, shape grammars for the space and how one drives the other.",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Dungeon Generation in Unexplored",
-   "by": "Boris the Brave",
-   "year": 2021,
-   "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "source": "dungeon-generation-in-unexplored",
    "why": "The shipped generator step by step: the grid, the cycles, key links, late resolution and the number of rules."
   },
   {
-   "kind": "article",
-   "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
-   "by": "Tommy Thompson",
-   "year": 2021,
-   "url": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+   "source": "unexploreds-secret-cyclic-dungeon-generation",
    "why": "Why loops make better levels than trees, and the many shapes a lock and key can take."
   },
   {
-   "kind": "paper",
-   "title": "Generating Missions and Spaces for Adaptable Play Experiences",
-   "by": "Joris Dormans, Sander Bakkes",
-   "year": 2011,
-   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
-   "doi": "10.1109/TCIAIG.2011.2149523",
+   "source": "missions-and-spaces-for-adaptable-play",
    "why": "The journal version, which also adapts the generated level to a model of the player."
   },
   {
-   "kind": "talk",
-   "title": "Practical Procedural Generation for Everyone",
-   "by": "Kate Compton",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+   "source": "practical-procedural-generation-video",
    "why": "Grammars among the other basic generators, with replacement grammars for dungeons from about 12:18.",
    "where": "12:18"
   }
@@ -774,12 +672,7 @@
    "why": "The motives, strategies and actions behind hundreds of real quests, written as a grammar."
   },
   {
-   "kind": "talk",
-   "title": "Practical Procedural Generation for Everyone",
-   "by": "Kate Compton",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+   "source": "practical-procedural-generation-video",
    "why": "Grammars at about 11:14 and the oatmeal problem at about 24:46.",
    "where": "11:14, 24:46"
   }
