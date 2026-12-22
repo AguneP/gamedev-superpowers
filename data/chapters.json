@@ -542,5 +542,24 @@
     ]
    }
   }
+ },
+ {
+  "name": "Making & shipping",
+  "chapters": {
+   "access": {
+    "title": "Accessibility & localization",
+    "description": "Let more people play: text, subtitles, cues, controls and flashing, and strings that another language can use.",
+    "lessons": [
+     "planning-accessibility",
+     "readable-text",
+     "subtitles-and-captions",
+     "more-than-one-cue",
+     "remappable-controls",
+     "photosensitivity",
+     "localization-ready-text",
+     "pseudolocalization"
+    ]
+   }
+  }
  }
 ]
