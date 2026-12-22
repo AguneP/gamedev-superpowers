@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P media/demo-art/levels.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is shrine (blockouts). Shapes, colors, baked light and the file layout are those of dive.py: three.js axes, 16 bytes a vertex.
+SET is shrine (blockouts) or cistern (guiding with shape and light). Shapes, colors, baked light and the file layout are those of dive.py: three.js axes, 16 bytes a vertex.
 The fourth number of a place says how far that corner moves in the wind.
 """
 import argparse
@@ -357,7 +357,185 @@ def shrine():
     return parts
 
 
-SETS = {"shrine": shrine}
+def cistern():
+    """A flooded hall under a city. Water is at 0. Bays are 5 m, columns 5.2 m to the spring of the vault, the way in looks along +y."""
+    parts = []
+    C.update(marble="#b9b2a2", marble2="#a39b8a", brick="#a5866a", plank="#6b4a33", plank2="#54382a", cloak="#7c3f35", bone="#e9e2cc", iron="#3a3a42")
+
+    def new(name, distance=0.8, floor=False, joint=(0, 0, 0)):
+        p = Part(name, joint)
+        parts.append((p, distance, floor))
+        return p
+
+    column = new("column", 0.7)
+    worn((1.25, 1.25, 0.9), "marble2", 1, part=column, matrix=at(0, 0, -0.10), faces=420)
+    column.lathe([(0.60, 0.33), (0.63, 0.38), (0.63, 0.46), (0.56, 0.52), (0.50, 0.55), (0.50, 0.60), (0.55, 0.64), (0.55, 0.72), (0.46, 0.78)], "marble", STONE, steps=32)
+    rings, steps = 26, 40
+    rows = []
+    for i in range(rings + 1):
+        h = i / rings
+        r = 0.43 - 0.055 * h ** 1.6
+        flute = 0.022 * min(1, 8 * h) * min(1, 8 * (1 - h))
+        rows += [((r - flute * abs(math.sin(k * math.pi * 10 / steps))) * math.cos(2 * math.pi * k / steps), (r - flute * abs(math.sin(k * math.pi * 10 / steps))) * math.sin(2 * math.pi * k / steps), 0.76 + 3.55 * h) for k in range(steps)]
+    column.add(rows, [(i * steps + k, i * steps + (k + 1) % steps, (i + 1) * steps + (k + 1) % steps, (i + 1) * steps + k) for i in range(rings) for k in range(steps)], "marble", STONE)
+    column.lathe([(0.37, 4.29), (0.43, 4.31), (0.43, 4.37), (0.375, 4.40), (0.38, 4.60), (0.44, 4.82), (0.56, 4.98)], "marble", STONE, steps=32)
+    for tier, (count, z, tall, out) in enumerate(((8, 4.38, 0.34, 0.16), (8, 4.52, 0.46, 0.24))):
+        for k in range(count):
+            spin = turn("Z", 360 * (k + 0.5 * tier) / count)
+            leaf = []
+            for j in range(8):
+                t = j / 7
+                y = 0.385 + 0.03 * t + out * max(0, t - 0.45) ** 1.6 * 3.0
+                leaf.append((y, z + tall * (t - 0.45 * max(0, t - 0.72) ** 1.3 * 3), 0.125 * math.sin(math.pi * (0.16 + 0.80 * t)) ** 0.7))
+            verts = [(s * w, y + (0.0 if s else 0.028), h) for y, h, w in leaf for s in (-1, 0, 1)]
+            faces = [f for j in range(7) for f in ((j * 3, j * 3 + 1, j * 3 + 4, j * 3 + 3), (j * 3 + 1, j * 3 + 2, j * 3 + 5, j * 3 + 4))]
+            column.add(verts, [f[::-1] for f in faces], "marble", STONE, spin)
+    for k in range(4):
+        ring = [(0.075 * (1 - a / 26) * math.cos(a * 0.62), 0, 0.075 * (1 - a / 26) * math.sin(a * 0.62)) for a in range(22)]
+        column.tube(ring, 0.030, "marble", STONE, 6, turn("Z", 45 + 90 * k) @ at(0, 0.62, 4.92) @ turn("Z", 90))
+    worn((1.18, 1.18, 0.18), "marble", 4, part=column, matrix=at(0, 0, 5.08), faces=260, chip=0.02)
+    stump = new("stump", 0.8)
+    worn((1.25, 1.25, 0.9), "marble2", 8, part=stump, matrix=at(0, 0, -0.16), faces=420)
+    worn((0.80, 0.80, 0.55), "marble", 9, part=stump, matrix=at(0.04, 0, 0.42) @ turn("Z", 20) @ turn("X", 6), faces=320, chip=0.10)
+    fallen = new("fallen", 0.8)
+    fallen.lathe([(0.001, 0.0), (0.36, 0.02), (0.41, 0.08), (0.43, 2.4), (0.38, 2.5), (0.001, 2.44)], "marble", STONE, at(0, 0, 0.12) @ turn("Z", 24) @ turn("X", 82), 26)
+    worn((0.9, 0.7, 0.6), "marble2", 14, part=fallen, matrix=at(1.05, 0.5, 0.02) @ turn("Y", 24) @ turn("Z", 40), faces=300, chip=0.09)
+    worn((0.6, 0.5, 0.5), "marble2", 15, part=fallen, matrix=at(-0.95, 0.9, 0.0) @ turn("X", 24) @ turn("Z", 10), faces=260, chip=0.09)
+
+    # one bay of the vault: two barrels crossing. The other one has lost its middle, and the day comes in.
+    for name, broken in (("vault", False), ("hole", True)):
+        vault, n = new(name, 3.0), 26
+        high = lambda x, y: 5.17 + max(math.sqrt(max(0, 6.25 - x * x)), math.sqrt(max(0, 6.25 - y * y))) * 0.92
+        spot = lambda i, j: (-2.5 * math.cos(math.pi * i / n), -2.5 * math.cos(math.pi * j / n))
+        grid = [(*spot(i, j), high(*spot(i, j))) for j in range(n + 1) for i in range(n + 1)]
+        faces = []
+        for j in range(n):
+            for i in range(n):
+                q = [j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i]
+                mid = sum((Vector(grid[k]) for k in q), Vector()) / 4
+                if not broken or mid.xy.length > 1.35 + 0.45 * noise.noise(Vector((mid.x * 1.7, mid.y * 1.7, 3.1))):
+                    faces.append(q[::-1])
+        vault.add(grid, faces, "brick", 7)
+        for side in range(4):   # the arch along each edge
+            spin = turn("Z", 90 * side)
+            line = [Vector((2.5 * math.cos(math.pi * k / 20), 2.5, 5.15 + 2.32 * math.sin(math.pi * k / 20))) for k in range(21)]
+            for a, b in zip(line, line[1:]):
+                mid, d = (a + b) / 2, b - a
+                vault.box((d.length * 0.985, 0.62, 0.26), "marble2", STONE, spin @ at(*mid) @ Matrix.Rotation(math.atan2(d.x, d.z) - math.pi / 2, 4, "Y"), 0.02, 1)
+
+    # a bay of wall with a way through it, and the same without
+    r, spring, n = 1.30, 1.75, 16
+    gate = new("gate", 1.6)
+    inner = [(-r, -1.0), (-r, spring)] + [(-r * math.cos(math.pi * k / n), spring + r * math.sin(math.pi * k / n)) for k in range(1, n)] + [(r, spring), (r, -1.0)]
+    outer = [(-2.5, -1.0), (-2.5, spring)] + [(max(-2.5, min(2.5, -7.5 * math.cos(math.pi * k / n) / max(0.45, abs(math.cos(math.pi * k / n)) + math.sin(math.pi * k / n)))), 7.6) if 3 <= k <= n - 3 else (-2.5 if k < 3 else 2.5, spring + (7.6 - spring) * min(k, n - k) / 3) for k in range(1, n)] + [(2.5, spring), (2.5, -1.0)]
+    m = len(inner)
+    gate.add([(x, 0, z) for x, z in outer] + [(x, 0, z) for x, z in inner], [(k, k + m, k + 1 + m, k + 1) for k in range(m - 1)], "brick", 7)
+    deep = 5.0
+    gate.add([(x, y, z) for y in (0, 0.8, 2.0, 3.5, deep) for x, z in inner], [(j * m + k, (j + 1) * m + k, (j + 1) * m + k + 1, j * m + k + 1) for j in range(4) for k in range(m - 1)], "brick", 7)
+    for side in (-1, 1):
+        for k in range(4):
+            worn((0.52 if k % 2 else 0.40, 0.50, 0.66), "marble" if k % 2 else "marble2", 30 + k + side, part=gate, matrix=at(side * (r + (0.24 if k % 2 else 0.18)), -0.08, -0.55 + 0.67 * k), faces=200, chip=0.02)
+        worn((0.80, 0.62, 0.17), "marble", 40 + side, part=gate, matrix=at(side * (r + 0.26), -0.10, spring + 0.20), faces=160, chip=0.015)
+    for k in range(11):
+        a = math.pi * (k + 0.5) / 11
+        key = k == 5
+        worn((0.50 if not key else 0.72, 0.50 if not key else 0.66, 0.415), "marble" if k % 2 else "marble2", 50 + k, part=gate, matrix=at(-(r + 0.26) * math.cos(a), -0.08, spring + 0.24 + (r + 0.26) * math.sin(a)) @ turn("Y", -(180 - math.degrees(a))), faces=180, chip=0.02)
+    wall = new("wall", 1.6)
+    wall.add([(-2.5, 0, -1), (2.5, 0, -1), (2.5, 0, 7.6), (-2.5, 0, 7.6)], [(0, 1, 2, 3)], "brick", 7)
+    for k in range(5):
+        worn((1.0, 0.30, 0.42), "marble2", 70 + k, part=wall, matrix=at(-2 + k, -0.06, 0.10), faces=160, chip=0.03)
+    plug = new("plug", 1.2)   # what ends a false way
+    rng = random.Random(3)
+    for k in range(20):
+        z = 0.1 + 2.7 * (k / 20) ** 1.1
+        worn((rng.uniform(0.6, 1.1), 0.7, rng.uniform(0.5, 0.8)), rng.choice(("marble2", "brick", "marble")), 80 + k, part=plug, matrix=at(rng.uniform(-0.95, 0.95) * (1 - 0.5 * k / 20), rng.uniform(-0.5, 0.3) + 0.25 * z, z - 0.2) @ turn("Z", rng.uniform(0, 90)) @ turn("X", rng.uniform(-30, 30)), faces=130, chip=0.09)
+    boards = new("boards", 0.6)
+    for k, (z, tilt) in enumerate(((0.45, 4), (1.05, -7), (1.65, 5), (2.25, -4), (1.3, 38))):
+        boards.box((3.1 if k < 4 else 3.5, 0.07, 0.30), "plank" if k % 2 else "plank2", MATTE, at(0, -0.40 - 0.08 * (k == 4), z) @ turn("Y", tilt), 0.015, 1)
+        for x in (-1.38, 1.38):
+            boards.ball(0.035, "iron", METAL, at(0, -0.45 - 0.08 * (k == 4), z) @ turn("Y", tilt) @ at(x, 0, 0.05), 6, 4)
+
+    # ---- the boat and its traveller, looking along +y
+    boat = new("boat", 0.6)
+    hull, ribs, around = [], 18, 9
+    for shell in (0.0, 0.045):
+        for i in range(ribs + 1):
+            t = i / ribs * 2 - 1
+            half = 0.56 * (1 - abs(t) ** 2.6) + 0.015 - shell * 0.6
+            keel, rim = -0.17 + 0.42 * abs(t) ** 3.2 + shell, 0.30 + 0.42 * abs(t) ** 2.8
+            for k in range(around):
+                a = math.pi * k / (around - 1)
+                hull.append((-max(0.004, half) * math.cos(a) * (0.86 + 0.14 * math.sin(a)), t * 2.0, rim - (rim - keel) * math.sin(a) ** 0.8))
+    layer = (ribs + 1) * around
+    for s in (0, 1):
+        q = [(s * layer + i * around + k, s * layer + (i + 1) * around + k, s * layer + (i + 1) * around + k + 1, s * layer + i * around + k + 1) for i in range(ribs) for k in range(around - 1)]
+        boat.add(hull, q[::-1] if s == 0 else [f[::-1] for f in q], "plank" if s == 0 else "plank2", MATTE)
+    for side in (-1, 1):
+        line = [((0.56 * (1 - abs(t) ** 2.6) + 0.02) * side, t * 2.0, 0.31 + 0.42 * abs(t) ** 2.8) for t in (i / 18 * 2 - 1 for i in range(19))]
+        boat.tube(line, 0.032, "lacquer", MATTE, 7)
+    for y in (-0.55, 0.65):
+        boat.box((0.98, 0.24, 0.05), "plank", MATTE, at(0, y, 0.20), 0.012)
+    boat.tube(bezier((0, 1.92, 0.70), (0, 2.05, 0.95), (0, 2.0, 1.22), (0, 1.80, 1.24), 8), 0.026, "iron", METAL, 7)
+    boat.box((0.17, 0.17, 0.21), "paper", GLOW, at(0, 1.80, 1.02), 0.02)
+    for z in (0.90, 1.14):
+        boat.lathe([(0.001, z - 0.018), (0.125, z - 0.018), (0.125, z + 0.018), (0.001, z + 0.03)], "iron", METAL, at(0, 1.80, 0), 10)
+    boat.lathe([(0.27, 0.05), (0.30, 0.08), (0.25, 0.50), (0.20, 0.95), (0.215, 1.18), (0.15, 1.33), (0.07, 1.40)], "cloak", MATTE, at(0, -1.05, 0.02), 18)
+    boat.ball(0.150, "cloak", MATTE, at(0, -1.05, 1.52), 16, 10, (0.92, 1.02, 1.12))
+    boat.lathe([(0.001, 1.80), (0.05, 1.74), (0.14, 1.60)][::-1], "cloak", MATTE, at(0, -1.12, -0.04), 12)
+    boat.ball(0.105, "skin", MATTE, at(0, -0.97, 1.51), 12, 8)
+    boat.tube(bezier((0.18, -1.05, 1.24), (0.34, -1.00, 1.16), (0.42, -0.86, 1.12), (0.44, -0.72, 1.20), 7), lambda u: 0.075 - 0.02 * u, "cloak", MATTE, 9)
+    boat.tube(bezier((-0.16, -1.05, 1.22), (-0.24, -0.86, 1.06), (0.10, -0.68, 0.98), (0.42, -0.70, 1.00), 7), lambda u: 0.072 - 0.02 * u, "cloak", MATTE, 9)
+    for z in (1.0, 1.22):
+        boat.ball(0.05, "skin", MATTE, at(0.45, -0.70, z), 8, 6)
+    pole = new("pole", 0.3, joint=(0.47, -0.70, 1.1))
+    pole.tube([(0.47, -0.70, -1.2), (0.47, -0.70, 2.7)], 0.024, "straw", MATTE, 7)
+
+    # ---- things that pull the eye
+    post = new("post", 0.5)
+    post.tube([(0, 0, -0.8), (0.01, 0, 0.5), (0, 0, 1.02)], lambda u: 0.115 - 0.02 * u, "bone", MATTE, 12)
+    post.lathe([(0.105, 1.00), (0.135, 1.02), (0.135, 1.10), (0.06, 1.17), (0.001, 1.18)], "bone", MATTE, steps=12)
+    post.lathe([(0.11, 0.66), (0.128, 0.68), (0.128, 0.80), (0.11, 0.82)], "scarf", MATTE, steps=12)
+    gold = new("gold", 0.6, True)
+    worn((1.5, 1.1, 0.7), "marble2", 90, part=gold, matrix=at(0, 0, 0.10), faces=320)
+    worn((1.1, 0.8, 0.3), "marble", 91, part=gold, matrix=at(0, 0.05, 0.60), faces=260)
+    disc = at(0, 0.05, 1.62) @ turn("X", 90)
+    gold.lathe([(0.001, 0.10), (0.22, 0.095), (0.34, 0.06), (0.36, 0.10), (0.44, 0.10), (0.46, 0.04), (0.46, -0.05), (0.001, -0.05)][::-1], "gold", METAL, disc, 30)
+    for k in range(16):
+        a, long = 2 * math.pi * k / 16, 0.36 if k % 2 else 0.24
+        ray = disc @ turn("Z", 360 * k / 16)
+        gold.add([(0.46, -0.07, 0.0), (0.46, 0.07, 0.0), (0.46 + long, 0, 0.0), (0.46, 0, 0.05), (0.46, 0, -0.05)], [(0, 2, 3), (2, 1, 3), (2, 0, 4), (1, 2, 4)], "gold", METAL, ray)
+    for x in (-0.12, 0.12):
+        gold.ball(0.05, "scarf", GLOW, disc @ at(x, 0.08, 0.09), 8, 6, (1.3, 0.7, 0.5))
+    gold.tube([(-0.15, -0.13, 0.085), (0, -0.17, 0.095), (0.15, -0.13, 0.085)], 0.02, "wood", MATTE, 6, disc)
+    gold.lathe([(0.16, 0.74), (0.18, 0.78), (0.10, 0.86), (0.07, 1.10), (0.10, 1.18)], "gold", METAL, at(0, 0.05, 0), 16)
+    rng = random.Random(8)
+    for k in range(60):
+        a, d = rng.uniform(0, 6.28), rng.uniform(0.1, 0.62)
+        gold.lathe([(0.001, 0.012), (0.055, 0.010), (0.055, -0.010), (0.001, -0.012)][::-1], "gold", METAL, at(d * math.cos(a) * 1.0, -0.12 + d * math.sin(a) * 0.55, 0.46 + 0.30 * (0.62 - d)) @ turn("X", rng.uniform(-40, 40)) @ turn("Y", rng.uniform(-40, 40)), 8)
+    for k in range(9):
+        x, y, tall = -0.62 + 0.155 * k, -0.40 - 0.08 * (k % 2), 0.16 + 0.10 * ((k * 7) % 4) / 3
+        gold.lathe([(0.045, 0.44), (0.045, 0.44 + tall), (0.001, 0.45 + tall)], "bone", MATTE, at(x, y, 0), 8)
+        gold.ball(0.030, "paper", GLOW, at(x, y, 0.50 + tall), 7, 6, (0.8, 0.8, 1.7))
+    dove = new("dove", 0.3)
+    dove.tube([(0, -0.17, 0), (0, -0.05, 0.01), (0, 0.08, 0.015), (0, 0.18, 0.03)], lambda u: 0.012 + 0.045 * math.sin(math.pi * min(1, u * 1.15)), "bone", MATTE, 8)
+    for s in (-1, 1):
+        for x0, x1, w0, w1 in ((0.02, 0.17, 0.075, 0.07), (0.17, 0.33, 0.07, 0.015)):
+            q = [(s * x0, w0, 0.02), (s * x1, w1, 0.02), (s * x1, -w1 - 0.05, 0.02), (s * x0, -w0, 0.02)]
+            dove.add(q, [(0, 1, 2, 3)[::s], (0, 1, 2, 3)[::-s]], "bone", CLOTH, extra=[x0, x1, x1, x0])
+    mirror = new("mirror", 0.4)   # a disc that looks along +z
+    mirror.lathe([(0.001, 0.02), (0.30, 0.012), (0.60, 0.02)][::-1], "bone", 8, steps=36)
+    mirror.lathe([(0.60, 0.03), (0.63, 0.05), (0.70, 0.04), (0.71, 0.0), (0.68, -0.05), (0.40, -0.09), (0.001, -0.10)][::-1], "gold", METAL, steps=36)
+    for x in (-0.74, 0.74):
+        mirror.ball(0.06, "gold", METAL, at(x, 0, 0), 10, 8)
+    yoke = new("yoke", 0.4)   # holds the mirror; the chain goes up from it
+    yoke.tube([(0.80 * math.cos(a), 0, 0.80 * math.sin(a)) for a in (math.pi * k / 20 for k in range(21))], 0.035, "gold", METAL, 8)
+    for k in range(24):
+        ring = [(0.055 * math.cos(2 * math.pi * j / 8), 0, 0.10 * math.sin(2 * math.pi * j / 8)) for j in range(9)]
+        yoke.tube(ring, 0.020, "iron", METAL, 4, at(0, 0, 0.90 + k * 0.155) @ turn("Z", 90 * (k % 2)), caps=False)
+    return parts
+
+
+SETS = {"shrine": shrine, "cistern": cistern}
 
 
 def soften(ob, part):

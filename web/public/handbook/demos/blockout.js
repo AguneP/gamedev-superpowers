@@ -435,7 +435,7 @@
     G.puffs.count = S.fx.length; S.fx.forEach((f, k) => { const v = f.t / f.long, s = f.size * (0.6 + 1.2 * v); dummy.position.set(f.x, f.y, f.z); dummy.rotation.set(0, 0, 0); dummy.scale.set(s, Math.max(0.001, (1 - v) * (f.tone[0] > 1.6 || f.tone[1] > 1.6 ? 1 : 0.5)), 1); dummy.updateMatrix(); G.puffs.setMatrixAt(k, dummy.matrix); G.puffs.setColorAt(k, tint.setRGB(...f.tone)); });
     for (const m of Object.values(many)) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     if (S.shake) { camera.position.x += Math.sin(S.t * 71) * 0.07 * S.shake; camera.position.y += Math.sin(S.t * 83) * 0.07 * S.shake; camera.updateMatrixWorld(); }
-    const scale = Math.min(ctx.getTransform().a || 1, 2); u.uSize.value.set(Math.round(W * scale), Math.round(H * scale));
+    u.uSize.value.set(...film.pixels(ctx, W, H));
     film.shoot(ctx, G.scene, camera, 0, 0, W, H, { glow: 0.42, cut: 1.3, light: 0.98, edge: 0.42, before(gl, shadow) {
       const hide = [G.sky, G.puffs, ...G.mists, many.far0, many.far1, many.far2]; hide.forEach((m) => (m.visible = false)); u.uFlat.value = 1; u.uShadow.value = null; gl.setRenderTarget(shadow); gl.render(G.scene, G.lamp); hide.forEach((m) => (m.visible = true)); u.uFlat.value = 0; u.uShadow.value = shadow.depthTexture; G.puffs.visible = G.puffs.count > 0; } });
   }

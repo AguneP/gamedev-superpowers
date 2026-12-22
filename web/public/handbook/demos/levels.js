@@ -77,7 +77,7 @@
   const BUMP = `
     vec3 bump(vec3 p, vec3 N, float h, float amount) {
       vec3 dx = dFdx(p), dy = dFdy(p), a = cross(dy, N), b = cross(N, dx); float det = dot(dx, a);
-      return normalize(abs(det) * N - sign(det) * amount * (dFdx(h) * a + dFdy(h) * b));
+      vec3 n = abs(det) * N - sign(det) * amount * (dFdx(h) * a + dFdy(h) * b); float l = dot(n, n); return l > 1e-24 ? n / sqrt(l) : N;
     }`;
   const SHADOW = `
     uniform highp sampler2D uShadow; uniform mat4 uShadowView; uniform float uShadowSize;
@@ -92,24 +92,26 @@
   const BLUR = `uniform sampler2D uColor; uniform vec2 uStep; uniform float uCut; varying vec2 vUv;
     void main() { vec3 c = vec3(0.0); float w[5] = float[5](0.227, 0.194, 0.121, 0.054, 0.016);
       for (int i = -4; i <= 4; i++) c += min(max(texture2D(uColor, vUv + uStep * float(i)).rgb - uCut, 0.0), 6.0) * w[i < 0 ? -i : i]; gl_FragColor = vec4(c, 1.0); }`;
-  const FILM = `${NOISE} uniform sampler2D uColor, uGlow, uWide; uniform vec3 uFilm; varying vec2 vUv;
+  const FILM = `${NOISE} uniform sampler2D uColor, uGlow, uWide; uniform vec3 uFilm; uniform float uGray; varying vec2 vUv;
     void main() {
       vec3 c = texture2D(uColor, vUv).rgb + texture2D(uGlow, vUv).rgb * uFilm.x + texture2D(uWide, vUv).rgb * uFilm.x * 0.7;
       c = max(c, 0.0) * uFilm.y; c = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14); c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
-      vec2 v = vUv - 0.5; c *= 1.0 - dot(v, v) * uFilm.z; gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - 0.5) / 200.0, 1.0); }`;
+      c = mix(c, vec3(dot(c, vec3(0.30, 0.59, 0.11))), uGray); vec2 v = vUv - 0.5; c *= 1.0 - dot(v, v) * uFilm.z; gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - 0.5) / 200.0, 1.0); }`;
 
   // ---------------------------------------------------------------- passes
-  // One set of targets for a demo. shoot() draws the scene at (x, y, w, h) of the 2D canvas.
+  // One set of targets for a demo. shoot() draws the scene at (x, y, w, h) of the 2D canvas, develop() into a target.
+  // before() renders shadows, between() may work on the picture before the glow and returns the texture to go on with.
   function camera2D() { return Object.assign(new T.Scene(), { eye: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) }); }
-  function studio({ widest = 1280, shadow = 2048 } = {}) {
+  function studio({ widest = 1280, shadow = 2048, depth = false, samples = 4 } = {}) {
     const target = (depth, samples = 0) => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: depth, samples });
-    const main = target(true, 4), small = [target(false), target(false)], wide = [target(false), target(false)];
+    const main = target(true, samples), small = [target(false), target(false)], wide = [target(false), target(false)];
     const dark = shadow ? new T.WebGLRenderTarget(shadow, shadow, { depthBuffer: true, samples: 0 }) : null;
     if (dark) dark.depthTexture = new T.DepthTexture(shadow, shadow, T.UnsignedIntType);
+    if (depth) main.depthTexture = new T.DepthTexture(4, 4, T.UnsignedIntType);
     const flat = camera2D(), quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; flat.add(quad);
     const pass = (fragmentShader, uniforms) => new T.ShaderMaterial({ vertexShader: FULL, fragmentShader, uniforms, depthTest: false, depthWrite: false });
     const blur = pass(BLUR, { uColor: { value: null }, uStep: { value: new T.Vector2() }, uCut: { value: 0 } });
-    const film = pass(FILM, { uColor: { value: null }, uGlow: { value: null }, uWide: { value: null }, uFilm: { value: new T.Vector3(0.5, 1, 0.5) } });
+    const film = pass(FILM, { uColor: { value: null }, uGlow: { value: null }, uWide: { value: null }, uFilm: { value: new T.Vector3(0.5, 1, 0.5) }, uGray: { value: 0 } });
     const size = (t, w, h) => { if (t.width !== w || t.height !== h) t.setSize(w, h); };
     const draw = (r, material, to) => { quad.material = material; r.setRenderTarget(to); r.render(flat, flat.eye); };
     const soften = (r, source, pair, w, h, cut) => {
@@ -117,21 +119,32 @@
       blur.uniforms.uColor.value = source; blur.uniforms.uCut.value = cut; blur.uniforms.uStep.value.set(1 / w, 0); draw(r, blur, pair[0]);
       blur.uniforms.uColor.value = pair[0].texture; blur.uniforms.uCut.value = 0; blur.uniforms.uStep.value.set(0, 1 / h); draw(r, blur, pair[1]);
     };
-    function shoot(ctx, scene, camera, x, y, w, h, { before, cut = 1, glow = 0.5, light = 1, edge = 0.5, sharp = 1 } = {}) {
-      const r = GL.get(); if (!r) return;
-      const scale = Math.min(ctx.getTransform().a || 1, widest / w) * sharp, pw = Math.round(w * scale), ph = Math.round(h * scale);
+    function develop(r, scene, camera, pw, ph, to, { before, between, cut = 1, glow = 0.5, light = 1, edge = 0.5, gray = 0 } = {}) {
       const auto = r.autoClear; r.autoClear = true;
       size(main, pw, ph);
       before?.(r, dark);
-      camera.aspect = w / h; camera.updateProjectionMatrix();
       r.setRenderTarget(main); r.render(scene, camera);
-      soften(r, main.texture, small, Math.ceil(pw / 4), Math.ceil(ph / 4), cut);
+      const picture = between?.(r, main, pw, ph) || main.texture, u = film.uniforms;
+      soften(r, picture, small, Math.ceil(pw / 4), Math.ceil(ph / 4), cut);
       soften(r, small[1].texture, wide, Math.ceil(pw / 14), Math.ceil(ph / 14), 0);
-      film.uniforms.uColor.value = main.texture; film.uniforms.uGlow.value = small[1].texture; film.uniforms.uWide.value = wide[1].texture; film.uniforms.uFilm.value.set(glow, light, edge);
-      r.setSize(pw, ph, false); draw(r, film, null); r.autoClear = auto;
-      ctx.drawImage(r.domElement, x, y, w, h);
+      u.uColor.value = picture; u.uGlow.value = small[1].texture; u.uWide.value = wide[1].texture; u.uFilm.value.set(glow, light, edge); u.uGray.value = gray;
+      if (!to) r.setSize(pw, ph, false);
+      draw(r, film, to); r.autoClear = auto;
     }
-    return { shoot, draw, pass, target, size, shadow: dark, shadowSize: shadow };
+    // A computer that cannot keep up gets a smaller picture, in steps.
+    let fine = 1, last = 0, pace = 16, slow = 0;
+    function watch() {
+      const now = performance.now(), gap = now - last; last = now; if (gap > 90) return;
+      pace += (gap - pace) * 0.06; slow = pace > 21 ? slow + 1 : 0;
+      if (slow > 40 && fine > 0.45) { fine *= 0.82; slow = 0; pace = 16; }
+    }
+    const pixels = (ctx, w, h) => { const scale = Math.min(ctx.getTransform().a || 1, widest / w) * fine; return [Math.round(w * scale), Math.round(h * scale)]; };
+    function shoot(ctx, scene, camera, x, y, w, h, options) {
+      const r = GL.get(); if (!r) return;
+      watch();
+      develop(r, scene, camera, ...pixels(ctx, w, h), null, options); ctx.drawImage(r.domElement, x, y, w, h);
+    }
+    return { shoot, develop, pixels, draw, pass, target, size, shadow: dark, shadowSize: shadow };
   }
 
   // The copy of three.js on this site leaves out the names of these blend modes.
