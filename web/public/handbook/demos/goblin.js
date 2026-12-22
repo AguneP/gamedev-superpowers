@@ -41,7 +41,7 @@
       words('The last red hat in town!', mid, 48, 27, { bold: true }); words(clock, mid, 82, 20, { color: GOLD, shake: true }); press('want', 'GET IT!  300 gems', 130, 104, 380, 72, 'gold'); press('leave', 'leave without it', 240, 192, 160, 32, 'faint'); mark('scarce', 556, 34, 0.08); mark('clock', 122, 78);
     } else if (S.page === 'packs') {
       const need = HAT - S.gems; words(S.gems ? `So close! Only ${need} gems to go.` : 'The hat is 300 gems. You have 0.', mid, 40, 23, { bold: true }); words(clock, mid, 68, 17, { color: GOLD, shake: true });
-      PACKS.forEach((p, k) => press(`pack${k}`, `${p.gems} gems`, 84 + k * 244, 82, 228, 104, k ? 'gold' : 'violet', { under: money(p.cents), badge: k ? 'Best value!' : '', gem: true })); press('leave', 'leave', 270, 196, 100, 30, 'faint'); mark('gems', 556, 38, 0.06); mark('clock', 96, 62);
+      PACKS.forEach((p, k) => press(`pack${k}`, `${p.gems} gems`, 84 + k * 244, 82, 228, 104, k ? 'gold' : 'violet', { under: money(p.cents), badge: k ? 'Best value!' : '', gem: true })); press('leave', 'leave', 270, 196, 100, 30, 'faint'); mark('gems', 520, 212, 0.04); mark('clock', 96, 62);
     } else if (S.page === 'basket') {
       words('Your order', mid, 36, 22, { bold: true }); list.push({ k: 'row', x: 136, y: 48, w: 360, text: 'Red hat', cost: `${HAT} gems`, on: true, fixed: true }); list.push({ k: 'row', id: 'tick', x: 136, y: 84, w: 360, text: 'hat insurance', cost: `${COVER} gems`, on: S.tick, small: true });
       press('order', `YES!  ${HAT + (S.tick ? COVER : 0)} gems`, 130, 132, 380, 68, 'gold'); mark('tick', 562, 102, 0.08);
