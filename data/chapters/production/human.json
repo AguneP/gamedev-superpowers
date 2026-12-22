@@ -84,7 +84,7 @@
    ],
    [
     "build-automation",
-    "Build automation"
+    "Automatic builds"
    ]
   ]
  },
@@ -112,7 +112,7 @@
   "related": [
    [
     "build-automation",
-    "Build automation"
+    "Automatic builds"
    ],
    [
     "asset-pipeline",
@@ -127,7 +127,7 @@
  {
   "slug": "build-automation",
   "num": "421",
-  "name": "Build automation",
+  "name": "Automatic builds",
   "level": "core",
   "tagline": "One command makes the game, and a machine runs it on every change",
   "text": "\"It works on my machine\" is how a team finds out, the night before a demo, that the game does not build. ==Build automation== means a script turns a clean copy of the project into a playable game with one command, and a server runs it when something changes. Martin Fowler describes the wider habit, ==continuous integration==: everyone merges into the main line at least daily, and each merge is checked by an automated build and tests.\n\nRare did this on Sea of Thieves. By Jafar Soltani's account there were about 40,000 automated tests, a broken build locked the repository while the change was backed out, which the team tried to do within about ten minutes, and the time from a change to a build a player could play fell from a week or two to about six hours. Riot's Legends of Runeterra team ran around 100 full pipeline runs a day, each about an hour.\n\nThe cost is that the pipeline is a product of its own. Machines, licences and scripts need care, and a test that fails at random teaches people to ignore red. Start with one command that builds, run it on every push or every night, then add a test that starts the game and reaches a level.",

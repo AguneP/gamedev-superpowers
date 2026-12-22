@@ -160,6 +160,7 @@
   "verify": "Run the build script from a fresh clone on a machine without the editor's caches and start the result. Break a script on purpose and check that the pipeline turns red, names the change and exits non-zero. Time a cold build and a cached one.",
   "terms": [
    "build automation",
+   "automatic builds",
    "continuous integration",
    "continuous delivery",
    "ci pipeline",
