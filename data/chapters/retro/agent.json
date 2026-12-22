@@ -108,7 +108,26 @@
    "color banding",
    "debanding",
    "Return of the Obra Dinn"
-  ]
+  ],
+  "levers": [
+   "Where the pattern lives: screen, texture, or a surface around the camera",
+   "Matrix or noise, and its size",
+   "Output resolution and how it is scaled up",
+   "Number of output levels and the palette",
+   "Contrast and detail of the source image before thresholding",
+   "Camera speed, which sets how visible the crawl is",
+   "Supersampling before the threshold or the downsample"
+  ],
+  "bar": {
+   "shipped": "Return of the Obra Dinn renders in 8-bit gray and thresholds to 1 bit in a post pass, with an 8x8 Bayer matrix where shades should be smooth and a 128x128 blue noise field where they should be less ordered. A screen-fixed pattern made moving scenes crawl, so the pattern is moved with the camera's rotation: offset one screen per field of view in one mode, or mapped on a sphere around the camera, thresholded at twice the resolution and filtered down, in the fullscreen mode. It stays pinned under rotation, not translation.",
+   "tells": [
+    "Shading wriggles and swims as the camera turns, worse when the picture is scaled up",
+    "The pattern stays glued to the screen while surfaces slide under it",
+    "Pattern dots and screen pixels differ slightly in size and make moire",
+    "Each object carries the pattern in texture space, so dot sizes differ and alias with distance"
+   ],
+   "source": "Return of the Obra Dinn devlog: dithering"
+  }
  },
  "tile-reuse": {
   "prompt": "Write a tile packer. Input is an RGBA image, a tile size T (default 8) and a budget B (default 256). Quantize to the target palette first. Cut into T x T tiles. For each tile, test the flips the target can draw (4 on many machines, only the tile itself for NES backgrounds) against a hash map of the library; on a hit store {index, flipX, flipY}, otherwise append it to the library. While the library is larger than B, merge the two most similar tiles (sum of squared pixel difference, weighted by how often each is used) into the more frequent one and remap the tilemap. Output the tilemap, the library, and a debug image that colors tiles by use count and outlines merged ones. Print tiles before dedup, after exact dedup, after flips, after merging, and PSNR against the input.",
