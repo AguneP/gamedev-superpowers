@@ -3,7 +3,7 @@ import ConsolePhoto from '../../components/ConsolePhoto.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import Base from '../../layouts/Base.astro';
 import { KIND_LABEL, SPEC_LABEL, formatDate, formatSold, generations, releaseYear, sceneConsoles } from '../../lib/consoles';
-import { caseSlug, cases, consoles, getCase, getLesson, type ConsoleRecord } from '../../lib/handbook';
+import { caseSlug, cases, consoles, getCase, getConsole, getLesson, type ConsoleRecord } from '../../lib/handbook';
 import { renderInline } from '../../lib/markdown';
 import { casePageUrl, consolePageUrl, lessonPageUrl, repositoryUrl, url } from '../../lib/site';
 
@@ -26,6 +26,8 @@ const generation = generations.find(({ number }) => number === item.generation)!
 const specs = (Object.keys(SPEC_LABEL) as (keyof typeof SPEC_LABEL)[]).filter((key) => item.specs[key]);
 const studies = cases.filter((study) => study.console === item.slug);
 const models = item.models ?? [];
+const host = item.plugsInto ? getConsole(item.plugsInto) : undefined;
+const addons = consoles.filter((entry) => entry.plugsInto === item.slug);
 const modelsTitle = models.some((model) => model.region) ? 'Versions and later models' : 'Later models';
 const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Console: ${item.name}`, labels: 'consoles' })}`;
 ---
@@ -53,6 +55,15 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
         <p class="lead">{item.tagline}</p>
         <dl class="facts">
           <div><dt>Maker</dt><dd>{item.maker}</dd></div>
+          {host && <div><dt>Plugs into</dt><dd><a href={consolePageUrl(host.slug)}>{host.name}</a></dd></div>}
+          {
+            addons.length > 0 && (
+              <div>
+                <dt>Add-ons</dt>
+                <dd>{addons.map((addon) => <a class="addon" href={consolePageUrl(addon.slug)}>{addon.name}</a>)}</dd>
+              </div>
+            )
+          }
           {
             item.released.map(({ region, date }) => (
               <div><dt>{region}</dt><dd>{formatDate(date)}</dd></div>
@@ -304,6 +315,10 @@ const report = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: `Cons
   .facts,
   .specs {
     display: grid;
+  }
+
+  .facts .addon {
+    display: block;
   }
 
   .facts > div,

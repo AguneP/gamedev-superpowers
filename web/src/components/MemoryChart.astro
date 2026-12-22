@@ -5,8 +5,10 @@ import { KIND_LABEL, firstRelease, formatBytes, releaseYear } from '../lib/conso
 import { consoles, type ConsoleKind } from '../lib/handbook';
 import { consolePageUrl, url } from '../lib/site';
 
-const known = consoles.filter((item) => item.ramBytes);
-const missing = consoles.filter((item) => !item.ramBytes);
+// An add-on's memory is only what it adds, so add-ons stay off the chart.
+const systems = consoles.filter((item) => item.kind !== 'addon');
+const known = systems.filter((item) => item.ramBytes);
+const missing = systems.filter((item) => !item.ramBytes);
 
 const time = (date: string) => Number(date.slice(0, 4)) + (Number(date.slice(5, 7) || 7) - 1) / 12;
 const years = known.map(releaseYear);
@@ -27,7 +29,7 @@ const yearTicks = Array.from({ length: (to - from) / 10 + 1 }, (_, index) => Mat
   (year) => year < to,
 );
 
-const marks = Object.keys(KIND_LABEL) as ConsoleKind[];
+const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !== 'addon');
 ---
 
 <figure class="memory" data-memory>
