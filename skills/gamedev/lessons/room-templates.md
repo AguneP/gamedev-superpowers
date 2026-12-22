@@ -27,7 +27,7 @@ Generate 10,000 seeds and run a platformer-aware reachability search from entran
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Generate on a 4x4 room grid. Walk the path: random start column on row 0, choose left/right, move until a wall or a 1-in-5 roll, then drop a row; mark types 1 (left-right), 2 (left-right-bottom; set when the walk drops out of it), 3 (left-right-top; set on the room entered from above), 0 (off path). Pick a template per room from a list keyed by type; templates are strings of 10x8 tiles where '1' solid, '0' air, '2' solid with p=0.5. Place entrance in the first path room and exit in the last. Validate templates in a unit test: every template keeps the exits its type promises open. Debug view: room types, the path, the seed.
+Generate on a 4x4 room grid. Walk the path: random start column on row 0, choose left/right, move until a wall or a 1-in-5 roll, then drop a row; mark types 1 (left-right), 2 (left-right-bottom; set when the walk drops out of it), 3 (left-right-top; set on the room entered from above), 4 (all four sides; a type 3 that the walk also drops out of), 0 (off path). Pick a template per room from a list keyed by type; templates are strings of 10x8 tiles where '1' solid, '0' air, '2' solid with p=0.5. Place entrance in the first path room and exit in the last. Validate templates in a unit test: every template keeps the exits its type promises open, also when all its '2' tiles come out solid. Debug view: room types, the path, the seed.
 
 - **Unity:** Store templates as text assets or ScriptableObjects and stamp them into a Tilemap with SetTilesBlock. Use a seeded System.Random. An EditMode test can load every template and check its exits.
 - **Unreal:** Represent rooms as Level Instances or Paper2D tile maps per type and place them on the grid from a subsystem with FRandomStream. Validate templates with an automation test.
@@ -35,7 +35,7 @@ Generate on a 4x4 room grid. Walk the path: random start column on row 0, choose
 
 ## Traps
 
-Letting a template block an exit its type promises, which breaks the guarantee for every level that picks it; test all templates automatically. Rolling random 'maybe solid' tiles on the exit tiles themselves. A type-2 room under a type-3 room needs both a floor hole and a ceiling hole: handle the room that is entered from above and left downward (Spelunky reuses type 2 there). Too few templates per type, so rooms repeat within one level. Forgetting the side rooms (type 0), which is where optional loot and secrets make the level more than a corridor.
+Letting a template block an exit its type promises, which breaks the guarantee for every level that picks it; test all templates automatically. Rolling random 'maybe solid' tiles on the exit tiles themselves. Forgetting the room that is entered from above and left downward: it needs a floor hole and a ceiling hole (type 4 here; Spelunky calls it 2 and opens the top when the room above is also a 2). Too few templates per type, so rooms repeat within one level. Forgetting the side rooms (type 0), which is where optional loot and secrets make the level more than a corridor.
 
 ## In VR
 

@@ -1,11 +1,10 @@
 {
  "cpu-vs-gpu-bound": [
   {
-   "first": true,
    "kind": "article",
    "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload",
    "by": "Louis Bavoil (NVIDIA)",
-   "year": 2018,
+   "year": 2019,
    "url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
    "why": "How to tell from GPU counters whether a frame is limited by the GPU at all, and which unit inside it is the limiter."
   },
@@ -35,11 +34,11 @@
   },
   {
    "kind": "docs",
-   "title": "The Profiler",
+   "title": "Debugger panel",
    "by": "Godot Engine",
    "year": 2025,
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html",
-   "why": "Godot's profiler and visual profiler, which split CPU and GPU frame time per rendering step."
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html",
+   "why": "Where to find the Profiler and Visual Profiler and which times each measures."
   },
   {
    "kind": "code",
@@ -48,6 +47,15 @@
    "year": 2025,
    "url": "https://github.com/wolfpld/tracy",
    "why": "An open-source frame profiler that draws CPU threads and GPU zones on one timeline, the same picture as the demo."
+  },
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Best practices for profiling game performance",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://unity.com/how-to/best-practices-for-profiling-game-performance",
+   "why": "A flowchart from \"over budget\" to the late stage, with examples for a late main thread, render thread, worker thread and GPU. The reasoning holds in any engine."
   }
  ],
  "draw-calls": [
@@ -177,11 +185,11 @@
   },
   {
    "kind": "docs",
-   "title": "Optimization view modes (Shader Complexity, Quad Overdraw)",
+   "title": "Viewport Modes in Unreal Engine",
    "by": "Unreal Engine docs",
    "year": 2024,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine",
-   "why": "Built-in visualizations that show overdraw and quad inefficiency directly."
+   "why": "Shader Complexity estimates shader instruction cost across overlapping surfaces."
   },
   {
    "book": "gpbb",
@@ -411,7 +419,7 @@
    "year": 2024,
    "venue": "Unity Manual",
    "url": "https://docs.unity3d.com/Manual/OcclusionCulling.html",
-   "why": "Umbra-based baked occlusion: occluder/occludee flags, bake settings and visualization."
+   "why": "How Unity's baked occlusion culling works and is set up, with the notice that it is deprecated since 6.7 and that GPU occlusion culling replaces it."
   },
   {
    "kind": "docs",
@@ -559,7 +567,7 @@
    "year": 2024,
    "venue": "Unity 6 Manual",
    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html",
-   "why": "Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime; also points to GPU occlusion culling in URP and HDRP."
+   "why": "Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime. Also says that it is deprecated since 6.7 and points to GPU occlusion culling."
   },
   {
    "kind": "docs",
@@ -598,7 +606,7 @@
    "title": "Oblique View Frustum Depth Projection and Clipping",
    "by": "Eric Lengyel",
    "year": 2005,
-   "venue": "Journal of Graphics Tools 10(2); author's PDF",
+   "venue": "Journal of Game Development 1(2), March 2005",
    "url": "https://terathon.com/lengyel/Lengyel-Oblique.pdf",
    "why": "Turns the near plane into the portal or mirror plane by editing the projection matrix, so nothing behind the portal leaks into the view; also covers the depth-precision cost."
   },
@@ -901,7 +909,7 @@
    "year": 2016,
    "venue": "AMD GPUOpen",
    "url": "https://gpuopen.com/dcc-overview/",
-   "why": "How desktop GPUs compress render targets losslessly in blocks to save bandwidth, and what silently turns it off: shader-readable or UAV usage, clears to values other than 0 and 1, and formats the hardware cannot compress."
+   "why": "How fast clear colors, resource flags and formats affect compression and bandwidth on AMD hardware."
   },
   {
    "kind": "docs",
@@ -920,6 +928,22 @@
    "venue": "Arm Community blog",
    "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/vulkan-multipass-at-gdc-2017",
    "why": "Deferred shading with Vulkan subpasses on a tile-based GPU: the G-buffer stays in tile memory and is never written to DRAM, with transient attachments and lazily allocated memory."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Deck tech specs",
+   "by": "Valve",
+   "year": 2022,
+   "url": "https://steamdeck.com/en/tech/deck",
+   "why": "Memory of a handheld PC: 5500 MT/s over four 32-bit channels, which is 88 GB/s for CPU and GPU together."
+  },
+  {
+   "kind": "docs",
+   "title": "Compare GeForce graphics cards",
+   "by": "NVIDIA",
+   "year": 2025,
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+   "why": "Memory bandwidth of every recent GeForce card in one table, from the RTX 5060 (448 GB/s) to the RTX 5090 (1,792 GB/s)."
   }
  ],
  "temporal-reprojection": [
@@ -1029,7 +1053,7 @@
    "year": 2024,
    "venue": "GPUOpen",
    "url": "https://gpuopen.com/fidelityfx-superresolution/",
-   "why": "Open-source spatial (FSR 1: edge-adaptive upsample plus RCAS sharpening) and temporal (FSR 2/3) upscalers, with integration guides covering jitter, mip bias and reactive masks."
+   "why": "FSR 1 spatial upsampling and sharpening, including requirements for the input image."
   },
   {
    "kind": "slides",
@@ -1066,6 +1090,15 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-dlss-performance/",
    "why": "Side-by-side quality and GPU-time measurements of DLSS against Unreal's TAA at several internal resolutions, with the render-pass cost of DLSS itself. Dated (DLSS 2.0, UE4) but a good model of how to evaluate an upscaler."
+  },
+  {
+   "kind": "docs",
+   "title": "FidelityFX Super Resolution 2 (FSR2) technique guide",
+   "by": "AMD GPUOpen",
+   "year": 2026,
+   "venue": "FidelityFX SDK manual",
+   "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+   "why": "What a modern temporal upscaler requires from your engine: Halton (2,3) jitter with a phase count tied to the upscale ratio, motion vectors at render resolution, a reactive mask for particles and alpha-blended objects, and a reset flag for camera jump cuts."
   }
  ],
  "hi-z-occlusion-culling": [
@@ -1086,7 +1119,7 @@
    "year": 2015,
    "venue": "SIGGRAPH 2015, Advances in Real-Time Rendering",
    "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
-   "why": "Hi-Z occlusion culling of clusters and instances in compute, with the two-phase scheme against last frame's and this frame's depth, as shipped in Assassin's Creed Unity."
+   "why": "The talk covers Assassin's Creed Unity cluster culling and separately demonstrates two-phase culling with a refreshed depth pyramid."
   },
   {
    "kind": "article",
@@ -1159,7 +1192,6 @@
  ],
  "variable-rate-shading": [
   {
-   "first": true,
    "kind": "docs",
    "title": "Variable Rate Shading (DirectX-Specs)",
    "by": "Microsoft",
@@ -1189,7 +1221,8 @@
    "by": "Microsoft and The Coalition",
    "year": 2020,
    "url": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
-   "why": "A shipped game's experience: how The Coalition built the rate image, what they excluded and what it saved."
+   "why": "A shipped game's experience, with pictures of the rate image: edge detection on the last frame, a stricter image for some passes, how it works with dynamic resolution, and the saving pass by pass.",
+   "first": true
   },
   {
    "kind": "article",
@@ -1228,11 +1261,11 @@
   },
   {
    "kind": "article",
-   "title": "Mesh shaders on AMD RDNA graphics cards",
+   "title": "Mesh shaders on AMD RDNA graphics cards: optimization and best practices",
    "by": "AMD GPUOpen",
    "year": 2024,
-   "url": "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-index/",
-   "why": "How mesh shaders map to RDNA hardware, with measured guidance on meshlet sizes and workgroup sizes."
+   "url": "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-optimization_and_best_practices/",
+   "why": "Measured advice for RDNA: meshlets of up to 128 vertices and 256 triangles, 128 threads per group, and which thread should write which output."
   },
   {
    "kind": "code",
@@ -1240,7 +1273,7 @@
    "by": "Arseny Kapoulkine",
    "year": 2025,
    "url": "https://github.com/zeux/meshoptimizer",
-   "why": "meshopt_buildMeshlets and meshopt_computeMeshletBounds: the standard open-source meshlet builder and cone computation."
+   "why": "meshopt_buildMeshlets and meshopt_computeMeshletBounds: a widely used open-source meshlet builder, with the exact cone-culling formulas in the header and size advice per GPU maker."
   },
   {
    "kind": "article",
@@ -1284,7 +1317,7 @@
    "by": "Arseny Kapoulkine",
    "year": 2025,
    "url": "https://github.com/zeux/meshoptimizer",
-   "why": "Open-source cluster building, border-locked simplification and cluster LOD tools, the building blocks for a Nanite-style hierarchy in any engine."
+   "why": "Open-source cluster building, grouping and border-locked simplification, plus clusterlod.h, a single-header builder for a Nanite-style hierarchy."
   },
   {
    "kind": "article",

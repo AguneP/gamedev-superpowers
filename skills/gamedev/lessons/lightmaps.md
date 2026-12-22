@@ -22,17 +22,17 @@ Don't bake lightmaps for scenes with a time-of-day cycle, destructible or player
 
 ## Targets and checks
 
-Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Check texel density is within 2x across the scene, charts have at least 2 texels of padding, and no lightmap UVs overlap; fail the build otherwise. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Fail overlapping charts or insufficient margins at the packed resolution. Check the compressed atlas for bleed at the coarsest sampled mip and compare density against each asset’s target. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, charts padded by at least 2 texels at the target resolution, texel density matched within 2x across the scene), pack into atlases, path-trace each texel with N bounces and denoise. At runtime sample the lightmap with UV2 for static objects and add realtime direct light only where needed. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.
+Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, padding sized for filtering, mip levels and compression at the final atlas resolution, density chosen for the closest gameplay view), pack into atlases, path-trace each texel with N bounces and denoise. At runtime apply each instance’s atlas scale and offset to UV2. Add direct light only for contributions excluded from the bake. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.
 
 - **Unity:** Mark objects Contribute GI, enable Generate Lightmap UVs on import (or author UV2), set lights to Baked or Mixed and bake with the Progressive Lightmapper on CPU or GPU. Add Light Probes (or APV in URP/HDRP) for dynamic objects.
 - **Unreal:** Static and Stationary lights bake with Lightmass or GPU Lightmass; lightmap UVs go in a separate UV channel, generated on import by default. Set Lightmap Resolution per mesh and check the Lightmap Density view mode.
-- **Godot:** Add a LightmapGI node, set meshes to static bake mode with UV2 (generate it on import), and bake on the GPU. Lightmaps also store probes for dynamic objects.
+- **Godot:** Add a LightmapGI node, set Meshes > Light Baking to Static Lightmaps on import to generate UV2, and bake on the GPU. Lightmaps also store probes for dynamic objects.
 
 ## Traps
 

@@ -19,6 +19,20 @@ Always pick one AA method deliberately. MSAA for forward and VR renderers, tempo
 
 Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use MSAA on a deferred renderer expecting it to fix shader, specular or alpha-tested foliage aliasing; it does not. Do not use TAA where motion vectors are missing for animated objects, or in pixel-art and 2D games with integer scaling, which need no AA. Do not apply post-process AA to text and UI. If textures shimmer, check mipmaps and anisotropic filtering before changing AA; if highlights shimmer, filter the normal and roughness maps.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- AA method: edges, shading or both.
+- Mipmaps and anisotropic filtering: stop textures from shimmering.
+- Normal and roughness filtering: stops highlights from sparkling.
+- Level of detail: a wire thinner than a pixel flickers with any single-frame method.
+- Alpha to coverage: smooths cut-out foliage under MSAA.
+- Motion vectors: missing or wrong ones cause ghosts and blur in temporal AA.
+- History weight and clipping: trade trails for shimmer.
+- Render resolution: a low upscaler input looks blurry whatever the AA.
+- Dynamic lights and shadows: their own shimmer is not an edge problem.
+
 ## Targets and checks
 
 Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -27,11 +41,11 @@ Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wire
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Compare single-sample rendering against MSAA in a forward pass and temporal filtering where motion vectors are available. Record edge stability on wire fences, specular shimmer on a stationary roof and trails after disocclusion. Measure GPU time and attachment bytes at the target eye or screen resolution.
+Pick one method from the renderer. Forward or VR: 4x MSAA, with alpha to coverage on foliage. Deferred: temporal AA or a temporal upscaler, with a Halton(2, 3) jitter of 8 or 16 samples, motion vectors on everything that moves, history clipped to the current 3x3 neighborhood and about 10% of the current frame blended in. No motion vectors or a tiny budget: SMAA or FXAA after tone mapping and before the UI. Reset history on a camera cut. Then test wire fences, a glossy roof and an object that uncovers the background, in motion.
 
 - **Unity:** URP: MSAA on the pipeline asset (forward), FXAA/SMAA/TAA on the camera; Unity 6 STP for temporal upscaling + AA.
 - **Unreal:** r.AntiAliasingMethod: 4 TSR (default), 2 TAA, 1 FXAA, 3 MSAA (forward renderer only, typical for VR), 5 SMAA (experimental since UE 5.7; r.Mobile.AntiAliasing=5 on mobile).
-- **Godot:** Project Settings → Rendering → Anti Aliasing: MSAA 2D/3D, Screen Space AA (FXAA/SMAA), TAA.
+- **Godot:** Project Settings → Rendering → Anti Aliasing: MSAA 2D/3D, Screen Space AA (FXAA/SMAA), TAA. TAA needs Forward+. FXAA and SMAA need Forward+ or Mobile. In Compatibility use MSAA, or a 3D render scale above 1.
 
 ## Traps
 
@@ -46,11 +60,11 @@ Anti-aliasing methods differ in where they find the missing detail: more samples
 - **FXAA** (2009, NVIDIA): One post-process pass that finds high-contrast edges in the final image and blurs along them. Cost: very low. Good: drop-in, works on any renderer. Watch out: softens textures and text; edges still crawl in motion.
 - **SMAA** (2012): Morphological edge detection that recognizes edge shapes (L, Z, U patterns) and blends with precomputed areas; optional temporal and MSAA modes. Cost: low. Good: sharper than FXAA, keeps text crisp. Watch out: single-frame modes still shimmer on sub-pixel detail.
 - **TAA** (2014 →): Jitter the camera by a sub-pixel offset every frame and blend with the reprojected history, clamping history to the current neighborhood. Cost: low. Good: handles shader and specular aliasing; the base for upscalers. Watch out: blur, ghosting on moving and disoccluded pixels, needs motion vectors.
-- **ML upscalers (DLSS, FSR, XeSS)** (2020 →): Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS) or hand-tuned heuristics (FSR 2/3) deciding what history to keep. Cost: low, and saves cost through lower internal resolution. Good: anti-aliasing and upscaling in one pass. Watch out: vendor and hardware support differ; artifacts on particles and fast motion.
+- **ML upscalers (DLSS, FSR, XeSS)** (2020 →): Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS, FSR 4) or hand-tuned heuristics (FSR 2/3) deciding what history to keep. Cost: low, and saves cost through lower internal resolution. Good: anti-aliasing and upscaling in one pass. Watch out: vendor and hardware support differ; artifacts on particles and fast motion.
 
 ## In VR
 
-VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs and ghosts with head motion; tile-based mobile GPUs resolve MSAA almost for free.
+VR usually pairs forward rendering with 4× MSAA, because temporal AA blurs and ghosts with head motion. On a tile-based mobile GPU the samples stay in tile memory until the resolve, so MSAA costs far less there than on a desktop GPU.
 
 ## Sources
 

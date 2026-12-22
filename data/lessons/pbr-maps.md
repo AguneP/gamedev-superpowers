@@ -7,7 +7,7 @@ Take a single forgotten flag: uploading a **Roughness** texture as `sRGB` instea
 - Sampled roughness becomes `0.50^2.2 ≈ 0.217` instead of `0.50`!
 - Because the GGX microfacet distribution squares roughness (`α = roughness²`), `α` collapses from `0.25` to **`0.047`** — a **`5.3×` narrower, `28×` brighter specular spike**! Every matte brick and fabric in the game suddenly looks like wet shrink-wrapped plastic.
 
-The exact inverse ruins lighting when you forget `sRGB` on **Albedo/BaseColor** (or skip tone mapping at the end): dark charcoal (`sRGB 50/255 ≈ 0.03` linear reflectance) is read as `0.20` linear reflectance — reflecting **6× too much light** and washing out every shadow in the scene. And storing uncompressed `2048 × 2048` `RGBA8` maps individually wastes **`80 MB` of VRAM per material** (5 maps × 16 MB) when GPU compression and channel packing shrink it to **`10–12 MB`**.
+The exact inverse ruins lighting when you forget `sRGB` on **Albedo/BaseColor** (or skip tone mapping at the end): dark charcoal (`sRGB 50/255 ≈ 0.03` linear reflectance) is read as `0.20` linear reflectance — reflecting **6× too much light** and washing out every shadow in the scene. And storing uncompressed `2048 × 2048` `RGBA8` maps individually wastes **`80 MB` of VRAM per material** (5 maps × 16 MB) when GPU compression and channel packing shrink it to **`10 MB`**.
 
 ---
 
@@ -29,7 +29,7 @@ Every PBR map feeds one physical term in the energy-conserving **Cook-Torrance B
 
 | Map | Color Space | Physical Value Range | Best GPU Format | Common Artist / Pipeline Mistake |
 | --- | --- | --- | --- | --- |
-| **BaseColor** | **sRGB** | Dielectrics `0.03–0.85` linear (`sRGB 50–240`); Metals `0.50–0.98` | `BC7_SRGB` (1 B/px) | Painting `0.0` black or `1.0` snow; baking shadows into albedo |
+| **BaseColor** | **sRGB** | Dielectrics `0.02–0.87` linear (`sRGB 40–240`); Metals `0.50–0.98` | `BC7_SRGB` (1 B/px) | Painting `0.0` black or `1.0` snow; baking shadows into albedo |
 | **Metallic** | **Linear** | Binary (`0.0` dielectric or `1.0` raw metal); avoid `0.2–0.8` | Packed in ORM `B` | Mid-grey metallic makes plastic look like muddy dark chrome |
 | **Roughness** | **Linear** | `0.045–1.0` (never exact `0.0`!) | Packed in ORM `G` | Marking as sRGB; `roughness = 0.0` causes `0/0` GGX NaNs |
 | **Normal** | **Linear** | Tangent XY `[-1, 1]`, `Z > 0` | `BC5_UNORM` (1 B/px) | Mixing DirectX (`-Y` green) and OpenGL (`+Y` green) conventions |
@@ -73,7 +73,7 @@ float filterRoughnessAA(vec3 worldNormal, float perceptualRoughness) {
     float variance = 0.25 * (dot(dndu, dndu) + dot(dndv, dndv));
     float kernelRoughness2 = min(2.0 * variance, 0.18);
     float alpha = perceptualRoughness * perceptualRoughness;
-    float filteredAlpha2 = clamp(alpha * alpha + kernelRoughness2, 0.002025, 1.0);
+    float filteredAlpha2 = clamp(alpha * alpha + kernelRoughness2, 4.1e-6, 1.0); // 0.045^4
     return sqrt(sqrt(filteredAlpha2));
 }
 
@@ -104,7 +104,7 @@ vec3 evaluateDirectPBR(vec2 uv, vec3 geomN, vec4 geomT,
     vec3  baseColor = texture(texBaseColor, uv).rgb; // Already linear thanks to *_SRGB format!
     vec3  orm       = texture(texORM, uv).rgb;
     float ao        = orm.r;
-    float roughRaw  = max(orm.g, 0.045);             // Floor prevents FP16 underflow in alpha^2!
+    float roughRaw  = max(orm.g, 0.045);             // Floor for 32-bit math. Use 0.089 in half precision.
     float metallic  = orm.b;
 
     vec3 N = decodeWorldNormal(uv, geomN, geomT);
@@ -128,13 +128,15 @@ vec3 evaluateDirectPBR(vec2 uv, vec3 geomN, vec4 geomT,
 
     // Direct light NEVER multiplies by AO; ambient/IBL DOES multiply by AO.
     vec3 direct  = (diffuse + specular) * lightRadiance * NoL;
+    // ambientIrradiance is already divided by PI, as most irradiance maps store it.
+    // Add the environment reflection here too, or metal stays black away from the lights.
     vec3 ambient = kD * baseColor * ambientIrradiance * ao;
     return direct + ambient;
 }
 ```
 
-> [!IMPORTANT] Why `roughness >= 0.045` is a hard FP16 hardware requirement
-> On mobile and modern desktop GPUs executing half-precision (`float16`) math, the smallest positive normal FP16 value is `6.1 × 10⁻⁵`. Since GGX evaluates `α² = roughness⁴`, a roughness of `0.02` gives `α² = 1.6 × 10⁻⁷`, which flushes straight to `0.0` in FP16 — turning `D = 0 / 0 = NaN` and exploding into giant black squares during bloom! Clamping `roughness >= 0.045` keeps `α² ≈ 4.1 × 10⁻⁶` safe in FP32 and `roughness >= 0.089` safe in pure FP16.
+> [!IMPORTANT] Why the shader clamps roughness
+> On GPUs that run the shader in half precision (`float16`), the smallest positive normal FP16 value is `6.1 × 10⁻⁵`. Since GGX evaluates `α² = roughness⁴`, a roughness of `0.02` gives `α² = 1.6 × 10⁻⁷`, which flushes straight to `0.0` in FP16 — turning `D = 0 / 0 = NaN` and exploding into giant black squares during bloom! Clamping `roughness >= 0.045` keeps `α² ≈ 4.1 × 10⁻⁶` safe in FP32 and `roughness >= 0.089` safe in pure FP16.
 
 ---
 
@@ -147,7 +149,7 @@ Compare an amateur 5-texture RGBA8 material (`2048 × 2048` with full mipchain `
 | 5 × Uncompressed `RGBA8` | `5` fetches (`20 B/px`) | `~106.7 MB` | `~166 MB` per fullscreen pass |
 | 3 × Packed (`BC7` + `BC5` + `BC1` ORM) | `3` fetches (`2.5 B/px`) | **`~13.3 MB` (`8×` smaller!)** | **`~20.7 MB`** (`8×` less L2 traffic!) |
 
-Packing **AO into `R`**, **Roughness into `G`**, and **Metallic into `B`** is not arbitrary: in `BC1` (5:6:5 RGB), the **Green channel gets 6 bits** instead of 5 — and the human eye is far more sensitive to roughness errors than metallic or AO banding! Putting Roughness in Green uses the extra bit where it actually counts.
+Packing **AO into `R`**, **Roughness into `G`**, and **Metallic into `B`** is not arbitrary: in `BC1` (5:6:5 RGB), the **Green channel gets 6 bits** instead of 5 , and roughness usually has the finest gradients of the three.
 
 ---
 

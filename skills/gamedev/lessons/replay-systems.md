@@ -30,9 +30,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Choose an input log for repeatable simulation or sampled state for visual playback. Version the format, build and content. For input logs, restore the initial world and random streams, record the command consumed by each player on every fixed tick, and ignore live controls during playback. Compare post-tick state with the original run, including velocity and timers. Report the first failed sample and use per-tick field traces to isolate divergence. Seek from a complete checkpoint and apply only subsequent commands. For visual tracks, preserve spawn, despawn and teleport boundaries.
 
-- **Unity:** Unity physics is not guaranteed deterministic across machines; record snapshots (transforms, Animator state) for kill cams, or keep gameplay in your own fixed-step deterministic code for input replays. Use a seeded System.Random and FixedUpdate.
+- **Unity:** Unity physics is not guaranteed deterministic across machines; record snapshots (transforms, Animator state) for kill cams, or keep gameplay in your own fixed-step deterministic code for input replays. Step the game in FixedUpdate and draw from Unity.Mathematics.Random or your own small generator, because System.Random may give other numbers after a .NET update and break old recordings.
 - **Unreal:** The DemoNetDriver replay system (DemoRec / DemoPlay, UGameInstance::StartRecordingReplay) records replicated state, so it works without determinism; Chaos physics needs explicit settings for deterministic resimulation.
-- **Godot:** Run gameplay in _physics_process with a fixed tick and a seeded RandomNumberGenerator, record inputs per tick, and replay them; for snapshots, record transforms into a ring buffer and interpolate with a Tween or manual lerp.
+- **Godot:** Run gameplay in _physics_process with a fixed tick and a seeded RandomNumberGenerator, record inputs per tick, and replay them; Godot may change its random algorithm between versions, so store the engine version in the file or write your own generator. For snapshots, record transforms into a ring buffer and interpolate between the two samples around the playback time.
 
 ## Traps
 
@@ -51,7 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Determinism in League of Legends: Introduction](https://technology.riotgames.com/news/determinism-league-legends-introduction) (Rick Hoskinson, 2017). Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin.
 - [Developing Your Own Replay System](https://www.gamedeveloper.com/programming/developing-your-own-replay-system) (Cyrille Wagner, 2004). A practical overview of input versus state recording, file formats and pitfalls.
 - [Replay System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine) (Epic Games, 2024). Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system.
-- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
 
 Shipped games:
 

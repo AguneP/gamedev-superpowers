@@ -20,18 +20,31 @@ Use it for stylized 2D-look 3D games: anime, comic and cartoon styles, cel-shade
 
 Do not apply toon shading as a post filter on a photoreal PBR scene; textures, GI and bloom will fight it. Do not hard-code bands on raw low-poly normals if the character has a face; you will fight noisy shadow shapes forever. If you only want a softer painted look, use a low-contrast ramp texture with a gentle edge instead of two hard bands. If you do not have art time to author normals and shadow thresholds, restrict the style to props and simple characters.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Normals: ragged shadows on a face come from the mesh, not from the threshold.
+- Threshold and bias: where the shadow falls, per material or per vertex.
+- Edge width: jagged against blurry.
+- Shadow tint: dirty against vivid.
+- Cast shadows and ambient light: soft gray ones break the flat look.
+- Texture detail: busy textures fight the bands.
+- Tone curve and bloom: they change the flat colors you picked.
+- Light direction: a light per character often fixes a face at once.
+
 ## Targets and checks
 
-Render a debug view of N dot L as grayscale next to the toon result and check that the band edge lies where ndl crosses your threshold. Count distinct luminance levels in the lit result of a sphere: with two bands plus a specular blob and rim you should see about 4 distinct tones and no gradient pixels except in an edge at most 2 pixels wide. Rotate the light through 360 degrees over 120 frames and count pixels that flip band per frame: it should be smooth, with no flicker. Zoom to 800 percent on a band edge to confirm there is no stair-stepping. Check that the darkest shadow channel stays above about 0.05 so shadows are tinted, not black. Runnable recipes: [visual](../../game-verify/visual.md).
+Render a debug view of N dot L as grayscale next to the toon result and check that the band edge lies where ndl crosses your threshold. Count distinct luminance levels in the lit result of a sphere: with two bands plus a specular blob and rim you should see about 4 distinct tones and no gradient pixels except in an edge at most 2 pixels wide. Rotate the light through 360 degrees over 120 frames and count pixels that flip band per frame: it should be smooth, with no flicker. Zoom to 800 percent on a band edge to confirm there is no stair-stepping. On a mid-gray material check that the darkest shadow channel stays above about 0.05, so shadows are tinted, not black. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Write a toon surface shader. Compute ndl = dot(N, L) * 0.5 + 0.5 with a main light direction. Shade with a two-band step: shade = smoothstep(0.5 - w, 0.5 + w, ndl + shadowBias) where w = fwidth(ndl) for clean anti-aliased edges. Mix a shadow tint (albedo times a cool color, never black) with the lit albedo. Add a hard specular blob (smoothstep on dot(N, H), threshold about 0.98), a rim term (1 - dot(N, V) over 0.65, masked by ndl) and an optional ramp texture (Clamp, no mipmaps) selected by a toggle. Read a vertex-color channel as per-vertex shadow bias. Debug views: raw ndl grayscale, band count, and shadow bias.
+Write a toon surface shader. Compute ndl = dot(N, L) * 0.5 + 0.5 with a main light direction. Shade with a two-band step: shade = smoothstep(0.5 - w, 0.5 + w, ndl + shadowBias) where w = fwidth(ndl) for clean anti-aliased edges. Mix a shadow tint (albedo times a cool color, start with (0.6, 0.6, 0.85), never black) with the lit albedo. Threshold the received cast shadow around 0.5 and take the darker of the two. Add a hard specular blob (smoothstep on dot(N, H), threshold about 0.98, width from its own fwidth), a rim term (1 - dot(N, V) over 0.65, masked by ndl) and an optional ramp texture (Clamp, no mipmaps) selected by a toggle. Read a vertex-color channel as per-vertex shadow bias. Debug views: raw ndl grayscale, band count, and shadow bias.
 
 - **Unity:** Shader Graph in URP or HDRP: use the Main Light Direction node, a Dot Product with the normal, a Step, Smoothstep or Posterize node or a ramp via Sample Texture 2D, and for shadows and extra lights a Custom Function node calling GetMainLight (URP) or the custom lighting sample sub graphs (a LightToon core model that posterizes lighting). The Unity Toon Shader package (com.unity.toonshader) supports Built-in, URP and HDRP and is a quick start. Keep lit shading inside the render pipeline's lighting, or use an unlit graph with your own shadow sampling.
-- **Unreal:** Substrate has a Toon BSDF node with a toon profile (shown as experimental in the 5.x API docs, so check your engine version). Otherwise use an Unlit material that computes N dot L against a light vector fed through a Material Parameter Collection, with a point-filtered, clamped ramp texture; this loses engine shadows, which you can restore by thresholding a shadow term. A Post Process Material can quantize the lit image but cannot re-light it, so it is the weaker choice.
+- **Unreal:** Unreal 5.8 adds experimental Substrate toon shading: a Substrate Toon BSDF node with a Toon Profile asset, lit by all light types. It needs the Blendable GBuffer mode of Substrate. Otherwise use an Unlit material that computes N dot L against a light vector fed through a Material Parameter Collection, with a point-filtered, clamped ramp texture; this loses engine shadows, which you can restore by thresholding a shadow term. A Post Process Material can quantize the lit image but cannot re-light it, so it is the weaker choice.
 - **Godot:** Spatial shader: render_mode diffuse_toon, specular_toon; or Standard Material 3D with Diffuse Mode and Specular Mode set to Toon (a hard cut whose smoothing follows roughness). For a ramp write a light() function: compute the ramp coordinate from NORMAL and LIGHT, then add to DIFFUSE_LIGHT and SPECULAR_LIGHT per light; it runs once per light per pixel.
 
 ## Traps

@@ -36,7 +36,7 @@ Log the time between leaving the ground and the jump press for every accepted an
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.
+Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, and ignore the ground check while it is still rising from the jump, so one ledge never grants two jumps.
 
 - **Unity:** Track `lastGroundedTime` from CharacterController.isGrounded (or your ground probe). Note isGrounded only updates after Move().
 - **Unreal:** ACharacter has no coyote time built in. Override CanJumpInternal_Implementation() to also allow a jump while time since leaving the floor (or in MOVE_Falling without having jumped) is under the window.

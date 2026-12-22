@@ -22,7 +22,7 @@ Do not use a random carver when the level must teach, pace difficulty or deliver
 
 ## Targets and checks
 
-Generate 1000 seeds and flood-fill each from the start. Assert that every floor cell you keep and the exit are reachable, and log the failure rate: target 0 after repair, and under 10% of attempts rejected before repair. Print the start-to-exit path length and its minimum, median and maximum over all seeds (target: no seed below the minimum you chose, for example 30 steps). If the game has keys and locks, simulate a playthrough that picks up keys and opens locks, and assert it reaches the exit on every seed. Add a debug overlay that colors unreachable floor red. Runnable recipes: [determinism](../../game-verify/determinism.md).
+Generate 1000 seeds and flood-fill each from the start. Assert that every floor cell you keep and the exit are reachable, and log the failure rate: target 0 after repair, and under 10% of attempts rejected before repair (the cave rule above gives about 4 to 5%). Print the start-to-exit path length and its minimum, median and maximum over all seeds (target: no seed below the minimum you chose, for example 30 steps). If the game has keys and locks, simulate a playthrough that picks up keys and opens locks, and assert it reaches the exit on every seed. Add a debug overlay that colors unreachable floor red. Runnable recipes: [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 

@@ -1,6 +1,6 @@
 {
  "untangling-the-update-loop": {
-  "prompt": "Define explicit frame phases and run them in a fixed order: Input -> Gameplay (fixed step) -> Physics -> PostPhysics (cameras, attachments, IK targets) -> Render. Every updatable registers with one phase; within a phase, no update may depend on another's result from the same phase. Queue spawns and destroys during a phase and apply them between phases. Cameras update after everything they follow. Add a debug overlay that lists phases with per-phase time, and an assert that fires if an object is created and updated in the same frame.",
+  "prompt": "Define explicit frame phases and run them in a fixed order: Input -> Gameplay -> Physics -> PostPhysics (cameras, attachments, IK targets) -> Render. With a fixed timestep, Gameplay and Physics run together inside the step loop, 0 to n times a frame; the other phases run once a frame, and PostPhysics reads interpolated positions. Every updatable registers with one phase; within a phase, no update may depend on another's result from the same phase. Queue spawns and destroys during a phase and apply them between phases. Cameras update after everything they follow. Add a debug overlay that lists phases with per-phase time, and an assert that fires if an object updates in the same phase that created it.",
   "symptoms": [
    "the camera jitters when following the player",
    "the character shakes on screen but the world is smooth",
@@ -9,13 +9,13 @@
    "objects deleted during update crash the game"
   ],
   "engines": {
-   "unity": "Use Update for gameplay, FixedUpdate for physics, LateUpdate for cameras and anything that follows; Cinemachine's brain updates in LateUpdate by default. Avoid Script Execution Order numbers except for a few framework scripts. Destroy() is already deferred to the end of the frame; Instantiate is not.",
-   "unreal": "Put actors and components in the right tick group (TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, TG_PostUpdateWork) and use AddTickPrerequisiteActor for real dependencies. Camera managers update after pawns. Destroy is deferred to the end of the frame.",
-   "godot": "_process and _physics_process are the two phases; set process_priority (lower runs first) for cameras or followers, or let Camera2D/3D smoothing handle following. queue_free defers deletion to the end of the frame."
+   "unity": "Use Update for gameplay, FixedUpdate for physics, LateUpdate for cameras and anything that follows; Cinemachine's brain defaults to Smart Update, which picks FixedUpdate or LateUpdate for each target by how that target moves. Avoid Script Execution Order numbers except for a few framework scripts. Destroy() already waits until the current Update loop is over (always before rendering); Instantiate runs at once.",
+   "unreal": "Put actors and components in the right tick group (TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, TG_PostUpdateWork) and use AddTickPrerequisiteActor for real dependencies. The camera manager updates after TG_PostPhysics and before TG_PostUpdateWork, so use TG_PostUpdateWork for things that need this frame's camera. Destroy marks the actor at once and removes it at the end of the tick.",
+   "godot": "_process and _physics_process are the two phases; set process_priority (lower runs first) for cameras or followers, or make the Camera2D a child of what it follows (Camera2D has built-in smoothing, Camera3D has none). queue_free defers deletion to the end of the frame."
   },
   "vr": "One frame of camera lag in VR is felt, not just seen: the head pose must be read as late as possible and anything attached to the hands must update after the latest tracking data, or held objects swim.",
   "avoid": "Do not add your own phase system inside an engine that already has one; place code in the engine's phases. Do not split into many phases preemptively; add a phase when two things genuinely depend on each other.",
-  "verify": "Log the hero's screen-space offset from the camera target every frame for a minute with variable frame times (target: constant, 0 for a locked camera). Add an assert or log when objects are spawned and updated in the same frame. Print per-phase timings and check each phase runs exactly once per frame.",
+  "verify": "Log the hero's screen-space offset from the camera target every frame for a minute with variable frame times and smoothing off (target: constant, 0 for a locked camera). Spawn a bullet from gameplay code and log its position: it must move exactly one step on its first gameplay update, never two. Print per-phase timings and counts: Input, PostPhysics and Render run once per frame, and Gameplay and Physics run the same number of times as the fixed step.",
   "terms": [
    "update loop",
    "frame phases",
@@ -90,7 +90,7 @@
   ]
  },
  "event-bus": {
-  "prompt": "Provide typed events (one struct per event, no string names). Local, object-owned events use direct observers (delegates/signals); cross-system events go through a typed event bus. Every subscription is tied to an owner and removed automatically when the owner is destroyed. Support both immediate dispatch and a queued mode drained once per frame at a fixed point; gameplay-to-UI/audio/analytics events default to queued. Guard against re-entrancy and log a warning if an event is raised while it is already dispatching. Add a debug window listing subscribers per event type and the last N events raised.",
+  "prompt": "Provide typed events (one struct per event, no string names). Local, object-owned events use direct observers (delegates/signals); cross-system events go through a typed event bus. Every subscription is tied to an owner and removed automatically when the owner is destroyed. Support both immediate dispatch and a queued mode drained once per frame at a fixed point, delivering only the events that were queued before the drain began; gameplay-to-UI/audio/analytics events default to queued. Guard against re-entrancy and log a warning if an event is raised while it is already dispatching. Add a debug window listing subscribers per event type and the last N events raised.",
   "symptoms": [
    "null reference errors from callbacks on objects that were already destroyed",
    "a sound or achievement fires twice, or not at all, depending on load order",
@@ -105,7 +105,7 @@
   },
   "vr": "Haptics, audio and UI feedback often listen to gameplay events; if they run a frame late through a queue, the delay is usually fine for UI but should stay inside about one frame for touch feedback (hand hits, grabs) on Quest/standalone, PC VR and PSVR2 alike. Route platform-specific feedback (controller haptics, PSVR2 headset rumble) through one listener so gameplay code stays platform-neutral.",
   "avoid": "Don't add a global bus for two objects that already know each other, for request and response, or for anything whose order matters: a direct call is clearer. With fewer than about five listeners, a plain C# event, delegate or Godot signal on the owner is easier to debug than a bus. Keep it out of tight loops (per bullet, per frame) because dispatch and allocation add up. Add a typed bus only when UI, audio, analytics and achievements all need the same gameplay events and you don't want gameplay to know about them.",
-  "verify": "Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. Log dispatch depth during a 5-minute play session and assert it never goes above 1 (no event raised while another dispatches). Check the profiler for allocation per raise; it should be 0 bytes for struct events.",
+  "verify": "Add a debug count per event type: times raised, listeners called, current subscriber count. Load and leave a scene 10 times and check the subscriber count returns to its starting value; if it grows, something never unsubscribes. Destroy a listener, raise the event, and confirm there is no exception. During a 5-minute play session, assert that no event type is raised inside its own dispatch. Make two queued listeners answer each other's event and confirm the frame still ends, with one exchange per frame. Check the profiler for allocation per raise; it should be 0 bytes for struct events.",
   "terms": [
    "observer pattern",
    "pub/sub",
@@ -122,7 +122,7 @@
   ]
  },
  "command-pattern": {
-  "prompt": "Route all gameplay-changing input through commands. A command is a small serializable struct with a type, target ID, parameters and the simulation tick it applies to. Input maps device actions to commands; AI and network produce the same commands. A command processor validates and executes them in tick order. For editor tools, each command implements Do and Undo (or stores a before-state) and is pushed on an undo stack; new commands clear the redo stack. Record the command stream plus initial state and RNG seed so a session can be replayed exactly.",
+  "prompt": "Route all gameplay-changing input through commands. A command is a small serializable struct with a type, target ID, parameters and the simulation tick it applies to. Input maps device actions to commands; AI and network produce the same commands. A command processor validates and executes them in tick order. For editor tools, each command implements Do and Undo (or stores a before-state, read when it executes, not when it is created) and is pushed on an undo stack; new commands clear the redo stack. Record the command stream plus initial state and RNG seed so a session can be replayed exactly.",
   "symptoms": [
    "replays slowly diverge from what happened",
    "rebinding controls requires changing gameplay code",
@@ -131,7 +131,7 @@
    "network desyncs that cannot be reproduced locally"
   ],
   "engines": {
-   "unity": "Input System actions map to your own command structs; for editor tools use Undo.RecordObject. Netcode for Entities and Unity's input buffers use tick-stamped input commands (ICommandData).",
+   "unity": "Input System actions map to your own command structs; for editor tools use Undo.RecordObject. Netcode for Entities sends one input struct per tick: implement IInputComponentData, or ICommandData to fill the buffer yourself.",
    "unreal": "Enhanced Input actions feed gameplay; GAS abilities act like commands with activation and cancel. Editor undo uses FScopedTransaction plus Modify(). Replays use the DemoNetDriver (records network traffic rather than commands).",
    "godot": "InputMap actions produce commands in _unhandled_input; UndoRedo (or EditorUndoRedoManager in plugins) for undo; store commands as Resources or Dictionaries for save and replay."
   },
@@ -154,7 +154,7 @@
   ]
  },
  "game-state-stack": {
-  "prompt": "Implement a state stack: State { onEnter, onExit, onPause (covered), onResume (uncovered), update, draw, handleInput, blocksUpdate: bool, blocksDraw: bool }. push(state), pop(), replace(state). Each frame: deliver input only to the top; update states from the top down until one blocksUpdate; draw from the lowest visible state (the highest that blocksDraw) upward. Apply push/pop requests at the end of the frame, not mid-update. Gameplay time advances only when gameplay updates. Debug overlay: the stack top to bottom with flags.",
+  "prompt": "Implement a state stack: State { onEnter, onExit, onPause (covered), onResume (uncovered), update, draw, handleInput, blocksUpdate: bool, blocksDraw: bool }. push(state), pop(), replace(state). Each frame: deliver input only to the top; update states from the top down until one blocksUpdate; draw from the lowest visible state (the highest that blocksDraw) upward. Apply push/pop requests at the end of the frame, not mid-update. Gameplay time advances only when gameplay updates, so a non-blocking dialog on top of the pause menu leaves the game paused. Debug overlay: the stack top to bottom with flags.",
   "symptoms": [
    "enemies move while the menu is open",
    "unpausing from a submenu resumes the game",
@@ -163,9 +163,9 @@
    "returning from a dialog goes to the wrong screen"
   ],
   "engines": {
-   "unity": "Keep a StateStack MonoBehaviour that owns menu canvases; pause gameplay by not ticking your gameplay systems (or Time.timeScale = 0 only when the top state blocks updates, with UI on unscaled time). Additive scenes work for large screens such as levels and the main menu.",
-   "unreal": "CommonUI's activatable widget stacks (UCommonActivatableWidgetStack) implement push/pop for menus with input routing to the top widget; SetGamePaused when the top widget requests it. Game flow states can live in the GameMode or a subsystem.",
-   "godot": "A stack of Control scenes under a CanvasLayer, with get_tree().paused and process_mode (PROCESS_MODE_WHEN_PAUSED for menus) controlled only by the stack's top state."
+   "unity": "Keep a StateStack MonoBehaviour that owns menu canvases; pause gameplay by not ticking your gameplay systems (or Time.timeScale = 0 while any state above gameplay blocks updates, with UI on unscaled time). Additive scenes work for large screens such as levels and the main menu.",
+   "unreal": "CommonUI's activatable widget stacks (UCommonActivatableWidgetStack) implement push/pop for menus with input routing to the top widget; call SetGamePaused(true) while any widget on the stack blocks gameplay, not only the top one. Game flow states can live in the GameMode or a subsystem.",
+   "godot": "A stack of Control scenes under a CanvasLayer, with get_tree().paused and process_mode (PROCESS_MODE_WHEN_PAUSED for menus) set only by the stack: paused while any state above gameplay blocks updates."
   },
   "vr": "In VR a menu cannot cover the screen; it floats in the world. Decide per state whether the world keeps simulating (most VR menus should pause) and freeze or dim world interactions while a menu is on top, so the player does not grab things through the menu.",
   "avoid": "Do not build a stack for a game with one screen and a pause toggle. Do not push gameplay-relevant world events (a cutscene that plays while enemies move) as screens; they are game logic, not UI states.",
@@ -251,7 +251,7 @@
    "the profiler shows cache misses and pointer chasing in Update loops",
    "thousands of MonoBehaviour/Actor ticks dominate the frame",
    "hard to multithread because every object touches every other",
-   "adding a feature means deep inheritance changes"
+   "the update loop is slow although the math in it is trivial"
   ],
   "engines": {
    "unity": "Entities (IComponentData, ISystem, SystemAPI.Query, archetype chunks), Burst compiler, C# Job System with NativeArray/NativeList.",
@@ -286,8 +286,8 @@
    "stale handle bugs: a dead enemy's ID now controls a newly spawned one"
   ],
   "engines": {
-   "unity": "Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes. Keep MonoBehaviours for one-off objects and UI.",
-   "unreal": "Mass Entity plugin (MassEntity, MassGameplay): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.",
+   "unity": "Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes, and IEnableableComponent for states that switch on and off often (no structural change). Keep MonoBehaviours for one-off objects and UI.",
+   "unreal": "Mass (the MassEntity engine module plus the MassGameplay, MassAI and MassCrowd plugins): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.",
    "godot": "No built-in ECS. Use servers directly (PhysicsServer3D, RenderingServer with MultiMesh) for thousands of things, or a GDExtension wrapper around flecs or EnTT. For most Godot games, nodes plus pooling are enough."
   },
   "vr": "VR has a hard frame budget (72-90 Hz on Quest/standalone, 90-144 Hz on PC VR, 90-120 Hz on PSVR2), so ECS is useful for crowds, debris and projectiles, especially on standalone mobile CPUs. Keep the player rig, hands and grabbed objects in the regular object model: they are few and need tight per-frame ordering with tracking data.",

@@ -1,6 +1,6 @@
 {
  "gpu-architecture": {
-  "question": "Adding one more texture lookup and a few temporaries pushed a post-process shader from 48 to 96 registers per thread. Its math barely changed, but it got 40 percent slower. What is the likely reason?",
+  "question": "Adding one more texture lookup and a few temporaries pushed a post-process shader from 64 to 128 registers per thread. Its math barely changed, but it got 40 percent slower. What is the likely reason?",
   "answers": [
    "Half as many warps fit on each core, so there are too few to switch to while texture reads are in flight",
    "The shader now exceeds the warp size of 32, so each pixel is split across two warps and runs twice",
@@ -44,7 +44,7 @@
      "Rebuild GPUBindGroup objects inside requestAnimationFrame so shaders stay warm in driver cache",
      "Pass powerPreference: 'high-performance' to requestAdapter() to skip WGSL pipeline validation"
     ],
-    "why": "Calling synchronous createRenderPipeline() on first visible draw still stalls the main thread while compiling backend shaders. Pre-building pipelines with createRenderPipelineAsync() moves compilation off the render frame."
+    "why": "createRenderPipeline() returns at once, but the first draw that uses the pipeline may have to wait until its shaders are compiled. createRenderPipelineAsync() hands the pipeline over only when it is ready, so the wait happens behind the loading screen."
    }
   ]
  },
@@ -67,7 +67,7 @@
   "why": "Atomic counters hand out slots in whatever order threads happen to arrive, which changes every frame. An exclusive scan over the alive flags gives each particle the count of live particles before it, so the compacted order matches the input order every frame."
  },
  "async-compute": {
-  "question": "You moved SSAO to an async compute queue so it overlaps the G-buffer pass, expecting to hide its 2.5 ms. The frame got 0.3 ms slower instead. What is the most likely cause?",
+  "question": "A depth prepass gives SSAO its input, so you moved SSAO to an async compute queue, where it overlaps the G-buffer pass, expecting to hide its 2.5 ms. The frame got 0.3 ms slower instead. What is the most likely cause?",
   "answers": [
    "Both passes are bandwidth-bound, so overlapping them saturates memory and adds contention",
    "Async compute queues run at reduced shader clocks, making SSAO take longer to finish",
@@ -76,7 +76,7 @@
   "why": "Async compute only helps when the two jobs are limited by different units. Two bandwidth-bound passes share one saturated bus, so compute gets leftovers, finishes late, the consumer waits on the fence, and cache contention (the async tax) slows both. Pair SSAO with a geometry-bound pass, such as shadow maps, instead."
  },
  "gpu-radix-sort": {
-  "question": "A GPU radix sort of particle depths comes out almost sorted, but particles at equal low digits are scrambled after later passes. The histogram and scan check out. What is wrong?",
+  "question": "A GPU radix sort of particle depths comes out almost sorted: the highest digit is in perfect order, but particles that share a highest digit are jumbled. The histogram and scan check out. What is wrong?",
   "answers": [
    "The scatter is not stable: keys with the same digit lose the order earlier passes gave them",
    "The digit is too small: 4-bit digits cannot represent depths with more than 16 distinct values",

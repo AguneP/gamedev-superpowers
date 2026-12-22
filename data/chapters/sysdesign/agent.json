@@ -23,6 +23,13 @@
    "catch-up mechanic",
    "rich get richer",
    "comeback mechanic"
+  ],
+  "levers": [
+   "Strength of each loop: how much one success adds to the next",
+   "Length of the match: a loop that decides at minute 5 needs a game that ends soon after",
+   "Matchmaking and starting positions: an early gap can come from unequal players or seats, which no loop setting fixes",
+   "Several small loops together: they add up to one strong one",
+   "What the trailing player can still do: a real way back keeps people playing even when they rarely win"
   ]
  },
  "progression-curves": {
@@ -55,6 +62,13 @@
    "time to level",
    "CurveTable",
    "AnimationCurve progression"
+  ],
+  "levers": [
+   "Cost of a level: the number everybody changes first",
+   "Income at that level: often the real cause, when a zone has too few quests or slow enemies",
+   "Power against enemies: slow fights lower the income without any change to the curve",
+   "Pace of new things: a level that brings nothing new feels longer than it is",
+   "Boosts and catch-up content: they flatten the curve for some players only"
   ]
  },
  "economy-sinks-and-faucets": {
@@ -118,7 +132,7 @@
   ]
  },
  "loot-tables-and-pity": {
-  "prompt": "Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.",
+  "prompt": "Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. A hard guarantee raises the average: 5% with a guarantee on try 50 really gives 5.4%, and on try 20 it gives 7.8%. Lower the base chance until the simulated average is the promised rate (4.5% for the first case). Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.",
   "symptoms": [
    "forum threads about 'cursed' accounts that never drop an item",
    "a crit or stun lands three times in a row and the fight feels unfair",
@@ -133,7 +147,7 @@
   },
   "vr": "Physical rewards (opening a chest with your hands, a weapon that visibly drops) have more impact in VR on Quest/standalone, PC VR and PSVR2, so streaks of nothing feel worse; use pity on wanted drops. Keep roll results server- or host-authoritative in multiplayer, never on the client that grabs the chest.",
   "avoid": "Don't add pity or PRD to drops where variance is the point (common trash loot, cosmetic rolls) or where players don't farm for the item. Don't use pity on real-money loot boxes to drive spending. Under about 100 entries a cumulative-weight scan is fast enough, so skip the alias method. In multiplayer, keep the rolls and pity counters on the server, not the client.",
-  "verify": "Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.",
+  "verify": "Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2 percentage points of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 50; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). For hard pity, assert that the average including the guarantee equals the promised rate. Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.",
   "terms": [
    "drop tables",
    "drop rate",
@@ -150,7 +164,7 @@
   ]
  },
  "damage-formulas": {
-  "prompt": "Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chosen so that 'typical mid-game armor' gives about 50% reduction. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.",
+  "prompt": "Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K equal to the armor a typical character wears in mid-game, which gives 50% reduction there. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.",
   "symptoms": [
    "some enemies take 0 damage from fast weapons",
    "stacking defensive items makes a character immortal",
@@ -191,12 +205,12 @@
   ],
   "engines": {
    "unity": "No built-in stat system; write a Stat class with a modifier list and dirty flag, base values from ScriptableObjects. Keep it plain C# so it can be unit tested.",
-   "unreal": "GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; use Modifier Magnitude Calculations or Execution Calculations when you need a custom order.",
+   "unreal": "GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; The engine computes ((Base + Add Base) * Multiply Additive / Divide Additive * Multiply Compound) + Add Final: use Multiply Additive for bonuses that sum and Multiply Compound for each separate multiplier. Execution Calculations are for anything else.",
    "godot": "A Stat Resource holding base and an Array of modifier Resources, emitting a changed signal after recompute; base values exported in data Resources."
   },
   "vr": "In VR some 'stats' are physical, such as weapon weight, grip strength or swing speed limits in physics-hand games on Quest/standalone, PC VR and PSVR2. Run them through the same modifier pipeline so a strength buff changes both damage and how heavy a weapon feels, and clamp physics-affecting stats tightly to avoid unstable joints.",
   "avoid": "Don't build a modifier stack with sources, stack groups and priorities when the game has a handful of fixed stats and one or two buffs; a base value and a multiplier will do. If the project already uses GAS or another attribute system, extend it instead of writing a parallel one. Don't add dirty flags and lazy recompute until the profiler shows recompute cost; for tens of stats, recompute when a modifier changes.",
-  "verify": "Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.",
+  "verify": "Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply one set of modifiers in random orders and assert the same value within 0.0001 every time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.",
   "terms": [
    "buffs and debuffs",
    "stat stacking",
@@ -213,7 +227,7 @@
   ]
  },
  "balancing-with-simulation": {
-  "prompt": "Keep all tuning numbers in a single source of truth (data assets exported to or imported from a spreadsheet). In the sheet compute DPS, time-to-kill against reference enemies, effective HP and value per cost, and flag rows more than 10-15% off the cost curve. Build a headless simulation of the core rules (no rendering) that can run 10,000 matches with simple bot policies in seconds. Report win rates per option, game length distributions and resource flows. Run it in CI on every balance change and fail if any option's win rate leaves a set band.",
+  "prompt": "Keep all tuning numbers in a single source of truth (data assets exported to or imported from a spreadsheet). In the sheet compute DPS, time-to-kill against reference enemies, effective HP and value per cost, and flag rows more than 10-15% off the cost curve. Build a headless simulation of the core rules (no rendering) that can run 10,000 matches with simple bot policies in seconds. Give every option at least 2,000 games: with 500, chance alone moves a win rate by more than 4 points either way. Report win rates per option, game length distributions and resource flows. Run it in CI on every balance change and fail if any option's win rate leaves a set band.",
   "symptoms": [
    "each balance patch introduces a new dominant option",
    "nobody can say why an item costs what it costs",
@@ -228,7 +242,7 @@
   },
   "vr": "Simulations cannot model VR body mechanics well: reach, arm fatigue, tracking limits and how hard it is to aim while moving differ from flatscreen, and also between Quest/standalone, PC VR and PSVR2 controllers. Use the model for the math, then check time-to-kill and accuracy assumptions with in-headset telemetry on each target platform.",
   "avoid": "Don't build a simulator for a game with a handful of options, one linear path, or a design that depends on feel (platformers, fixed-level puzzles); a spreadsheet of DPS and time-to-kill plus playtests is enough. Don't simulate while the rules are still changing, because the sim gets rewritten with them. If your bots play far worse than people, the win rates mislead, so test the bots on a case with known balance first.",
-  "verify": "Run 10,000 headless matches with a fixed seed and print win rate per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take.",
+  "verify": "Run 10,000 headless matches with a fixed seed and print win rate and number of games per option with a confidence interval; set a band such as 45% to 55% and fail the run outside it. Prove the sim can see imbalance: add a deliberately overpowered option (+50% damage) and confirm its win rate stands out. Check determinism by running the same seed twice and comparing results. Compare average game length and resource flow with playtest or telemetry, aiming within about 15%, and record how long 10,000 matches take.",
   "terms": [
    "game balance",
    "Monte Carlo",
@@ -242,6 +256,13 @@
    "playtest bots",
    "balance spreadsheet",
    "power per cost"
+  ],
+  "levers": [
+   "The numbers of the option itself: what everybody changes first",
+   "How the bots play: an option that needs skill looks weak in clumsy hands",
+   "Which options meet: an average hides one terrible matchup",
+   "Combinations: two fair options can be broken together",
+   "The copy of the rules: a sheet that differs from the game balances another game"
   ]
  }
 }

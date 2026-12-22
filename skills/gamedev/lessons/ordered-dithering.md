@@ -22,7 +22,7 @@ Do not dither to get smooth shading on a modern display: it adds a pattern that 
 
 ## Targets and checks
 
-Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a black-to-white gradient across 1024 pixels at 8 bits with and without noise and print the longest run of identical values; dithering should break runs down to 1 or 2 pixels. Average a 64x64 dithered gray patch and assert it is within 1% of the input value. Runnable recipes: [visual](../../game-verify/visual.md).
+Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a dark gradient that climbs only 8 of the 255 steps across 1024 pixels, with and without triangular noise of plus or minus one step, and print the longest run of identical values: about 128 without noise, under 40 with it. Average a 64x64 dithered gray patch and assert it is within 1% of the input value. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
@@ -36,7 +36,7 @@ Write a dither post-process with a mode switch: off, Bayer 4x4, Bayer 8x8, blue 
 
 ## Traps
 
-Dithering in the wrong space: thresholds applied to sRGB-encoded values make the pattern's average brightness wrong, so work in linear light and encode afterwards, or accept the shift on purpose. Using white noise (a fresh random number per pixel) where Bayer or blue noise would do: it clumps and, if redrawn every frame, it twinkles. Scaling a dithered image with filtering or by a fractional factor, which turns the pattern into mush; render at low resolution and upscale by whole numbers with nearest sampling. Running error diffusion every frame: its serial dependency is slow on a GPU and any change boils the whole image after it. Using a blue noise texture that does not tile, which leaves a visible seam every 64 pixels. Adding the noise before tone mapping or before sRGB encoding instead of as the very last step before rounding to the display format.
+Dithering in the wrong space: thresholds applied to sRGB-encoded values make the pattern's average brightness wrong, so work in linear light and encode afterwards, or accept the shift on purpose. Using white noise (a fresh random number per pixel) where Bayer or blue noise would do: it clumps and, if redrawn every frame, it twinkles. Scaling a dithered image with filtering or by a fractional factor, which turns the pattern into mush; render at low resolution and upscale by whole numbers with nearest sampling. Running error diffusion every frame: its serial dependency is slow on a GPU and any change boils the whole image after it. Using a blue noise texture that does not tile, which leaves a visible seam every 64 pixels. When hiding banding, adding the noise before tone mapping or before sRGB encoding: there it has to be the very last step before rounding to the display format.
 
 ## Variants
 
@@ -49,7 +49,7 @@ Dither methods, oldest or simplest first.
 
 ## In VR
 
-A pattern fixed to the display swims against the world every time the head moves, and the dots are tiny in a headset. Anchor the pattern to the world or the object, keep dots at least 2 to 3 pixels apart, and prefer dithered transparency only with MSAA or TAA on, since stereo shimmer is very visible.
+A pattern fixed to the display swims against the world every time the head moves, and the dots are tiny in a headset. Anchor the pattern to the world or the object, make each dot several display pixels wide, and prefer dithered transparency only with MSAA or TAA on, since stereo shimmer is very visible.
 
 ## Sources
 

@@ -1,9 +1,11 @@
 {
  "first-video-games": {
-  "prompt": "Integrate the same launch with semi-implicit Euler at 1 ms, 60 Hz and 15 Hz. Apply gravity and optional speed-dependent drag. Detect the first ground crossing, damp rebounds and compare landing positions against the 1 ms run. Keep display persistence independent of physics.",
+  "prompt": "Step the ball at a fixed rate and draw it separately. In each step take a = gravity - drag * v, then x += v * dt + 0.5 * a * dt * dt, then v += a * dt. The half term removes almost all of the drift. A throw of 6 across and 8 up from height 1 lands at 10.49. With velocity first and no half term it lands at 10.39 at 60 Hz and at 10.11 at 15 Hz; with the half term 15 Hz gives 10.48. When a step crosses the ground, find the crossing with t = y0 / (y0 - y1), place the ball there, reverse the vertical speed times 0.7 and spend the rest of the step after the bounce. Write drag as an acceleration, never as a factor per frame. Draw the ball between the last two steps so a slow step rate still looks smooth. If the game shows a predicted arc, run the same step function for it. Compare the landing with a 1 ms run of the same throw.",
   "symptoms": [
    "Ball lands short at low update rates",
-   "Changing the render rate changes a throw"
+   "Throw distance changes with the frame rate",
+   "Grenade lands somewhere else on a slow machine",
+   "The aiming line does not match where the shot lands"
   ],
   "engines": {
    "unity": "Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.",
@@ -12,7 +14,7 @@
   },
   "vr": "Thrown objects in VR use the same integration. Keep the physics step fixed so arcs match at 72, 90 and 120 Hz.",
   "avoid": "Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.",
-  "verify": "Replay one launch at fixed physics frequency across several display rates. Compare the first landing against a much finer integration of the same launch. Record the drift separately from display smoothness.",
+  "verify": "Replay one launch at fixed physics frequency across several display rates. The landings must be identical. Compare the first landing against a 1 ms run of the same launch and allow 1%, which a plain velocity-first step at 15 Hz fails. Record the drift separately from display smoothness.",
   "terms": [
    "Tennis for Two",
    "Spacewar!",
@@ -26,18 +28,27 @@
    "Bertie the Brain",
    "Nimrod",
    "1950s games"
+  ],
+  "levers": [
+   "Where the force is applied: per fixed step, not per drawn frame",
+   "How the position is updated: with the half term the step size hardly matters",
+   "Drag written as a factor per frame: changes the arc with the frame rate",
+   "The predicted arc: a formula on paper and a stepped body disagree, so step both the same way",
+   "Smoothing between steps: changes only what you see, not where the ball lands"
   ]
  },
  "spacewar-gravity": {
-  "prompt": "Launch a probe and a nearby reference shot with identical velocities. Integrate central attraction at fixed intervals for the probe. Toggle the same pull for the shot. Record both paths, count force evaluations and terminate an attracted trajectory before the distance reaches zero.",
+  "prompt": "Give every body a flag that says whether the star pulls it. In a fixed step, for each flagged body: d = star - position, r = length(d), acceleration = d * GM / r³, then velocity += acceleration * dt, then position += velocity * dt, in that order. The other order makes orbits grow: a circle of radius 200 at 60 steps a second is still at 200 after a minute with velocity first, and at 232 with position first. Choose GM from the orbit you want: GM = speed² * radius, so 60 units a second at radius 200 needs 720,000. Set a capture radius around the star and remove or teleport the body there, before r gets close to zero. If ships skim the star, run the whole field at 240 fixed steps instead of changing the step size near it. Make the exception easy to see: give straight shots another color or trail than curving ones. Count the pulls per step in a debug line.",
   "symptoms": [
-   "Too many projectiles consume the simulation budget",
-   "Some projectiles ignore a gravity field"
+   "Some bullets ignore the black hole",
+   "Planet gravity should pull ships but not shots",
+   "Orbits slowly spiral outward",
+   "Gravity on every projectile is too slow"
   ],
   "engines": {
-   "unity": "Apply a central force in FixedUpdate only to bodies with an explicit field mask.",
-   "unreal": "Separate projectile movement from the per-body attraction update and count affected actors.",
-   "godot": "Apply custom acceleration to eligible bodies in _physics_process and disable competing gravity."
+   "unity": "PointEffector2D on a trigger collider pulls bodies toward a point, with Force Mode set to Inverse Squared and a collider mask that picks who is pulled. For your own field, call Rigidbody2D.AddForce in FixedUpdate on the flagged bodies.",
+   "unreal": "Add the pull in a fixed-step update, to Velocity for Projectile Movement actors and with AddForce for simulated bodies. RadialForceComponent is made for physics objects and destructibles.",
+   "godot": "Area2D with a gravity_space_override, gravity_point on, gravity_point_unit_distance above 0 for inverse-square falloff, and a collision mask that picks which RigidBody2D it pulls. Bodies you move yourself need the acceleration added in _physics_process."
   },
   "vr": "Keep the spectator camera independent of the probe’s acceleration.",
   "avoid": "Avoid selective forces when the player relies on identical paths to predict a hit. Make exceptions visible.",
@@ -48,18 +59,27 @@
    "gravity well",
    "Dan Edwards",
    "selective gravity"
+  ],
+  "levers": [
+   "Which bodies the field pulls: a design choice about what players can aim",
+   "Order of the update: velocity before position keeps an orbit closed",
+   "Step rate: close passes need more steps than wide orbits",
+   "Cost: on a modern CPU the pull is a few arithmetic operations. Profile first, because collision checks and drawing usually cost more",
+   "Capture radius: too small and a body is shot out at absurd speed"
   ]
  },
  "arcade-hardware": {
-  "prompt": "Compare a mirror return with a constant-speed model that bins normalized contact height. Clamp the bin, map it to a signed angle, handle one bin as horizontal and reflect only on approach. Show the predicted return and record signed angles.",
+  "prompt": "Let the point of contact choose the angle. offset = clamp((ball y - paddle y) / half paddle height, -1, 1), measured where the ball touches. angle = offset * 60 degrees. New velocity = (cos(angle) * direction away from the paddle, sin(angle)) * speed. Build it from the angle and drop the incoming direction. Raise the speed by about 5% per hit and stop at twice the serve speed, so long rallies tighten. Accept a hit only while the ball moves toward the paddle, and move the ball out of the paddle in the same step, so one contact counts once. For the arcade feel, round the offset to zones: Pong had straight in the middle and three steeper steps each way. With a single zone the return is horizontal. For smooth aim, keep it continuous. In Breakout the paddle lies flat, so measure the angle from straight up. The 60 degree limit then also keeps the ball from bouncing between the side walls forever. Show the predicted return while tuning.",
   "symptoms": [
    "Rallies repeat the same bounce",
-   "Player can't aim the ball"
+   "Player can't aim the ball",
+   "Ball gets stuck bouncing side to side",
+   "Ball sticks to the paddle or hits it several times"
   ],
   "engines": {
    "unity": "In OnCollisionEnter2D, take (contact.point.y − paddle.position.y) / halfHeight and set Rigidbody2D.linearVelocity from the mapped angle.",
-   "unreal": "In OnComponentHit, compare Hit.ImpactPoint with the paddle's location and set the projectile velocity.",
-   "godot": "KinematicCollision2D.get_position() relative to the paddle gives the offset; rotate the velocity by the mapped angle."
+   "unreal": "Bind OnProjectileBounce of the Projectile Movement Component and set its Velocity there from the mapped angle, using the impact point and the paddle's location.",
+   "godot": "KinematicCollision2D.get_position() minus the paddle's position gives the offset. Set velocity = Vector2(cos(angle) * away, sin(angle)) * speed."
   },
   "vr": "Contact-point steering also applies to VR paddles and bats. Use the controller's velocity as well as the hit point.",
   "avoid": "Don't replace physical reflection with a mapped angle in games whose fun is predicting physics, such as billiards, pinball or physics breakout. Use it where a rally that never changes is the problem and the player needs control. Don't use it for balls hitting walls or bricks, only for the paddle. If the ball can get stuck bouncing nearly horizontal, clamp the angle rather than adding more rules.",
@@ -80,14 +100,17 @@
   ]
  },
  "hardware-generations": {
-  "prompt": "Plot published main or work memory on a base-two logarithmic scale in launch order. Treat KB, MB and GB as binary capacities for this estimate. Divide by side squared times bytes per pixel, round down and label the result as an upper bound.",
+  "prompt": "Write a memory budget before adding art. Take the memory the game may use on the weakest target device and subtract code, audio, meshes, render targets and a reserve of 10 to 20%. The rest is for textures. One texture costs width * height * bytes per pixel, times 4/3 with its smaller copies (mipmaps). RGBA8 takes 4 bytes per pixel, BC7 takes 1 and ASTC 6x6 takes 0.44. A 2048 texture is then 21.3 MB raw, 5.3 MB in BC7 and 2.4 MB in ASTC 6x6. Divide and round down for the largest possible count. Then lower the use in this order: point materials that show the same art at one image, compress, halve the side of whatever is never seen up close, which saves three quarters, and only then stream. Budget the change of level on its own, because the old and the new room are in memory together. Unload the old one first or load through a small room between them. Log the peak on the device, not the average.",
   "symptoms": [
-   "A texture pack fits on disk but exceeds the device memory budget"
+   "Game runs out of memory when loading the next level",
+   "Crashes on the console or phone but not on my PC",
+   "A texture pack fits on disk but exceeds the device memory budget",
+   "How many textures fit in memory?"
   ],
   "engines": {
-   "unity": "The Memory Profiler package captures snapshots on target hardware.",
-   "unreal": "memreport -full and Memory Insights in Unreal Insights.",
-   "godot": "Debugger > Monitors (memory) and the Video RAM tab."
+   "unity": "Compare snapshots in the Memory Profiler package on the device. Set the compressed format per platform in the texture import settings, and turn on mipmap streaming for large worlds.",
+   "unreal": "memreport -full and Memory Insights show what is resident. Set the texture streaming pool with r.Streaming.PoolSize and check it with stat streaming.",
+   "godot": "The Video RAM tab of the debugger lists every texture with its size and format. Import 3D textures as VRAM Compressed, because Lossless and Lossy stay uncompressed in video memory."
   },
   "vr": "Standalone headsets share mobile-class memory between both eyes' render targets, so budgets are tight.",
   "avoid": "Don't use the old-hardware numbers as a budget for a modern project, and don't compare clock speeds across generations. Real limits come from profiling the target device. Don't spend time on memory savings until a snapshot shows memory is the problem.",
@@ -105,13 +128,24 @@
    "memory budget history",
    "8-bit 16-bit era",
    "console memory"
+  ],
+  "levers": [
+   "Texture format: BC7 is a quarter of RGBA8",
+   "Texture size: half the side is a quarter of the memory",
+   "Duplicates: the same art loaded twice under two names",
+   "Overlap: the old and the new level alive together",
+   "Render targets: they grow with resolution and with every full-screen effect",
+   "Audio kept decompressed in memory",
+   "Leaks: memory that climbs with every level change, which no budget fixes"
   ]
  },
  "tiles-and-sprites": {
-  "prompt": "Store the background as tile indices. For each scanline select the first eight in-range OAM entries by vertical extent before testing opaque pixels. Rotate order optionally. Count sprites losing at least one row. Compare pattern plus index bytes against a two-bit bitmap.",
+  "prompt": "In a normal project, use the engine's tilemap for the background and sprites for whatever moves. Store the map as tile numbers, keep each pattern once, and change one cell by changing one number. To imitate the NES, use 8 x 8 tiles, 32 x 30 cells and a list of 64 sprites. For each line of the picture, walk the list in order and take the first eight whose height covers that line, wherever they stand and even where their pixels are transparent. Draw only those. Rotate the order once per frame so that the loss moves around, and rotate among the sprites in use. Moving the start through all 64 slots does almost nothing: with twelve sprites on a line, the first eight showed in 94% of the frames and the other four in 12%. Put the limit behind a switch. Log how many sprites lose at least one line.",
   "symptoms": [
    "Sprites flicker when many share a row",
-   "Sprites vanish on crowded lines"
+   "Sprites vanish on crowded lines",
+   "Make it flicker like an NES game",
+   "Drawing the map tile by tile is slow"
   ],
   "engines": {
    "unity": "Tilemap with a Tile Palette; TilemapRenderer in Chunk mode batches tiles.",
@@ -120,7 +154,7 @@
   },
   "vr": "Flat tilemaps can be used as floors or wall panels in VR; there is no sprite limit to emulate.",
   "avoid": "Don't use a tilemap for free-form, rotated or per-pixel destructible worlds; use sprites, meshes or a pixel simulation. Don't copy the 8-sprites-per-line limit or the flicker unless the person asks for retro authenticity, and then make it a toggle. If the engine has a tilemap component, use it instead of a hand-written array and draw loop.",
-  "verify": "Assert the map holds width x height indices, and that changing one index redraws only that cell. For the sprite limit, put 12 sprites on one scanline: no frame may show more than 8 of them, and over 60 frames with rotating priority each sprite should appear in about two thirds of frames (8/12). Check draw calls for a 100 x 100 tile map in the frame debugger or stats overlay; with chunked rendering it should be a handful.",
+  "verify": "Assert the map holds width x height indices, and that changing one index redraws only that cell. For the sprite limit, put 12 sprites on one scanline: no frame may show more than 8 of them, and over 60 frames with rotating priority every sprite must appear in about two thirds of the frames (8/12), none below half. Check draw calls for a 100 x 100 tile map in the frame debugger or stats overlay; with chunked rendering it should be a handful.",
   "terms": [
    "NES",
    "PPU",
@@ -134,13 +168,21 @@
    "8x8 tiles",
    "Famicom",
    "TileMapLayer"
+  ],
+  "levers": [
+   "Sprites per line: eight on the NES, staggering enemies avoids the loss",
+   "Rotation of the order: shares the loss and never raises the limit",
+   "Sorting: in a modern engine there is no limit per line. Two sprites that flicker there have the same sorting order or depth, so give each its own",
+   "Tile drawing: one batched tilemap instead of one object per tile"
   ]
  },
  "mode-7": {
-  "prompt": "Sample a flat road with a row origin and a constant UV step per row. Rotate the steps with heading. Compare constant scale against scale proportional to camera height divided by distance below the horizon. Clamp the horizon and wrap the source coordinates.",
+  "prompt": "For each screen row below the horizon take r = row + 0.5 - horizon row, in pixels. The ground there lies at depth = focal * camera height / r, and one pixel covers step = camera height / r map units. For column x sample the map at camera position + forward * depth + right * (x + 0.5 - width / 2) * step, with forward and right turned by the heading. Repeat the map at its edges. Draw sky from the horizon up and start the ground one row below it, so r is never zero. Pick the texture's smaller copy from step, or blend the last rows into haze, because the far checks sparkle once a pixel covers more than one check. Place cars and trees by the same numbers: their feet at row = horizon + focal * camera height / depth, their size times focal / depth, drawn from far to near. Keep a switch that uses one step for all rows, to compare.",
   "symptoms": [
+   "Make a track like F-Zero or Super Mario Kart",
    "A rotated track still looks like a flat map",
-   "Road shimmers at the horizon"
+   "Road shimmers at the horizon",
+   "Karts slide over the ground when the camera turns"
   ],
   "engines": {
    "unity": "Use a full-screen material and sample the road from screen UV and row depth.",
@@ -148,8 +190,8 @@
    "godot": "Use SCREEN_UV in a canvas_item shader and enable repeating on the road sampler."
   },
   "vr": "Use a world-space mesh for a road in stereo so the horizon follows each eye.",
-  "avoid": "Use geometry when hills, banking or stacked roads need true parallax.",
-  "verify": "Freeze heading and compare two equal road markings. Their screen separation should fall toward the horizon. Disable row scaling and verify parallel edges stay parallel.",
+  "avoid": "In a 3D engine, a textured plane under a normal perspective camera gives the same picture with mipmaps and real objects on it, so start there. Write the row method for a 2D renderer or for the exact look of the console. Use geometry when hills, banking or stacked roads need true parallax.",
+  "verify": "Freeze heading and compare two equal road markings. Their screen separation should fall toward the horizon: twice the rows below the horizon, twice the width. Two marks 20 units apart under a camera 20 units high are 40 pixels apart at row 40 below the horizon and 10 at row 10. Disable row scaling and verify parallel edges stay parallel.",
   "terms": [
    "SNES Mode 7",
    "HDMA",
@@ -158,10 +200,12 @@
   ]
  },
  "racing-the-beam": {
-  "prompt": "Model each NTSC scanline as 228 color clocks, with 68 blank and 160 visible. Advance three clocks per CPU cycle. Round an explicitly scheduled kernel up to whole lines and hold its previous row between updates. Show the beam only during visible clocks.",
+  "prompt": "Count time in color clocks. An NTSC line has 228: 68 blank, then 160 visible, one per pixel. A CPU cycle takes three, so a line has 76 cycles. A write that ends with cycle c takes effect at clock 3c, so to change pixel x the last safe cycle is floor((68 + x) / 3): 22 for the left edge, 49 for pixel 80. List every write of the display loop with its cycle and its deadline, and move the late ones into the previous line or the blank. Give every branch the same length, and count one extra cycle for a taken branch and one more when it crosses a page. If the loop needs 77 cycles, plan two lines with 152 and hold the row between writes. Do game logic outside the picture: 3 lines of sync, 37 of vertical blank and 30 of overscan give 5,320 cycles. In an emulator or a visualization, move the beam three clocks per cycle, round a loop up to whole lines and show the beam only during visible clocks.",
   "symptoms": [
    "A register change splits a scanline",
-   "An extra branch makes a row of pixels slip"
+   "An extra branch makes a row of pixels slip",
+   "My Atari 2600 kernel jitters or rolls the screen",
+   "Screen tears across the middle when the camera pans"
   ],
   "engines": {
    "unity": "QualitySettings.vSyncCount = 1 waits for vertical blank before presenting a frame.",
@@ -184,6 +228,13 @@
    "Atari 2600 programming",
    "NTSC scanlines",
    "WSYNC"
+  ],
+  "levers": [
+   "Cycles before the write: the only thing that moves a seam inside a line",
+   "Lines per update: two lines double the time and halve the vertical detail",
+   "Work moved to the blank: 70 lines without a picture",
+   "Number of lines per frame: a total that changes makes the television roll",
+   "In a modern game, a tear across the picture comes from showing a frame during scan-out. Turn on VSync or variable refresh, which is what the engine lines below are for"
   ]
  }
 }

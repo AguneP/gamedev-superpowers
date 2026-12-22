@@ -26,21 +26,21 @@
    "title": "Using Area2D",
    "by": "Godot Engine",
    "why": "Implement damage zones with overlap events.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html"
   },
   {
    "title": "Area2D",
    "by": "Godot Engine",
    "why": "Distinguish shape-level notifications from body-level contact.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/classes/class_area2d.html"
   },
   {
    "title": "Physics introduction",
    "by": "Godot Engine",
    "why": "Compare layers, masks and query types before wiring combat triggers.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
   }
  ],
@@ -52,8 +52,7 @@
    "year": 1997,
    "venue": "Journal of Graphics Tools 2(1)",
    "doi": "10.1080/10867651.1997.10487468",
-   "why": "The ray-triangle test used almost everywhere.",
-   "first": true
+   "why": "The ray-triangle test used almost everywhere."
   },
   {
    "book": "rtcd",
@@ -120,14 +119,15 @@
    "title": "Ray-casting",
    "by": "Godot Engine",
    "why": "Check exclusions, layer masks and when physics queries are valid.",
-   "kind": "doc",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html"
+   "kind": "docs",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html",
+   "first": true
   },
   {
    "title": "Collision",
    "by": "Box2D",
    "why": "Compare shape casts, distance queries, manifolds and time of impact.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://box2d.org/documentation/md_collision.html"
   }
  ],
@@ -163,14 +163,14 @@
    "title": "Box2D distance.c",
    "by": "Box2D",
    "why": "Trace support vertices, simplex caching and time-of-impact iterations.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
   },
   {
    "title": "Advanced Collision Detection",
    "by": "NVIDIA PhysX",
    "why": "Review CCD passes, thresholds and remaining-time behavior.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
   }
  ],
@@ -182,8 +182,7 @@
    "year": 2003,
    "venue": "Vision, Modeling, and Visualization (VMV) 2003",
    "url": "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf",
-   "why": "The standard hash function and analysis of hash table size and cell size for a hashed uniform grid.",
-   "first": true
+   "why": "The standard hash function and analysis of hash table size and cell size for a hashed uniform grid."
   },
   {
    "book": "rtcd",
@@ -194,7 +193,8 @@
    "book": "gpp",
    "where": "Spatial Partition chapter",
    "url": "https://gameprogrammingpatterns.com/spatial-partition.html",
-   "why": "Gentle intro with code; compares grids, quadtrees, BSPs and k-d trees."
+   "why": "Gentle intro with code; compares grids, quadtrees, BSPs and k-d trees.",
+   "first": true
   },
   {
    "kind": "video",
@@ -245,25 +245,15 @@
    "why": "The blockmap grid buckets lines and things into 128-unit cells so collision only tests nearby objects."
   },
   {
-   "book": "gpugems3",
-   "where": "Ch. 32 Broad-Phase Collision Detection with CUDA",
-   "why": "Uniform grid broad phase with parallel sort, a data-parallel take on spatial hashing."
-  },
-  {
    "book": "gebb-doom",
    "where": "Software chapter, §3D Renderer: Binary Space Partitioning: Theory / Practice",
    "why": "How a precomputed BSP tree gives front-to-back wall order with no depth buffer."
   },
   {
-   "book": "gpbb",
-   "where": "Ch. 59 The Idea of BSP Trees; Ch. 60 Compiling BSP Trees",
-   "why": "BSP trees explained from scratch, then built."
-  },
-  {
    "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
    "by": "NVIDIA",
    "why": "Compare sort and sweep with a parallel spatial subdivision.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
   }
  ],
@@ -272,7 +262,7 @@
    "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
    "by": "NVIDIA",
    "why": "Compare sort and sweep with a parallel spatial subdivision.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda",
    "first": true
   },
@@ -280,14 +270,14 @@
    "title": "Bullet btAxisSweep3Internal.h",
    "by": "Bullet Physics",
    "why": "Follow endpoint swaps as overlapping proxies enter and leave the pair cache.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://github.com/bulletphysics/bullet3/blob/master/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h"
   },
   {
    "title": "Rigid Body Collision",
    "by": "NVIDIA PhysX",
    "why": "Compare broad phases and inspect the material rules for friction and bounce.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
   }
  ],
@@ -296,22 +286,22 @@
    "title": "Box2D manifold.c",
    "by": "Box2D",
    "why": "Inspect polygon separation tests and clipping of the incident edge.",
-   "kind": "doc",
-   "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/manifold.c",
-   "first": true
+   "kind": "docs",
+   "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/manifold.c"
   },
   {
    "title": "SAT (Separating Axis Theorem)",
    "by": "dyn4j",
    "why": "Work through polygon projections and the containment case.",
-   "kind": "doc",
-   "url": "https://dyn4j.org/2010/01/sat/"
+   "kind": "docs",
+   "url": "https://dyn4j.org/2010/01/sat/",
+   "first": true
   },
   {
    "title": "Collision",
    "by": "Box2D",
    "why": "Compare shape casts, distance queries, manifolds and time of impact.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://box2d.org/documentation/md_collision.html"
   }
  ],
@@ -320,9 +310,8 @@
    "title": "Quake III Arena bg_slidemove.c",
    "by": "id Software",
    "why": "Trace plane clipping, crease handling and the step alternative.",
-   "kind": "source",
-   "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/game/bg_slidemove.c",
-   "first": true
+   "kind": "code",
+   "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/game/bg_slidemove.c"
   },
   {
    "kind": "article",
@@ -340,15 +329,16 @@
    "title": "Character Controllers",
    "by": "NVIDIA PhysX",
    "why": "Check sliding, contact offset, slopes and step handling.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/CharacterControllers.html"
   },
   {
    "title": "Using CharacterBody2D/3D",
    "by": "Godot Engine",
    "why": "Compare individual motion queries with the built-in sliding loop.",
-   "kind": "doc",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html"
+   "kind": "docs",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+   "first": true
   },
   {
    "kind": "docs",
@@ -380,14 +370,14 @@
    "title": "Box2D distance.c",
    "by": "Box2D",
    "why": "Trace support vertices, simplex caching and time-of-impact iterations.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
   },
   {
    "title": "Advanced Collision Detection",
    "by": "NVIDIA PhysX",
    "why": "Review CCD passes, thresholds and remaining-time behavior.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
   },
   {
@@ -405,22 +395,22 @@
    "by": "Gino van den Bergen",
    "why": "Study support queries and robust termination in the distance algorithm.",
    "kind": "paper",
-   "doi": "10.1080/10867651.1999.10487502",
-   "first": true
+   "doi": "10.1080/10867651.1999.10487502"
   },
   {
    "title": "Implementing GJK - 2006",
    "by": "Casey Muratori",
-   "why": "Watch the simplex reduced to the region facing the origin.",
+   "why": "A blackboard talk that builds the algorithm from nothing: why the origin matters, and which case is left at each step.",
    "kind": "talk",
    "url": "https://www.youtube.com/watch?v=Qupqu1xe7Io",
-   "year": 2016
+   "year": 2016,
+   "first": true
   },
   {
    "title": "Bullet btGjkEpa2.cpp",
    "by": "Bullet Physics",
    "why": "Compare the GJK search with the expanding polytope used for penetration.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://github.com/bulletphysics/bullet3/blob/master/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2.cpp"
   },
   {

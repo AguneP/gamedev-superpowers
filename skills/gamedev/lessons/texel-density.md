@@ -28,8 +28,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Choose a target texel density per asset class (for example 512 px/m for props near the player, 256 px/m for large or distant surfaces) based on camera distance and screen resolution. Scale UV islands to the target and choose each texture's size as the power of two that the UV area needs at that density. Validate with a checker material in the game camera and with a script that reports px/m per mesh and flags outliers beyond ±25%.
 
-- **Unity:** Use the Mipmaps or Texel density scene debug views where the render pipeline provides them, or assign a checker material to all renderers in a debug scene; check sizes in the Memory Profiler.
-- **Unreal:** Use the Required Texture Resolution and Texture Streaming Accuracy view modes to spot surfaces whose textures are larger or smaller than the screen needs.
+- **Unity:** In URP and HDRP open Window > Analysis > Rendering Debugger and set Rendering > Mipmap Streaming > Debug View to Mip Ratio, which colors surfaces by the pixel density of their textures. Check the UVs themselves with a checker material on all renderers in a debug scene, and sizes in the Memory Profiler.
+- **Unreal:** View Mode > Optimization Viewmodes > Required Texture Resolution compares the loaded texture with what the screen needs. Nanite meshes are not colored in this view (bug UE-98067), so use a checker material for them.
 - **Godot:** Assign a checker StandardMaterial3D with UV1 triplanar off to all meshes in a debug override and compare square sizes from the game camera.
 
 ## Traps
@@ -46,6 +46,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Texels Per Meter](https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429) (Crytek, CRYENGINE 5 docs). A studio target for texel density and how it was applied across assets.
 - [Texel Density](https://learn.foundry.com/modo/content/help/pages/uving/texel_density.html) (Foundry (Modo), docs). Measuring and setting pixels per unit on UV islands.
-- [UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). UV layout tools used to scale islands to a target density.
+- [UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). UV layout tools used to scale islands to a target density.
 - [UDIMs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html) (Blender, manual). How large assets spread one density across several texture tiles.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 6, Texturing). Texture sampling and mipmapping, which decide what density actually reaches the screen.

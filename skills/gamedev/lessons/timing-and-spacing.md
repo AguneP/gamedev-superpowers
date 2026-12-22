@@ -17,7 +17,18 @@ Whenever motion looks floaty, robotic or weightless: jumps, attacks, UI transiti
 
 ## Not when
 
-Do not ease motion that should read as mechanical or constant (conveyor belts, projectiles, a camera following a moving player). Do not lengthen anticipation on player-triggered actions to make them look heavier; lengthen recovery instead.
+Do not ease motion that should read as mechanical or constant (conveyor belts, projectiles). For a camera that follows a moving player use damping, not a tween that starts again every frame. Do not lengthen anticipation on player-triggered actions to make them look heavier; lengthen recovery instead.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Spacing: where the frames sit along the path; even gaps look mechanical.
+- Timing: how many frames the action takes; more frames alone do not add weight.
+- Gravity and jump arc: a floaty jump is usually physics, not animation (see jump-arcs-from-height-and-time).
+- Acceleration of the character: slow starts and stops feel floaty even with good animation.
+- Startup, active and recovery frames: long startup makes attacks sluggish.
+- Contact: hit stop, sound and squash give weight at the moment of impact.
 
 ## Targets and checks
 

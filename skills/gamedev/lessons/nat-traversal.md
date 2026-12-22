@@ -29,9 +29,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 For peer-to-peer or player-hosted sessions, use the platform's NAT traversal service (Steam Networking Sockets / SDR, Epic Online Services P2P, console services, or WebRTC ICE with STUN and TURN) instead of writing your own. Gather candidates (local, server-reflexive via STUN, relay via TURN), punch with simultaneous sends, and fall back to the relay automatically within a few seconds. Log the connection type per session and track the relay rate.
 
-- **Unity:** Use Unity Relay with Netcode for GameObjects (UnityTransport with relay server data), or Steamworks' Networking Sockets via a Steam transport; both handle traversal and relay fallback.
-- **Unreal:** Use the Online Subsystem of the platform (Steam sockets, EOS P2P) through NetDriver configuration; they provide NAT traversal and relays.
-- **Godot:** Use WebRTCMultiplayerPeer with STUN and TURN servers configured in the ICE servers list, or a platform SDK through GDExtension.
+- **Unity:** Use sessions in the Multiplayer Services SDK (com.unity.services.multiplayer), which now contains Relay, with Netcode for GameObjects or Netcode for Entities; or Steamworks' Networking Sockets through a Steam transport. Unity Relay sends all traffic through the relay, while Steam tries the direct path when you allow it.
+- **Unreal:** Set the platform's net driver as GameNetDriver in the NetDriverDefinitions of DefaultEngine.ini: SteamSocketsNetDriver from the Steam Sockets plugin, or /Script/SocketSubsystemEOS.NetDriverEOSBase from Socket Subsystem EOS for peer-to-peer over Epic Online Services. Both bring NAT traversal and relays.
+- **Godot:** Use WebRTCMultiplayerPeer with STUN and TURN servers in the ICE server list. WebRTC works out of the box only in web exports: desktop and mobile builds need the webrtc-native GDExtension. A platform SDK through GDExtension also works.
 
 ## Traps
 
@@ -39,7 +39,7 @@ Shipping without a relay, so a share of players can never connect to each other.
 
 ## In VR
 
-Social VR rooms are often peer-to-peer for voice; relays add latency to voice, so prefer direct paths and measure voice round trip.
+Voice is a large share of a social VR room's traffic. A relay adds a hop to every voice packet, so try the direct path first and measure the voice round trip on both.
 
 ## Sources
 

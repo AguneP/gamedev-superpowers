@@ -60,18 +60,35 @@
    "why": "Nijman adds around thirty small tricks to a shooter live, from bigger bullets to permanence and camera kick, and shows the effect of each."
   },
   {
+   "kind": "article",
+   "title": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made",
+   "by": "Christian Nutt, Chris Remo",
+   "year": 2008,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/game-platforms/gamefest-how-i-halo-3-i-s-lots-and-lots-of-sparks-got-made",
+   "why": "Bungie's lead effects artist Steve Scott takes a big enemy death apart layer by layer, and explains the fade and the spark trick that make fire and debris look solid."
+  },
+  {
    "kind": "paper",
    "title": "Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience",
    "by": "Kieran Hicks, Kathrin Gerling, Patrick Dickinson, Vero Vanden Abeele",
    "year": 2019,
    "venue": "CHI PLAY 2019",
    "doi": "10.1145/3311350.3347171",
-   "why": "A controlled study of how levels of visual juiciness change player experience in the same game."
+   "why": "Two studies with three games. Added effects raised visual appeal every time, but the feeling of competence only under specific circumstances."
   },
   {
    "book": "gamefeel",
    "where": "Polish chapter (effects that sell impacts)",
    "why": "Explains polish as the layer that emphasizes interactions without changing the simulation."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+   "by": "W3C Web Accessibility Initiative",
+   "year": 2025,
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "why": "The accessibility rule behind the flash cap: no more than three flashes in any one second, unless they are small or dim enough."
   }
  ],
  "coyote-time": [
@@ -289,7 +306,7 @@
    "year": 2009,
    "venue": "Morgan Kaufmann, ISBN 9780123116345",
    "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
-   "why": "The only full book on game cameras (3D and 2D): dead zones, damping, collision, look-at."
+   "why": "A whole book on game cameras (3D and 2D): dead zones, damping, collision, look-at."
   }
  ],
  "camera-look-ahead": [

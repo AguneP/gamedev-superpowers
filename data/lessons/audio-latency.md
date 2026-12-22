@@ -1,6 +1,6 @@
 ## The problem: the sound arrives after the hit
 
-A player presses a button and the drum should sound *now*. Between the press and the speaker sit the input stack, the game frame, the audio mixer, a queue of ==audio buffers== and the device's own hardware path. People notice an audio delay between action and sound at roughly **20–30 ms**, and rhythm players notice much less. On many Android phones the total output path used to be over 100 ms.
+A player presses a button and the drum should sound *now*. Between the press and the speaker sit the input stack, the game frame, the audio mixer, a queue of ==audio buffers== and the device's own hardware path. Android's guide asks devices to stay at **20 ms or less** for the way in and out, and says that musicians generally need **10 ms**.
 
 The largest part a game controls is the buffer queue. This lesson explains where the milliseconds come from, how to shrink them without ==underruns==, and how rhythm games stay in sync when the latency cannot be removed.
 

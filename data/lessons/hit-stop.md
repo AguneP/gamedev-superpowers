@@ -1,6 +1,6 @@
 ## Hit stop and the 100 ms budget
 
-A sword swing in an action game is fast: the blade crosses the enemy in two or three frames. At 60 fps that is 33 to 50 ms, below the time it takes the eye to register that two things touched. ==Hit stop== (also called hit-lag or hit pause) holds the attacker and the target still at the moment of contact so the contact becomes visible. Masahiro Sakurai opened his game design video series with it, and Jonasson and Purho's "Juice It or Lose It" uses the same trick to make a breakout ball feel heavy.
+A sword swing in an action game is fast: the blade crosses the enemy in two or three frames. At 60 fps that is 33 to 50 ms, and the frame in which the two touch lasts 17. ==Hit stop== (also called hit-lag or hit pause) holds the attacker and the target still at the moment of contact so the contact becomes visible. Masahiro Sakurai opened his game design video series with it, and Jonasson and Purho's "Juice It or Lose It" uses the same trick to make a breakout ball feel heavy.
 
 The freeze is not free. While it runs, the player's character does not respond. That makes hit stop a spending decision against a ==latency budget==.
 

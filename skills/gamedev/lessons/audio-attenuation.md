@@ -21,13 +21,13 @@ Keep UI, music, narration and the player's own voice 2D; do not give them distan
 
 ## Targets and checks
 
-Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change.
+Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, orbit the camera around a standing character: the volume of a fixed sound must stay the same, and a sound on the right of the screen must stay in the right channel.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility.
+Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled after a fade to zero over the last 20%, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility. In third person take panning from the camera but distance from the character (Wwise: a distance probe; elsewhere: place the listener at the character with the camera's rotation).
 
 - **Unity:** AudioSource: Volume Rolloff = Logarithmic, Min/Max Distance, Spatial Blend = 1; AudioLowPassFilter driven by distance or occlusion; Steam Audio / Meta XR Audio for HRTF.
 - **Unreal:** Sound Attenuation assets (Natural Sound falloff, Attenuation Shape, Focus, Low Pass by distance, Occlusion); MetaSounds for custom curves.
@@ -35,7 +35,7 @@ Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance mat
 
 ## Traps
 
-Linear rolloff for everything. One min/max distance for all sounds. Attaching the listener to the camera in third person, so sounds pan around the camera instead of the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute.
+Linear rolloff for everything. One min/max distance for all sounds. Measuring distance from the camera in third person, so things near the character sound far away and get louder when the camera swings. Let the camera decide left and right, and measure distance from the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute.
 
 ## In VR
 

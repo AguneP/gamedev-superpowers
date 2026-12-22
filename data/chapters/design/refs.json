@@ -41,7 +41,7 @@
    "venue": "AAAI Workshop on Challenges in Game AI",
    "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
    "first": true,
-   "why": "The original six-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples."
+   "why": "The original five-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples."
   },
   {
    "kind": "article",
@@ -136,8 +136,7 @@
    "year": 1987,
    "venue": "SIGGRAPH 1987 (Computer Graphics 21(4))",
    "doi": "10.1145/37402.37407",
-   "why": "Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph.",
-   "first": true
+   "why": "Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph."
   },
   {
    "kind": "paper",
@@ -170,6 +169,16 @@
    "book": "gaipro1",
    "where": "Ch. 28 Beyond the Kung-Fu Circle: A Flexible System for Managing NPC Attacks",
    "why": "Limiting how many enemies attack at once so each attack can be read and answered."
+  },
+  {
+   "kind": "article",
+   "title": "Anatomy of an Enemy Attack in Dark Souls 3",
+   "by": "Jerry Zhang",
+   "year": 2022,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3",
+   "why": "Takes one enemy attack apart into opening pose, signal and strike, with the time each one gives the player.",
+   "first": true
   }
  ],
  "feedback-latency": [
@@ -305,7 +314,7 @@
   },
   {
    "book": "schell3",
-   "where": "Ch. 17 Experiences Can Be Judged by Their Interest Curves",
+   "where": "Ch. 16 Experiences Can Be Judged by Their Interest Curves",
    "why": "Sketching tension over a session to spot flat stretches and missing peaks."
   },
   {
@@ -363,7 +372,7 @@
   },
   {
    "book": "schell3",
-   "where": "Ch. 14 Game Mechanics Must Be in Balance",
+   "where": "Ch. 13 Game Mechanics Must Be in Balance",
    "why": "Balance types such as meaningful choices, skill vs. chance, and reward vs. punishment."
   }
  ],
@@ -416,7 +425,7 @@
   },
   {
    "book": "schell3",
-   "where": "Ch. 12 The Player's Mind Is Driven by the Player's Motivation; Ch. 14 Game Mechanics Must Be in Balance",
+   "where": "Ch. 11 The Player's Mind Is Driven by the Player's Motivation; Ch. 13 Game Mechanics Must Be in Balance",
    "why": "Intrinsic vs. extrinsic motivation and how rewards should be paced."
   }
  ],
@@ -438,7 +447,7 @@
    "year": 2010,
    "venue": "Review of General Psychology 14(2)",
    "doi": "10.1037/a0019440",
-   "why": "A motivational model of engagement: need satisfaction explains healthy and obsessive play better than rewards alone."
+   "why": "A review by the same group: how games satisfy the three needs, and what that means for well-being, immersion and disordered play."
   },
   {
    "kind": "paper",
@@ -468,7 +477,7 @@
    "year": 2005,
    "venue": "ACE 2005",
    "doi": "10.1145/1178477.1178573",
-   "why": "Hunicke's player study of Hamlet in Half-Life: adjustment raised player performance, and most players did not notice it."
+   "why": "What a hidden adjustment must respect so that it does not spoil the game, the Hamlet system, and first results on whether players feel cheated."
   },
   {
    "kind": "article",
@@ -581,7 +590,7 @@
    "year": 2014,
    "venue": "CHI 2014",
    "doi": "10.1145/2556288.2557308",
-   "why": "Compares target gravity, sticky targets, bullet magnetism and others: which ones help weak players without being obvious."
+   "why": "Three studies of five aim assists in a 3D shooter. Most lost their effect once the scene looked like a game; bullet magnetism and a wider aiming area kept working."
   },
   {
    "kind": "paper",

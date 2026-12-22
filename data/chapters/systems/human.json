@@ -8,8 +8,12 @@
   "text": "You hold jump on the keyboard and press the gamepad button too. Should that spend a second jump? An ==action== gives both buttons one meaning. A ==pressed edge== happens when the combined state changes from up to down. Menus can change the active controls, so you also need a rule for buttons held across the switch.",
   "sections": [
    [
+    "When to use it",
+    "Use actions in any game with more than one input device, with controls the player can change, or with different controls for walking, menus and vehicles. The engine's own action system does the merging, so write this by hand only when there is none, or when presses have to be handed to a simulation that runs at its own fixed rate. Read raw keys for typing text and on the screen where players pick new controls."
+   ],
+   [
     "Implementation example",
-    "Hold one control, add the other, then release just one. Jump stays down until both controls are up. Count rising edges separately from how many updates see a held button."
+    "```\nonControl(control, isDown):                 // one call per event, in the order they happened\n    action = bindings[control]\n    before = anyDown(held[action])\n    held[action][control] = isDown\n    after  = anyDown(held[action])\n    if after and not before: presses[action]  += 1\n    if before and not after: releases[action] += 1\n\nfixedUpdate():\n    while presses[JUMP] > 0:                // a tap shorter than a tick is still in here\n        presses[JUMP] -= 1\n        tryJump()\n```\nHold the key, add the gamepad button, let go of one: the action was pressed once and is still down."
    ],
    [
     "Common mistakes",
@@ -37,7 +41,7 @@
    ],
    [
     "Implementation example",
-    "```\nrules = {\n    IDLE: { move: RUN,  jump: AIR, attack: SWING },\n    RUN:  { stop: IDLE, jump: AIR, attack: SWING },\n    AIR:  { land: IDLE },\n    SWING:{ done: IDLE, hurt: STUN },\n}\n\nfunction send(event):\n    next = rules[state][event]\n    if next == none: return\n    state.exit(); state = next; state.enter()\n```"
+    "```\nrules = {\n    IDLE: { move: RUN,  jump: AIR, attack: SWING },\n    RUN:  { stop: IDLE, jump: AIR, attack: SWING },\n    AIR:  { land: IDLE },\n    SWING:{ done: IDLE, hurt: STUN },\n    STUN: { recover: IDLE },\n}\n\nfunction send(event):\n    next = rules[state][event]\n    if next == none: return\n    state.exit(); state = next; state.enter()\n```"
    ],
    [
     "Common mistakes",
@@ -72,8 +76,12 @@
   "text": "The boss enters and the picture flickers between two views. Each camera can propose a shot, but a single ==camera manager== decides which wins. A ==blend== then moves from the current picture to that shot. A longer blend softens the handoff but can leave a fast player outside the frame.",
   "sections": [
    [
+    "When to use it",
+    "Use it as soon as more than one thing wants the camera: following the player, a boss introduction, aiming, a cutscene, a photo mode. With one follow camera and nothing else, a manager is extra code. Engines ship one, so set theirs up before you write your own."
+   ],
+   [
     "Implementation example",
-    "Give normal follow priority 10 and the boss shot 20. Interrupt the blend halfway. Starting from the camera you actually see avoids a jump back to the old target. Decide how equal priorities break ties before changing update order."
+    "```\nupdateCamera(dt):                                // after everything has moved\n    shot = highestPriority(activeShots)          // on a tie, the one switched on last\n    if shot != current:\n        from = shown.copy()                      // what the player sees now, even halfway through a blend\n        current = shot; t = 0\n    t += dt\n    k = shot.blendTime > 0 ? smoothstep(min(1, t / shot.blendTime)) : 1\n    shown = mix(from, current.pose(), k)         // rotation takes the short way round\n    shown = pullInFrontOfWalls(shown, current.lookAt)\n    camera.write(shown)                          // the only place that moves the camera\n```\nFollow has priority 10, the boss shot 20. When the boss dies halfway through the blend, the way back starts from the picture on screen."
    ],
    [
     "Common mistakes",
@@ -357,7 +365,7 @@
    ],
    [
     "Implementation example",
-    "```\nweights = blendSpace.evaluate(speed)                  // e.g. walk 0.4, run 0.6\npose = blend(clips, weights, normalizedTime)\nfor foot in [left, right]:\n    hit = raycast(foot.position + up * 0.5, down, 1.0)\n    target = hit.point + up * footHeight\n    (hipAngle, kneeAngle) = twoBoneIK(thigh, shin, target)\npelvis.y -= max(0, footOffsetLeft, footOffsetRight)\n```"
+    "```\nweights = blendSpace.evaluate(speed)                  // e.g. walk 0.4, run 0.6\npose = blend(clips, weights, sharedStridePhase)\nfor foot in [left, right]:\n    hit = raycast(foot.position + up * 0.5, down, 1.0)\n    foot.target = hit.point + up * footHeight\n    foot.drop   = max(0, foot.position.y - foot.target.y)   // how far the ground is below the clip\npelvis.y -= smooth(max(left.drop, right.drop))        // hips first, or the lower leg cannot reach\nfor foot in [left, right]:\n    (hipAngle, kneeAngle) = twoBoneIK(thigh, shin, foot.target, kneeHint)\n```"
    ],
    [
     "Common mistakes",
@@ -477,7 +485,7 @@
    ],
    [
     "Implementation example",
-    "```\nstruct SaveV3 { int version = 3; Guid playerId; Vec3 pos; int gold; List<Guid> openedChests; Settings settings; }\nsave(state):\n    bytes = serialize(toSave(state)); bytes += checksum(bytes)\n    write(\"slot1.tmp\", bytes); flush()\n    atomicRename(\"slot1.tmp\", \"slot1.sav\")       // old save survives any crash before this line\nload():\n    d = read(\"slot1.sav\"); if not checksumOk(d): d = read(\"slot1.bak\")\n    while d.version < CURRENT: d = migrate[d.version](d)   // v1 -> v2 -> v3\n```"
+    "```\nstruct SaveV3 { int version = 3; Guid playerId; Vec3 pos; int gold; List<Guid> openedChests; Settings settings; }\nsave(state):\n    bytes = serialize(toSave(state)); bytes += checksum(bytes)\n    write(\"slot1.tmp\", bytes); flushToDisk()\n    if checksumOk(read(\"slot1.sav\")): copy(\"slot1.sav\", \"slot1.bak\")   // only a good save becomes the backup\n    atomicRename(\"slot1.tmp\", \"slot1.sav\")       // old save survives any crash before this line\nload():\n    d = read(\"slot1.sav\"); if not checksumOk(d): d = read(\"slot1.bak\")\n    while d.version < CURRENT: d = migrate[d.version](d)   // v1 -> v2 -> v3\n```"
    ],
    [
     "Common mistakes",
@@ -508,8 +516,12 @@
   "text": "A patch changes inventory slots from numbers to item names. An old save still parses, but the sword becomes a potion. A ==schema version== tells the loader how to interpret those bytes. A ==migration== converts one known layout to the next before gameplay reads it. Every released version adds fixtures you must keep testing.",
   "sections": [
    [
+    "When to use it",
+    "From the first public build, demo and early access included, because that is when saves you cannot recall start to exist. Write a migration whenever the meaning of stored data changes: a renamed field, a new unit, another kind of ID, a split or merged value. A change that only affects how things look needs none. If a save holds a handful of settings, a missing value with a sensible default is enough."
+   ],
+   [
     "Implementation example",
-    "Version 1 stores item 2. The old catalog says 2 meant sword. Version 2 stores the stable key sword. Version 3 adds quantity, defaulting to one. Running both conversions preserves the item even if today’s catalog is sorted differently."
+    "```\nCURRENT = 3\nOLD_ITEMS_V1 = { 1: \"potion\", 2: \"sword\" }        // a frozen copy of the old catalog, never edited\n\nmigrate = {\n    1: save -> items become OLD_ITEMS_V1[id],     // 2 becomes \"sword\"\n    2: save -> items become { name, count: 1 },   // \"sword\" becomes one sword\n}\n\nload(bytes):\n    save = parse(bytes)\n    if save.version > CURRENT: return Error(\"made by a newer version\")   // leave the file alone\n    while save.version < CURRENT:\n        from = save.version\n        save = migrate[from](save); save.version = from + 1\n    if not valid(save): return Error(\"damaged\")                          // keep the original file\n    return save                                   // the game only ever sees the newest shape\n```\nThe sword stays a sword even when today's catalog is sorted another way, because the first step reads the old catalog."
    ],
    [
     "Common mistakes",
@@ -536,8 +548,12 @@
   "text": "A patrol script waits at a gate and the whole game freezes. A ==virtual machine== reads small instructions from a program. Each guard owns a ==program counter== and can yield until the next tick while other guards continue. An instruction budget bounds runaway loops, but expensive host calls still need limits.",
   "sections": [
    [
+    "When to use it",
+    "Use a script machine when designers or players write behavior that must pause and resume, when a new script should not need a rebuild of the game, or when a broken script must not freeze everything. If programmers write all the behavior, coroutines in the engine's own language do the same with better tools. For a full language, embed Lua before you design one; writing your own pays off for a small set of commands such as move, wait, say and jump."
+   ],
+   [
     "Implementation example",
-    "Let two guards share MOVE, WAIT and JUMP instructions. Advance the counter before waiting so a resumed guard does not restart the pause. Change the jump destination to itself and watch a bounded interpreter return control to the game."
+    "```\npatrol = [ MOVE a, WAIT 1.0, MOVE b, WAIT 2.0, JUMP 0 ]     // one program, shared by every guard\n\ntick(guard, dt):\n    guard.wait -= dt\n    if guard.wait > 0: return\n    guard.wait = 0\n    repeat BUDGET times:                    // 100 is plenty for a patrol\n        op, arg = program[guard.pc]\n        if op == END: return\n        guard.pc += 1                       // move on first, or the resumed guard waits again\n        if op == MOVE: guard.goTo(arg)\n        if op == JUMP: guard.pc = arg\n        if op == WAIT: guard.wait = arg; return     // yield until a later tick\n    warn(\"budget used up at\", guard.pc)     // continue from here on the next tick\n```\nEach guard has only its own `pc` and `wait`. A script that jumps to itself burns its 100 steps, gives control back, and the other guards walk on."
    ],
    [
     "Common mistakes",
@@ -569,11 +585,11 @@
    ],
    [
     "Implementation example",
-    "```\nFRAC = 16; ONE = 1 << FRAC                 // 16.16 like DOOM\nfromInt(i)   = i << FRAC\ntoFloat(x)   = x / ONE                      // display only\nmul(a, b)    = (int64(a) * b) >> FRAC       // widen first or it overflows\ndiv(a, b)    = (int64(a) << FRAC) / b\n\nANGLES = 8192\nsinTable = [round(sin(2*pi*i/ANGLES) * ONE) for i in 0..ANGLES-1]   // built offline\nsinFixed(angle) = sinTable[(angle >> SHIFT) & (ANGLES - 1)]\n\n// position update in a lockstep tick\npos += mul(vel, DT_FIXED)\n```"
+    "```\nFRAC = 16; ONE = 1 << FRAC                 // 16.16 like DOOM\nfromInt(i)   = i << FRAC\ntoFloat(x)   = x / ONE                      // display only\nmul(a, b)    = (int64(a) * b + HALF) >> FRAC   // widen first or it overflows; HALF = 1 << (FRAC - 1) rounds\ndiv(a, b)    = (int64(a) << FRAC) / b\n\nANGLES = 8192\nsinTable = [round(sin(2*pi*i/ANGLES) * ONE) for i in 0..ANGLES-1]   // built offline\nsinFixed(angle) = sinTable[(angle >> SHIFT) & (ANGLES - 1)]\n\n// position update in a lockstep tick\npos += mul(vel, DT_FIXED)\n```"
    ],
    [
     "Common mistakes",
-    "Multiplying two 32-bit fixed values in 32 bits, which overflows for anything above 1.0 x 1.0 in magnitude ranges. Picking one scale for everything, so world positions overflow while small velocities round to zero. Converting from float at runtime inside the simulation, which brings back float differences. Mixing signed shifts and rounding modes across compilers. Building the lookup table at startup with the platform sin(), which can differ by machine, instead of shipping it as data. Note that the released Linux DOOM source divides via double in FixedDiv2, so even classic 'fixed-point' code is not automatically float-free."
+    "Multiplying two 16.16 values in 32 bits, which overflows as soon as the result reaches 0.5, because the raw product carries 32 fractional bits. Picking one scale for everything, so world positions overflow while small velocities round to zero. Converting from float at runtime inside the simulation, which brings back float differences. Mixing signed shifts and rounding modes across compilers. Building the lookup table at startup with the platform sin(), which can differ by machine, instead of shipping it as data. Note that the released Linux DOOM source divides via double in FixedDiv2, so even classic 'fixed-point' code is not automatically float-free."
    ]
   ],
   "related": [

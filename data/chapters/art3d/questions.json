@@ -98,13 +98,13 @@
   "why": "Each mip halves the resolution, so pixels from adjacent strips merge once a strip is only a few texels tall. Padding (or authored dilation) keeps distant mips clean; tangent space and compression do not move colors between strips."
  },
  "topology-for-deformation": {
-  "question": "A character's elbow pinches to half its thickness at 120° bend. The modeler placed one edge loop exactly at the joint, and weights go 50/50 on that loop. What is the most effective topology fix?",
+  "question": "At a 120° bend a character's elbow is only half as thick. The single loop on the joint follows both arm bones half and half. The modeler adds a loop on each side; the bend looks rounder, but its middle is still half as thick. What fixes the middle?",
   "answers": [
-   "Add two or three loops spread across the joint and grade the weights across them",
-   "Move the single loop slightly toward the forearm so it is off the pivot",
-   "Increase the subdivision level of the whole arm so it has more vertices everywhere"
+   "Tie the middle loop to a helper bone that turns half the angle",
+   "Add four more loops and grade the weights evenly across all of them",
+   "Raise the limit from four bones per vertex to eight in the import settings"
   ],
-  "why": "One loop must absorb the whole fold, so it collapses. Several loops share the bend, and graded weights let each one rotate a little; moving one loop or subdividing evenly does not distribute the bend."
+  "why": "A ring that follows two bones half and half lands on the straight line between them and shrinks to half at 120°, however many loops stand beside it. A helper bone at half the angle turns the ring as a whole, so it keeps its size. More bones per vertex change nothing when only two bones pull."
  },
  "normal-map-baking": {
   "question": "A baked crate shows a thin dark line along every edge where the low-poly faces meet at 90°, even though the high poly has smooth bevels there. The low poly uses hard edges at those corners and one continuous UV island. What is the fix?",

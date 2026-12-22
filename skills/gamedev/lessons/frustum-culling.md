@@ -28,8 +28,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.
 
-- **Unity:** Automatic. Fix bounds: Renderer.localBounds, SkinnedMeshRenderer.updateWhenOffscreen, Mesh.RecalculateBounds after procedural edits. Occlusion Culling window for baked occlusion.
-- **Unreal:** Automatic (plus HZB occlusion). Fix with Bounds Scale or custom bounds on the component; 'show Bounds' to inspect.
+- **Unity:** Automatic. Fix bounds: Renderer.localBounds, SkinnedMeshRenderer.updateWhenOffscreen, Mesh.RecalculateBounds after procedural edits. Occlusion culling is a separate feature (GPU occlusion culling in URP and HDRP).
+- **Unreal:** Automatic. HZB is a separate occlusion option. Fix with Bounds Scale or custom bounds on the component; 'show Bounds' to inspect.
 - **Godot:** Automatic. GeometryInstance3D.custom_aabb or extra_cull_margin for shader-displaced meshes.
 
 ## Traps

@@ -24,7 +24,7 @@
      "Shrink decal box depth to 1 mm so the projector never clips neighboring corner walls",
      "Disable mipmaps on decal textures so stretched grazing UVs sample sharper texels"
     ],
-    "why": "Box projection projects straight along one local axis, so faces nearly parallel to that axis smear texels sideways. Checking dot(surfaceNormal, decalForward) cleanly clips perpendicular surfaces."
+    "why": "Box projection projects straight along one local axis, so faces nearly parallel to that axis smear texels sideways. Checking dot(surfaceNormal, -decalForward) cleanly clips perpendicular surfaces."
    }
   ]
  },
@@ -78,7 +78,7 @@
   "why": "Thresholding can discard every contribution. Preserve a valid winner or a defined base before dividing.",
   "practice": [
    {
-    "question": "In a height-blended terrain shader, reducing the height contrast parameter from 0.2 toward 0.001 makes the transition look better up close—what visual artifact appears at distance?",
+    "question": "In a height-blended terrain shader, reducing the blend window from 0.2 toward 0.001 makes the transition look better up close—what visual artifact appears at distance?",
     "answers": [
      "Hard binary transitions alias and shimmer because mipmapped height averages still switch abruptly",
      "The two layers blend 50/50 uniformly across the entire terrain regardless of painted weights",
@@ -100,7 +100,7 @@
    {
     "question": "You add procedural UV jitter inside sampleNoTile(tex, uv) using floor(uv), and ugly 1-pixel shimmering seams appear along every tile boundary. Why?",
     "answers": [
-     "Discontinuous UV jumps spike ddx/ddy derivatives, picking the coarsest 1x1 mip at seams",
+     "Discontinuous UV jumps spike ddx/ddy derivatives, picking an excessively coarse mip at seams",
      "Integer discontinuities from floor(uv) wrap bilinear filter taps across opposite borders",
      "Adding random cell offsets disables hardware anisotropic filtering along tile boundaries"
     ],
@@ -164,7 +164,7 @@
      "Raising isotropic roughness to 0.8 while stretching the albedo texture's horizontal UVs 4x",
      "Layering a thin-film iridescence lobe with a 400 nm thickness map aligned to the brush grain"
     ],
-    "why": "Isotropic NDFs assume symmetric microfacets and always yield circular highlights. Anisotropic GGX stretches the normal distribution along one tangent axis, producing realistic elongated reflections on brushed metal, hair, and satin."
+    "why": "An isotropic distribution has no preferred brush direction. Geometry and viewing angle can still stretch a highlight. Anisotropic GGX stretches the normal distribution along one tangent axis, producing realistic elongated reflections on brushed metal, hair, and satin."
    }
   ]
  },
@@ -202,7 +202,7 @@
      "It converts perceptual roughness to alpha before the lookup",
      "It makes the lobe brighter near grazing angles"
     ],
-    "why": "E_avg is the cosine-weighted average of E, so the integral over the light directions comes out as (1 − E_avg) and divides away."
+    "why": "E_avg is the cosine-weighted average of E, so the integral over the light directions comes out as π (1 − E_avg) and divides away."
    },
    {
     "question": "After adding the lobe with Fresnel = 1, a rough gold-like metal looks pale and too bright. What is missing?",

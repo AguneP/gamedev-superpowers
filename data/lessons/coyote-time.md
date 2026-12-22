@@ -11,9 +11,9 @@ if (justPressedJump && isGrounded) {
 Playtest it for 60 seconds and players will immediately complain: **"The jump button didn't work!"**
 
 The button *did* work. The bug is biology, not code:
-- Visual-motor latency for a human player is **~150–250 ms**.
+- Simple visual reaction time is about **213 ms** in healthy adults ([Woods et al., 2015](https://doi.org/10.3389/fnhum.2015.00131)). Nobody can see the edge and then press, so the press is aimed ahead of time.
 - At 60 fps, a single frame is only **16.67 ms**.
-- When a player runs at full speed toward a cliff edge and aims to jump "right at the lip," their thumb routinely lands **2 to 5 frames (33–83 ms) after** their feet have already left the collider.
+- When a player runs at full speed toward a cliff edge and aims to jump "right at the lip," an aimed press that is only **2 to 5 frames (33–83 ms)** late already comes after their feet have left the collider.
 - Under a strict `isGrounded` check, that press is silently thrown away and the player plunges into the pit.
 
 **Coyote time** (named after Wile E. Coyote running briefly over thin air) keeps the jump legal for a short grace window—typically **80–120 ms**—after walking off a ledge.
@@ -36,6 +36,7 @@ struct JumpController {
     float coyoteTimer = 0.0f;
     float bufferTimer = 0.0f;
     bool  wasJumping  = false;
+    bool  cutReady    = false; // this jump may still be cut short
 
     void step(float dt, bool grounded, bool jumpPressed, bool jumpHeld, float& vy) {
         // 1. Refresh coyote timer ONLY while grounded and not on the takeoff frame.
@@ -58,6 +59,7 @@ struct JumpController {
             coyoteTimer = 0.0f; // prevents free double-jump during coyote window!
             bufferTimer = 0.0f; // prevents firing again on the next frame!
             wasJumping  = true;
+            cutReady    = true;
         }
 
         // 4. Clear takeoff lock once upward velocity separates from floor
@@ -65,9 +67,10 @@ struct JumpController {
             wasJumping = false;
         }
 
-        // 5. Variable jump height: releasing jump while rising trims upward speed
-        if (!jumpHeld && vy > 0.0f) {
+        // 5. Variable jump height: letting go while rising trims upward speed, ONCE per jump
+        if (cutReady && !jumpHeld && vy > 0.0f) {
             vy *= CUT_MULT;
+            cutReady = false;
         }
     }
 };
@@ -92,5 +95,5 @@ struct JumpController {
 
 - **Forgetting to expire `coyoteTimer = 0` on takeoff:** If a player jumps *before* leaving the ground and taps jump again within 100 ms, a stale coyote timer grants an unintended double jump.
 - **Ground check still reporting `true` on frame 1 of a jump:** Because collision probes often run before vertical velocity moves the capsule off the floor, `grounded` can still be `true` on the takeoff tick and immediately refill `coyoteTimer`. Track a `wasJumping` guard or check `vy <= 0`.
-- **Counting frames instead of seconds:** `coyoteFrames = 6` gives 100 ms at 60 Hz, **41 ms at 144 Hz** (feels broken on gaming monitors), and **200 ms at 30 Hz**. Always decrement by `dt`.
+- **Counting frames instead of seconds:** `coyoteFrames = 6` gives 100 ms at 60 Hz, **42 ms at 144 Hz** (feels broken on gaming monitors), and **200 ms at 30 Hz**. Always decrement by `dt`.
 - **Snapping into the falling animation on airborne frame 1:** Switching to a falling pose the instant `grounded` turns false makes a valid coyote jump look like a glitch. Hold the run pose for 2–3 frames (or until `vy` exceeds a small downward threshold).

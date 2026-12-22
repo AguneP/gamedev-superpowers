@@ -126,12 +126,12 @@
      "when": "1999 → (Quake III, Source)",
      "idea": "Server simulates truth and broadcasts world snapshots; clients render remote entities ~100 ms in the past.",
      "cost": "moderate bandwidth, smooth remote motion",
-     "good": "cheat-resistant, immune to packet jitter for remote actors",
+     "good": "cheat-resistant, hides ordinary packet jitter for remote actors",
      "bad": "local player feels sluggish unless paired with client-side prediction"
     },
     {
      "name": "Client-side prediction + lag compensation",
-     "when": "2000 → (Counter-Strike, Overwatch)",
+     "when": "1996 → (QuakeWorld), with hit rewind since Half-Life",
      "idea": "Predict own movement immediately, reconcile against server snapshots, and rewind server hitboxes on shots.",
      "cost": "server history buffers + shared move code",
      "good": "responsive FPS/action controls even at 80–120 ms ping",
@@ -154,7 +154,7 @@
    ],
    [
     "Implementation example",
-    "```\n// client, every fixed tick\ninput = sample(); input.seq = nextSeq++\nstate = simulate(state, input, tickDt)        // same function the server runs\npending.push(input); send(input)\n// client, when a server snapshot arrives\nonServerState(s):\n    state = s.state\n    pending.removeWhere(i => i.seq <= s.lastProcessedSeq)\n    for i in pending: state = simulate(state, i, tickDt)   // replay what the server has not seen\n    renderOffset += oldRenderedPos - state.pos             // then decay renderOffset to zero over ~100 ms\n```"
+    "```\n// client, every fixed tick\ninput = sample(); input.seq = nextSeq++\nstate = simulate(state, input, tickDt)        // same function the server runs\npending.push(input); send(input)\n// client, when a server snapshot arrives\nonServerState(s):\n    oldPos = state.pos\n    state = s.state\n    pending.removeWhere(i => i.seq <= s.lastProcessedSeq)\n    for i in pending: state = simulate(state, i, tickDt)   // replay what the server has not seen\n    renderOffset += oldPos - state.pos                     // draw at state.pos + renderOffset, decay it to zero over ~100 ms\n```"
    ],
    [
     "Common mistakes",
@@ -182,7 +182,7 @@
   "name": "Tick rate and bandwidth budgets",
   "level": "core",
   "tagline": "Every extra snapshot per second costs bytes for every player",
-  "text": "Players argue about ==tick rate== because they can feel it: on a 20 Hz server the enemy you shoot is drawn from older snapshots than on a 128 Hz one. The tick rate is how many times per second the server simulates and, usually, how often it sends a ==snapshot== of the world to each client. Clients then show remote players slightly in the past, blending between the last two snapshots, so a slower rate means seeing enemies further behind where they are. Valve's Source games run 66 ticks for Counter-Strike: Source and Team Fortress 2 and show remote players about 100 ms in the past by default; Overwatch raised its rate to 63 Hz in 2016, and VALORANT runs 128-tick servers.\n\nThe bill is bandwidth and CPU. Each snapshot carries every relevant player, so per-client traffic grows with tick rate times player count, and the server pays it once per client. The demo does the arithmetic: 16 players at 30 Hz is a modest stream, while 100 players at 128 Hz blows past any reasonable ==bandwidth budget==. That is why large games lower the rate for distant players, send only what changed and choose 20–30 Hz on purpose.",
+  "text": "Players argue about ==tick rate== because they can feel it: on a 20 Hz server the enemy you shoot is drawn from older snapshots than on a 128 Hz one. The tick rate is how many times per second the server simulates and, usually, how often it sends a ==snapshot== of the world to each client. Clients then show remote players slightly in the past, blending between the last two snapshots, so a slower rate means seeing enemies further behind where they are. Valve's Source games run 66 ticks for Counter-Strike: Source and Team Fortress 2 and show remote players about 100 ms in the past by default; Overwatch went from 21 to 63 updates a second on PC in 2016, and VALORANT runs 128-tick servers.\n\nThe bill is bandwidth and CPU. Each snapshot carries every relevant player, so per-client traffic grows with tick rate times player count, and the server pays it once per client. The demo does the arithmetic: 16 players at 30 Hz is a modest stream, while 100 players at 128 Hz blows past any reasonable ==bandwidth budget==. That is why large games lower the rate for distant players, send only what changed and choose 20–30 Hz on purpose.",
   "sections": [
    [
     "When to use it",
@@ -250,7 +250,7 @@
   "name": "Lag compensation (server rewind)",
   "level": "core",
   "tagline": "check the shot against what the shooter actually saw",
-  "text": "In a server-authoritative shooter, each client sees other players slightly in the past: their positions arrive with network latency and are then interpolated (Source's default is about 100 ms behind). If the server tested shots against current positions, players would have to lead targets by their ping. ==Lag compensation== fixes this: the server keeps a short ==hitbox history== of every player, and when a shot command arrives it ==rewinds== the targets to where the shooter saw them (current time minus latency minus interpolation delay), runs the hit test, then restores them.\n\nBernier described this for Half-Life in 2001, Source exposes it as CLagCompensationManager with one second of history by default, and Overwatch and VALORANT discuss tuning it. In the demo, the server that checks current positions misses every perfect shot; the one that rewinds 220 ms hits all of them. The trade-off is that the victim can be hit after reaching cover on their own screen, because the shooter's view was older. Games cap how far back they will rewind and often reduce or drop compensation for very high pings.",
+  "text": "In a server-authoritative shooter, each client sees other players slightly in the past: their positions arrive with network latency and are then interpolated (Source's default is about 100 ms behind). If the server tested shots against current positions, players would have to lead targets by their ping. ==Lag compensation== fixes this: the server keeps a short ==hitbox history== of every player, and when a shot command arrives it ==rewinds== the targets to where the shooter saw them (the current time minus the full round trip and the interpolation delay), runs the hit test, then restores them.\n\nBernier described this for Half-Life in 2001, Source exposes it as CLagCompensationManager with one second of history by default, and Overwatch and VALORANT discuss tuning it. In the demo, the server that checks current positions misses every perfect shot; the one that rewinds 220 ms hits all of them. The trade-off is that the victim can be hit after reaching cover on their own screen, because the shooter's view was older. Games cap how far back they will rewind and often reduce or drop compensation for very high pings.",
   "sections": [
    [
     "When to use it",
@@ -378,7 +378,7 @@
    ],
    [
     "Implementation example",
-    "```\ntick = 0\nloop:\n    sendInput(localInput(), forTick = tick + INPUT_DELAY)\n    while not haveAllInputs(tick):\n        pumpNetwork()                         // stall here if a peer is late\n    for p in playersSortedById:\n        applyInput(p, inputs[tick][p])\n    simulate(FIXED_DT)                         // fixed step, seeded rng, no floats in state\n    replay.append(inputs[tick])\n    if tick % 30 == 0:\n        h = hash(gameState)\n        sendHash(tick, h)\n        if peerHash(tick) != h: desync(tick)\n    tick += 1\n```"
+    "```\ntick = 0\n# ticks 0 .. INPUT_DELAY-1 start with empty inputs for every player\nloop:\n    sendInput(localInput(), forTick = tick + INPUT_DELAY)\n    while not haveAllInputs(tick):\n        pumpNetwork()                         // stall here if a peer is late\n    for p in playersSortedById:\n        applyInput(p, inputs[tick][p])\n    simulate(FIXED_DT)                         // fixed step, seeded rng, no floats in state\n    replay.append(inputs[tick])\n    if tick % 30 == 0:\n        h = hash(gameState)\n        sendHash(tick, h)\n        if peerHash(tick) != h: desync(tick)\n    tick += 1\n```"
    ],
    [
     "Common mistakes",
@@ -430,7 +430,7 @@
    ],
    [
     "Implementation example",
-    "```\ndef advance(frame):\n    for f, real in received_remote_inputs():\n        if predicted[f] != real and f < frame:\n            rollback_to = min(rollback_to, f)\n        confirmed[f] = real\n    if rollback_to < frame:\n        state = saved[rollback_to]\n        for f in range(rollback_to, frame):\n            saved[f] = state\n            state = step(state, local[f - DELAY], remote_or_guess(f))\n    saved[frame] = state\n    state = step(state, local[frame - DELAY], remote_or_guess(frame))\n```"
+    "```\ndef advance(frame):\n    rollback_to = frame\n    for f, real in received_remote_inputs():\n        confirmed[f] = real\n        if f < frame and used[f] != real:          # we simulated f with a wrong guess\n            rollback_to = min(rollback_to, f)\n    if rollback_to < frame:\n        state = saved[rollback_to]\n    for f in range(rollback_to, frame + 1):        # redo the wrong frames, then the new one\n        saved[f] = state\n        used[f] = confirmed.get(f, last_confirmed_input())\n        state = step(state, local[f - DELAY], used[f])\n```"
    ],
    [
     "Common mistakes",

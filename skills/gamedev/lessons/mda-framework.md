@@ -44,7 +44,7 @@ Physical effort and comfort are part of the aesthetics in VR: the same mechanics
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [MDA: A Formal Approach to Game Design and Game Research](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) (Robin Hunicke, Marc LeBlanc, Robert Zubek, 2004). The original six-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples.
+- [MDA: A Formal Approach to Game Design and Game Research](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) (Robin Hunicke, Marc LeBlanc, Robert Zubek, 2004). The original five-page paper: mechanics, dynamics, aesthetics, the eight kinds of fun and worked examples.
 - [The Chemistry Of Game Design](https://www.gamedeveloper.com/design/the-chemistry-of-game-design) (Daniel Cook, 2007). Skill atoms give a concrete way to model dynamics as loops the player learns.
 - [Rules of Play: Game Design Fundamentals](https://mitpress.mit.edu/9780262240451/rules-of-play/) (Katie Salen, Eric Zimmerman, 2003, Unit 2 Rules and Unit 3 Play (emergence, systems)). How simple formal rules produce complex play, the foundation for reading dynamics.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Lens chapters on experience and the elemental tetrad). A designer's toolkit for turning a target experience into mechanics, story, aesthetics and technology.

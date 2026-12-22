@@ -20,7 +20,7 @@ Don't run a remix matrix when the core mechanic is already chosen, or when the r
 
 ## Targets and checks
 
-Keep a table with at least 20 raw pairings, each scored 1-5 for familiarity (graspable in 10 seconds) and twist depth (changes decisions every minute). Graybox the top two only. Show a new player 30 seconds of play and ask them to state the rule; at least 4 of 5 should get it. Then count the distinct strategies 5 players use in 5 minutes; if the twist is real you should see at least 3.
+Keep a table with at least 20 raw pairings, each scored 1-5 for familiarity (graspable in 10 seconds) and twist depth (changes decisions every minute). Graybox the top two only. Show a new player 30 seconds of play and ask them to state the rule; at least 4 of 5 should get it. Then count the distinct strategies 5 players use in 5 minutes; if the twist is real you should see at least 3. You cannot play the part of a new player. Prepare the build and the questions, and ask the person you work for to run the test.
 
 ## Reference design
 
@@ -45,6 +45,7 @@ Strong VR remixes pair a classic physical verb (bowling, archery, climbing) with
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Atypical Combinations and Scientific Impact](https://doi.org/10.1126/science.1240474) (Brian Uzzi, Satyam Mukherjee, Michael Stringer, Ben Jones, 2013, Results: Conventionality and Novelty). Empirical proof across 17.9M works that breakthroughs mix strong conventional grounding with one atypical pairing.
+- [How to find amazing game ideas](https://www.youtube.com/watch?v=0m60QbT85Tc) (Mark Brown (Game Maker's Toolkit)). Where designers got their ideas, with many games as examples: from other games, from a mix of genres, and from one new mechanic.
 - [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, The Game Begins With an Idea). Structured ideation techniques for generating, remixing and filtering original game concepts.
-- [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapters 4–6, Mechanics & Mashups). Exercises for colliding familiar game genres and inverting core assumptions.
-- [A Theory of Fun for Game Design, 2nd ed.](https://www.theoryoffun.com/) (Raph Koster, 2013, Chapters 3–5, What Games Are & Pattern Learning). Explains why players need recognizable patterns before a novel twist feels rewarding rather than confusing.
+- [A Theory of Fun for Game Design, 2nd ed.](https://www.theoryoffun.com/) (Raph Koster, 2013, Chapter 3, What Games Are, and Chapter 4, What Games Teach Us). Explains why players need recognizable patterns before a novel twist feels rewarding rather than confusing.
+- [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 12, Learning an Unfamiliar Genre, and Chapter 14, Adding and Subtracting Mechanics). Exercises that take a known game apart and put one foreign mechanic in.

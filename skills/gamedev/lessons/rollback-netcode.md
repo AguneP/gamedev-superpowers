@@ -19,6 +19,16 @@ Two to a few players with tight timing and a small, deterministic state: fightin
 
 Do not use rollback for many-player games, large physics worlds or anything whose state is too big to save and re-simulate several times per frame; use client/server prediction instead.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Input delay: length and visibility of rollbacks against how heavy the controls feel.
+- Rollback window: the highest latency you support against the CPU cost of the worst frame.
+- Time synchronisation between the peers: one player seeing all the rollbacks.
+- Save, load and step cost: hitches when a rollback runs.
+- Display latency (render queue, vsync): if inputs feel late offline too, netcode is not the cause.
+
 ## Shipping bar
 
 What a shipped version does that a first working version leaves out: GGPO hides latency with input delay and rollback together: delay local input by as many frames as the game tolerates and roll back only for the latency beyond that. Its guide says most intermediate fighting game players notice more than 1 frame of delay, while board and puzzle games can take 4 or 5. The game has to save, load and advance one frame without rendering it, and advance from the inputs the library returns, not from the controller.
@@ -42,7 +52,7 @@ Make the gameplay simulation deterministic and separable from rendering, with sa
 
 - **Unity:** Keep the simulation in plain C# structs stepped by your own fixed tick and render from its state; use a library such as a GGPO port or Photon Quantum, which is built around rollback.
 - **Unreal:** Unreal's replication is not rollback-based; run the fight simulation in a deterministic module you step yourself (or use a rollback plugin) and drive actors from its state.
-- **Godot:** Run the deterministic simulation in your own fixed-step loop or use a rollback addon such as the community 'Godot Rollback Netcode' plugin; avoid physics engine state in the rolled-back part.
+- **Godot:** Run the deterministic simulation in your own fixed-step loop, or start from an addon: netfox has rollback for Godot 4 with a server, and Snopek's Godot Rollback Netcode is peer to peer but its Godot 4 version is still marked alpha. Keep physics engine state out of the rolled-back part.
 
 ## Traps
 

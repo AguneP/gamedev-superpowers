@@ -124,7 +124,7 @@
    "Halve headset refresh rate from 90 Hz to 45 Hz globally and rely on rotational timewarp for output",
    "Apply aggressive mesh LOD bias outside the central 20 degrees while keeping 1x1 pixel shading uniform"
   ],
-  "why": "Human cone density peaks sharply inside the central ~5-10 degrees and falls off steeply toward the periphery. Variable-rate shading (VRS) / multi-resolution foveation slashes fragment work by 30-50% in peripheral tiles where the eye barely notices.",
+  "why": "Sharp vision covers only a few degrees around the point you look at. In a 2x2 tile the GPU shades one pixel in four, in a 4x4 tile one in sixteen, so most of the saving comes from the edges, where the eye barely notices.",
   "practice": [
    {
     "question": "Aggressive Fixed Foveated Rendering saves 3 ms on GPU, yet players notice blocky shimmering text whenever they glance toward corner HUD panels without rotating their head. Why does Eye-Tracked Foveated Rendering fix this?",

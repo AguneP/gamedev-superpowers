@@ -72,7 +72,7 @@ hitch.frame(110_000_000)
 assert (hitch.ticks, hitch.dropped, hitch.credit) == (5, 1, 600_000_000)
 ```
 
-All three runs print 60 ticks and a peak of 2.417 m. At 144 Hz the first picture arrives before the first tick. Move the line that clears `pending` outside the loop so it runs at the end of every frame. Only the 144 Hz test loses the jump.
+All three runs print 60 ticks and a peak of 2.417 m. At 144 Hz the first picture arrives before the first tick. At 60 Hz it does too, by less than a nanosecond, because 1/60 of a second does not fit into whole nanoseconds. Move the line that clears `pending` outside the loop so it runs at the end of every frame. The 30 Hz test still passes, while the 60 and 144 Hz tests lose the jump.
 
 ## What the player sees between ticks
 

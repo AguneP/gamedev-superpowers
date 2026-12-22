@@ -20,6 +20,17 @@ Use it in replayable action games where pacing matters more than authored encoun
 
 Do not use a director in games whose appeal is mastering fixed encounters (soulslikes, speedrun-focused games). Do not use it to hide unfair difficulty; it should shape pacing, not rubber-band skill.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- What raises and lowers intensity: with damage alone, strong players never reach a peak.
+- Peak, fade and relax lengths: the rhythm. Too long a relax is the usual cause of 'boring between waves'.
+- Wave size and make-up: how hard the peak is, and whether two runs feel different.
+- Where enemies come from: out of view, ahead or behind, and with a sound that announces them. Enemies appearing in view is a spawn-point problem, not a pacing one.
+- Items: health and ammo placed for the team's state soften a run without touching the enemies.
+- Base difficulty: weak players overwhelmed in every phase need a different difficulty, not a different rhythm.
+
 ## Targets and checks
 
 Log per session: time in each phase, intensity curve, deaths, and time spent 'bored' (no enemies, low intensity) and 'overwhelmed' (intensity near 1). Compare strong and weak player sessions; both should show peaks and valleys. Check no spawn ever happens inside the view frustum. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -28,7 +39,7 @@ Log per session: time in each phase, intensity curve, deaths, and time spent 'bo
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement a director: per player intensity in [0,1]; += damageTaken * k1, += 0.1 per nearby kill, += 0.5 on incapacitation; decays at rate r only when no damage for 2 s. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (no new spawns until intensity < 0.3 and active enemies == 0), Relax (30-45 s, scaled by skill). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.
+Implement a director: per player intensity in [0,1]; += 0.02 per point of damage (health out of 100), += up to 0.1 per enemy killed, more the closer it died, += 0.5 on incapacitation; decays at about 0.05 per second, and only while no enemy is engaging that player. Treat these as starting values and tune them on logged sessions. State machine on the max intensity across players: BuildUp (spawn waves every N s until intensity >= peak, default 0.8), SustainPeak (3-5 s), PeakFade (only a trickle of single enemies until intensity < 0.3 and no player is in a fight), Relax (30-45 s of the same trickle, or until the team has moved far enough toward the goal). Spawn only in areas out of view and ahead along the flow (navmesh distance to goal). Log intensity, phase and spawns per minute. Debug view: intensity graph with phase bands, spawn markers.
 
 - **Unity:** Write the director as a singleton service with a coroutine or update loop; spawn with NavMesh.SamplePosition at points out of the camera frustum (GeometryUtility.TestPlanesAABB) and ahead along the path.
 - **Unreal:** A director fits a World Subsystem or GameMode component; use EQS to find spawn points out of sight and ahead of players, and Mass Spawner for hordes. Track intensity from damage events.

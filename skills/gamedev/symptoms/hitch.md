@@ -22,6 +22,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../lessons/simulation-islands.md)
 
+## Animation
+
+- looped animation hitches every time it restarts: [From keyframes to poses](../lessons/keyframe-animation.md)
+
 ## Gameplay systems
 
 - spawning many particles spikes the CPU: [Particle system](../lessons/particle-system.md)
@@ -29,6 +33,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - opening one menu or spawning one item freezes the game for a moment: [Soft references and async loading](../lessons/async-asset-loading.md)
 - hitches when crossing area borders: [Chunk streaming](../lessons/chunk-streaming.md)
 - saving causes a visible hitch: [Save games](../lessons/save-games.md)
+- one script with an endless loop freezes the game: [A tiny scripting VM](../lessons/script-vm.md)
 
 ## AI & navigation
 

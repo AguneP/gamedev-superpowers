@@ -24,7 +24,7 @@ Look at that factor: **`(1 + ω²h²)` is strictly greater than 1 for EVERY non-
 
 Plug in real numbers: a 1 Hz spring ($\omega = 2\pi \approx 6.283$) stepped at 60 Hz ($h = 1/60$):
 - Per-step growth: $1 + (2\pi / 60)^2 \approx 1.010966$ (+1.1% energy *every frame*).
-- After 10 seconds (600 steps): $1.010966^{600} \approx \mathbf{693\times}$ the starting energy!
+- After 10 seconds (600 steps): $1.010966^{600} \approx \mathbf{695\times}$ the starting energy!
 
 Now swap those two lines—update velocity *first*, then move with the **new** velocity (**Semi-Implicit / Symplectic Euler**):
 
@@ -77,16 +77,16 @@ void stepRK4(Body& b, float h, auto accel) {
 
 | Integrator | Order | Force evals / step | Energy on undamped spring (10 s @ 60 Hz) | Best for |
 | --- | --- | --- | --- | --- |
-| Explicit Euler | $O(h)$ | 1 | **~693×** (explodes) | Never use for physics |
+| Explicit Euler | $O(h)$ | 1 | **~695×** (explodes) | Never use for physics |
 | Semi-implicit Euler | $O(h)$ | 1 | Bounded (~±5% wobble, 0% long-term drift) | Rigid-body engines, character controllers |
-| Velocity Verlet | $O(h^2)$ | 1 | Bounded (~±0.1% wobble) | Orbits, cloth, rope, molecular/particle toys |
+| Velocity Verlet | $O(h^2)$ | 1 | Bounded (up to 0.3% wobble) | Orbits, cloth, rope, molecular/particle toys |
 | RK4 | $O(h^4)$ | 4 | Slight decay at coarse steps | Smooth, contact-free trajectories (aerodynamics, spaceflight) |
 
 ---
 
 ## Why game physics engines don't use RK4
 
-On paper, RK4 looks superior because its local truncation error is $O(h^4)$. In a real game engine, RK4 is almost always the wrong choice:
+On paper, RK4 looks superior because its error over a whole run shrinks with $h^4$. In a real game engine, RK4 is almost always the wrong choice:
 
 1. **Contacts are discontinuous.** RK4 assumes forces are smooth ($C^4$) across the step. Hitting a wall mid-step breaks that assumption and requires rolling back or sub-stepping collisions across 4 intermediate stages.
 2. **4× force evaluations.** Evaluating broadphase/narrowphase contacts, springs, and drag four times per tick is far more expensive than simply running **Semi-Implicit Euler at 2× or 4× the substep rate**—which *also* improves collision detection and constraint stiffness!
@@ -99,7 +99,7 @@ On paper, RK4 looks superior because its local truncation error is $O(h^4)$. In 
 
 ## Common failure modes
 
-- **Masking Explicit Euler with fake damping:** Adding arbitrary drag (`v *= 0.99`) hides the energy blowup at 60 Hz, then explodes anyway when frame time doubles or stiffness increases. Fix the two-line order instead.
+- **Masking Explicit Euler with fake damping:** Adding arbitrary drag (`v *= 0.99`) hides most of the energy blowup at 60 Hz: the spring above gains 1.6 times its energy in 10 seconds instead of 695. At 30 Hz the same drag leaves it 18,000 times too strong. Fix the two-line order instead.
 - **Stepping with variable `dt`:** Even Semi-Implicit Euler breaks if a single slow frame pushes $\omega \cdot dt \ge 2$. Always pair it with a fixed timestep.
-- **Checking energy on a single frame:** Symplectic Euler's energy oscillates within each cycle (peaking slightly at the extremes and returning on the next quarter-turn). Measure drift across full periods, not single steps.
+- **Checking energy on a single frame:** Symplectic Euler's energy oscillates within each cycle (it is right at the ends and in the middle of the swing, and furthest off halfway between them). Measure drift across full periods, not single steps.
 - **Writing velocities externally on a Position-Verlet body:** Classic Verlet (`x_new = 2*x - x_old + a*h*h`) encodes velocity implicitly in `x - x_old`. Changing `x` without updating `x_old` teleports the velocity too.

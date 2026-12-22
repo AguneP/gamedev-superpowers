@@ -18,19 +18,29 @@ Any client-server game with fast hitscan or short-flight weapons where players a
 
 ## Not when
 
-Don't add server rewind for slow projectiles simulated on the server, long-windup melee, single-player or lockstep games, or when latency is so low (LAN, under 30 to 50 ms) that nobody complains about hit registration. If your netcode stack already provides it (Photon Fusion, Netcode for Entities), use that instead of writing your own history. Never trust a hit reported by the client. Cap the rewind, and reduce or drop compensation for very high pings.
+Don't add server rewind for slow projectiles simulated on the server, long-windup melee, single-player or lockstep games, or when the round trip plus the interpolation delay stays under about 30 to 50 ms, so nobody misses because of it (100 ms of interpolation alone is enough to miss, even on a LAN). If your netcode stack already provides it (Photon Fusion, Netcode for Entities), use that instead of writing your own history. Never trust a hit reported by the client. Cap the rewind, and reduce or drop compensation for very high pings.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Rewind time (round trip plus interpolation delay): shots that land behind or ahead of the target by a constant distance.
+- Rewind cap: deaths behind cover against misses for high-ping players.
+- Interpolation delay and send rate: how far back the rewind has to go in the first place.
+- Hitbox pose on the server against the animation on the client: hits that fail on one body part or during one animation.
+- Hit marker shown before the server confirms: a marker with no damage is a feedback bug, not a rewind bug.
 
 ## Targets and checks
 
-Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 100 ms and 200 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better. Log the rewind amount for every shot and assert it never exceeds MAX_REWIND (for example 200 ms). Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after). Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
+Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 50, 100 and 150 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better at every ping inside the cap. Log the rewind for every shot: it should be close to the round trip plus the interpolation delay, and never above MAX_REWIND. Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after). Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND (e.g. 200 ms). Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.
+Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND: the highest ping you want to support plus the interpolation delay, e.g. 150 + 100 = 250 ms. Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.
 
-- **Unity:** Not in Netcode for GameObjects out of the box; you keep the hitbox history yourself. Netcode for Entities and third-party stacks (e.g. Photon Fusion) offer lag-compensated physics queries; check your package's docs for the history length.
+- **Unity:** Not in Netcode for GameObjects: keep the hitbox history yourself. Netcode for Entities has it: enable lag compensation in NetCodePhysicsConfig and query PhysicsWorldHistorySingleton for the collision world at the tick the client saw. Photon Fusion also offers lag-compensated queries.
 - **Unreal:** Character Movement gives client prediction but no built-in hit rewind. Keep a per-character ring buffer of bone or capsule transforms on the server, rewind in your weapon's server fire RPC, and use a dedicated collision channel for rewound hitboxes.
 - **Godot:** No built-in lag compensation in the high-level multiplayer API. Store transforms per physics tick on the server and do the rewound test with PhysicsDirectSpaceState3D queries against separate hitbox shapes.
 

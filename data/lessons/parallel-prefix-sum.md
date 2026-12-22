@@ -8,7 +8,7 @@ slot:    0 1 1 2 3 3 3 4     exclusive scan: sum of everything before me
 total:   5
 ```
 
-On a CPU this is a five-line loop. On a GPU with tens of thousands of threads it looks impossible, because every output depends on every input before it. Yet scan is the building block under stream compaction, radix sort, GPU particle emitters, light lists, GPU culling, histogram equalization and sparse voxel builds. Once you can scan, a huge class of "every thread needs a unique output slot" problems becomes two dispatches.
+On a CPU this is a five-line loop. On a GPU with tens of thousands of threads it looks impossible, because every output depends on every input before it. Yet scan is the building block under stream compaction, radix sort, GPU particle emitters, light lists, GPU culling, histogram equalization and sparse voxel builds. Once you can scan, a huge class of "every thread needs a unique output slot" problems becomes a few short dispatches.
 
 ---
 
@@ -122,7 +122,7 @@ fn scan_block(@builtin(local_invocation_index) li: u32, @builtin(workgroup_id) w
 }
 ```
 
-The index pattern is the GPU Gems 3 one (Harris, Sengupta and Owens 2007). On NVIDIA and AMD hardware, the strided accesses in the deep levels hit the same ==shared-memory bank== and serialize; the chapter's fix pads the index by `index >> 5` (one extra slot every 32 elements) so neighboring threads land in different banks.
+The index pattern is the GPU Gems 3 one (Harris, Sengupta and Owens 2007). On NVIDIA and AMD hardware, the strided accesses in the deep levels hit the same ==shared-memory bank== and serialize; the chapter's fix leaves one empty slot after every 16 elements, one per bank of its 2007 hardware, so neighboring threads land in different banks. With today's 32 banks that is `index + (index >> 5)`.
 
 ---
 
@@ -156,11 +156,11 @@ No atomics, a stable order (survivors keep their relative order, which matters f
 
 ## Failure modes
 
-- **Inclusive versus exclusive off by one.** Compaction needs the exclusive scan. Using the inclusive one writes every survivor one slot to the right and drops the first.
+- **Inclusive versus exclusive off by one.** Compaction needs the exclusive scan. Using the inclusive one writes every survivor one slot to the right, leaves the first slot empty and runs one past the end.
 - **Early return before a barrier.** A thread that skips `workgroupBarrier()` because it is past the end of the array makes the whole group undefined; on some drivers it hangs. Pad with zeros instead, as above.
 - **Overflow.** 32-bit counts overflow after 4.29 billion. Summing byte sizes rather than counts reaches that quickly; use 64-bit or scan in a smaller unit.
 - **Reading results on the CPU.** Mapping `total` back to JavaScript or C++ the same frame stalls the pipeline. Write it into an indirect argument buffer instead.
-- **Workgroup size versus shared memory.** 512 u32 values are 2 KB, fine everywhere. Scanning `vec4` or 4,096 elements per group can exceed the 16 KB guaranteed by WebGPU and lower occupancy.
+- **Workgroup size versus shared memory.** 512 u32 values are 2 KB, fine everywhere. 1,024 `vec4` values or 4,096 `u32` values already fill the 16 KB that WebGPU guarantees, and large blocks lower occupancy.
 
 ---
 

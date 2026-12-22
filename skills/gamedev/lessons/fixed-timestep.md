@@ -53,7 +53,7 @@ Accumulate elapsed time and advance simulation in fixed steps. Latch input where
 
 - **Unity:** Read button-down events in Update (or an Input System callback) and set a flag that FixedUpdate consumes and clears: the down state is reset every frame, so FixedUpdate can miss it or see it twice. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.
 - **Unreal:** Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.
-- **Godot:** _physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+). Input.is_action_just_pressed is defined per frame or per physics tick, so it is safe to call inside _physics_process.
+- **Godot:** _physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (2D from 4.3, 3D from 4.4). Input.is_action_just_pressed is defined per frame or per physics tick, so it is safe to call inside _physics_process.
 
 ## Traps
 

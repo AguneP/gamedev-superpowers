@@ -30,7 +30,7 @@ Enable foveated rendering through the platform's API (variable rate shading, fra
 
 - **Unity:** URP: XRDisplaySubsystem.foveatedRenderingLevel (0–1) and foveatedRenderingFlags = GazeAllowed for eye tracking; Meta and PS5 XR providers map it to their hardware path.
 - **Unreal:** Variable Rate Shading (r.VRS.Enable) with the XR fixed/eye-tracked foveation image generator (xr.VRS.FoveationLevel, xr.VRS.GazeTrackedFoveation); MetaXR plugin exposes Quest foveation levels.
-- **Godot:** OpenXR: Foveation Level and Dynamic Foveation in the XR settings (Vulkan mobile renderer, fragment density map).
+- **Godot:** OpenXR project settings: Foveation Level and Foveation Dynamic (combine Dynamic with the High level). With the Mobile or Forward+ renderer also set the Viewport's vrs_mode to VRS_XR, or nothing changes.
 
 ## Traps
 

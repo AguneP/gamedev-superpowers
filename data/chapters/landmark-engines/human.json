@@ -21,7 +21,7 @@
    ],
    [
     "Timeline",
-    "1992|Wolfenstein 3D brings textured grid corridors to PC players.\n1993|DOOM opens those corridors into sectors with different floor heights."
+    "1991|Catacomb 3-D, also by id Software, puts textures on the walls of a grid maze.\n1992|Wolfenstein 3D makes that kind of maze fast and famous.\n1993|DOOM opens those corridors into sectors with different floor heights."
    ],
    [
     "Common myths",
@@ -49,7 +49,7 @@
   "name": "Build and the view through a door",
   "level": "core",
   "tagline": "A room can be connected to yours and still be impossible to see.",
-  "text": "Slide the eye down the first room. Can you still see the far wall through every door? In the Build engine behind Duke Nukem 3D, a wall could name a neighboring ==sector==. That opening acts as a ==portal==. Following links lets the engine explore from your room without baking a fixed tree of wall cuts. Now the renderer has to decide which pieces are in front as you move.",
+  "text": "Slide the eye down the first room. Can you still see the far wall through every door? In the Build engine behind Duke Nukem 3D, a wall could name a neighboring ==sector==. That opening acts as a ==portal==. Following links lets the engine explore from your room without baking a fixed tree of wall cuts. The price comes back every frame: without a tree to give the order, the renderer has to work out which pieces are in front as you move.",
   "sections": [
    [
     "Implementation example",

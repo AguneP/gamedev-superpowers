@@ -6,7 +6,7 @@
    "Standard pseudo-random generators vary across CPU architectures, breaking cross-device seeds",
    "Numeric seeds below 32 bits collide quickly and drift across different OS runtime libraries"
   ],
-  "why": "A seed only reproduces a level if nothing else draws from the same generator in between. A particle burst or a sound variation that happens to fire during generation shifts every later number. Give the generator its own PRNG instance; standard PRNGs are deterministic on every machine."
+  "why": "A seed only reproduces a level if nothing else draws from the same generator in between. A particle burst or a sound variation that happens to fire during generation shifts every later number. Give the generator its own PRNG instance; the same generator code gives the same numbers on every machine."
  },
  "l-systems": {
   "question": "Your procedural tree rewrites F -> F[+F]F[-F]F, yet after drawing iteration 4 every branch sprouts from the tip of one crooked chain instead of forking along the trunk. Which turtle operation is broken?",
@@ -24,7 +24,7 @@
      "Iteration 9 overflows 32-bit string indexing, reallocating duplicate buffers on every rewrite",
      "Accumulated rotation drift past iteration 7 generates degenerate zero-area branch cylinders"
     ],
-    "why": "Parallel L-system rewriting multiplies geometry exponentially with each iteration. Bounding depth (typically 3-6), adding branch-radius cutoff rules, and swapping fine twigs for instanced alpha cards keep polygon counts sane."
+    "why": "Parallel L-system rewriting multiplies geometry exponentially with each iteration. Bounding depth (4 to 7 rounds for a rule like this), adding branch-radius cutoff rules, and swapping fine twigs for instanced alpha cards keep polygon counts sane."
    }
   ]
  },
@@ -40,11 +40,11 @@
  "poisson-disk-sampling": {
   "question": "Your Poisson disk forest occasionally has two trees almost on top of each other, even though every candidate is checked against the grid. The grid cell size is r. What is the bug?",
   "answers": [
-   "Cells of width r can hold close pairs or miss neighbors; cells must be r/√2 wide",
-   "Processing the active list in FIFO order instead of randomly lets late points overlap",
+   "A cell of width r can hold two valid points but remembers only one; cells must be r/√2 wide",
+   "Processing the active list in order instead of randomly lets late points overlap",
    "Setting k = 30 retries accepts extra candidates without checking once an annulus fills"
   ],
-  "why": "The one-point-per-cell grid only works if a cell is too small to hold two valid points, which needs a diagonal of r: cell size r/√2. With the check limited to a fixed neighborhood and cells of size r, close pairs slip through."
+  "why": "The one-point-per-cell grid only works if a cell is too small to hold two valid points, which needs a diagonal of r: cell size r/√2. With cells of size r, the second point overwrites the first, and a later tree can then land next to the forgotten one."
  },
  "voronoi-and-worley": {
   "question": "Your Worley shader for cobblestones shows occasional stones with one straight, axis-aligned edge. The jitter is set to 1.4 to make stones less regular. What explains it?",
@@ -53,7 +53,7 @@
    "F2 − F1 distance metrics only stay curved when jitter equals 1; higher values flatten edges",
    "Cobblestone borders require F1 alone because subtracting F2 introduces straight cell seams"
   ],
-  "why": "The 9-cell search only holds if every site stays inside its own cell. With jitter 1.4 a site can wander into a cell two squares away, so the search misses it and the pixel takes a farther site; the region then ends on a grid line."
+  "why": "The 9-cell search only holds if every site stays inside its own cell. With jitter 1.4 a site can leave its cell, so the nearest site may belong to a cell two squares away that the search never opens. The pixel takes a farther site, and the region ends on a grid line. Search 5 × 5 cells or bring the jitter back to 1."
  },
  "procedural-scattering": {
   "question": "Increasing your forest biome's density slider from 0.4 to 0.6 causes every existing tree to jump to a brand-new coordinate, breaking nearby quest props and multiplayer sync. How does ranked blue-noise scattering prevent shifts?",
@@ -96,7 +96,7 @@
   ]
  },
  "dungeon-generation": {
-  "question": "A cellular-automata cave generator carves natural-looking caverns, yet on 15% of seeds the exit stairs spawn inside a sealed rocky pocket the player can never reach. What post-pass guarantees every seed is playable?",
+  "question": "A cellular-automata cave generator carves natural-looking caverns, yet on 9% of seeds the exit stairs spawn inside a sealed rocky pocket the player can never reach. What post-pass guarantees every seed is playable?",
   "answers": [
    "Flood-fill from spawn after carving, then fill isolated pockets, dig connectors, or reject seeds",
    "Run ten extra cellular smoothing passes until small isolated walls erode into one open cavern",
@@ -107,7 +107,7 @@
    {
     "question": "A BSP room generator connects rooms via a strict minimum spanning tree (MST); every room is reachable, yet playtesters complain levels feel like tedious dead-end backtracking. What graph tweak fixes pacing?",
     "answers": [
-     "Add ~15-25% extra nearby edges (e.g. from Delaunay triangulation) to create flanking loops",
+     "Add back some of the short edges the tree left out (e.g. from a Delaunay triangulation) to create loops",
      "Trim dead-end branch lengths by half so players spend less time backtracking to main junctions",
      "Connect rooms along a single Hamiltonian path so players progress forward without side branches"
     ],

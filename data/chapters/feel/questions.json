@@ -118,13 +118,13 @@
   ]
  },
  "invincibility-frames": {
-  "question": "Touching a static lava tile that deals 10 HP per physics overlap kills a 100 HP player in 0.17 s at 60 Hz, feeling like an instant one-shot. What stops a single mistake from draining the whole bar?",
+  "question": "A floor spike deals 10 HP on every physics overlap, so brushing it kills a 100 HP player in 0.17 s at 60 Hz. It should cost one hit per mistake. What do you add?",
   "answers": [
    "Trigger a timed post-hit invulnerability window (~0.8 s) on damage with a blink cue",
-   "Switch lava tiles to a global 1-second damage-over-time tick shared across all hazards",
-   "Scale hazard damage by fixedDt so touching lava drains a steady 10 HP per second instead"
+   "Give all spikes one global clock that deals damage once a second to whoever is touching",
+   "Scale spike damage by fixedDt, so touching the spike drains a steady 10 HP per second"
   ],
-  "why": "Without post-hit i-frames, continuous overlap checks re-apply damage on every physics tick. A bounded grace window gives the player time to read the hit and escape, while blinking communicates exactly when vulnerability returns.",
+  "why": "Overlap checks apply the damage again on every physics tick. A short safe window makes one mistake cost one hit and gives the player time to leave, and the blink shows when it ends. A global clock hits or spares a quick touch by luck, and scaling by time makes that same touch cost under 2 HP.",
   "practice": [
    {
     "question": "After adding 1.0 s of invincibility frames by disabling the player's physics collider on hit, players can phase straight through locked boss doors and fall through floors. What should i-frames disable instead?",

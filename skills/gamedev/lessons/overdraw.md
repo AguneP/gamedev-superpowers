@@ -20,17 +20,17 @@ Do not spend time on overdraw before confirming you are pixel-bound: set the ren
 
 ## Targets and checks
 
-Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. No large area should reach 8 layers or more, and typical effects should stay near 4. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects. Runnable recipes: [performance](../../game-verify/performance.md).
+Turn on the overdraw view (Unity Scene view Overdraw or URP Rendering Debugger, Unreal Quad Overdraw and Shader Complexity, Godot debug draw Overdraw) at the worst-case spot, for example standing inside the biggest smoke cloud. Compare coverage before and after with the same effect and camera. Time the particle and composite passes together and require a net saving at the target quality. Measure GPU ms at that same spot before and after, plus at 50% resolution, to prove pixels were the cost. If you added half-resolution smoke, take a screenshot and check for halos around nearby objects. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Measure it with the engine's overdraw view. Draw solid objects from front to back. For transparent effects, use fewer and larger textures with more detail in them, cut the sprite's shape close to the visible part, and fade them out near the camera. Draw heavy smoke at half resolution and blend it back.
+Measure it with the engine's overdraw view. Draw solid objects from front to back. For transparent effects, reduce total screen coverage across layers, cut the sprite's shape close to the visible part, and stop drawing fully faded particles near the camera. Draw heavy smoke at half resolution against downsampled opaque depth and composite with depth-aware upsampling.
 
 - **Unity:** Scene view > Overdraw draw mode (URP: Rendering Debugger > Overdraw). Sprite Mesh Type = Tight; Particle Renderer > Max Particle Size.
-- **Unreal:** Optimization Viewmodes > Shader Complexity and Quad Overdraw; Niagara Sub UV cutout (Bounding Geometry) to trim sprites.
-- **Godot:** Viewport debug draw > Overdraw.
+- **Unreal:** Optimization Viewmodes > Shader Complexity and Quad Overdraw; in the Niagara Sprite Renderer, Cutout > Use Material Cutout Texture (or a Cutout Texture) trims the empty corners.
+- **Godot:** 3D viewport menu > Display Overdraw in the editor; at run time set Viewport.debug_draw to Viewport.DEBUG_DRAW_OVERDRAW.
 
 ## Traps
 
@@ -38,7 +38,7 @@ Reducing the particle count while making each one larger. Expecting a fully tran
 
 ## In VR
 
-VR is almost always fill-rate bound: two high-resolution views, and a mobile GPU on standalone headsets. Fixed foveated rendering (Quest, most PC runtimes) or eye-tracked foveation (PSVR2, Quest Pro, Varjo) helps; still keep large translucent planes and screen-filling particles away from the camera.
+Check GPU pixel cost in VR with two high-resolution views, and a mobile GPU on standalone headsets. Fixed foveated rendering where supported or eye-tracked foveation (PSVR2, Quest Pro, Varjo) helps; still keep large translucent planes and screen-filling particles away from the camera.
 
 ## Sources
 
@@ -46,7 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [High-Speed, Off-Screen Particles (GPU Gems 3, Ch. 23)](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) (Iain Cantlay (NVIDIA), 2007). Render translucent effects at half or quarter resolution and composite, cutting fill cost by 4–16x.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 18 Pipeline Optimization (locating the bottleneck, fill rate), §5.5 Transparency). How to find whether you are pixel-bound and what overdraw costs.
-- [Optimization view modes (Shader Complexity, Quad Overdraw)](https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine) (Unreal Engine docs, 2024). Built-in visualizations that show overdraw and quad inefficiency directly.
+- [Viewport Modes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine) (Unreal Engine docs, 2024). Shader Complexity estimates shader instruction cost across overlapping surfaces.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-66.md) (Michael Abrash, 1997, Ch. 66: Quake's Hidden-Surface Removal). How Quake's software renderer avoided drawing pixels twice using sorted spans, a direct look at fighting overdraw.
 - [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, 2010). Step-by-step pictures of DOOM's renderer: walk the BSP front to back, clip wall segs against an occlusion array, then fill floors and ceilings from visplanes.
 - [Michael Abrash's Graphics Programming Black Book, Special Edition](https://github.com/jagregory/abrash-black-book) (Michael Abrash, 1997, Ch. 66 Quake's Hidden-Surface Removal; Ch. 67 Sorted Spans in Action). Sorted spans let Quake draw each world pixel once, a software answer to overdraw.

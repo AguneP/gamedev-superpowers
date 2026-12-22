@@ -6,10 +6,6 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
-## Engines that changed games
-
-- A moving light leaves a stale patch: [Quake and the cost of lighting a wall](../lessons/quake-surface-cache.md)
-
 ## Systems design
 
 - removing an item leaves part of its bonus behind: [Stat systems and modifiers](../lessons/stat-modifiers.md)
@@ -24,9 +20,9 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Gameplay systems
 
-- Jump fires twice when two bound buttons overlap: [Input actions and bindings](../lessons/input-actions.md)
+- jump fires twice when two bound buttons overlap: [Input actions and bindings](../lessons/input-actions.md)
 - opened chests or killed bosses reset after loading; a patch breaks existing saves; loading a save shows the default state for a frame before the saved state pops in; a crash or power loss during save corrupts the file: [Save games](../lessons/save-games.md)
-- A reordered catalog corrupts old numeric inventory IDs: [Save formats and migrations](../lessons/save-migrations.md)
+- renaming a field wiped it from existing saves: [Save formats and migrations](../lessons/save-migrations.md)
 
 ## Architecture
 

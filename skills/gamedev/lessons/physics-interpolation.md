@@ -6,26 +6,38 @@ Smooth a moving body without moving its collider. Background for people (explana
 
 ## Symptoms
 
+- my character jitters but only when the camera moves
+- movement stutters on a 144 Hz monitor although the frame rate is fine
 - A portal leaves a one-frame streak across the level
 - The camera judders at physics frequency even at 144 fps
 
 ## Not when
 
-Skip added interpolation on an already interpolated transform.
+Do not add it to a transform the engine already interpolates. It shows the world one physics step late, so in a fighting or rhythm game raise the tick rate instead, or run physics at the display rate.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Blend between the last two steps: smooth, one step late
+- Tick rate: a higher one shortens the delay and costs CPU
+- What the camera follows: the raw body makes a smooth object look jittery
+- Where the body is moved: a transform written every frame fights the interpolation
+- Uneven frame times: if everything stutters, not only physics bodies, look at frame pacing
 
 ## Targets and checks
 
-At 25% remainder assert the displayed point is 45 for samples 40 and 60, while the simulation stays at 60. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
+At 25% remainder assert the displayed point is 45 for samples 40 and 60, while the simulation stays at 60. Render constant speed at 144 fps over 60 Hz and assert that the drawn position moves by the same amount in every frame. Teleport the body and assert that no drawn frame lies between the two places. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Store previous and current poses per fixed tick. Render their blend using accumulator divided by step. Reset both on spawn and teleport.
+For every body that moves in the physics step, keep the pose from before the last step and the pose after it. When you draw, blend the two by accumulator / step: a straight blend for the position, the short way round for the rotation. Apply the result to the picture only, never to the collider. Everything that follows the body, such as a camera or a weapon, reads the blended pose in the same frame. On spawn and on teleport, set both poses to the destination.
 
-- **Unity:** Enable Rigidbody interpolation and follow the resulting transform.
-- **Unreal:** Blend a visual child after the movement tick.
-- **Godot:** Reset history with reset_physics_interpolation after teleports.
+- **Unity:** Set Rigidbody.interpolation to Interpolate on the moving body (it is None by default) and follow its transform in LateUpdate. Physics then owns that transform, so do not write to it every frame, and call Physics.SyncTransforms after a teleport.
+- **Unreal:** Characters move once per frame, so they rarely need this. For a pawn that you step at a fixed rate yourself, keep the root at the simulated pose and move only the mesh to the blend, in a tick after the movement.
+- **Godot:** Turn on physics/common/physics_interpolation (off by default; 2D from 4.3, 3D from 4.4) and move bodies only in _physics_process. A follow camera reads get_global_transform_interpolated() in _process. Call reset_physics_interpolation after a teleport.
 
 ## Traps
 

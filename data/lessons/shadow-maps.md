@@ -18,14 +18,15 @@ First, why does a single map waste resolution? A perspective camera concentrates
 
 ```text
   Camera ──►│ C0 (0–12m) │   C1 (12–40m)   │     C2 (40–130m)     │   C3 (130–400m)   │
-  Texel size:   ~0.6 cm        ~2.0 cm              ~6.5 cm              ~20 cm
+  Texel size:   ~1.5 cm        ~4.8 cm              ~16 cm               ~48 cm
+  (2048 map, 60° vertical field of view, 16:9, bounding-sphere fit)
 
   Normal-offset bias vs constant depth bias on a sloped surface:
 
      Light ray ▼                Texel flat depth step
          │  ───[ texel ]───     (half the slope sits below the texel depth!)
          │        ╱ ↖
-         │      ╱     N (normal offset shifts sample OUT along N by texelSize * sin(θ))
+         │      ╱     N (normal offset shifts sample OUT along N by texelSize * filter * sin(θ))
          ▼    ╱
 ```
 
@@ -38,7 +39,7 @@ Second, why do shadows crawl and shimmer ("shadow swimming") when the camera mov
 
 ## Complete C++ CSM texel-snapping builder + GLSL normal-bias PCF
 
-First, the CPU side that guarantees rock-solid, zero-shimmer cascade matrices (assuming Reverse-Z or standard `[0, 1]` clip depth):
+First, the CPU side that guarantees rock-solid, zero-shimmer cascade matrices (standard `[0, 1]` clip depth, 0 near the light and 1 far from it):
 
 ```cpp
 #include <algorithm>
@@ -124,6 +125,7 @@ Cascade buildStabilizedCascade(const Mat4& invCamViewProj,
         zNear, zFar
     );
 
+    // The caller sets splitDepth from computeCascadeSplits().
     return {mul(lightProj, lightView), 0.0f, worldUnitsPerTexel};
 }
 ```
@@ -155,15 +157,17 @@ float sampleCascadeShadow(vec3 worldPos, vec3 geomNormal, float viewDepth, vec2 
     else if (viewDepth < sh.splitDepths.y) c = 1;
     else if (viewDepth < sh.splitDepths.z) c = 2;
 
-    // 2. Normal-offset bias: zero offset at N.L = 1 (flat ground), max at grazing angles.
+    // 2. Normal-offset bias: half a texel facing the light, more at grazing angles.
+    //    It grows with the filter radius, because outer taps reach farther down the slope.
+    const float FILTER_TEXELS = 2.0;
     float ndl = clamp(dot(geomNormal, sh.lightDir.xyz), 0.0, 1.0);
     float sinTheta = sqrt(max(1.0 - ndl * ndl, 0.0));
-    vec3 biasedPos = worldPos + geomNormal * (sh.texelWorldSize[c] * (0.5 + 1.5 * sinTheta));
+    vec3 biasedPos = worldPos + geomNormal * (sh.texelWorldSize[c] * (0.5 + (FILTER_TEXELS + 0.5) * sinTheta));
 
     vec4 clip = sh.lightVP[c] * vec4(biasedPos, 1.0);
     vec3 ndc  = clip.xyz / clip.w;
     vec2 uv   = ndc.xy * 0.5 + 0.5;
-    float refDepth = ndc.z - 0.0005; // Tiny constant epsilon for 16-bit depth quantization
+    float refDepth = ndc.z - 2.0 / 65535.0; // two steps of a 16-bit map
 
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || refDepth > 1.0) {
         return 1.0;
@@ -173,7 +177,7 @@ float sampleCascadeShadow(vec3 worldPos, vec3 geomNormal, float viewDepth, vec2 
     const int TAPS = 16;
     const float GOLDEN_ANGLE = 2.39996323;
     float angleOffset = ign(fragCoord) * 6.2831853;
-    float filterRadiusUV = 2.0 * sh.shadowMapInvRes; // 2-texel penumbra radius
+    float filterRadiusUV = FILTER_TEXELS * sh.shadowMapInvRes;
 
     float lit = 0.0;
     for (int i = 0; i < TAPS; ++i) {
@@ -188,18 +192,20 @@ float sampleCascadeShadow(vec3 worldPos, vec3 geomNormal, float viewDepth, vec2 
 
 ---
 
-## Real hardware budgets: VRAM, vertex cost, and filter bandwidth
+## What each setting costs
 
 Shadow maps look cheap until you multiply by cascade count and resolution:
 
-| Configuration | Depth VRAM | Vertex transform cost | Fragment PCF cost @ 4K (16-tap) |
+| Configuration | Depth VRAM | Texels to clear and fill | Smallest texel over 100 m |
 | --- | --- | --- | --- |
-| 4 × `1024²` `D16_UNORM` | `8 MB` | Low (`~0.5 ms`) | `~0.6 ms` |
-| 4 × `2048²` `D16_UNORM` | `32 MB` | Medium (`~1.2–2.5 ms`) | `~0.9 ms` |
-| 4 × `2048²` `D32_FLOAT` | `64 MB` | Medium (`~1.2–2.5 ms`) | `~1.3 ms` (2× texture cache footprint) |
-| 4 × `4096²` `D32_FLOAT` | `256 MB` | High (`~3.0–5.0 ms`) | `~2.2 ms` (poor L1/L2 cache locality) |
+| 4 × `1024²` `D16_UNORM` | `8 MB` | `4.2 million` | `9.8 cm` |
+| 4 × `2048²` `D16_UNORM` | `32 MB` | `16.8 million` | `4.9 cm` |
+| 4 × `2048²` `D32_FLOAT` | `64 MB` | `16.8 million` | `4.9 cm` |
+| 4 × `4096²` `D32_FLOAT` | `256 MB` | `67.1 million` | `2.4 cm` |
 
-Three practical tricks cut shadow cost in half on shipping games:
+Resolution does not change the vertex work. Every caster is transformed again for each cascade it touches, so time the shadow pass in your own scene before and after changing the caster count, the distance and the resolution.
+
+Three practical tricks cut shadow cost:
 
 - **Prefer `D16_UNORM` for orthographic cascades.** Orthographic projection distributes depth **linearly**! Across a `200 m` light frustum, `16-bit` depth gives `200 / 65535 ≈ 3 mm` uniform precision everywhere — half the memory bandwidth of `D32_FLOAT` with no far-plane precision loss (unlike perspective spot-light shadows, which need Reverse-Z `D32_FLOAT`).
 - **Time-slice distant cascades.** Cascade 0 (near camera) updates every frame at 60 Hz; Cascade 3 (`130–400 m` away) only updates every 4th frame or when the sun moves.
@@ -212,4 +218,4 @@ Three practical tricks cut shadow cost in half on shipping games:
 - **Forgetting `casterPullback` on the light near plane:** If `zNear` tightly hugs the camera frustum, a skyscraper standing `80 m` behind the camera gets clipped out of the shadow pass and its shadow suddenly vanishes from the street in front of you.
 - **Using front-face culling to "fix" acne:** Rendering only back-faces into the shadow map eliminates acne on thick closed solids, then fails completely on single-sided foliage, thin sheet-metal walls, and open ground planes (causing bright light leaks along wall seams).
 - **Hard cascade seam lines:** Switching abruptly from Cascade 0 to Cascade 1 creates a visible sharpness line sliding across the ground. Dither or linearly blend across the outer `10%` overlap band of each cascade.
-- **When NOT to use standard CSM:** For scenes with **50+ dynamic local lights** or millimeter-sharp shadows across vast distances without cascade seams, prefer **Virtual Shadow Maps (VSM)** (paged sparse shadow tiles shaded on demand) or **hardware ray-traced shadows** (zero acne, zero peter-panning, zero cascade seams, ~0.8–1.5 ms for 1-spp sun shadows on RT GPUs).
+- **When NOT to use standard CSM:** For scenes with **50+ dynamic local lights** or millimeter-sharp shadows across vast distances without cascade seams, prefer **Virtual Shadow Maps (VSM)** (paged sparse shadow tiles shaded on demand) or **hardware ray-traced shadows** (no texels, so no cascade seams and far less acne, at the price of RT hardware and a denoiser).

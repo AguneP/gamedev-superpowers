@@ -19,6 +19,17 @@ Behavior trees for most action-game enemies and companions. Utility AI when the 
 
 Do not build a behavior tree for an enemy with three to five modes (patrol, chase, attack): a state machine is clearer. Do not add utility scoring unless many continuous factors compete (health, distance, ammo), and do not add a planner for that. Use the engine's tree if it has one (Unreal Behavior Trees, Unity Behavior) instead of writing a runner. Ticking a whole tree every frame for hundreds of NPCs is a performance problem to solve with event-driven or time-sliced ticks, not a reason to change the model.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Branch order and aborts: whether an urgent need can interrupt what is running.
+- Commitment: a bonus for the current action and a minimum time before changing, against flipping.
+- Sensing: an NPC that reacts to stale or noisy facts looks indecisive with any decision model. Check what it believes first.
+- Tick rate and staggering: the CPU cost of many NPCs, before any change of model.
+- Animation and movement: an NPC that chose well but blends badly or gets stuck reads as stupid.
+- The debug view: shows which of the above it is.
+
 ## Targets and checks
 
 Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz). Runnable recipes: [performance](../../game-verify/performance.md).
@@ -30,7 +41,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 Use a behavior tree for authored, readable behavior (combat flow, bosses, scripted roles) with conditions as decorators that can abort lower-priority branches; use utility scoring where many needs compete (survival NPCs, squad tactics), with response curves per input, a bonus for the current action (~10–25 %) and a minimum time before re-deciding; log or visualize the active branch or the scores in a debug view.
 
 - **Unity:** Unity Behavior package (graph-based behavior trees); utility AI is usually custom code or an asset.
-- **Unreal:** Behavior Trees + Blackboard with decorators and services; State Tree for newer projects; Utility AI via the experimental plugin or custom.
+- **Unreal:** Behavior Trees + Blackboard with decorators and services; State Tree as the newer alternative, which also has utility selection (Try Select Children With Highest Utility, or At Random Weighted By Utility). In a Behavior Tree, utility scoring is custom code.
 - **Godot:** No built-in BT; LimboAI and Beehave are the common addons.
 
 ## Traps

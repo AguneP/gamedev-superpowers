@@ -20,6 +20,18 @@ Text, icons and decals that must stay sharp under zoom, rotation or perspective 
 
 Don't use SDFs for photographic or highly detailed images, for features thinner than one texel of the field, or when fixed-size HUD text at a single resolution works as a plain bitmap font. Don't generate your own when TextMesh Pro, Godot's MSDF font import or UI Toolkit already do it. A single-channel SDF rounds sharp corners, so use MSDF for square icons and angular type. Skip mesh distance fields if you don't need the soft shadows or AO they feed: they cost memory and build time.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Edge width: from screen derivatives, or text is blurry large and jagged small.
+- Distance range: limits outlines and glows, and too little of it breaks small text.
+- Atlas resolution: thin strokes below one texel disappear.
+- Channels: one rounds corners, three keep them.
+- Padding: must be at least the range, or glyphs leak into each other.
+- Compression and color flag: errors at 0.5 move the edge. Store the field uncompressed and linear.
+- Canvas scale: text rendered to a small texture stays blurry whatever the font does.
+
 ## Targets and checks
 
 Render the same glyph or icon at 8 px, 32 px and 512 px on screen, rotated, and in perspective, and compare each with a vector reference render: edges should stay crisp and, for MSDF, corners sharp. Draw all glyphs with the widest outline and glow you use and check the effect does not clip (the distance range is large enough) and neighbours do not bleed (padding is enough). Check the shader uses fwidth or screen pixel range rather than a fixed smoothstep width. Compare atlas memory against a bitmap alternative, and confirm the atlas is not block-compressed in a way that adds error at the 0.5 edge. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -28,10 +40,10 @@ Render the same glyph or icon at 8 px, 32 px and 512 px on screen, rotated, and 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = range * (screen size of one atlas texel), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.
+Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = max(range * (screen pixels per atlas texel), 1), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.
 
 - **Unity:** TextMesh Pro (and UI Toolkit text) use SDF font atlases; set atlas size and padding on the font asset and tune outline and softness in the material. For custom shapes write an SDF in Shader Graph or HLSL.
-- **Unreal:** Enable Generate Mesh Distance Fields for distance field shadows and AO, and use the DistanceToNearestSurface material node for effects. Material functions can draw 2D SDF shapes for UI.
+- **Unreal:** UMG text (5.5 and later): turn on Project Settings > User Interface > UMG Fonts > Enable Distance Field Font Rasterization, then Enable Distance Field Rendering on the font face. For shadows and AO, enable Generate Mesh Distance Fields; the DistanceToNearestSurface node reads them in a material.
 - **Godot:** Fonts can be imported with Multichannel Signed Distance Field enabled for crisp scalable text. SDFGI builds a scene distance field for GI, and custom SDF shapes are easy in a canvas or spatial shader.
 
 ## Traps
@@ -53,6 +65,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Distance functions](https://iquilezles.org/articles/distfunctions/) (Inigo Quilez, 2011). The standard reference list of SDFs for 3D primitives plus union, subtraction, smooth blending and repetition operators used for ray-marched scenes.
 - [About SDF fonts](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsSDF.html) (Unity Technologies, 2024). How TextMesh Pro font assets store contour distance as grayscale gradients so text stays crisp when scaled and supports outlines and shadows.
 - [Mesh Distance Fields in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine) (Epic Games, 2025). Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles.
+- [Using Signed Distance Field Text Rendering](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-signed-distance-field-text-rendering-in-unreal-engine) (Epic Games). Where the setting is, what it costs and when plain font rendering is the better choice.
 
 Shipped games:
 

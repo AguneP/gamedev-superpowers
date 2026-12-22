@@ -46,8 +46,8 @@ VR pushes pixel throughput, so shader occupancy matters more; mobile VR GPUs (ti
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html) (NVIDIA, 2025). The SIMT execution model from the source: warps, scheduling, divergence, the memory hierarchy and occupancy limits per architecture.
 - [Occupancy explained](https://gpuopen.com/learn/occupancy-explained/) (AMD GPUOpen, 2023). How registers, LDS and wave limits set occupancy on RDNA, why it hides latency, and when higher occupancy does not help.
+- [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/index.html) (NVIDIA, 2025). How the hardware runs threads, from the maker: warps, scheduling, divergence and the memory hierarchy. The appendix on compute capabilities lists registers and warps per core for every chip.
 - [RDNA Architecture (white paper)](https://www.amd.com/system/files/documents/rdna-whitepaper.pdf) (AMD, 2019). AMD's compute unit in detail: wave32 and wave64, SIMD units, schedulers and caches.
 - [A trip through the Graphics Pipeline 2011](https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/) (Fabian Giesen, 2011). Shader cores, warps and latency hiding explained from a programmer's point of view, inside a walk through the whole pipeline.
 - [Using CUDA Warp-Level Primitives](https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/) (NVIDIA, 2018). Shows threads of a warp cooperating directly (shuffles, ballots), which makes the warp as a unit concrete.

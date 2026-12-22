@@ -38,13 +38,13 @@ Rotating the rig around its origin instead of the player's head, which also slid
 
 ## In VR
 
-Meta's VRC requirements and PlayStation's TRCs both expect comfort options. Comfort ratings on the Meta store depend on locomotion choices; PSVR2 titles show comfort information on the store page.
+Meta's locomotion guidance treats teleport and snap turn (30, 45 or 90 degrees) as comfort options to offer next to smooth movement. The Meta store rates each app Comfortable, Moderate or Intense and judges the default experience, so the defaults decide the rating. Sony's requirements for PS VR2 are not public: read them in the PlayStation partner portal.
 
 ## Sources
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [A Discussion of Cybersickness in Virtual Environments](https://doi.org/10.1145/333329.333344) (Joseph J. LaViola Jr., 2000). The sensory-conflict explanation of simulator sickness and the factors that make it worse.
+- [A Discussion of Cybersickness in Virtual Environments](https://www.cs.ucf.edu/~jjl/pubs/cybersick.pdf) (Joseph J. LaViola Jr., 2000). The sensory-conflict explanation of simulator sickness and the factors that make it worse.
 - [Combating VR Sickness through Subtle Dynamic Field-of-View Modification](https://doi.org/10.1109/3DUI.2016.7460053) (Ajoy S. Fernandes, Steven K. Feiner, 2016). The study behind the movement vignette: restricting the FOV while moving reduced sickness without players noticing much.
 - [Point & Teleport Locomotion Technique for Virtual Reality](https://doi.org/10.1145/2967934.2968105) (Evren Bozgeyikli, Andrew Raij, Srinivas Katkoori, Rajiv Dubey, 2016). Teleport compared with other locomotion methods for sickness and usability.
 - [Tunneling Vignette Controller (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html) (Unity, 2024). A ready-made movement vignette driven by locomotion providers, with the parameters worth tuning.

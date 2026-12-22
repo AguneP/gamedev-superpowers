@@ -21,7 +21,7 @@ Replay the same rays through both trees and brute force. Compare nearest hits, b
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Bin centroids per axis, accumulate counts and full primitive bounds from both ends, then minimize Ctrav + Cisect × (AL NL + AR NR) / Aparent. Compare against the leaf cost and reject empty partitions.
+Bin centroids per axis, accumulate counts and full primitive bounds from both ends, then minimize Ctrav + Cisect × (AL NL + AR NR) / Aparent. Compare against the leaf cost and reject empty partitions. Skip axes with zero centroid extent. For zero parent area or no valid split, make a leaf or split by index if the leaf cap requires it.
 
 - **Unity:** Benchmark a CPU or compute BVH separately from the opaque hardware builder.
 - **Unreal:** Separate mesh build and trace timings in ray tracing diagnostics.

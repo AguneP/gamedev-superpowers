@@ -16,7 +16,7 @@ Use it for decisions, path requests, visibility checks, spawning and loading: wo
 
 ## Not when
 
-Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.
+Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. When a guard must notice the player within a fixed time, such as 200 ms, keep the longest wait well below it: six groups at 60 fps wait up to 100 ms. If that does not fit, let the event skip the queue.
 
 ## Targets and checks
 
@@ -30,7 +30,7 @@ Give each agent a fixed group number and process one group per frame. Keep movem
 
 - **Unity:** Bucket by `index % N == frame % N`; or async jobs (IJobParallelFor + Burst) for the heavy part. NavMeshAgent pathfinding is already spread by NavMesh.pathfindingIterationsPerFrame.
 - **Unreal:** PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.
-- **Godot:** Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads.
+- **Godot:** Distribute work with `Engine.get_physics_frames() % N`; NavigationServer is safe to call from threads and applies changes once per physics frame, so a new path target takes effect a step later.
 
 ## Traps
 
@@ -44,8 +44,8 @@ Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice ever
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Beyond Framerate: Taming Your Timeslice Through Asynchrony](https://gdcvault.com/play/1024202/Beyond-Framerate-Taming-Your-Timeslice) (Ben Sunshine-Hill (Havok), 2017). Async task processing that guarantees an exact time limit for the AI step and uses idle cores.
 - [AI for Games, 3rd ed.](https://www.routledge.com/AI-for-Games-Third-Edition/Millington/p/book/9781138483972) (Ian Millington, 2019, Ch. 10 Execution Management (scheduling, anytime algorithms, level-of-detail AI)). The most complete treatment of AI budgets: frequency and phase scheduling, priority schedulers, interruptible algorithms.
+- [Beyond Framerate: Taming Your Timeslice Through Asynchrony](https://www.youtube.com/watch?v=RDCCyrC1sto) (Ben Sunshine-Hill (Havok), 2017). Async task processing that guarantees an exact time limit for the AI step and uses idle cores.
 - [Programming Game AI by Example](https://www.oreilly.com/library/view/programming-game-ai/9781556220784/) (Mat Buckland, 2005, Chapter on path planning — time-sliced path planning). Concrete C++ for an A* search that runs a few cycles per frame and resumes.
 - [More AI in Less Processor Time: 'Egocentric' AI](https://www.gamedeveloper.com/programming/more-ai-in-less-processor-time-egocentric-ai) (James Marshall, 2000). Global per-frame AI budget with priority allocation across agents.
 - [Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5](https://tomlooman.com/unreal-engine-sample-game-action-roguelike/) (Tom Looman, 2026). The sample's performance section shows several throttling tools in working C++: Significance Manager buckets, the Animation Budget Allocator (`a.Budget.BudgetMs`), deferred tasks for frame pacing, and `AsyncSweepByChannel` traces whose results arrive next frame.

@@ -6,8 +6,7 @@
    "by": "Henri Gouraud",
    "year": "1971",
    "why": "Interpolating vertex shading across polygons so a faceted mesh looks smooth.",
-   "doi": "10.1109/T-C.1971.223313",
-   "first": true
+   "doi": "10.1109/T-C.1971.223313"
   },
   {
    "kind": "docs",
@@ -17,17 +16,18 @@
    "venue": "Blender manual",
    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html",
    "where": "Shade Smooth and Shade Flat",
-   "why": "See how normals affect shading while geometry stays fixed."
+   "why": "See how normals affect shading while geometry stays fixed.",
+   "first": true
   },
   {
    "book": "rtr4",
-   "where": "Chapter 5, Shading Basics (Gouraud & Phong Normal Interpolation)",
+   "where": "Chapter 5, Shading Basics",
    "why": "Explains why interpolated vertex normals smooth interior lighting while leaving the polygon silhouette unchanged."
   },
   {
    "book": "fged2",
-   "where": "Chapter 7, Shading & Surface Normals",
-   "why": "Engine-level explanation of vertex splitting across hard edges and why hard seams duplicate vertex buffer entries."
+   "where": "Chapter 7, Shaders",
+   "why": "How a shader turns the surface normal into matte and shiny light, and how normal maps change it."
   },
   {
    "kind": "paper",
@@ -42,7 +42,7 @@
    "title": "Normals",
    "by": "Blender",
    "year": "manual",
-   "why": "Split normals, sharp edges and auto smooth for hard-surface models.",
+   "why": "How Blender stores normals, and how to edit them by hand on hard-surface models.",
    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html"
   }
  ],
@@ -60,8 +60,8 @@
   },
   {
    "book": "rtr4",
-   "where": "Chapter 9, Microfacet Specular Highlights & Normal Curvature",
-   "why": "Explains why curved bevels catch continuous specular highlights whereas mathematical 90° edges vanish between samples."
+   "where": "Chapter 9, Physically Based Shading",
+   "why": "Explains how roughness and the direction of a surface decide how wide and how bright its highlight is."
   },
   {
    "kind": "docs",
@@ -84,14 +84,13 @@
  ],
  "uv-mapping": [
   {
-   "first": true,
    "kind": "paper",
    "title": "Mesh Parameterization Methods and Their Applications",
    "by": "Alla Sheffer, Emil Praun, Kenneth Rose",
    "year": 2006,
    "venue": "Foundations and Trends in Computer Graphics and Vision 2(2)",
    "doi": "10.1561/0600000011",
-   "why": "Survey of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams."
+   "why": "A survey for programmers of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams."
   },
   {
    "kind": "paper",
@@ -100,7 +99,7 @@
    "year": 2002,
    "venue": "SIGGRAPH 2002",
    "doi": "10.1145/566654.566590",
-   "why": "LSCM, the algorithm behind Blender's 'Unwrap' and many auto-unwrappers."
+   "why": "LSCM, which Blender offers as the Conformal method of its Unwrap command."
   },
   {
    "kind": "code",
@@ -112,11 +111,12 @@
   },
   {
    "kind": "docs",
-   "title": "UV Editing (Blender Manual)",
+   "title": "UVs (Blender Manual)",
    "by": "Blender Foundation",
-   "year": 2024,
+   "year": "manual",
    "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html",
-   "why": "Practical unwrapping workflow: seams, islands, packing, texel density."
+   "why": "Practical unwrapping workflow: seams, islands, packing, texel density.",
+   "first": true
   },
   {
    "book": "gebb-doom",
@@ -133,8 +133,7 @@
    "venue": "UEFN documentation",
    "url": "https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite",
    "where": "Grid dimensions and pivots",
-   "why": "See how a production kit defines consistent building dimensions.",
-   "first": true
+   "why": "See how a production kit defines consistent building dimensions."
   },
   {
    "kind": "article",
@@ -144,7 +143,8 @@
    "venue": "GDC 2013 / Joel Burgess blog",
    "url": "http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html",
    "where": "Grid footprints, pivots & kit discipline",
-   "why": "Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits."
+   "why": "Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits.",
+   "first": true
   },
   {
    "book": "gea3",
@@ -172,7 +172,7 @@
   },
   {
    "kind": "docs",
-   "title": "UV Editing",
+   "title": "UVs",
    "by": "Blender",
    "year": "manual",
    "why": "UV layout tools used to scale islands to a target density.",
@@ -220,7 +220,7 @@
   },
   {
    "kind": "docs",
-   "title": "UV Editing",
+   "title": "UVs",
    "by": "Blender",
    "year": "manual",
    "why": "Tools for snapping UV strips onto a sheet.",
@@ -234,8 +234,7 @@
    "by": "Lewis, Cordner, Fong",
    "year": "2000",
    "why": "Shows the collapse and candy-wrapper artifacts of linear blend skinning and corrective shapes that fix them.",
-   "doi": "10.1145/344779.344862",
-   "first": true
+   "doi": "10.1145/344779.344862"
   },
   {
    "kind": "paper",
@@ -257,6 +256,16 @@
    "book": "rtr4",
    "where": "Section 4.4, Vertex Blending",
    "why": "How engines skin vertices and why joints collapse."
+  },
+  {
+   "kind": "article",
+   "title": "Skinning: Real-time Shape Deformation",
+   "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, JP Lewis",
+   "year": 2014,
+   "venue": "ACM SIGGRAPH 2014 Course",
+   "url": "https://skinning.org/",
+   "why": "Free course notes with pictures of the collapsing joint, why weights cannot fix it, and what can.",
+   "first": true
   }
  ],
  "normal-map-baking": [
@@ -266,8 +275,7 @@
    "by": "Cohen, Olano, Manocha",
    "year": "1998",
    "why": "The original idea of storing a detailed surface's normals in a map on a simplified mesh.",
-   "doi": "10.1145/280814.280832",
-   "first": true
+   "doi": "10.1145/280814.280832"
   },
   {
    "kind": "docs",
@@ -282,8 +290,9 @@
    "title": "The Toolbag Baking Tutorial",
    "by": "Marmoset",
    "year": "tutorial",
-   "why": "Cages, skew, hard edges and UV splits, with before-and-after bakes.",
-   "url": "https://marmoset.co/posts/toolbag-baking-tutorial/"
+   "why": "The best place to start: cages, skew, hard edges and UV splits, with pictures of every fault.",
+   "url": "https://marmoset.co/posts/toolbag-baking-tutorial/",
+   "first": true
   },
   {
    "kind": "docs",

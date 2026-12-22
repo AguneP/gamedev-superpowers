@@ -21,15 +21,15 @@ Do not use physics hands for UI pointers or games where hands only grab and rele
 
 ## Targets and checks
 
-Push the hand into a wall and assert penetration stays under 1 cm and the ghost hand shows when the gap exceeds 3 cm. Swing toward a thin wall at 10 m/s, 1,000 times, and assert zero tunnelling. Hit a 1 kg prop and assert the speed it gets is under your cap. Move the controller 40 cm away and assert the hand snaps back within one frame. Log the hand-to-controller gap each physics step; the median in free motion should be under 1 cm. Check the held object does not collide with the holding hand. Runnable recipes: [performance](../../game-verify/performance.md).
+Push the hand into a wall and assert penetration stays under 1 cm and the ghost hand shows when the gap exceeds 3 cm. Swing toward a thin wall at 10 m/s, 1,000 times, and assert zero tunnelling. Hit a 1 kg prop and assert the speed it gets is under your cap. Move the controller 40 cm away in free space and assert the hand snaps back within one frame; put it 40 cm behind a wall and assert the hand stays on the near side. Log the hand-to-controller gap each physics step; the median in free motion should be under 1 cm. Check the held object does not collide with the holding hand. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Drive each hand as a rigid body toward the controller pose with velocity tracking in FixedUpdate (linear velocity = delta / dt, capped; angular velocity from the rotation delta), enable continuous collision detection, keep the rendered hand on the physics body, show a ghost at the tracked pose when the gap exceeds ~3 cm, and teleport the body to the controller if the gap exceeds ~30 cm or it gets stuck.
+Drive each hand as a rigid body toward the controller pose with velocity tracking in FixedUpdate (linear velocity = delta / dt, capped; angular velocity from the rotation delta in radians, taken the short way round, also capped), enable continuous collision detection, keep the rendered hand on the physics body, show a ghost at the tracked pose when the gap exceeds ~3 cm, and when the gap exceeds ~30 cm, drop what the hand holds and teleport the body to the controller only if a hand-sized sweep from the head to the controller hits nothing; otherwise leave it on the near side of the wall.
 
-- **Unity:** Rigidbody per hand driven in FixedUpdate (velocity tracking) or a ConfigurableJoint to a kinematic target; CollisionDetectionMode.ContinuousDynamic; ignore collisions between a hand and what it holds.
+- **Unity:** Rigidbody per hand driven in FixedUpdate (linearVelocity and angularVelocity) or a ConfigurableJoint to a kinematic target; Quaternion.ToAngleAxis returns 0 to 360 degrees, so subtract 360 above 180 and convert to radians; keep Default Max Angular Speed at 50 rad/s, because 7 turns the hand only 4.5 degrees per step at 90 Hz; CollisionDetectionMode.ContinuousDynamic; ignore collisions between a hand and what it holds.
 - **Unreal:** Physics Handle or a physics-constraint to the motion controller; set physics linear/angular velocity each substep; enable CCD on the hand bodies.
 - **Godot:** RigidBody3D per hand with linear_velocity set in _physics_process, or Godot XR Tools' physics hand; enable continuous_cd.
 
@@ -47,7 +47,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Efficient Physics-Based Implementation for Realistic Hand-Object Interaction in Virtual Reality](https://doi.org/10.1109/VR.2018.8448284) (Markus Höll, Markus Oberweger, Clemens Arth, Vincent Lepetit, 2018). Driving virtual hands with physics so they collide and grasp believably while following tracking.
 - [XR Grab Interactable: movement type Velocity Tracking](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html) (Unity, 2024). The velocity-tracking approach for held objects, so they collide with the world instead of clipping.
-- [Rigidbody.velocity and continuous collision detection](https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html) (Unity, 2024). Setting velocity in FixedUpdate and using continuous detection for fast-moving hands.
+- [Rigidbody.collisionDetectionMode](https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html) (Unity, 2024). The four collision modes of a Rigidbody, and which one keeps a fast hand from passing through thin things.
 
 Shipped games:
 

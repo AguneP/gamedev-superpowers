@@ -5,15 +5,15 @@
   "name": "Rigid bodies and impulses",
   "level": "intro",
   "tagline": "Push a crate in the middle, then at the corner",
-  "text": "Kick a crate through its center and it slides. Kick near the corner and it spins too. A ==rigid body== keeps its shape while its center moves and the whole object turns. The same ==impulse== gives a heavy crate less speed. An off-center push also changes spin, depending on where the mass sits.",
+  "text": "Kick a crate through its center and it slides. Kick near the corner and it spins too. A ==rigid body== keeps its shape while its center moves and the whole object turns. The same ==impulse== gives a heavy crate less speed. An off-center push also changes spin, depending on where the mass sits. Every body you simulate has to be moved and checked for contacts on each step, so save it for things that should react.",
   "sections": [
    [
     "Implementation example",
-    "A 4 newton-second push gives a 2 kg crate 2 m/s. The same push gives a 4 kg crate 1 m/s. Move the contact point up the side without changing the push. You get the same center speed and a different turn."
+    "A 4 newton-second push gives a 2 kg crate 2 m/s. The same push gives a 4 kg crate 1 m/s. Move the contact point up the side without changing the push. You get the same center speed and a different turn.\n\n```\n// one hit, once: impulse J at world point p\nr = p - centerOfMass\nvelocity        += J / mass\nangularVelocity += cross(r, J) / inertia    // 2D: r.x*J.y - r.y*J.x\n\n// a solid box in 2D, w wide and h high\ninertia = mass * (w*w + h*h) / 12\n```"
    ],
    [
     "Common mistakes",
-    "A one-time kick applied on every update becomes a continuous push. A rigid body also cannot show dents without an extra deformation system."
+    "A one-time kick applied on every update becomes a continuous push that changes with the frame rate. Writing the velocity directly erases the speed the body already had and ignores its mass. Godot wants the hit point as an offset from the body, so passing a world position spins the crate wildly. A rigid body also cannot show dents without an extra deformation system."
    ]
   ],
   "related": [
@@ -29,7 +29,7 @@
   "name": "Friction and restitution",
   "level": "intro",
   "tagline": "Separate sliding from bouncing",
-  "text": "A rubber ball bounces high but slides like a hockey puck. A collision has two directions to tune. ==Restitution== sets how much closing speed returns along the surface normal. ==Friction== limits sliding along the surface. A larger impact can support a larger friction impulse, so the two controls interact.",
+  "text": "A rubber ball in your game bounces high but slides like a hockey puck. A collision has two directions to tune. ==Restitution== sets how much closing speed returns along the surface normal. ==Friction== limits sliding along the surface. A larger impact can support a larger friction impulse, so the two controls interact. Each contact also mixes two materials, so a change to the floor changes everything that touches it.",
   "sections": [
    [
     "Implementation example",
@@ -37,7 +37,7 @@
    ],
    [
     "Common mistakes",
-    "Clamping each friction correction independently can spend the friction budget several times. Clamp the total tangent impulse against the total normal impulse."
+    "Clamping each friction correction independently can spend the friction budget several times. Clamp the total tangent impulse against the total normal impulse. Tuning only one of the two materials surprises people: a bouncy ball on a floor with no bounce can lose half its rebound or keep all of it, depending on how the engine combines the pair."
    ]
   ],
   "related": [
@@ -69,7 +69,7 @@
    ],
    [
     "Common mistakes",
-    "Updating the position before the velocity, which is explicit Euler and quietly adds energy. Using a variable delta time, so the same input gives different motion on different machines and a fixed spring can pass its stability limit on a slow frame. Reaching for RK4 because it is more accurate, then finding that it loses energy at long steps and costs four force evaluations per body. Judging the energy by one instant, when semi-implicit Euler's energy wobbles within every swing and has to be averaged over a swing. Adding damping to hide an explosion instead of lowering the stiffness or the step. Mixing a Verlet particle's position-only state with code that writes velocities, so the two disagree."
+    "Updating the position before the velocity, which is explicit Euler and quietly adds energy. Using a variable delta time, so the same input gives different motion on different machines and a fixed spring can pass its stability limit on a slow frame. Reaching for RK4 because it is more accurate, then finding that it loses energy at long steps and costs four force evaluations per body. Judging the energy by one instant, when semi-implicit Euler's energy wobbles within every swing and has to be compared over whole swings. Adding damping to hide an explosion instead of lowering the stiffness or the step. Mixing a Verlet particle's position-only state with code that writes velocities, so the two disagree."
    ]
   ],
   "related": [
@@ -177,7 +177,7 @@
   "name": "Joints and limits",
   "level": "core",
   "tagline": "Choose what a connection still lets move",
-  "text": "A hanging sign should swing around its hook without sliding away. A ==hinge== keeps two attachment points together and allows rotation. Each ==anchor== lives in its body’s local coordinates, so it follows that body as it moves. Limits can stop the swing, but abrupt stops demand larger corrections.",
+  "text": "A hanging sign should swing around its hook without sliding away. A ==hinge== keeps two attachment points together and allows rotation. Each ==anchor== lives in its body’s local coordinates, so it follows that body as it moves. Limits can stop the swing, but abrupt stops demand larger corrections. In a long chain every joint gives a little, so the end sags.",
   "sections": [
    [
     "Implementation example",
@@ -185,7 +185,7 @@
    ],
    [
     "Common mistakes",
-    "Copying the same local coordinates into two different bodies can start the joint already stretched. Convert the same world anchor into each local frame."
+    "Copying the same local coordinates into two different bodies can start the joint already stretched. Convert the same world anchor into each local frame. Stopping the hinge only after it has passed the limit lets it overshoot and then snap back. Leaving collision on between the two joined bodies makes them fight where they overlap."
    ]
   ],
   "related": [
@@ -217,7 +217,7 @@
    ],
    [
     "Common mistakes",
-    "Raising the iteration count to fix stretch when the real problem is a huge step or a mass ratio above about 10 to 1, so the cost grows and the rope still stretches. Clamping the impulse of each iteration instead of the accumulated impulse of the whole step, which makes resting contacts jitter. Skipping warm starting, so a stack has to re-solve its weight from zero every frame and slowly sinks. Tuning PBD stiffness at one frame rate and iteration count, then shipping at another, where the same rope feels twice as stiff or half as stiff. Solving constraints in a fixed order every frame, which pulls chains and stacks to one side, and forgetting that the order matters for convergence. Letting a player-driven body pull a light object through a stiff joint with no force limit."
+    "Raising the iteration count to fix stretch when the real problem is a huge step or a mass ratio above about 10 to 1, so the cost grows and the rope still stretches. Clamping the impulse of each iteration instead of the accumulated impulse of the whole step, which makes resting contacts jitter. Applying cached impulses while still reading closing speeds for the bounce, which can blow up a resting stack. Skipping warm starting, so a stack has to re-solve its weight from zero every frame and sits sunk into itself. Tuning PBD stiffness at one frame rate and iteration count, then shipping at another, where the same rope feels twice as stiff or half as stiff. Solving constraints in a fixed order every frame, which pulls chains and stacks to one side, and forgetting that the order matters for convergence. Letting a player-driven body pull a light object through a stiff joint with no force limit."
    ]
   ],
   "related": [
@@ -348,7 +348,7 @@
    ],
    [
     "Common mistakes",
-    "A zero speed at the top of a swing lasts an instant. Sleeping on that single sample leaves a pendulum suspended in midair."
+    "A zero speed at the top of a swing lasts an instant. Sleeping on that single sample leaves a pendulum suspended in midair. Removing the floor under a sleeping crate without waking it leaves the crate floating."
    ]
   ],
   "related": [
@@ -368,7 +368,7 @@
   "name": "Stable stacks and warm starting",
   "level": "deep",
   "tagline": "Carry last tick’s support into the next solve",
-  "text": "A tower slowly sinks even though a single crate rests perfectly. The bottom contact must support every crate above it. With only a few solver passes, that load takes time to travel down. ==Warm starting== reapplies the last tick’s ==contact impulses== before solving again. Bad contact matches inject kicks when a crate rolls over.",
+  "text": "A tower sags into the floor even though a single crate rests perfectly. The bottom contact must support every crate above it. With only a few solver passes, that load takes time to travel down. ==Warm starting== reapplies the last tick’s ==contact impulses== before solving again. Bad contact matches inject kicks when a crate rolls over.",
   "sections": [
    [
     "Implementation example",
@@ -396,7 +396,7 @@
   "name": "Position-based dynamics and XPBD",
   "level": "deep",
   "tagline": "Give a distance constraint a measurable softness",
-  "text": "A stretchy tether turns rigid when you raise the solver pass count. ==Position-based dynamics== predicts positions, repairs violated constraints and reconstructs velocity from the corrected motion. ==XPBD== adds compliance, the inverse of stiffness, and tracks how much each constraint has already done this step. It reduces sensitivity to tuning but does not eliminate integration error.",
+  "text": "A stretchy tether turns rigid when you raise the solver pass count. ==Position-based dynamics== predicts positions, repairs violated constraints and reconstructs velocity from the corrected motion. ==XPBD== adds compliance, the inverse of stiffness, and tracks how much each constraint has already done this step. It reduces sensitivity to tuning but does not eliminate integration error. The price is one more number to store for every constraint.",
   "sections": [
    [
     "Implementation example",

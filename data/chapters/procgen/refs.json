@@ -43,8 +43,8 @@
    "by": "Przemyslaw Prusinkiewicz, Aristid Lindenmayer",
    "year": 1990,
    "venue": "Springer, Ch. 1 Graphical modeling using L-systems",
-   "url": "https://link.springer.com/book/10.1007/978-1-4613-8476-2",
-   "why": "Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each."
+   "url": "https://algorithmicbotany.org/papers/#abop",
+   "why": "The authors' free copy. Chapter 1 teaches the turtle, brackets, stochastic and parametric rules with pictures of each."
   },
   {
    "kind": "paper",
@@ -120,8 +120,7 @@
    "year": 1985,
    "venue": "SIGGRAPH 1985",
    "doi": "10.1145/325165.325247",
-   "why": "The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves).",
-   "first": true
+   "why": "The original noise function and the idea of building textures by composing it. Also introduces turbulence (summing |noise| over octaves)."
   },
   {
    "kind": "paper",
@@ -133,7 +132,7 @@
    "why": "Two fixes to the 1985 function: the quintic fade curve and a fixed gradient set. Two pages, worth reading whole."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Improved Noise reference implementation",
    "by": "Ken Perlin",
    "year": 2002,
@@ -170,7 +169,8 @@
    "by": "Amit Patel",
    "year": 2015,
    "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
-   "why": "Interactive: octaves, redistribution with a power curve, and biomes from two noise maps."
+   "why": "Interactive: octaves, redistribution with a power curve, and biomes from two noise maps.",
+   "first": true
   }
  ],
  "poisson-disk-sampling": [
@@ -218,7 +218,7 @@
    "year": 1996,
    "venue": "SIGGRAPH 1996",
    "doi": "10.1145/237170.237267",
-   "why": "The F1, F2 and Fn distance functions, the jittered grid for speed, and the textures you can build from them.",
+   "why": "The F1, F2 and Fn distance functions, how to test few cells per sample, and the textures you can build from them. Worley draws a random number of points per cell to avoid a visible grid.",
    "first": true
   },
   {
@@ -264,7 +264,7 @@
    "year": 2007,
    "venue": "SIGGRAPH 2007 Sketches",
    "url": "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf",
-   "why": "Two pages, the whole algorithm: a background grid with cells of r over the dimension, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension."
+   "why": "One page, the whole algorithm: a background grid with cells of r/√n, an active list, and k = 30 candidates in the annulus between r and 2r. It is O(n) and works in any dimension."
   },
   {
    "kind": "article",
@@ -289,7 +289,7 @@
    "year": 2018,
    "venue": "GDC 2018",
    "url": "https://www.gdcvault.com/play/1025557/Procedural-World-Generation-of-Far",
-   "why": "Ubisoft's procedural tools for 100 square km: biomes, terrain texturing, freshwater networks and cliff rocks, with tools that fill space automatically and allow fine tuning. I could only verify the public abstract, not the slides."
+   "why": "Ubisoft's procedural tools for 100 square km: biomes, terrain texturing, freshwater networks and cliff rocks, with tools that fill space automatically and allow fine tuning (from the talk's public summary)."
   },
   {
    "kind": "docs",
@@ -593,7 +593,7 @@
  ],
  "hydraulic-erosion": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Hydraulic-Erosion",
    "by": "Sebastian Lague",
    "year": 2019,
@@ -602,7 +602,7 @@
    "first": true
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "erodr",
    "by": "Henrik Glass",
    "year": 2019,

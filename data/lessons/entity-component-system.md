@@ -21,8 +21,8 @@ Cache line 0 (64 B): [ vptr 8B | id 4B | pos 8B | vel 8B | hp 4B | name[32] 32B 
 Cache line 1 (64 B): [ aiState 16B | meshPtr 8B | animPtr 8B | inventoryPtr 8B | ... ]
 Cache line 2 (64 B): [ flags 4B | cooldowns[12] 48B | padding 12B ]
                        ^^^^^^^
-   Movement loop only touches pos (8B) + vel (8B) = 16 bytes out of 192 bytes (8.3%!)
-   Every pointer hop stalls the core for ~300 cycles waiting on RAM.
+   The movement loop loads line 0 of every entity and uses pos (8B) + vel (8B): 16 of its 64 bytes.
+   The next entity is somewhere else, so its line has to be fetched on its own.
 ```
 
 Now separate the components into contiguous **Structure of Arrays (SoA)** buffers:
@@ -33,8 +33,18 @@ px[]: [ x0 | x1 | x2 | x3 | x4 | x5 | x6 | x7 | x8 | x9 | x10 | x11 | x12 | x13 
 vx[]: [ vx0| vx1| vx2| vx3| vx4| vx5| vx6| vx7| vx8| vx9| vx10| vx11| vx12| vx13| vx14| vx15 ]
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    100% of every fetched 64-byte cache line is used!
-   Sequential access triggers the CPU hardware prefetcher AND auto-vectorizes to AVX2/NEON (8 floats/instruction).
+   Sequential access lets the CPU load ahead, and the compiler can use AVX2 (8 floats per instruction) or NEON (4).
 ```
+
+This is what the same movement step cost per entity in a small C++ test (192-byte objects behind shuffled pointers with a virtual `step`, MSVC `/O2`, Ryzen 7 5700X, three runs):
+
+| Entities | Objects | Packed, one at a time | Packed, SIMD | Whole update |
+| --- | --- | --- | --- | --- |
+| 500 | 1.7 ns | 0.8 ns | 0.2 ns | 0.9 µs → 0.1 µs |
+| 100,000 (19 MB) | 3.9 ns | 0.8 ns | 0.2 ns | 0.39 ms → 0.02 ms |
+| 400,000 (77 MB, larger than the L3 cache) | 14–16 ns | 0.8 ns | 0.2 ns | 6 ms → 0.08 ms |
+
+The average stays far below the 80–100 ns of a trip to RAM because the CPU starts several loads at once. The packed version costs the same per entity at any count; the object version gets worse as the data outgrows each cache.
 
 ---
 
@@ -83,8 +93,8 @@ void stepMovement(MovementChunk& c, float dt) {
 
 ECS is one of the most over-prescribed architectures in game development. Measure first:
 
-- **Skip ECS** if your game has 300 entities and spends 12 ms of its 16.6 ms budget in fragment shaders or physics broadphase. Rewriting gameplay in ECS saves ~0.1 ms while making UI, quests, dialogue, and one-off boss scripts much harder to read and debug.
-- **You don't need a full ECS framework to get SoA speed.** Often 95% of your CPU time is in *two* hot loops (bullets, boids, particles, animation transforms). Put those two arrays in plain contiguous `std::vector` / `Float32Array` structs and leave the rest of the game simple!
+- **Skip ECS** if your game has 300 entities and spends 12 ms of its 16.6 ms budget in fragment shaders or physics broadphase. In the test above, moving 500 objects took less than a microsecond, so there is nothing to win, and the rewrite makes UI, quests, dialogue, and one-off boss scripts harder to read and debug.
+- **You don't need a full ECS framework to get SoA speed.** Often one or two hot loops (bullets, boids, particles, animation transforms) take most of the CPU time. Put those two arrays in plain contiguous `std::vector` / `Float32Array` structs and leave the rest of the game simple!
 - **Watch out for hidden pointer-chasing inside ECS:** Storing a `std::string`, `GameObject*`, or managed heap object inside a component immediately re-introduces the exact cache misses you adopted ECS to avoid.
 
 ---
@@ -93,4 +103,4 @@ ECS is one of the most over-prescribed architectures in game development. Measur
 
 - **Structural changes inside an active iteration:** Adding or deleting components while looping over an archetype invalidates chunk indices and causes skipped entities or crashes. Queue mutations into a command buffer and flush between systems.
 - **Tiny fragmented archetypes:** Adding 20 boolean "tag" components (`IsPoisoned`, `IsStunned`, `IsWet`...) creates $2^{20}$ possible archetypes, shattering chunks down to 1–2 entities each and destroying cache locality. Use bitmask flags for transient states instead of separate archetypes.
-- **Benchmarking in Debug builds or with 500 entities:** Everything fits in L1 cache at 500 entities (`500 × 64 B = 32 KB`). Cache-miss speedups only show up once your working set exceeds L2/L3 (tens of thousands of entities) in an optimized release build.
+- **Benchmarking in Debug builds or with 500 entities:** At 500 entities the packed version was already eight times faster in our test, and it saved 0.8 microseconds. A ratio tells you nothing until you see the milliseconds, at the entity count you will ship, in an optimized build.

@@ -21,7 +21,7 @@ Freeze a small light set. Compare long-run means with exhaustive shading and che
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Use candidate weight target / proposal. Store winner, weight sum and M. Re-evaluate the target at the destination before merging compatible reservoirs. Normalize by M times the selected target and test final visibility. Reject stale light IDs and invalid reprojections.
+Offer fresh candidates with weight target / proposal and increment M for each draw, including zero weights. Replace the winner with probability weight / updated sum when positive. Merge compatible history with weight currentTarget(oldWinner) × oldW × oldM and add oldM to M. Reject invalid reprojections, stale IDs and changes in sampling support. Return zero for an empty reservoir. Otherwise multiply the winner’s current visible contribution by W = sum / (M × selectedTarget).
 
 - **Unity:** Prototype reservoirs in compute buffers and reset on camera cuts.
 - **Unreal:** Validate a custom direct-light pass against the path tracer.

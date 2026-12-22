@@ -22,13 +22,13 @@ Don't add pity or PRD to drops where variance is the point (common trash loot, c
 
 ## Targets and checks
 
-Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2% of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 45; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.
+Run 1,000,000 rolls with a fixed seed and print the observed rate (within about 0.2 percentage points of nominal for a 25% drop) and the longest miss streak. With pure random at 25% expect roughly 40 to 50; with pity it must never exceed the hard-pity limit. For PRD, assert that the solved constant gives an average rate equal to the nominal rate (about 8.5% for 25%). For hard pity, assert that the average including the guarantee equals the promised rate. Save and load mid-streak and check the counter survives. Print the effective percentage of every entry after any table edit.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.
+Implement loot as data-defined weighted tables (entries: item or sub-table, weight, conditions). Use the alias method or a cumulative-weight binary search for large tables. Seed the RNG per player or per drop source so drops can be reproduced in tests. Add bad-luck protection to rare, wanted drops: either PRD (P = C * N since last success, C solved numerically for the nominal rate) or a hard pity counter, stored per player and per item group in the save. A hard guarantee raises the average: 5% with a guarantee on try 50 really gives 5.4%, and on try 20 it gives 7.8%. Lower the base chance until the simulated average is the promised rate (4.5% for the first case). Publish the effective rates, and run a 1,000,000-roll simulation in CI that checks the observed rate and the worst streak.
 
 - **Unity:** Tables as ScriptableObjects; Unity.Mathematics.Random or System.Random seeded per source; store pity counters in the save data.
 - **Unreal:** Data Tables for entries, FRandomStream for seeded rolls, pity counters in the SaveGame or player state on the server for multiplayer.
@@ -36,7 +36,7 @@ Implement loot as data-defined weighted tables (entries: item or sub-table, weig
 
 ## Traps
 
-Using a nominal rate as the PRD constant, which lowers the real rate (C must be solved for, not copied). Pity counters not saved, so they reset on relog. Weights that do not add up the way designers think after adding entries. Hidden or misleading published odds, which in some regions breaks rules on loot box disclosure. Shared global RNG streams so one system's rolls change another's (bad for testing and determinism). Using pity on loot boxes bought with real money to drive spending; that links to problem-gambling concerns.
+Using a nominal rate as the PRD constant, which lowers the real rate (C must be solved for, not copied). Adding a guarantee without lowering the base chance: a 5% drop with a guarantee on try 20 really comes 7.8% of the time. Pity counters not saved, so they reset on relog. Weights that do not add up the way designers think after adding entries. Hidden or misleading published odds, which in some regions breaks rules on loot box disclosure. Shared global RNG streams so one system's rolls change another's (bad for testing and determinism). Using pity on loot boxes bought with real money to drive spending; that links to problem-gambling concerns.
 
 ## In VR
 

@@ -5,15 +5,19 @@
   "name": "From keyframes to poses",
   "level": "intro",
   "tagline": "Scrub a reach and mix in a second gesture",
-  "text": "A robot waves with just a few drawings of its joints. Each saved pose at a particular time is a ==keyframe==. Between keys, ==interpolation== fills in the motion. Mixing a second pose at the same moment lets the robot wave higher. Too few keys can make the hand cut straight through a prop.",
+  "text": "A robot waves with just a few drawings of its joints. Each saved pose at a particular time is a ==keyframe==. Between keys, ==interpolation== fills in the motion. Mixing a second pose at the same moment lets the robot wave higher. Too few keys can make the hand cut straight through a prop. Every extra key is one more thing to store, and one more to redo when the timing changes.",
   "sections": [
    [
+    "When to use it",
+    "Use keyframes for motion that someone should design: a wave, a door, an attack, a menu that slides in. Let code or physics make motion that has to answer the world, such as feet on uneven ground, a head that follows the player or a body thrown by a blast. Start with the few poses that tell the story, get the timing right, and add keys only where the path or the speed is wrong. Motion capture stores a pose on nearly every frame. It looks lifelike, but it is hard to edit by hand."
+   ],
+   [
     "Implementation example",
-    "At 0 ms the shoulder points down. At 400 ms it has lifted 80 degrees. A straight blend reaches 40 degrees halfway through. A second clip might reach only 20 degrees there. Mixing both equally gives 30 degrees."
+    "At 0 ms the shoulder points down. At 400 ms it has lifted 80 degrees. A straight blend reaches 40 degrees halfway through. A second clip might reach only 20 degrees there. Mixing both equally gives 30 degrees.\n\n```\n// one joint at time t, in seconds\nt = clamp(t, key[0].time, key[last].time)\ni = last key with key[i].time <= t          // the key on the left\nu = (t - key[i].time) / (key[i+1].time - key[i].time)\na = lerpAngle(key[i].angle, key[i+1].angle, ease(u))\n\n// b is the second clip, sampled at the same moment\nangle = lerpAngle(a, b, weight)              // 0 = first clip, 1 = second\n```"
    ],
    [
     "Common mistakes",
-    "A held key is useful for a switch but makes an arm jump. A smooth curve can overshoot, so check the entire path between keys."
+    "A held key is useful for a switch but makes an arm jump. A smooth curve can overshoot, so check the entire path between keys. Blending three Euler angles one by one can swing a joint through a pose nobody drew, so interpolate the rotation as a whole. Mixing two walks whose feet land at different moments crosses the legs, so line the clips up by footfall first. A loop whose last pose differs from its first jumps every time it restarts."
    ]
   ],
   "related": [
@@ -168,11 +172,11 @@
    ],
    [
     "Keeping a planted foot still",
-    "For in-place locomotion, read the export notes or measure the source clips before guessing a speed. For each gait, divide distance per loop by loop duration (frames / fps). Choose walk or run near its natural speed and set playback to actual horizontal distance travelled per second divided by that speed. Switch back at a slightly lower threshold to avoid chatter. Reset the rate outside locomotion. A faster walk cannot cover every sprint.\n\nMatch contact phase across a switch. Mark left and right foot strikes in both clips and start the incoming clip the same fraction of the way between matching strikes. Starting every blend at frame zero can put both feet in the air. If feet still float only on slopes, raycast under each foot, lower the pelvis to keep the lower contact in reach and blend a two-bone IK target onto each hit during stance. When citing Daniel Holden's Code vs Data Driven Displacement, credit the code-driven capsule vs. data-driven character trade-off (and sync/clamp/foot-lock options), and treat playback-rate scaling as a project choice for in-place clips."
+    "For in-place locomotion, read the export notes or measure the source clips before guessing a speed. For each gait, divide distance per loop by loop duration (frames / fps). Choose walk or run near its natural speed and set playback to actual horizontal distance travelled per second divided by that speed. Switch back at a slightly lower threshold to avoid chatter. Reset the rate outside locomotion. A faster walk cannot cover every sprint.\n\nMatch contact phase across a switch. Mark left and right foot strikes in both clips and start the incoming clip the same fraction of the way between matching strikes. Starting every blend at frame zero can put both feet in the air. If feet still float only on slopes, raycast under each foot, lower the pelvis to keep the lower contact in reach and blend a two-bone IK target onto each hit during stance."
    ],
    [
     "Implementation example",
-    "```\n// every frame, after the pose is sampled\nrootNow   = sample(clip, t).root                      // in clip space\ndelta     = inverse(rootPrev) * rootNow               // movement since last frame\nif looped: delta = (rootEnd - rootPrev) then (rootNow - rootStart)   // loop wrap\nrootPrev  = rootNow\npose.root = identity                                  // mesh stays on the capsule\n\nif anim.owns_movement:\n    mover.move(rotation * delta.pos / dt, collide=true)   // collision, slopes, steps\n    character.yaw += delta.yaw\nelse:                                                 // code-driven\n    mover.move(desiredVelocity, collide=true)\n    anim.playbackRate = speed / clipSpeed             // keep the stride honest\n\n// motion warping window [t0, t1] to a target\nk   = remainingDistance(target) / max(clipDistanceLeft(t, t1), eps)\nk   = clamp(k, 0.5, 1.5)                              // outside: pick another clip\ndelta.pos *= k\ndelta.yaw += wrapAngle(yawToTarget - yawNow) * (dt / (t1 - t))\n```"
+    "```\n// every frame, after the pose is sampled\nrootNow   = sample(clip, t).root                      // in clip space\ndelta     = inverse(rootPrev) * rootNow               // movement since last frame\nif looped: delta = (rootEnd - rootPrev) then (rootNow - rootStart)   // loop wrap\nrootPrev  = rootNow\npose.root = identity                                  // mesh stays on the capsule\n\ntravel    = rotation * delta.pos                      // in world space\n\n// motion warping, inside the window [t0, t1] and BEFORE the move\nif warping:\n    toTarget = target.pos - character.pos             // on the ground plane\n    clipLeft = rotation * rootTravel(clip, tPrev, t1) // what the clip would still cover\n    k        = clamp(length(toTarget) / max(length(clipLeft), eps), 0.5, 1.5)   // outside: pick another clip\n    travel   = turnFromTo(clipLeft, toTarget) * travel * k\n    delta.yaw += wrapAngle(targetYaw - character.yaw - clipYawLeft(tPrev, t1)) * (dt / (t1 - tPrev))\n\nif anim.owns_movement:\n    mover.move(travel / dt, collide=true)             // collision, slopes, steps\n    character.yaw += delta.yaw\nelse:                                                 // code-driven\n    mover.move(desiredVelocity, collide=true)\n    anim.playbackRate = speed / clipSpeed             // keep the stride honest\n\n// motion warping window [t0, t1] to a target\nk   = remainingDistance(target) / max(clipDistanceLeft(t, t1), eps)\nk   = clamp(k, 0.5, 1.5)                              // outside: pick another clip\ndelta.pos *= k\ndelta.yaw += wrapAngle(yawToTarget - yawNow) * (dt / (t1 - t))\n```"
    ],
    [
     "Common mistakes",
@@ -426,7 +430,7 @@
    ],
    [
     "Implementation example",
-    "```\n// procedural stepping (once per frame, after the body has moved)\nfor foot in feet:\n    home = hipPos + rotate(bodyYaw, foot.offset) + velocity * 0.15\n    if !foot.stepping and dist(foot.plant, home) > stepDistance and other(foot).planted:\n        foot.from = foot.plant;  foot.to = snapToGround(home);  foot.t = 0;  foot.stepping = true\n    if foot.stepping:\n        foot.t += dt / stepTime\n        foot.pos = lerp(foot.from, foot.to, easeInOut(foot.t)) + up * sin(pi * foot.t) * stepHeight\n        if foot.t >= 1:  foot.plant = foot.to;  foot.stepping = false\n    else:\n        foot.pos = foot.plant\n\n// foot IK over a keyframed pose (after the animation, before skinning)\nfor foot in [L, R]:\n    hit = raycast(anim.foot.pos + up * 0.5, down, 1.0)\n    target[foot] = hit ? hit.point + hit.normal * ankleHeight : anim.foot.pos\n    offset[foot] = target[foot].y - anim.foot.pos.y\npelvisOffset = damp(pelvisOffset, min(offset.L, offset.R, 0), halflife = 0.1, dt)\nweight = contactCurve(clip, t) * grounded        // fade IK out when the foot is in the air\n\n// spring in half-life form: x follows goal without overshoot\n(x, v) = springDamp(x, v, goal, halflife = 0.15, dt)\n```"
+    "```\n// procedural stepping (once per frame, after the body has moved)\nfor foot in feet:\n    home = hipPos + rotate(bodyYaw, foot.offset) + velocity * 0.15\n    if !foot.stepping and dist(foot.plant, home) > stepDistance and other(foot).planted:\n        foot.from = foot.plant;  foot.to = snapToGround(home);  foot.t = 0;  foot.stepping = true\n    if foot.stepping:\n        foot.t += dt / stepTime\n        foot.pos = lerp(foot.from, foot.to, easeInOut(foot.t)) + up * sin(pi * foot.t) * stepHeight\n        if foot.t >= 1:  foot.plant = foot.to;  foot.stepping = false\n    else:\n        foot.pos = foot.plant\n\n// foot IK over a keyframed pose (after the animation, before skinning)\nfor foot in [L, R]:\n    hit = raycast(anim.foot.pos + up * 0.5, down, 1.0)\n    offset[foot] = hit ? hit.point.y - character.floorY : 0   // the ground here against the floor the clip was made for\n    target[foot] = anim.foot.pos + up * offset[foot]           // the swing keeps its lift\npelvisOffset = damp(pelvisOffset, min(offset.L, offset.R, 0), halflife = 0.1, dt)\nweight = contactCurve(clip, t) * grounded        // fade IK out when the foot is in the air\n\n// spring in half-life form: x follows goal without overshoot\n(x, v) = springDamp(x, v, goal, halflife = 0.15, dt)\n```"
    ],
    [
     "Common mistakes",
@@ -701,11 +705,11 @@
    ],
    [
     "Implementation example",
-    "```\n// delta blend shapes: face = neutral + sum(weight * delta)\nfor each vertex v: pos[v] = neutral[v] + sum over ACTIVE shapes i of w[i] * delta[i][v]\n// corrective: appears only when both shapes are on\nw[cornerPlusOpen] = w[mouthSmileLeft] * w[jawOpen]\n// viseme -> face weights, smoothed\ntarget = visemeTrack.sample(t)                       // e.g. { oh: 0.8, sil: 0.2 }\nfor shape in mapping: w[shape] = damp(w[shape], mapped(target, shape), halflife = 0.04)\n// eyes\nif t > nextSaccade:  eyeGoal = lookTarget + randomOffset(<= 5 deg);  nextSaccade = t + random(0.5, 2.0)\neyes.rot  = moveToward(eyes.rot, eyeGoal, 600 deg/s)  // fast jump\nhead.rot  = follow(eyes.rot, delay = 0.05 .. 0.1 s)\nif t > nextBlink:    playBlink(0.15);  nextBlink = t + random(3, 5)\n// memory: shapes * affectedVertices * 3 floats * 4 bytes\n// 52 * 20000 * 12 = about 12.5 MB, positions only; normals add as much again\n```"
+    "```\n// delta blend shapes: face = neutral + sum(weight * delta)\nfor each vertex v: pos[v] = neutral[v] + sum over ACTIVE shapes i of w[i] * delta[i][v]\n// corrective: appears only when both shapes are on\nw[cornerPlusOpen] = w[mouthSmileLeft] * w[jawOpen]\n// viseme -> face weights, smoothed\ntarget = visemeTrack.sample(t + 0.05)                // a little early: lips lead the sound. { oh: 0.8, sil: 0.2 }\nhalf   = target.isLipClosure ? 0.015 : 0.04          // m, b and p must close fully\nfor shape in mapping: w[shape] = damp(w[shape], mapped(target, shape), half)\n// eyes\nif t > nextSaccade:  eyeGoal = lookTarget + randomOffset(<= 5 deg);  nextSaccade = t + random(0.5, 2.0)\neyes.rot  = moveToward(eyes.rot, eyeGoal, 600 deg/s)  // fast jump\nhead.rot  = follow(eyes.rot, delay = 0.05 .. 0.1 s)\nif t > nextBlink:    playBlink(0.15);  nextBlink = t + random(3, 5)\n// memory: shapes * affectedVertices * 3 floats * 4 bytes\n// 52 * 20000 * 12 = about 12.5 MB, positions only; normals add as much again\n```"
    ],
    [
     "Common mistakes",
-    "Letting weights run unclamped or driving opposite shapes together (jawOpen with mouthClose), which folds the mouth. Clamp, and add correctives. Mixing up left and right: ARKit's names are relative to the face, not to the viewer, and the camera image is mirrored, so test with a one-eye wink. Feeding raw audio visemes straight to the mouth with no smoothing, so it flickers; smooth the weights and let the shape start slightly before the sound. Keeping every shape at every level of detail: far heads should drop shapes or switch to bones, and the GPU cost scales with the shapes that are active, so skip weights at zero. Giving the eyes no saccades or blinks, which makes a dead stare. Letting lip sync and capture write all 52 channels, so the sync wipes out the brows; split upper face and lower face between sources."
+    "Letting weights run unclamped, or raising mouthClose without jawOpen. In ARKit's set mouthClose seals the lips over an open jaw, so on its own it pushes them through each other. Clamp every weight, keep mouthClose at or below jawOpen, and add correctives. Mixing up left and right: ARKit's names are relative to the face, not to the viewer, and the camera image is mirrored, so test with a one-eye wink. Feeding raw audio visemes straight to the mouth with no smoothing, so it flickers; smooth the weights and let the shape start slightly before the sound. Keeping every shape at every level of detail: far heads should drop shapes or switch to bones, and the GPU cost scales with the shapes that are active, so skip weights at zero. Giving the eyes no saccades or blinks, which makes a dead stare. Letting lip sync and capture write all 52 channels, so the sync wipes out the brows; split upper face and lower face between sources."
    ]
   ],
   "related": [
@@ -1138,22 +1142,30 @@
   "text": "A mechanical arm needs to grab a moving handle. ==FABRIK== places its tip at the target, walks back preserving link lengths, then anchors the base and walks forward. ==Cyclic coordinate descent== turns one joint at a time to aim the tip. More passes reduce error but cannot extend a chain beyond its total length.",
   "sections": [
    [
+    "When to use it",
+    "Use a chain solver when three or more links must reach a point: a tentacle, an elephant's trunk, a crane, a spine that leans toward a hand. An ordinary arm or leg has two links, and there a closed-form two-bone solve is exact, cheaper and lets you choose which way the elbow bends. FABRIK moves points and tends to give smooth, even bends. CCD turns one joint at a time, which makes hinge limits easy, but it bends the joints near the tip more than the rest."
+   ],
+   [
     "Implementation example",
-    "Three 40 cm links reach at most 120 cm from the base. A handle 145 cm away leaves at least 25 cm of error. Stretching the whole chain toward it is a useful fallback. Joint limits may reduce reach further."
+    "Three 40 cm links reach at most 120 cm from the base. A handle 145 cm away leaves at least 25 cm of error. Stretching the whole chain toward it is a useful fallback. Joint limits may reduce reach further.\n\n```\n// p[0..n] are the joints, len[i] is the length of link i\nif distance(p[0], target) >= sum(len):\n    lay every link along the line to the target; return      // as close as it can get\nbase = p[0]\nif the chain and the target lie on one line: push the middle joints a little sideways\nrepeat up to maxPasses:\n    p[n] = target                                             // backward\n    for i = n-1 down to 0: p[i] = p[i+1] + unit(p[i] - p[i+1]) * len[i]\n    p[0] = base                                               // forward\n    for i = 0 to n-1: p[i+1] = p[i] + unit(p[i+1] - p[i]) * len[i]\n    if distance(p[n], target) < tolerance: break\nturn each bone by the shortest rotation from its old link direction to the new one\n```"
    ],
    [
     "Common mistakes",
-    "Stopping only on distance can hang on an unreachable goal. Cap passes and watch for stalled improvement near a straight configuration."
+    "Stopping only on distance can hang on an unreachable goal. Cap the passes and check the reach first. A straight chain cannot bend toward a target on its own line, because every point stays on that line, so nudge the middle joints sideways. Starting each frame from the last solution is smooth, but the pose then depends on how it got there; starting from the animated pose gives the same answer every time. A target that moves in and out of reach makes the chain snap straight, so ease it back to about 98% of the full length."
    ]
   ],
   "related": [
    [
-    "ragdolls",
-    "Ragdolls and physical animation"
+    "animation-blending-ik",
+    "Animation blending and IK"
    ],
    [
-    "dual-quaternion-skinning",
-    "Dual quaternion skinning"
+    "procedural-animation",
+    "Procedural animation"
+   ],
+   [
+    "ragdolls",
+    "Ragdolls and physical animation"
    ]
   ]
  },
@@ -1166,18 +1178,26 @@
   "text": "Twist a wrist 180 degrees. Halfway up a sleeve the two transformed vertices point in opposite directions and their average lands on the bone. A ==dual quaternion== blends rotation and translation into a rigid transform per vertex. ==Sign correction== keeps equivalent rotations from cancelling. This preserves a round twist but can bulge at bent joints.",
   "sections": [
    [
+    "When to use it",
+    "Use it for sleeves, forearms and shoulders that twist a long way, when you own the skinning shader. Try twist bones first: they spread the turn over two or three helper bones, and every engine can skin them. Stay with ordinary blending for bones that scale, for small or distant characters, and where a swollen elbow would show more than a thin wrist."
+   ],
+   [
     "Implementation example",
-    "A rotation and its negated quaternion encode the same orientation. Choose a reference influence. If the real parts have negative dot product, negate both halves of that influence before blending. Normalize the blended pair before transforming the vertex."
+    "A rotation and its negated quaternion encode the same orientation. Choose a reference influence. If the real parts have negative dot product, negate both halves of that influence before blending. Normalize the blended pair before transforming the vertex.\n\n```\n// per bone: rotation r (unit quaternion) and translation t of the skin matrix\nreal = r\ndual = 0.5 * quat(0, t) * r\n\n// per vertex\nref = bone[heaviest].real\nfor k in influences:\n    s  = dot(ref, bone[k].real) < 0 ? -1 : 1\n    R += s * w[k] * bone[k].real\n    D += s * w[k] * bone[k].dual          // the same sign on both halves\nn = length(R);  R = R / n;  D = D / n\nposition = rotate(R, p) + 2 * (D * conjugate(R)).xyz\nnormal   = rotate(R, normal)\n```"
    ],
    [
     "Common mistakes",
-    "Ordinary dual quaternions encode rigid motion. Nonuniform scale needs another path. A near-zero real norm also needs a safe fallback."
+    "Ordinary dual quaternions encode rigid motion. Nonuniform scale needs another path. If the blended length drops close to zero, the sign step is missing or the weights are all zero. Two bones twisted more than 180 degrees apart make the sleeve snap to the other side, because the shortest way round has changed, so spread a large twist over helper bones."
    ]
   ],
   "related": [
    [
-    "chain-ik",
-    "Reaching with FABRIK and CCD"
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "quaternions",
+    "Quaternions"
    ],
    [
     "animation-compression",
@@ -1194,8 +1214,12 @@
   "text": "A compact attack clip looks fine at the shoulder but its blade jitters. ==Quantization== rounds a track to a fixed number of representable levels. A small angle error travels down the hierarchy. An ==object-space error== test measures displaced points after composing the bones. Finding the cheapest acceptable bit rate takes offline work.",
   "sections": [
    [
+    "When to use it",
+    "Start with the engine's default compression, and spend time here when animation memory shows up in a budget or a compressed clip visibly shakes. Raw data adds up fast: 60 bones at 30 frames per second, with 40 bytes each, take 4.3 MB for one minute. Give more precision to bones that carry something long, to hands seen up close and to feet that must stay planted. Background characters can take much less."
+   ],
+   [
     "Implementation example",
-    "A one-degree error at a pivot moves a point 1 m away by about 17 mm. At 10 cm it moves only 1.7 mm. Try reducing the angle bits with the blade extended. Compare decoded motion with the original across the whole swing."
+    "A one-degree error at a pivot moves a point 1 m away by about 17 mm. At 10 cm it moves only 1.7 mm. Try reducing the angle bits with the blade extended. Compare decoded motion with the original across the whole swing.\n\nOver a 180 degree range, 8 bits leave up to 6 mm of error at the tip of a 1 m blade. With 12 bits it is 0.4 mm.\n\n```\n// one angle track, done offline\nlo, hi = min(track), max(track)                 // store the range, then use all the bits inside it\nfor bits in 4 .. 19:                            // cheapest first\n    q[i]    = round((track[i] - lo) / (hi - lo) * (2^bits - 1))\n    back[i] = lo + q[i] / (2^bits - 1) * (hi - lo)\n    if worstTipError(back, lever) < 0.1 mm: keep bits; stop\n// a track that never moves needs one value and no keys\n```"
    ],
    [
     "Common mistakes",
@@ -1204,8 +1228,12 @@
   ],
   "related": [
    [
-    "dual-quaternion-skinning",
-    "Dual quaternion skinning"
+    "skeletal-skinning",
+    "Skeletal skinning"
+   ],
+   [
+    "motion-matching",
+    "Motion matching"
    ],
    [
     "inertialization",
@@ -1222,12 +1250,16 @@
   "text": "Your character changes direction halfway through a swing. A hard cut snaps the arm. ==Inertialization== starts the new clip immediately and adds a fading ==pose offset== that begins with the old position and velocity difference. This saves evaluating the old graph, but its future footsteps and events stop too.",
   "sections": [
    [
+    "When to use it",
+    "Use it when a character changes its mind often: attacks that cancel, dodges, sudden stops, motion matching that jumps between frames ten times a second. It removes the second animation from the cost of every transition. Keep an ordinary crossfade when the old clip still has footsteps or events to fire, when two poses must stay in step, such as a walk turning into a run, or when a long, visible blend is what you want."
+   ],
+   [
     "Implementation example",
-    "At a cut the old wrist is at 70 degrees moving at 30 degrees per second. The new one is at 20 moving at 10. Start the correction at 50 degrees with derivative 20 degrees per second. End both at zero. A cubic Hermite curve is enough to test these boundary conditions."
+    "At a cut the old wrist is at 70 degrees moving at 30 degrees per second. The new one is at 20 moving at 10. Start the correction at 50 degrees with derivative 20 degrees per second. End both at zero. A cubic Hermite curve is enough to test these boundary conditions.\n\nA decaying spring does the same job with one number to tune. With a half-life of 0.1 s, about 8% of the offset is left after 0.3 s.\n\n```\n// at the cut, per joint. shown = what was on screen, not the raw clip\nx = shown.angle - next.angle            // 70 - 20 = 50\nv = shown.speed - next.speed            // 30 - 10 = 20\n\n// every frame\ny = 2 * ln(2) / halfLife                // half-life 0.1 s\nj = v + x * y\ne = exp(-y * dt)\nx = e * (x + j * dt)\nv = e * (v - j * y * dt)\nshown.angle = next.angle + x\n```"
    ],
    [
     "Common mistakes",
-    "Reinterrupting from the raw clip loses the still-visible correction. Capture the current displayed pose and velocity. Large incoming speeds can also produce overshoot."
+    "Reinterrupting from the raw clip loses the still-visible correction. Capture the current displayed pose and velocity. Large incoming speeds can also produce overshoot, so drop a speed that points away from the new pose, or shorten the fade. Reading the speed from the clip instead of from the last two poses on screen brings the pop back. Using it on two poses that are far apart makes the limbs float through strange places; shorten the fade or use a crossfade. Correct the feet with IK after it, not before."
    ]
   ],
   "related": [
@@ -1383,18 +1415,30 @@
   "text": "A motion database grows with every captured stride. In ==learned motion matching== a projector predicts a suitable motion state, a stepper advances it and a ==decompressor== reconstructs the pose. Fixed-size networks can replace the runtime table. Training takes time, and an unusual request may produce an inaccurate pose with no recorded frame to inspect.",
   "sections": [
    [
+    "When to use it",
+    "Build plain motion matching first, and tune it until people like it. Move to the learned version when the pose database no longer fits in memory. In the 2020 paper a walking database went from 52.1 MB to 5.3 MB. The bill was time: 197 microseconds per frame instead of 9, and about 15 hours of training. A small database gained almost nothing (12.3 to 10.7 MB). Ordinary animation compression already shrinks poses about five times, so try that first."
+   ],
+   [
     "Implementation example",
     "The demo fits small networks to synthetic strides. The query includes speed and gait phase. Compare predicted feet with a nearest recorded sample, especially beyond the training speeds. This isolates the cost of approximation without requiring a motion capture library."
    ],
    [
     "Common mistakes",
-    "A low average one-step error can hide drift over a long rollout. Test repeated steps, abrupt reversals and requests outside training coverage."
+    "A low average one-step error can hide drift over a long rollout. Test repeated steps, abrupt reversals and requests outside training coverage. Every change to the clips or to the matching weights means training again, so finish tuning first. The feet drift by a centimeter or so even when all goes well, so keep a foot lock at the end."
    ]
   ],
   "related": [
    [
     "motion-matching",
     "Motion matching"
+   ],
+   [
+    "animation-compression",
+    "Animation compression"
+   ],
+   [
+    "inertialization",
+    "Inertialization"
    ]
   ]
  }

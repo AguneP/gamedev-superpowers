@@ -6,6 +6,8 @@ Follow a button press into the next picture. Background for people (explanation 
 
 ## Symptoms
 
+- the camera lags one frame behind the player
+- my input arrives a frame late
 - Adding a spectator view doubles movement
 - A second viewport spends jump twice
 
@@ -13,19 +15,28 @@ Follow a button press into the next picture. Background for people (explanation 
 
 Skip a custom loop when the engine already owns presentation.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Where the input is read: decides whether a press waits for the next turn
+- Order of the systems: a camera or a weapon that updates too early shows last frame's pose
+- Physics steps per frame: with none due, a press has to wait
+- Frames queued for the graphics card and the display: delay that no change in the loop removes
+
 ## Targets and checks
 
-Draw two views from one update and assert one movement increment and identical poses. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
+Draw two views from one update and assert one movement increment and identical poses. Then log the frame number of a press, of the first changed pose and of the camera that shows it. The camera must use the pose of the same frame, and the pose must change within one simulation step of the press. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Separate sampling, simulation and rendering. Timestamp each stage and pass a read-only snapshot to every view.
+Run every frame in one order: read the input once, run the fixed simulation steps that are due (sometimes none), move animation and camera, then draw. Drawing only reads: keep gameplay out of render callbacks, so a second camera, a shadow pass or a skipped picture changes nothing. Keep a button press until a simulation step has used it, then clear it. Place the camera after everything it follows has moved. When you hunt for a delay, log the frame number at each stage.
 
-- **Unity:** Sample actions in Update.
-- **Unreal:** Capture actions before the pawn tick.
-- **Godot:** Read actions before moving in _physics_process.
+- **Unity:** The order is FixedUpdate (zero or more times), Update, LateUpdate, rendering. Read buttons in Update and move a follow camera in LateUpdate. Keep gameplay out of OnWillRenderObject and the camera render callbacks, which run once per camera.
+- **Unreal:** Tick groups run in the order TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, then the cameras update, then TG_PostUpdateWork. Move characters before physics and trace a laser sight after it. When one actor needs another's result, call AddTickPrerequisiteActor.
+- **Godot:** In a frame the _physics_process steps run first, then _process. Move bodies in the first. Let a camera follow in _process with a higher process_priority than its target, because lower values run first.
 
 ## Traps
 

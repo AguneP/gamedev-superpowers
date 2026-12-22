@@ -12,7 +12,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Engines that changed games
 
-- A linked room disappears at a door edge: [Build and the view through a door](../lessons/build-portals.md)
+- A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
 ## Visual foundations
@@ -36,9 +36,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Animation
 
+- character disappears at the edge of the screen while still in view: [Skeletal animation and skinning](../lessons/skeletal-skinning.md)
 - character pops to a different pose when it turns into a ragdoll: [Ragdolls and physical animation](../lessons/ragdolls.md)
 - get-up animation pops or faces the wrong way: [Balance and recovery](../lessons/balance-and-recovery.md)
-- The first interrupted transition is smooth but the second pops midway through the fade: [Inertialization](../lessons/inertialization.md)
+- character pops when an attack is cancelled into a dodge; second transition pops when it interrupts the first: [Inertialization](../lessons/inertialization.md)
 - character pops or slides when starting, stopping and turning: [Motion matching](../lessons/motion-matching.md)
 
 ## Gameplay systems
@@ -48,7 +49,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## 3D graphics
 
-- triangles pop at the edge of the viewport: [From triangle to pixel](../lessons/triangle-to-pixel.md)
+- mesh disappears at the edge of the screen while part of it should still show: [From triangle to pixel](../lessons/triangle-to-pixel.md)
 
 ## Materials & surfaces
 

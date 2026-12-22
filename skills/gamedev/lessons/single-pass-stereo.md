@@ -39,7 +39,7 @@ A custom shader without the stereo macros: it renders in one eye only or at the 
 
 ## In VR
 
-Quest: Multiview is the default and required for performance. PSVR2: single-pass/instanced stereo through the PS5 XR provider. PC VR: single pass instanced in Unity, Instanced Stereo in Unreal.
+Quest: use Multiview. PSVR2: use the single-pass mode the engine's PS5 XR plugin offers; its documentation is only open to licensed developers. PC VR: single pass instanced in Unity, Instanced Stereo in Unreal.
 
 ## Sources
 
@@ -47,7 +47,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Single Pass Instanced rendering](https://docs.unity3d.com/Manual/SinglePassInstancing.html) (Unity, 2024). How Unity draws both eyes with one instanced call, and the shader macros custom shaders need.
 - [OVR_multiview extension](https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview.txt) (Khronos Group, 2016). The multiview extension used by mobile VR: one draw renders to several array layers with a per-view matrix.
-- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), 2015). Instanced stereo rendering and other VR-specific rendering costs, as shipped in Valve's renderer.
+- [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf) (Alex Vlachos (Valve), 2015). Page 12 ranks four ways to draw two eyes. Valve shipped the third, sending the commands twice, and names instancing as better: half the API calls.
 - [Turing Multi-View Rendering in VRWorks](https://developer.nvidia.com/blog/turing-multi-view-rendering-vrworks/) (Swaroop Bhonde (NVIDIA), 2018). How one draw renders several views (up to four) with per-view positions; covers canted and wide-FOV headsets.
 
 Shipped games:

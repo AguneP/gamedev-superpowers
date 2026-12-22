@@ -30,9 +30,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Save an explicit, versioned data structure (not a dump of live objects): a version number, then only the state that matters, with stable IDs for world objects. Write to a temporary file and rename it over the old one (or keep two slots) so a crash or power loss mid-write never destroys the last good save; add a checksum. On load, migrate old versions step by step. Save asynchronously, and use the platform's save API on consoles.
 
-- **Unity:** Plain C# save-data classes serialized with JsonUtility (or a JSON library) to Application.persistentDataPath; PlayerPrefs only for small settings. On consoles use the platform save-data API.
-- **Unreal:** USaveGame subclass with UGameplayStatics::AsyncSaveGameToSlot / AsyncLoadGameFromSlot; mark actor properties with the SaveGame specifier and serialize them with FMemoryWriter plus FObjectAndNameAsStringProxyArchive (ArIsSaveGame = true).
-- **Godot:** Group persistent nodes, have each return a Dictionary, write with FileAccess as JSON or with store_var for binary; ResourceSaver for Resource-based saves.
+- **Unity:** Plain C# save-data classes serialized with JsonUtility (or a JSON library) to Application.persistentDataPath; PlayerPrefs only for small settings. Write slot.tmp, call Flush(true) on the FileStream, then File.Replace(tmp, sav, bak), which swaps the file and keeps the old one as a backup (File.Move for the very first save). On consoles use the platform save-data API.
+- **Unreal:** USaveGame subclass with UGameplayStatics::AsyncSaveGameToSlot / AsyncLoadGameFromSlot; on desktop this writes straight over the slot's file, so alternate between two slot names and load the newest one that is valid; mark actor properties with the SaveGame specifier and serialize them with FMemoryWriter plus FObjectAndNameAsStringProxyArchive (ArIsSaveGame = true).
+- **Godot:** Group persistent nodes, have each return a Dictionary, write with FileAccess as JSON or with store_var for binary; ResourceSaver for Resource-based saves, but never load a Resource from an untrusted place, because it can carry scripts. Write user://slot.tmp, close it, then DirAccess.rename over the old file.
 
 ## Traps
 

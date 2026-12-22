@@ -8,28 +8,39 @@ Wake one connected group without disturbing the room. Background for people (exp
 
 - Every pile wakes when one crate lands anywhere on a static floor
 - A pendulum freezes at the top of its arc
+- crates stay floating after I remove the floor under them
+- physics costs the same when nothing is moving
 
 ## Not when
 
-Avoid sleeping explicitly driven bodies without a reliable wake signal.
+Do not write your own sleeping in an engine that has it, and Unity, Unreal and Godot all do. Do not let a body sleep if a script drives it and nothing will wake it: turn sleeping off for that one.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- What keeps a pile awake: a script that writes its position or velocity, a moving platform under it, or jitter in the stack
+- Threshold and quiet time: a higher speed limit saves more but stops slow motion early
+- Wake radius: an explosion or a removed floor must wake what it affects
+- Static colliders: merging the floor into a moving body joins every pile on it
 
 ## Targets and checks
 
-Settle two groups on one floor, kick one and assert the other remains asleep. Join them dynamically and repeat. Runnable recipes: [determinism](../../game-verify/determinism.md).
+Settle two piles on one floor, kick one and assert the other stays asleep. Join them with a moving link and repeat: now both must wake. Remove a support and check that the pile starts to fall on the next step. Hang a pendulum and check that it never sleeps at the top of a swing. Settle 200 crates and compare the physics time before and after they sleep. Runnable recipes: [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Build connected components over active dynamic contact and joint edges. Track quiet time per component and propagate wake events. Exclude static bridges.
+On each step, group the awake dynamic bodies with union-find over the contacts and joints that connect two of them. Static bodies never join groups. Give each body a quiet timer: add the step while its speed is under a threshold, reset it to 0 when it is not. Start with 0.03 m/s and 0.5 s, the defaults of Jolt in Godot. When the smallest timer in a group passes the limit, put the whole group to sleep: zero its velocities and leave it out of the solver, but keep its contacts. Wake the whole group when an awake body touches it, when a force, an impulse or a teleport reaches one of its bodies, when a joint is added or removed, when a support disappears, or when gravity changes. In an engine, tune its thresholds and look for what keeps waking the pile instead of writing this.
 
-- **Unity:** Monitor Rigidbody.IsSleeping after contacts.
-- **Unreal:** Track Chaos sleep and wake events.
-- **Godot:** Watch sleeping_state_changed on RigidBody2D.
+- **Unity:** Rigidbody.IsSleeping, WakeUp and Sleep. The limit is an energy divided by mass: Project Settings > Physics > Sleep Threshold, or Rigidbody.sleepThreshold for one body. Call WakeUp after you remove a support by script. Moving a Rigidbody through its Transform or setting its velocity on every frame keeps it awake.
+- **Unreal:** Is Any Rigid Body Awake, Wake All Rigid Bodies and Put All Rigid Bodies to Sleep on the component. On Component Wake and On Component Sleep fire when Generate Wake Events is on. Sleep Family on the body sets how early it sleeps.
+- **Godot:** can_sleep, sleeping and the signal sleeping_state_changed on RigidBody2D and RigidBody3D. The signal does not fire when a script sets sleeping. Jolt reads physics/jolt_physics_3d/simulation/sleep_velocity_threshold (0.03) and sleep_time_threshold (0.5). GodotPhysics3D reads physics/3d/sleep_threshold_linear (0.1) and time_before_sleep (0.5).
 
 ## Traps
 
-A zero speed at the top of a swing lasts an instant. Sleeping on that single sample leaves a pendulum suspended in midair.
+A zero speed at the top of a swing lasts an instant. Sleeping on that single sample leaves a pendulum suspended in midair. Removing the floor under a sleeping crate without waking it leaves the crate floating.
 
 ## In VR
 

@@ -50,7 +50,7 @@
    "year": 2007,
    "venue": "NPAR / SIGGRAPH 2007",
    "doi": "10.1145/1281500.1281666",
-   "where": "Section 2, Art direction & silhouette readability",
+   "where": "Section 4.1, Character Modeling",
    "why": "How Valve designed every class silhouette to read instantly across the map before color or detail."
   },
   {
@@ -98,12 +98,8 @@
    "why": "Squash and stretch applied procedurally to game objects with tweens."
   },
   {
-   "kind": "book",
-   "title": "The Animator's Survival Kit",
-   "by": "Richard Williams",
-   "year": 2001,
-   "venue": "Faber & Faber, ISBN 9780571202287",
-   "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+   "book": "animatorskit",
+   "where": "Timing, spacing and squash and stretch",
    "why": "Practical timing and spacing for bounces and impacts."
   }
  ],
@@ -115,7 +111,7 @@
    "year": "",
    "venue": "Steam Support",
    "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
-   "where": "Value and contrast",
+   "where": "Value gradient; Value patterning",
    "why": "Compare large value groups and areas of emphasis.",
    "first": true
   },
@@ -131,8 +127,8 @@
    "year": 2007,
    "venue": "NPAR / SIGGRAPH 2007",
    "doi": "10.1145/1281500.1281666",
-   "where": "Section 2, Value & luminance hierarchy",
-   "why": "Shows how keeping backgrounds in muted mid-values makes characters and objectives pop immediately."
+   "where": "Section 4.3, Texture Painting",
+   "why": "Explains why the world uses mostly muted colors and little fine detail: so that lightness can lead the eye to what matters."
   },
   {
    "kind": "paper",
@@ -258,7 +254,7 @@
    "kind": "talk",
    "title": "Visual Effects Bootcamp: Artistic Principles of VFX",
    "by": "Hadidjah Chamberlain, Jason Keyser",
-   "year": "GDC",
+   "year": "GDC 2017",
    "why": "Contrast, readability and hierarchy in game VFX, with League of Legends and Hearthstone examples.",
    "url": "https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles"
   },

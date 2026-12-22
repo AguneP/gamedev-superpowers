@@ -1,8 +1,11 @@
 ## Why textbook A* stalls real games
 
-Run Dijkstra's algorithm across a 512×512 grid (262,144 cells) from one corner to the other: it blindly expands a circular flood of ~180,000 cells, burning **20–30 ms** for a single unit.
+Run Dijkstra's algorithm on a 512×512 grid of rooms (262,144 cells) between two random cells: it floods in every direction and opens about 120,000 cells before it reaches the goal. In our test that took about **50 ms** for a single unit.
 
-Switching to textbook A* shrinks the search cone, yet a naive C++ implementation using `std::priority_queue`, `std::unordered_map<Cell, Node>`, and `std::vector` per search still spends 70%–85% of its runtime inside `malloc`, hash bucket pointer chasing, and duplicate heap entries—taking **1.5–4.0 ms per query**. Give a move order to 300 RTS units at once, and your game freezes for half a second.
+Textbook A* leans toward the goal and opened about 12,000 cells for the same orders. Yet an ordinary C++ version with `std::priority_queue` and `std::unordered_map<Cell, Node>` still took about **5 ms per query**, and roughly two thirds of that was not the search: it went on allocating map nodes, following hash buckets and popping duplicate heap entries. The same searches on the flat arrays below took about 1.7 ms. Give a move order to 300 RTS units at once with the textbook version, and your game freezes for a second and a half.
+
+> [!NOTE] Where the timings on this page come from
+> We compiled the code below and ran it on one thread of a Ryzen 7 5700X (MSVC, `/O2`) between random reachable cells, on maps of 32-cell rooms joined by doorways unless the text names another map. Trust the ratios more than the milliseconds, and measure your own map.
 
 Fixing pathfinding in production requires four layers: tight **heuristic math**, a **zero-allocation flat-array binary heap**, **symmetry/representation upgrades** (JPS and navmesh string pulling), and **flow fields** when agent count crosses the break-even point.
 
@@ -26,16 +29,16 @@ h_octile = D * (dx + dy) + (D2 - 2 * D) * min(dx, dy)
 ```
 
 > [!TIP] Tiny tie-breaking eliminates equal-`f` diamonds
-> On open grids, thousands of paths share the exact same `f = g + h`. Adding a micro tie-breaker `f = g + h * (1.0 + 1e-4)` breaks ties in favor of higher `g` (closer to the goal), cutting expanded nodes by 3×–5× in open rooms with negligible optimality loss.
+> On open grids, thousands of paths share the exact same `f = g + h`. Adding a micro tie-breaker `f = g + h * (1.0 + 1e-4)` breaks ties in favor of higher `g` (closer to the goal). On an empty 512×512 grid it cut the cells we opened from about 11,700 to 240, and with 2% of the cells blocked from about 9,000 to 850. In a map full of rooms it saved only about 3%, because walls already break the ties. The price is that a path may now be up to 0.01% longer than the best one; none of our 800 test paths were.
 
 ---
 
 ## Zero-allocation A*: flat arrays, generation IDs, and an indexed min-heap
 
-To drop a 512×512 A* query from `2.5 ms` down to **`~0.15 ms` (zero heap allocations)**:
+Three changes took our searches from about 5 ms to about 1.7 ms on the 512×512 map, and to about 0.4 ms on a 256×256 one, with no heap allocation inside the search:
 
-1. **Pre-allocate one flat `Node` array** of size `width * height` (~16 bytes/cell = `4 MB` for 512×512).
-2. **Replace `memset` with a `uint32_t searchGen` counter.** Increment `searchGen` once per path query. Any cell with `node.gen != searchGen` is implicitly unvisited—resetting all 262,144 cells costs **1 integer increment (`O(1)`)** instead of clearing 4 MB of L3 cache!
+1. **Pre-allocate one flat `Node` array** of size `width * height` (24 bytes per cell, about 6 MB for 512×512).
+2. **Replace `memset` with a `uint32_t searchGen` counter.** Increment `searchGen` once per path query. Any cell with `node.gen != searchGen` is implicitly unvisited—resetting all 262,144 cells costs **1 integer increment (`O(1)`)** instead of clearing 6 MB of memory.
 3. **Use an indexed binary min-heap with `decreaseKey`.** Store `heapPos[cell]` directly inside the flat node array. When a shorter path to an already-open cell is discovered, sift it up in place instead of pushing duplicate entries onto a `std::priority_queue`.
 
 ```cpp
@@ -211,10 +214,10 @@ On a uniform-cost open 8-way grid, moving 5 tiles east then 5 tiles northeast ha
 2. It hits the goal -> return the goal.
 3. It passes an obstacle corner creating a **forced neighbor** (a walkable neighbor that could *not* be reached optimally without passing through this cell) -> push **only this jump point** into the open list!
 
-For diagonal scans `(dx, dy)`, each diagonal step also fires two cheap orthogonal sub-scans along `(dx, 0)` and `(0, dy)`. On open uniform-cost maps, JPS cuts open-list pushes by **10×–30×** while staying **100% optimal**.
+For diagonal scans `(dx, dy)`, each diagonal step also fires two cheap orthogonal sub-scans along `(dx, 0)` and `(0, dy)`. On open uniform-cost maps, JPS pushes only a small share of the cells and still returns a shortest path. In Harabor and Grastien's tests on maps from Baldur's Gate and Dragon Age it finished **25 to 30 times** sooner than plain A*.
 
 > [!WARNING] JPS assumes uniform movement cost
-> Because JPS skips over open tiles without inspecting them, it breaks on weighted terrain (roads costing `0.5`, swamps costing `3.0`). For variable-cost terrain, use standard flat-array `A*`, hierarchical `HPA*`, or a navigation mesh.
+> Because JPS skips over open tiles without inspecting them, it breaks on weighted terrain (roads costing `0.5`, swamps costing `3.0`). For variable-cost terrain, use standard flat-array `A*`, hierarchical `HPA*`, or a navigation mesh. The rules in the 2011 paper also allow a diagonal step past the corner of a wall. If you forbid that, as the code above does, you need the version of the forced-neighbor rules made for it.
 
 ---
 
@@ -222,9 +225,9 @@ For diagonal scans `(dx, dy)`, each diagonal step also fires two cheap orthogona
 
 In 3D worlds with multi-story buildings, bridges, and organic curves, uniform grids waste megabytes and produce robotic 45° stair-step motion. Most 3D engines bake walkable geometry into a **navigation mesh** (convex polygons, e.g. Recast/Detour).
 
-Running A* on the navmesh adjacency graph is ultra-fast (a large level has `2,000–10,000` polygons instead of 260,000 grid cells), producing a **corridor of shared portal edges** `(left_i, right_i)`. Connecting polygon centroids produces an ugly zig-zag path.
+Running A* on the navmesh adjacency graph is ultra-fast (open floor that takes thousands of grid cells becomes a handful of polygons), producing a **corridor of shared portal edges** `(left_i, right_i)`. Connecting polygon centroids produces an ugly zig-zag path.
 
-To pull that corridor taut like a piece of string—producing the exact Euclidean shortest path inside the corridor in `O(P)` time—run the **Simple Stupid Funnel Algorithm** (Mikko Mononen):
+To pull that corridor taut like a piece of string, run the **Simple Stupid Funnel Algorithm** (Mikko Mononen):
 
 ```text
                 portalRight[i]
@@ -239,7 +242,7 @@ To pull that corridor taut like a piece of string—producing the exact Euclidea
     -> move apex = portalLeft, restart funnel from leftIndex!
 ```
 
-Here is the complete, production-ready C++ implementation (watch the 2D signed-area convention carefully: `triArea2(a, b, c) <= 0` means `c` is to the right of or collinear with `a -> b` in standard `+X right, +Y up` coordinates):
+The result is the shortest path inside that corridor; we checked the code below against a brute-force search on 20,000 random corridors and every length matched. It usually takes one pass over the portals, plus a restart from each corner it adds. Here is the C++ (watch the 2D signed-area convention carefully: `triArea2(a, b, c) <= 0` means `c` is to the right of or collinear with `a -> b` in standard `+X right, +Y up` coordinates):
 
 ```cpp
 #include <vector>
@@ -330,25 +333,27 @@ A **flow field** (vector field) inverts the search:
 
 1. Run **one** backward Dijkstra flood starting from the goal cell(s) to compute an integer **integration field** `dist[cell]` across the grid (cost `O(V)` once, independent of agent count!).
 2. For each cell, point a 2D unit direction vector `flow[cell]` toward the neighbor with the lowest `dist` (or compute the finite-difference gradient `(dist[x-1,y] - dist[x+1,y], dist[x,y-1] - dist[x,y+1])` for smooth steering).
-3. Every agent reads `flow[agentCell]` in **`O(1)`**—one array lookup (~10 ns)!
+3. Every agent reads `flow[agentCell]` in **`O(1)`**: one array lookup.
 
-### Exact break-even calculation
+### Where the flow field starts to win
 
-Let `C_astar` be the average cost of one flat-array A* query on a 256×256 grid (`~0.08 ms`), and `C_ff` be the cost to build one full 256×256 flow field (65,536 cells via BFS/Dijkstra + gradient pass ≈ `1.8 ms`):
+Let `C_astar` be the average cost of one flat-array A* query on a 256×256 map (about 0.4 ms in our rooms), and `C_ff` the cost of one full 256×256 flow field (65,536 cells, Dijkstra with a binary heap, then the arrows: about 5 ms). Reading an arrow costs next to nothing:
 
 ```text
-Total A* cost(N)   = N * C_astar       = N * 0.08 ms
-Total FlowField(N) = C_ff + N * 0.00001 ms ≈ 1.80 ms
+Total A* cost(N)   = N * C_astar = N * 0.4 ms
+Total FlowField(N) = C_ff        = 5 ms
 
-Break-even N* = C_ff / C_astar = 1.80 / 0.08 ≈ 23 agents sharing one goal
+Break-even N* = C_ff / C_astar = 5 / 0.4 ≈ 13 agents sharing one goal
 ```
 
 | Agents sharing 1 goal (256×256 grid) | Individual Flat-Array A* | Shared Flow Field | Winner |
 | --- | --- | --- | --- |
-| `5` agents | `0.40 ms` | `1.80 ms` | A* (4.5× faster) |
-| `25` agents | `2.00 ms` | `1.80 ms` | Break-even |
-| `100` agents | `8.00 ms` | `1.80 ms` | Flow field (4.4× faster) |
-| `500` agents | `40.0 ms` (frame blown!) | `1.81 ms` | Flow field (**22× faster**) |
+| `5` agents | `2 ms` | `5 ms` | A* (2.5× faster) |
+| `13` agents | `5 ms` | `5 ms` | Break-even |
+| `100` agents | `40 ms` (frame blown!) | `5 ms` | Flow field (8× faster) |
+| `500` agents | `200 ms` | `5 ms` | Flow field (**40× faster**) |
+
+The number moves with the map. On an empty 256×256 grid one A* query took only 0.02 ms, so the field would need about 250 agents to pay for itself. If every step costs the same, a plain breadth-first flood in four directions builds the field in about 1 ms, and three agents are enough.
 
 Memory budget: one 256×256 flow field stores `int8_t dx, dy` (2 bytes/cell = `128 KB`), so an LRU cache of 16 active squad goals fits in just **2 MB** of RAM.
 
@@ -358,5 +363,5 @@ Memory budget: one 256×256 flow field stores `int8_t dx, dy` (2 bytes/cell = `1
 
 - **Corner-cutting diagonal moves:** Allowing `(cx + 1, cy + 1)` when `(cx + 1, cy)` or `(cx, cy + 1)` is blocked lets agents clip straight through diagonal wall seams. Always test both orthogonal flanking cells.
 - **Wrong portal winding in the funnel algorithm:** Swapping `left` and `right` on even one portal edge flips the `triArea2` sign test, making the agent either loop back to the wall or miss the doorway completely. Verify `triArea2(start, right, left) >= 0` when building the portal list.
-- **Over-weighting heuristics silently (`h * 2.0`):** Weighted A* runs faster, but loses optimality—units take bizarrely long detours around U-shaped walls instead of cutting through a narrow corridor. Only inflate `h` intentionally when sub-optimality is acceptable.
-- **Rebuilding flow fields every single frame:** If the player moves 20 cm, 99% of the flow field didn't change. Rebuild only when the goal crosses into a new grid cell (or throttle to `5–10 Hz`) and combine with local steering / RVO avoidance for smooth crowd flow.
+- **Over-weighting heuristics silently (`h * 2.0`):** Weighted A* runs faster, but a path can now cost up to twice the best one, and units take odd detours around U-shaped walls instead of cutting through a narrow corridor. Only inflate `h` intentionally when sub-optimality is acceptable.
+- **Rebuilding flow fields every single frame:** If the player moves 20 cm, the goal is still in the same cell and the field is the same. Rebuild only when the goal crosses into a new grid cell (or throttle to `5–10 Hz`) and combine with local steering / RVO avoidance for smooth crowd flow.

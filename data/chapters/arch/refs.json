@@ -35,7 +35,7 @@
    "year": 2017,
    "venue": "GDC 2017",
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
-   "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+   "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   },
   {
    "kind": "docs",
@@ -430,7 +430,7 @@
   {
    "book": "dodbook",
    "where": "Whole book (free HTML edition)",
-   "why": "Already cited per concept; listed here so it shows in the library."
+   "why": "A whole book, free to read online: thinking in tables instead of objects, and running code only for the rows that exist."
   },
   {
    "kind": "article",
@@ -552,8 +552,7 @@
    "year": 1990,
    "venue": "Software: Practice and Experience",
    "doi": "10.1002/spe.4380200104",
-   "why": "The arena idea in print: group allocations by lifetime and free each group at once, with measurements against malloc.",
-   "first": true
+   "why": "The arena idea in print: group allocations by lifetime and free each group at once, with measurements against malloc."
   },
   {
    "kind": "article",
@@ -561,7 +560,8 @@
    "by": "Ryan Fleury",
    "year": 2022,
    "url": "https://www.rfleury.com/p/untangling-lifetimes-the-arena-allocator",
-   "why": "A clear modern argument for arenas: how they simplify code and ownership, not only speed it up."
+   "why": "A clear modern argument for arenas: how they simplify code and ownership, not only speed it up.",
+   "first": true
   },
   {
    "kind": "article",

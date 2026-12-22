@@ -28,9 +28,9 @@ Log BLAS build, TLAS build, trace and denoise times separately in the GPU profil
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), refit skinned meshes each frame with full rebuilds every N frames, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.
+Add hybrid ray-traced shadows: keep rasterised G-buffer, build one BLAS per static mesh at load (prefer fast trace), build deforming meshes with ALLOW_UPDATE, update after skinning and rebuild when topology changes or traversal cost warrants it, rebuild the TLAS each frame, and in a compute pass use inline ray queries (RayQuery) from each pixel toward one jittered point on the light with ACCEPT_FIRST_HIT_AND_END_SEARCH. Trace at 1 ray per pixel, mark alpha-tested geometry non-opaque only where needed, then denoise. Log BLAS build time, TLAS build time and trace time separately.
 
-- **Unity:** HDRP only: enable DXR in the HDRP asset and use ray-traced shadows, reflections, AO and GI overrides; the RayTracingAccelerationStructure API is available for custom passes. Since Unity 6.5 HDRP is in maintenance mode (no new features planned) and URP has no ray-traced overrides.
+- **Unity:** HDRP only: enable DXR in the HDRP asset and enable ray-traced shadows on the Light. Configure reflections, AO and GI in Volume overrides; the RayTracingAccelerationStructure API is available for custom passes. Since Unity 6.5 HDRP is in maintenance mode (no new features planned) and URP has no ray-traced overrides.
 - **Unreal:** Enable Support Hardware Ray Tracing; Lumen can use it for GI and reflections, plus ray-traced shadows and translucency. Use ProfileGPU and ray tracing debug views to find costly instances.
 - **Godot:** No built-in hardware ray tracing in the stable release at time of writing; SDFGI and VoxelGI give ray-traced-style effects through software tracing of distance fields and voxels.
 
@@ -40,7 +40,7 @@ Rebuilding every BLAS every frame instead of refitting or reusing. Marking all g
 
 ## In VR
 
-Not practical on standalone headsets (no RT hardware, strict thermal budgets). On PC VR and PSVR2-class hardware, two eyes at high resolution and 90-120 Hz leave very little for rays; if used at all, keep it to low-resolution, low-ray-count effects like soft shadows for a few lights, and keep the denoiser stable between eyes.
+Not practical on standalone headsets (check hardware support and sustained thermal budgets). On PC VR and PSVR2-class hardware, two eyes at high resolution and 90-120 Hz leave very little for rays; if used at all, keep it to low-resolution, low-ray-count effects like soft shadows for a few lights, and keep the denoiser stable between eyes.
 
 ## Sources
 

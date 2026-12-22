@@ -41,8 +41,7 @@
    "venue": "DECUS Proceedings",
    "url": "https://www.masswerk.at/spacewar/decus1962/",
    "where": "The Game and The Heavy Star",
-   "why": "The contemporary paper spells out which objects the star pulls and what happens near its center.",
-   "first": true
+   "why": "The contemporary paper spells out which objects the star pulls and what happens near its center."
   },
   {
    "kind": "article",
@@ -52,7 +51,8 @@
    "venue": "www.masswerk.at",
    "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
    "where": "Spacewar! Complete",
-   "why": "One of the designers recalls the computational cost of adding a star that pulls on the ships."
+   "why": "One of the designers tells how the star made the display flicker, how that was fixed, and why the torpedoes fly straight through it.",
+   "first": true
   },
   {
    "kind": "article",
@@ -127,8 +127,7 @@
    "venue": "blog.playstation.com",
    "url": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/",
    "where": "Launch dates and hardware specifications",
-   "why": "Lists system memory separately from storage capacity.",
-   "first": true
+   "why": "Lists system memory separately from storage capacity."
   },
   {
    "kind": "article",
@@ -168,7 +167,8 @@
    "venue": "www.copetti.org",
    "url": "https://www.copetti.org/writings/consoles/playstation/",
    "where": "Model, memory and graphics",
-   "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion."
+   "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion.",
+   "first": true
   },
   {
    "kind": "article",
@@ -193,15 +193,14 @@
  ],
  "tiles-and-sprites": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "NesPpu.cpp",
    "by": "Mesen 2 contributors",
    "year": "",
    "venue": "Mesen 2",
    "url": "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp",
    "where": "ProcessSpriteEvaluation",
-   "why": "Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.",
-   "first": true
+   "why": "Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records."
   },
   {
    "kind": "article",
@@ -214,16 +213,6 @@
    "why": "Covers the Famicom launch, work RAM, background tiles and limits on sprites."
   },
   {
-   "kind": "article",
-   "title": "Sprite Rendering on the NES",
-   "by": "Emulation Online",
-   "year": "",
-   "venue": "www.emulationonline.com",
-   "url": "https://www.emulationonline.com/systems/nes/sprite-rendering/",
-   "where": "OAM layout and test ROM",
-   "why": "Follows the sprite attributes from CPU memory into the PPU."
-  },
-  {
    "kind": "docs",
    "title": "Nintendo Entertainment System Documentation",
    "by": "NES documentation contributors",
@@ -232,22 +221,38 @@
    "url": "https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt",
    "where": "PPU, Name Tables and Attribute Tables",
    "why": "Check the background layout against the sprite storage."
+  },
+  {
+   "kind": "video",
+   "title": "NES Graphics Explained",
+   "by": "NesHacker",
+   "year": 2021,
+   "url": "https://www.youtube.com/watch?v=7Co_8dC2zb8",
+   "why": "Tiles, palettes, the nametable and the sprite list in one go, put together at the end in a frame of Mega Man.",
+   "first": true
+  },
+  {
+   "kind": "video",
+   "title": "NES Sprites, OAM, and the Battle for Priority - Behind the Code",
+   "by": "Displaced Gamers",
+   "year": 2023,
+   "url": "https://www.youtube.com/watch?v=8M2V5Pv6_1A",
+   "why": "How the chip picks its eight sprites for a line, and where the flicker comes from."
   }
  ],
  "mode-7": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Mode7Perspective.c",
    "by": "mills32 and alekmaul",
    "year": "",
    "venue": "alekmaul.github.io",
    "url": "https://alekmaul.github.io/pvsneslib/api/graphics_2_backgrounds_2_mode7_perspective_2_mode7_perspective_8c-example.html",
    "where": "setMode7_HdmaPerspective",
-   "why": "See a ground layer and sky combined with register changes during horizontal blanking.",
-   "first": true
+   "why": "See a ground layer and sky combined with register changes during horizontal blanking."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "examples/mode7/perspective_rotate/main.c",
    "by": "OpenSNES",
    "year": "",
@@ -265,6 +270,15 @@
    "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
    "where": "Model, WRAM and graphics",
    "why": "Dates the Super Famicom, documents its work RAM and breaks down the F-Zero track effect."
+  },
+  {
+   "kind": "video",
+   "title": "SNES Background Mode 7 - Super Nintendo Entertainment System Features Pt. 05",
+   "by": "Retro Game Mechanics Explained",
+   "year": 2018,
+   "url": "https://www.youtube.com/watch?v=3FVN_Ze7bzw",
+   "why": "Every number of the matrix moved by hand, so you see what turning, scaling and shearing do to the picture.",
+   "first": true
   }
  ],
  "racing-the-beam": [
@@ -276,13 +290,12 @@
    "venue": "Atari, transcribed at AtariAge",
    "url": "https://www.atariage.com/2600/programming/2600_101/docs/stella.html",
    "where": "Sections 3.1 and 3.2 on horizontal timing and synchronization",
-   "why": "Relates 228 color clocks to 76 CPU cycles and explains how the program waits for a new line.",
-   "first": true
+   "why": "Relates 228 color clocks to 76 CPU cycles and explains how the program waits for a new line."
   },
   {
    "book": "racingbeam",
    "where": "Chapter 2, Combat",
-   "why": "How the Atari VCS hardware constraints shaped every game that ran on it."
+   "why": "How the machine's hardware shaped Combat, the first of six games the book follows."
   },
   {
    "kind": "article",
@@ -303,6 +316,15 @@
    "url": "https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html",
    "where": "Internal memory",
    "why": "Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip."
+  },
+  {
+   "kind": "video",
+   "title": "Racing the Beam Explained - Atari 2600 CPU vs. CRT Television",
+   "by": "Retro Game Mechanics Explained",
+   "year": 2021,
+   "url": "https://www.youtube.com/watch?v=sJFnWZH5FXc",
+   "why": "Shows the beam and the program side by side, one line at a time, with real game screens.",
+   "first": true
   }
  ]
 }

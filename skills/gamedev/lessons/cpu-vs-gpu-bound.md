@@ -14,7 +14,7 @@ Three workers pass each frame along, and the slowest one sets the frame rate. Ba
 
 ## Use it when
 
-Use it first, every time a game misses its frame budget, and again after each optimisation, because fixing one stage often hands the bottleneck to another. Use the latency view when a game feels sluggish even though the frame rate looks fine.
+Use it first, every time a game misses its frame budget, and again after each optimisation, because fixing one stage often hands the bottleneck to another. Look here too when a game feels sluggish although the frame rate looks fine: frames waiting in the queue add delay to every input.
 
 ## Not when
 
@@ -22,17 +22,17 @@ Do not use this classification alone for hitches: a single 80 ms spike is usuall
 
 ## Targets and checks
 
-Log game, render and GPU times for 300 frames with VSync off and report their medians and 99th percentiles. Halve render resolution and check the frame-time change: over 25 percent faster means GPU-bound. Freeze gameplay (pause AI, physics, animation) and check the change: faster means game-thread bound. After an optimisation, re-run both tests to see where the bottleneck moved. Runnable recipes: [performance](../../game-verify/performance.md).
+Compare median and 99th percentile frame times for the same 300-frame path in all three runs. Check that the intended workload actually fell in each trace. Require a matching drop in frame time and busy time on the suspected limiting stage before claiming a speedup. Inspect geometry, waits and caps if neither test helps. Repeat after the fix. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before optimizing, classify the frame. Record per-frame CPU game-thread time, render-thread time and GPU time (Unreal `stat unit`, Unity FrameTimingManager cpuMainThreadFrameTime / cpuRenderThreadFrameTime / gpuFrameTime, Godot Performance monitors plus RenderingServer.get_frame_setup_time_cpu and viewport_get_measured_render_time_gpu) for at least 300 frames in the slow scene, with VSync off. The bound stage is the one whose time is closest to the frame time. Confirm with two tests: drop render resolution to 50 percent (GPU-bound frames speed up), and pause gameplay systems or freeze the camera (CPU-bound frames speed up). Then profile only the bound stage: a CPU profiler (Tracy, Unreal Insights, Unity Profiler) for CPU-bound, a GPU capture (PIX, RenderDoc, Nsight, RGP) for GPU-bound. Report frame time, each stage's time and the input-to-display latency.
+Replay the slow scene uncapped with VSync off where supported. Record frame intervals and available CPU game, render and GPU timings for at least 300 frames. Separate work from waits on a timeline. Mark unsupported counters unavailable. Repeat with half the internal width and height, then with gameplay work disabled but the same visible scene. Profile the limiting work with a CPU timeline or GPU pass timings. Report mixed or capped results when appropriate. Measure input-to-display latency separately if needed.
 
-- **Unity:** Enable Frame Timing Stats in Player Settings, then read FrameTimingManager in a development build; the Profiler's CPU Usage module shows the main and render threads, and the GPU module (where supported) shows GPU time. `Gfx.WaitForPresentOnGfxThread` means GPU-bound; `Gfx.WaitForCommands` on the render thread means the main thread is late.
+- **Unity:** Enable Frame Timing Stats in Player Settings, then read FrameTimingManager in a development build; the Profiler's CPU Usage module shows the main and render threads, and the GPU module (where supported) shows GPU time. `Gfx.WaitForPresentOnGfxThread` can include GPU or VSync waits; `Gfx.WaitForCommands` on the render thread means it is waiting for commands from the main thread.
 - **Unreal:** `stat unit` (Frame, Game, Draw, GPU, RHIT) and `stat unitgraph`; `r.ScreenPercentage 50` as the resolution test. Unreal Insights shows the game, render and RHI threads on one timeline with GPU timing; `ProfileGPU` breaks GPU time down by pass.
-- **Godot:** Debugger > Monitors shows frame time and process times; Debugger > Visual Profiler splits CPU and GPU time per rendering step. Scale the 3D viewport with Rendering > Scaling 3D > Scale as the resolution test.
+- **Godot:** Use Debugger > Profiler for frame and process times; Debugger > Visual Profiler splits CPU and GPU time per rendering step. For scripted viewport timings, call RenderingServer.viewport_set_measure_render_time(viewport_rid, true) before reading viewport_get_measured_render_time_gpu. Scale the 3D viewport with Rendering > Scaling 3D > Scale as the resolution test.
 
 ## Traps
 
@@ -46,9 +46,10 @@ VR runtimes report CPU and GPU frame times separately (SteamVR frame timing, the
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload](https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/) (Louis Bavoil (NVIDIA), 2018). How to tell from GPU counters whether a frame is limited by the GPU at all, and which unit inside it is the limiter.
+- [The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload](https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/) (Louis Bavoil (NVIDIA), 2019). How to tell from GPU counters whether a frame is limited by the GPU at all, and which unit inside it is the limiter.
+- [Best practices for profiling game performance](https://unity.com/how-to/best-practices-for-profiling-game-performance) (Unity Technologies, 2025). A flowchart from "over budget" to the late stage, with examples for a late main thread, render thread, worker thread and GPU. The reasoning holds in any engine.
 - [A trip through the Graphics Pipeline 2011](https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/) (Fabian Giesen, 2011). What happens between your draw call and the GPU: the driver, the command buffer and the queues that let CPU and GPU run frames apart.
 - [Stat Commands in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine) (Epic Games, 2025). `stat unit` shows Frame, Game, Draw and GPU times side by side: the standard first look at which stage is late.
 - [Frame timing manager introduction](https://docs.unity3d.com/Manual/frame-timing-manager.html) (Unity Technologies, 2025). Per-frame CPU main thread, render thread and GPU times in a build, and how to read them to find the bottleneck.
-- [The Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) (Godot Engine, 2025). Godot's profiler and visual profiler, which split CPU and GPU frame time per rendering step.
+- [Debugger panel](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html) (Godot Engine, 2025). Where to find the Profiler and Visual Profiler and which times each measures.
 - [Tracy Profiler](https://github.com/wolfpld/tracy) (Bartosz Taudul, 2025). An open-source frame profiler that draws CPU threads and GPU zones on one timeline, the same picture as the demo.

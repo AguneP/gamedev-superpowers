@@ -26,7 +26,7 @@ Run 5 fresh players and record time to first success and every confusion event (
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions.
+Run 15-minute silent playtests every week with people who have not seen the build; ban the designer from giving hints unless a blocker stops the test; record confusion timestamps and heatmaps; separate observed symptoms from player-suggested fixes; and cut any feature that fails to serve the core loop after two targeted revisions. If you are an agent, your part is the build, the logging, the list of things to watch and the reading of the logs. The test itself needs real people, so ask for it and never make up a result.
 
 - **Unity:** Log timestamped player positions and deaths to a CSV or JSON file during playtests so you can draw friction heatmaps in the Scene view.
 - **Unreal:** Use Gameplay Debugger, Visual Logger or lightweight telemetry actors to record where playtesters stall and die.
@@ -45,9 +45,10 @@ Record the mirrored desktop feed plus microphone audio so you capture exactly wh
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Game Design Workshop: A Playcentric Approach to Creating Innovative Games, 4th ed.](https://www.gamedesignworkshop.com/) (Tracy Fullerton, 2018, Chapter 9, Playtesting). The definitive guide to recruiting testers, observing silently and turning raw notes into fixes.
+- [Valve's Approach to Playtesting](https://cdn.akamai.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf) (Mike Ambinder (Valve), 2009). How the makers of Portal and Half-Life 2 test: designs are guesses, playtests are experiments, and every method has its bias.
 - [The Design of Everyday Things, Revised ed.](https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things) (Don Norman, 2013, Chapters 1 & 2, Affordances, Signifiers & Conceptual Models). Explains why players misread rooms and buttons when the designer's mental model isn't visible in the world.
-- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 27, Playtesting (The Lens of Playtesting)). Why you never defend your game during a test and how to diagnose the root cause behind player feedback.
 - [The Curse of Knowledge in Economic Settings: An Experimental Analysis](https://doi.org/10.1086/261651) (Colin Camerer, George Loewenstein, Martin Weber, 1989, Main findings). Empirical demonstration of why creators cannot accurately simulate a first-time player's confusion.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 28, Good Games Are Created through Playtesting). Why you never defend your game during a test, and how to find the cause behind what players say.
 
 Shipped games:
 

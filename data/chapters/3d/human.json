@@ -49,7 +49,7 @@
    ],
    [
     "Common mistakes",
-    "Walking closer changes the relative size of the two sentries. Zooming from a fixed spot changes their framing together. A matching foreground size can hide a very different background."
+    "Changing the field of view when you meant to move the camera. Walking closer makes the near robot grow faster than the far one, while zooming from a fixed spot scales both together. Matching only the size of the foreground object, which leaves a background that no longer fits."
    ]
   ],
   "related": [
@@ -157,7 +157,7 @@
    ],
    [
     "Implementation example",
-    "```\n// call after the camera update\nfunction faceScreen(quad):\n    quad.worldRotation = camera.worldRotation\n\nfunction faceUpright(sprite):\n    d = camera.position - sprite.position\n    sprite.yaw = atan2(d.x, d.z)\n```"
+    "```\n// call after the camera update\nfunction faceScreen(quad):\n    quad.worldRotation = camera.worldRotation\n\nfunction faceUpright(sprite):\n    d = camera.position - sprite.position\n    sprite.yaw = atan2(d.x, d.z)  // turns the +Z side to the camera\n    // a Unity Quad shows its -Z side: add 180 degrees\n```"
    ],
    [
     "Common mistakes",
@@ -201,7 +201,7 @@
    ],
    [
     "Common mistakes",
-    "Judging cost by the number of lines. A short shader that covers the screen and reads eight textures costs more than a long one on a small prop. Letting time grow for hours, until the number is so large that the animation stutters; wrap it at a whole cycle. Branching on a texture value and expecting both sides to be free. Leaving out a fallback material for devices where the shader fails to compile."
+    "Judging cost by the number of lines. A short shader that covers the screen and reads eight textures costs more than a long one on a small prop. Letting time grow for hours, until the number is so large that the animation stutters; wrap it at a whole cycle. Branching on a texture value and expecting the side you skip to be free. Leaving out a fallback material for devices where the shader fails to compile."
    ]
   ],
   "related": [
@@ -237,7 +237,7 @@
    ],
    [
     "Implementation example",
-    "```\n// shadow pass: render depth from the light\nlightDepth = renderDepth(scene, lightViewProj)\n// lighting pass\np = lightViewProj * (worldPos + normal * normalOffset)\nbias = constantBias + slopeBias * tan(acos(dot(normal, lightDir)))\nshadow = pcf(lightDepth, p.xy, p.z - bias)\n```"
+    "```\n// shadow pass: render depth from the light\nlightDepth = renderDepth(scene, lightViewProj)\n// lighting pass\np = lightViewProj * (worldPos + normal * normalOffset)\nbias = min(constantBias + slopeBias * tan(acos(dot(normal, lightDir))), maxBias)\nshadow = pcf(lightDepth, p.xy, p.z - bias)\n```"
    ],
    [
     "Common mistakes",
@@ -389,7 +389,7 @@
     },
     {
      "name": "Contact shadows",
-     "when": "2019, Days Gone (sunlight)",
+     "when": "2016, Unreal Engine 4.14; for sunlight in Days Gone, 2019",
      "idea": "For each pixel, march a short ray toward the light through the depth buffer. If the ray passes behind something visible, the pixel is shadowed. Add it on top of shadow maps.",
      "cost": "low to medium; one short ray march per pixel and light",
      "good": "fine detail and tight contact points that no shadow-map resolution can hold",
@@ -406,7 +406,7 @@
     {
      "name": "Virtual shadow maps",
      "when": "2021, Unreal Engine 5",
-     "idea": "One huge virtual shadow map (16k × 16k per light) split into pages that are only rendered where the screen needs them, and cached between frames.",
+     "idea": "One huge virtual shadow map (16k × 16k for a spot light, for each face of a point light and for each clipmap level of the sun) split into pages that are only rendered where the screen needs them, and cached between frames.",
      "cost": "medium, scales with what changes",
      "good": "consistent high resolution, pairs with dense Nanite geometry",
      "bad": "invalidations from moving lights or geometry are expensive",
@@ -444,7 +444,7 @@
   "name": "Quaternions",
   "level": "core",
   "tagline": "Rotation without the strange detours",
-  "text": "A spaceship turns from 350° to 10° by spinning through the cockpit view. Blending the numbers missed the short way around. A unit ==quaternion== stores the whole orientation. Choose the nearer of its two equivalent signs, then use ==slerp== to sweep the short arc at a steady rate. A deliberate barrel roll needs extra keys because the endpoints alone forget the spin.",
+  "text": "A spaceship pointing at 350° only has to turn 20° to reach 10°. Blend the two numbers and it spins 340° the other way. A unit ==quaternion== stores the whole orientation. Choose the nearer of its two equivalent signs, then use ==slerp== to sweep the short arc at a steady rate. A deliberate barrel roll needs extra keys because the endpoints alone forget the spin.",
   "sections": [
    [
     "When to use it",
@@ -591,7 +591,7 @@
     {
      "name": "ML upscalers (DLSS, FSR, XeSS)",
      "when": "2020 →",
-     "idea": "Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS) or hand-tuned heuristics (FSR 2/3) deciding what history to keep.",
+     "idea": "Temporal accumulation at a lower internal resolution, with a trained network (DLSS, XeSS, FSR 4) or hand-tuned heuristics (FSR 2/3) deciding what history to keep.",
      "cost": "low, and saves cost through lower internal resolution",
      "good": "anti-aliasing and upscaling in one pass",
      "bad": "vendor and hardware support differ; artifacts on particles and fast motion",
@@ -648,7 +648,7 @@
    ],
    [
     "Implementation example",
-    "```\n// smallest gap a 24-bit depth buffer can separate\nfunction depthGap(distance, near):\n    return distance * distance / (near * 2^24)\n\ncamera.near = 0.1  // try 0.3 in an outdoor game\ndecal.depthBias = -1  // pull toward the camera\nassert(depthGap(viewDistance, camera.near) < smallestGapInLevel)\n```"
+    "```\n// smallest gap a 24-bit depth buffer can separate\nfunction depthGap(distance, near):\n    return distance * distance / (near * 2^24)\n\ncamera.near = 0.1  // try 0.3 in an outdoor game\ndecal.depthBias = -1  // toward the camera; +1 in a raw API with reversed-Z\nassert(depthGap(viewDistance, camera.near) < smallestGapInLevel)\n```"
    ],
    [
     "Common mistakes",
@@ -680,7 +680,7 @@
   "name": "The visibility buffer",
   "level": "deep",
   "tagline": "Store the winning triangle and fetch its material later",
-  "text": "A wall hides most of a painted sail. Why write a normal, color and roughness for every tentative winner? A ==visibility buffer== records the visible instance and primitive at each sample. A second pass fetches its vertices and reconstructs the attributes. Burns and Hunt describe a four-byte encoding. That saves traffic only if the extra indirection, interpolation and scattered vertex reads cost less.\n\nThe numbers explain the appeal. At 3840×2160 there are about 8.3 million pixels; a G-buffer with five 32-bit targets writes roughly 166 MB a frame, and every overdrawn fragment pays its full material cost before losing the depth test. A 32-bit visibility buffer is about 33 MB, and materials run once per visible pixel. Unreal's ==Nanite== takes this further with a 64-bit buffer that packs depth above the IDs, so a single atomic max resolves visibility for tiny triangles.\n\nThe second pass has no quads of neighbouring pixels to compare, so it must compute ==analytic derivatives== from the triangle's barycentric gradients to pick mip levels, and it should group pixels by material so one tile does not run every shader. Scenes with few, large triangles and cheap materials often gain nothing.",
+  "text": "A wall hides most of a painted sail. Why write a normal, color and roughness for every tentative winner? A ==visibility buffer== records the visible instance and primitive at each sample. A second pass fetches its vertices and reconstructs the attributes. Burns and Hunt describe a four-byte encoding. That saves traffic only if the extra indirection, interpolation and scattered vertex reads cost less.\n\nThe numbers explain the appeal. At 3840×2160 there are about 8.3 million pixels; a G-buffer with five 32-bit targets writes roughly 166 MB a frame, and every overdrawn fragment pays its full material cost before losing the depth test. A 32-bit visibility buffer is about 33 MB, and materials run once per visible pixel. Unreal's ==Nanite== takes this further with a 64-bit buffer that packs depth above the IDs, so a single atomic max resolves visibility for tiny triangles.\n\nIn the second pass, two neighboring pixels can lie on different triangles, so comparing them gives a wrong texture scale. It must compute ==analytic derivatives== from the triangle's barycentric gradients to pick mip levels. It should also group pixels by material, so one tile does not run every shader. Scenes with few, large triangles and cheap materials often gain nothing.",
   "sections": [
    [
     "Implementation example",
@@ -712,7 +712,7 @@
   "name": "BSP trees",
   "level": "deep",
   "tagline": "split the level by its own walls once, and every view gets a free draw order",
-  "text": "Two crossing walls trade places as you turn. Sorting by wall center can never put both halves in the right order. A ==binary space partition== cuts straddling walls at a dividing line, then repeats on each side. Visit the camera side first and covered columns can stop early. A poor choice of cuts leaves many extra pieces, and moving walls can invalidate the order.",
+  "text": "Two crossing walls trade places as you walk around them. Sorting by wall center can never put both halves in the right order. A ==binary space partition== cuts straddling walls at a dividing line, then repeats on each side. Visit the camera side first and covered columns can stop early. A poor choice of cuts leaves many extra pieces, and moving walls can invalidate the order.",
   "sections": [
    [
     "When to use it",

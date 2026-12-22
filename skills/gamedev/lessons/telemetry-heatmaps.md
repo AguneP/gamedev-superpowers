@@ -18,7 +18,7 @@ Use it once more than a handful of people play builds: playtests, betas, live ga
 
 ## Not when
 
-Do not build telemetry before you have playtesters; watch players first. Do not log continuous position streams for every player in a live game when a few events answer the question. Do not ship collection without a privacy policy and opt-outs where the law requires them.
+Do not build telemetry before you have playtesters; watch players first. Do not log continuous position streams for every player in a live game when a few events answer the question. Do not ship collection without a privacy policy, and ask for consent or offer an opt-out where the law requires it.
 
 ## Targets and checks
 
@@ -28,7 +28,7 @@ Compare event counts in the tool with a known scripted session (target: exact). 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Add an event logger: event {name, time, session id, build, map, position (x,y,z), context dict}; batch to disk or HTTP every N seconds, never per event; schema-version events. Heatmap tool: filter by map, build, event name and context; bin positions into a grid (cell size ~1-2 m), splat with a Gaussian kernel (sigma 1-2 cells), normalize by max or by total sessions, offer linear and log color scales, overlay on the level's top-down render. Show counts per region on hover. Sample high-volume events (footsteps) and cap events per session.
+Add an event logger: event {name, time, session id, build, map, position (x,y,z), context dict}; batch to disk or HTTP every N seconds, never per event, and flush on quit, pause and level end, because quits are the events you need most; schema-version events. Heatmap tool: filter by map, build, event name and context; bin positions into a grid (cell size ~1-2 m, measured from the map's minimum corner), splat with a Gaussian kernel (sigma 1-2 cells), normalize by max or by total sessions, offer linear and log color scales, overlay on the level's top-down render. Show counts per region on hover. Sample high-volume events (footsteps) and cap events per session.
 
 - **Unity:** Unity Analytics (UGS) records custom events with parameters; for positional heatmaps log x, y, z yourself and build the heatmap in a notebook or an editor window that draws a texture over a top-down capture. Flush on a background thread.
 - **Unreal:** The Analytics provider interface (FAnalytics, IAnalyticsProvider) sends events to a backend; Insights traces are for performance, not player telemetry. Build an editor utility widget to draw heatmaps over a top-down render of the level.
@@ -36,7 +36,7 @@ Add an event logger: event {name, time, session id, build, map, position (x,y,z)
 
 ## Traps
 
-Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot.
+Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Never flushing on quit, so the events just before players leave are the ones you lose. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot.
 
 ## In VR
 
@@ -50,3 +50,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Towards gameplay analysis via gameplay metrics](https://doi.org/10.1145/1621841.1621878) (Anders Drachen, Alessandro Canossa, 2009). Spatial gameplay metrics from Tomb Raider: Underworld: death and progression maps and what they revealed about level design.
 - [Game Analytics: Maximizing the Value of Player Data](https://doi.org/10.1007/978-1-4471-4769-5) (Magy Seif El-Nasr, Anders Drachen, Alessandro Canossa (eds.), 2013). The reference book: telemetry pipelines, spatial analysis, visualization and the ethics of collecting player data.
 - [Hot Failure: Tuning Gameplay With Simple Player Metrics](https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics) (Chris Pruett, 2010). A practical example: logging failures with positions and turning them into maps that pointed at concrete level fixes.
+- [Bungie.net and Halo 3 stats get a hot upgrade](https://www.engadget.com/2007/11/09/bungie-net-and-halo-3-stats-get-a-hot-upgrade/) (Engadget, 2007). News from the day Halo 3's heatmaps went online: one map per level, showing where you kill and where you get killed.

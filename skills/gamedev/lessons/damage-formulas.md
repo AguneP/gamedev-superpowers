@@ -28,7 +28,7 @@ Unit test a table of inputs: armor equal to K gives exactly 50% reduction, armor
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K chosen so that 'typical mid-game armor' gives about 50% reduction. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.
+Use damageTaken = rawDamage * K / (K + max(0, armor - penetration)) with K equal to the armor a typical character wears in mid-game, which gives 50% reduction there. Apply other reductions multiplicatively. Clamp final damage to a minimum (e.g. 1 or 5% of raw) so nothing becomes immune. Show effective HP in the UI or dev tools and balance defenses by effective HP per cost. Keep the order of operations fixed and documented: raw damage, crit, attacker multipliers, armor, defender multipliers, flat reductions, minimum clamp.
 
 - **Unity:** One static DamageCalculator used by every source; numbers from ScriptableObjects; unit tests that check expected outputs for a table of inputs.
 - **Unreal:** UGameplayEffectExecutionCalculation in GAS for damage (captures attacker and target attributes), with a Damage meta-attribute applied in PostGameplayEffectExecute.
@@ -46,8 +46,9 @@ Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) pr
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). The balance textbook covering combat math, numeric relationships and how to compare costs and benefits.
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Comparing items by the HP they save, plus linear vs diminishing-returns relationships.
+- [The Simplest Non-Problematic Damage Formula](https://tung.github.io/posts/simplest-non-problematic-damage-formula/) (Tung (Tung's Word Box), 2022). Starts from attack minus defense, shows where it breaks, and arrives at the ratio that never reaches zero. A five-minute read.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). Putting a defense stat on the same cost curve as offense.
 - [Diablo 3 Damage Reduction Explained](https://maxroll.gg/d3/resources/damage-reduction-explained) (Northwar, 2020). A worked shipped example: multiplicative stacking of reduction sources and toughness as effective HP.
 - [GASDocumentation: Gameplay Effect Execution Calculation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes.
+- [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 10, Combat). Combat math in full: how attack, defense and hit points trade against each other.

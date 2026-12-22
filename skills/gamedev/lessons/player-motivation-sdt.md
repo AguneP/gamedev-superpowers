@@ -21,7 +21,7 @@ Do not use SDT language to justify manipulative retention design such as streak 
 
 ## Targets and checks
 
-Run the PENS questionnaire or a short need-satisfaction survey after playtests, before and after a change. Compare the share of players who return for a second session. Check that each choice offered changes at least one outcome. Runnable recipes: [feel](../../game-verify/feel.md).
+For every choice the game offers, run the activity once per option with the same seed and assert that at least one outcome differs. Assert that each attempt shows its result within 100 ms and that a better attempt updates the personal best. Then ask the user to run the PENS questionnaire, or a short survey on the same three needs, before and after the change, and to compare how many players come back for a second session. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
@@ -46,5 +46,5 @@ VR adds strong relatedness through presence (seeing other players' bodies and ge
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [The Motivational Pull of Video Games: A Self-Determination Theory Approach](https://doi.org/10.1007/s11031-006-9051-8) (Richard M. Ryan, C. Scott Rigby, Andrew Przybylski, 2006). Four studies applying self-determination theory to games: autonomy, competence and relatedness predicted enjoyment and future play. Introduces the PENS measure.
-- [A Motivational Model of Video Game Engagement](https://doi.org/10.1037/a0019440) (Andrew K. Przybylski, C. Scott Rigby, Richard M. Ryan, 2010). A motivational model of engagement: need satisfaction explains healthy and obsessive play better than rewards alone.
+- [A Motivational Model of Video Game Engagement](https://doi.org/10.1037/a0019440) (Andrew K. Przybylski, C. Scott Rigby, Richard M. Ryan, 2010). A review by the same group: how games satisfy the three needs, and what that means for well-being, immersion and disordered play.
 - [Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being](https://doi.org/10.1037/0003-066X.55.1.68) (Richard M. Ryan, Edward L. Deci, 2000). The core statement of self-determination theory and the evidence that external rewards can undermine intrinsic motivation.

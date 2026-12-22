@@ -21,6 +21,17 @@ Use cones, line of sight and a meter in any game where hiding or flanking matter
 
 Do not build a full awareness model for enemies in arcade games where being seen is the point; a range check is clearer. Do not propagate sound along paths in wide open levels where walls are rare; straight-line distance is enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Which points are tested and how many must be clear: invisible behind low cover, or spotted by one finger.
+- Range and cone: how much of the room a guard covers. Check whether the engine's angle is the full cone or half of it.
+- Fill and decay speed of the meter: how long the player has to react.
+- What the AI is allowed to know: a guard that tracks a hidden player usually reads the real position in chase. Fix that in the decision code, not here.
+- Collision layers: a guard that sees through one wall and not another is hitting a wrong layer or a missing collider.
+- Feedback: a cone, a meter or a sound. Fair detection still feels random when the player cannot see it building.
+
 ## Targets and checks
 
 Count raycasts per second at peak guard count and keep under budget. Write test scenes: player behind full wall (never detected), behind half wall crouching (never), standing (detected within designed time), in the dark at range (slower, measure seconds). Check sound through a wall with a long path around is not heard. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -32,7 +43,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 Implement perception per guard on a 10 Hz staggered timer: (1) range check, (2) cone check with dot(forward, toTarget) >= cos(fov/2), (3) raycasts from eye to target head, chest and feet; visibility = fraction of rays clear. Awareness meter += dt * rate * visibility * distanceFactor * lightFactor * centerFactor; decays when unseen; thresholds: 0.3 suspicious (investigate), 1.0 alerted. Sounds: emit with position and loudness; a guard hears if navmesh path length to the source <= loudness (cap the path search distance). Store last known position. Debug view: cones, rays (green clear, red blocked), meter per guard, sound rings.
 
 - **Unity:** Cone check with Vector3.Angle or a dot product; line of sight with Physics.Raycast or Physics.Linecast on a walls layer; batch many rays with RaycastCommand in a job. Hearing: NavMesh.CalculatePath and sum the corners for path length.
-- **Unreal:** AIPerceptionComponent with UAISenseConfig_Sight (PeripheralVisionAngleDegrees, SightRadius, LoseSightRadius) and UAISenseConfig_Hearing (ReportNoiseEvent). Implement IAISightTargetInterface::CanBeSeenFrom to test several bones. Hearing ignores walls by default; filter with a navigation path query for propagation.
+- **Unreal:** AIPerceptionComponent with UAISenseConfig_Sight (SightRadius, LoseSightRadius, PeripheralVisionAngleDegrees, which is the half angle: 45 gives a 90 degree cone) and UAISenseConfig_Hearing; make a noise with UAISense_Hearing::ReportNoiseEvent. Sight tests one point by default: implement IAISightTargetInterface::CanBeSeenFrom (the version that takes FCanBeSeenFromContext) to test several bones and return a sight strength. Hearing ignores walls by default; filter with a navigation path query for propagation.
 - **Godot:** Cone via dot product on the facing vector; line of sight with PhysicsDirectSpaceState3D.intersect_ray; hearing via NavigationServer3D.map_get_path and summing segment lengths.
 
 ## Traps
@@ -50,3 +61,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist](http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf) (Martin Walsh, 2015). The shipped system: vision shapes beyond a cone, partial visibility from several body points, awareness that builds over time, and sound propagation through the level.
 - [AI Perception in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine) (Epic Games, 2024). Sight with peripheral angle and lose-sight radius, hearing from noise events, and how stimuli age in memory.
 - [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai) (Damian Isla, 2005). Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.
+- [Building an AI Sensory System: Examining the Design of Thief: The Dark Project](https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-) (Tom Leonard, 2003). How Thief turns light, movement and exposure into one visibility value and stores what a guard is sure of in steps, with Half-Life's simpler version for comparison.

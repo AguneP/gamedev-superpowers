@@ -20,13 +20,13 @@ Don't add acceleration where the player expects exact, instant positions: grid m
 
 ## Targets and checks
 
-Record velocity over time for a full press and release. Time to reach 90% of top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that reversing direction is faster than starting from rest and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change. Runnable recipes: [feel](../../game-verify/feel.md).
+Record velocity over time for a full press and release. Time to reach top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that, from full speed with the opposite direction held, the time to reach zero is half the start time (0.075 s) and shorter than the stop time, and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.
+Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Clamp the input vector to length 1, so diagonals are not faster. Each frame, step the velocity toward the requested velocity by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.
 
 - **Unity:** Vector3.MoveTowards(velocity, input * maxSpeed, accel * dt) with separate accel/decel/turn rates.
 - **Unreal:** CharacterMovementComponent: MaxAcceleration, BrakingDecelerationWalking, GroundFriction, bUseSeparateBrakingFriction, BrakingFriction, AirControl.

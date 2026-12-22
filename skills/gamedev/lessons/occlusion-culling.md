@@ -20,7 +20,7 @@ Skip it in open fields, space scenes, top-down cameras and small levels: little 
 
 ## Targets and checks
 
-Pick three to five fixed camera spots inside the densest area and record draw calls and CPU or GPU frame time with occlusion on and off. It is worth keeping only if net frame time is lower, not just the draw count. Use the engine view (Unreal `r.VisualizeOccludedPrimitives 1` and FreezeRendering, Godot's occlusion buffer debug draw, Unity's occlusion visualization). Take a screenshot with it on and off from the same spot: a pixel difference means something visible was culled. Walk through and open a door to check nothing pops in. Runnable recipes: [performance](../../game-verify/performance.md).
+Pick three to five fixed camera spots inside the densest area and record draw calls and CPU or GPU frame time with occlusion on and off. It is worth keeping only if net frame time is lower, not just the draw count. Use the engine view (Unreal `r.VisualizeOccludedPrimitives 1` and FreezeRendering, Godot's occlusion buffer debug draw, Unity's occlusion visualization). Take a screenshot with it on and off from the same spot: freeze animation and jitter, then check for missing visible surfaces. Walk through and open a door to check nothing pops in. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
@@ -28,7 +28,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Enable occlusion culling where large opaque occluders hide many objects (cities, interiors, terrain ridges): mark big static walls, buildings and terrain as occluders, small props only as occludees, bake visibility for static levels or use GPU hierarchical-Z culling for dynamic ones, and confirm with the engine's culling visualization and draw-call counts that it removes more than it costs.
 
-- **Unity:** Window → Rendering → Occlusion Culling (bake); Unity 6 GPU occlusion culling with the GPU Resident Drawer.
+- **Unity:** Unity 6, URP or HDRP: enable the GPU Resident Drawer, then GPU Occlusion Culling (URP: GPU Occlusion in the active Universal Renderer). The baked system (Window > Rendering > Occlusion Culling) is deprecated since Unity 6.7 and hidden in new projects; use it only where a project already depends on it.
 - **Unreal:** On by default (hardware queries / HZB; Nanite uses two-pass HZB). Cut query count with a Cull Distance Volume or per-primitive Min/Max Draw Distance on small props (non-Nanite only), plus level streaming and HLOD. `r.VisualizeOccludedPrimitives 1`, `FreezeRendering` to inspect.
 - **Godot:** OccluderInstance3D + Bake Occluders, enabled in Project Settings (Embree-based software raster).
 
@@ -38,7 +38,7 @@ Marking every small prop as an occluder, which bloats the bake and the test. Exp
 
 ## In VR
 
-One occlusion result can serve both eyes if the test uses a combined frustum; on Quest prefer baked occlusion, since GPU readback latency is costly.
+Cull only if hidden in both eyes. A shared frustum covers both views but cannot prove occlusion. Check narrow gaps near the headset.
 
 ## Sources
 
@@ -46,7 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Hierarchical Z-Buffer Visibility](https://doi.org/10.1145/166117.166147) (Ned Greene, Michael Kass, Gavin Miller, 1993). The depth pyramid used by most GPU occlusion culling today.
 - [Visibility Culling using Hierarchical Occlusion Maps](https://doi.org/10.1145/258734.258781) (Hansong Zhang, Dinesh Manocha, Tom Hudson, Kenneth E. Hoff III, 1997). Occluder selection and occlusion maps, the basis of many runtime systems.
-- [Occlusion culling](https://docs.unity3d.com/Manual/OcclusionCulling.html) (Unity, 2024). Umbra-based baked occlusion: occluder/occludee flags, bake settings and visualization.
+- [Occlusion culling](https://docs.unity3d.com/Manual/OcclusionCulling.html) (Unity, 2024). How Unity's baked occlusion culling works and is set up, with the notice that it is deprecated since 6.7 and that GPU occlusion culling replaces it.
 - [Visibility and Occlusion Culling](https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine) (Epic Games, 2024). Hardware occlusion queries, HZB, precomputed visibility and the debug views.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 19 Acceleration Algorithms (occlusion culling)). Occlusion queries, HZB and portal systems.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). Occlusion and distance culling in practice: reduce the number of primitives considered (level streaming, HLOD, distance culling), find wasteful queries on tiny or far objects in RenderDoc, and note that Nanite uses a two-pass HZB on the GPU instead of per-object queries.

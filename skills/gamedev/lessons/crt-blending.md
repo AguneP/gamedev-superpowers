@@ -26,7 +26,7 @@ Capture the dithered region with the filter on and measure the contrast of the s
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Decide the target display model for pixel art before production: crisp (integer scale, nearest filtering) or CRT-like (horizontal blur, scanlines, mask). If CRT-like, ship a shader with a horizontal low-pass of about 0.5–1 source pixel, optional scanlines, and an off switch; author dithered transparency only on layers that will be shown through it. If crisp, replace checkerboard and stripe transparency with real alpha or palette blends.
+Decide the target display model for pixel art before production: crisp (integer scale, nearest filtering) or CRT-like (horizontal blur, scanlines, mask). If CRT-like, ship a shader with a horizontal Gaussian low-pass with a sigma of about 1 source pixel (0.5 leaves the stripes clearly visible), optional scanlines, and an off switch; author dithered transparency only on layers that will be shown through it. If crisp, replace checkerboard and stripe transparency with real alpha or palette blends.
 
 - **Unity:** Render the game to a low-resolution RenderTexture and apply the CRT pass as a full-screen blit (URP Full Screen Pass Renderer Feature) sized to the source resolution.
 - **Unreal:** Render at the art resolution with a SceneCapture or screen percentage and apply a post-process material that samples neighbors in source-pixel units.

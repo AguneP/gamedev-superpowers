@@ -17,6 +17,17 @@ Use repeatable walls, floor pieces and trims to build many rooms from a small ki
 
 Don't build a modular kit for a one-off scene, a small game with a few unique rooms, or organic, irregular spaces: unique meshes are faster there. Kits suit walls, floors, corridors and trims, not hero props. If the pieces don't share a pivot corner and scale yet, fix that before making more of them. Start with five to ten pieces and a test room, then grow the kit.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Width of the piece against the grid: a real gap or overlap, the same at every joint.
+- Pivot and export scale: one bad piece, or every piece off by the same factor.
+- Lightmaps: seams in the light although the meshes touch; look at the lightmap resolution, padding and UV overlap.
+- Normals at the joint: edges that do not match give a line in the shading.
+- Texture density and phase: bricks that jump at the joint; use world-aligned or tiling textures.
+- Walls without thickness: light and shadow leak through although nothing is open.
+
 ## Targets and checks
 
 Write a script that loads every kit mesh and prints its bounds in world units, flagging any size that is not a whole multiple of the grid unit (tolerance 0.001) or any pivot that is not at the agreed corner. Build a test room with a straight run of 20 pieces and every corner type, and assert the gap between neighbouring bounds is 0 ± 0.001. Put a bright unlit colour behind the walls and take a screenshot to expose gaps and light leaks. Import a 1 m reference piece and confirm it measures 1 m after export scale. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -25,7 +36,7 @@ Write a script that loads every kit mesh and prints its bounds in world units, f
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.
+Choose a footprint, the box that each piece fills on the grid, before modeling, and make every other footprint a multiple or a clean half of it (512 with 256 works, 512 with 384 leaves gaps). Fix one pivot corner for the whole kit. Structural faces end exactly on the footprint where pieces join and stay inside it everywhere else. Let designers snap at half the footprint. Test in the engine: a straight run, every corner, and a loop that returns to its start; errors only show when the loop closes.
 
 - **Unity:** Use grid snapping and inspect imported mesh bounds in world units.
 - **Unreal:** Use translation snapping and check the imported pivot against the kit grid.
@@ -43,8 +54,8 @@ Walk up to joints and inspect gaps at eye level.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Architectural Modeling Guidelines](https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite) (Epic Games, Grid dimensions and pivots). See how a production kit defines consistent building dimensions.
 - [Skyrim's Modular Approach to Level Design](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html) (Joel Burgess, 2013, Grid footprints, pivots & kit discipline). Bethesda's classic GDC breakdown of building hundreds of dungeons from disciplined modular kits.
+- [Architectural Modeling Guidelines](https://dev.epicgames.com/documentation/fortnite/architectural-modeling-guidelines-in-unreal-editor-for-fortnite) (Epic Games, Grid dimensions and pivots). See how a production kit defines consistent building dimensions.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Section 15.4 The Game World Editor). Explains how engine world builders snap, instance and stream modular environment pieces.
 
 Shipped games:

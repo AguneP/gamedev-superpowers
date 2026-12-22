@@ -28,7 +28,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Route all haptics through one service: UI clicks are a single 15 ms pulse at 0.3 amplitude, impacts scale amplitude with impact speed (clamped 0.1–1.0) and last 20–60 ms, continuous contacts update amplitude every frame from force or velocity, only one effect per hand plays at a time with priority by strength, and every effect has an intensity setting (including off) in the options.
 
-- **Unity:** XR: InputDevice.SendHapticImpulse / XRBaseController.SendHapticImpulse; Meta Haptics SDK for designed clips; PS5 controller haptics through the platform SDK.
+- **Unity:** XR Interaction Toolkit 3: HapticImpulsePlayer.SendHapticImpulse (the XRBaseController classes are deprecated); without the toolkit, InputDevice.SendHapticImpulse; Meta Haptics SDK for designed clips; PS5 controller haptics through the platform SDK.
 - **Unreal:** Haptic Feedback Effect assets (curve, buffer, sound wave) played with PlayHapticEffect on the player controller; Force Feedback for gamepads.
 - **Godot:** XRController3D.trigger_haptic_pulse(action, frequency, amplitude, duration, delay).
 

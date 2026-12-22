@@ -8,24 +8,36 @@ Follow one point from a moving hand to a screen marker. Background for people (e
 
 - attached effects drift on turns
 - a socket moves twice with its parent
+- effect trails one frame behind the hand
+- effect spawns at the world origin
 
 ## Not when
 
 Keep an effect parented locally if no world query needs the position.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Space of the stored offset: a world-space offset ignores every turn of the parent.
+- Update order: reading the bone before animation gives last frame's position.
+- Number of parents: a parented effect that also copies the position moves twice.
+- Non-uniform scale on a parent: it skews and stretches everything below it.
+- Particle simulation space: local particles follow the hand, world ones stay behind it.
+
 ## Targets and checks
 
-Rotate the parent 90°, move it 2 m, then move only the camera. Log socket error in world units. Runnable recipes: [visual](../../game-verify/visual.md).
+Rotate the parent 90°, move it 2 m, then move only the camera. The distance between the effect and the socket must stay under 0.001 m in all three steps, and the camera move must not change either world position. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Transform the local socket point once through its parent. Apply the inverse camera transform before projection. Keep direction vectors free of translation. Test after animation updates.
+Store the attach point in the bone's local space. After animation has updated this frame, multiply it by the bone's world transform once. Apply translation to positions and leave it out for directions. Take world to view with the inverse of the camera transform, then project. Either parent the effect to the bone or copy its world position every frame, never both.
 
-- **Unity:** Compare TransformPoint with TransformDirection on the hand transform.
-- **Unreal:** Read the socket transform in the requested space before attaching effects.
-- **Godot:** Use Node3D.to_global for a point and Basis for a direction.
+- **Unity:** Parent to the bone (Animator.GetBoneTransform on a humanoid). TransformPoint for a position, TransformDirection for a direction. Read bones in LateUpdate, after animation.
+- **Unreal:** AttachToComponent with a socket name, or GetSocketTransform(Name, RTS_World). Read it after the mesh has ticked (AddTickPrerequisiteComponent), or the value is one frame old.
+- **Godot:** A BoneAttachment3D with bone_name set follows an animated bone. Use Node3D.to_global for a point and global_basis * v for a direction.
 
 ## Traps
 

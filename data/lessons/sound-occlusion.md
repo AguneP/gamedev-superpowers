@@ -1,10 +1,10 @@
 ## Why turning down volume behind a wall sounds fake
 
-Put a guard firing a rifle 4 meters away behind a 25 cm concrete wall. If your audio engine detects the wall and simply lowers the volume by `-18 dB`, players hear a **quiet rifle in an open field 40 meters away**—not a gun firing right behind concrete!
+Put a guard firing a rifle 4 meters away behind a 25 cm concrete wall. If your audio engine detects the wall and simply lowers the volume by `-18 dB`, players hear a **quiet rifle in an open field about 30 meters away**—not a gun firing right behind concrete!
 
 Real acoustics are strongly frequency-dependent:
 
-- **High frequencies (`4–16 kHz`, wavelength `2–8 cm`)** are shorter than doorways and wall thickness; concrete reflects or absorbs them by **30–45 dB**.
+- **High frequencies (`4–16 kHz`, wavelength `2–8 cm`)** are shorter than doorways and wall thickness; concrete stops nearly all of them.
 - **Low frequencies (`60–250 Hz`, wavelength `1.4–5.7 m`)** pass straight through drywall and bend (**diffract**) cleanly around open hallways.
 
 Realistic sound occlusion needs four coupled pieces: a **first-order low-pass IIR filter** mapped logarithmically to cutoff frequency, **portal/diffraction pathfinding** instead of single binary raycasts, **wet/dry reverb bus routing**, and a **voice virtualization budget** so 300 active sound events never blow a `10.67 ms` audio thread deadline.
@@ -25,11 +25,11 @@ Discretizing at sample rate `f_s` (typically `48,000 Hz`) gives two standard sin
    `a = g / (1 + g)`
    `v = (x[n] - s) * a;  y[n] = v + s;  s = y[n] + v;`
 
-The TPT one-pole costs only 1 extra add per sample, matches the exact `-3 dB` cutoff all the way up near Nyquist (`24 kHz`), and stays **unconditionally stable** even when `f_c` is modulated rapidly during fast player movement. At `48 kHz`, running 64 stereo voices through a TPT one-pole takes **~6 million FLOPs/s (`< 0.3%` of one modern CPU core)**.
+The TPT one-pole costs only 1 extra add per sample, matches the exact `-3 dB` cutoff all the way up near Nyquist (`24 kHz`), and stays **unconditionally stable** even when `f_c` is modulated rapidly during fast player movement. At `48 kHz`, running 64 stereo voices through it means about **6 million samples a second**, with a handful of additions and multiplications each: very little for a modern CPU core.
 
 ### Why cutoff frequency must map logarithmically
 
-Suppose `occ in [0, 1]` represents occlusion (`0 = open air`, `1 = solid concrete`). If you interpolate linearly `f_c = 20000 * (1 - occ) + 400 * occ`, look what happens at `occ = 0.5`: `f_c = 10,200 Hz`—barely 1 octave below `20 kHz`, almost completely inaudible! Then 80% of the audible muffling crams into `occ in [0.90, 1.00]`.
+Suppose `occ in [0, 1]` represents occlusion (`0 = open air`, `1 = solid concrete`). If you interpolate linearly `f_c = 20000 * (1 - occ) + 400 * occ`, look what happens at `occ = 0.5`: `f_c = 10,200 Hz`—barely 1 octave below `20 kHz`, almost completely inaudible! Then almost half of the octaves are crammed into the last tenth, `occ in [0.90, 1.00]`.
 
 Human hearing perceives pitch in **octaves (log2)**. Always interpolate exponentially:
 
@@ -53,7 +53,7 @@ struct OcclusionLPF {
     float state = 0.0f;         // TPT integrator memory
     float currentCoeff = 0.99f; // Smoothed per-sample to eliminate zipper noise
 
-    static float cutoffFromOcclusion(float occ, float fMin = 350.0f, float fMax = 20000.0f) {
+    static float cutoffFromOcclusion(float occ, float fMin = 400.0f, float fMax = 20000.0f) {
         occ = std::clamp(occ, 0.0f, 1.0f);
         return fMax * std::pow(fMin / fMax, occ);
     }
@@ -88,9 +88,9 @@ Firing a single physics ray from emitter to listener breaks in two glaring ways:
 1. **Pillar popping:** A 15 cm streetlamp crosses the ray for 2 frames; occlusion snaps `0.0 -> 1.0 -> 0.0`, producing a jarring muffled hiccup.
 2. **The L-shaped hallway paradox:** A guard stands 3 meters around an open doorway. The direct ray hits a solid concrete wall (`100%` blocked), yet in real life the doorway lets sound pour cleanly around the corner—and your ears localize the sound **coming from the doorway**, not through the concrete!
 
-Production audio engines (Wwise Spatial Audio, Steam Audio, Resonance, Unreal Project Acoustics) combine **two paths**:
+Spatial audio middleware such as Wwise Spatial Audio combines **two paths**:
 
-- **Transmission path (through walls):** Fire 1–5 jittered rays (or capsule sweeps) on a **background gameplay thread** (never the audio thread!), summing per-material transmission loss (`glass = -4 dB`, `drywall = -12 dB`, `concrete = -32 dB`) and smoothing temporally with a `100–200 ms` time constant.
+- **Transmission path (through walls):** Fire 1–5 jittered rays (or capsule sweeps) on a **background gameplay thread** (never the audio thread!), summing a loss per material that you tune by ear (as a start: `glass = -4 dB`, `drywall = -12 dB`, `concrete = -32 dB`) and smoothing temporally with a `100–200 ms` time constant.
 - **Diffraction path (around portals):** Represent rooms as graph nodes and open doorways/windows as **portals**. Run Dijkstra from the emitter to the listener across open portals to find the shortest acoustic path length `d_path` vs Euclidean straight-line distance `d_direct`:
 
 ```text
@@ -108,6 +108,7 @@ Production audio engines (Wwise Spatial Audio, Steam Audio, Resonance, Unreal Pr
 ```
 
 ```cpp
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <vector>
@@ -141,7 +142,8 @@ DiffractionResult computePortalDiffraction(const std::vector<PortalNode>& portal
     std::vector<bool>  visited(n, false);
 
     // Seed with portals visible in emitter's room (simplified to one seed here).
-    dist[emitterPortalStart] = dist3(emitter, portals[emitterPortalStart].pos);
+    if (portals[emitterPortalStart].openness >= 0.05f)   // a closed first door lets nothing out
+        dist[emitterPortalStart] = dist3(emitter, portals[emitterPortalStart].pos);
 
     for (int iter = 0; iter < n; ++iter) {
         int u = -1;
@@ -170,7 +172,7 @@ DiffractionResult computePortalDiffraction(const std::vector<PortalNode>& portal
 
     float dPath = dist[listenerPortalEnd] + dist3(portals[listenerPortalEnd].pos, listener);
     float ratio = std::max(0.0f, (dPath / dDirect) - 1.0f);
-    float occ = std::min(1.0f, ratio * 0.75f);
+    float occ = std::min(1.0f, ratio * 0.75f);           // kStretch = 0.75; add bendAngle / pi if you know it
     return { dPath, occ, portals[listenerPortalEnd].pos };
 }
 ```
@@ -199,11 +201,11 @@ Crucially, **obstruction** and **occlusion** affect dry and wet differently:
 
 ---
 
-## Voice-priority virtualization budgets (32–64 hardware voices)
+## Voice-priority virtualization budgets (32–64 real voices)
 
 During an intense firefight, gameplay can easily spawn **250–400 concurrent sound instances** (bullet impacts, shell casings, fire crackles, ambient birds, distant explosions, dialogue).
 
-An audio thread running at `48 kHz` with a `512-sample` block size has a hard real-time deadline of **`10.67 ms`** (`5.33 ms` at 256 samples). Decoding 300 Ogg/Opus streams and running 300 spatializers blows that deadline immediately, causing hideous buffer-underrun clicks and crackles.
+An audio thread running at `48 kHz` with a `512-sample` block size has a hard real-time deadline of **`10.67 ms`** (`5.33 ms` at 256 samples). Decoding 300 Ogg/Opus streams and running 300 spatializers can miss that deadline, which players hear as clicks and crackles.
 
 The solution is a fixed **physical voice pool (`32–64` real mixing channels)** backed by unlimited **virtual voices**:
 
@@ -225,7 +227,8 @@ struct SoundVoice {
     uint64_t totalSamples;
     bool     looping;
     bool     isPhysical;     // True = real DSP/decode slot; False = virtual time-tracker
-    float    fadeGain;       // Smooth 10 ms fade-in/out on promote/demote to avoid clicks
+    float    fadeGain;       // Current gain; the mixer moves it toward fadeTarget over 10 ms
+    float    fadeTarget;     // 1 = fade in, 0 = fade out, then the mixer releases the slot
 };
 
 void updateVoiceVirtualization(std::vector<SoundVoice>& voices, size_t maxPhysicalVoices,
@@ -249,10 +252,11 @@ void updateVoiceVirtualization(std::vector<SoundVoice>& voices, size_t maxPhysic
 
         if (shouldBePhysical && !v.isPhysical) {
             v.isPhysical = true;
-            v.fadeGain = 0.0f; // Ramp up over next 10 ms block
+            v.fadeGain = 0.0f;
+            v.fadeTarget = 1.0f; // Ramp up over the next 10 ms
         } else if (!shouldBePhysical && v.isPhysical) {
             v.isPhysical = false;
-            v.fadeGain = 0.0f; // Release decoder/DSP slot after quick fade-out
+            v.fadeTarget = 0.0f; // Fade out first, then release the decoder and DSP slot
         }
 
         // Virtual voices cost 1 integer add per block—staying sample-accurate while silent.

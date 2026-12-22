@@ -26,7 +26,7 @@
    "Author indoor shelter volumes across every building, porch, overhang, and underpass",
    "Batch async CPU physics raycasts from sky height for each newly spawned raindrop emitter"
   ],
-  "why": "One cheap top-down depth pass (often 512x512 covering ~60 m around the camera) gives rain GPU particles, puddle ripples, surface wetness shaders, and camera lens droplets an instant roof-height lookup at near-zero cost.",
+  "why": "One small top-down depth map answers \"is there a roof above this point?\" for the drops, the splashes, the wet ground and the droplets on the lens. Remember Me used 256 x 256 cells over 20 x 20 m, which took about 0.3 ms on a PS3. Hand-placed volumes also work, but someone has to place and maintain one for every porch.",
   "practice": [
    {
     "question": "To show rain-soaked concrete streets, a shader darkens diffuse albedo by 40%—yet the road still looks like dry dark charcoal under streetlights instead of slick wet pavement. What PBR property must also drop?",
@@ -124,7 +124,7 @@
      "Full-screen fragment shaders lack precision for nested Rayleigh and Mie phase integrals",
      "A 2D sky LUT automatically captures volumetric clouds and terrain shadow shafts for free"
     ],
-    "why": "At 4K, full-screen raymarching executes millions of inner sun-transmittance loops every frame. Updating a small directional LUT (Hillaire 2020) keeps dynamic time-of-day skies well under 0.2 ms."
+    "why": "At 4K a full-screen march runs its sun loop for 8.3 million pixels, and most neighbours get almost the same color. A table of 192 x 108 directions has about 20,700 texels, 400 times fewer, and one smooth lookup per pixel hides the difference. Refreshed every frame, it still follows the time of day."
    }
   ]
  },
@@ -171,11 +171,11 @@
  "volumetric-clouds": {
   "question": "Full-resolution raymarched volumetric clouds look breathtaking, yet burn 19 ms per frame—blowing your entire 16.6 ms console budget. How do games like Horizon Zero Dawn cut cloud cost down to ~2 ms?",
   "answers": [
-   "Raymarch at quarter resolution updating 1 of 16 pixels per 4x4 block each frame and temporally reproject the rest",
-   "Reduce raymarch step count to 2 samples per full-res pixel and blur the resulting noise with a 9x9 box filter",
-   "Pre-bake all dynamic moving clouds into a static cubemap once at level load and rotate the skybox mesh slowly"
+   "Trace one pixel of every 4 x 4 block each frame and fill the other 15 from the reprojected previous frame",
+   "Take only 2 samples along each ray at full resolution and hide the noise with a 9 x 9 blur",
+   "Bake the clouds into a cubemap when the level loads and turn that cubemap slowly with the wind"
   ],
-  "why": "Clouds change smoothly in space and time. Quarter-res tracing cuts pixel count by 4x, and amortized 4x4 temporal reprojection spreads remaining work across 16 frames (64x fewer rays/frame total) while staying crisp under slow camera motion.",
+  "why": "Clouds change slowly, so last frame's picture is nearly right after you shift it for the camera's movement. Tracing 1 pixel in 16 means 16 times fewer rays per frame, and every pixel is fresh again after 16 frames. Two samples per ray miss most of the cloud, and a baked cubemap cannot change its shape or its light.",
   "practice": [
    {
     "question": "When looking toward the sun past a dense storm cloud, your raymarched clouds stay flat dark gray at the edges instead of catching a bright luminous silver lining. What scattering term is missing?",

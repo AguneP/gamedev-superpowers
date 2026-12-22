@@ -20,6 +20,16 @@ Any game with levels, tiers, ranks or upgrade costs: RPGs, roguelites with meta-
 
 Don't pick a formula (especially an exponential) before you have decided how many minutes each level should take. Don't add a level system at all to a short or skill-based game; a 2-hour game rarely needs 50 levels, and unlocking abilities may work better. In roguelikes where power comes from gear or choices made inside a run, tune the run, not the level costs. Don't tune from a spreadsheet alone once playtest logs exist.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Cost of a level: the number everybody changes first
+- Income at that level: often the real cause, when a zone has too few quests or slow enemies
+- Power against enemies: slow fights lower the income without any change to the curve
+- Pace of new things: a level that brings nothing new feels longer than it is
+- Boosts and catch-up content: they flatten the curve for some players only
+
 ## Targets and checks
 
 Print time per level (cost divided by income at that level) and cumulative hours for every level, and compare with the target curve; flag any level more than about 20% off. Compare the last level's time with the median of the previous five: a ratio above 3 is a cliff. Plot cost, time per level and power per level on one chart. Check against a bot run or playtest log that real minutes per level match the model within about 25%.
@@ -47,11 +57,10 @@ Physical effort makes play sessions shorter and more variable in VR, on Quest/st
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Level 7: Advancement, Progression and Pacing](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (Ian Schreiber, 2010). Progression as challenge versus skill plus power, and how to pace power growth in PvE and PvP.
-- [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). Book-length treatment, including progression in PvE games and cost and power curves.
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Linear, exponential and triangular relationships between game values.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). Deriving a cost curve so that cost and benefit grow together.
 - [Experience](https://bulbapedia.bulbagarden.net/wiki/Experience) (Bulbapedia contributors, 2024). A documented real example of several published XP-curve families (fast, medium, slow, erratic) in one long-running series.
-- [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 8, Progression Curves & Power Scaling). Compares linear, polynomial and exponential cost-vs-income formulas with worked tables.
+- [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 4, The Components of Progression: Curves, and Chapter 11, Progression in PvE Games). The book-length version: the shapes a curve can have, and how to pace a player against the world.
 
 Shipped games:
 

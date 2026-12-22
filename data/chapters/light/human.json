@@ -78,7 +78,7 @@
      "name": "Lightmaps (radiosity / baked)",
      "when": "1984 →",
      "idea": "Solve light bouncing offline and store the result in textures on static surfaces.",
-     "cost": "free at run time, long bakes",
+     "cost": "texture reads and memory at run time, long bakes",
      "good": "high quality, cheap to display, the VR and mobile default",
      "bad": "static lights and geometry; memory for the maps",
      "src": {
@@ -179,7 +179,7 @@
     },
     {
      "name": "Radiance cache (world-space probes)",
-     "when": "2022 (GI-1.0, Brixelizer GI)",
+     "when": "2022 (GI-1.0 technical report)",
      "idea": "Two caches. Probes on visible surfaces give screen-sized detail, and a world-space cache (a spatial hash of cells) stores incoming light for the rays they shoot. Lumen and AMD's GI-1.0 both build on screen-space radiance caching.",
      "cost": "medium; 3.5-4.2 ms at 1080p on a Radeon RX 6900 XT in the GI-1.0 paper",
      "good": "responsive and leak-resistant, and the rays are shared across pixels and frames",
@@ -199,7 +199,7 @@
      "idea": "Trace full light paths per pixel with resampling (ReSTIR) and heavy denoising.",
      "cost": "very high",
      "good": "closest to ground truth, unified lighting",
-     "bad": "top-end GPUs only; relies on upscaling and frame generation",
+     "bad": "few samples per pixel leave noise, so real-time versions often need denoising and upscaling",
      "src": {
       "ref": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further"
      }
@@ -225,11 +225,11 @@
    ],
    [
     "Implementation example",
-    "```\n// Sphere light, representative point (Karis 2013). L = lightCenter - P, r = reflect(-V, N)\nvec3 centerToRay = dot(L, r) * r - L;\nvec3 closest     = L + centerToRay * clamp(radius / length(centerToRay), 0.0, 1.0);\nfloat a  = roughness * roughness;\nfloat a2 = clamp(a + radius / (2.0 * length(L)), 0.0, 1.0);   // widened lobe\nfloat energy = (a / a2) * (a / a2);                            // sphere; tube uses a / a2\nvec3 Ls = normalize(closest);\nspecular = ggx(N, V, Ls, a) * energy * radiance * max(dot(N, Ls), 0.0);\ndiffuse  = lambert * radiance * max(dot(N, normalize(L)), 0.0);  // sphere above horizon = point light\n\n// Rectangle light, LTC (Heitz et al. 2016), reference shader from selfshadow/ltc_code\nvec2 uv = vec2(roughness, sqrt(1.0 - NoV)) * LUT_SCALE + LUT_BIAS;   // LUT_SIZE = 64\nvec4 t1 = texture(ltc_1, uv), t2 = texture(ltc_2, uv);\nmat3 Minv = mat3(vec3(t1.x, 0, t1.y), vec3(0, 1, 0), vec3(t1.z, 0, t1.w));\nvec3 spec = LTC_Evaluate(N, V, P, Minv, corners);   // transform, clip to horizon, edge integrals\nspec *= F0 * t2.x + (1.0 - F0) * t2.y;               // magnitude and Fresnel from the second table\nvec3 diff = LTC_Evaluate(N, V, P, mat3(1.0), corners); // identity matrix = clamped cosine\n```"
+    "```\n// Sphere light, representative point (Karis 2013). L = lightCenter - P, r = reflect(-V, N)\nvec3 centerToRay = dot(L, r) * r - L;\n// P outside the sphere, radius > 0, roughness clamped above zero.\nvec3 closest = L + centerToRay * (radius / max(radius, length(centerToRay)));\nfloat a  = roughness * roughness;\nfloat a2 = clamp(a + radius / (2.0 * length(L)), 0.0, 1.0);   // widened lobe\nfloat energy = (a / a2) * (a / a2);                            // sphere; tube uses a / a2\nvec3 Ls = normalize(closest);\nspecular = ggx(N, V, Ls, a) * energy * radiance * max(dot(N, Ls), 0.0);\ndiffuse  = lambert * radiance * max(dot(N, normalize(L)), 0.0);  // sphere above horizon = point light\n\n// Rectangle light, LTC (Heitz et al. 2016), reference shader from selfshadow/ltc_code\nvec2 uv = vec2(roughness, sqrt(1.0 - NoV)) * LUT_SCALE + LUT_BIAS;   // LUT_SIZE = 64\nvec4 t1 = texture(ltc_1, uv), t2 = texture(ltc_2, uv);\nmat3 Minv = mat3(vec3(t1.x, 0, t1.y), vec3(0, 1, 0), vec3(t1.z, 0, t1.w));\nvec3 spec = LTC_Evaluate(N, V, P, Minv, corners);   // transform, clip to horizon, edge integrals\nspec *= F0 * t2.x + (1.0 - F0) * t2.y;               // magnitude and Fresnel from the second table\nvec3 diff = LTC_Evaluate(N, V, P, mat3(1.0), corners); // identity matrix = clamped cosine\n```"
    ],
    [
     "Common mistakes",
-    "Lowering roughness to fake a bigger highlight on a point light, which couples the material to one lighting setup and breaks in the next scene; give the light a size instead. Skipping the energy normalization in the representative point method, so a bigger sphere or tube is much brighter than a small one with the same lumens. Forgetting to clip a rectangle to the horizon, which makes pixels near the light go dark or flicker; also forgetting that an area light behind the surface or one-sided lights facing away must contribute nothing. Treating an emissive mesh as a light and wondering why nothing around it is lit: without GI, a screen-space effect or a lightmap bake it only changes its own pixels. Applying an IES profile to a large mesh or area light; the profile was measured for a point source and the pattern will be wrong. Expecting real-time area lights to cast exact shadows, and putting dozens of rectangle lights in a Forward+ scene: in Godot, one visible area light adds a cost to every object on screen."
+    "Raising roughness to fake a bigger highlight on a point light, which couples the material to one lighting setup and breaks in the next scene; give the light a size instead. Skipping the energy normalization in the representative point method, so a bigger sphere or tube is much brighter than a small one with the same lumens. Forgetting to clip a rectangle to the horizon, which makes pixels near the light go dark or flicker; also forgetting that an area light behind the surface or one-sided lights facing away must contribute nothing. Treating an emissive mesh as a light and wondering why nothing around it is lit: without GI, a screen-space effect or a lightmap bake it only changes its own pixels. Applying an IES profile to a large mesh or area light; the profile was measured for a point source and the pattern will be wrong. Expecting real-time area lights to cast exact shadows, and putting dozens of rectangle lights in a Forward+ scene: in Godot, one visible area light adds a cost to every object on screen."
    ]
   ],
   "related": [
@@ -275,7 +275,7 @@
      "idea": "A single position; intensity from the inverse-square law plus cone angles for spots.",
      "cost": "very low",
      "good": "cheap, stable, the base of every renderer",
-     "bad": "highlight the size of a pixel and hard shadow edges; materials look like plastic",
+     "bad": "no source shape in the highlight, hard shadows from a single visibility test",
      "src": {
       "ref": "Moving Frostbite to Physically Based Rendering 3.0"
      }
@@ -297,7 +297,7 @@
      "idea": "Fit the BRDF with a transformed cosine from a lookup table, transform the polygon by the inverse and integrate analytically.",
      "cost": "medium (about 0.9 ms on a PS4 at 1080p for diffuse plus specular)",
      "good": "noise-free, accurate for rectangles and polygons, also handles textured lights",
-     "bad": "no shadows; needs lookup tables and horizon clipping; GGX only",
+     "bad": "needs a separate shadow test, horizon handling and tables fitted to the chosen material response",
      "src": {
       "ref": "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines"
      }
@@ -317,8 +317,8 @@
      "name": "Baked area light or emissive mesh in GI",
      "when": "offline",
      "idea": "Let the lightmapper or GI system treat bright surfaces as light sources and store the result.",
-     "cost": "free at runtime",
-     "good": "exact soft shadows and bounce light, any shape",
+     "cost": "bake time, texture memory and sampling",
+     "good": "soft shadows and bounce from complex shapes at the resolution of the bake",
      "bad": "static: cannot move or change brightness at runtime without a dynamic GI system",
      "src": {
       "ref": "3D lights and shadows"
@@ -345,7 +345,7 @@
    ],
    [
     "Implementation example",
-    "```\nfloat ev100(float N, float t, float S) { return log2(N * N / t * 100.0 / S); }\nfloat exposureScale(float ev) { return 1.0 / (1.2 * exp2(ev)); }      // Lmax = 1.2 * 2^EV100\n\nvec3  kelvin(float T) {   // Krystek 1985, about 1000-15000 K, divided by 6500 K so that is white\n  float u = (0.860117757 + 1.54118254e-4*T + 1.28641212e-7*T*T) / (1.0 + 8.42420235e-4*T + 7.08145163e-7*T*T);\n  float v = (0.317398726 + 4.22806245e-5*T + 4.20481691e-8*T*T) / (1.0 - 2.89741816e-5*T + 1.61456053e-7*T*T);\n  float d = 2.0*u - 8.0*v + 4.0;  vec2 xy = vec2(3.0*u, 2.0*v) / d;\n  vec3 XYZ = vec3(xy.x / xy.y, 1.0, (1.0 - xy.x - xy.y) / xy.y);\n  return max(XYZ_TO_LINEAR_SRGB * XYZ, 0.0);   // then / kelvinRaw(6500.0)\n}\n\nfloat pointCandela(float lumens) { return lumens / (4.0 * PI); }       // 800 lm -> 63.7 cd\nfloat lux(float cd, float dist, float NoL) { return cd / (dist * dist) * NoL; }   // 63.7 lx at 1 m\nvec3  Lo(vec3 albedo, vec3 E) { return albedo / PI * E; }               // nits, Lambertian\ncolor = Lo(albedo, E) * exposureScale(ev);      // then bloom, tone mapping\n\n// 0.18 card in sun: 0.18 / PI * 100000 = 5730 nits; f/16, 1/100 s, ISO 100 -> EV100 14.64 -> x3.26e-5 = 0.19\n// 0.5 wall at 500 lx: 80 nits -> 0.0026 on the same camera (black); needs EV100 near 8.5 for about 0.18\n// 200 nit in-game screen: 0.0065 at EV100 14.6 (invisible), 0.46 at EV100 8.5 (bright)\n```"
+    "```\nfloat ev100(float N, float t, float S) { return log2(N * N / t * 100.0 / S); }\nfloat exposureScale(float ev) { return 1.0 / (1.2 * exp2(ev)); }      // Lmax = 1.2 * 2^EV100\n\nvec3  kelvinRaw(float T) {   // Krystek 1985, about 1000-15000 K, divided by 6500 K so that is white\n  float u = (0.860117757 + 1.54118254e-4*T + 1.28641212e-7*T*T) / (1.0 + 8.42420235e-4*T + 7.08145163e-7*T*T);\n  float v = (0.317398726 + 4.22806245e-5*T + 4.20481691e-8*T*T) / (1.0 - 2.89741816e-5*T + 1.61456053e-7*T*T);\n  float d = 2.0*u - 8.0*v + 4.0;  vec2 xy = vec2(3.0*u, 2.0*v) / d;\n  vec3 XYZ = vec3(xy.x / xy.y, 1.0, (1.0 - xy.x - xy.y) / xy.y);\n  return max(XYZ_TO_LINEAR_SRGB * XYZ, 0.0);\n}\nvec3 kelvin(float T) { return kelvinRaw(T) / kelvinRaw(6500.0); }\n\nfloat pointCandela(float lumens) { return lumens / (4.0 * PI); }       // 800 lm -> 63.7 cd\nfloat lux(float cd, float dist, float NoL) { return cd / (dist * dist) * max(NoL, 0.0); }   // 63.7 lx at 1 m\nvec3  Lo(vec3 albedo, vec3 E) { return albedo / PI * E; }               // nits, Lambertian\ncolor = Lo(albedo, E) * exposureScale(ev);      // then bloom, tone mapping\n\n// 0.18 card in sun: 0.18 / PI * 100000 = 5730 nits; f/16, 1/100 s, ISO 100 -> EV100 14.64 -> x3.26e-5 = 0.19\n// 0.5 wall at 500 lx: 80 nits -> 0.0026 on the same camera (black); needs EV100 near 8.5 for about 0.18\n// 200 nit in-game screen: 0.0065 at EV100 14.6 (invisible), 0.46 at EV100 8.5 (bright)\n```"
    ],
    [
     "Common mistakes",
@@ -401,7 +401,7 @@
    ],
    [
     "Implementation example",
-    "```\n// offline\nfor mesh in staticMeshes:\n    uv2 = unwrapNonOverlapping(mesh, padding = 2 texels)\natlas = pack(allCharts, texelsPerMeter)\nfor texel in atlas:\n    p, n = surfacePointAndNormal(texel)\n    texel.color = pathTrace(p, n, bounces = 3, samples = 512)\natlas = dilate(denoise(atlas))          // push color into padding to stop bleeding\n\n// runtime fragment shader\nbaked = sample(lightmap, uv2)\ncolor = albedo * (baked + realtimeDirect(dynamicLights))\n```"
+    "```\n// offline, with static lights baked and moving lights excluded\nfor mesh in staticMeshes:\n    mesh.uv2 = unwrapNonOverlapping(mesh)\natlas, transforms = packInstances(staticMeshes, texelsPerMeter, chartPaddingForMipsAndCompression)\nfor texel in atlas.coveredTexels:\n    p, n = surfacePointAndNormal(texel)\n    texel.color = traceStaticIrradiance(p, n) / PI\natlas = denoiseWithinCharts(atlas)\ndilateBordersAndBuildPaddedMips(atlas)\n\n// runtime diffuse shading, linear colors\natlasUV = uv2 * transforms[instance].scale + transforms[instance].offset\ncolor = albedo * (sample(atlas, atlasUV) + movingLightIrradiance / PI)\n```"
    ],
    [
     "Common mistakes",
@@ -445,11 +445,11 @@
    ],
    [
     "Implementation example",
-    "```\n// GTAO, per pixel (simplified)\nao = 0\nfor s in 0..SLICES:\n    dir = rotate(sliceDir(s), noise(pixel, frame))\n    h1 = maxHorizon(+dir, radius); h2 = maxHorizon(-dir, radius)   // angles from depth buffer\n    n  = angle of normal projected into slice\n    h1 = n + max(h1 - n, -PI/2); h2 = n + min(h2 - n, PI/2)\n    ao += 0.25 * (-cos(2*h1 - n) + cos(n) + 2*h1*sin(n)) + 0.25 * (-cos(2*h2 - n) + cos(n) + 2*h2*sin(n))\nao /= SLICES\nao = multiBounce(ao, albedo)\nindirect *= ao\n```"
+    "```\n// GTAO visibility, simplified. Angles are signed from the view ray toward the eye.\nvisibility = 0\nfor s in range(SLICES):\n    dir = rotate(sliceDir(s), noise(pixel, frame))\n    projected = projectNormalIntoSlice(normal, dir, view)\n    if length(projected) == 0: continue\n    n = signedAngleInSlice(view, projected)\n    lo = max(-horizonAngle(-dir, radius), n - PI/2)\n    hi = min( horizonAngle(+dir, radius), n + PI/2)\n    arc(h) = 0.25 * (-cos(2*h - n) + cos(n) + 2*h*sin(n))\n    visibility += length(projected) * (arc(lo) + arc(hi))\nvisibility = saturate(visibility / SLICES)\nindirectDiffuse *= multiBounce(visibility, albedo)\n```"
    ],
    [
     "Common mistakes",
-    "Applying AO to direct lighting so sunlit areas get dirty smudges. A radius in pixels rather than world units, so AO grows when the camera gets close. Dark halos around characters against distant backgrounds from no depth falloff. Ignoring that SSAO vanishes when the occluder leaves the screen edge. Stacking baked AO, SSAO and RTAO on the same surface and getting double-dark corners."
+    "Applying AO to direct lighting so sunlit areas get dirty smudges. A radius in pixels rather than world units, so the same pixel radius covers more of the world as the camera moves away. Dark halos around characters against distant backgrounds from no depth falloff. Ignoring that SSAO vanishes when the occluder leaves the screen edge. Stacking baked AO, SSAO and RTAO on the same surface and getting double-dark corners."
    ]
   ],
   "related": [
@@ -494,9 +494,9 @@
      "name": "Baked AO",
      "when": "1998 →",
      "idea": "Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset.",
-     "cost": "free at run time",
-     "good": "exact, noise-free",
-     "bad": "static only: moving objects neither receive nor cast it",
+     "cost": "texture storage and sampling",
+     "good": "stable, with no frame-to-frame sampling noise",
+     "bad": "an asset keeps its baked creases when moved, but contact with new neighbors is missing",
      "src": {
       "ref": "An ambient light illumination model"
      }
@@ -653,7 +653,7 @@
    ],
    [
     "Implementation example",
-    "```\n// SSR with probe fallback\nr = reflect(viewDir, normal)\nhit, uv, conf = marchDepthBuffer(posVS, r, MAX_STEPS, THICKNESS)\nconf *= edgeFade(uv) * (1 - saturate(dot(r, -viewDir) * 4))   // fade rays toward camera\nprobe = sampleCube(boxProject(posWS, r, probeBox), mipFromRoughness(roughness))\nspec = lerp(probe, hit ? sceneColor(uv) : probe, conf)\n```"
+    "```\n// SSR with a local probe. Both samples use the same linear exposure.\nincidentVS = normalize(posVS)  // perspective camera at the view-space origin\nrVS = reflect(incidentVS, normalVS)\nrWS = viewToWorldRotation * rVS\nprobe = sampleCube(boxProject(posWS, rWS, probeBox), mipFromRoughness(roughness))\nhit, uv, conf = marchDepthBuffer(posVS, rVS, MAX_STEPS, THICKNESS)\nspec = probe\nif hit:\n    conf *= edgeFade(uv) * (1 - saturate(dot(rVS, -incidentVS) * 4))\n    spec = lerp(probe, sceneColor(uv), saturate(conf))\n```"
    ],
    [
     "Common mistakes",
@@ -743,7 +743,7 @@
     {
      "name": "Hi-Z screen-space reflections",
      "when": "2014",
-     "idea": "Build a max-depth mip chain of the depth buffer. The ray takes large steps through empty space and drops to finer mips only near a surface. The chapter also cone-traces the color pyramid for glossy blur.",
+     "idea": "Build a hierarchy of nearest depths (minimum for conventional depth, maximum for reversed depth). The ray takes large steps through empty space and drops to finer mips only near a surface. The chapter also cone-traces the color pyramid for glossy blur.",
      "cost": "medium; the mip build plus fewer samples per ray than a linear march",
      "good": "long rays stay affordable, and rough surfaces get blurrier reflections with distance",
      "bad": "same screen-space gaps as plain SSR; the fast tracer and the cone tracer want different step patterns",
@@ -781,7 +781,7 @@
     {
      "name": "Hybrid SSR with ray-traced fallback",
      "when": "2018 →",
-     "idea": "Trace the screen first, which is cheap and exact for what is visible. Rays that miss or leave the screen continue in the world (hardware rays or distance fields), and probes catch what is left. Lumen works this way.",
+     "idea": "Try screen traces first. On failure Lumen can trace distance fields or use hardware rays. A simpler renderer can fall back to local captures.",
      "cost": "high but adaptive; expensive rays only where screen traces fail",
      "good": "off-screen and hidden surfaces appear, and on-screen detail stays sharp",
      "bad": "visible seams where the tracers disagree; needs ray-tracing hardware or distance fields, plus denoising and tuning",
@@ -815,7 +815,7 @@
    ],
    [
     "Implementation example",
-    "```\n// L[0..8] = RGB SH coefficients in the order L00, L1-1, L10, L11, L2-2, L2-1, L20, L21, L22,\n// projected from the HDRI with the sun removed. Result is irradiance E (divide by PI for Lambert).\nvec3 irradianceSH(vec3 n) {   // Ramamoorthi & Hanrahan 2001, eq. 13\n  const float c1 = 0.429043, c2 = 0.511664, c3 = 0.743125, c4 = 0.886227, c5 = 0.247708;\n  return c1 * L[8] * (n.x*n.x - n.y*n.y) + c3 * L[6] * n.z*n.z + c4 * L[0] - c5 * L[6]\n       + 2.0 * c1 * (L[4]*n.x*n.y + L[7]*n.x*n.z + L[5]*n.y*n.z)\n       + 2.0 * c2 * (L[3]*n.x + L[1]*n.y + L[2]*n.z);\n}\nvec3 shadeIBL(vec3 n, vec3 v, vec3 albedo, vec3 f0, float rough, float ao) {\n  vec3  r   = reflect(-v, n);\n  float NoV = clamp(dot(n, v), 1e-4, 1.0);\n  vec3 diffuse = albedo / PI * max(irradianceSH(n), 0.0) * ao;       // albedo is black for metals\n  vec3 pre     = textureLod(prefiltered, r, rough * (MIPS - 1.0)).rgb; // GGX-convolved sky\n  vec2 dfg     = texture(dfgLut, vec2(NoV, rough)).rg;               // split-sum scale, bias\n  float sAO    = clamp(pow(NoV + ao, exp2(-16.0 * rough - 1.0)) - 1.0 + ao, 0.0, 1.0); // Lagarde\n  float hor    = min(1.0 + dot(r, n), 1.0); hor *= hor;               // matters with normal maps\n  return diffuse + pre * (f0 * dfg.x + dfg.y) * sAO * hor;\n}\n```"
+    "```\n// L[0..8] = RGB SH coefficients in the order L00, L1-1, L10, L11, L2-2, L2-1, L20, L21, L22,\n// projected from the HDRI with the sun removed. Result is irradiance E (divide by PI for Lambert).\nvec3 irradianceSH(vec3 n) {   // Ramamoorthi & Hanrahan 2001, eq. 13\n  const float c1 = 0.429043, c2 = 0.511664, c3 = 0.743125, c4 = 0.886227, c5 = 0.247708;\n  return c1 * L[8] * (n.x*n.x - n.y*n.y) + c3 * L[6] * n.z*n.z + c4 * L[0] - c5 * L[6]\n       + 2.0 * c1 * (L[4]*n.x*n.y + L[7]*n.x*n.z + L[5]*n.y*n.z)\n       + 2.0 * c2 * (L[3]*n.x + L[1]*n.y + L[2]*n.z);\n}\nvec3 shadeIBL(vec3 n, vec3 geometricNormal, vec3 v, vec3 albedo, vec3 f0, float rough, float ao) {\n  vec3  r   = reflect(-v, n);\n  float NoV = clamp(dot(n, v), 1e-4, 1.0);\n  vec3 diffuse = albedo / PI * max(irradianceSH(n), 0.0) * ao;       // albedo is black for metals\n  vec3 pre     = textureLod(prefiltered, r, rough * (MIPS - 1.0)).rgb; // GGX-convolved sky\n  vec2 dfg     = texture(dfgLut, vec2(NoV, rough)).rg;               // split-sum scale, bias\n  float sAO    = clamp(pow(NoV + ao, exp2(-16.0 * rough - 1.0)) - 1.0 + ao, 0.0, 1.0); // Lagarde\n  float hor    = min(1.0 + dot(r, geometricNormal), 1.0); hor *= hor;               // matters with normal maps\n  return diffuse + pre * (f0 * dfg.x + dfg.y) * sAO * hor;\n}\n```"
    ],
    [
     "Common mistakes",
@@ -891,7 +891,7 @@
      "when": "before 2001",
      "idea": "Convolve the environment with a cosine lobe once, store it as a tiny cubemap (32x32 per face in LearnOpenGL's example) and look it up by the normal.",
      "cost": "very low (one fetch)",
-     "good": "exact diffuse lighting for the baked environment",
+     "good": "smooth diffuse lighting for the captured environment",
      "bad": "extra texture and bake step; one cubemap per probe",
      "src": {
       "kind": "article",
@@ -962,7 +962,7 @@
    ],
    [
     "Implementation example",
-    "```\n// compute: build light lists\nfor cluster in clusters:\n    cluster.lights = [l for l in visibleLights if sphereIntersectsAABB(l.pos, l.range, cluster.aabb)][:MAX_PER_CLUSTER]\n\n// pixel shader\nc = clusterIndex(screenPos.xy / TILE_SIZE, sliceFromDepth(viewZ))\ncolor = ambient\nfor i in clusters[c].lights:\n    color += brdf(surface, lights[i]) * attenuation(lights[i], worldPos)\n```"
+    "```\n// Build lists of indices in view space. Handle directional lights separately.\nfor cluster in clusters:\n    ids = [i for i in visibleLocalLightIDs if overlaps(lights[i], cluster)]\n    cluster.overflow = len(ids) > MAX_PER_CLUSTER\n    cluster.ids = ids[:MAX_PER_CLUSTER]\n\n// pixel shader\nc = clusters[clusterIndex(floor(screenPos.xy / TILE_SIZE), sliceFromDepth(viewDepth))]\ncolor = ambient + directionalLighting\nfor i in (visibleLocalLightIDs if c.overflow else c.ids):\n    color += brdf(surface, lights[i]) * attenuation(lights[i], worldPos)\n```"
    ],
    [
     "Common mistakes",
@@ -1012,7 +1012,7 @@
     },
     {
      "name": "Deferred Shading",
-     "when": "2004 →",
+     "when": "1990 (G-buffer) onward",
      "idea": "First write albedo, normal, roughness and depth to a G-buffer; then shade screen pixels once per light volume.",
      "cost": "high bandwidth, O(lit pixels)",
      "good": "decouples geometry from light count; scales cleanly to many lights",
@@ -1022,7 +1022,7 @@
      "name": "Forward+ (Tiled Forward)",
      "when": "2012, AMD",
      "idea": "Z-prepass, compute-cull lights into 2D screen tiles, then run a forward pass looping only over each tile's list.",
-     "cost": "low overdraw, scales to ~1000 lights",
+     "cost": "depth pass and list construction, then shading per overlapping light",
      "good": "keeps MSAA, custom materials and transparency while handling many lights",
      "bad": "depth discontinuities inside a tile inflate its light list"
     },
@@ -1099,7 +1099,7 @@
    ],
    [
     "Implementation example",
-    "```\n// inline ray query shadow (HLSL-style pseudocode)\nRayQuery<RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH> q;\nRayDesc ray = { worldPos + normal * 0.01, 0.0, dirToLightSample, distToLight };\nq.TraceRayInline(sceneTLAS, RAY_FLAG_NONE, 0xFF, ray);\nwhile (q.Proceed()) { if (alphaTestFails(q)) continue; q.CommitNonOpaqueTriangleHit(); }\nshadow = (q.CommittedStatus() == COMMITTED_NOTHING) ? 1.0 : 0.0;\n```"
+    "```\n// Inline shadow query for a triangle scene, HLSL-style pseudocode\nfloat3 origin = offsetRayOrigin(worldPos, geometricNormal, lightSample);\nfloat3 delta = lightSample - origin;\nRayDesc ray = { origin, 0.0, normalize(delta), length(delta) - endpointBias };\nRayQuery<RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH> q;\nq.TraceRayInline(sceneTLAS, RAY_FLAG_NONE, 0xFF, ray);\nwhile (q.Proceed()) {\n    if (q.CandidateType() == CANDIDATE_NON_OPAQUE_TRIANGLE && !alphaTestFails(q))\n        q.CommitNonOpaqueTriangleHit();\n}\nvisibility = (q.CommittedStatus() == COMMITTED_NOTHING) ? 1.0 : 0.0;\n```"
    ],
    [
     "Common mistakes",
@@ -1171,7 +1171,7 @@
   "name": "Light probes and spherical harmonics",
   "level": "deep",
   "tagline": "Rotate a surface under a compressed sky",
-  "text": "A moving hero stands between a blue skylight and a warm floor. One ambient color cannot light the helmet blue on top and orange underneath. A ==light probe== records light by direction. Diffuse surfaces smooth out much of that variation, so three bands of ==spherical harmonics== can approximate the result with nine coefficients per color. Sharp mirror images need another representation.\n\nNine coefficients for each of red, green and blue makes 27 numbers per probe, small enough to place thousands through a level and blend between the nearest eight at runtime. Ramamoorthi and Hanrahan showed why it works: the cosine lobe of a diffuse surface acts as a strong low-pass filter, so almost all of the energy of ==irradiance== sits in the first three bands.\n\nIt breaks in two places. A single bright, small light needs higher bands than you kept, and the truncated series rings, painting a dark negative lobe on the far side; ==windowing== the coefficients trades sharpness for no ringing. And a grid of probes knows nothing about walls, so a probe outside a dark room can light the inside of it. That leak is what the visibility data in DDGI is for.",
+  "text": "A moving hero stands between a blue skylight and a warm floor. One ambient color cannot light the helmet blue on top and orange underneath. A ==light probe== records light by direction. Diffuse surfaces smooth out much of that variation, so three bands of ==spherical harmonics== can approximate the result with nine coefficients per color. Sharp mirror images need another representation.\n\nNine coefficients for each of red, green and blue makes 27 numbers per probe, small enough to place thousands through a level and blend the eight corners of a grid cell when using a regular grid. Ramamoorthi and Hanrahan showed why it works: the cosine lobe of a diffuse surface acts as a strong low-pass filter, so almost all of the energy of ==irradiance== sits in the first three bands.\n\nIt breaks in two places. A single bright, small light needs higher bands than you kept, and the truncated series rings, painting a dark negative lobe on the far side; ==windowing== the coefficients reduces ringing at the cost of sharpness. And a grid of probes knows nothing about walls, so a probe outside a dark room can light the inside of it. That leak is what the visibility data in DDGI is for.",
   "sections": [
    [
     "Implementation example",
@@ -1203,7 +1203,7 @@
   "name": "Dynamic bounce light with DDGI and Lumen",
   "level": "deep",
   "tagline": "Track what a probe can see as a room changes",
-  "text": "Close a door and the wall stays bright for several frames. ==Dynamic diffuse global illumination== (DDGI) updates probes with traced rays and keeps some previous lighting to hide noise. RTXGI stores directional irradiance and distance statistics. High ==hysteresis== smooths sampling noise but preserves yesterday’s light after a change.\n\nEach DDGI probe traces a few hundred rays per frame, shades the hits using last frame's probes for the extra bounces, and blends the result into a small ==octahedral map== of irradiance. It also stores the mean and squared mean of hit distances; a Chebyshev test on those moments stops a probe behind a wall from lighting the room it cannot see.\n\nUnreal's ==Lumen== attacks the same problem differently: it traces screen-space rays first, then signed distance fields or hardware ray tracing against a simplified surface cache, and gathers the result per pixel instead of only per probe. Both depend on temporal accumulation. Lower the hysteresis and light responds in a frame or two but flickers; raise it and doors take half a second to darken.",
+  "text": "Close a door and the wall stays bright for several frames. ==Dynamic diffuse global illumination== (DDGI) updates probes with traced rays and keeps some previous lighting to hide noise. RTXGI stores directional irradiance and distance statistics. High ==hysteresis== smooths sampling noise but preserves yesterday’s light after a change.\n\nEach updated probe sends rays into the scene and uses the previous lighting estimate for later bounces. It blends the result into a small ==octahedral map==, which folds directions onto a square. For each direction it tracks the average hit distance and the average of the squared distances. Their difference after squaring the first average gives the variance. A Chebyshev test uses that spread to reduce the weight of probes likely to be behind a wall. Some light can still leak through.\n\nUnreal’s ==Lumen== tries screen traces first. For misses it can trace distance fields or use hardware rays. Its surface cache stores lighting for hits on scene geometry. In either system, keeping more history can steady the light but delay its response to a closing door.",
   "sections": [
    [
     "Implementation example",
@@ -1271,7 +1271,7 @@
   "name": "Building a BVH with surface area costs",
   "level": "deep",
   "tagline": "Trade build time for fewer ray tests",
-  "text": "A ray misses the crowd, yet it enters a child box and tests half the scene. Splitting at the median kept the counts even, but one box spans the empty courtyard. The ==surface area heuristic== (SAH) estimates traversal cost from child surface areas and primitive counts. Wald’s ==binned SAH== tests a handful of boundaries instead of sorting every possible split.\n\nThe SAH prices a split as C = C_trav + (A_L/A)·N_L·C_isect + (A_R/A)·N_R·C_isect, where A_L/A is the chance a random ray that hits the parent also hits the left child. A big empty box is expensive even with few triangles in it. Binning sorts primitive centroids into 16 or 32 buckets per axis and evaluates only the bucket boundaries, which keeps a build close to linear time.\n\nAnimated scenes change the trade. ==Refitting== only grows the existing boxes and costs almost nothing, but quality decays as characters move. Karras's ==LBVH== sorts triangles along a Morton curve and builds the whole tree in parallel on the GPU in milliseconds, with worse boxes than SAH. Ray tracing APIs expose this choice as fast-build versus fast-trace flags.",
+  "text": "A ray misses the crowd, yet it enters a child box and tests half the scene. Splitting at the median kept the counts even, but one box spans the empty courtyard. The ==surface area heuristic== (SAH) estimates traversal cost from child surface areas and primitive counts. Wald’s ==binned SAH== tests a handful of boundaries instead of sorting every possible split.\n\nFor a split, the estimate is C = C_trav + (A_L/A)·N_L·C_isect + (A_R/A)·N_R·C_isect. The area ratios estimate how often a ray hitting the parent also hits each child. Each child costs more when it covers a larger area or contains more triangles. Binning puts centroids into a fixed number of buckets. Testing the boundaries takes work proportional to the primitive count at that node. Building the tree repeats this at each level.\n\nFor moving geometry, ==refitting== keeps the tree and recomputes bounds from the leaves up. Boxes can shrink or grow. If they overlap too much, rebuilding can save time on later rays. Karras shows how to build a tree in parallel using Morton codes. Hardware APIs let you express a preference for fast building or fast tracing without promising a particular algorithm.",
   "sections": [
    [
     "Implementation example",
@@ -1311,7 +1311,7 @@
    ],
    [
     "Implementation example",
-    "```\nfor each pixel:\n    ray = cameraRay(pixel, jitter)\n    throughput = 1; L = 0\n    for bounce in 0..MAX_BOUNCES:\n        hit = trace(ray); if !hit: L += throughput * sky(ray.dir); break\n        light, pdfL = sampleLight(hit)                     // next-event estimation\n        if visible(hit, light): L += throughput * brdf(hit, light.dir) * light.radiance * misWeight(pdfL, pdfBrdf) / pdfL\n        dir, pdf = sampleBRDF(hit)\n        throughput *= brdf(hit, dir) * cos(hit.n, dir) / pdf\n        if bounce > 2: p = min(max(throughput), 0.95); if rand() > p: break; throughput /= p\n        ray = Ray(hit.pos, dir)\n    accum[pixel] += L; count[pixel]++\n```"
+    "```\n# Diffuse surfaces, area emitters and a sky sampled only by bounce rays.\n# Both PDFs are per solid angle and the light PDF includes selection probability.\nfor each pixel:\n    ray = cameraRay(pixel, jitter)\n    throughput = 1\n    L = 0\n    for bounce in range(maxBounces + 1):\n        hit = trace(ray)\n        if !hit:\n            L += throughput * sky(ray.dir)\n            break\n        if hit.isEmitter:\n            w = 1 if bounce == 0 else power(previousPdf, lightPdf(previous, hit))\n            L += throughput * emittedTowardCameraPath(hit, ray) * w\n            break\n        if bounce == maxBounces: break\n        light, pL = sampleLight(hit)\n        if pL > 0 and visible(hit, light):\n            pB = brdfPdf(hit, light.dir)\n            cosine = max(0, dot(hit.n, light.dir))\n            L += throughput * brdf(hit, light.dir) * light.radiance * cosine * power(pL, pB) / pL\n        dir, pB = sampleBRDF(hit)\n        if pB <= 0: break\n        throughput *= brdf(hit, dir) * max(0, dot(hit.n, dir)) / pB\n        if bounce >= 2:\n            p = clamp(maxChannel(throughput), 0.05, 0.95)\n            if rand() >= p: break\n            throughput /= p\n        previous, previousPdf = hit, pB\n        ray = spawnOffsetRay(hit, dir)\n    accum[pixel] += L\n    count[pixel] += 1\n```"
    ],
    [
     "Common mistakes",
@@ -1391,7 +1391,7 @@
    ],
    [
     "Implementation example",
-    "```\nprev = reproject(pixel, motion)\nvalid = inBounds(prev) && abs(depth - prevDepth[prev]) < 0.05*depth && dot(n, prevN[prev]) > 0.9\nhistLen = valid ? min(prevLen[prev] + 1, 32) : 1\na = max(1.0 / histLen, 0.05)\ncolor  = lerp(valid ? history[prev] : noisy, noisy, a)\nmoments = lerp(valid ? prevMoments[prev] : (lum(noisy), lum(noisy)^2), (lum(noisy), lum(noisy)^2), a)\nvariance = histLen < 4 ? spatialVariance(pixel) : moments.y - moments.x^2\nfor i in 0..4: color = atrous(color, step = 1 << i, edgeStops(depth, normal, variance))\n```"
+    "```\nprev = reproject(pixel, motion)\nexpected = previousLinearDepthOfCurrentSurface(pixel)\nvalid = inBounds(prev) && abs(expected - prevDepth[prev]) < 0.05*expected && dot(worldN, prevWorldN[prev]) > 0.9\nhistLen = valid ? min(prevLen[prev] + 1, 32) : 1\na = max(1.0 / histLen, 0.05)\ncolor  = lerp(valid ? history[prev] : noisy, noisy, a)\nmoments = lerp(valid ? prevMoments[prev] : (lum(noisy), lum(noisy)^2), (lum(noisy), lum(noisy)^2), a)\nvariance = histLen < 4 ? spatialVariance(pixel) : max(0, moments.y - moments.x^2)\nfor i in 0..4: color = atrous(color, step = 1 << i, edgeStops(depth, normal, variance))\n```"
    ],
    [
     "Common mistakes",
@@ -1516,7 +1516,7 @@
    ],
    [
     "Why it matters today",
-    "A 1920x1080 frame with 500 point lights evaluates over a billion light checks per frame in a naive loop. Splitting the frustum into 16x9x24 = 3,456 clusters takes about 110 KB for AABBs and 28 KB for span metadata—small enough to stay in L2 cache—while keeping foreground clusters tight and distant slices wide."
+    "At 1920×1080, checking 500 lights for every pixel takes more than a billion tests before overdraw. A 16×9×24 grid has 3,456 cells. Two padded corners and two 32-bit list values per cell take about 110 KB for bounds and 28 KB for list locations and counts. The light indices need their own buffer."
    ],
    [
     "Implementation example",
@@ -1524,7 +1524,7 @@
    ],
    [
     "Common mistakes",
-    "Using linear depth slices, which lump almost the whole playable level into slice 0. Passing negative right-handed viewZ into log(), producing NaN and collapsing all fragments into slice 0. Dropping the smooth falloff window so 1/d^2 pops off sharply at cluster boundaries. Allowing unbounded-range local lights that land in every cluster. Silently truncating cluster lists on overflow without counting affected clusters or showing a heatmap."
+    "Using linear depth slices, which lump almost the whole playable level into slice 0. Passing negative view Z to the positive-depth clamp, which sends all fragments to the near plane. Dropping the smooth falloff window so 1/d^2 pops off sharply at cluster boundaries. Allowing unbounded-range local lights that land in every cluster. Silently truncating cluster lists on overflow without counting affected clusters or showing a heatmap."
    ]
   ],
   "related": [

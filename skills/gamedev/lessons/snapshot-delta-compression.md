@@ -29,7 +29,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Quantize every replicated field to the precision the game needs (positions to millimeters over the world bounds, angles to 9–10 bits per component with smallest-three quaternions, velocities to bounded ranges). Encode each snapshot as a delta against the newest snapshot the client has acknowledged, with a per-entity changed bit and per-field changed bits for large entities. Keep a ring buffer of sent snapshots per client, send a full snapshot when no baseline is available, and bit-pack the result. Measure bytes per snapshot at 0%, 5% and 20% loss.
 
-- **Unity:** Netcode for GameObjects' NetworkTransform offers half-precision and quantization options and sends only changed axes; Netcode for Entities uses delta compression against acknowledged snapshots with per-component quantization attributes.
+- **Unity:** Netcode for GameObjects' NetworkTransform has Use Half Float Precision, Use Quaternion Synchronization and Use Quaternion Compression, and sends only the axes that moved past their threshold. Netcode for Entities delta-compresses against acknowledged snapshots; set the precision per field with [GhostField(Quantization = 100)].
 - **Unreal:** Replication already sends changed properties only; use quantized types (FVector_NetQuantize, NetQuantize10/100) and NetSerialize for compact custom structs, or the Iris replication system's serializers.
 - **Godot:** MultiplayerSynchronizer sends watched properties only when they change ('on change' mode); quantize values yourself before syncing them.
 

@@ -21,6 +21,17 @@ Use a navmesh for any 3D game with walking agents and for 2D games with irregula
 
 Do not build a navmesh for a tile-based game where the grid is the world; A* on the grid is simpler. Do not use per-agent pathfinding for hundreds of agents to one goal; use a flow field.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Agent radius and one mesh per size class: who fits through a door.
+- Cell size: narrow doors close and thin walls leak when it is too coarse. Test a door at a third of the radius first.
+- Step height and slope: why a mesh stops at a stair, a curb or a door sill.
+- Source geometry: a prop, an invisible collider or a door panel baked into the mesh blocks a doorway more often than a bad setting does. Look at the mesh drawn over the level.
+- String pulling and corner following: zigzags and clipped corners.
+- Local avoidance and animation: an agent with a good path still cuts corners if it turns too slowly or is pushed by others.
+
 ## Targets and checks
 
 Show the navmesh and check every doorway the player can pass has a polygon for each agent size. Log path query times (target: well under 1 ms) and count path corners. Write automated tests that path between pairs of points that must be connected. Measure tile rebuild time when a door opens. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -31,8 +42,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Use the engine's navmesh (Recast-based) rather than writing one. Configure: cell size = agent radius / 2 to / 3, cell height = cell size / 2, agent radius, height, max climb, max slope. Build per-tile (tile size 32-128 cells) so dynamic changes rebuild only affected tiles. Query: A* over polygons then funnel/string-pull through portals; path following steers toward the next corner and replans when off-mesh. Separate navmeshes or agent types per radius class. Debug view: polygons, the polygon corridor, portals and the string-pulled path with corner count.
 
-- **Unity:** AI Navigation package: NavMeshSurface (bake per surface, agent type with radius, height, step height and max slope), NavMeshObstacle with carving for dynamic changes, NavMeshLink for jumps. NavMesh.CalculatePath returns the string-pulled corners.
-- **Unreal:** RecastNavMesh actor settings (Cell Size, Agent Radius, Agent Max Slope) with Runtime Generation set to Dynamic for tile rebuilds; NavLinkProxy for jumps; supported agent types in Project Settings > Navigation System. Press P in the editor to see the mesh.
+- **Unity:** AI Navigation package: NavMeshSurface (bake per surface, agent type with radius, height, step height and max slope; the voxel size defaults to a third of the agent radius), NavMeshObstacle with carving for dynamic changes, NavMeshLink for jumps. NavMesh.CalculatePath returns the string-pulled corners.
+- **Unreal:** RecastNavMesh actor settings (Agent Radius, Agent Max Slope, and Nav Mesh Resolution Params, which holds Cell Size, Cell Height and Agent Max Step Height for low, default and high resolution) with Runtime Generation set to Dynamic for tile rebuilds, or Dynamic Modifiers Only when only doors and areas change; NavLinkProxy for jumps; supported agent types in Project Settings > Navigation System. Press P in the editor to see the mesh.
 - **Godot:** NavigationRegion3D bakes a NavigationMesh (cell_size, agent_radius, agent_max_slope); NavigationAgent3D follows paths; NavigationLink3D for jumps; NavigationServer3D can bake at runtime on a thread.
 
 ## Traps
@@ -49,4 +60,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Recast & Detour](https://github.com/recastnavigation/recastnavigation) (Mikko Mononen and contributors, 2009). The open-source navmesh builder and path query library used directly or as the base in Unity, Unreal and Godot. The build steps in the README map to every engine's settings.
 - [Simple Stupid Funnel Algorithm](http://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html) (Mikko Mononen, 2010). The short string-pulling algorithm used by Detour, with pictures of the funnel tightening and code.
-- [Fixing Pathfinding Once and For All](http://www.ai-blog.net/archives/000152.html) (Paul Tozour, 2008). Why waypoint graphs fail and navmeshes do not, illustrated with shipped-game bugs.
+- [Fixing Pathfinding Once and For All](http://www.ai-blog.net/archives/000152.html) (Paul Tozour, 2008). Why waypoint graphs give bad paths and a navmesh does not, worked through on towns from World of Warcraft.

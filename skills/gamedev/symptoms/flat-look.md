@@ -41,6 +41,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Physics engines
 
 - A hanging sign swings through its angular stop: [Joints and limits](../lessons/physics-joints.md)
+- my jelly collapses flat and does not come back: [Soft bodies and volume](../lessons/soft-bodies.md)
 
 ## Gameplay systems
 
@@ -60,10 +61,12 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Textures & materials
 
 - metal looks like plastic: [PBR maps](../lessons/pbr-maps.md)
+- surface looks like wet plastic: [Normal map](../lessons/normal-map.md)
 - terrain looks like stair steps or terraces up close; lighting on terrain is flat or faceted along the triangle grid; bricks and cobbles look painted on at grazing angles; parallax surfaces swim or flatten when seen edge-on: [Height maps](../lessons/height-maps.md)
 
 ## Materials & surfaces
 
+- everything looks like shiny plastic: [A moving highlight](../lessons/surface-finish.md)
 - decals look flat and ignore lighting and the normal map: [Decals](../lessons/decals.md)
 - wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../lessons/weathering-masks.md)
 - triplanar normals look flat or lit from the wrong side: [Triplanar mapping](../lessons/triplanar-mapping.md)
@@ -71,7 +74,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - skin looks like plastic or wax; leaves and grass look opaque and flat against the sun: [Subsurface scattering and translucency](../lessons/subsurface-scattering.md)
 - metal and plastic look like the same material: [Microfacet BRDF: GGX, Fresnel and energy](../lessons/microfacet-brdf.md)
 - car paint looks like flat colored plastic with no depth; velvet or cloth looks like hard plastic with no glow at the edges: [Clear coat, sheen, anisotropy and thin film](../lessons/material-lobes.md)
-- eyes look flat from the side: [Cornea, iris and catchlights](../lessons/eye-shading.md)
+- eyes look flat from the side; the iris looks painted on the surface of the eye: [Cornea, iris and catchlights](../lessons/eye-shading.md)
 - hair looks like plastic: [Hair and fiber scattering](../lessons/hair-shading.md)
 
 ## Lighting & ray tracing

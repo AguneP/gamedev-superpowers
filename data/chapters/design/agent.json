@@ -14,7 +14,7 @@
   },
   "vr": "In VR the verbs are often physical (grab, throw, duck). Keep loops short and comfortable: avoid verbs that require long arm-raised poses or fast turning.",
   "avoid": "Do not add a verb because another game has it; add one when it combines with existing verbs or opens a new kind of challenge.",
-  "verify": "In playtests, log the time between loop completions and the share of time spent in the core loop versus menus and travel. For each verb, count how many level challenges need it and how many combine it with another verb.",
+  "verify": "Log each loop completion with a timestamp in a scripted run or a playtest, and report seconds per loop and the share of time spent in menus and travel. Build a table of every verb against every level challenge: how many challenges need it, and how many combine it with another verb. A verb with a zero in either column fails: give it a challenge, merge it or cut it.",
   "terms": [
    "core loop",
    "gameplay loop",
@@ -83,7 +83,7 @@
   ]
  },
  "telegraphing": {
-  "prompt": "Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.",
+  "prompt": "Give every damaging attack an anticipation phase of at least 400 ms (600+ ms for big hits and off-screen attackers; 250 ms only for fast jabs on hard difficulty, and since that is too short to react to, let the player predict the jab from distance or from a repeated pattern) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.",
   "symptoms": [
    "players say they got hit by nothing",
    "deaths cluster on one enemy type",
@@ -92,9 +92,9 @@
    "players cannot tell which enemy is about to attack"
   ],
   "engines": {
-   "unity": "Put anticipation/active/recovery phases in Animation Events or Timeline signal tracks; drive hitbox enable from the same events so retiming the clip keeps them in sync.",
-   "unreal": "Anim Notify States for the anticipation and active windows; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.",
-   "godot": "AnimationPlayer method-call and property tracks toggle the hitbox and tell effects on exact frames; an attack-token autoload limits concurrent attackers."
+   "unity": "Keep the phase times in the attack data, switch the hitbox from them on the fixed step, and scale the clip to fit them, so retiming keeps both in sync. Use Animation Events or Timeline signals only for the flash and the sound.",
+   "unreal": "Anim Notify States mark the anticipation and active windows on the montage, while the ability keeps the timing that counts; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.",
+   "godot": "run the phases in _physics_process and use AnimationPlayer tracks for the tell. If a track must switch the hitbox, set callback_mode_process to Physics, because the default follows the render rate; an attack-token autoload limits concurrent attackers."
   },
   "vr": "Attacks can come from any direction and the player's body is the hitbox, so add spatial audio tells and peripheral cues for attacks outside the view, and give longer wind-ups because physical dodges are slower than a button.",
   "avoid": "Don't lengthen wind-ups for attacks that are meant to be unavoidable or are only chip damage, or in games where raw reflex is the skill, such as bullet hells; show projectile positions clearly instead. In a fighting game the frame data is the design, so don't add 400 ms to fast moves. Before changing timings, check that the complaint is not really a hitbox out of sync with the animation or an attacker that is off screen.",
@@ -129,7 +129,7 @@
    "godot": "For testing, set display/window/vsync/vsync_mode to Disabled or Mailbox. The renderer's frame queue is rendering/rendering_device/vsync/frame_queue_size (default 2) and the swapchain depth is swapchain_image_count (default 3); lowering them trades throughput for latency on the RenderingDevice renderers. Play feedback in _input rather than waiting for physics."
   },
   "vr": "Head motion must update within ~20 ms or the world swims and makes people sick; hand feedback (haptics on contact) also needs to be immediate, so trigger it locally on collision rather than after game logic resolves.",
-  "avoid": "Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.",
+  "avoid": "Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. If the measured latency is already low and the controls still feel floaty or heavy, the cause is usually acceleration, gravity or a slow animation blend, not this. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.",
   "verify": "Measure end to end: record the screen and the controller with a 240 fps camera, or log the input event timestamp and the frame where the response first draws. Report the median and 95th percentile over 100 presses, before and after each change, on the same hardware and display. Targets: under 50 ms for action games, under 100 ms for the rest, 20 ms or less motion-to-photon in VR. Log frame time next to it to be sure the change did not just lower the frame rate.",
   "terms": [
    "input lag",
@@ -193,8 +193,8 @@
    "godot": "Exported Resource fields for stakes and payoffs; log choices and outcomes to a CSV in user:// for balance review."
   },
   "vr": "Physical risk feels stronger in VR (heights, enemies at arm's length), so perceived danger is higher than the numbers suggest; keep real comfort risks (sudden falls, forced motion) out of the gamble.",
-  "avoid": "Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.",
-  "verify": "Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only.",
+  "avoid": "Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 75% of the time, it pays too much; don't raise it further just because the design says 2x.",
+  "verify": "Simulate both options for 100,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 25%, raise its payoff; if over 75%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1 percentage point, and that near-miss events are counted from real outcomes only.",
   "terms": [
    "push your luck",
    "loss aversion",
@@ -210,7 +210,7 @@
   ]
  },
  "reward-schedules": {
-  "prompt": "Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.",
+  "prompt": "Start from the average drop rate r the design promises. Use a flat base chance for the first 1/r misses, then add half the base after each further miss, guarantee the drop after ceil(2.5/r) misses, and reset on a hit. Pity adds drops, so solve the base numerically until the average equals r: for r = 5% the base is about 2.9%, and using 5% as the base gives 6.7%; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.",
   "symptoms": [
    "players stop after getting the rare item and never return",
    "forum threads about 200-kill dry streaks",
@@ -225,7 +225,7 @@
   },
   "vr": "Rewards in VR are physical: picking up and inspecting a drop takes seconds and arm movement, so fewer, more tangible rewards with strong haptic and audio confirmation work better than showers of small pickups.",
   "avoid": "Don't use random drops for items the player must have to finish the game; use a fixed or visible progress counter. Skip pity timers on cosmetic or throwaway drops, and in a very short game players will see everything anyway. Do not add randomized rewards sold for real money without asking: they are regulated in several countries and need published odds. In an online game roll on the server, not the client.",
-  "verify": "Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI.",
+  "verify": "Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate, pity included, must match the promised rate r, and the longest miss streak must never exceed the guarantee, ceil(2.5/r). For r = 0.05 pure random leaves about 7.3% of players with nothing after 51 tries (0.95^51); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI.",
   "terms": [
    "variable ratio schedule",
    "fixed ratio schedule",
@@ -255,7 +255,7 @@
   },
   "vr": "VR adds strong relatedness through presence (seeing other players' bodies and gestures) and strong competence through physical skill; avoid making players feel clumsy by hiding feedback about what went wrong.",
   "avoid": "Do not use SDT language to justify manipulative retention design such as streak punishments; those pressure players instead of serving their needs.",
-  "verify": "Run the PENS questionnaire or a short need-satisfaction survey after playtests, before and after a change. Compare the share of players who return for a second session. Check that each choice offered changes at least one outcome.",
+  "verify": "For every choice the game offers, run the activity once per option with the same seed and assert that at least one outcome differs. Assert that each attempt shows its result within 100 ms and that a better attempt updates the personal best. Then ask the user to run the PENS questionnaire, or a short survey on the same three needs, before and after the change, and to compare how many players come back for a second session.",
   "terms": [
    "self-determination theory",
    "SDT",
@@ -326,7 +326,7 @@
   ]
  },
  "fitts-law": {
-  "prompt": "Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.",
+  "prompt": "Size interactive UI targets to at least 9 mm physical / 44 pt on touch. In VR use at least 2° of visual angle for direct touch at arm's length (1.6 cm at 45 cm) and 1° for a hand ray (3.5 cm at 2 m). On a TV prefer focus navigation to a pointer, place the most-used actions nearest the default cursor or thumb position, and for controller aiming start with bullet magnetism on the current target (shots bend slightly toward it), then add mild aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) if players still overshoot. Tune both per input device and leave them off for mouse.",
   "symptoms": [
    "players overshoot menu items with the stick",
    "misclicks on small UI buttons",
@@ -341,7 +341,7 @@
   },
   "vr": "Pointing with a hand ray amplifies hand jitter with distance, so targets must be measured in visual angle, not pixels; keep UI within arm's reach and use direct touch for small items.",
   "avoid": "Don't tune for Fitts's law where there is no pointer: pure keyboard or gamepad focus navigation depends on neighbor order, not distance. Don't add aim assist to mouse play or to competitive and cross-play modes without asking, because it changes fairness. Turn-based games with big buttons usually need nothing. Enlarging an enemy's hit area changes difficulty, so check that it still looks fair.",
-  "verify": "Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch) or 2 degrees of visual angle (TV and VR); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: expect a modest gain (about 10-25% more hits, not near 100%) and no change for mouse.",
+  "verify": "Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch), 2 degrees of visual angle (VR direct touch) or 1 degree (VR hand ray); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: the hit rate should rise, stay well short of 100%, and not change for mouse.",
   "terms": [
    "Fitts law",
    "Fitt's law",

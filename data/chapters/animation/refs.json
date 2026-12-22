@@ -3,31 +3,31 @@
   {
    "title": "Introduction to the animation features",
    "by": "Godot Engine",
-   "why": "Author a track and compare key timing with playback.",
-   "kind": "doc",
+   "why": "A short hands-on start: make an animation, set two keys, and see how the track fills the gap. It also explains what a keyframe is.",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html",
    "first": true
   },
   {
    "kind": "docs",
-   "title": "glTF 2.0 Specification: Skins",
-   "by": "Khronos Group",
-   "year": 2021,
-   "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
-   "why": "The cleanest written definition of joints, inverse bind matrices and JOINTS_0 / WEIGHTS_0 vertex attributes, with at most 4 influences per set. Read the Skins section before writing an importer."
+   "title": "Use Animation Curves (Unity manual)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "url": "https://docs.unity.com/en-us/engine/6000.0/manual/animation-section/animation-mecanim/animation-clips/animation-editor-guide/animeditor-animation-curves",
+   "why": "How keys and curves look in an editor, and why Quaternion and Euler interpolation give different motion between the same two keys."
   },
   {
-   "kind": "docs",
-   "title": "Using AnimationTree: Root motion",
-   "by": "Godot Engine",
-   "year": 2026,
-   "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
-   "why": "Pick a root bone track, then read position, rotation and scale deltas from the AnimationTree each frame."
+   "kind": "paper",
+   "title": "Principles of traditional animation applied to 3D computer animation",
+   "by": "John Lasseter",
+   "year": 1987,
+   "venue": "SIGGRAPH 1987",
+   "doi": "10.1145/37402.37407",
+   "why": "How the principles of drawn animation carry over to keyed 3D animation. Read it to decide which poses deserve a key."
   }
  ],
  "skeletal-skinning": [
   {
-   "first": true,
    "kind": "paper",
    "title": "Skinning with dual quaternions",
    "by": "Ladislav Kavan, Steven Collins, Jiri Zara, Carol O'Sullivan",
@@ -43,7 +43,8 @@
    "by": "Alec Jacobson, Zhigang Deng, Ladislav Kavan, J.P. Lewis",
    "year": 2014,
    "url": "https://skinning.org/",
-   "why": "Free course notes and slides that cover every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition."
+   "why": "Free course notes and slides. Start with Part I, which builds up skinning from the simplest form. The course covers every family in the table: linear blend, dual quaternion, automatic weights, example-based correctives and skinning decomposition.",
+   "first": true
   },
   {
    "kind": "paper",
@@ -510,7 +511,7 @@
    "by": "Epic Games",
    "year": 2026,
    "url": "https://dev.epicgames.com/documentation/metahuman/metahuman-animator-in-unreal-engine",
-   "why": "Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth. Results arrive as animation curves on an Animation Sequence or Level Sequence."
+   "why": "Epic's capture-to-face workflows: real time from mono video, webcam, a phone running Live Link Face, or audio; offline from iPhone TrueDepth or stereo head-camera depth, mono video or audio. Results arrive as animation curves on an Animation Sequence or Level Sequence."
   }
  ],
  "ragdolls": [
@@ -777,6 +778,15 @@
    "year": 2012,
    "url": "https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf",
    "why": "Slides 35–40 show how Blizzard handled mismatched joint limits, sampled linear and angular velocities from animation and dealt with limbs caught in terrain."
+  },
+  {
+   "kind": "paper",
+   "title": "Capture Point: A Step toward Humanoid Push Recovery",
+   "by": "Jerry Pratt, John Carff, Sergey Drakunov, Ambarish Goswami",
+   "year": 2006,
+   "venue": "IEEE-RAS Humanoids 2006",
+   "doi": "10.1109/ICHR.2006.321385",
+   "why": "Where a pushed body has to put its foot to come to rest, worked out from a simple inverted pendulum. It gives you a first value for the step before you tune it."
   }
  ],
  "chain-ik": [
@@ -787,29 +797,31 @@
    "year": 2011,
    "venue": "Graphical Models",
    "doi": "10.1016/j.gmod.2011.05.003",
-   "why": "A simple, fast IK solver for chains, widely used for feet, hands and spines in games.",
-   "first": true
+   "why": "The method itself, with drawings of every step, joint limits, several targets at once and a comparison with CCD and Jacobian solvers.",
+   "first": true,
+   "url": "http://www.andreasaristidou.com/publications/papers/FABRIK.pdf"
   },
   {
    "title": "CCDIKSolver",
    "by": "Three.js",
    "why": "Check link ordering, iteration limits and per-link rotation restrictions.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://threejs.org/docs/pages/CCDIKSolver.html"
   },
   {
    "title": "FABRIK Animation Blueprint in Unreal Engine",
    "by": "Epic Games",
    "why": "Compare precision, chain roots and iteration caps.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
   },
   {
-   "kind": "doc",
-   "title": "SkeletonModification2DFABRIK",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_skeletonmodification2dfabrik.html",
-   "why": "Inspect the chain, per-joint configuration, target and stopping controls in a planar engine solver."
+   "kind": "article",
+   "title": "Inverse Kinematics Returns to Godot 4.6",
+   "by": "Silc Renew",
+   "year": 2025,
+   "url": "https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/",
+   "why": "The author of Godot's solvers explains when a solve should continue from the last frame and when it should start fresh, with the trade-off of each."
   }
  ],
  "dual-quaternion-skinning": [
@@ -849,14 +861,13 @@
    "by": "Nicholas Frechette",
    "year": 2017,
    "url": "https://github.com/nfrechette/acl",
-   "why": "Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size.",
-   "first": true
+   "why": "Open-source, production-tested clip compression for engines, with a documentation site and benchmarks. Read it to see what a good codec optimizes: error first, then decompression speed, then size."
   },
   {
    "title": "Error metrics",
    "by": "Animation Compression Library",
    "why": "See how object-space error accounts for the lever arm of a rotating joint.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://nfrechette.github.io/acl/develop/error_metrics/"
   },
   {
@@ -865,7 +876,8 @@
    "by": "Nicholas Frechette",
    "year": 2016,
    "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
-   "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone."
+   "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone.",
+   "first": true
   }
  ],
  "inertialization": [
@@ -883,7 +895,7 @@
    "title": "Animation Blueprint Blend Nodes in Unreal Engine",
    "by": "Epic Games",
    "why": "Check inertialization placement, duration and the handling of outgoing notifications.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine"
   },
   {
@@ -893,6 +905,14 @@
    "year": 2023,
    "url": "https://www.theorangeduck.com/page/dead-blending",
    "why": "A simpler alternative to offset inertialization: extrapolate the old pose forward and cross-fade. Includes working code and honest notes on where it fails."
+  },
+  {
+   "kind": "article",
+   "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
+   "by": "Daniel Holden",
+   "year": 2021,
+   "url": "https://theorangeduck.com/page/spring-roll-call",
+   "why": "Go to the section called Inertialization: a few lines of code fade the offset with a spring, with an interactive plot. The version most people should start from."
   }
  ],
  "motion-matching": [

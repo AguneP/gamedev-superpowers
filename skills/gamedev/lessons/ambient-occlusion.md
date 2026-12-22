@@ -22,27 +22,27 @@ Don't add screen-space AO to flat-shaded or heavily stylized scenes, or on top o
 
 ## Targets and checks
 
-Switch to the AO-only debug view and check the values: white on open surfaces, dark only in creases. Compare a directly lit area with AO on and off; the pixel difference must stay under 1% because AO only darkens ambient light. Take screenshots at 1 m and 5 m from the same crease to confirm the radius is in world units, and measure the AO pass at 1080p on the target GPU (aim for 1 ms or less). Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Switch to the AO-only debug view and check the values: white on open surfaces, dark only in creases. Compare the direct-only buffer with AO on and off. It should be unchanged. Check that the indirect-only view darkens at contact. Take screenshots at 1 m and 5 m from the same crease to confirm the radius is in world units, and measure the AO pass at 1080p on the target GPU (aim for 1 ms or less). Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise with a depth-aware spatial blur and temporal accumulation. Multiply AO only into indirect diffuse and specular occlusion, not direct lights.
+Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise and upsample using depth and normals. Reproject history and reject disocclusions. Apply visibility to indirect diffuse. For probe reflections use a separate roughness and view dependent specular occlusion term.
 
 - **Unity:** URP: Screen Space Ambient Occlusion renderer feature. HDRP: Ambient Occlusion override (GTAO-based) with an optional ray-traced mode. Bake AO into lightmaps for static scenes.
 - **Unreal:** Screen-space AO in the post-process volume; Lumen provides its own short-range occlusion when enabled. Hardware ray-traced AO exists but is mostly replaced by Lumen.
-- **Godot:** SSAO and SSIL in the Environment resource (Forward+ only); LightmapGI can bake AO for static meshes.
+- **Godot:** SSAO and SSIL in the Environment resource (Forward+ only); use a material AO texture for baked creases. LightmapGI bakes lighting for static meshes.
 
 ## Traps
 
-Applying AO to direct lighting so sunlit areas get dirty smudges. A radius in pixels rather than world units, so AO grows when the camera gets close. Dark halos around characters against distant backgrounds from no depth falloff. Ignoring that SSAO vanishes when the occluder leaves the screen edge. Stacking baked AO, SSAO and RTAO on the same surface and getting double-dark corners.
+Applying AO to direct lighting so sunlit areas get dirty smudges. A radius in pixels rather than world units, so the same pixel radius covers more of the world as the camera moves away. Dark halos around characters against distant backgrounds from no depth falloff. Ignoring that SSAO vanishes when the occluder leaves the screen edge. Stacking baked AO, SSAO and RTAO on the same surface and getting double-dark corners.
 
 ## Variants
 
 AO methods from baked to ray-traced, plus the AO-derived terms (bent normals, specular occlusion, micro-shadowing) that stop occluded areas from glowing.
 
-- **Baked AO** (1998 →): Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset. Cost: free at run time. Good: exact, noise-free. Watch out: static only: moving objects neither receive nor cast it.
+- **Baked AO** (1998 →): Computed offline by tracing rays, stored in lightmaps or in a texture channel of each asset. Cost: texture storage and sampling. Good: stable, with no frame-to-frame sampling noise. Watch out: an asset keeps its baked creases when moved, but contact with new neighbors is missing.
 - **Bent normals** (2002 →): Store the average unoccluded direction next to the occlusion value, and use it instead of the surface normal when looking up diffuse sky or probe light. Cost: low; one extra vector from the bake or AO pass. Good: ambient light takes the color of the open sky, not of the occluded side, and leaks less. Watch out: only for ambient light, never direct light; needs the extra data stored or output; mixing with normal maps needs care.
 - **SSAO** (2007, Crytek): For each pixel, test a handful of random points in a sphere around it against the depth buffer; the fraction behind the depth is the occlusion. Cost: low. Good: any scene, no precomputation. Watch out: gray self-occlusion on flat walls, dark halos around objects, only sees what is on screen.
 - **HBAO / HBAO+** (2008, NVIDIA): March the depth buffer in several directions to find the horizon angle in each; the sky above the horizons is open. Cost: medium. Good: far fewer artifacts than sphere sampling, crisper contact shadows. Watch out: still screen-space; HBAO+ trades some quality for speed with interleaved sampling.

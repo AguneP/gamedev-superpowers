@@ -28,11 +28,11 @@ Write a test that loops over all attack data and fails if the time from the firs
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Give every damaging attack an anticipation phase of at least 400 ms (250 ms for fast jabs on hard difficulty, 600+ ms for big hits and off-screen attackers) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.
+Give every damaging attack an anticipation phase of at least 400 ms (600+ ms for big hits and off-screen attackers; 250 ms only for fast jabs on hard difficulty, and since that is too short to react to, let the player predict the jab from distance or from a repeated pattern) with a held key pose, one pre-attentive cue (a color flash, a sound sting or a ground decal) that starts on the first anticipation frame, and a damage window that begins only after it; drive the timings from data per attack, and scale anticipation by difficulty rather than enemy damage alone.
 
-- **Unity:** Put anticipation/active/recovery phases in Animation Events or Timeline signal tracks; drive hitbox enable from the same events so retiming the clip keeps them in sync.
-- **Unreal:** Anim Notify States for the anticipation and active windows; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.
-- **Godot:** AnimationPlayer method-call and property tracks toggle the hitbox and tell effects on exact frames; an attack-token autoload limits concurrent attackers.
+- **Unity:** Keep the phase times in the attack data, switch the hitbox from them on the fixed step, and scale the clip to fit them, so retiming keeps both in sync. Use Animation Events or Timeline signals only for the flash and the sound.
+- **Unreal:** Anim Notify States mark the anticipation and active windows on the montage, while the ability keeps the timing that counts; Gameplay Cues for the flash and sound; Gameplay Ability System tags to limit simultaneous attackers.
+- **Godot:** run the phases in _physics_process and use AnimationPlayer tracks for the tell. If a track must switch the hitbox, set callback_mode_process to Physics, because the default follows the render rate; an attack-token autoload limits concurrent attackers.
 
 ## Traps
 
@@ -46,6 +46,7 @@ Attacks can come from any direction and the player's body is the hitbox, so add 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
+- [Anatomy of an Enemy Attack in Dark Souls 3](https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3) (Jerry Zhang, 2022). Takes one enemy attack apart into opening pose, signal and strike, with the time each one gives the player.
 - [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Anticipation, staging, squash-and-stretch and timing, explained for 3D; anticipation is the animator's word for a telegraph.
 - [A feature-integration theory of attention](https://doi.org/10.1016/0010-0285(80)90005-5) (Anne M. Treisman, Garry Gelade, 1980). Single features (color, motion, orientation) pop out in parallel; combinations need serial attention. This is why a tell should differ in one strong feature.
 - [Factors influencing the latency of simple reaction time](https://doi.org/10.3389/fnhum.2015.00131) (David L. Woods, John M. Wyma, E. William Yund, Timothy J. Herron, Bruce Reed, 2015). Calibrated reaction-time test on 1,469 adults: mean visual simple RT of 213 ms after correcting for hardware delay, slower with age.

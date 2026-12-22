@@ -1,22 +1,35 @@
 {
  "keyframe-animation": {
-  "prompt": "Bracket the sample time in two local joint tracks. Interpolate both and mix by a pose weight. Clamp at clip ends and expose a time scrubber.",
+  "prompt": "Store one track per joint: keys sorted by time in seconds, each with a local rotation as a quaternion. Give only the root a position track. To sample at time t, clamp to the clip (or wrap for a loop), find the two keys around t, compute u = (t - t0) / (t1 - t0), ease u if the key asks for it, and nlerp the rotations after flipping the sign when their dot product is below 0. To mix two clips, sample both at the same normalized time, mix the local rotations with one weight and ease that weight from 0 to 1 over about 0.2 s. For a loop, make the last key equal to the first. Fire events when their time falls inside (previous t, t], never by equality. Give a prop that the hand must clear its own key. Debug view: a time scrubber, ghosts of the keyed poses and the path of the hand.",
   "symptoms": [
-   "A hand needs to pass above a cup",
-   "An arm jumps between the two authored poses"
+   "arm or prop jumps from one pose to the next",
+   "hand or weapon cuts through an object in the middle of an animation",
+   "looped animation hitches every time it restarts",
+   "joint spins the long way round between two poses",
+   "animation event is skipped at low frame rate"
   ],
   "engines": {
-   "unity": "Preview curves in the Animation window.",
-   "unreal": "Scrub a sequence and compare a Blend Space sample.",
-   "godot": "Set track interpolation in AnimationPlayer."
+   "unity": "Key poses in the Animation window (dopesheet and curves). A rotation curve can interpolate as Quaternion, which takes the shortest path and cannot turn more than 180 degrees between two keys, or as Euler Angles. In code, AnimationCurve.Evaluate(time) reads a curve. Mix clips with an Animator Blend Tree, or fade with Animator.CrossFadeInFixedTime, whose duration is in seconds.",
+   "unreal": "In an Animation Sequence, Interpolation is Linear or Step (Step holds each key). Add corrections to an imported clip as an additive layer track in the Animation Sequence Editor. Mix clips in the AnimGraph with a Blend Space or a state machine transition. Key doors and other props with a Timeline in Blueprint, or in Sequencer.",
+   "godot": "Key any property in an AnimationPlayer. Each track has an interpolation type (Nearest, Linear, Cubic, or their Angle versions, which take the shortest way round), and a value track also has an update mode (Continuous, Discrete or Capture). Leave imported 3D clips on Linear, as the class page advises. Fade between clips with the custom_blend argument of AnimationPlayer.play(), or mix them in an AnimationTree."
   },
-  "vr": "Keep tracked hands responsive when blending authored poses.",
-  "avoid": "Use discrete keys for events and visibility toggles.",
-  "verify": "Check exact keys, midpoint angles and both extremes of the pose weight. Verify link lengths stay constant.",
+  "vr": "Never play an authored clip on the player's tracked head or hands. Key the finger poses and leave the wrist to the controller.",
+  "avoid": "Do not key what the world decides, such as foot height on stairs or an aim direction. Put IK, a look-at or physics on top of the clip instead. Do not add keys to fix the speed of a motion: change the easing between the keys that exist. For a switch such as a light or a visible prop use a stepped key, and for sounds and damage use an event.",
+  "verify": "Sample at every key time and compare with the key: under 0.1 degrees of difference. With keys of 0 degrees at 0 s and 80 degrees at 0.4 s and linear easing, t = 0.2 s must give 40, and an equal mix with a clip that reads 20 there must give 30. Before the first key and after the last one, the end pose must hold. Sample the same clip at 30 and 144 fps and check that the pose at each shared time is the same. For a loop, compare the first and last pose: under 0.1 degrees. Count events over 100 loops at 15 and 144 fps: the totals must match. If a hand must clear a prop, step through every frame and assert the distance stays above zero.",
   "terms": [
    "keyframes",
+   "keyframe animation",
    "pose blending",
-   "animation curves"
+   "animation curves",
+   "interpolation",
+   "tweening",
+   "dope sheet",
+   "crossfade",
+   "pose to pose",
+   "animation events",
+   "AnimationPlayer",
+   "Animation window",
+   "Animation Sequence"
   ]
  },
  "skeletal-skinning": {
@@ -25,11 +38,11 @@
    "character's forearm collapses like a candy wrapper when it twists",
    "elbows and knees pinch or lose volume when bent",
    "skinned mesh explodes or shrinks to the origin",
-   "animation files are too big or eat too much memory",
+   "character disappears at the edge of the screen while still in view",
    "skinned characters are expensive on the cpu or gpu"
   ],
   "engines": {
-   "unity": "SkinnedMeshRenderer. Weights per vertex: Project Settings > Quality > Skin Weights is a global cap (One, Two or Four Bones, or Auto for more than four), the component's Quality overrides it, and the model importer's Skin Weights decides what the mesh stores. Player Settings > Other Settings > Rendering > GPU Skinning picks CPU, GPU or GPU (Batched) deformation (PlayerSettings.meshDeformation; GPU Batched is the default and needs compute shaders). Clip import > Animation > Anim. Compression offers Off, Keyframe Reduction or Optimal, with rotation (degrees), position and scale (percent) error limits. No built-in dual quaternion skinning. Update When Offscreen is off by default, so check the bounds if a mesh pops at the screen edge.",
+   "unity": "SkinnedMeshRenderer. Weights per vertex: Project Settings > Quality > Skin Weights is a global cap (1, 2 or 4 Bones, or Unlimited). The component's Quality sets its own cap, and must stay on Auto if you want more than four, and the model importer's Skin Weights decides what the mesh stores. Player Settings > Other Settings > Rendering > GPU Skinning picks CPU, GPU or GPU (Batched) deformation (PlayerSettings.meshDeformation; GPU Batched is the default and needs compute shaders). Clip import > Animation > Anim. Compression offers Off, Keyframe Reduction or Optimal, with rotation (degrees), position and scale (percent) error limits. No built-in dual quaternion skinning. Update When Offscreen is off by default, so check the bounds if a mesh pops at the screen edge.",
    "unreal": "Skeletal Mesh with three render paths: GPUSkinVertexFactory (vertex shader), the Skin Cache (compute shader, Project Settings > Engine > Rendering > Optimizations > Support Compute Skin Cache) and Deformer Graph. The default is 4 or 8 influences per vertex depending on platform. Turn on Unlimited Bone Influences under Project Settings > Engine > Rendering > Skinning (editor restart, then reimport meshes; capped at 12 in practice) and lower it per mesh with the Bone Influence Limit in LOD Build Settings (0 uses the project default). Mobile caps bones per section at 75 by default. Enable the Animation Compression Library plugin; the docs recommend its ACL codec for most projects.",
    "godot": "MeshInstance3D with a Skeleton3D and a Skin resource that holds the bind poses. Meshes carry 4 bone weights per vertex, or 8 when the array format sets ARRAY_FLAG_USE_8_BONE_WEIGHTS. Skeleton3D.show_rest_only previews the rest pose, and SkeletonModifier3D nodes run after the AnimationMixer, so IK and look-at sit on top of the clip. There is no built-in dual quaternion skinning."
   },
@@ -61,7 +74,7 @@
   ]
  },
  "root-motion": {
-  "prompt": "Put two characters side by side playing the same walk. One is in-place with code-driven speed, the other uses root motion. Extract the root delta each frame as inverse(rootPrev) * rootNow, in the root's local space, handle the loop wrap (end - prev, then first - start), and zero the root bone so the mesh stays on the capsule. Feed delta / dt to the character mover as a desired velocity so collision and slopes still apply. Add motion warping: a clip window [t0, t1] with a named target, scale the root delta by remaining distance / remaining clip distance (clamp 0.5 to 1.5) and yaw toward the target. Debug view: capsule path, root bone path, planted-foot speed, and the warp scale over time.",
+  "prompt": "Put two characters side by side playing the same walk. One is in-place with code-driven speed, the other uses root motion. Extract the root delta each frame as inverse(rootPrev) * rootNow, in the root's local space, handle the loop wrap (end - prev, then first - start), and zero the root bone so the mesh stays on the capsule. Feed delta / dt to the character mover as a desired velocity so collision and slopes still apply. Add motion warping: a clip window [t0, t1] with a named target, and, before the character moves, turn and scale the root delta so that what is left of the clip ends on the target (scale = distance left / clip travel left, both measured before this step, clamped to 0.5 to 1.5), with the yaw spread over the window. Debug view: capsule path, root bone path, planted-foot speed, and the warp scale over time.",
   "symptoms": [
    "feet slide on the ground when the character walks",
    "animation and collider drift apart",
@@ -76,7 +89,7 @@
   },
   "vr": "Never let root motion move the local player's camera or tracking origin. The headset owns the head; apply root motion, if at all, to a remote or third-person avatar body, or you move the world under the player and cause sickness.",
   "avoid": "For responsive movement, keep the capsule under code control. Startup delay depends on the clip and transition. Measure it before changing control schemes. Do not use root motion for anything physics should own (jumps, knockback, ragdolls). Do not warp a clip beyond about 0.5 to 1.5 times its authored distance (author a second clip or snap instead), and do not add root motion to multiplayer before you know how your engine replicates it.",
-  "verify": "Walk a straight 10 m with each method and log the planted foot's world speed during stance: assert it stays under 5 cm/s (root motion should give under 2 cm/s). Log input-to-motion latency, the frames from stick press until the capsule has moved 5 cm: code-driven should be under 3 frames, and a root-motion start should be reported with its number so you can compare it to your design target of about 100 ms. Test warping with 20 random targets between 0.5 and 1.5 times the authored distance: assert final position error under 1 cm, yaw error under 1 degree, and the per-frame warp scale within the clamp. In a networked test with 100 ms ping, count server corrections during a root-motion move: it should be zero in normal play, and the final client and server positions should differ by under 2 cm.",
+  "verify": "Walk a straight 10 m with each method and log the planted foot's world speed during stance: assert it stays under 5 cm/s (root motion should give under 2 cm/s). Log input-to-motion latency, the frames from stick press until the capsule has moved 5 cm: code-driven should start on the first simulation step after the press and cover the 5 cm as fast as its own acceleration allows (about 70 ms at 20 m/s²), and a root-motion start should be reported with its number so you can compare it to your design target of about 100 ms. Test warping with 20 random targets between 0.5 and 1.5 times the authored distance and up to 45 degrees off the axis: assert final position error under 1 cm, yaw error under 1 degree, and the per-frame warp scale within the clamp. In a networked test with 100 ms ping, count server corrections during a root-motion move: it should be zero in normal play, and the final client and server positions should differ by under 2 cm.",
   "terms": [
    "Apply Root Motion",
    "Animator root motion",
@@ -109,12 +122,12 @@
   ],
   "engines": {
    "unity": "Humanoid avatar: set Animation Type to Humanoid, Avatar Definition Create From This Model, then Configure. The model needs at least 15 bones and should be in a T-stance; Mapping > Automap and Pose > Enforce T-Pose help; Copy From Other Avatar reuses a mapping. Clips are stored relative to the body transform (the mass centre), and the clip inspector's Root Transform options (Bake Into Pose, Based Upon) control root motion. Avatar masks limit which body parts a layer drives. For feet, enable IK Pass on the Animator layer and set positions in OnAnimatorIK, or add a Two Bone IK Constraint from the Animation Rigging package. Generic rigs are not retargeted: their clips only play on the same bone hierarchy.",
-   "unreal": "Create an IK Rig per skeleton (retarget chains, Set Pelvis, optional IK goals), then an IK Retargeter asset with source and target IK Rigs. Edit the Retarget Pose: Auto Align offers Align All Bones, Align Selected and Align Selected and Children, with Direction, Local Rotation Axes, Global Rotation Axes or Mesh methods; Snap Character to Ground. FK Chains (5.7 docs): Rotation Mode Interpolated, One to One, One to One Reversed, None; Translation Mode None, Globally Scaled, Absolute, Stretch Bone Length Uniformly, Stretch Bone Length Non-Uniformly, Orient and Scale. Pelvis translation has Scale Horizontal and Scale Vertical; IK goals have Blend to Source. The 5.7 docs describe an op stack (Pelvis Motion, FK Chains, Run IK Rig, Pin Bones, Stretch Chains, Root Motion and more); older 5.x show similar settings in other panels, so check your version. Retarget Pose From Mesh is the runtime anim node.",
+   "unreal": "Create an IK Rig per skeleton (retarget chains, Set Pelvis, optional IK goals), then an IK Retargeter asset with source and target IK Rigs. Edit the Retarget Pose: Auto Align offers Align All Bones, Align Selected and Align Selected and Children, with Direction, Local Rotation Axes, Global Rotation Axes or Mesh methods; Snap Character to Ground. FK Chains (5.7 docs): Rotation Mode Interpolated, One to One, One to One Reversed, None; Translation Mode None, Globally Scaled, Absolute, Stretch Bone Length Uniformly, Stretch Bone Length Non-Uniformly, Orient and Scale. Pelvis translation has Scale Horizontal and Scale Vertical; IK goals have Blend to Source. The docs since 5.7 describe an op stack (Pelvis Motion, FK Chains, Run IK Rig, Pin Bones, Stretch Chains, Root Motion and more); older 5.x show similar settings in other panels, so check your version. Retarget Pose From Mesh is the runtime anim node.",
    "godot": "Godot 4: in the advanced import dialog select the Skeleton3D and set Retarget > bone_map to a BoneMap using SkeletonProfileHumanoid (56 bones in the groups Body, Face, LeftHand and RightHand; root_bone Root, scale_base_bone Hips); auto-mapping fills most of it, and mismatches show in red. Rest Fixer: Apply Node Transforms, Normalize Position Tracks (scales position tracks by the Hips height), Overwrite Axis, Fix Silhouette. Remove Tracks: Except Bone Transform, Unimportant Positions, Unmapped Bones. At runtime use RetargetModifier3D and TwoBoneIK3D (SkeletonIK3D is deprecated)."
   },
   "vr": "Headset and controllers give only the head and two hands, so the body is solved by IK from three points, and the avatar must fit the player: scale it to the player's hip height and arm span instead of retargeting body clips, and let IK pin the hands to the controllers. Retarget the clips you play (gestures, emotes) offline into the avatar's skeleton.",
   "avoid": "Do not retarget at runtime if you can bake: characters of one family can share a skeleton and differ in mesh and bone scale, which needs no retargeter. Do not expect retargeting to fix poor source animation or to carry a human clip onto a body with very different anatomy; re-author those. If the height difference is under about 10 to 15 percent, scale the character and let foot IK handle the rest.",
-  "verify": "Identity test: retarget a skeleton onto an exact copy and check every bone rotation matches within 0.001 degrees. Rest test: feed the source's rest pose and check the target shows its own rest pose. Scale test: a copy of the rig scaled 1.5x must reproduce the clip with positions scaled 1.5x. Contact test: for frames where the source ankle is planted (speed under 5 cm/s), measure the target ankle's world speed; aim for a mean under 2 cm/s and a maximum under 5 cm/s, and print it with the IK on and off to see the gain. Check that no foot sinks more than 1 cm below the ground, and raise only the left hand to check the sides.",
+  "verify": "Identity test: retarget a skeleton onto an exact copy and check every bone rotation matches within 0.1 degrees (in 32-bit floats an angle taken from acos cannot resolve less than about 0.04). Rest test: feed the source's rest pose and check the target shows its own rest pose. Scale test: a copy of the rig scaled 1.5x must reproduce the clip with positions scaled 1.5x. Contact test: for frames where the source ankle is planted (speed under 5 cm/s), measure the target ankle's world speed; aim for a mean under 2 cm/s and a maximum under 5 cm/s, and print it with the IK on and off to see the gain. Check that no foot sinks more than 1 cm below the ground, and raise only the left hand to check the sides.",
   "terms": [
    "retargeting",
    "animation retargeting",
@@ -140,12 +153,12 @@
   ]
  },
  "procedural-animation": {
-  "prompt": "Build a stepping leg rig and a foot-IK pass for a keyframed walk. Stepping: each foot has a planted world position; home is under the hip plus velocity * 0.15 s. When the planted foot is farther than 0.4 * leg length from home, and the opposite foot is planted, step: move along a curve from old to new target over 0.2 to 0.35 s with a 0.1 m lift. Foot IK: ray from foot + up * 0.5 down 1.0 m, target = hit point + normal * ankle height, align the foot to the normal, two-bone IK, pelvis offset = min(offsets, 0) damped with half-life 0.1 s, IK weight 0 in the air. Add a half-life spring for a tail or head. Draw targets, rays and planted flags.",
+  "prompt": "Build a stepping leg rig and a foot-IK pass for a keyframed walk. Stepping: each foot has a planted world position; home is under the hip plus velocity * 0.15 s. When the planted foot is farther than 0.4 * leg length from home, and the opposite foot is planted, step: move along a curve from old to new target over 0.2 to 0.35 s with a 0.1 m lift. Foot IK: ray from foot + up * 0.5 down 1.0 m, offset = hit height - height of the floor under the character's root, target = animated foot + up * offset, align the foot to the normal, two-bone IK, pelvis offset = min(offsets, 0) damped with half-life 0.1 s, foot alignment off in the air. Do not measure the offset from the animated foot: the swinging foot would pull the pelvis down on every step. Add a half-life spring for a tail or head. Draw targets, rays and planted flags.",
   "symptoms": [
    "feet float or sink on stairs and slopes",
    "character on uneven terrain with legs stretched straight",
    "i need legs that step to the ground for a creature with no walk clips",
-   "tail, ears or head follow too stiffly or with no overshoot",
+   "feet jitter or twitch while standing on rough ground",
    "head or gun should aim at a target without snapping"
   ],
   "engines": {
@@ -155,7 +168,7 @@
   },
   "vr": "Full-body avatars are a full-body IK problem: head and hands are tracked effectors, hips and feet are estimated. Run stepping and foot placement on the avatar's body, but never let IK or springs move the local player's head or camera. The tracked head is the truth. Smooth remote avatars with half-life springs to hide network jitter.",
   "avoid": "Do not use procedural motion for acting beats like attacks, emotes and cutscenes; code gives you correct motion, not appealing motion. Skip foot IK on flat ground, in top-down or side views, and on distant characters; each foot costs a ray and a solve every frame, so limit it by distance and importance in crowds. Do not make a humanoid walk fully procedurally if you can afford clips: start with keyframes and correct them with IK. If feet floating on slopes is the only problem, a slope or stride warp is smaller than a full IK pass.",
-  "verify": "Build a test course with flat ground, a 30 degree slope, 20 cm stairs and a 15 cm bump, and for each planted foot log ankle height above the ground (error under 2 cm), world speed (under 5 cm/s) and pelvis height change per frame (under 2 cm at 60 fps, so no pops). Assert the hip-to-ankle distance stays under 99% of leg length, so no knee locks straight. For stepping, assert at least one foot is planted on every frame up to your design speed and that steps per metre vary by under 10%. For springs, record the step response (a critically damped spring with half-life 0.15 s covers half the distance in 0.15 s with no overshoot), and measure IK cost per character with 50 characters on screen.",
+  "verify": "Build a test course with flat ground, a 30 degree slope, 20 cm stairs and a 15 cm bump, and for each planted foot log ankle height above the ground (error under 2 cm), world speed (under 5 cm/s) and pelvis height change per frame (under 2 cm at 60 fps, so no pops). On the flat part the pelvis must match the plain clip within 0.5 cm. Assert the hip-to-ankle distance stays under 99% of leg length, so no knee locks straight. For stepping, assert at least one foot is planted on every frame up to your design speed and that steps per metre vary by under 10%. For springs, record the step response (a critically damped spring with half-life 0.15 s, in Holden's form, covers about 40% of the distance in 0.15 s, half in 0.18 s and 90% in 0.42 s, with no overshoot), and measure IK cost per character with 50 characters on screen.",
   "terms": [
    "procedural walk",
    "procedural locomotion",
@@ -185,7 +198,7 @@
  "secondary-motion": {
   "prompt": "Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.",
   "symptoms": [
-   "hair and capes do not move when the character moves",
+   "hair, tail or ears are stiff or have no bounce when the character moves",
    "hair or cape clips through the shoulders",
    "cloth looks stiff at low frame rate and floppy at high frame rate",
    "ponytail whips around after a teleport or camera cut",
@@ -193,7 +206,7 @@
   ],
   "engines": {
    "unity": "The Cloth component works only with a Skinned Mesh Renderer (adding it to a Mesh Renderer replaces it). Settings: Stretching and Bending Stiffness, Damping, External and Random Acceleration, World Velocity Scale, World Acceleration Scale, Solver Frequency (iterations per second), Use Virtual Particles. Paint Max Distance and Surface Penetration in the Edit Constraints tool. Collision is one-way and only against sphere, capsule and conical-capsule colliders (a pair of Sphere Colliders), and self-collision uses vertices, not triangles. Unity has no built-in spring bones: use an asset (Dynamic Bone, Magica Cloth 2), a VRM 1.0 spring-bone implementation, or the Animation Rigging package's Damped Transform constraint for a simple lagging follow. Hair is cards plus spring bones.",
-   "unreal": "Cloth: Chaos Cloth authored as a Panel Cloth / Chaos Cloth Asset in a Dataflow graph (UE 5.3 and later), with XPBD cloth constraints and level-set collision; the 5.7 forum post still calls the Dataflow cloth editor beta. Bones: the AnimDynamics node (one per chain; Linear and Angular Damping Override default 0.7, Gravity Scale, Enable Wind and Wind Scale, Planar and Spherical limits, Simulation Space; set Num Solver Iterations Pre Update to about four times Post), which does not do real collision, or the Rigid Body node, which uses the Physics Asset. The KawaiiPhysics plugin adds sphere, capsule and plane collision and wind (UE 5.3 to 5.9, MIT). Hair: Groom assets support strands and cards; AMD's TressFX 5.0 patch exists for source builds of 5.4.",
+   "unreal": "Cloth: Chaos Cloth authored as a Panel Cloth / Chaos Cloth Asset in a Dataflow graph (UE 5.3 and later), with XPBD cloth constraints and level-set collision; check whether the Dataflow cloth editor is still marked beta in your version. Bones: the AnimDynamics node (one per chain; Linear and Angular Damping Override, Gravity Scale, Enable Wind and Wind Scale, Planar and Spherical limits, Simulation Space; set Num Solver Iterations Pre Update to about four times Post), which does not do real collision, or the Rigid Body node, which uses the Physics Asset. The KawaiiPhysics plugin adds sphere, capsule and plane collision and wind (UE 5.3 to 5.9, MIT). Hair: Groom assets support strands and cards; AMD's TressFX 5.0 patch exists for source builds of 5.4.",
    "godot": "SpringBoneSimulator3D (a SkeletonModifier3D, Godot 4.4 and later): give each setting a root and an end bone (branching chains are not supported), then stiffness, drag and gravity, with curves to shape them along the chain; set_individual_config must be on for per-joint values. center_from (world origin, node or bone) cancels locomotion, and external_force acts as constant wind. Add SpringBoneCollisionSphere3D, Capsule3D or Plane3D as children. Keep the Skeleton3D and bones at scale 1, because a scaled simulator will likely not behave. Cloth on a skinned character is not built in; most projects use spring-bone chains or baked animation."
   },
   "vr": "In VR the camera is the head, so hair near the face reacts to every head turn and a stray collider can fill your view. Run the simulation at the display rate (90 or 120 Hz), keep colliders away from the camera near plane, and disable or fade the simulation for the hair you never see on your own avatar. Mirrors and remote avatars are where it pays off.",
@@ -227,7 +240,7 @@
   ]
  },
  "facial-animation": {
-  "prompt": "Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), smoothed with a half-life of about 40 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.",
+  "prompt": "Build a face driver. A mesh has a neutral shape and 52 named shapes (ARKit names). A FaceRig holds one weight per name (0 to 1), smooths it and applies it. Inputs: a slider panel; a viseme track of (time, viseme, weight) mapped onto the ARKit shapes (jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthSmile...), sampled about 50 ms ahead of the audio and smoothed with a half-life of about 40 ms, except m, b and p, which must close the lips fully and need about 15 ms; and an eye controller: look-at target, eyes lead the head by about 50 ms, a saccade to a nearby point every 0.5 to 2 s, a blink every 3 to 5 s lasting 0.15 s, closing faster than opening. Add corrective shapes driven by the product of two weights. Debug view: weight bars, eye target, current viseme name. Print blend shape memory at load.",
   "symptoms": [
    "mouth does not match the voice lines",
    "face looks dead or the eyes just stare",
@@ -237,12 +250,12 @@
   ],
   "engines": {
    "unity": "SkinnedMeshRenderer.SetBlendShapeWeight(index, weight) uses a 0 to 100 scale (0 no influence, 100 full), unlike ARKit's 0 to 1, so scale on the way in. Export from your DCC with blend shapes enabled (FBX: Enable exporting blend shapes for deformed models); runtime meshes use Mesh.AddBlendShapeFrame with delta arrays the size of the vertex count for positions, normals and tangents (normals and tangents may be null). Mesh deformation can run on the GPU: PlayerSettings.meshDeformation offers CPU, GPU and GPUBatched, which groups many meshes and blend shapes into fewer compute dispatches and suits high-end hardware. Phone capture arrives through AR Foundation's ARKit face tracking. For eyes use the Animator's look-at IK or the Animation Rigging package's Multi-Aim Constraint.",
-   "unreal": "Morph targets are driven by animation curves that share the morph target's name, or by the Set Morph Target node. MetaHuman faces combine joints, blend shapes and animated wrinkle maps, evaluated from a DNA file: its Behavior layer computes corrective expressions, joint transforms, blend shape channel weights and animated map weights at runtime. MetaHuman Animator solves facial animation from real-time mono video, a webcam, a phone running Live Link Face, or audio, and offline from iPhone TrueDepth or stereo head-camera depth data. Epic's MetaHuman DNA Calibration repository states that it is not updated for characters created in UE 5.6 and stays compatible with 5.5 or earlier.",
+   "unreal": "Morph targets are driven by animation curves that share the morph target's name, or by the Set Morph Target node. MetaHuman faces combine joints, blend shapes and animated wrinkle maps, evaluated from a DNA file: its Behavior layer computes corrective expressions, joint transforms, blend shape channel weights and animated map weights at runtime. MetaHuman Animator solves facial animation from real-time mono video, a webcam, a phone running Live Link Face, or audio, and offline from iPhone TrueDepth or stereo head-camera depth data, mono video or audio. Epic's MetaHuman DNA Calibration repository states that it is not updated for characters created in UE 5.6 and stays compatible with 5.5 or earlier.",
    "godot": "MeshInstance3D.set_blend_shape_value(index, value) and find_blend_shape_by_name(name) drive shapes; imported glTF morph targets arrive as blend shapes, and ArrayMesh.blend_shape_mode defaults to relative. XRFaceModifier3D (marked experimental) drives a face mesh from an XRFaceTracker by blend shape name, supporting Unified Expressions, ARKit and SRanipal names; XRFaceTracker itself stores 143 Unified Expressions entries. Aim eyes with LookAtModifier3D. There is no built-in lip sync, so feed visemes (for example Rhubarb's output) to the weights yourself."
   },
   "vr": "Headsets with face tracking expose weights that map straight onto blend shapes (Godot's XRFaceTracker, OpenXR face tracking extensions). Meta's Movement SDK can deliver the 15 visemes from audio alone through the XR_META_face_tracking_visemes extension, according to Meta's Unreal page. Faces are seen at arm's length in mirrors, so spend the budget on the eyes and mouth corners and give crowd avatars a bone-only or few-shape face.",
   "avoid": "Do not build 52 blend shapes for a face that is a few dozen pixels tall, for pixel-art or 2D characters (swap mouth sprites) or for a crowd (use face bones or a texture-based face). Do not use runtime audio lip sync as the only source for a hero close-up; layer it under hand-made or captured brows, eyes and head motion. If you only need talking, a single jawOpen driven by the audio volume is better than a badly mapped viseme set.",
-  "verify": "Set all 52 weights to 0 and check the mesh equals the neutral shape within 1e-5. Set each weight to 1 alone and compare with the sculpt (worst vertex error under 0.1 mm). Sweep jawOpen from 0 to 1 together with mouthClose and look for self-intersection. For lip sync, feed a recording of 'ba ba ba' and plot the closed-lips viseme (PP) against the waveform: the lips should be closed within about 50 ms of each 'b'. Count blinks over 60 s of idle (about 12 to 20) and saccades. Print blend shape memory per character and keep it under a budget, for example 10 to 20 MB for a hero and under 1 MB for a crowd member.",
+  "verify": "Set all 52 weights to 0 and check the mesh equals the neutral shape within 1e-5. Set each weight to 1 alone and compare with the sculpt (worst vertex error under 0.1 mm). Sweep jawOpen from 0 to 1 with mouthClose at the same value: the lips must stay sealed without crossing. Then set mouthClose alone and check that the clamp holds it at jawOpen. For lip sync, feed a recording of 'ba ba ba' and plot the closed-lips viseme (PP) against the waveform: the closure weight should pass 0.9 within about 50 ms of each 'b'. Count blinks over 60 s of idle (about 12 to 20) and saccades. Print blend shape memory per character and keep it under a budget, for example 10 to 20 MB for a hero and under 1 MB for a crowd member.",
   "terms": [
    "morph targets",
    "blend shapes",
@@ -313,7 +326,7 @@
   ]
  },
  "active-ragdolls": {
-  "prompt": "Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.",
+  "prompt": "Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Set the gains from a frequency and a damping ratio rather than by hand: kp = I * (2πf)² and kd = 2 * ζ * I * 2πf, with I the inertia the joint has to turn. Start at f = 8 Hz and ζ = 1 for a body that yields. At 60 steps per second 20 Hz is already stiff, and above half the step rate the motor is unstable. Lower the inertia ratio between linked bodies before you raise the gains. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.",
   "symptoms": [
    "active ragdoll vibrates while holding a pose",
    "powered limbs lag behind the target pose",
@@ -326,7 +339,7 @@
   },
   "vr": "Limit motor impulses near tracked hands. Keep camera motion independent of any simulated head.",
   "avoid": "Skip motors for a body that stays limp. Use a short additive clip for a repeatable flinch without contact.",
-  "verify": "Lock the base for the motor test. Hold a bent elbow, shove the wrist and log peak error, time back within 5 degrees and steps at the torque cap. Repeat at 60 and 120 physics steps per second. With strength zero, measure zero drive torque.",
+  "verify": "Lock the base for the motor test. Hold a bent elbow, shove the wrist and log peak error, time back within 5 degrees (under 0.5 s at full strength) and steps at the torque cap (none while the arm is only holding the pose). Repeat at 60 and 120 physics steps per second. With strength zero, measure zero drive torque.",
   "terms": [
    "active ragdoll",
    "powered ragdoll",
@@ -338,10 +351,19 @@
    "GTA IV",
    "GTA 4",
    "Grand Theft Auto IV"
+  ],
+  "levers": [
+   "Motor frequency against the step rate: above half the step rate the joint shakes at any damping",
+   "Damping ratio: below 1 the limb swings around its pose",
+   "Mass and inertia ratio between linked bodies: past about 10:1 the solver shakes whatever the gains are",
+   "Collision between neighboring bodies: overlapping capsules push each other every step",
+   "Joint limits: a target pose outside a limit makes the motor fight the limit",
+   "Target velocity: without it the limb always trails a moving pose",
+   "Foot support and balance: strong joints do not keep a body upright"
   ]
  },
  "physical-hit-reactions": {
-  "prompt": "Choose a branch from the contact and the action being performed. Keep the movement root and legs animated. Initialize newly dynamic bodies with the current poses and velocities. Apply one world-space impulse at the contact per hit. Drive the branch back to its target, fade out the physics weight and stop simulation. Preserve existing velocities on repeat hits. Keep the damage event independent of the visual blend.",
+  "prompt": "Choose a branch from the contact and the action being performed. Keep the movement root and legs animated. Initialize newly dynamic bodies with the current poses and velocities. Apply one world-space impulse at the contact per hit. Raise the physics weight to 1 over about 0.04 s, hold it for about 0.12 s, then drive the branch back to its target while the weight fades to 0 over about 0.25 s, and stop simulation when it gets there. A new hit cancels the fade and restarts the hold from the current weight. Preserve existing velocities on repeat hits. Keep the damage event independent of the visual blend.",
   "symptoms": [
    "shoulder hit makes the whole character collapse",
    "legs stop walking during a hit reaction",
@@ -367,7 +389,7 @@
   ]
  },
  "balance-and-recovery": {
-  "prompt": "While supported, feed center-of-mass offset and velocity relative to the stance foot into a bounded swing-foot correction. Switch to a fall when no reachable step can restore support. Require ground contact and 0.5 s below a configurable speed threshold relative to the ground, including angular motion. Choose the get-up side from a calibrated chest axis. Validate the standing capsule and path. Save the world pose before disabling physics, align the root to the landing heading and rebase the saved pose under it. Blend into the matching get-up clip. Recheck clearance before enabling movement. Interrupt on a new hit.",
+  "prompt": "While supported, feed center-of-mass offset and velocity relative to the stance foot into a bounded swing-foot correction. Start with step = offset + speed * sqrt(h / g), where h is the height of the center of mass (about 0.3 s for an adult), and clamp it to the reach of the leg. Switch to a fall when no reachable step can restore support. Require ground contact and 0.5 s below a speed threshold (start at 0.3 m/s) relative to the ground, including angular motion. Choose the get-up side from a calibrated chest axis. Validate the standing capsule and path. Save the world pose before disabling physics, align the root to the landing heading and rebase the saved pose under it. Blend into the matching get-up clip over about 0.3 s. Recheck clearance before enabling movement. Interrupt on a new hit.",
   "symptoms": [
    "ragdoll stands up through a low ceiling",
    "get-up animation pops or faces the wrong way",
@@ -392,82 +414,132 @@
   ]
  },
  "chain-ik": {
-  "prompt": "Implement FABRIK and CCD on identical planar chains with a fixed base, a distance tolerance and an iteration cap. Draw residual distance.",
+  "prompt": "Solve a chain of 3 or more links with FABRIK. Store link lengths once from the rest pose. If the target is farther than their sum, lay the chain along the line to it and stop. Otherwise repeat a backward pass from the tip and a forward pass from the base, up to 20 times or until the tip is within 0.1% of the chain length. When the joints and the target lie on one line, push the middle joints sideways by about 10% of the length first. Start every frame from the animated pose so that the result does not depend on the frames before. Turn the solved points back into rotations with the shortest rotation per bone, and keep the tip's own rotation separate. Use CCD instead when hinge limits decide the shape: clamp each joint right after turning it. Fade the solver in and out with a weight. Debug view: target, chain, tip error and number of passes.",
   "symptoms": [
-   "A 120 cm chain cannot reach a handle 145 cm away after 100 passes",
-   "A hand misses the target after one pass through the joints"
+   "tentacle, tail or crane arm does not reach the target",
+   "ik chain jitters or flips when the target moves",
+   "ik chain stays straight and will not bend toward the target",
+   "arm snaps straight when the target goes out of reach",
+   "ik only bends the last few joints"
   ],
   "engines": {
-   "unity": "Compare Chain IK Constraint against the reference.",
-   "unreal": "Set FABRIK precision and maximum iterations explicitly.",
-   "godot": "Inspect CCDIK3D link and target configuration."
+   "unity": "Animation Rigging package: the Chain IK Constraint runs FABRIK between a Root and a Tip. Set Target, Max Iterations and Tolerance, and use Chain Rotation Weight and Tip Rotation Weight to blend. For an ordinary arm or leg use the Two Bone IK Constraint.",
+   "unreal": "AnimGraph has a FABRIK node (Tip Bone, Root Bone, Effector Transform, Precision in cm, Max Iterations, Alpha) and a CCDIK node, marked experimental in the docs, which adds Enable Rotation Limit and Rotation Limit Per Joints. Both work in component space. Use Two Bone IK for an arm or a leg.",
+   "godot": "Godot 4.6 and later: FABRIK3D, CCDIK3D and JacobianIK3D under the Skeleton3D. They share max_iterations (4), min_distance (0.001) and angular_delta_limit (2 degrees per pass), so a fast target needs more of each. With deterministic off, a solve continues from the previous frame; turn it on for the same pose from the same target, and then raise max_iterations. The docs warn that joint limits can keep the tip from arriving. Use TwoBoneIK3D for an arm or a leg."
   },
-  "vr": "Clamp hand reach before solving the avatar shoulder.",
-  "avoid": "Use a closed-form two-bone solve for an ordinary elbow with a specified bend side.",
-  "verify": "Sweep reachable, straight and unreachable targets. Assert unchanged segment lengths, a fixed root and bounded pass counts.",
+  "vr": "Solve arms with a two-bone solver from the tracked hand and clamp the hand target to the avatar's reach first, so that the shoulder does not stretch. Chain solvers are for spines, tails and tools.",
+  "avoid": "Use a closed-form two-bone solve for an ordinary arm or leg: it is exact and lets you set the bend side. Do not raise the pass count to reach a point farther away than the chain is long. If the chain must swing, sag or collide, use a spring-bone chain or physics joints, because a solver has no momentum.",
+  "verify": "Sweep 500 random targets from 10% to 95% of the reach: after 20 passes the tip must be within 0.5% of the chain length in at least 95% of them. Put the target on the line of a straight chain: the chain must bend and arrive. Put it at 120% of the reach: the error must equal distance - length, and the solver must stop at once. After every solve each link must keep its length within 0.01% and the base must not move. Solve the same target from two different previous frames: with a fixed starting pose both results must match. Log passes and time per chain.",
   "terms": [
    "forward and backward reaching inverse kinematics",
-   "cyclic coordinate descent"
+   "FABRIK",
+   "cyclic coordinate descent",
+   "CCD",
+   "CCDIK",
+   "chain IK",
+   "multi-bone IK",
+   "tentacle IK",
+   "Chain IK Constraint",
+   "FABRIK3D",
+   "CCDIK3D",
+   "JacobianIK3D"
   ]
  },
  "dual-quaternion-skinning": {
-  "prompt": "Convert rigid skin transforms to dual quaternions. Align signs, blend both halves, normalize and recover translation. Compare transformed mesh rings with linear skinning.",
+  "prompt": "First confirm that the fault is a twist: bend and twist the joint separately, and add one or two twist bones if the rig has none. If the sleeve still pinches, convert each skin matrix to a unit dual quaternion (real = rotation, dual = 0.5 * translation * rotation). Per vertex, take the heaviest influence as reference, flip both halves of any influence whose real part has a negative dot product with it, add them by weight, divide both by the length of the real part, then rotate the position and normal and add the translation. Upload 8 floats per bone instead of 12. Keep a matrix path for bones with scale, and a per-vertex mask that blends back to linear skinning where elbows and knees bulge. Show both versions side by side with the twist angle.",
   "symptoms": [
-   "Negating a joint quaternion moves the sleeve sideways after blending",
-   "A sleeve pinches shut under a half turn"
+   "sleeve or wrist pinches shut when the hand twists",
+   "forearm collapses even with twist bones",
+   "elbow or knee swells after switching to dual quaternion skinning",
+   "sleeve snaps to the other side when it twists past 180 degrees",
+   "mesh shifts sideways after writing dual quaternion skinning"
   ],
   "engines": {
-   "unity": "Compare a CPU reference mesh with a custom skinning shader.",
-   "unreal": "Check custom deformations against the reference pose.",
-   "godot": "Use a custom mesh or shader for the comparison."
+   "unity": "SkinnedMeshRenderer has no dual quaternion mode. Try the Twist Correction constraint of the Animation Rigging package first. For the real thing, skin in your own compute or vertex shader from the bone transforms and the mesh's bone weights, and compare it with a CPU version.",
+   "unreal": "The Skeletal Mesh has no dual quaternion option, and the Deformer Graphs that ship with the engine use linear blend skinning. Add twist bones in the skeleton first. For the real thing, copy DG_LinearBlendSkin and replace its skinning kernel in the Deformer Graph editor.",
+   "godot": "Skeleton3D has no dual quaternion mode. BoneTwistDisperser3D spreads the twist of an end bone over its parents; its page warns that a twist past 180 degrees flips. For the real thing, send the bone transforms to your own shader on an unskinned mesh."
   },
   "vr": "Profile skinning cost under stereo rendering.",
-  "avoid": "Keep a matrix path for scaled or sheared bones.",
-  "verify": "Flip both signs on one bone and assert unchanged corrected vertices. Measure middle-ring radius at 180 degrees and inspect bent joints.",
+  "avoid": "Do not write a custom skinner for a rig without twist bones: add them first, because they work with the engine's own skinning cache, batching and tools. Keep the matrix path for bones that scale or shear, since a dual quaternion holds only rotation and translation. Where only the elbow or knee looks wrong, use a corrective shape: dual quaternions make a bend swell.",
+  "verify": "At the bind pose every vertex must match the mesh within 1e-5 of its size. With one bone, the result must equal the matrix path within 1e-5. Flip both halves of one bone's dual quaternion: no vertex may move. Twist two bones by 180 degrees and measure the ring halfway between them: at least 99% of its radius must remain, against about 0% with linear skinning. Sweep the twist from 0 to 175 degrees and assert no vertex jumps between steps. Bend the elbow by 90 degrees and log how far its outer side sits from the joint in both versions.",
   "terms": [
    "DQS",
+   "dual quaternion blending",
    "antipodal correction",
-   "dual quaternion blending"
+   "candy wrapper effect",
+   "forearm twist",
+   "twist bones",
+   "volume loss",
+   "Twist Correction",
+   "BoneTwistDisperser3D",
+   "Deformer Graph"
   ]
  },
  "animation-compression": {
-  "prompt": "Quantize a rotation track over its measured range. Pack and unpack samples, reconstruct the tip after forward kinematics and report maximum error and payload bytes.",
+  "prompt": "Measure before compressing: list the clips by memory, with keys, bones and seconds. Then, per track, offline: drop tracks that never change and store one value; store each moving track's minimum and range; find the fewest bits whose decoded pose stays inside the error limit. Take that error in object space, after the whole hierarchy, at a point some distance from each bone: about 3 cm for ordinary bones, and the real length of the prop for hands and sockets. Start from a limit of 0.1 mm for hero characters and relax it for distant ones. Keep event times and root motion exact. Report bytes before and after, worst error with its bone and frame, and decode time per pose.",
   "symptoms": [
-   "A wrist track meets its local angle tolerance but a long tool visibly jitters",
-   "A sword tip shakes after reducing rotation bits"
+   "animation files are too big or eat too much memory",
+   "sword tip or gun barrel shakes after import",
+   "feet slide or tremble only in the build, not in the DCC tool",
+   "hands wobble slightly while the character stands still"
   ],
   "engines": {
-   "unity": "Compare imported animation compression at a weapon socket.",
-   "unreal": "Compare an ACL-compressed sequence with its source at a socket.",
-   "godot": "Compare sampled Animation tracks before and after compression."
+   "unity": "Model importer, Animation tab, Anim. Compression: Off, Keyframe Reduction or Optimal. Rotation Error is in degrees, Position Error and Scale Error are percentages. These are errors of each curve by itself, so a long weapon can still shake inside the tolerance: lower Rotation Error for those clips and compare at the weapon's socket.",
+   "unreal": "Enable the Animation Compression Library plugin and assign its Bone Compression Settings; Epic recommends the default Anim Compress ACL codec for most projects. Its Error Threshold defaults to 0.01 cm, measured at the Default Virtual Vertex Distance of 3 cm. Bones with a socket use the Safe Virtual Vertex Distance instead, so give the weapon bone a socket. Add the character's mesh to Optimization Targets.",
+   "godot": "The import runs an Optimizer that removes keys; turn it off for one clip to see whether it causes a wobble. Animation.compress(page_size, fps, split_tolerance) packs the tracks. Compressed tracks cannot be edited in the editor, so do it last, and only for clips that need it."
   },
-  "vr": "Budget extra precision near first-person hands.",
-  "avoid": "Avoid lossy reduction of exact event times and gameplay markers.",
-  "verify": "Round-trip every key at 4, 8 and 12 bits. Repeat with twice the lever length and verify roughly double the tip error.",
+  "vr": "Hands and held tools sit close to the eyes, where a millimeter shows. Give them the tightest limit and measure at the tip of the tool.",
+  "avoid": "Do not judge quality by the average error of local rotations, because one bad wrist disappears in it: use the worst error at the skin or the socket. Do not write your own codec for a project that can use the engine's or ACL. Before adding bits everywhere, look for tracks that never move, scale tracks that stay at 1, and clips sampled at 60 fps that hold up at 30. Never let compression round event times.",
+  "verify": "Decode every frame and compare with the source after the full hierarchy, at the skin and at each socket: worst error under 0.1 mm for hero characters and under 1 mm for background ones. With a 180 degree range, 8 bits must give about 6 mm at 1 m and 12 bits about 0.4 mm. Doubling the lever must double the error. Check that event times and the root's total travel are unchanged. Report bytes per second of animation, headers included, and decode time per pose.",
   "terms": [
    "ACL",
+   "Animation Compression Library",
    "quantization",
-   "object-space error"
+   "keyframe reduction",
+   "range reduction",
+   "object-space error",
+   "virtual vertex distance",
+   "shell distance",
+   "animation memory",
+   "Anim. Compression",
+   "bit rate"
   ]
  },
  "inertialization": {
-  "prompt": "Capture outgoing minus incoming pose and velocity. Evaluate a finite-duration offset with zero terminal value and slope. Rebase interrupted transitions from the rendered state.",
+  "prompt": "Keep the last two poses that were shown. On a transition, switch to the new clip at once and store, per joint, the offset x = shown - new and the speed v = shownSpeed - newSpeed, with speeds from finite differences. Use the shortest rotation as an axis-angle vector for joints, and only the root and pelvis for positions. Every frame add x to the new pose and decay it with a critically damped spring: y = 2 ln2 / halfLife, j = v + x*y, x = exp(-y*dt) * (x + j*dt), v = exp(-y*dt) * (v - j*y*dt). Start with a half-life of 0.1 s; 8% remains after 0.3 s. If v points away from the new pose, set that part to 0. When a transition interrupts another, take x and v from the shown pose, which already holds the old correction. Move events the game depends on out of the old clip, because it stops playing. Run foot IK afterwards.",
   "symptoms": [
-   "The first interrupted transition is smooth but the second pops midway through the fade",
-   "Cutting from a run to idle snaps the shoulders"
+   "character pops when an attack is cancelled into a dodge",
+   "second transition pops when it interrupts the first",
+   "transitions are expensive because two animations play at once",
+   "arm swings too far just after a transition",
+   "footsteps or events go missing after switching to inertial blending"
   ],
   "engines": {
-   "unity": "Sample the displayed pose in a playable graph.",
-   "unreal": "Place an Inertialization node downstream of the requesting transition.",
-   "godot": "Cache displayed joint state after AnimationTree evaluation."
+   "unity": "Animator transitions only crossfade. Write the correction as an animation job: an AnimationScriptPlayable at the end of the PlayableGraph that reads and writes joints through TransformStreamHandle, with the offsets in a NativeArray.",
+   "unreal": "Put one Inertialization or Dead Blending node after the state machines and before IK, then set the transitions or blend nodes to inertialization. Without that node the request logs an error. Notifies of the old animation stop when the blend begins. Epic's page says Dead Blending tends to do better between poses that are far apart and follows the transition's blend curve, which Inertialization ignores.",
+   "godot": "There is no built-in node for it. Write a SkeletonModifier3D: it runs after the AnimationTree, reads the new pose and adds the offset in _process_modification_with_delta(). Keep it above the IK modifiers in the Skeleton3D's children."
   },
-  "vr": "Keep correction windows short near tracked limbs.",
-  "avoid": "Keep an explicit crossfade if outgoing animation events must continue.",
-  "verify": "Sample on both sides of a cut and compare finite-difference velocities. Interrupt again halfway through and verify continuity.",
+  "vr": "Never add an offset to a tracked head or hand. Use it for legs, body and fingers, and for remote avatars.",
+  "avoid": "Use an ordinary crossfade when the old clip must keep firing events, when two clips share footfalls, or for slow blends over about half a second. For two poses that are far apart use dead blending, which fades between two poses and so stays between them. Do not hide a wrong transition with a longer fade: choose a better entry frame.",
+  "verify": "Record every joint's shown angle for one frame before and two after a cut: at 60 fps the first step may exceed what the shown speed explains by at most 3% of the offset x (a hard cut gives 100%). With x = 50 degrees, v = 0 and a half-life of 0.1 s, 60% must remain at 0.1 s, 8% at 0.3 s and under 1% at 0.5 s. Cut again halfway through the fade and repeat the first test. Run at 30 and 144 fps: the shown angle at 0.2 s must agree within 1 degree. Log the largest overshoot. Assert that exactly one clip is evaluated during the transition, and that no gameplay event was lost.",
   "terms": [
+   "inertial blending",
+   "inertialized transition",
    "pose offset",
    "velocity continuity",
-   "dead blending"
+   "dead blending",
+   "animation pop",
+   "transition blending",
+   "half-life decay",
+   "Inertialization node",
+   "Dead Blending node"
+  ],
+  "levers": [
+   "Entry frame of the new clip: a closer pose needs less correction",
+   "Half-life: longer hides more and floats more",
+   "Source of x and v: the shown pose, not the clip, or the second transition pops",
+   "Order in the frame: before foot IK, or the feet slide",
+   "Pops that remain with this on: root motion, a level of detail change or an IK weight that switches in one frame"
   ]
  },
  "motion-matching": {
@@ -480,13 +552,13 @@
    "character cannot turn sharply or stop on a dime without a canned animation"
   ],
   "engines": {
-   "unity": "Unity 6 has no built-in motion matching. Kinematica, Unity's own experimental package, only has preview releases (0.8.0-preview in its docs), and I could not confirm an official replacement. Third-party options exist, such as the open-source JLPM22/MotionMatching. To build your own: store features in NativeArrays, search with Burst jobs, and feed poses through the Playables API or Animation Jobs; IK from Animation Rigging runs on top. Animator transitions cannot do inertialization, so add it in the job.",
+   "unity": "Unity 6 has no built-in motion matching. Kinematica, Unity's own experimental package, only ever had preview releases (0.8.0-preview in its docs). Third-party options exist, such as the open-source JLPM22/MotionMatching. To build your own: store features in NativeArrays, search with Burst jobs, and feed poses through the Playables API or Animation Jobs; IK from Animation Rigging runs on top. Animator transitions cannot do inertialization, so add it in the job.",
    "unreal": "Enable the Pose Search plugin. Create a Pose Search Schema (it starts with a Trajectory channel and a Pose channel on the foot bones; more channels, such as Heading and Group, add cost and memory; set Sample Rate and the Data Preprocessor, where Normalize divides each feature by its deviation), then a Pose Search Database of animation assets with a Pose Search Mode: Brute Force, PCAKDTree (the optimized mode, set Number of Principal Components) or VPTree (experimental). In the AnimGraph use the Motion Matching node with a Pose History node. Tune Blend Time, Search Throttle Time, Pose Reselect History and Use Inertial Blend. Motion Trajectory comes from the character's movement. The Game Animation Sample Project is the reference setup.",
    "godot": "No built-in motion matching in Godot 4. A community GDExtension, GuilhermeGSousa/godot-motion-matching, is listed in the Asset Library, and you can write your own: keep features in a PackedFloat32Array, search in C# or GDExtension, and write bone poses to Skeleton3D from a SkeletonModifier3D or an AnimationTree custom node. Inertialization is not built in."
   },
   "vr": "In full-body VR the head and hands come from the headset and controllers, so there is no desired future trajectory to match and no pose should override tracking. Use motion matching on remote avatars' legs, driven by predicted head velocity, and never on the local camera.",
   "avoid": "Do not start here for a small move set, a 2D or stylized game, or frame-data combat: a blend space with a state machine is simpler, cheaper and exactly timed. Do not adopt it without mocap or another source of clean, varied locomotion data, because sparse data pops. Do not expect it to replace gameplay logic (attacks, hitboxes and notifies still belong in authored clips and a state machine), and if the only complaint is foot sliding, try stride warping first. The database is raw pose data, so a console or mobile memory budget may call for Learned Motion Matching or a smaller database.",
-  "verify": "Log search cost in microseconds at database sizes of 10, 30 and 60 minutes (brute force over 100,000 frames of 27 floats is about 2.7 million multiply-adds per search, so budget 0.1 to 0.2 ms per character at 10 Hz and accelerate beyond that). During a steady straight walk assert at most 1 transition per second, a mean predicted-trajectory error under 0.25 m one second ahead, and planted-foot speed under 5 cm/s. Assert the time from stick press to 90% of target speed fits your design number (for example 0.25 s). Flag every search whose best cost exceeds the 95th percentile of the database's own match costs: those are coverage holes to capture.",
+  "verify": "Log search cost in microseconds at database sizes of 10, 30 and 60 minutes (brute force over 100,000 frames of 27 floats is about 2.7 million multiply-adds per search, so budget 0.1 to 0.2 ms per character per frame, averaged over the frames between searches, and accelerate beyond that. For scale, Holden's paper measured 90 µs per search over 89,480 frames of 27 features on one thread of a 3.5 GHz Xeon). During a steady straight walk assert at most 1 transition per second, a mean predicted-trajectory error under 0.25 m one second ahead, and planted-foot speed under 5 cm/s. Assert the time from stick press to 90% of target speed fits your design number (for example 0.25 s). Flag every search whose best cost exceeds the 95th percentile of the database's own match costs: those are coverage holes to capture.",
   "terms": [
    "Motion Matching in UE 5.4 / Pose Search",
    "Pose Search",
@@ -508,23 +580,32 @@
   ]
  },
  "learned-motion-matching": {
-  "prompt": "Train a small projector, stepper and pose decoder from recorded features. Hold out sequences. Compare runtime bytes, rollout error and planted-foot drift against lookup.",
+  "prompt": "Start from a working motion matching controller and its database, and keep it as the reference. Train three small networks offline: a decompressor (features plus 32 learned values to a full pose, 3 layers), a stepper (this frame's features to the next frame's, 4 layers, trained on windows of 20 frames) and a projector (a query to the nearest entry, 6 layers, trained with noise of several sizes). The paper used 512 units with ReLU, batches of 32, a learning rate of 0.001 decayed by 0.99 every 1,000 steps, and up to 500,000 steps. At runtime run the projector every 10 frames, and the stepper and decompressor every frame, then inertialize the change and lock planted feet with IK. Hold out whole clips for testing. You can ship the decompressor alone, with the search kept as it is: it saves part of the memory for less time. Report bytes, time per frame, rollout error and foot sliding against the reference.",
   "symptoms": [
-   "A learned controller looks accurate for one frame but slides after several seconds",
-   "Predicted feet drift on turns outside the training set"
+   "motion matching database takes too much memory",
+   "learned controller looks right for a moment and then slides or drifts",
+   "feet drift on turns the training data did not have",
+   "motion matching no longer fits on console or mobile"
   ],
   "engines": {
-   "unity": "Compare decoded transforms with a reference playable.",
-   "unreal": "Use Pose Search as the baseline and profile inference separately.",
-   "godot": "Apply decoded local poses to an isolated Skeleton3D."
+   "unity": "Nothing built in. Run the networks with the Inference Engine package (com.unity.ai.inference, formerly Sentis), which loads ONNX files, or write the few matrix products as a Burst job. Compare the decoded joints with the pose from your database on the same frame.",
+   "unreal": "Pose Search is the reference, and it has no learned mode. Load the networks through the Neural Network Engine (NNE), which the docs mark as Beta, and profile them apart from the animation graph. Try the ACL codecs on the database first.",
+   "godot": "Nothing built in. Port the forward pass from nnet.h in Holden's repository, under 200 lines of C++, to a GDExtension, and write the pose from a SkeletonModifier3D."
   },
-  "vr": "Test rapid tracked direction changes outside the recorded range.",
-  "avoid": "Keep a searchable database when exact source-frame provenance or frequent data edits matter.",
-  "verify": "Replay identical speed sweeps in and beyond the training range. Log worst tip error and sustained phase drift over 100 steps.",
+  "vr": "Use it for the legs of remote avatars, as with plain motion matching. The local head and hands come from tracking. Test sudden changes of direction, which players make more often in a headset than a recorded actor did.",
+  "avoid": "Do not start here. Keep the searchable database while clips still change every day, when you must be able to say which recorded frame is on screen, or when it holds less than about 20 minutes of motion. For memory alone, compress the poses and prune the features first. Do not train on data whose license forbids your use: the capture set behind the reference code is non-commercial.",
+  "verify": "Replay the same recorded stick input through both controllers. Assert that total memory is below the database it replaces, networks included, and that time per frame fits the budget (the paper needed about 0.2 ms on one core). On held-out clips feed the stepper its own output for 100 frames and plot the error: it must level off. Average joint error should be a few centimeters at most (the paper reports 1.4 cm), and planted feet should move under 5 cm/s after the foot lock. Then ask for speeds and turns outside the training range and check that the pose stays human: joint angles inside limits, no foot below ground.",
   "terms": [
+   "LMM",
    "learned projector",
    "stepper",
-   "decompressor"
+   "decompressor",
+   "neural motion matching",
+   "motion database memory",
+   "Inference Engine",
+   "Sentis",
+   "NNE",
+   "ONNX"
   ]
  }
 }

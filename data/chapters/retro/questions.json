@@ -33,7 +33,7 @@
      "Bake 8 separate RGBA8 atlases and scroll vertical UVs across water strips every frame",
      "Multiply the RGB sprite by a per-faction tint color so armor and water shift together"
     ],
-    "why": "Palette indirection decouples shape from color: swapping a 256-byte LUT recolors specific material bands (like armor without tinting skin), and cycling 4-6 consecutive palette slots animates water or fire at near-zero memory cost."
+    "why": "Palette indirection decouples shape from color: swapping a palette of 256 colors (1 KB) recolors specific material bands (like armor without tinting skin), and cycling 4-6 consecutive palette slots animates water or fire at near-zero memory cost."
    }
   ]
  },

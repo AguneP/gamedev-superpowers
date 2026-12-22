@@ -59,7 +59,7 @@ Players expect a tap to give a small hop and a hold to give the full jump. Two c
 1. **Velocity cut.** When the button is released while rising, multiply the upward velocity by a factor c (0.3 to 0.5), once. The remaining rise is (c·v)² / 2g, so a release on the very first frame gives a minimum hop of about c² · h. With c = 0.45 that is 20% of the full height, 17 px in the example.
 2. **Extra gravity while not held.** Apply a higher gravity during the rise when the button is up. Pittman covers this version; it gives a smoother curve and the same idea of a minimum height.
 
-Both must be applied once per jump. A cut that runs every frame the button is up turns every short hop into a stall in mid-air.
+Apply the cut once per jump: a cut that runs every frame the button is up turns every short hop into a stall in mid-air. The extra gravity is the opposite, and acts on every step of the rise while the button is up.
 
 Celeste adds one more twist: while the button is held near the top of the jump, gravity is halved, giving a little hang time that makes precise landings easier (Maddy Thorson describes it in "Celeste & Forgiveness").
 

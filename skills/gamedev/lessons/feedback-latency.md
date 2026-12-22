@@ -18,7 +18,7 @@ Every interactive game, most critically in rhythm, fighting, shooting and VR. Al
 
 ## Not when
 
-Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.
+Don't spend effort on latency in turn-based, menu-heavy or slow games once responses are under about 100 ms, and don't turn off vsync or shrink the render queue before measuring. Check frame time first: a frame that takes over 16.6 ms costs more than any pipeline setting. If the measured latency is already low and the controls still feel floaty or heavy, the cause is usually acceleration, gravity or a slow animation blend, not this. In online games show immediate local feedback (sound, flash, animation start) but never the authoritative result before the server confirms.
 
 ## Targets and checks
 

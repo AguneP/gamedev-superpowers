@@ -15,6 +15,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - boolean flags like isJumping && !isAttacking everywhere: [Finite state machine](../lessons/state-machine.md)
 - every new ability needs changes to the character class; cooldowns, costs and stuns are implemented slightly differently in each ability; abilities check each other with long chains of booleans or casts: [Ability systems: tags, costs, cooldowns](../lessons/gameplay-ability-system.md)
 - deleting an unused asset breaks references in unrelated levels: [Soft references and async loading](../lessons/async-asset-loading.md)
+- designers need a programmer for every scripted scene: [A tiny scripting VM](../lessons/script-vm.md)
 
 ## AI & navigation
 
@@ -26,7 +27,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - every balance change needs a programmer and a rebuild; the same numbers appear as magic constants in many scripts: [Data-driven design](../lessons/data-driven-design.md)
 - rebinding controls requires changing gameplay code; AI uses different code paths than the player and behaves inconsistently: [Command pattern](../lessons/command-pattern.md)
 - porting to a new platform means editing dozens of files that call platform APIs: [Service locator and dependency injection](../lessons/service-locator-and-dependency-injection.md)
-- hard to multithread because every object touches every other; adding a feature means deep inheritance changes: [Data-oriented design and ECS](../lessons/data-oriented-design.md)
+- hard to multithread because every object touches every other: [Data-oriented design and ECS](../lessons/data-oriented-design.md)
 
 ## 3D graphics
 

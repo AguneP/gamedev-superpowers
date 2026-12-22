@@ -21,17 +21,17 @@ Do not hue-shift a deliberately monochrome style (Game Boy greens, 1-bit) or a p
 
 ## Targets and checks
 
-For each ramp, convert to CIELAB and assert neighboring steps differ by at least 10 L*, the darkest step keeps chroma above about 15, and hue rotates monotonically. Run a script over every sprite and fail the import on any pixel not in the palette. Runnable recipes: [visual](../../game-verify/visual.md).
+For each ramp, convert to CIELAB and assert neighboring steps differ by at least 10 L*, the darkest step keeps chroma above about 15, and the hue never turns back along the ramp. Check a red and a green ramp: the darkest step of both must be closer to blue than the base color. Run a script over every sprite and fail the import on any pixel not in the palette. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Build each material ramp with 4–6 steps at least 10 L* apart. Rotate hue 10–20° per step: darker steps toward blue or violet, lighter steps toward yellow or orange; keep chroma higher in the midtones than at the ends. Share dark and light steps between ramps where possible to keep the palette small. Store the palette as data (an image strip or JSON) and validate every sprite against it in the import step.
+Build each material ramp with 4–6 steps at least 10 L* apart. Rotate hue 10–20° per step along the shorter way around the wheel: darker steps toward blue or violet, lighter steps toward yellow or orange. The direction therefore depends on the base hue (a green goes up for shadows, a red goes down). Work in OKLCh or CIELAB, because equal steps of HSL lightness are not equal to the eye; keep chroma higher in the midtones than at the ends. Share dark and light steps between ramps where possible to keep the palette small. Store the palette as data (an image strip or JSON) and validate every sprite against it in the import step.
 
 - **Unity:** Import sprites with Filter Mode Point and Compression None so ramp colors stay exact; keep the master palette as a small texture and check it with a validation script in an AssetPostprocessor.
 - **Unreal:** Use Paper2D with texture filter Nearest and compression set to UserInterface2D (RGBA) so colors are not shifted by compression.
-- **Godot:** Import pixel art with Filter off and lossless compression; store palettes as small images and recolor with a shader that reads them by index.
+- **Godot:** Set Project Settings > Rendering > Textures > Default Texture Filter to Nearest and import with Compress Mode Lossless; store palettes as small images and recolor with a shader that reads them by index.
 
 ## Traps
 

@@ -27,11 +27,11 @@ Read the call count at one fixed camera spot before and after: Unity Frame Debug
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Group objects by mesh and material and draw each group with one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
+Within each pass, group compatible visible objects by mesh, submesh, material and render state. Preserve any required transparency order. Split at the API instance limit and draw each batch in one instanced call, with a buffer of transforms and any per-object values such as tint. Merge small static props when they use the same material and stand close together. Cut down the number of unique materials first, because each one starts a new group.
 
-- **Unity:** SRP Batcher (same shader variant), GPU Resident Drawer (Unity 6, BatchRendererGroup), Graphics.RenderMeshInstanced, Static Batching. Check Frame Debugger for why batches break.
+- **Unity:** GPU Resident Drawer (Unity 6, URP or HDRP, Forward+ or Deferred+) for many copies of a mesh; SRP Batcher for different meshes with the same shader variant; Graphics.RenderMeshInstanced from code. Static Batching merges static props but is off by default in projects created in Unity 6.7. The Frame Debugger says why a batch broke and why the GPU Resident Drawer left an object out.
 - **Unreal:** Instanced Static Mesh / HISM components; auto-instancing of identical static meshes; Nanite for high-poly geometry. `stat scenerendering` for draw counts.
-- **Godot:** MultiMeshInstance3D for repeated meshes; the renderer batches 2D automatically.
+- **Godot:** Forward+ draws identical opaque meshes that share a material as instances by itself. Use MultiMeshInstance3D for thousands of copies and split it by area, because all of its instances are culled together. 2D batching is automatic.
 
 ## Traps
 

@@ -30,8 +30,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 Author the world at 1 unit = 1 meter, never scale the XR rig or camera to make the player bigger or smaller (scale the world deliberately instead, and only as a design choice), use the runtime's eye poses for the IPD, use the floor-level tracking origin so the player's real height is used, and check doors (2 m), tables (0.75 m) and steps in the headset with a known reference object.
 
 - **Unity:** Model at 1 unit = 1 m. XR Origin with Tracking Origin Mode = Floor; never scale the XR Origin's camera; eye poses (and IPD) come from the XR provider.
-- **Unreal:** World to Meters (default 100, i.e. 1 uu = 1 cm) in World Settings; changing it scales the player's perceived size. Use Floor tracking origin (SetTrackingOrigin).
-- **Godot:** 1 unit = 1 m; XROrigin3D.world_scale exists for deliberate scaling; use the floor reference space.
+- **Unreal:** World to Meters (default 100, i.e. 1 uu = 1 cm) in World Settings; changing it scales the player's perceived size. Set the tracking origin to Local Floor (standing in place) or Stage (walking around) with SetTrackingOrigin.
+- **Godot:** 1 unit = 1 m; XROrigin3D.world_scale exists for deliberate scaling; set the OpenXR reference space to Stage or Local Floor.
 
 ## Traps
 

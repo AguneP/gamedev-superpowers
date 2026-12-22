@@ -182,7 +182,7 @@
    "Space buttons farther apart across the viewport so cursor acceleration separates neighboring hits",
    "Lower virtual cursor sensitivity by 60% globally so players overshoot center buttons less often"
   ],
-  "why": "Fitts's law relates acquisition time to log2(2D / W): wider targets (W) and shorter travel distances (D) dramatically cut selection time and error. Screen edges provide effectively infinite depth along the travel axis, and discrete focus snapping eliminates analog overshoot.",
+  "why": "Fitts's law relates acquisition time to log2(D / W + 1): wider targets (W) and shorter travel distances (D) dramatically cut selection time and error. Screen edges provide effectively infinite depth along the travel axis, and discrete focus snapping eliminates analog overshoot.",
   "practice": [
    {
     "question": "An FPS applies identical reticle-slowdown aim assist to both mouse and controller players; mouse users complain their aim feels sticky and drags off headshots. Why does the same assist backfire on mouse?",

@@ -29,9 +29,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Write down an authority table: for each piece of state (position, health, inventory, score, doors, cosmetics) name the owner. Default to server authority for anything that affects other players, the score or the economy. Let clients send requests (inputs or intents), never results. Validate every request on the server (range, cooldown, ownership, rate). Use client-side prediction for the local player's movement and cosmetic-only client authority where cheating cannot matter.
 
-- **Unity:** Netcode for GameObjects is server-authoritative by default; use server RPCs for requests and NetworkVariables written only by the server. Client-owned NetworkTransform is a deliberate client-authority exception.
-- **Unreal:** The server is authoritative; clients call Server RPCs on owned actors, and the server validates with WithValidation and replicates the result.
-- **Godot:** Use set_multiplayer_authority to choose the owner per node; send requests with RPCs to the server (peer 1) and replicate results with MultiplayerSynchronizer.
+- **Unity:** Netcode for GameObjects in its client-server topology is server-authoritative by default: use server RPCs for requests and NetworkVariables written only by the server. NetworkTransform's Authority Mode is Server by default; set it to Owner only as a deliberate exception. The distributed authority topology hands objects to clients, so do not choose it where cheating matters.
+- **Unreal:** The server is authoritative. Clients call Server RPCs on actors they own; check range, cooldown and ownership inside the _Implementation, ignore the request when it fails, and replicate the result. WithValidation is not for that: returning false from _Validate disconnects the client, so keep it for input an honest client can never send.
+- **Godot:** Use set_multiplayer_authority to choose the owner per node. Mark request RPCs @rpc("any_peer", "call_remote", "reliable"), because by default only the authority may call an RPC, send them with rpc_id(1, ...), read the sender with multiplayer.get_remote_sender_id(), and replicate results with MultiplayerSynchronizer.
 
 ## Traps
 

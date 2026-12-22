@@ -5,7 +5,7 @@
   "name": "What happens in a frame?",
   "level": "intro",
   "tagline": "Follow a button press into the next picture",
-  "text": "You press right. When does the hero actually move? The game reads ==input==, updates the world, then draws one picture called a ==frame==. A 60 Hz screen starts a refresh about every 16.67 ms. If the picture arrives too late, you may see the old pose again.",
+  "text": "You press right. When does the hero actually move? The game reads ==input==, updates the world, then draws one picture called a ==frame==. A 60 Hz screen starts a refresh about every 16.67 ms. If the picture arrives too late, you may see the old pose again. And a press that comes just after the game has read the input waits a whole extra turn.",
   "sections": [
    [
     "Implementation example",
@@ -103,7 +103,7 @@
    ]
   ],
   "brain": {
-   "fact": "Classic flicker fusion is around 50-90 Hz, but with sharp edges and eye movements people saw flicker artifacts at over 500 Hz. The visual system is sensitive enough to timing that even occasional missed frames show up as judder.",
+   "fact": "Classic flicker fusion is around 50-90 Hz, but with sharp edges and eye movements people saw flicker artifacts at over 500 Hz.",
    "source": {
     "kind": "paper",
     "title": "Humans perceive flicker artifacts at 500 Hz",
@@ -234,7 +234,7 @@
   "name": "Frame pacing and present modes",
   "level": "core",
   "tagline": "See which finished picture reaches the screen",
-  "text": "A pan stutters even when the frame counter looks healthy. ==Frame pacing== describes the spacing between pictures you actually see. With presentation synchronized to refresh (VSync), ==FIFO== shows queued images in order and ==mailbox== replaces a waiting image with a newer one. Immediate presentation can change the image during scanout, leaving a visible tear.",
+  "text": "A pan stutters even when the frame counter looks healthy. ==Frame pacing== describes the spacing between pictures you actually see. With presentation synchronized to refresh (VSync), ==FIFO== shows queued images in order and ==mailbox== replaces a waiting image with a newer one. Immediate presentation can change the image during scanout, leaving a visible tear. Each choice costs something: a full FIFO queue adds delay, and mailbox throws finished pictures away.",
   "sections": [
    [
     "Implementation example",
@@ -242,7 +242,7 @@
    ],
    [
     "Common mistakes",
-    "A full FIFO queue can stall the producer. Treating it as unlimited predicts impossible delays and hides back-pressure."
+    "Trusting the time between two frame starts. It can wobble while the pictures appear evenly, and a game that moves by that time stutters at a perfect 60 fps. Capping at a rate that does not divide the refresh rate, such as 45 on a 60 Hz screen, so that some pictures stay up twice as long. A full FIFO queue can stall the producer. Treating it as unlimited predicts impossible delays and hides back-pressure."
    ]
   ],
   "related": [

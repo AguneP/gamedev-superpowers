@@ -25,7 +25,7 @@ Project linear incident radiance onto real orthonormal SH with solid-angle weigh
 
 - **Unity:** Check LightProbes.GetInterpolatedProbe against a matte test sphere.
 - **Unreal:** Visualize volumetric lightmap samples near doorways.
-- **Godot:** Compare LightmapGIProbe placements along the character path.
+- **Godot:** Place LightmapProbe nodes along the character path and rebake LightmapGI before comparing.
 
 ## In VR
 

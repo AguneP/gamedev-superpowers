@@ -41,7 +41,7 @@
   "name": "Comfort: vignette, snap turn, teleport",
   "level": "intro",
   "tagline": "move the player without moving their stomach",
-  "text": "Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. That conflict, ==vection== without the matching body sense, is the root of ==cybersickness==. The strongest trigger is motion in the edges of the view, and continuous turning is worse than moving forward.\n\nComfort options remove the conflict. A ==vignette== darkens the periphery while the player moves; ==snap turn== rotates in instant steps of 30 or 45 degrees instead of a smooth spin; ==teleport== replaces travel with a short fade or blink. The demo measures motion at the edge of the view: a smooth turn sweeps it at 36° per second, a snap turn with a vignette brings it down to a fraction. Acceleration matters as much as speed, so keep movement at constant speed and never take camera control away from the head.",
+  "text": "Moving the virtual camera while the body sits still is what makes many players sick: the eyes report motion and the inner ear does not. The feeling of moving while you sit still is called ==vection==, and when the rest of the body disagrees with it, many people get ==cybersickness==. Motion at the edges of the view is a strong trigger, and turning with the stick is usually harder to bear than moving straight ahead.\n\nComfort options remove the conflict. A ==vignette== darkens the periphery while the player moves; ==snap turn== rotates in instant steps of 30 or 45 degrees instead of a smooth spin; ==teleport== replaces travel with a short fade or blink. The demo measures motion at the edge of the view: a smooth turn sweeps it at 36° per second, a snap turn with a vignette brings it down to a fraction. The inner ear feels changes of speed, so move at a constant speed with instant starts and stops, and never take camera control away from the head.\n\nThe cost is freedom. A vignette hides part of the world, snap turns can leave players unsure where they face, and teleport changes how fights and exploration work. That is why these are options, on by default, and not rules.",
   "sections": [
    [
     "When to use it",
@@ -90,7 +90,7 @@
   "name": "World scale and IPD",
   "level": "intro",
   "tagline": "how big the world looks to two eyes",
-  "text": "In VR the player judges size and distance with both eyes: the closer an object, the more the two eyes turn inward to look at it. The engine renders the two views from cameras that are one ==IPD== (interpupillary distance, about 63 mm on average) apart. If the virtual eyes are further apart than the player's real ones, the world looks small, like a ==dollhouse==; if they are closer together, the player feels tiny in a giant world.\n\nThe demo shows a door modeled at 4.1 m: with 126 mm between the virtual eyes it feels like 1 m tall, with 63 mm it feels its true size. That is why 1 unit must equal 1 meter in the art, and why the camera rig must not be scaled. The headset's IPD and the tracked floor height come from the runtime, so never hard-code them; ==world scale== is a design choice you make on the world, not on the player's eyes.",
+  "text": "In VR the player judges size and distance with both eyes: the closer an object, the more the two eyes turn inward to look at it. The engine renders the two views from cameras that are one ==IPD== (interpupillary distance, about 63 mm on average) apart. If the virtual eyes are further apart than the player's real ones, the world looks small, like a ==dollhouse==; if they are closer together, the player feels tiny in a giant world.\n\nThe demo shows a 2 m door: with 126 mm between the virtual eyes it feels 1 m tall, with 63 mm it feels its true size. That is why 1 unit must equal 1 meter in the art, and why the camera rig must not be scaled. The headset's IPD and the tracked floor height come from the runtime, so never hard-code them; ==world scale== is a design choice you make on the world, not on the player's eyes.",
   "sections": [
    [
     "When to use it",
@@ -138,7 +138,7 @@
   "name": "Haptics",
   "level": "core",
   "tagline": "vibration that says something",
-  "text": "==Haptics== are the vibration motors in the controllers, and in VR they stand in for touch: they tell the player that the sword hit the shield, the button clicked or the bowstring is under tension. A good haptic is short and specific: a 10 to 30 ms click for UI, an ==impulse== whose amplitude follows the impact speed for collisions, a continuous rumble scaled by the force for grinding or drawing a bow.\n\nOne long buzz for everything teaches the player nothing and drains attention; in the demo a menu click feels exactly like a big hit until each event gets its own shape. Newer controllers (PSVR2 Sense, Quest Touch Pro, DualSense) play detailed ==waveforms==, so design the effect, not only its length.",
+  "text": "In VR your hand closes on a sword and feels only plastic. The blade hits a shield, a button clicks, a bowstring tightens, and your palm learns nothing about any of it. The motors in the controllers are the one way to tell the hand.\n\n==Haptics== work when every event has its own shape: a 10 to 30 ms click for a button, an ==impulse== whose strength follows the impact speed for a hit, a continuous rumble scaled by the force for grinding or drawing a bow. Newer controllers (Quest Touch Pro and Touch Plus, PSVR2 Sense, DualSense) can change the pitch of the vibration too and play designed ==waveforms==. Quest 2 controllers can only change the strength, so an effect must still make sense there.\n\nOne long buzz for everything teaches the player nothing and drains attention; in the demo a menu click feels exactly like a big hit until each event gets its own shape. Constant buzzing also makes people switch it off, so keep effects short, play one per hand at a time and let players turn them down.",
   "sections": [
    [
     "When to use it",
@@ -146,7 +146,7 @@
    ],
    [
     "Implementation example",
-    "```\nonCollision(hand, contact):\n    speed = length(contact.relativeVelocity)\n    amp = clamp(remap(speed, 0.2, 3.0, 0.1, 1.0), 0, 1) * settings.hapticScale\n    haptics.play(hand, amp, durationMs = lerp(20, 60, amp), priority = amp)\nwhileGrinding(hand, force):  haptics.setContinuous(hand, clamp(force / maxForce, 0, 1))\n```"
+    "```\nonCollision(hand, contact):\n    speed = length(contact.relativeVelocity)\n    amp = clamp(remap(speed, 0.2, 3.0, 0.1, 1.0), 0.1, 1.0) * settings.hapticScale\n    haptics.play(hand, amp, durationMs = lerp(20, 60, amp), priority = amp)\nwhileGrinding(hand, force):  haptics.setContinuous(hand, clamp(force / maxForce, 0, 1))\n```"
    ],
    [
     "Common mistakes",
@@ -186,7 +186,7 @@
   "name": "Physics hands",
   "level": "core",
   "tagline": "hands that stop at the wall",
-  "text": "Your real hand can go anywhere, but the virtual one should not pass through a table or a locked door. Copy the controller's pose onto the hand mesh and it clips through walls, and players reach through bars to flip switches on the other side. ==Physics hands== are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it.\n\nWhen the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The demo shows both hands reaching for the same wall: the copied hand goes through, the physics hand stops 5 cm behind your real hand. That gap is the price, so games show a faint ==ghost hand== at the controller and snap the physics hand back if the gap grows too large.",
+  "text": "Your real hand can go anywhere, but the virtual one should not pass through a table or a locked door. Copy the controller's pose onto the hand mesh and it clips through walls, and players reach through bars to flip switches on the other side. ==Physics hands== are rigid bodies that chase the tracked controller with velocity or force every physics step, instead of being teleported onto it.\n\nWhen the path is clear they follow within a frame; when they hit a wall they stop at it and push objects instead of clipping through. The demo shows both hands reaching for the same wall: the copied hand goes through, the physics hand stops 5 cm behind your real hand. That gap is the price, so games show a faint ==ghost hand== at the controller, and when the gap grows too large they bring the physics hand back to yours, but only once nothing solid stands between the two.",
   "sections": [
    [
     "When to use it",
@@ -194,7 +194,7 @@
    ],
    [
     "Implementation example",
-    "```\n// every physics step\ndelta = controller.position - hand.position\nhand.velocity = clampLength(delta / fixedDt, maxSpeed)\nrot = controller.rotation * inverse(hand.rotation)\nhand.angularVelocity = toAngleAxis(rot).axis * toAngleAxis(rot).angle / fixedDt\nif length(delta) > 0.03: ghost.show(controller.pose) else: ghost.hide()\nif length(delta) > 0.30: hand.teleport(controller.pose)   // stuck or way behind\n```"
+    "```\n// every physics step\ndelta = controller.position - hand.position\nhand.velocity = clampLength(delta / fixedDt, maxSpeed)\nrot = controller.rotation * inverse(hand.rotation)\nif rot.w < 0: rot = -rot                          // turn the short way round\nhand.angularVelocity = clampLength(toAxis(rot) * toRadians(rot) / fixedDt, maxSpin)\nif length(delta) > 0.03: ghost.show(controller.pose) else: ghost.hide()\nif length(delta) > 0.30:                          // stuck or way behind\n    hand.drop()\n    if sweepIsClear(head.position, controller.position, handRadius):\n        hand.teleport(controller.pose)            // otherwise it waits on this side of the wall\n```"
    ],
    [
     "Common mistakes",
@@ -222,7 +222,7 @@
   "name": "UI in VR",
   "level": "core",
   "tagline": "Size by angle, place at arm's length or beyond, never glue it to the face",
-  "text": "Flat-screen UI rules break in a headset. A menu pinned to the camera follows every head motion, which feels like a smudge on your glasses and can cause discomfort; text that was 14 px on a monitor becomes a blur; and a panel at the wrong distance is too far to touch and too near to point at comfortably. Good VR UI lives in the world.\n\nWhat matters for legibility is ==angular size==: how many degrees of your view the text covers, multiplied by the headset's ==pixels per degree==. The demo computes both. A 24 mm label at 1.2 m covers about 1.15°, which at 20 pixels per degree is 23 display pixels tall, comfortable; push the same label to 4 m and it falls to 7 pixels and turns to mush. Double the distance, double the size.\n\nPlacement follows the body. Meta's design guidance suggests placing content about a meter away and slightly below eye level, putting touch interfaces within direct reach (around 42–46 cm), and avoiding the middle band of roughly 0.5–0.8 m, which is awkward for both touch and pointers. ==World-locked== or ==body-locked== panels that follow lazily are comfortable; ==head-locked== UI is reserved for brief, small notices.",
+  "text": "Flat-screen UI rules break in a headset. A menu pinned to the camera follows every head motion, which feels like a smudge on your glasses and can cause discomfort; text that was 14 px on a monitor becomes a blur; and a panel at the wrong distance is too far to touch and too near to point at comfortably. Good VR UI lives in the world.\n\nWhat matters for legibility is ==angular size==: how many degrees of your view the text covers, multiplied by the headset's ==pixels per degree==. The demo computes both. A 24 mm label at 1.2 m covers about 1.15°, which at 20 pixels per degree is 23 display pixels tall, comfortable; push the same label to 4 m and it falls to 7 pixels and turns to mush. Double the distance, double the size.\n\nPlacement follows the body. Meta's design guidance suggests placing content about a meter away and slightly below eye level, putting touch interfaces within direct reach (closer than about 46 cm), and avoiding the middle band of roughly 0.5–0.8 m, which is awkward for both touch and pointers. ==World-locked== or ==body-locked== panels that follow lazily are comfortable; ==head-locked== UI is reserved for brief, small notices.",
   "sections": [
    [
     "When to use it",
@@ -258,7 +258,7 @@
   "name": "Single-pass stereo",
   "level": "core",
   "tagline": "both eyes in one draw",
-  "text": "A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. A scene that costs 1,500 draw calls on a monitor costs 3,000 in a headset, at a higher frame rate. ==Single-pass stereo== draws both eyes at once: each draw is issued once with two instances (or through a ==multiview== extension), and the vertex shader picks the left or right eye matrix and render-target slice for each.\n\nIn the demo the per-eye version issues 404 calls and the single-pass version 202 for the same picture. The CPU cost of a frame becomes about the same as a flat game, which is why it is the default on Quest and PSVR2. Shaders and post effects must be written to support it, or they render into one eye only.",
+  "text": "A VR frame has two views, one per eye, and drawing the scene twice doubles every draw call and every state change on the CPU. A scene that costs 1,500 draw calls on a monitor costs 3,000 in a headset, at a higher frame rate. ==Single-pass stereo== draws both eyes at once: each draw is issued once with two instances (or through a ==multiview== extension), and the vertex shader picks the left or right eye matrix and render-target slice for each.\n\nIn the demo the per-eye version issues 404 calls and the single-pass version 202 for the same picture. The CPU then sends about as many calls as a flat game. The GPU still shades the pixels of both eyes, so it does not help a game that waits for the GPU. Shaders and post effects must be written to support it, or they render into one eye only.",
   "sections": [
    [
     "When to use it",
@@ -266,7 +266,7 @@
    ],
    [
     "Implementation example",
-    "```\n// one draw, two instances: instance 0 = left eye, 1 = right eye\nvertex(in v, instanceId):\n    eye = instanceId % 2\n    out.position = viewProj[eye] * model * v.position\n    out.layer    = eye                       // texture-array slice (or clip-space x offset for side-by-side)\ncpu: drawInstanced(mesh, instances = objectInstances * 2)\n```"
+    "```\n// one draw, two instances per object: even = left eye, odd = right eye\nvertex(in v, instanceId):\n    eye = instanceId % 2\n    obj = instanceId / 2                     // whole-number division: which object this is\n    out.position = viewProj[eye] * model[obj] * v.position\n    out.layer    = eye                       // texture-array slice (or clip-space x offset for side-by-side)\ncpu: drawInstanced(mesh, instances = objectInstances * 2)\n```"
    ],
    [
     "Common mistakes",
@@ -302,7 +302,7 @@
    ],
    [
     "Implementation example",
-    "```\n// per-tile shading rate, recomputed every frame from the gaze (or the lens center when fixed)\nfor tile in screenTiles:\n    angle = angleBetween(tile.centerDirection, gazeDirection)\n    tile.rate = angle < 8deg ? 1x1 : angle < 20deg ? 2x2 : 4x4\ngpu.setShadingRateImage(tiles)          // VRS / fragment density map / vendor foveation API\n```"
+    "```\n// per-tile shading rate, recomputed every frame from the gaze (or the lens center when fixed)\nfor tile in screenTiles:\n    angle = angleBetween(tile.centerDirection, gazeDirection)\n    tile.rate = angle < 8deg ? 1x1 : angle < 20deg ? 2x2 : 4x4    // some GPUs stop at 2x2\ngpu.setShadingRateImage(tiles)          // VRS / fragment density map / vendor foveation API\n```"
    ],
    [
     "Common mistakes",
@@ -342,7 +342,7 @@
   "name": "Reprojection and missed frames",
   "level": "deep",
   "tagline": "an old frame, turned to where your head is now",
-  "text": "A VR headset has to show a new image on every refresh, 72 to 120 times a second. When the game misses that deadline, showing the previous image again makes the whole world jump with your head, and that ==judder== is one of the fastest ways to make people sick. ==Reprojection== takes the last finished image and warps it to the newest head pose just before scan-out.\n\nRotation-only warps (==timewarp==) fix head turns but leave moving objects and positional motion stuttering, and the edges of the warped image have nothing to show; the demo's warped view has an empty strip where the old image did not reach. Motion-vector warps (Meta's ASW and AppSW, SteamVR Motion Smoothing, PSVR2 reprojection) also extrapolate moving objects, at the cost of warping artifacts. Reprojection is a safety net, not a frame rate: a game that leans on it all the time looks wobbly.",
+  "text": "A VR headset has to show a new image on every refresh, 72 to 120 times a second. When the game misses that deadline, showing the previous image again makes the whole world jump with your head, and that ==judder== is one of the fastest ways to make people sick. ==Reprojection== takes the last finished image and warps it to the newest head pose just before scan-out.\n\nRotation-only warps (==timewarp==) fix head turns but leave moving objects and positional motion stuttering, and the edges of the warped image have nothing to show; the demo's warped view has an empty strip where the old image did not reach. Motion-vector warps (Meta's ASW and AppSW, SteamVR Motion Smoothing) also extrapolate moving objects, at the cost of warping artifacts. Reprojection is a safety net, not a frame rate: a game that leans on it all the time looks wobbly.",
   "sections": [
    [
     "When to use it",
@@ -398,7 +398,7 @@
    ],
    [
     "Implementation example",
-    "```\nbudget = 1000 / refresh_hz - 1.5           # ms, margin for compositor\n\ndef adapt(gpu_ms):\n    global scale\n    if gpu_ms > 0.85 * budget: scale = max(0.7, scale - 0.05)\n    elif gpu_ms < 0.70 * budget: scale = min(1.3, scale + 0.02)\n    set_render_scale(scale)                  # eye buffer = panel * lens factor * scale\n```"
+    "```\nbudget = 1000 / refresh_hz - 1.5           # ms, margin for compositor\n\ndef adapt(gpu_ms):\n    global scale\n    if gpu_ms > 0.85 * budget: scale = max(0.7, scale - 0.05)\n    elif gpu_ms < 0.70 * budget: scale = min(1.3, scale + 0.02)\n    set_viewport_scale(scale / 1.3)          # draw into part of a buffer sized once for scale 1.3\n```"
    ],
    [
     "Common mistakes",

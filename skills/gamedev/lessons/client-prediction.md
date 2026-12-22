@@ -20,18 +20,29 @@ Any online game where a player controls a character through a server with notice
 
 Don't add prediction and reconciliation to turn-based, lockstep or local-only games, or when latency is so low (about 50 ms or less) that waiting for the server feels fine. If the engine already predicts (Unreal's CharacterMovementComponent, Netcode for Entities predicted ghosts), use it and write your own only for custom movement. Predict only the local player; other players are interpolated. If your movement runs through a physics engine that is not deterministic on a fixed step, prediction will correct constantly.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Shared movement code and fixed step: whether corrections happen at all. Fix this first.
+- State in the acknowledgement (velocity, grounded, timers, not only position): whether a replay starts from the truth.
+- Repeated inputs in each packet: corrections caused by packet loss.
+- A server input buffer of one or two ticks: corrections caused by jitter, at the price of that much latency.
+- Correction smoothing time and snap distance: how visible a correction is, not how often it happens.
+- Server rewind (lag compensation): 'I shot them and it did not count' is decided there, not in prediction.
+
 ## Targets and checks
 
-Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `Net PktLag` and `Net PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
+Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `NetEmulation.PktLag` and `NetEmulation.PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (about 200 ms).
+Predict only the local player (movement, firing, cooldowns), never other players, who are interpolated. Run the movement code as a deterministic function of state and input on a fixed tick, shared by client and server. Keep a ring buffer of unacknowledged inputs with sequence numbers; on each server update, reset to the server state, replay the buffered inputs, and blend any remaining position error out over about 100 ms. For hit detection, rewind other players on the server to the shooter's view time, capped at a maximum rewind (the highest ping you support plus the interpolation delay, about 250 ms).
 
-- **Unity:** Netcode for Entities: predicted ghosts (GhostAuthoringComponent > Predicted), PredictedSimulationSystemGroup, IInputComponentData with automatic rollback/resimulation; Netcode for GameObjects has no built-in prediction.
-- **Unreal:** CharacterMovementComponent client prediction via FSavedMove_Character and ServerMove/ClientAdjustPosition; Network Prediction plugin or the Mover plugin (UE 5.4+, still marked experimental) for custom pawns.
+- **Unity:** Netcode for Entities: set Default Ghost Mode on GhostAuthoringComponent to Owner Predicted for player characters, move them in PredictedSimulationSystemGroup and send input through IInputComponentData; rollback and resimulation are automatic. Netcode for GameObjects has no replay of inputs, only client anticipation (AnticipatedNetworkVariable, AnticipatedNetworkTransform), which suits single actions better than continuous movement.
+- **Unreal:** CharacterMovementComponent predicts and corrects already: add your own input or state by extending FSavedMove_Character and its network move data (moves travel in ServerMovePacked and ClientMoveResponsePacked). For custom pawns use the Network Prediction plugin (beta) or the Mover plugin (still marked experimental in 5.9).
 - **Godot:** No built-in prediction: buffer numbered inputs, replay on server snapshot from MultiplayerSynchronizer/RPCs, or use a community addon such as netfox.
 
 ## Traps
@@ -49,7 +60,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Client-Side Prediction and Server Reconciliation](https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html) (Gabriel Gambetta, 2017). The clearest walk-through with a live demo: predict locally, number your inputs, and replay unacknowledged ones when the server state arrives.
   - Verified fact: Tag every client input with a monotonic sequence number and keep a ring buffer of unacknowledged inputs.
   - Verified fact: On authoritative snapshot ack N: reset local state to server state at N, discard inputs <= N, and replay buffered inputs > N using the exact same deterministic movement step.
-- [Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization](https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf) (Yahn W. Bernier (Valve), 2001). The Half-Life paper that defined input prediction, shared movement code on client and server, and server-side lag compensation for hit detection.
 - [Lag Compensation](https://www.gabrielgambetta.com/lag-compensation.html) (Gabriel Gambetta, 2017). Why the server rewinds other players to what the shooter saw, and the 'shot behind cover' trade-off that comes with it.
 - ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Deterministic fixed-tick simulation, input prediction, rollback and resimulation in a shipped competitive shooter.
 - [I Shot You First: Networking the Gameplay of HALO: REACH](https://gdcvault.com/play/1014345/I-Shot-You-First-Networking) (David Aldridge (Bungie), 2011). How a console shooter decides what to predict, what to make authoritative and how to prioritize replication on limited bandwidth.

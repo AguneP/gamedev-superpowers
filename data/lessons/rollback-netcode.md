@@ -38,7 +38,7 @@ Rollback is a contract between the netcode and the game simulation. The simulati
 | Requirement | Why | Typical cost |
 | --- | --- | --- |
 | ==Deterministic== | Two machines must get the same result from the same inputs, or rollbacks desync | Fixed timestep, integer or fixed-point maths, seeded RNG, stable iteration order |
-| Cheap to save and load | A snapshot is taken every frame and loaded on every rollback | Plain arrays and structs; NetherRealm's talk describes moving state into flat, copyable memory |
+| Cheap to save and load | A snapshot is taken every frame and loaded on every rollback | Plain arrays and structs; NetherRealm spent one to two man-years on saving and restoring state, and leaned on memory copies and buffer swaps instead of fixing up pointers |
 | Cheap to step | Up to *N* extra frames per rendered frame | With an 8-frame window, simulation must run in about 1/9 of the frame |
 | Separate from presentation | Sounds and particles must not fire again during re-simulation | Effects are triggered from confirmed state, or de-duplicated by event id |
 
@@ -199,6 +199,7 @@ Most rollback games choose 1–3 frames and let players see the setting. Some ad
 
 - Tony Cannon, *GGPO: Good Game, Peace Out Rollback Network SDK* (open source): https://github.com/pond3r/ggpo
 - Michael Stallone, *8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2*, GDC 2018: https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback
+- Edgegap, a written summary of that talk with its numbers: https://edgegap.com/blog/game-backend-deep-dive-mortal-kombat-x-injustice-2-rollback
 - Infil, *Netcode [p1]: Fightin' Words*, 2020: https://words.infil.net/w02-netcode.html
 - Glenn Fiedler, *Deterministic Lockstep*: https://gafferongames.com/post/deterministic_lockstep/
 - Glenn Fiedler, *Floating Point Determinism*: https://gafferongames.com/post/floating_point_determinism/

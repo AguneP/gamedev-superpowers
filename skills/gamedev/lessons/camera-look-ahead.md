@@ -21,7 +21,7 @@ Do not use velocity-based look-ahead in games with frequent direction changes, s
 
 ## Targets and checks
 
-Log the screen distance ahead of the player in the facing direction and check it stays above the design value (for example 35% of the screen) while running. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths. Runnable recipes: [feel](../../game-verify/feel.md).
+Log the screen distance ahead of the player in the facing direction and check it stays above 60% of the screen while running at full speed. A camera locked on the player gives 50%, so a lower limit would pass without any look-ahead. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
@@ -29,9 +29,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Compute the camera target as player position plus a forward offset of 25-35% of the screen width in the facing direction. Switch the offset side only after the player moves a threshold (for example 70 px or 0.3 s) in the new direction. Smooth the camera toward the target with an exponential filter of 0.15-0.3 s (frame-rate independent: k = 1 - exp(-dt/tau)). Move vertically only when the player lands on a new height, or when they leave a vertical window. Draw the target, window and thresholds in a debug overlay.
 
-- **Unity:** Cinemachine Position Composer (Framing Transposer) has Lookahead Time, Lookahead Smoothing, Dead Zone and Soft Zone settings; use a Cinemachine Confiner 2D for level bounds.
+- **Unity:** Cinemachine Position Composer (Framing Transposer in version 2) has Lookahead Time, Lookahead Smoothing, Lookahead Ignore Y, Dead Zone and Hard Limits. Lookahead predicts from the target's motion, so it swings on quick turns; for a lead that waits for a committed turn, move the Screen Position yourself. Use a Cinemachine Confiner 2D for level bounds.
 - **Unreal:** Spring arm lag (bEnableCameraLag, CameraLagSpeed) smooths but does not lead; add the forward offset yourself in the camera manager or a custom camera component.
-- **Godot:** Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera's offset or a child target node.
+- **Godot:** Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera node, or the node it follows. Do not use Camera2D.offset for it: the offset view can go past the limits.
 
 ## Traps
 

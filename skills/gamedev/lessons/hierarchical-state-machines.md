@@ -22,21 +22,21 @@ Do not reach for an HFSM when the AI has under about five states with few shared
 
 ## Targets and checks
 
-Count transitions in the flat and hierarchical versions; the HFSM should need fewer as states grow. Write tests that fire each global interrupt from every leaf and check the machine returns to the same leaf afterward. Log the active path every tick and check onEnter and onExit calls pair up. Runnable recipes: [performance](../../game-verify/performance.md).
+Count transitions in the flat and hierarchical versions; the HFSM should need fewer as states grow. Write tests that fire each global interrupt from every leaf, once and twice in a row, and check the machine returns to the same leaf afterward. Log the active path every tick and check onEnter and onExit calls pair up. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement an HFSM: each state has parent, onEnter, onExit, update, and a list of transitions (event or condition -> target). Each tick, check transitions from the active leaf up to the root; the first match wins. On a transition, exit from the active leaf up to the lowest common ancestor, then enter down to the target (and its initial child). Support shallow history: a parent remembers its last active child and re-enters it when targeted with history. Put global interrupts (stun, death) on the root. Debug view: the active path from root to leaf, the transition taken and its trigger, transition count.
+Implement an HFSM: each state has parent, onEnter, onExit, update, and a list of transitions (event or condition -> target). Each tick, check transitions from the active leaf up to the root; the first match wins. On a transition, exit from the active leaf up to the lowest common ancestor, then enter down to the target (and its initial child). Support two kinds of history: a parent remembers its last active child and re-enters it when targeted with history, and a global interrupt stores the exact leaf it interrupted so it can return there. Put global interrupts (stun, death) on the root, and let the interrupt state handle its own event (a hit while stunned restarts the timer), so it never stores itself. Debug view: the active path from root to leaf, the transition taken and its trigger, transition count.
 
 - **Unity:** Animator controllers support sub-state machines, but use them for animation, not AI. For AI logic write a small HFSM in C#, or use Unity's Behavior package (graph-based). Draw the active state path with Handles.Label in OnDrawGizmos.
-- **Unreal:** State Tree is Unreal's hierarchical state machine (states with child states, transitions, enter conditions and tasks) and is the recommended tool for this; the Gameplay Debugger shows the active state path.
+- **Unreal:** State Tree is what Epic calls a general-purpose hierarchical state machine: states with child states, transitions, enter conditions and tasks. It has no built-in 'return to where I was', so store the interrupted state yourself. The StateTree Debugger shows which states ran and why.
 - **Godot:** No built-in HFSM for logic; write state nodes as children of state nodes in the scene tree and dispatch from the deepest active one. AnimationNodeStateMachine nests machines for animation.
 
 ## Traps
 
-Nesting too deep: past three levels nobody can tell which parent handled an event. Putting transitions on children that belong on the parent, which brings back the duplication. Forgetting to run onExit for every state between the leaf and the common ancestor, so a child's timers or effects leak. Re-entering a parent from the top (its initial child) when you meant to resume (history). Using the hierarchy for code reuse only, when the states do not really share transitions.
+Nesting too deep: past three levels nobody can tell which parent handled an event. Putting transitions on children that belong on the parent, which brings back the duplication. Forgetting to run onExit for every state between the leaf and the common ancestor, so a child's timers or effects leak. Re-entering a parent from the top (its initial child) when you meant to resume (history). Letting an interrupt fire while it is already active, so the state it remembers is itself and the character never gets out. Using the hierarchy for code reuse only, when the states do not really share transitions.
 
 ## In VR
 

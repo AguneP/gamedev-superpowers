@@ -109,7 +109,7 @@
   "name": "Modular environment kits",
   "level": "core",
   "tagline": "Build a reusable wall kit that snaps together without seams.",
-  "text": "Building every room of a game by hand would take forever, so environment artists build a ==modular kit==: a set of walls, floors, doorways and corners that snap together like construction pieces. Skyrim's dungeons were built this way from a few kits reused across hundreds of spaces. The kit only works if every piece fits every other one.\n\nA ==grid== places the ==pivots==; it does not make the meshes meet. If walls snap every 2 m but each mesh is 1.96 m wide, every joint leaves a 4 cm crack that leaks light. The demo shows exactly that: matching left-edge pivots, one grid step apart, and the gap or overlap you get from the mesh width. The rules are dull and essential: one grid unit for the project, consistent pivot corners, widths in whole multiples of the unit, and a test of a straight run and a corner in the engine, not just in the modeling tool.",
+  "text": "Building every room of a game by hand would take forever, so environment artists build a ==modular kit==: a set of walls, floors, doorways and corners that snap together like construction pieces. Skyrim's dungeons were built this way: two artists made seven kits, and the level designers turned them into more than 400 interiors. The kit only works if every piece fits every other one.\n\nA ==grid== places the ==pivots==; it does not make the meshes meet. If walls snap every 2 m but each mesh is 1.96 m wide, every joint leaves a 4 cm crack that leaks light. The demo shows exactly that: matching left-edge pivots, one grid step apart, and the gap or overlap you get from the mesh width. The rules are dull and essential: one grid unit for the project, consistent pivot corners, widths in whole multiples of the unit, and a test of a straight run and a corner in the engine, not just in the modeling tool.",
   "sections": [
    [
     "When to use it",
@@ -185,7 +185,7 @@
    ],
    [
     "Implementation example",
-    "```\nTRIMS = {'brick': (0, 48), 'cornice': (48, 16), 'pipe': (64, 8), 'base': (72, 56)}  # y, height in px\nSHEET = 256                                   # sheet height in px\n\ndef uv_for(piece, strip, texel_density):\n    y, h = TRIMS[strip]\n    v0, v1 = y / SHEET, (y + h) / SHEET\n    u_len = piece.length_m * texel_density / SHEET   # tiles past 1.0\n    return (0, v0), (u_len, v1)\n```"
+    "```\nTRIMS = {'brick': (0, 48), 'cornice': (48, 16), 'pipe': (64, 8), 'base': (72, 56)}  # y, height in px\nSHEET = 256                                   # the sheet is 256 x 256 px\n\ndef uv_for(piece, strip, texel_density):\n    y, h = TRIMS[strip]\n    v0, v1 = y / SHEET, (y + h) / SHEET\n    u_len = piece.length_m * texel_density / SHEET   # tiles past 1.0\n    return (0, v0), (u_len, v1)\n```"
    ],
    [
     "Common mistakes",
@@ -213,7 +213,7 @@
   "name": "Topology for deformation",
   "level": "core",
   "tagline": "Put the edge loops where the mesh bends",
-  "text": "A character mesh can look perfect in its rest pose and fall apart the moment the arm bends: the elbow pinches, the inside of the joint collapses like a crushed straw. Engines move each vertex as a weighted blend of the bones near it (==linear blend skinning==), and that blend can only bend the surface where there are vertices to bend. ==Topology== decides where those are.\n\nThe demo bends the same arm two ways. With one ring of edges at the elbow, that ring takes the whole fold and the joint loses half its thickness. With several ==edge loops== spread across the joint, each ring turns a little and the arm keeps its volume. Modelers put three or so loops at elbows and knees, run loops around the shoulder in the direction it stretches, and keep long faces where nothing bends to save triangles.\n\nTopology cannot fix everything. Linear blend skinning still shrinks joints that twist (the candy-wrapper effect at the wrist) and bends that go past about 90 degrees, so games add helper bones, corrective blend shapes or dual-quaternion skinning on top.",
+  "text": "A character mesh can look perfect in its rest pose and fall apart the moment the arm bends: the elbow pinches, and the inside of the joint collapses like a crushed straw. Engines move each vertex as a weighted blend of the bones near it (==linear blend skinning==). A vertex that follows two bones half and half lands on the straight line between two positions, and that line cuts the corner. At a bend of 120 degrees, a ring of such vertices is only half as thick as before.\n\n==Topology==, the way the edges run, decides how far that damage spreads. The demo bends the same arm two ways. With one ring of edges at the elbow, the whole limb tapers toward the thin spot. With extra ==edge loops== on both sides, the arm keeps its width up to the joint and the bend looks round. So modelers put about three loops at elbows and knees, run loops around the shoulder in the direction it stretches, and keep long faces where nothing bends to save triangles.\n\nMore loops do not cure the thin middle, because a ring in the middle still follows both bones half and half. The usual cure is a ==helper bone== at the elbow that turns half the angle: tie the middle loop to it, and that ring keeps its full size. A twisting wrist needs ==twist bones== for the same reason, or it closes like a candy wrapper. Corrective blend shapes and dual-quaternion skinning help too. All of these cost extra work in the rig, so spend them on joints the player sees up close.",
   "sections": [
    [
     "When to use it",
@@ -221,11 +221,11 @@
    ],
    [
     "Implementation example",
-    "```\n# range-of-motion check: thinnest ring of the joint vs. rest pose\nfor pose in rom_poses:                    # elbow 0..140 deg etc.\n    skin(mesh, pose)                       # linear blend skinning\n    for ring in joint_rings:\n        ratio = ring.min_diameter() / ring.rest_diameter\n        assert ratio > 0.6, (pose, ring)     # pinch threshold\n```"
+    "```\n# range-of-motion check: thinnest ring of the joint vs. rest pose\nfor pose in rom_poses:                    # elbow 0..140 deg etc.\n    skin(mesh, pose)                       # linear blend skinning\n    for ring in joint_rings:\n        ratio = ring.min_diameter() / ring.rest_diameter\n        assert ratio > 0.6, (pose, ring)     # pinch threshold\n# a ring weighted half and half keeps cos(bend / 2): 71% at 90 deg, 50% at 120 deg\n```"
    ],
    [
     "Common mistakes",
-    "One loop exactly on the joint, which folds in half. Dense, even loops over the whole limb, which cost triangles and still pinch if weights jump. Weights that switch from one bone to the next across a single edge. Fixing a twist collapse with more loops when it needs a twist bone."
+    "One loop exactly on the joint, so the whole limb tapers toward it. Adding loop after loop while the middle one still follows both bones half and half: it stays as thin as before. Dense, even loops over the whole limb, which cost triangles and still pinch if weights jump. Weights that switch from one bone to the next across a single edge. Fixing a twist collapse with more loops when it needs a twist bone."
    ]
   ],
   "related": [

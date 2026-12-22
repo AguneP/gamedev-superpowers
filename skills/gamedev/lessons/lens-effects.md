@@ -20,6 +20,18 @@ Use a light vignette almost anywhere to frame the shot. Use grain for a filmic o
 
 Do not use aberration and grain as a constant layer in UI-heavy or text-heavy games. Do not stack strong versions of all three at once. Never ship any of them without an off switch.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- UI order: fringes and grain on text come from drawing the interface before this pass.
+- Bit depth and dither: banding is a precision problem that grain only covers.
+- Strength and falloff: how early in the frame the effect starts.
+- Grain size: one pixel reads as film, larger reads as compression.
+- Upscaling and sharpening: both exaggerate grain added before them.
+- Exposure and grading: a vignette cannot fix a frame with no focus.
+- Player options: some people switch all three off.
+
 ## Targets and checks
 
 Measure the fringe in a screenshot of a white edge at the corner: at default settings it should be 1-2 px at 1080p and zero at the center. Capture two consecutive frames and diff them: grain must change every frame. Check the UI in a capture: it must have no fringes and no grain. Confirm each effect has its own option in the settings menu and that turning it off restores the clean frame exactly. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -28,11 +40,11 @@ Measure the fringe in a screenshot of a white edge at the corner: at default set
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; default max fringe 1-2 px at the corners at 1080p, scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2, default under 1 stop at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. Expose each as a separate player option with an off switch. Do not apply any of them to UI.
+Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; start with 1 px per channel at the corners at 1080p, a 2 px fringe, and scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2 with k = 0.3, which is 0.76 stops at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. After the sRGB encode add triangular noise of +-1/255 to remove the banding that grain leaves. Expose each as a separate player option with an off switch. Do not apply any of them to UI.
 
 - **Unity:** URP and HDRP Volume overrides: Chromatic Aberration (Intensity), Vignette (Color, Center, Intensity, Smoothness, Rounded), Film Grain (Type, Intensity, Response). Expose them in your options menu by setting `override.active` or the intensity on the Volume profile from script.
 - **Unreal:** Post Process Volume > Lens > Chromatic Aberration (Intensity, Start Offset), Image Effects > Vignette Intensity, Film Grain (Intensity, Shadows/Midtones/Highlights response, Texel Size). Toggle per player through a post-process settings struct on the camera or `r.SceneColorFringeQuality 0`.
-- **Godot:** No built-in chromatic aberration or grain in Godot 4.4; write them as a canvas_item shader on a full-screen ColorRect reading `hint_screen_texture`, or as a CompositorEffect. Keep UI on a separate CanvasLayer above it.
+- **Godot:** No built-in chromatic aberration, vignette or grain; write them as a canvas_item shader on a full-screen ColorRect reading `hint_screen_texture`, or as a CompositorEffect. Keep UI on a separate CanvasLayer above it. For banding alone, turn on Rendering > Anti Aliasing > Quality > Use Debanding.
 
 ## Traps
 
@@ -46,11 +58,13 @@ Skip chromatic aberration and vignette as constant layers in VR: the headset's l
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Realistic Film Grain Rendering](https://www.ipol.im/pub/art/2017/192/) (Alasdair Newson, Julie Delon, Bruno Galerne, 2017). How real film grain arises from silver halide crystals and a physically based model for it, with an online demo; the reference for what game grain approximates.
+- [Realistic Film Grain Rendering](https://www.ipol.im/pub/art/2017/192/) (Alasdair Newson, Noura Faraj, Bruno Galerne, Julie Delon, 2017). How real film grain arises from silver halide crystals and a physically based model for it, with an online demo; the reference for what game grain approximates.
+- [Film Grain, 3D Game Shaders For Beginners](https://lettier.github.io/3d-game-shaders-for-beginners/film-grain.html) (David Lettier, 2019). A few lines of shader with before and after pictures. The same guide has a page on chromatic aberration.
 - [Chromatic Aberration Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-chromatic-aberration.html) (Unity Technologies, 2025). Intensity only, with a note that the effect is strongest at the edges: a typical engine implementation.
 - [Film Grain Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Film-Grain.html) (Unity Technologies, 2025). Grain types (thin, medium, large and custom textures), intensity and the Response setting that keeps grain out of highlights.
 - [Vignette Volume Override reference for URP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-vignette.html) (Unity Technologies, 2025). Intensity, smoothness, center and the rounded option, which shows the usual controls for a vignette.
-- [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/) (Ellis, Ford-Williams, Hamilton and others, 2012). The checklist studios use for player options; visual effects that some players cannot tolerate should be adjustable or removable.
+- [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/) (Ellis, Ford-Williams, Hamilton and others, 2012). A checklist for player options. It asks for a way to turn off moving backgrounds and to avoid flicker; treat strong lens effects the same way.
+- [Post Process Effects in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine) (Epic Games, 2025). What the chromatic aberration, vignette and film grain settings of a Post Process Volume do, one line each.
 
 Shipped games:
 

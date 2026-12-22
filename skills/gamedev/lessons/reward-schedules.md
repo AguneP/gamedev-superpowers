@@ -22,13 +22,13 @@ Don't use random drops for items the player must have to finish the game; use a 
 
 ## Targets and checks
 
-Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate must match the design, and the longest miss streak must never exceed the guarantee, ceil(2.5/p). For p = 0.05 pure random leaves about 7.7% of players with nothing after 50 tries (0.95^50); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI. Runnable recipes: [feel](../../game-verify/feel.md).
+Run a Monte Carlo test with 1,000,000 simulated players: the measured drop rate, pity included, must match the promised rate r, and the longest miss streak must never exceed the guarantee, ceil(2.5/r). For r = 0.05 pure random leaves about 7.3% of players with nothing after 51 tries (0.95^51); with pity that must be 0%. Add a test that saving and reloading, or reloading mid-roll, cannot change the next result. Log the pity counter and show it in the UI. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Give each drop table a base chance p and a pity rule: after each miss add p·0.5 to the chance (capped at 1) and guarantee the drop after ceil(2.5/p) misses, reset on a hit; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.
+Start from the average drop rate r the design promises. Use a flat base chance for the first 1/r misses, then add half the base after each further miss, guarantee the drop after ceil(2.5/r) misses, and reset on a hit. Pity adds drops, so solve the base numerically until the average equals r: for r = 5% the base is about 2.9%, and using 5% as the base gives 6.7%; key the RNG per player and table so it cannot be rerolled by reloading, show progress toward the guarantee in the UI, and never sell randomized rewards for real money without published odds.
 
 - **Unity:** Drop tables as ScriptableObjects; System.Random or Unity.Mathematics.Random seeded per player and table; persist pity counters with your save system.
 - **Unreal:** Loot tables in DataTables (row = item, weight); FRandomStream seeded per table; pity counters on the PlayerState or SaveGame object.
@@ -36,7 +36,7 @@ Give each drop table a base chance p and a pity rule: after each miss add p·0.5
 
 ## Traps
 
-Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work.
+Adding pity on top of the planned drop rate, which quietly raises it. Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work.
 
 ## In VR
 
@@ -51,4 +51,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?](https://doi.org/10.1016/S0165-0173(98)00019-8) (Kent C. Berridge, Terry E. Robinson, 1998). Argues dopamine signals 'wanting' (incentive salience) rather than pleasure: the useful correction to 'dopamine hit' talk.
 - [Video game loot boxes are linked to problem gambling: Results of a large-scale survey](https://doi.org/10.1371/journal.pone.0206767) (David Zendle, Paul Cairns, 2018). Survey of 7,422 gamers: loot-box spending correlated with problem-gambling severity. Read before shipping paid random rewards.
 - [Video game loot boxes are psychologically akin to gambling](https://doi.org/10.1038/s41562-018-0360-1) (Aaron Drummond, James D. Sauer, 2018). Checks loot boxes in 22 games against the psychological criteria for gambling.
-- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 12 The Player's Mind Is Driven by the Player's Motivation; Ch. 14 Game Mechanics Must Be in Balance). Intrinsic vs. extrinsic motivation and how rewards should be paced.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 11 The Player's Mind Is Driven by the Player's Motivation; Ch. 13 Game Mechanics Must Be in Balance). Intrinsic vs. extrinsic motivation and how rewards should be paced.

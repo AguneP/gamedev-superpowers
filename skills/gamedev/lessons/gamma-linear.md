@@ -20,9 +20,21 @@ Always for 3D rendering. Gamma-space workflows only survive on very old hardware
 
 Do not switch a 2D-only or unlit project to a linear workflow just because 3D projects do it: a game that never lights anything and only draws sprites can stay in gamma space. Some old targets cannot do linear (very old mobile OpenGL ES or WebGL 1); there, stay in gamma and compensate. Do not change the color space mid-project without retuning, because every color changes. If the image looks too dark or too bright, check texture sRGB flags and double conversions before touching lights.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Project color space: whether light adds up correctly at all.
+- Texture flags: a data map marked as color reads far too low, a color map marked as data looks washed out.
+- Double conversion: a manual power curve on top of the hardware one.
+- Tone mapping and exposure: change contrast and brightness after the light is right.
+- Render target format: an 8-bit linear target bands in the dark.
+- Interface blending: transparent panels look lighter in linear than in the mockup.
+- Display and capture settings: HDR output or an editor preview can differ from the build.
+
 ## Targets and checks
 
-Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out. Runnable recipes: [visual](../../game-verify/visual.md).
+Blend test: draw a 50% white over black with a linear pipeline and assert the output pixel is about 188 in sRGB (128 would mean gamma-space blending). Round trip test: turn tone mapping, exposure and post effects off, draw a mid-gray unlit texture and assert the output pixel equals the source within 1; a different value means a double conversion. Script a list of all textures and assert that those named normal, ORM, mask, roughness or metallic have sRGB off and all color textures have it on. Compare two overlapping lights in a screenshot: the overlap should be brighter but not blown out. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
@@ -32,7 +44,7 @@ Use the engine's linear color space; mark albedo, emissive and UI color textures
 
 - **Unity:** Player Settings → Color Space = Linear; texture import 'sRGB (Color Texture)' on for color, off for data.
 - **Unreal:** Linear by default; texture sRGB checkbox (off for masks, normal maps use the Normalmap compression).
-- **Godot:** Linear lighting by default in 3D; import flags for sRGB vs normal/roughness maps.
+- **Godot:** 3D light is linear by default, while 2D blends stored values unless the HDR 2D viewport setting is on. In a custom shader mark every color texture and color uniform with the hint `source_color`; leave it off for normal, roughness and mask textures.
 
 ## Traps
 

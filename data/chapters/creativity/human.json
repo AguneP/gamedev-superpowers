@@ -45,7 +45,7 @@
   "name": "Creative constraints",
   "level": "intro",
   "tagline": "tight limits spark original mechanics",
-  "text": "A blank page with infinite options is where projects stall: every genre, every art style, every mechanic is still possible, so nothing gets made. ==Creative constraints== (one button, four colors, a single room, a 48-hour jam) cut the search space so you stop debating what to make and start finding what makes one interaction good.\n\nIn the demo the top lane leaves eight open choices, thousands of possible games and none started; the bottom lane fixes one button, one rule and four colors and is playable at once. A 2019 review of research on creativity under constraints by Acar, Tarakci and van Knippenberg found the same pattern: limits often help, up to a point. Downwell's gunboots and Papers, Please's single booth came from taking choices away until one core idea had to carry the game.\n\nThe cost is the wrong constraint. A limit only helps if it points at something worth exploring; pick constraints that force a decision about the core, not ones that only remove polish.",
+  "text": "A blank page with infinite options is where projects stall: every genre, every art style, every mechanic is still possible, so nothing gets made. ==Creative constraints== (one button, four colors, a single room, a 48-hour jam) cut the search space so you stop debating what to make and start finding what makes one interaction good.\n\nIn the demo the top lane leaves eight open choices, thousands of possible games and none started; the bottom lane fixes one button, one rule and four colors and is playable at once. A 2019 review of research on creativity under constraints by Acar, Tarakci and van Knippenberg found the same pattern: limits often help, up to a point. Downwell needs three buttons, and in Papers, Please you never leave one booth. In both, one core idea carries the whole game.\n\nThe cost is the wrong constraint. A limit only helps if it points at something worth exploring; pick constraints that force a decision about the core, not ones that only remove polish.",
   "sections": [
    [
     "When to use it",
@@ -79,7 +79,7 @@
    ]
   ],
   "brain": {
-   "fact": "A cross-disciplinary review of 145 empirical studies found that moderate, well-defined input and process constraints systematically increase creative output by preventing option overload and steering search away from obvious clichés.",
+   "fact": "A review of 145 studies found that people, teams and companies create more with a healthy dose of constraints, and that too many of them stifle it.",
    "source": {
     "kind": "paper",
     "title": "Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review",
@@ -159,7 +159,7 @@
    ],
    [
     "Implementation example",
-    "SCAMPER + Verb Matrix workshop (30 minutes).\n\n```\nSubstitute:  What if ammo is your health bar?\nCombine:     Card drafting + real-time bullet hell?\nReverse:     You build the dungeon while heroes raid it.\nEliminate:   A stealth game with no vision cones — only sound.\nFilter rule: Keep ~85% familiar readability + ~15% rule-breaking twist.\n```"
+    "SCAMPER + Verb Matrix workshop (30 minutes).\n\n```\nSubstitute:  What if ammo is your health bar?\nCombine:     Card drafting + real-time bullet hell?\nReverse:     You build the dungeon while heroes raid it.\nEliminate:   A stealth game with no vision cones — only sound.\nFilter rule: Keep one game everybody can read, and change one rule that matters every minute.\n```"
    ],
    [
     "Common mistakes",
@@ -204,7 +204,7 @@
   "name": "Systemic toys & emergence",
   "level": "core",
   "tagline": "simple overlapping rules create stories you never scripted",
-  "text": "In a scripted puzzle, key A opens door A and every other experiment fails silently. In a ==systemic game==, objects share consistent properties (wood burns, metal conducts, water puts out fire, wind spreads it), so a handful of rules multiply into hundreds of solutions nobody scripted. That is ==emergent play==, and the Breath of the Wild team described building their whole game on a \"chemistry engine\" of this kind.\n\nIn the demo the top room has one scripted solution; in the bottom room every material reacts, and the counter of unplanned reactions keeps climbing. Players remember stories they invented far longer than ones they were told.\n\nThe cost is control and testing. Systems produce exploits and broken sequences, and a rule set too large to predict feels random. Keep the rule matrix small and readable, so players can guess what will happen before they try.",
+  "text": "In a scripted puzzle, key A opens door A and every other experiment fails silently. In a ==systemic game==, objects share consistent properties (wood burns, metal conducts, water puts out fire, wind spreads it), so a handful of rules multiply into hundreds of solutions nobody scripted. That is ==emergent play==, and the Breath of the Wild team described building their whole game on a \"chemistry engine\" of this kind.\n\nIn the demo the top room has one scripted solution; in the bottom room every material reacts, and the counter of unplanned reactions keeps climbing. Players tell each other what happened to them, because nobody else's game went quite the same way.\n\nThe cost is control and testing. Systems produce exploits and broken sequences, and a rule set too large to predict feels random. Keep the rule matrix small and readable, so players can guess what will happen before they try.",
   "sections": [
    [
     "When to use it",
@@ -247,7 +247,8 @@
     "venue": "American Psychologist 55(1)",
     "doi": "10.1037/0003-066x.55.1.68",
     "why": "Foundational paper on why autonomy and felt competence power lasting intrinsic motivation."
-   }
+   },
+   "caveat": "The paper is about motivation in general, not about games. That systemic play feeds autonomy is our reading of it."
   }
  },
  {

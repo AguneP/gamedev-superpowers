@@ -22,7 +22,7 @@ Don't use fixed-point for rendering, UI, audio effects, or any code whose result
 
 ## Targets and checks
 
-Unit test every operation against double precision over the expected range, and require an error below one unit of the last place (2^-16 for 16.16). Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0. Runnable recipes: [performance](../../game-verify/performance.md), [determinism](../../game-verify/determinism.md).
+Unit test every operation against double precision over the expected range, and require an error of at most one unit of the last place (2^-16 for 16.16) for add, subtract, multiply and divide. Give sine and atan2 their own limit: a 4096-entry table with linear interpolation is good to about 3e-7, which is one unit in 16.16 but more than a thousand units with 32 fractional bits. Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0. Runnable recipes: [performance](../../game-verify/performance.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
@@ -36,7 +36,7 @@ Introduce a Fixed type for all simulation state: int64 storage with 32 fractiona
 
 ## Traps
 
-Multiplying two 32-bit fixed values in 32 bits, which overflows for anything above 1.0 x 1.0 in magnitude ranges. Picking one scale for everything, so world positions overflow while small velocities round to zero. Converting from float at runtime inside the simulation, which brings back float differences. Mixing signed shifts and rounding modes across compilers. Building the lookup table at startup with the platform sin(), which can differ by machine, instead of shipping it as data. Note that the released Linux DOOM source divides via double in FixedDiv2, so even classic 'fixed-point' code is not automatically float-free.
+Multiplying two 16.16 values in 32 bits, which overflows as soon as the result reaches 0.5, because the raw product carries 32 fractional bits. Picking one scale for everything, so world positions overflow while small velocities round to zero. Converting from float at runtime inside the simulation, which brings back float differences. Mixing signed shifts and rounding modes across compilers. Building the lookup table at startup with the platform sin(), which can differ by machine, instead of shipping it as data. Note that the released Linux DOOM source divides via double in FixedDiv2, so even classic 'fixed-point' code is not automatically float-free.
 
 ## In VR
 

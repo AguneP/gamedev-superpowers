@@ -22,15 +22,15 @@ Do not add dynamic resolution to a CPU-bound game: set the scale to 0.5 and if f
 
 ## Targets and checks
 
-First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; under 20% means another bottleneck. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Assert GPU ms stays under about 90% of the budget, the scale never goes below your minimum (for example 0.6), and the scale reverses direction no more than a few times per minute (no pumping). Take a screenshot and check that the UI is still sharp at native resolution. Runnable recipes: [performance](../../game-verify/performance.md).
+First check that GPU time responds: at scale 0.7 only 49% of the pixels are shaded, so a pixel-bound frame should drop clearly; separate fixed GPU work from pixel cost. Run a 60 s stress scene with spikes and log render scale and GPU ms per frame. Check that the scale holds steady between thresholds, falls above the high threshold and recovers below the low one. Report missed deadlines at minimum scale. Check that the scale never goes below your minimum (for example 0.6), and a steady workload does not cause repeated oscillations. Take a screenshot and check that the UI is still sharp at native resolution. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and bias texture mip selection by log2(renderScale) so textures do not blur.
+Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and, only if the engine or upscaler does not already handle it, start with a texture mip bias of log2(renderScale) so textures do not blur.
 
-- **Unity:** URP/HDRP asset Render Scale; Camera Allow Dynamic Resolution + ScalableBufferManager.ResizeBuffers(); Quest: OVRManager Enable Dynamic Resolution with min/max scale.
+- **Unity:** URP asset Render Scale for fixed scaling. Use HDRP Dynamic Resolution settings in HDRP; Camera Allow Dynamic Resolution + ScalableBufferManager.ResizeBuffers(); Quest: OVRManager Enable Dynamic Resolution with min/max scale.
 - **Unreal:** r.ScreenPercentage; r.DynamicRes.OperationMode 2 with r.DynamicRes.MinScreenPercentage / MaxScreenPercentage and r.DynamicRes.FrameTimeBudget. On PC, UGameUserSettings::RunHardwareBenchmark then ApplyHardwareBenchmarkResults picks starting scalability levels.
 - **Godot:** Project Settings → Rendering → Scaling 3D → Scale; set Viewport.scaling_3d_scale at runtime from your own GPU-time controller.
 

@@ -15,7 +15,7 @@
    "Move ExplodingBarrel underneath FlyingLivingActor and disable its flight movement flag inside the constructor",
    "Duplicate the entire inheritance hierarchy into a parallel PropTree with its own separate Health implementation"
   ],
-  "why": "Rigid single-inheritance trees break whenever two unrelated branches share a trait (the diamond/gorilla-banana problem). Flat component composition lets designers assemble barrels, bosses, or flying barrels from the exact same tested parts.",
+  "why": "A single-inheritance tree breaks as soon as two unrelated branches need the same trait: each object can only sit in one branch. Flat component composition lets designers assemble barrels, bosses, or flying barrels from the exact same tested parts.",
   "practice": [
    {
     "question": "A single PlayerController script has grown to 3,200 lines owning input, physics, inventory, audio cues, and save serialization—and every PR causes merge conflicts or subtle regressions. How should you refactor it?",
@@ -35,16 +35,16 @@
    "Isolate weapon constants in a tiny standalone C++ DLL so designers trigger fast 10-second rebuilds",
    "Expose weapon floats through runtime console cvars saved into an override config after each session"
   ],
-  "why": "Separating behavior (code) from content/tuning (data) multiplies iteration speed: designers balance live in seconds while programmers keep logic clean and generic.",
+  "why": "Separating behavior (code) from content/tuning (data) multiplies iteration speed: designers balance live in seconds while programmers keep logic clean and generic. A small DLL still needs an engineer and a build, and console variables are saved per machine, so nobody checks them and the change never reaches the team.",
   "practice": [
    {
     "question": "A designer renames 'sword_iron' to 'blade_iron' in the item spreadsheet, silently breaking 12 quests and wiping the weapon out of live player save files that referenced the string name. What prevents rename breakage?",
     "answers": [
-     "Reference assets by immutable GUIDs/numeric IDs and validate all cross-references in CI",
-     "Keep string keys immutable once shipped and restrict renames to localized display-name columns",
-     "Maintain a legacy alias lookup table in runtime code that remaps renamed item strings on load"
+     "Give each item an ID that never changes, rename only its display name, and check every reference on import",
+     "Refer to items by their row number in the sheet, because a row keeps its place when the name in it changes",
+     "When a name is not found, look for the item with the most similar name and use that one instead"
     ],
-    "why": "Human-readable labels always change during production and localization. Decoupling stable immutable IDs from display names—and validating every cross-reference in CI—stops silent broken references before they ship."
+    "why": "A name is for people and will change; an ID is for the machine and must not. Row numbers shift as soon as someone inserts or sorts a row, and a guess by similar name can hand the player the wrong item without any error. The import check catches a broken reference before it ships."
    }
   ]
  },
@@ -64,7 +64,7 @@
      "Throttle OnDamageTaken globally with a per-frame cooldown so only one reflect triggers per tick",
      "Dispatch reflective damage asynchronously on a worker thread so each hit gets its own call stack"
     ],
-    "why": "Synchronous event buses turn cyclic gameplay interactions into unbounded recursion and muddled mid-mutation state. Deferring newly emitted events to the next dispatch pass (or guarding re-entry/source tags) keeps control flow flat and deterministic."
+    "why": "Synchronous event buses turn cyclic gameplay interactions into unbounded recursion and muddled mid-mutation state. Deferring new events to the next pass keeps the stack flat, but on its own it only turns the crash into an exchange that goes on frame after frame. The guard ends it: mark reflected damage so that it is never reflected again."
    }
   ]
  },
@@ -82,7 +82,7 @@
     "answers": [
      "Capture a compact snapshot of the affected pre-edit heightmap region inside the command payload",
      "Log the inverse brush stroke parameters and re-run terrain erosion to approximate prior elevation",
-     "Maintain a full copy of the active terrain chunk on disk before starting any multi-vertex stroke"
+     "Store the highest point of the region before the stroke, so undo can raise the ground back to it"
     ],
     "why": "Algebraic inverses only work for bijective edits (like `translate +5` / `-5`). Non-invertible edits require storing a compact delta memento of the overwritten region before applying the change."
    }
@@ -91,9 +91,9 @@
  "game-state-stack": {
   "question": "After 'open inventory, pause, unpause', enemies attack the player behind the inventory screen. Your pause menu sets paused = false when closed. What design change removes this class of bug?",
   "answers": [
-   "Derive update gating from a screen stack where top states decide, not shared booleans",
-   "Have the inventory write paused = true every frame while open so it overrides unpause",
-   "Use Time.timeScale for the inventory and a separate boolean flag for the pause menu"
+   "Keep the screens on one stack and run gameplay only if no screen above it blocks updates",
+   "Have the inventory write paused = true every frame while it is open, so it overrides the unpause",
+   "Use Time.timeScale for the inventory and a separate true or false flag for the pause menu"
   ],
   "why": "Two screens each writing one global flag will always disagree in some order. A stack gives one answer: gameplay runs only if no state above it blocks updates. Rewriting the flag every frame or splitting it hides the race."
  },
@@ -144,7 +144,7 @@
    "Mark every Unit method inline and replace virtual calls with templates on the 384-byte heap layout",
    "Pre-sort the 384-byte heap pointers by world cell each frame so nearby units visit RAM in order"
   ],
-  "why": "Fetching 384 bytes over RAM (~80-100 ns) just to read 16 bytes of position/velocity wastes ~95% of memory bandwidth. Contiguous SoA buffers saturate L1 cache lines, engage hardware prefetchers, and unlock SIMD vectorization.",
+  "why": "The CPU loads a 64-byte line for each unit and uses 16 bytes of it, and the next unit is somewhere else in memory. With the hot fields packed, every byte of a line is used, the next line is easy to predict, and the compiler can move eight units with one instruction. Inlining does not change what is loaded, and sorting pointers does not make the units smaller.",
   "practice": [
    {
     "question": "A projectile loop iterates over a 50,000-element pool where 85% of slots are inactive, branching on if (p.alive) every iteration and triggering heavy branch mispredictions. How does DOD remove the branch?",
@@ -153,7 +153,7 @@
      "Keep a separate boolean alive-bitmask array and pre-scan 64 slots at a time before updating",
      "Replace the branch with a virtual Update() call on an EmptyBullet stub stored in dead slots"
     ],
-    "why": "Iterating dead slots wastes both cache bandwidth and branch-predictor accuracy. Dense active-prefix compaction makes the hot loop branchless and touches zero dead memory."
+    "why": "Iterating dead slots wastes both cache bandwidth and branch-predictor accuracy. With the live ones packed at the front, the loop has no branch and touches no dead memory. A bit mask finds the live slots faster but leaves them scattered among dead ones."
    }
   ]
  },
@@ -167,13 +167,13 @@
   "why": "In an archetype ECS each unique component combination is its own table. Adding or removing a tag is a structural change that moves the entity's data to another table, and 15 independent tags allow thousands of combinations with a few entities each. Data that toggles often belongs in a field, not in the component set.",
   "practice": [
    {
-    "question": "A movement system reads only position and velocity (16 bytes) from 100,000 entities that are 192-byte heap objects. After moving to packed component arrays it runs about 8 times faster. Where does most of the gain come from?",
+    "question": "A movement system reads only position and velocity (16 bytes) from 100,000 entities that are 192-byte heap objects. After moving to packed component arrays it runs many times faster. Where does most of the gain come from?",
     "answers": [
      "Each 64-byte cache line packs only hot fields, slashing memory bandwidth and cache misses",
      "Packed arrays let the CPU skip vector additions for entities whose velocity equals zero",
      "Contiguous component buffers stay pinned inside L1 cache across the entire frame budget"
     ],
-    "why": "The loop is limited by memory, not arithmetic. With 192-byte objects each entity costs three or more cache lines for 16 useful bytes; packed arrays deliver 4 entities per line and a linear pattern the prefetcher can follow."
+    "why": "The loop is limited by memory, not arithmetic. Each object costs a 64-byte line of its own, and the loop uses 16 bytes of it. Packed arrays put four entities' worth of data in every line, in a straight pattern the CPU can load ahead, and that packing is also what lets it move eight values at once."
    }
   ]
  },

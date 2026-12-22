@@ -22,17 +22,17 @@ Tell it apart from the other hitches this way: shader compilation happens only t
 
 ## Targets and checks
 
-Clear the shader and driver cache (or use a fresh machine), then run a script that triggers every effect, enemy and material once, logging frame time in ms. Assert that no frame is above 2x the median, and that the number of pipeline compilations during gameplay is zero after the loading screen (Unreal: stat PSOPrecache and r.PSOPrecache.Validation=2; Unity: no CreateGPUProgram markers in the Profiler after warm-up). Repeat the same run after a driver update or cache wipe, because a warm dev machine hides the problem. Runnable recipes: [performance](../../game-verify/performance.md).
+Use a clean test environment. Replay the same first-use route cold and warm. Log worst frame time and check for blocking pipeline creation during play. Investigate Unreal PSOPrecache Missed and Too late, Unity Shader.CreateGPUProgram stalls or Godot Draw compilations. Allow background specialization. Confirm every hazard is visible on its first active frame. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Collect every pipeline state the game uses (record during playtests or use the engine's PSO precaching), ship that cache, and compile it during loading screens or the first boot with a progress bar. Precache the states for effects that appear for the first time mid-game (first explosion, first boss, weather). Keep material permutations under control, and as a fallback draw with a simpler or ubershader variant until the specialised one is ready instead of stalling the frame.
+Collect every pipeline state the game uses (record during playtests or use the engine's PSO precaching), ship the recorded state descriptions for supported settings, and compile it during loading screens or the first boot with a progress bar. Precache the states for effects that appear for the first time mid-game (first explosion, first boss, weather). Keep material permutations under control, and ensure hazards are ready before play. For other misses, draw with a prewarmed compatible variant until the specialised one is ready instead of stalling the frame.
 
-- **Unity:** Record a GraphicsStateCollection (PSO tracing) in play sessions, ship it, and call WarmUp during loading; ShaderVariantCollection.WarmUp for older pipelines; strip unused variants to keep the list small.
+- **Unity:** Record a GraphicsStateCollection (PSO tracing) in play sessions, ship it, and call WarmUp during loading and complete its returned job handle before relying on the pipelines; ShaderVariantCollection.WarmUp for older pipelines; strip unused variants to keep the list small.
 - **Unreal:** r.PSOPrecaching=1 plus a bundled PSO cache recorded with -logPSO and r.ShaderPipelineCache.Enabled; check with `stat PSOPrecache` (r.PSOPrecache.Validation=2). Advanced Shader Delivery on DX12 since UE 5.8.4.
-- **Godot:** Godot 4.x compiles pipelines in the background and falls back to ubershaders; keep the number of distinct material/shader combinations low and show new materials once during loading if hitches remain.
+- **Godot:** Godot 4.4+ Forward+ and Mobile can use ubershaders during background specialization. Exercise the required rendering features before loading most meshes. Godot 4.5+ can also bake shaders into the export (export preset > Shader Baker > Enabled), which shortens the first start but does not remove hitches. Profile first draws separately on Compatibility.
 
 ## Traps
 
