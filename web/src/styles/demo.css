@@ -142,6 +142,8 @@ body.noscroll {
 .demo[data-slug="learning-from-postmortems"] .demo-turn { bottom: calc(27.9% + var(--space-2)); }
 .demo[data-slug="fixed-time-variable-scope"] canvas { touch-action: manipulation; }
 .demo[data-slug="fixed-time-variable-scope"] .demo-turn { bottom: calc(29.4% + var(--space-2)); }
+.demo[data-slug="small-mixed-teams"] canvas { touch-action: manipulation; }
+.demo[data-slug="small-mixed-teams"] .demo-turn { top: calc(7.6% + var(--space-2)); right: var(--space-2); bottom: auto; left: auto; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
