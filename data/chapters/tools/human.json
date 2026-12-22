@@ -382,5 +382,125 @@
     "Seeded noise"
    ]
   ]
+ },
+ {
+  "slug": "version-control-for-games",
+  "num": "",
+  "name": "Version control for games",
+  "level": "core",
+  "tagline": "Keep every version, and keep two people out of the same file",
+  "text": "You move a tree. A teammate moves a rock in the same level. You both save, you both send your work, and the version control system refuses the second one. The tree and the rock never touched, but they live in the same file.\n\nCode rarely has this problem, because it is text and two edits can be combined line by line. Most art, sound and many level files are ==binary==: nobody can combine two versions by reading them, so one is thrown away.\n\nThere are three ways out. ==File locking== lets one person edit a file while the others wait. A merge tool that understands the scene combines edits object by object. Or you split the scene, so that each object has ==its own file== and most edits never meet.\n\nIn the demo, Ana and Ben edit the same scene. With one file they collide, wait or need the merge tool. With one file per object they do not notice each other, until you send both to the same tree.\n\nThe cost is upkeep. Locks get forgotten, split scenes make thousands of small files, and large files need their own storage from the first day.",
+  "sections": [
+   [
+    "When to use it",
+    "From the first day, even alone: it is your undo for the whole project. Send large binary files to separate storage, such as Git LFS, before you commit the first one. Lock what cannot be merged, such as textures, models and sound. Split or merge what many people edit at once, which usually means levels. Leave out everything the engine can generate again."
+   ],
+   [
+    "Implementation example",
+    "```\n# .gitattributes: large files outside Git, one editor at a time\n*.psd  filter=lfs diff=lfs merge=lfs -text lockable\n*.fbx  filter=lfs diff=lfs merge=lfs -text lockable\n*.wav  filter=lfs diff=lfs merge=lfs -text lockable\n\ngit lfs lock   art/hero.psd    # others now see it is taken\n...edit, commit, push...\ngit lfs unlock art/hero.psd\n```"
+   ],
+   [
+    "Common mistakes",
+    "Adding Git LFS after the large files are already in the history: the old versions stay there until you migrate them. Committing the engine's cache folders. Expecting storage for large files to solve conflicts, which it does not. Keeping a lock over a holiday. Moving an object and sending only some of the files that changed, so the level points at something that is missing."
+   ]
+  ],
+  "related": [
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "build-automation",
+    "Automatic builds"
+   ],
+   [
+    "data-driven-design",
+    "Data-driven design"
+   ],
+   [
+    "modular-kits",
+    "Modular environment kits"
+   ]
+  ]
+ },
+ {
+  "slug": "build-automation",
+  "num": "",
+  "name": "Automatic builds",
+  "level": "core",
+  "tagline": "Every change becomes a game someone can start",
+  "text": "It is Friday, and you want to show the game. It runs in the editor. The build does not start, and a week of changes went in since the last one that did. Which one broke it?\n\nThe idea is ==continuous integration==: a separate machine takes every change, builds the whole game from scratch and says whether it works. If the last build was fine and this one is not, you know where to look, because only one thing changed.\n\nFor a game, compiling is not enough. The machine also packages the assets, starts the result and checks that it reaches a level. That short check is a ==smoke test==. What comes out is a build that anyone on the team can play.\n\nIn the demo, one of twelve changes is broken. Build once at the end and all twelve are suspects, so you search by halves. Build after each one and the culprit is named at once.\n\nThe cost is machine time and care. Full game builds are slow, so run a quick one for each change and the complete one less often. And somebody has to fix a ==broken build== first, or people stop looking at it.",
+  "sections": [
+   [
+    "When to use it",
+    "As soon as a second person joins, or as soon as somebody outside the team plays your builds. Start with one platform and one command that builds the game without opening the editor. Add platforms, tests and uploads later. If a full build takes too long to run on every change, build one platform each time and all of them before a merge or every night."
+   ],
+   [
+    "Implementation example",
+    "```\non every change:\n  get a clean copy, with the large files\n  build one platform from the command line\n  start the game, load the first level, quit   # smoke test\n  fail on: exit code, error in the log, no level in time\n  store the build under its change number\n\nevery night:  all platforms, all tests\nif it fails:  tell the author, undo the change, look for the cause after\n```"
+   ],
+   [
+    "Common mistakes",
+    "Stopping at the compiler, so a missing texture or a crash on start goes through. Building on a developer's machine, where forgotten files are still present. Letting the build stay red for days, so the next failure hides behind the first. Sending every failure to everyone, until nobody reads them. Storing builds without the change they came from."
+   ]
+  ],
+  "related": [
+   [
+    "version-control-for-games",
+    "Version control for games"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "profiling-instrumentation",
+    "Profiling and instrumentation"
+   ]
+  ]
+ },
+ {
+  "slug": "bug-reports-and-triage",
+  "num": "",
+  "name": "Bug reports and triage",
+  "level": "intro",
+  "tagline": "Write bugs others can repeat, then choose which ones to fix",
+  "text": "A tester writes \"the game froze in the cave\". You walk around the cave for an hour and nothing freezes. The bug is real, the hour is gone, and you know as much as before.\n\nA good report lets you see the failure yourself. It gives the ==steps to reproduce==, what should have happened and what happened instead. Add the build number and how often it fails: \"4 of 5 tries\" tells you far more than \"sometimes\".\n\nNow you have a pile of good reports and not enough days. Deciding what gets fixed is ==triage==. First ask how bad the bug is. One scale used in game testing puts crashes and blocked progress in class A, and the smallest issues and suggestions in class D. Then ask how many players will meet it, and what the fix costs.\n\nIn the demo, one developer works down a list until release. In order of arrival, the easy bugs eat the time and the crash ships. With the worst first, it gets fixed. Then add steps to every report, and the days spent finding each bug again turn into more fixes.\n\nThe cost is honesty. Some bugs will ship, and triage means you picked them on purpose.",
+  "sections": [
+   [
+    "When to use it",
+    "Use a tracker from the first day someone else plays your game, even with a team of three. Triage often and briefly: read what is new, close what will not be fixed, and give the rest an order and an owner. Get stricter near release, because every fix can break something else and needs its own check."
+   ],
+   [
+    "Implementation example",
+    "```\ntitle:    Crash when saving on the cave bridge\nbuild:    0.4.12, Windows, controller\nsteps:    1. Load the attached save\n          2. Walk onto the bridge\n          3. Open the menu and press Save\nexpected: the game saves\nactual:   the game closes\nrate:     4 of 5 tries\nclass:    A (crash or blocked progress)\nattached: save file, log, 10 s video\n\nfound -> reported -> triaged -> fix tried -> steps repeated -> closed\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reporting a guess about the cause and leaving out what was seen. Putting three bugs in one report, so it can never be closed. Marking everything urgent, which is the same as having no order. Closing a bug because the code changed: it is fixed when someone repeats the steps in a new build and it no longer happens."
+   ]
+  ],
+  "related": [
+   [
+    "replay-systems",
+    "Replay systems"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ],
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ]
+  ]
  }
 ]

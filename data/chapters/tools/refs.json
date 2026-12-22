@@ -394,5 +394,150 @@
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   }
+ ],
+ "version-control-for-games": [
+  {
+   "kind": "docs",
+   "title": "One File Per Actor in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine",
+   "first": true,
+   "why": "Why a level in one file kept a whole team waiting, and how each actor gets its own file in the editor and goes back into the level when cooked."
+  },
+  {
+   "kind": "docs",
+   "title": "Smart merge",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Manual/SmartMerge.html",
+   "why": "How UnityYAMLMerge combines scenes and prefabs by meaning, and when locking makes it unnecessary."
+  },
+  {
+   "kind": "docs",
+   "title": "Git Large File Storage",
+   "by": "Git LFS",
+   "url": "https://git-lfs.com/",
+   "why": "What the extension does: a small text pointer in Git, the real file on a server. Also warns that old history is not converted by itself."
+  },
+  {
+   "kind": "docs",
+   "title": "File Locking",
+   "by": "Git LFS",
+   "url": "https://github.com/git-lfs/git-lfs/wiki/File-Locking",
+   "why": "Marking file types as lockable, taking and releasing a lock, and what happens when the server does not support it."
+  },
+  {
+   "kind": "docs",
+   "title": "About large files on GitHub",
+   "by": "GitHub",
+   "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+   "why": "A concrete host limit: a warning above 50 MiB and a refusal above 100 MiB without Git LFS."
+  },
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel, Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "why": "A shipped game with code and assets in one Git LFS repository of about a hundred gigabytes, and the tool they built so artists and designers could use it."
+  }
+ ],
+ "build-automation": [
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel, Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "first": true,
+   "why": "A shipped game's pipeline in detail: about 100 full runs a day at around 60 minutes each, quick builds for iteration, and full ones before a merge."
+  },
+  {
+   "kind": "article",
+   "title": "Continuous Integration",
+   "by": "Martin Fowler",
+   "url": "https://martinfowler.com/articles/continuousIntegration.html",
+   "why": "The practice explained: a build for every push, fix it immediately, and undo the change when the cause is not obvious."
+  },
+  {
+   "kind": "tool",
+   "title": "GameCI",
+   "by": "GameCI",
+   "url": "https://game.ci/",
+   "why": "Open source build and test actions for Unity, with a workflow file you can copy."
+  },
+  {
+   "kind": "docs",
+   "title": "Build Operations: Cooking, Packaging, Deploying, and Running Projects in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine",
+   "why": "The stages of an Unreal build and the command that runs them without the editor window."
+  },
+  {
+   "kind": "docs",
+   "title": "Exporting projects",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+   "why": "Exporting from the command line, and which export files should stay out of version control."
+  },
+  {
+   "kind": "docs",
+   "title": "git-bisect",
+   "by": "Git",
+   "url": "https://git-scm.com/docs/git-bisect",
+   "why": "The search by halves the demo runs, for the day a fault did get past the builds."
+  }
+ ],
+ "bug-reports-and-triage": [
+  {
+   "kind": "article",
+   "title": "Introducing the Quality Assurance Pipeline",
+   "by": "Josh Green",
+   "year": 2018,
+   "url": "https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline",
+   "first": true,
+   "why": "The life of a game bug in five steps: find, report, assign, fix, regress. The source of the A to D classes."
+  },
+  {
+   "kind": "article",
+   "title": "How to Report Bugs Effectively",
+   "by": "Simon Tatham",
+   "url": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+   "why": "A programmer explains what a report is for: letting someone else see the failure. Good on bugs that come and go."
+  },
+  {
+   "kind": "article",
+   "title": "Painless Bug Tracking",
+   "by": "Joel Spolsky",
+   "year": 2000,
+   "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+   "why": "Follows one bug from the first crash to closed, cuts 20 steps down to four, and names the three parts of a good report."
+  },
+  {
+   "kind": "article",
+   "title": "Hard-assed Bug Fixin'",
+   "by": "Joel Spolsky",
+   "year": 2001,
+   "url": "https://www.joelonsoftware.com/2001/07/31/hard-assed-bug-fixin/",
+   "why": "Why some bugs are not worth fixing, with the value of a fix weighed against its cost."
+  },
+  {
+   "kind": "docs",
+   "title": "Defect Severity",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html",
+   "why": "Real bugs sorted by severity, with the reason each one is not a level higher."
+  },
+  {
+   "kind": "docs",
+   "title": "Priority Definitions",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html",
+   "why": "Priority as a promise about when: this release, the next ones, the backlog, or never."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix."
+  }
  ]
 }

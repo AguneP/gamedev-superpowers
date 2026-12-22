@@ -75,6 +75,9 @@
      "toys-and-goals",
      "creative-constraints",
      "rapid-prototyping",
+     "scope-and-cutting",
+     "finishing-a-game",
+     "running-a-playtest",
      "combinatorial-ideation",
      "emergent-play-systems",
      "divergence-and-incubation",
@@ -332,10 +335,13 @@
     "lessons": [
      "in-game-console",
      "debug-visualization",
+     "bug-reports-and-triage",
      "hot-reload",
      "asset-pipeline",
      "telemetry-heatmaps",
      "automated-playtest-bots",
+     "version-control-for-games",
+     "build-automation",
      "replay-systems"
     ]
    }

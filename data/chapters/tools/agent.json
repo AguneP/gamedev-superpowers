@@ -206,5 +206,124 @@
    "rewind",
    "desync detection"
   ]
+ },
+ "version-control-for-games": {
+  "prompt": "Before the first asset commit, add an ignore file for generated folders and a .gitattributes that sends every binary type to Git LFS and marks it lockable. Save scenes and prefabs as text where the engine can, and register its merge tool. Split levels that several people edit into one file per object or per area. Lock a binary file before editing it and unlock it after the push. Commit an asset together with its metadata and everything that references it.",
+  "symptoms": [
+   "merge conflict in a scene or level file",
+   "someone's level changes disappeared",
+   "only one person can work on the map at a time",
+   "the repository is huge and slow to clone",
+   "the push is rejected because a file is too large",
+   "references are missing after pulling"
+  ],
+  "engines": {
+   "unity": "Use Force Text serialization and visible .meta files, and commit each .meta with its asset. Register UnityYAMLMerge as the merge tool for scenes and prefabs. Split big scenes into prefabs and additive scenes. Ignore Library, Temp and Logs.",
+   "unreal": "Maps and assets are binary, so lock them. Turn on One File Per Actor (Use External Actors in World Settings; on by default with World Partition) and submit from inside the editor, where the encoded file names are readable. Ignore Intermediate, Saved and DerivedDataCache.",
+   "godot": "Keep scenes and resources in the text formats (.tscn, .tres) and split levels into instanced scenes. Ignore the .godot folder and set up Git LFS before the first texture."
+  },
+  "vr": "Keep the settings of each headset in their own small files, because project settings are edited by whoever tests on that device and collide often.",
+  "avoid": "Do not resolve a conflict in a binary file by guessing which side is newer: ask both authors, keep one version and redo the other edit.",
+  "verify": "Clone into an empty folder on another machine and open the project: no missing references and no uncommitted changes after the first import. On two clones, edit two different objects of one level and combine them: both edits must survive. Lock a file on one clone and try to push a change to it from the other: it must be refused. Run git lfs ls-files and list every binary type that is missing.",
+  "terms": [
+   "version control",
+   "source control",
+   "Git LFS",
+   "Perforce",
+   "file locking",
+   "exclusive checkout",
+   "merge conflict",
+   "smart merge",
+   "one file per actor",
+   "binary files"
+  ],
+  "levers": [
+   "File split: how often two edits meet at all",
+   "Lock: whether the second person waits instead of losing work",
+   "Merge tool: whether edits inside one file can be combined",
+   "Text or binary format: whether a merge is possible",
+   "Large file storage: how heavy every clone is",
+   "Ignore list: how much noise and generated data gets in",
+   "Small, frequent commits: how much is at stake in each conflict"
+  ]
+ },
+ "build-automation": {
+  "prompt": "Write one script that builds the game from a clean checkout without opening the editor and returns a nonzero exit code on failure. Run it on a build machine for every change. After it, start the packaged game, load the first level, quit, and fail on a crash, an error in the log or a timeout. Name each build after its commit, store it where testers can download it, and message the author when it fails. Keep the quick build to one platform and run all platforms before a merge or nightly.",
+  "symptoms": [
+   "it works in the editor but not in the build",
+   "nobody knows which change broke the game",
+   "making a build takes someone a whole afternoon",
+   "the build only works on one person's computer",
+   "testers are playing an old version",
+   "the build is broken on the day of the demo"
+  ],
+  "engines": {
+   "unity": "Call a static build method with -batchmode -quit -executeMethod, and exit with an error when the build report is not a success. GameCI has ready actions for GitHub and GitLab. Cache the Library folder between runs.",
+   "unreal": "Run the Automation Tool: RunUAT BuildCookRun with build, cook, stage and package. Horde is Epic's own build system for large Perforce teams. Share the derived data cache so shaders are not compiled again each time.",
+   "godot": "Export with --headless --export-release and the preset name. Install the export templates on the build machine and commit export_presets.cfg; since Godot 4.1 the credentials live in a separate file inside .godot, so pass them as secrets."
+  },
+  "vr": "Build for the headset itself as well, and run the smoke test on a device: the desktop build can pass while the headset one does not start.",
+  "avoid": "Do not turn off a failing check to get a green build, and do not add more changes on top of a red one: undo the change that broke it.",
+  "verify": "Break the game on purpose in three ways, on a branch: a compile error, a missing asset and a crash on start. Each must fail the build, name the change and reach its author. Then take the newest stored build to a computer without the engine and play it. Report the time from change to playable build and how long the build stayed broken in the last month.",
+  "terms": [
+   "continuous integration",
+   "CI",
+   "CI/CD",
+   "build server",
+   "build machine",
+   "nightly build",
+   "smoke test",
+   "broken build",
+   "headless build",
+   "bisect"
+  ],
+  "levers": [
+   "How often you build: how many changes are under suspicion",
+   "Clean checkout: whether forgotten files are caught",
+   "Smoke test: whether the result starts and not only compiles",
+   "Number of platforms per run: how long the answer takes",
+   "Cache between runs: the largest saving in time",
+   "Who gets told: whether anyone acts on it",
+   "Undo first: how long the others are blocked"
+  ]
+ },
+ "bug-reports-and-triage": {
+  "prompt": "Write one report per bug with a title, build, platform, numbered steps from a known start, expected result, actual result, reproduction rate as tries out of 5, and attached log, save and video. Cut the steps to the fewest that still fail. Give each report a class: A for crashes and blocked progress, B for serious harm to the experience, C for minor, D for trivial or suggestions. Order by class, then by how many players meet it, then by cost. Close a bug only after its steps no longer fail in a new build.",
+  "symptoms": [
+   "nobody can reproduce the bug",
+   "the bug list keeps growing",
+   "everything is marked urgent",
+   "a fixed bug came back",
+   "the game shipped with a known crash",
+   "we do not know which bugs to fix first"
+  ],
+  "engines": {
+   "unity": "Show Application.version on screen and attach the player log to each report. Let a debug key save a screenshot, the current save and the log into one folder.",
+   "unreal": "Attach the log from Saved/Logs and, for a crash, what the Crash Reporter collected. Keep the symbols of every build you hand out, so call stacks can be read.",
+   "godot": "Turn on file logging in the project settings and attach the log from the user:// folder. Show the version from the project settings on screen."
+  },
+  "vr": "Add the headset, its refresh rate, seated or standing, and the tracking state. Record the view from the headset, because hand positions are hard to describe.",
+  "avoid": "Do not change code for a bug you cannot reproduce and then call it fixed: add logging, ask for the missing steps and leave it open.",
+  "verify": "Give the report to someone who has not seen the bug and count how many of 5 tries fail by following only the steps. After the fix, repeat the same steps in a new build at least as many times and report both rates. List every open class A bug before release.",
+  "terms": [
+   "bug report",
+   "repro steps",
+   "steps to reproduce",
+   "triage",
+   "severity",
+   "priority",
+   "regression",
+   "reproduction rate",
+   "QA",
+   "bug tracker"
+  ],
+  "levers": [
+   "Fewer, exact steps: how fast someone else sees the bug",
+   "Known start, such as a save file: whether steps lead to the same place",
+   "Severity: how much one player loses",
+   "Reach: how many players lose it",
+   "Cost and risk of the fix: what else will not get done",
+   "Repeating the steps after a fix: whether fixed means fixed"
+  ]
  }
 }

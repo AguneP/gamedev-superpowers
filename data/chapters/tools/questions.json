@@ -114,5 +114,32 @@
     "why": "A 400-slot trail cannot hold 600 post-tick samples at once. Compare the same tick on both sides and keep a full reference trace or stream the samples in order."
    }
   ]
+ },
+ "version-control-for-games": {
+  "question": "Two designers work in different rooms of one level, saved as a single binary file. Every few days one of them loses work. Which change removes the cause?",
+  "answers": [
+   "Save each object in its own file, so their edits land in separate files",
+   "Move the level file to Git LFS, so that large files are handled properly",
+   "Have both of them push more often, so that every conflict stays small"
+  ],
+  "why": "They never edit the same object, only the same file. Splitting the level removes the meeting point. Git LFS changes where the file is stored and not who can edit it, and pushing often makes each loss smaller without preventing it."
+ },
+ "build-automation": {
+  "question": "A full build for every platform takes an hour, so the team runs it once a week, and it is usually broken. What do you change first?",
+  "answers": [
+   "Build one platform and start it for every change, and all of them at night",
+   "Keep the weekly build, but give one person the job of repairing it on time",
+   "Ask everyone to test in the editor with more care before they send work"
+  ],
+  "why": "A quick build for each change keeps the list of suspects at one, and the slow one still runs daily. A repair person would keep searching a week of changes, and the editor hides exactly the faults that appear only in a build."
+ },
+ "bug-reports-and-triage": {
+  "question": "Two days are left. You can fix a crash that hits a few players when they save, or a typo and a clipping hat that most players see. Which do you choose?",
+  "answers": [
+   "The crash, because the few players who meet it can lose the whole game",
+   "The typo and the hat, because two fixes seen by most players beat one",
+   "Whichever was reported first, because it has been waiting for the longest"
+  ],
+  "why": "Triage weighs how bad a bug is before how many people see it. Everyone can keep playing past a typo, but a crash while saving can end the game for the person who meets it. Order of arrival says nothing about harm."
  }
 }

@@ -356,5 +356,125 @@
    },
    "caveat": "Camerer et al. studied market-forecasting tasks rather than level design, but the cognitive bias — inability to un-know what you know — is the exact reason silent playtesting works."
   }
+ },
+ {
+  "slug": "scope-and-cutting",
+  "num": "",
+  "name": "Scope: what to cut and when",
+  "level": "intro",
+  "tagline": "The deadline stays, so features have to leave, and early is cheaper",
+  "text": "You have thirty weeks and a list of features that all sound good. Each one looks small. Halfway through, half the list is started, nothing is finished, and the only thing left to give up is the polish.\n\n==Scope== is everything you have promised to build. Joel Spolsky compares a schedule to a box of wood blocks: when they do not fit, you get a bigger box or you take blocks out. The blocks themselves do not shrink. So add up the weeks, include the finishing work, and correct the total with your own history: if past tasks took longer than you planned, these will too.\n\nIn the demo, drag a feature out of the schedule and watch the ship date move. Then move the week of the cut to the right. The weeks already spent on a feature are lost, so the same cut gives back less and less.\n\nA ==cut== takes out a whole feature, with its menus, sounds and bugs. Making everything a little worse saves far less, and players notice it everywhere. The price is real: you lose something you like, and perhaps something you have already shown. Write it on a list for the next game.",
+  "sections": [
+   [
+    "When to use it",
+    "Before production starts, and again at every milestone: compare the weeks left with the weeks of work left. Cut when the two do not fit, while the feature is still an idea. First to go is what the game works without, above all when it is also expensive or uncertain. Keep the core that playtesters enjoy, and keep the time for finishing."
+   ],
+   [
+    "Implementation example",
+    "```\nslip   = actual weeks / planned weeks, from tasks you have finished\nneeded = (sum of feature weeks + finishing weeks) * slip\nspare  = weeks left - needed\n\nwhile spare < 0:\n  pick the feature that adds least to the core per week it costs\n  remove all of it: levels, UI, sounds, save data, store text\n  spare += its remaining weeks * slip   // spent weeks do not return\n```"
+   ],
+   [
+    "Common mistakes",
+    "Hoping to work faster later instead of using the speed you have measured. Leaving menus, saving, bug fixing and the store page out of the plan. Keeping a feature because a month has gone into it, although that month is gone either way. Cutting ten percent from everything. Letting new ideas in without taking something out."
+   ]
+  ],
+  "related": [
+   [
+    "creative-constraints",
+    "Creative constraints"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "core-loop-and-verbs",
+    "Core loop and verbs"
+   ]
+  ]
+ },
+ {
+  "slug": "finishing-a-game",
+  "num": "",
+  "name": "Finishing a game",
+  "level": "intro",
+  "tagline": "Why the last part takes so long, and habits that get you to release",
+  "text": "The game is almost done. You can play it from start to end, and the list says ninety percent. A month later it still says ninety percent, and you have worked every day.\n\nThe list was never complete. Finished work uncovers more work: the new level needs a loading screen, the loading screen shows a bug, and the bug is in the save file. People joke that the last ten percent is really ninety, and Derek Yu, who made Spelunky, sees truth in it: the details take the time. Meanwhile new ideas join the same list.\n\nIn the demo, the green area is finished work and the line above it is everything on the list. The game ships where they meet. Let work turn up on the way, and the end moves away as you walk toward it. Stop adding ideas earlier, and the lines meet sooner.\n\nThat stop is a ==feature freeze==: from that day you only finish and fix. A second habit is a ==release build== from early on, made the way players will get it and tried on a computer that is not yours. The cost is saying no to good ideas. Keep them in a file for the next game.",
+  "sections": [
+   [
+    "When to use it",
+    "As soon as the game can be played from start to end, even with rough art. Set the freeze date then, and choose a deadline that someone else controls, such as a festival or a competition. If you are still looking for the fun, it is too early: go back to prototypes."
+   ],
+   [
+    "Implementation example",
+    "```\nfrom the first playable version:\n  every week: make a release build, play it start to end\n              write down every problem in ONE list\n\nfrom the feature freeze:\n  new idea            -> file for the next game\n  crash, lost save,\n  player cannot go on -> must fix\n  everything else     -> fix if time is left\n\nship when: must-fix list is empty\n           and the whole game was played on a clean computer\n```\n\nPlan the store as well. Steam asks for a store page that has been marked as coming soon for at least two weeks, and it reviews the page and the build before release. A page review typically takes 3 to 5 business days."
+   ],
+   [
+    "Common mistakes",
+    "Starting over because the code is messy: you will reach the same mess again. Polishing the first level while the last one does not exist. Making the first release build in the last week. Treating every bug as equally urgent. Leaving the title screen, settings, saving and credits out of the plan because they are not the fun part."
+   ]
+  ],
+  "related": [
+   [
+    "scope-and-cutting",
+    "Scope: what to cut and when"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ],
+   [
+    "save-games",
+    "Save games"
+   ]
+  ]
+ },
+ {
+  "slug": "running-a-playtest",
+  "num": "",
+  "name": "Running a playtest",
+  "level": "intro",
+  "tagline": "Say nothing, watch what they do, and check one guess at a time",
+  "text": "Someone is playing your level for the first time. They walk past the lever. They walk past it again. Your hand is already halfway to the screen.\n\nKeep quiet. At home nobody will point at the lever, so the moment you help, you stop testing the game and start testing yourself. While making Half-Life, Valve's observers could start the game and restart it after a crash, and otherwise had to sit and take notes without a word.\n\nIt helps to treat each design as a ==hypothesis==, a guess that can be wrong. Write it down before the session: \"players find the lever within 10 seconds\". Then the playtest is the experiment, and what people ==do== counts for more than what they say.\n\nThe demo runs five simulated players through one room. In silence, the bars show how long each one was stuck. Give hints, and the bars get shorter while the room stays just as confusing. Light the lever, and they get shorter for a reason you can ship.\n\nThe cost is new people. A player can see your level for the first time only once, so test early, in small groups, and change something between them.",
+  "sections": [
+   [
+    "When to use it",
+    "As soon as something can be played, and again after each important change. Pick people who resemble your players and have never seen the game. Friends of the team want to like it, and big fans already know too much. A few people per round is enough to find the largest problems, so spend the rest of your testers on the next version."
+   ],
+   [
+    "Implementation example",
+    "```\nbefore:  guess:   players find the lever within 10 s\n         measure: seconds from the closed door to the lever\n         say:     \"We are testing the game, not you.\"\n\nduring:  say nothing, write what happens and when\n  02:10  reaches the door, turns back\n  02:31  walks past the lever, does not look up\n  02:58  finds the lever\n\nafter:   ask open questions: \"What did you think the lever did?\"\n         compare all players, change one thing, test with new people\n```"
+   ],
+   [
+    "Common mistakes",
+    "Explaining the controls because the tutorial is not ready, and then learning nothing about the start. Writing \"the player was confused\" instead of what they did and when. Asking \"was that fun?\", which invites a polite yes. Building the fix a player asked for instead of finding the problem behind it. Redesigning after one loud opinion that no other player shares."
+   ]
+  ],
+  "related": [
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ],
+   [
+    "telemetry-heatmaps",
+    "Telemetry and heatmaps"
+   ],
+   [
+    "teaching-through-level-design",
+    "Teaching through level design"
+   ],
+   [
+    "rapid-prototyping",
+    "Rapid graybox prototyping"
+   ]
+  ]
  }
 ]

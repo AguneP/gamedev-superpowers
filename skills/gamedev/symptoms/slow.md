@@ -68,6 +68,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops; the update loop is slow although the math in it is trivial: [Data-oriented design and ECS](../lessons/data-oriented-design.md)
 - frame time grows linearly with unit count and the profiler shows cache misses in Update calls: [Entity Component System (ECS)](../lessons/entity-component-system.md)
 
+## Tools & pipeline
+
+- the repository is huge and slow to clone: [Version control for games](../lessons/version-control-for-games.md)
+
 ## 3D graphics
 
 - GPU time dominated by pixel cost: [Fragment shader](../lessons/fragment-shader.md)

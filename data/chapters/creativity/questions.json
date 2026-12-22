@@ -127,5 +127,32 @@
     "why": "Creators cannot un-know their own controls or un-feel the hours spent building a darling feature. When repeated unbiased tests confirm a feature drags down the whole experience, cutting or relocating it elevates the entire game."
    }
   ]
+ },
+ "scope-and-cutting": {
+  "question": "Your plan needs six weeks more than you have. Co-op has not been started and would take seven weeks. The game is fun without it. What do you do?",
+  "answers": [
+   "Cut co-op now, and keep the weeks for finishing in the plan",
+   "Keep co-op, and take the six weeks from polish and bug fixing",
+   "Start co-op now, and decide in a month whether it will fit"
+  ],
+  "why": "Co-op has cost nothing yet, so the cut gives back all seven weeks and the core stays whole. In a month, the weeks already spent on it are lost. Taking the time from bug fixing keeps every feature and finishes none of them."
+ },
+ "finishing-a-game": {
+  "question": "Your team finishes ten tasks a week, and the list of open tasks has stayed the same length for a month. What does that tell you?",
+  "answers": [
+   "Work arrives as fast as you finish it, so stop adding or cut",
+   "The team is steady, so the game will be finished as planned",
+   "The tasks are too small, so merge them into a shorter list"
+  ],
+  "why": "Finished tasks only bring the release closer when the list gets shorter. Freeze new features first. If the list still does not shrink, the work found on the way is too much for the content you have, so cut some content."
+ },
+ "running-a-playtest": {
+  "question": "A playtester has been lost in your first level for five minutes and asks you where to go. What do you do?",
+  "answers": [
+   "Ask what they would try next at home, and note where they are lost",
+   "Point them to the exit, so the session can cover the rest of the game",
+   "Explain the idea behind the level, so that they can judge it fairly"
+  ],
+  "why": "The place where they are lost is the most useful thing in the session, and a hint erases it. Turning the question back keeps them playing and shows what they believe. If you must move on to test a later part, write down that you helped."
  }
 }

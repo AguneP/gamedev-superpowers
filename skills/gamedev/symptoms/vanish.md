@@ -47,6 +47,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - an asset pops in late or appears untextured after being requested: [Soft references and async loading](../lessons/async-asset-loading.md)
 - loading a save shows the default state for a frame before the saved state pops in: [Save games](../lessons/save-games.md)
 
+## Tools & pipeline
+
+- someone's level changes disappeared: [Version control for games](../lessons/version-control-for-games.md)
+
 ## 3D graphics
 
 - mesh disappears at the edge of the screen while part of it should still show: [From triangle to pixel](../lessons/triangle-to-pixel.md)

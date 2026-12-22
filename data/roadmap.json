@@ -1659,7 +1659,7 @@
         },
         {
           "slug": "scope-and-cutting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Scope: what to cut and when",
           "level": "intro",
@@ -1673,7 +1673,8 @@
               "title": "Tom Francis, Dealing with Scope Change in 'Heat Signature' and 'Gunpoint', GDC",
               "url": "https://www.gdcvault.com/play/1024932/"
             }
-          ]
+          ],
+          "chapter": "creativity"
         },
         {
           "slug": "one-page-design-docs",
@@ -1763,7 +1764,7 @@
         },
         {
           "slug": "finishing-a-game",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Finishing a game",
           "level": "intro",
@@ -1773,7 +1774,8 @@
               "title": "Derek Yu, Finishing a Game",
               "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game"
             }
-          ]
+          ],
+          "chapter": "creativity"
         },
         {
           "slug": "learning-from-postmortems",
@@ -1795,7 +1797,7 @@
         },
         {
           "slug": "version-control-for-games",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Version control for games",
           "level": "core",
@@ -1813,11 +1815,12 @@
               "title": "Unreal Engine, One File Per Actor",
               "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine"
             }
-          ]
+          ],
+          "chapter": "tools"
         },
         {
           "slug": "build-automation",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Automatic builds",
           "level": "core",
@@ -1831,7 +1834,8 @@
               "title": "GameCI",
               "url": "https://game.ci/"
             }
-          ]
+          ],
+          "chapter": "tools"
         },
         {
           "slug": "store-page-and-wishlists",
@@ -1896,7 +1900,7 @@
       "items": [
         {
           "slug": "running-a-playtest",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Running a playtest",
           "level": "intro",
@@ -1910,11 +1914,12 @@
               "title": "Steamworks, Steam Playtest",
               "url": "https://partner.steamgames.com/doc/features/playtest"
             }
-          ]
+          ],
+          "chapter": "creativity"
         },
         {
           "slug": "bug-reports-and-triage",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Bug reports and triage",
           "level": "intro",
@@ -1928,7 +1933,8 @@
               "title": "Duri Price, Game Testing to Ensure Compliance and Market Success, GDC",
               "url": "https://www.gdcvault.com/play/1013389/"
             }
-          ]
+          ],
+          "chapter": "tools"
         },
         {
           "slug": "embedded-qa",
