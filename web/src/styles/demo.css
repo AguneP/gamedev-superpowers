@@ -150,9 +150,9 @@ body.noscroll {
 .demo:is([data-slug="scale-proportion-and-consistency"], [data-slug="lighting-for-readability-and-mood"]) .demo-turn { bottom: calc(14% + var(--space-2)); }
 .demo[data-slug="subtitles-and-captions"] .demo-turn,
 .demo[data-slug="more-than-one-cue"] .demo-turn { top: var(--space-2); bottom: auto; }
-.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) canvas { touch-action: pan-y; }
-.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]).is-your-turn canvas { touch-action: none; }
-.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) .demo-turn { top: var(--space-2); bottom: auto; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"], [data-slug="ega-smooth-scrolling"], [data-slug="first-raycasters"], [data-slug="descent-portals"]) canvas { touch-action: pan-y; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"], [data-slug="ega-smooth-scrolling"], [data-slug="first-raycasters"], [data-slug="descent-portals"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"], [data-slug="ega-smooth-scrolling"], [data-slug="first-raycasters"], [data-slug="descent-portals"]) .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="tabletop-roots-of-video-games"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="tabletop-roots-of-video-games"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="arcade-grammar-and-constraints"].is-your-turn canvas { touch-action: none; }
@@ -173,6 +173,28 @@ body.noscroll {
 .demo[data-slug="embedded-qa"] .demo-turn { bottom: calc(32% + var(--space-2)); }
 .demo[data-slug="automated-gameplay-tests"] .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="store-review-and-compatibility"] .demo-turn { bottom: calc(30.5% + var(--space-2)); }
+.demo:is([data-slug="quake-pvs-build"], [data-slug="quake2-hardware-lightmaps"], [data-slug="quake3-shaders-patches"]) canvas { touch-action: pan-y; }
+.demo:is([data-slug="quake-pvs-build"], [data-slug="quake2-hardware-lightmaps"], [data-slug="quake3-shaders-patches"]).is-your-turn canvas { touch-action: none; }
+.demo[data-slug="quake-pvs-build"] .demo-turn { bottom: calc(22.7% + var(--space-2)); }
+.demo[data-slug="quake2-hardware-lightmaps"] .demo-turn { bottom: calc(26.8% + var(--space-2)); }
+.demo[data-slug="quake3-shaders-patches"] .demo-turn { bottom: calc(33.3% + var(--space-2)); }
+.demo:is([data-slug="unreal-engine-history"], [data-slug="unity-engine-history"], [data-slug="godot-engine-history"], [data-slug="in-house-engines"], [data-slug="choosing-an-engine"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="unreal-engine-history"], [data-slug="unity-engine-history"], [data-slug="godot-engine-history"], [data-slug="in-house-engines"], [data-slug="choosing-an-engine"]) .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="godot-engine-history"] .demo-turn { inset: auto var(--space-2) calc(33% + var(--space-2)) auto; }
+.demo[data-slug="in-house-engines"] .demo-turn { inset: auto var(--space-2) calc(44% + var(--space-2)) auto; }
+.demo[data-slug="unity-engine-history"] .demo-turn { inset: auto auto calc(41% + var(--space-2)) var(--space-2); max-width: 52%; }
+.demo[data-slug="combat-lethality"] canvas { touch-action: pan-y; cursor: crosshair; }
+.demo[data-slug="combat-lethality"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="combat-lethality"] .demo-turn { bottom: calc(34.5% + var(--space-2)); }
+.demo[data-slug="melee-enemy-behaviour"] canvas { touch-action: pan-y; }
+.demo[data-slug="melee-enemy-behaviour"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="melee-enemy-behaviour"] .demo-turn { bottom: calc(33.8% + var(--space-2)); }
+.demo[data-slug="forgiveness-mechanics"] canvas { touch-action: pan-y; }
+.demo[data-slug="forgiveness-mechanics"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="forgiveness-mechanics"] .demo-turn { bottom: calc(34.5% + var(--space-2)); }
+.demo[data-slug="frame-data-balance"] canvas { touch-action: pan-y; }
+.demo[data-slug="frame-data-balance"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="frame-data-balance"] .demo-turn { bottom: calc(34.7% + var(--space-2)); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
