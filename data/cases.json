@@ -2121,7 +2121,7 @@
   ],
   "problem": "A mask painted uniquely over a building lets artists put wear where it belongs, but its resolution is low. Multiplying it by a tiling detail mask fails: even at full strength the result still follows the detail mask and never shows the second material completely.",
   "takeaway": "Ubisoft combines the two masks in one equation where 0 gives the first material, 1 gives the second, and in between the detail mask decides which parts change first. On painted wood, paint flakes off in the cracks between planks first.",
-  "tradeoff": "The breakup is only as good as the detail mask, which follows the structure of the material. An extra offset on the unique mask biases the blend and can be animated to show weathering."
+  "tradeoff": "The unique mask alone is too coarse, so it takes a second, tiling mask made to follow the structure of the material. An extra offset on the unique mask biases the blend and can be animated to show weathering."
  },
  {
   "game": "Call of Duty",
