@@ -307,7 +307,7 @@
       "items": [
         {
           "slug": "onboarding-tutorials",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Teaching by design: tutorials",
           "chapter": "design",
@@ -326,7 +326,7 @@
         },
         {
           "slug": "forgiveness-mechanics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Forgiveness beyond coyote time",
           "chapter": "feel",
@@ -341,7 +341,7 @@
         },
         {
           "slug": "combat-lethality",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Lethality and combat balance",
           "chapter": "design",
@@ -356,7 +356,7 @@
         },
         {
           "slug": "melee-enemy-behaviour",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Designing melee enemies",
           "chapter": "design",
@@ -371,7 +371,7 @@
         },
         {
           "slug": "frame-data-balance",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Frame data for asymmetric balance",
           "chapter": "feel",
@@ -386,7 +386,7 @@
         },
         {
           "slug": "value-chains",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Value chains in game economies",
           "chapter": "sysdesign",
@@ -401,7 +401,7 @@
         },
         {
           "slug": "systemic-feedback",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Systemic feedback in competitive games",
           "chapter": "sysdesign",
@@ -1270,7 +1270,7 @@
         },
         {
           "slug": "camera-mistakes",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Camera design pitfalls",
           "chapter": "systems",
