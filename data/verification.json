@@ -15319,5 +15319,53 @@
   "final": "https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2/",
   "blocked": false,
   "page_title": "Interview: Ed Fries reveals Halo 2600 &laquo;  Video Games Daily"
+ },
+ "https://www.youtube.com/watch?v=OEaGEaCUq3g": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=OEaGEaCUq3g",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=pmSAG51BybY": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=pmSAG51BybY",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer",
+  "blocked": false,
+  "page_title": "Camera Logic in a 2D Platformer"
+ },
+ "https://www.youtube.com/watch?v=3Omb5exWpd4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=1ih5BxnJu2I": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.doublefine.com/news/devin-article-raz-jump": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.doublefine.com/news/devin-article-raz-jump",
+  "blocked": false,
+  "page_title": null
  }
 }

@@ -1623,5 +1623,98 @@
   "problem": "The Mega Drive allowed four palettes of 16 colors and no translucency, its pixels at 320×224 are slightly tall, and the art would be seen on televisions that blur.",
   "takeaway": "The design documents told artists to draw 107×100 pixels to get a square. Spotlights are a checkerboard of solid and clear pixels that a television blends into a see-through beam, and bold colors plus that bleed gave the picture contrast.",
   "tradeoff": "On a sharp modern screen the checkerboard no longer blends and looks dirty."
+ },
+ {
+  "game": "Marvel’s Spider-Man",
+  "studio": "Insomniac Games",
+  "title": "Concrete Jungle Gym: Building Traversal in Marvel's Spider-Man",
+  "by": "Doug Sheahan",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=OEaGEaCUq3g",
+  "concepts": [
+   "what-is-game-feel"
+  ],
+  "problem": "The first physics-based swing worked as designed, yet players felt they had little control. The pendulum kept pulling them toward the side of the street where the web was attached, and they zigzagged.",
+  "takeaway": "Insomniac kept the physics and added assists meant to go unnoticed. The simulation swings from a pivot moved away from the wall while the web still touches it, and camera pitch and field of view change to sell the arc and the speed.",
+  "tradeoff": "The cheats had a limit: Sheahan reports that players noticed, and often disliked, help that strayed too far from real physics. The camera roll on turns had to stay small because of motion sickness, with an option to turn it off."
+ },
+ {
+  "game": "Move or Die",
+  "studio": "Those Awesome Guys",
+  "title": "Game Feel: Why Your Death Animation Sucks",
+  "by": "Nicolae Berbece",
+  "venue": "GDC Europe 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=pmSAG51BybY",
+  "concepts": [
+   "juice-and-feedback-layers"
+  ],
+  "problem": "Stripped to movement and a death rule, as the talk starts, a stomped player just vanishes and beating an opponent does not feel rewarding.",
+  "takeaway": "Berbece rebuilds the death one layer at a time: animation, stacked impact sounds, paint that stays on the level, particles, screen shake, a shockwave and controller rumble. The loud effects also tell players that someone died elsewhere on the screen.",
+  "tradeoff": "More was not always better. He tones the shake down, keeps repeated movement sounds quiet and pitch-varied, and leaves out footsteps because four small, fast characters would make too much noise."
+ },
+ {
+  "game": "Dreamscaper",
+  "studio": "Afterburner Studios",
+  "title": "Dreamscaper: Killer Combat on an Indie Budget",
+  "by": "Ian Cofino",
+  "venue": "GDC 2022",
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+  "concepts": [
+   "hit-stop",
+   "screen-shake",
+   "invincibility-frames"
+  ],
+  "problem": "A small team chose a distant, fixed combat camera to limit scope, and it weakened the impact of player feedback. Combat also had to stay fair when players needed to get out of trouble.",
+  "takeaway": "Player hits freeze attacker and target for about 115 ms while effects and camera keep moving, eased in and out by a curve. Shake depends on the kind of attack, and the dodge is invincible from the start, for a generous time.",
+  "tradeoff": "Stopping everything dead felt disruptive, so only the two characters freeze and the transition is eased. Shake when the player is hit is much weaker than when an enemy is. Cofino advises letting players adjust or disable it."
+ },
+ {
+  "game": "Tiny Thor",
+  "studio": "Asylum Square",
+  "title": "Camera Logic in a 2D Platformer",
+  "by": "Jochen Heizmann",
+  "venue": "Game Developer blog",
+  "year": 2017,
+  "url": "https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer",
+  "concepts": [
+   "camera-deadzone",
+   "camera-look-ahead"
+  ],
+  "problem": "A camera fixed on the player scrolls up with each jump, which can cause nausea, and feels rough when the player starts or stops running.",
+  "takeaway": "The horizontal zone lets small moves pass, and it shifts with facing and speed to show more ahead. Vertically the camera waits for the player to land, unless a high jump or long fall crosses one of two panic lines.",
+  "tradeoff": "Smoothing makes the camera lag, which is why the zone has to shift. Heizmann estimates the rules work 95% of the time; level rectangles that lock an axis or move the focus handle the rest."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Master of the Katana: Melee Combat in 'Ghost of Tsushima'",
+  "by": "Chris Zimmerman",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=1ih5BxnJu2I",
+  "concepts": [
+   "attack-phases-and-cancel-windows"
+  ],
+  "problem": "Enemy wind-ups were slow enough to react to and the quick attack was fast, so players could poke enemies during their wind-ups and win by mashing.",
+  "takeaway": "An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times.",
+  "tradeoff": "No single rule fixed it. The team added shield bearers who block quick attacks, brutes too big to interrupt and many smaller changes, to keep the quick attack fast and strong."
+ },
+ {
+  "game": "Psychonauts 2",
+  "studio": "Double Fine Productions",
+  "title": "Behind the Code: Designing Raz's Jump",
+  "by": "Devin Kelly-Sneed",
+  "venue": "Double Fine blog",
+  "year": 2024,
+  "url": "https://www.doublefine.com/news/devin-article-raz-jump",
+  "concepts": [
+   "jump-arcs-from-height-and-time"
+  ],
+  "problem": "The jump had to reach the height the levels were built around. With one gravity and one launch speed, that height came out floaty and sluggish, or too quick to cover distance and steer.",
+  "takeaway": "Raz's jump is split into launch, two float and fall phases, tuned apart. The shipped ground jump uses 1.45 times default gravity on the way up, 0.26 while floating and 1.5 in the drop.",
+  "tradeoff": "Level designers build on the measured height and distance, so a new move that reaches further can invalidate earlier layouts. The game shipped with about 80 jump assets, each tuned for its own use."
  }
 ]
