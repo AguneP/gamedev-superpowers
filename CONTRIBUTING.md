@@ -77,8 +77,7 @@ python tools/build.py
 python tools/build_skills.py
 python tools/check_refs.py             # when you change a source
 cd web && npm ci && npm run check && npm run build
-cd .. && python tools/check_no_inline_style.py
-python tools/smoke.py                  # needs Edge, Chrome or Chromium
+cd .. && python tools/smoke.py                  # needs Edge, Chrome or Chromium
 ```
 
 If you change `data/gamedev/`, `data/verify/`, `data/translator.json`, `data/symptoms.json`, `hooks/` or `tools/build_skills.py`, you can also run the plugin evals (they spawn multiple Claude Code eval subagents against your local plan/quota, comparing each case with and without the plugin):
