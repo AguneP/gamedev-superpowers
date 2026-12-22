@@ -114,5 +114,34 @@
    "Increase bake resolution from 1K to 4K so the corner artifact shrinks below one pixel"
   ],
   "why": "A hard edge means two different vertex normals at the same UV spot; without a UV split the map has to interpolate across it and shows a seam. Splitting UVs at hard edges (or using soft edges with a matched tangent basis) is the standard rule; cage distance and resolution do not remove it."
+ },
+ "xrd-2d-look-3d": {
+  "question": "Your cel-shaded punch is stepped to fewer poses but still reads as a rigid 3D model. What do you do next?",
+  "answers": [
+   "Repose and scale the limbs at each key for the game camera",
+   "Lower the pose rate further until the motion looks drawn",
+   "Add a thicker outline and a third tone to the shading"
+  ],
+  "why": "Dropping frames keeps the same rigid shapes. The drawn feel comes from changing them.",
+  "practice": [
+   {
+    "question": "During a special move the camera swings around a stepped character, and a teammate steps the camera to match. What do you advise?",
+    "answers": [
+     "Keep the camera smooth and the character's poses held",
+     "Step the camera too, at exactly the character's rate",
+     "Smooth the character only while the camera is moving"
+    ],
+    "why": "Arc System Works tried a lower camera rate and dropped it. The background moves with the camera, and stepping it felt bad."
+   },
+   {
+    "question": "The team wants this look for an open-world game with a free camera and a day cycle. What is the honest answer?",
+    "answers": [
+     "Per-character light and posed shapes will need rethinking",
+     "The same setup works if each character gets more bones",
+     "It works once every surface uses baked shadow textures"
+    ],
+    "why": "The method leans on a fixed viewing plane and private lighting. Motomura said another genre would take another route."
+   }
+  ]
  }
 }

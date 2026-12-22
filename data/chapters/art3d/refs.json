@@ -307,5 +307,68 @@
    "where": "Section 6.7, Bump Mapping",
    "why": "How tangent-space normal maps are sampled and lit at runtime."
   }
+ ],
+ "xrd-2d-look-3d": [
+  {
+   "kind": "video",
+   "title": "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (talk video)",
+   "by": "Junya C. Motomura",
+   "year": "2015",
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=yhGjCzxJV3E",
+   "where": "15:28 shading, 24:17 inner lines, 29:03 limited animation, Q&A from 36:53",
+   "why": "The talk itself, with live edits of normals and UVs and the animation compared with and without in-betweens.",
+   "first": true
+  },
+  {
+   "kind": "slides",
+   "title": "GuiltyGearXrd's Art Style (slides and notes)",
+   "by": "Junya C. Motomura",
+   "year": "2015",
+   "venue": "GDC 2015",
+   "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
+   "where": "Models, shading, lines and animation",
+   "why": "The speaker's notes, easier to search than the video."
+  },
+  {
+   "kind": "talk",
+   "title": "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D (session page)",
+   "by": "Junya C. Motomura",
+   "year": "2015",
+   "venue": "GDC Vault",
+   "url": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The",
+   "where": "Overview",
+   "why": "The team's goal in their own summary."
+  },
+  {
+   "kind": "slides",
+   "title": "Guilty Gear Toon Line Control Techniques",
+   "by": "Junya C. Motomura",
+   "year": "2025",
+   "venue": "ASW Academy",
+   "url": "https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng",
+   "where": "Whole deck",
+   "why": "A later, detailed account of how the studio controls its outlines."
+  },
+  {
+   "kind": "docs",
+   "title": "Animation",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "Godot documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_animation.html",
+   "where": "InterpolationType and UpdateMode",
+   "why": "The settings that hold a value until the next key."
+  },
+  {
+   "kind": "docs",
+   "title": "AnimationUtility.TangentMode",
+   "by": "Unity",
+   "year": "",
+   "venue": "Unity Scripting API",
+   "url": "https://docs.unity3d.com/ScriptReference/AnimationUtility.TangentMode.html",
+   "where": "Constant",
+   "why": "The tangent mode that makes a curve step."
+  }
  ]
 }

@@ -18763,5 +18763,195 @@
   "final": "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_animation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_animation.html",
+  "blocked": false,
+  "page_title": "Animation &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html",
+  "blocked": false,
+  "page_title": "Appropriate use of render pass attachments :: Vulkan Documentation Project"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-08.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-08.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 13"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro12/12-04.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro12/12-04.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 12"
+ },
+ "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-01.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-01.html",
+  "blocked": false,
+  "page_title": "N64 Programming Manual Chapter 13"
+ },
+ "https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html",
+  "blocked": false,
+  "page_title": "MSAA (Multisample anti-aliasing) :: Vulkan Documentation Project"
+ },
+ "https://cdn.cloudflare.steamstatic.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.cloudflare.steamstatic.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cdn.cloudflare.steamstatic.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cdn.cloudflare.steamstatic.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/": {
+  "ok": false,
+  "how": "http",
+  "status": 400,
+  "final": "https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/",
+  "blocked": true
+ },
+ "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The",
+  "blocked": false,
+  "page_title": "GDC Vault - GuiltyGearXrd's Art Style : The X Factor Between 2D and 3D"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_openxrvisibilitymask.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_openxrvisibilitymask.html",
+  "blocked": false,
+  "page_title": "OpenXRVisibilityMask &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://plutiedev.com/vdp-setup": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://plutiedev.com/vdp-setup",
+  "blocked": false,
+  "page_title": "Setting up the VDP - Plutiedev"
+ },
+ "https://docs.unrealengine.com/5.0/en-US/xr-performance-features-in-unreal-engine/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://docs.unrealengine.com/5.0/en-US/xr-performance-features-in-unreal-engine/",
+  "blocked": true
+ },
+ "https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glInvalidateFramebuffer.xhtml": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glInvalidateFramebuffer.xhtml",
+  "blocked": false,
+  "page_title": "glInvalidateFramebuffer - OpenGL ES 3 Reference Pages"
+ },
+ "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh",
+  "blocked": false,
+  "page_title": "IVRSystem::GetHiddenAreaMesh · ValveSoftware/openvr Wiki · GitHub"
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/render-graph-introduction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/render-graph/introduction",
+  "blocked": false,
+  "page_title": "Introduction to the render graph system in URP • Render graph system in URP • 6000.0 • Unity Editor"
+ },
+ "https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://antime.kapsi.fi/sega/files/ST-058-R2-060194.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://antime.kapsi.fi/sega/files/ST-058-R2-060194.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/ScriptReference/AnimationUtility.TangentMode.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityeditor/animationutility/tangentmode",
+  "blocked": false,
+  "page_title": "AnimationUtility.TangentMode • AnimationUtility • 6000.7 • Unity Editor"
+ },
+ "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/",
+  "blocked": false,
+  "page_title": "Line Scrolling &#8211; Raster Scroll Books"
+ },
+ "https://n64squid.com/homebrew/n64-sdk/textures/image-formats/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://n64squid.com/homebrew/n64-sdk/textures/image-formats/",
+  "blocked": false,
+  "page_title": "Colour and image format types for the N64 - N64 Squid"
+ },
+ "https://docs.unity3d.com/ScriptReference/XR.XRSettings-useOcclusionMesh.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/xr/xrsettings/useocclusionmesh",
+  "blocked": false,
+  "page_title": "useOcclusionMesh • XRSettings • 6000.7 • Unity Editor"
+ },
+ "https://md.railgun.works/index.php?title=VDP": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://md.railgun.works/index.php?title=VDP",
+  "blocked": false,
+  "page_title": "VDP - MegaDrive Wiki"
  }
 }

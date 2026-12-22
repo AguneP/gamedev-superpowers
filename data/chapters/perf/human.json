@@ -1189,5 +1189,53 @@
     "GPU-driven rendering"
    ]
   ]
+ },
+ {
+  "slug": "tile-based-gpus",
+  "num": "495",
+  "name": "Tile-based GPUs: what to load and store",
+  "level": "core",
+  "tagline": "On a phone, say what each pass needs to read and keep, or pay for whole screens nobody looks at.",
+  "text": "Your scene runs well on a desktop and, on a phone or a standalone headset, loses milliseconds before drawing anything interesting. Often the GPU is copying a whole screen into itself at the start of a pass, and writing a depth buffer back that nothing will ever read.\n\nA mobile GPU usually works in ==tiles==. It first finds which triangles touch each small square of the screen, then finishes one square at a time in a little memory next to the shader cores. Arm's Mali uses 16 × 16 pixel tiles. Blending and depth tests happen in that memory, so they are cheap. Only the trip to and from main memory costs power and time.\n\nYou control that trip for every attachment, the color, depth and stencil images a pass draws into. The ==load action== says what to fetch before the pass: the old contents, a clear color, or nothing. The ==store action== says what to write after it: keep it, or throw it away. Depth usually ends as throw it away. A forgotten setting looks correct on screen and only shows up in a profiler.\n\nThe same rule shapes ==MSAA==. The extra samples can be averaged in tile memory and only the finished pixels written out. Resolve them in a separate step instead and every sample goes to memory and back. Splitting one pass into two has the same effect, which is why extra full-screen passes hurt much more here than on a desktop card.",
+  "sections": [
+   [
+    "Implementation example",
+    "Meta shows a profile of a 1216 × 1344 eye buffer that loads and stores what it does not need. Loading color and depth takes about 1.5 ms of a 10.6 ms surface, and storing depth and stencil another 0.9 ms. Clear or invalidate at the start, discard depth at the end, and those lines shrink."
+   ],
+   [
+    "When to use it",
+    "Check load and store actions on any game that runs on phones, standalone headsets or other tile-based hardware, and again whenever you add a camera, a render texture or a post-processing pass."
+   ],
+   [
+    "Why it matters today",
+    "Clearing is often skipped on desktop to save work. On a tiler a clear or an invalidate is what tells the driver not to fetch the old image, so the habit has to be reversed."
+   ],
+   [
+    "Common mistakes",
+    "Leaving depth set to store because it is the default. Resolving MSAA as its own pass. Copying the screen mid-frame for one effect, which forces a store and a load. Keeping a transient image as a real allocation in memory."
+   ]
+  ],
+  "related": [
+   [
+    "memory-bandwidth",
+    "Memory bandwidth"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "post-stack",
+    "Post-processing stack"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "vr-frame-budget",
+    "VR frame budget"
+   ]
+  ]
  }
 ]

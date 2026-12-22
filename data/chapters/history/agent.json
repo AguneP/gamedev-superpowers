@@ -236,5 +236,38 @@
    "Number of lines per frame: a total that changes makes the television roll",
    "In a modern game, a tear across the picture comes from showing a frame during scan-out. Turn on VSync or variable refresh, which is what the engine lines below are for"
   ]
+ },
+ "line-and-column-scroll": {
+  "prompt": "Draw each background plane once and move only the read position. Keep one horizontal offset per screen row in an array, rebuilt each frame from the camera: for a floor, offset(row) = round(camera_x * (row - horizon) / (bottom - horizon)) below the horizon, and add round(amplitude * sin(row * frequency + time * speed)) for water or heat. Upload the array as a one-pixel-wide texture or a uniform buffer and sample source.x = screen.x + offset[row], wrapping at the picture's width, with nearest filtering. For vertical bending keep a second array, one value per column of 16 pixels. To imitate the Mega Drive, offer whole-plane, 8-row and per-line modes horizontally, whole-plane and 16-pixel-column modes vertically, two planes, and a 320 x 224 picture. Show a debug view with the source picture beside the screen.",
+  "symptoms": [
+   "A floor or road in a 2D game looks flat",
+   "Make water or heat haze wobble in a 2D game",
+   "Make parallax like a Mega Drive or Genesis game",
+   "Too many parallax layers to draw"
+  ],
+  "engines": {
+   "unity": "A full-screen or sprite shader that looks up the offset by screen row in a one-pixel-wide texture with point filtering, updated with Texture2D.SetPixels and Apply.",
+   "unreal": "A material that reads ScreenPosition, looks up the row offset in a small texture and adds it to the texture coordinate.",
+   "godot": "Parallax2D for whole layers. For per-line offsets, a canvas_item shader that reads an offset texture by FRAGCOORD.y or SCREEN_UV.y and shifts UV.x."
+  },
+  "vr": "Screen rows have no depth in stereo and a wobbling background can cause discomfort. Keep the effect on a screen or a distant surface inside the world.",
+  "avoid": "Skip it when a few ordinary layers already read well, and when gameplay objects must line up exactly with the warped floor: collision does not bend with the picture unless you apply the same offsets to it.",
+  "verify": "Stand still and confirm the source picture is unchanged while the screen waves. Move the camera a known distance and measure the shift of the top, middle and bottom lines of the floor against the formula. Step the camera one pixel at a time and watch for lines that jitter or for a seam at the wrap point.",
+  "terms": [
+   "line scroll",
+   "raster scroll",
+   "column scroll",
+   "H-scroll table",
+   "VSRAM",
+   "Mega Drive",
+   "Genesis"
+  ],
+  "levers": [
+   "Offset per line: how deep a floor looks and how water moves",
+   "Offset per column: vertical waves and rotation-like bends, in wide steps",
+   "Number of planes: what can overlap at different depths",
+   "Art in the source picture: converging lines and row spacing sell the depth that offsets alone cannot",
+   "Sprites on top: objects that must move by their own amount"
+  ]
  }
 }

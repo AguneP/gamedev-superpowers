@@ -107,5 +107,63 @@
     "why": "A conservative set can include false positives. Current visibility can change when the door opens."
    }
   ]
+ },
+ "saturn-quads": {
+  "question": "A translucent window built from a forward-mapped quad shows darker speckles. Where do they come from?",
+  "answers": [
+   "Some pixels are written twice while gaps between lines are filled",
+   "The texture is sampled with filtering that darkens its edges",
+   "The window is sorted behind the wall it should sit on"
+  ],
+  "why": "Blending a pixel twice mixes it twice. An opaque quad hides the double write.",
+  "practice": [
+   {
+    "question": "A distant wall uses a large texture and draws slowly although it covers few pixels. Why, on a forward mapper?",
+    "answers": [
+     "It walks the texture, so most texels land on shared pixels",
+     "It tests every screen pixel against all four wall edges",
+     "It sorts the wall's texels by depth before plotting them"
+    ],
+    "why": "Work follows what is walked. A smaller texture for distant walls, or skipping texels, cuts it."
+   },
+   {
+    "question": "Two quads cross each other and one jumps fully in front as you turn. What is the honest fix in this renderer?",
+    "answers": [
+     "Split them where they cross so each piece has one order",
+     "Raise the precision of the depth values used to sort",
+     "Draw both of them with the mesh pattern turned on"
+    ],
+    "why": "A single sort key per quad cannot say that one half is in front and the other behind."
+   }
+  ]
+ },
+ "n64-rdp": {
+  "question": "A 64 × 64 wall texture at 16 bits per texel will not load on the console. Which change keeps the detail's resolution?",
+  "answers": [
+   "Store it as 4-bit indices into a palette of 16 colors",
+   "Turn on mipmaps so the memory holds smaller copies",
+   "Load the same texture twice into the eight tiles"
+  ],
+  "why": "At 4 bits per texel the image is 2,048 bytes, which fits beside its palette. The cost is color variety.",
+  "practice": [
+   {
+    "question": "A room with forty small props runs slowly although each texture fits. The props are drawn nearest first. What helps the loading?",
+    "answers": [
+     "Draw all props that share a texture one after another",
+     "Give every prop its own copy of the shared texture",
+     "Raise each texture to the full 4 KB of the memory"
+    ],
+    "why": "Every change of texture is a load from main memory. Grouping draws loads each image once."
+   },
+   {
+    "question": "Your three-point filter shows diagonal streaks on a soft gradient. An artist wants them gone without changing the shader. What can they do?",
+    "answers": [
+     "Draw the texture so its gradients survive the blend of three",
+     "Store the gradient with more colors in a larger palette",
+     "Scale the textured wall up so that each texel is bigger"
+    ],
+    "why": "The pattern comes from blending three neighbors. Art adapted to it hides it; more colors do not change which texels are used."
+   }
+  ]
  }
 }
