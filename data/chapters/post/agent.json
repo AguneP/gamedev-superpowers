@@ -33,7 +33,12 @@
    "Effect strength: several mild layers beat one strong one.",
    "Pass merging: per-pixel steps in one shader save bandwidth.",
    "Resolution: bloom and blur at half size, the final pass at full size."
-  ]
+  ],
+  "bar": {
+   "shipped": "One frame runs temporal anti-aliasing and motion blur from a velocity buffer, builds bloom from a downscaled chain, measures average luminance, then adds bloom and lens effects to the HDR image and applies exposure, filmic tone mapping and grading in one final pass, with the interface drawn to its own premultiplied buffer and blended on last.",
+   "tells": "The interface blooms, grades or blurs with the scene; bloom is added after tone mapping; several full-screen passes each read and write the whole image for one small effect; grain or vignette is smeared by the temporal pass.",
+   "source": "DOOM (2016) - Graphics Study"
+  }
  },
  "hdr-bloom": {
   "prompt": "Add an HDR bloom pass before tone mapping. Render the scene to an RGBA16F or R11G11B10F target. Downsample it through 6 mips with the 13-tap filter (weights 0.125 center, 0.0625 and 0.03125 rings), weighting the first level by 1 / (1 + luma) to suppress fireflies. Upsample from the smallest mip with a 3x3 tent filter, adding each level into the next with a radius of 1 texel, and divide the final sum by the number of levels. Composite: color = mix(scene, bloom, 0.15), useful range 0.05 to 0.3. Expose intensity, a soft threshold (0 by default) and a tint. Add a debug view that shows the bloom texture alone and a log of the maximum scene luminance and the pass time.",
@@ -127,7 +132,12 @@
    "Color space: a missing or a double sRGB encode looks like a bad curve.",
    "Grading: contrast and saturation on top of the curve.",
    "Local exposure: dark rooms with bright windows."
-  ]
+  ],
+  "bar": {
+   "shipped": "Exposure comes mainly from the light arriving at surfaces, falling back to on-screen luminance only for very bright sources so dark materials are not brightened, and large ranges such as interior against sky are compressed locally with an edge-preserving filter before the tone curve, which is tuned so skies keep their color.",
+   "tells": "Exposure jumps when a dark or white object fills the view; interiors are black while the window is correct, or the sky burns out; skies turn gray or pale after tone mapping; artists darken albedo to fight the exposure.",
+   "source": "Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima"
+  }
  },
  "color-grading": {
   "prompt": "Add a LUT grading step. Load a 32x32x32 LUT stored as a 1024x32 strip (neutral version exported from the engine; linear filtering, clamp, no mipmaps, no compression, sRGB off). In the shader clamp the color to 0 to 1, pick the blue slice, read the two neighboring slices at the red and green position (offset by half a texel so you sample texel centers), and mix them by the fractional slice. Apply it after tone mapping and after the sRGB encode, because the LUT is painted on an sRGB screenshot; if the render target encodes on write, decode again after the lookup. Expose an intensity that mixes ungraded and graded color. Add a debug that outputs the neutral LUT as an input and shows the maximum difference from the input, and a split screen with and without grading.",
@@ -168,7 +178,12 @@
    "Import settings: compression, sRGB flag and mipmaps bend every color.",
    "Blend weight between areas: how sudden the mood change is.",
    "Sliders: saturation or contrast alone need no texture."
-  ]
+  ],
+  "bar": {
+   "shipped": "Grades are authored in a standard grading tool on the HDR image and stored as a 33-point 3D lookup table in a perceptual HDR encoding with 10 bits, sampled before the display mapping, so one grade serves SDR and HDR screens.",
+   "tells": "Banding or hue shifts in gradients after grading; highlights clip at white because the table only takes values up to one; SDR and HDR outputs need separate grades; effects change hue when the tone mapper changes.",
+   "source": "High Dynamic Range Color Grading and Display in Frostbite"
+  }
  },
  "lens-effects": {
   "prompt": "Implement chromatic aberration, vignette and film grain in the final post pass, after tone mapping and before UI. Chromatic aberration: offset red and blue samples along (uv - 0.5) by strength * r^2 (r = normalized distance from center), green unshifted; start with 1 px per channel at the corners at 1080p, a 2 px fringe, and scale with resolution. Vignette: multiply by a smooth falloff such as (1 / (1 + k * r^2))^2 with k = 0.3, which is 0.76 stops at the corners. Film grain: add zero-mean noise regenerated every frame from a hash of pixel position and frame index, scaled by a midtone weight 4 * L * (1 - L), default amplitude 2-4 percent; grain size 1 px at 1080p. After the sRGB encode add triangular noise of +-1/255 to remove the banding that grain leaves. Expose each as a separate player option with an off switch. Do not apply any of them to UI.",

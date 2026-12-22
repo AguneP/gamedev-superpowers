@@ -29,7 +29,20 @@
    "voxel cone tracing",
    "color bleeding",
    "irradiance volumes"
-  ]
+  ],
+  "levers": [
+   "baked, probe or traced method: what can change at run time",
+   "probe or texel density: leaks and missing contact detail",
+   "rays per frame and history: noise against lag",
+   "emissive and sky contribution: what else lights the scene",
+   "specular indirect: reflections agreeing with diffuse",
+   "exposure: whether bounce is visible at all"
+  ],
+  "bar": {
+   "shipped": "Indirect diffuse and reflections follow changes to lights and geometry, surfaces cache their lighting for rays to read, the update work has a fixed budget spent first where the view needs it, and the final gather traces few rays and reuses them across neighbors and frames.",
+   "tells": "Rooms with a closed door stay lit; a moved light takes seconds to show in the bounce; glowing patches leak through thin walls; noise boils in corners; reflections show a different lighting from the diffuse.",
+   "source": "Lumen: Real-time Global Illumination in Unreal Engine 5"
+  }
  },
  "area-lights": {
   "prompt": "Implement sphere, tube and rectangular emitters. Hold total radiant flux fixed when changing size and normalize emitted radiance by area and angular distribution. For rectangles integrate the solid angle using linearly transformed cosines and clip to the horizon. Do not multiply the resulting integral by a second inverse-square factor. Compare against numerical quadrature at two distances and report visibility sampling separately.",
@@ -131,7 +144,12 @@
    "f-stop",
    "ISO",
    "exposure triangle"
-  ]
+  ],
+  "bar": {
+   "shipped": "Lights are authored in physical units, the camera's exposure is set in EV100, pre-exposed values keep precision, results are checked against measurements and the Sunny 16 rule, and a debug view shows incident illuminance for lighting artists.",
+   "tells": "Intensities are unitless numbers tuned per scene; a light that works by day is invisible or blinding by night; banding or clipping when real sun values are used; nobody can read how much light reaches a surface.",
+   "source": "Moving Frostbite to Physically Based Rendering 3.0"
+  }
  },
  "lightmaps": {
   "prompt": "Bake indirect lighting for static geometry: generate a second UV set per mesh (non-overlapping, padding sized for filtering, mip levels and compression at the final atlas resolution, density chosen for the closest gameplay view), pack into atlases, path-trace each texel with N bounces and denoise. At runtime apply each instance’s atlas scale and offset to UV2. Add direct light only for contributions excluded from the bake. Light dynamic objects from baked light probes. Provide a texel-density checker view and a seam/overlap validator, and fail the build on overlapping lightmap UVs.",
@@ -163,7 +181,12 @@
    "lightmapping",
    "radiosity bake",
    "Generate Lightmap UVs"
-  ]
+  ],
+  "bar": {
+   "shipped": "The bake stores light for a few fixed directions instead of one color, so normal maps respond to baked lighting, and moving characters read a grid of directional ambient samples from the same bake so they sit in the same light as the level.",
+   "tells": "Normal maps vanish in indirectly lit areas; characters glow or go flat against baked rooms; seams along chart edges; light leaks from texels inside geometry.",
+   "source": "Shading in Valve's Source Engine"
+  }
  },
  "ambient-occlusion": {
   "prompt": "Implement GTAO at half resolution: for each pixel, take 2-4 slice directions (rotated per pixel with blue noise and per frame), march up to a fixed world radius (~1 m, clamped in pixels) in both directions to find the max horizon angles, integrate the cosine-weighted visible arc analytically, apply the multi-bounce albedo fit, then denoise and upsample using depth and normals. Reproject history and reject disocclusions. Apply visibility to indirect diffuse. For probe reflections use a separate roughness and view dependent specular occlusion term.",
@@ -245,7 +268,12 @@
    "ray-traced reflections",
    "mirror rendering",
    "stochastic SSR"
-  ]
+  ],
+  "bar": {
+   "shipped": "Local cubemaps placed per room are corrected for parallax against a proxy shape and blended by influence volumes, with smaller volumes taking priority and weights that reach full and zero at their boundaries, so reflections line up with the room and never pop.",
+   "tells": "Reflections of windows and doors slide or sit in the wrong place as the camera moves; lighting seams on the floor between neighboring objects; a visible pop when crossing into another room; the outdoor sky reflected indoors.",
+   "source": "Image-based Lighting approaches and parallax-corrected cubemap"
+  }
  },
  "image-based-lighting": {
   "prompt": "Build IBL from an HDR equirectangular map. At load: handle the sun before conversion. Remove its disc if a directional light represents it. Scale or clamp into the finite float16 range before storing the cubemap; weight each cubemap texel by its solid angle and project to 9 SH coefficients per channel and evaluate irradiance with the Ramamoorthi constants (0.429043, 0.511664, 0.743125, 0.886227, 0.247708); prefilter the cubemap with GGX importance sampling (1024 samples, N=V=R, cosine weighted) into about 6 mips, mip = roughness x (mips - 1); bake a 128x128 RG16F split-sum table over (NoV, roughness). Shade: diffuse = albedo / pi x irradianceSH(n) x ao; specular = prefiltered(R, roughness) x (F0 x lut.x + lut.y) x specularAO. Add debug views for the irradiance, each prefiltered mip, and a chrome and a white sphere.",
