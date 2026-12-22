@@ -117,7 +117,10 @@
   ],
   "bar": {
    "shipped": "Cut-out textures keep their coverage down the mip chain: for each level the alpha is rescaled so the same share of texels passes the alpha test as in the base level, and the same is done where alpha-to-coverage is used.",
-   "tells": "Tree crowns, fences and grass cards thin out and turn see-through as they get farther away; the far forest looks sparser than the near one.",
+   "tells": [
+    "Tree crowns, fences and grass cards thin out and turn see-through as they get farther away",
+    "The far forest looks sparser than the near one"
+   ],
    "source": "Computing Alpha Mipmaps"
   }
  },
@@ -202,7 +205,12 @@
   ],
   "bar": {
    "shipped": "Every material fills the same few attributes, base color, smoothness, metal mask, reflectance and normal, chosen so decals can blend them, fine crevices come from a baked micro-occlusion applied to direct and indirect light, and debug views flag texture values outside their valid range for artists.",
-   "tells": "Materials that look right in one lighting and wrong in another; base color maps with shadows or near-black and near-white values; nobody can tell which texture is out of range without opening it; crevices lit as brightly as the surface.",
+   "tells": [
+    "Materials that look right in one lighting and wrong in another",
+    "Base color maps with shadows or near-black and near-white values",
+    "Nobody can tell which texture is out of range without opening it",
+    "Crevices lit as brightly as the surface"
+   ],
    "source": "Moving Frostbite to Physically Based Rendering 3.0"
   }
  },
@@ -290,7 +298,12 @@
   ],
   "bar": {
    "shipped": "One heightfield drives a mesh generated at run time, ground clamping of vegetation and objects, and composited ground textures; it is streamed as quadtree tiles with overlapping borders in priority order, and newly composited texture tiles fade in over the coarser ones.",
-   "tells": "Trees and rocks float or sink where the drawn ground differs from the placement data; cracks between tiles; ground snaps to sharp as tiles arrive; terraced steps from too little height precision.",
+   "tells": [
+    "Trees and rocks float or sink where the drawn ground differs from the placement data",
+    "Cracks between tiles",
+    "Ground snaps to sharp as tiles arrive",
+    "Terraced steps from too little height precision"
+   ],
    "cost": "Battlefield 3 on PS3: about 2.5 to 3 ms to render the full screen from the composited virtual texture.",
    "source": "Terrain in Battlefield 3: A modern, complete and scalable system"
   }
@@ -364,7 +377,12 @@
   ],
   "bar": {
    "shipped": "Small mips stay resident, larger ones are added and dropped one at a time and ranked by how many screen pixels each would actually cover, not just by visibility, using coverage precomputed offline for static geometry, with a memory budget, a cap on uploads per frame and debug views that show wanted against loaded mips.",
-   "tells": "A surface behind a doorway loads sharp while the wall around it stays blurry; textures pop or stay soft after a fast turn or spawn; memory keeps growing with content; no view shows which mip is missing.",
+   "tells": [
+    "A surface behind a doorway loads sharp while the wall around it stays blurry",
+    "Textures pop or stay soft after a fast turn or spawn",
+    "Memory keeps growing with content",
+    "No view shows which mip is missing"
+   ],
    "cost": "Titanfall 2: under a millisecond of CPU time in a typical busy scene, about half of it gathering coverage.",
    "source": "Efficient Texture Streaming in Titanfall 2"
   }
@@ -410,7 +428,12 @@
   ],
   "bar": {
    "shipped": "Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, such as a 64x64 field from a 4096x4096 drawing, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.",
-   "tells": "Edges turn blurry or stair-stepped up close; outlines are baked into a second texture; thin strokes break up at distance; sharp corners come out rounded where only one channel is stored.",
+   "tells": [
+    "Edges turn blurry or stair-stepped up close",
+    "Outlines are baked into a second texture",
+    "Thin strokes break up at distance",
+    "Sharp corners come out rounded where only one channel is stored"
+   ],
    "source": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects"
   }
  },
@@ -447,7 +470,12 @@
   ],
   "bar": {
    "shipped": "Pages carry borders wide enough for filtering, anisotropy included, a missing page is filled at once by upsampling a coarser one and the finer data is blended in when it arrives, and the feedback level bias is raised until the working set fits the physical cache.",
-   "tells": "Seams or bleeding lines at page borders; surfaces snap from blurry to sharp; holes or flat colors while pages load; the same pages load and drop over and over when the view is complex.",
+   "tells": [
+    "Seams or bleeding lines at page borders",
+    "Surfaces snap from blurry to sharp",
+    "Holes or flat colors while pages load",
+    "The same pages load and drop over and over when the view is complex"
+   ],
    "source": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization"
   }
  },

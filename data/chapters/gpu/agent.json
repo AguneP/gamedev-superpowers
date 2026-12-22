@@ -188,7 +188,11 @@
   ],
   "bar": {
    "shipped": "Work that later passes need early stays on the graphics queue, self-contained work such as strand rasterization and shading overlaps the opaque lighting passes on the compute queue, and the frame is measured with it on and off.",
-   "tells": "No measurement with async disabled; per-pass timings grow and the frame does not shrink; the graphics queue waits on a fence for the compute result.",
+   "tells": [
+    "No measurement with async disabled",
+    "Per-pass timings grow and the frame does not shrink",
+    "The graphics queue waits on a fence for the compute result"
+   ],
    "cost": "In Indiana Jones and the Great Circle, async compute hid about 0.5 ms of the hair passes on average.",
    "source": "Strand-based hair and fur in Indiana Jones and the Great Circle"
   }
@@ -262,7 +266,11 @@
   ],
   "bar": {
    "shipped": "Objects and then triangle clusters are culled on the GPU and drawn with a few indirect calls, occlusion is tested first against last frame's depth pyramid and what was rejected is tested again against this frame's, and shadow views are culled as well, so the CPU no longer scales with the object count.",
-   "tells": "CPU frame time still climbs with the number of objects; objects appear a frame late when the camera swings or something moves out of the way; shadow passes submit geometry the main view culled.",
+   "tells": [
+    "CPU frame time still climbs with the number of objects",
+    "Objects appear a frame late when the camera swings or something moves out of the way",
+    "Shadow passes submit geometry the main view culled"
+   ],
    "cost": "In Assassin's Creed Unity the CPU cost was about 75 percent of the previous game's with about 10 times the objects.",
    "source": "GPU-Driven Rendering Pipelines"
   }

@@ -131,7 +131,12 @@
   ],
   "bar": {
    "shipped": "Each kit starts as untextured proof pieces that fix the footprint, pivots and names, moves to graybox of the most used pieces before any final art, and is stress-tested in the editor the whole way by looping halls back on themselves and stacking pieces; sub-kits use footprints that are multiples of each other, and variants and lightweight unique props delay the eye noticing reuse.",
-   "tells": "A hallway looped back to its start misses by a gap or overlaps; walls of adjacent pieces are coplanar and flicker; stacked floors intersect; the same piece and clutter arrangement recurs in one view.",
+   "tells": [
+    "A hallway looped back to its start misses by a gap or overlaps",
+    "Walls of adjacent pieces are coplanar and flicker",
+    "Stacked floors intersect",
+    "The same piece and clutter arrangement recurs in one view"
+   ],
    "source": "Skyrim's Modular Approach to Level Design"
   }
  },

@@ -40,7 +40,13 @@
   ],
   "bar": {
    "shipped": "Indirect diffuse and reflections follow changes to lights and geometry, surfaces cache their lighting for rays to read, the update work has a fixed budget spent first where the view needs it, and the final gather traces few rays and reuses them across neighbors and frames.",
-   "tells": "Rooms with a closed door stay lit; a moved light takes seconds to show in the bounce; glowing patches leak through thin walls; noise boils in corners; reflections show a different lighting from the diffuse.",
+   "tells": [
+    "Rooms with a closed door stay lit",
+    "A moved light takes seconds to show in the bounce",
+    "Glowing patches leak through thin walls",
+    "Noise boils in corners",
+    "Reflections show a different lighting from the diffuse"
+   ],
    "source": "Lumen: Real-time Global Illumination in Unreal Engine 5"
   }
  },
@@ -147,7 +153,12 @@
   ],
   "bar": {
    "shipped": "Lights are authored in physical units, the camera's exposure is set in EV100, pre-exposed values keep precision, results are checked against measurements and the Sunny 16 rule, and a debug view shows incident illuminance for lighting artists.",
-   "tells": "Intensities are unitless numbers tuned per scene; a light that works by day is invisible or blinding by night; banding or clipping when real sun values are used; nobody can read how much light reaches a surface.",
+   "tells": [
+    "Intensities are unitless numbers tuned per scene",
+    "A light that works by day is invisible or blinding by night",
+    "Banding or clipping when real sun values are used",
+    "Nobody can read how much light reaches a surface"
+   ],
    "source": "Moving Frostbite to Physically Based Rendering 3.0"
   },
   "levers": [
@@ -192,7 +203,12 @@
   ],
   "bar": {
    "shipped": "The bake stores light for a few fixed directions instead of one color, so normal maps respond to baked lighting, and moving characters read a grid of directional ambient samples from the same bake so they sit in the same light as the level.",
-   "tells": "Normal maps vanish in indirectly lit areas; characters glow or go flat against baked rooms; seams along chart edges; light leaks from texels inside geometry.",
+   "tells": [
+    "Normal maps vanish in indirectly lit areas",
+    "Characters glow or go flat against baked rooms",
+    "Seams along chart edges",
+    "Light leaks from texels inside geometry"
+   ],
    "source": "Shading in Valve's Source Engine"
   },
   "levers": [
@@ -288,7 +304,12 @@
   ],
   "bar": {
    "shipped": "Local cubemaps placed per room are corrected for parallax against a proxy shape and blended by influence volumes, with smaller volumes taking priority and weights that reach full and zero at their boundaries, so reflections line up with the room and never pop.",
-   "tells": "Reflections of windows and doors slide or sit in the wrong place as the camera moves; lighting seams on the floor between neighboring objects; a visible pop when crossing into another room; the outdoor sky reflected indoors.",
+   "tells": [
+    "Reflections of windows and doors slide or sit in the wrong place as the camera moves",
+    "Lighting seams on the floor between neighboring objects",
+    "A visible pop when crossing into another room",
+    "The outdoor sky reflected indoors"
+   ],
    "source": "Image-based Lighting approaches and parallax-corrected cubemap"
   },
   "levers": [

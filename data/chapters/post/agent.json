@@ -36,7 +36,12 @@
   ],
   "bar": {
    "shipped": "One frame runs temporal anti-aliasing and motion blur from a velocity buffer, builds bloom from a downscaled chain, measures average luminance, then adds bloom and lens effects to the HDR image and applies exposure, filmic tone mapping and grading in one final pass, with the interface drawn to its own premultiplied buffer and blended on last.",
-   "tells": "The interface blooms, grades or blurs with the scene; bloom is added after tone mapping; several full-screen passes each read and write the whole image for one small effect; grain or vignette is smeared by the temporal pass.",
+   "tells": [
+    "The interface blooms, grades or blurs with the scene",
+    "Bloom is added after tone mapping",
+    "Several full-screen passes each read and write the whole image for one small effect",
+    "Grain or vignette is smeared by the temporal pass"
+   ],
    "source": "DOOM (2016) - Graphics Study"
   }
  },
@@ -135,7 +140,12 @@
   ],
   "bar": {
    "shipped": "Exposure comes mainly from the light arriving at surfaces, falling back to on-screen luminance only for very bright sources so dark materials are not brightened, and large ranges such as interior against sky are compressed locally with an edge-preserving filter before the tone curve, which is tuned so skies keep their color.",
-   "tells": "Exposure jumps when a dark or white object fills the view; interiors are black while the window is correct, or the sky burns out; skies turn gray or pale after tone mapping; artists darken albedo to fight the exposure.",
+   "tells": [
+    "Exposure jumps when a dark or white object fills the view",
+    "Interiors are black while the window is correct, or the sky burns out",
+    "Skies turn gray or pale after tone mapping",
+    "Artists darken albedo to fight the exposure"
+   ],
    "source": "Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima"
   }
  },
@@ -181,7 +191,12 @@
   ],
   "bar": {
    "shipped": "Grades are authored in a standard grading tool on the HDR image and stored as a 33-point 3D lookup table in a perceptual HDR encoding with 10 bits, sampled before the display mapping, so one grade serves SDR and HDR screens.",
-   "tells": "Banding or hue shifts in gradients after grading; highlights clip at white because the table only takes values up to one; SDR and HDR outputs need separate grades; effects change hue when the tone mapper changes.",
+   "tells": [
+    "Banding or hue shifts in gradients after grading",
+    "Highlights clip at white because the table only takes values up to one",
+    "SDR and HDR outputs need separate grades",
+    "Effects change hue when the tone mapper changes"
+   ],
    "source": "High Dynamic Range Color Grading and Display in Frostbite"
   }
  },

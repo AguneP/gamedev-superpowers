@@ -331,7 +331,13 @@
   ],
   "bar": {
    "shipped": "The projection is jittered in a short repeating pattern, history is reprojected with a velocity buffer that samples the closest depth in a 3x3 neighborhood, the history color is clipped to what the current neighborhood allows, the blend keeps as much history as it can, and a little motion blur covers fast-moving places where the history is rejected.",
-   "tells": "Trails behind moving objects; edges of moving silhouettes stay jagged; a shimmering or swimming still image; fast turns that turn suddenly aliased; a soft picture with jitter visible in a still frame.",
+   "tells": [
+    "Trails behind moving objects",
+    "Edges of moving silhouettes stay jagged",
+    "A shimmering or swimming still image",
+    "Fast turns that turn suddenly aliased",
+    "A soft picture with jitter visible in a still frame"
+   ],
    "source": "Temporal Reprojection Anti-Aliasing in INSIDE"
   }
  },
@@ -403,12 +409,7 @@
    "Depth bias: separates a decal and shows it through thin walls when too large.",
    "Level of detail: two parts can merge into one plane in a distant mesh.",
    "Render order: transparent layers that swap look like z-fighting and need sorting."
-  ],
-  "bar": {
-   "shipped": "Depth precision is spread over the whole visible range, by a logarithmic depth written for the range from grass blades to mountains tens of kilometers away, with its cost in lost early depth testing known, or by reversed floating-point depth where the range allows.",
-   "tells": "Distant terrain, roads or decals flicker as the camera moves; artifacts appear only past a certain distance; the near plane was pushed out until close objects get clipped.",
-   "source": "Maximizing Depth Buffer Range and Precision"
-  }
+  ]
  },
  "visibility-buffer": {
   "prompt": "Write one ID per sample in an opaque pass with a depth test: a 32-bit target for a small scene (for example 12 bits of draw and 20 of triangle), 64 bits when either count can overflow. Reserve one value for empty and assert on overflow. In the second pass, group pixels by material, fetch the three vertices after skinning, compute perspective-correct weights and their screen derivatives, and sample textures with explicit gradients. Keep blended layers in a forward pass.",
@@ -441,7 +442,11 @@
   ],
   "bar": {
    "shipped": "The first pass writes only depth, cluster and triangle IDs; each material then runs once over the screen, limited to its own pixels by a material depth buffer and culled in coarse tiles so absent materials cost little, and texture derivatives are computed analytically from the triangle so mips do not break at triangle, seam and object edges.",
-   "tells": "Sparkling or blurry lines along silhouettes and UV seams; material cost grows with the number of materials even when they are off screen; blended or displaced surfaces are missing.",
+   "tells": [
+    "Sparkling or blurry lines along silhouettes and UV seams",
+    "Material cost grows with the number of materials even when they are off screen",
+    "Blended or displaced surfaces are missing"
+   ],
    "source": "A Deep Dive into Nanite Virtualized Geometry"
   }
  },
@@ -485,7 +490,11 @@
   ],
   "bar": {
    "shipped": "The level tree is walked front to back, whole subtrees outside the view are rejected by their bounds, and a potentially visible set computed offline for each leaf, stored as compressed bits, limits what is considered, so the worst view costs little more than the best; in Quake that set came to about 20 KB for a good-size level and typically left around 50 percent overdraw.",
-   "tells": "Frame time follows the size of the level instead of what is visible; the same pixels are drawn many times over in dense views; rooms behind walls are still submitted.",
+   "tells": [
+    "Frame time follows the size of the level instead of what is visible",
+    "The same pixels are drawn many times over in dense views",
+    "Rooms behind walls are still submitted"
+   ],
    "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
   }
  }

@@ -41,7 +41,12 @@
   ],
   "bar": {
    "shipped": "Grass, bushes, trees and most tree impostors read one wind, whose strength varies with scrolling noise so that gusts can be seen travelling. Trees bend on a three-level branch hierarchy in the vertex shader with a phase hashed from position, and a displacement buffer around the camera lets the player push grass and branches aside.",
-   "tells": "Every plant sways in the same phase; grass moves while trees or distant trees stand still; the player walks through branches that do not react; leaves wobble while the branch under them stays rigid.",
+   "tells": [
+    "Every plant sways in the same phase",
+    "Grass moves while trees or distant trees stand still",
+    "The player walks through branches that do not react",
+    "Leaves wobble while the branch under them stays rigid"
+   ],
    "source": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'"
   }
  },
@@ -87,7 +92,13 @@
   ],
   "bar": {
    "shipped": "A top-down shadow map for wetness keeps covered and indoor places dry, characters, weapons, vehicles, plants and terrain all respond, porous surfaces darken and turn smoother while metals keep their color, puddles grow from authored centers with rain and wind ripples on them, and indirect light and fog fade with cloud cover.",
-   "tells": "The ground under a roof is as wet as the open; the player and weapons stay dry in rain; every surface gets the same gloss; puddles switch on at once; overcast looks like the sunny scene with rain drawn over it, or flat and washed out.",
+   "tells": [
+    "The ground under a roof is as wet as the open",
+    "The player and weapons stay dry in rain",
+    "Every surface gets the same gloss",
+    "Puddles switch on at once",
+    "Overcast looks like the sunny scene with rain drawn over it, or flat and washed out"
+   ],
    "source": "Simulating Tropical Weather in Far Cry 6"
   }
  },
@@ -131,7 +142,12 @@
   ],
   "bar": {
    "shipped": "Blades are individual curves culled per tile on the GPU and drawn indirectly, with fewer vertices and fewer blades in far tiles and a blend between the two levels. Blades gather in clumps that share height and facing, a scrolled noise field moves gusts across them with a different phase on each blade, edge-on blades are thickened, the color darkens toward the root, and far away the normals move toward the clump's and gloss drops before the ground texture takes over.",
-   "tells": "The field looks like an even lawn or golf turf; distant grass glitters or breaks into noise; blades appear or vanish in a visible line as the camera moves; the whole field bends in one phase.",
+   "tells": [
+    "The field looks like an even lawn or golf turf",
+    "Distant grass glitters or breaks into noise",
+    "Blades appear or vanish in a visible line as the camera moves",
+    "The whole field bends in one phase"
+   ],
    "cost": "Ghost of Tsushima on PS4: just over one million blades considered, about 83,000 drawn, about 2.5 ms.",
    "source": "Procedural Grass in 'Ghost of Tsushima'"
   }
@@ -175,7 +191,12 @@
   ],
   "bar": {
    "shipped": "A hand-authored or baked low-resolution flow map drives two layers half a cycle apart, each with its own UV offset so the repeat does not show, with noise on the phase to remove pulsing and normal strength scaled by flow speed, so slow water lies flat and fast water is rough.",
-   "tells": "The whole surface brightens or sharpens on a beat; the texture smears into streaks before it resets; the same ripple shape returns every cycle; water at the bank moves as fast and as rough as in midstream.",
+   "tells": [
+    "The whole surface brightens or sharpens on a beat",
+    "The texture smears into streaks before it resets",
+    "The same ripple shape returns every cycle",
+    "Water at the bank moves as fast and as rough as in midstream"
+   ],
    "cost": "In Left 4 Dead 2 and Portal 2, compared with two scrolling normal maps: 2 more texture fetches and 21 more arithmetic instructions.",
    "source": "Water Flow in Portal 2"
   }
@@ -222,7 +243,12 @@
   ],
   "bar": {
    "shipped": "Ripples come from layered noise with fewer layers in the distance instead of one repeating painted normal map, rivers follow baked flow maps, specular is filtered by normal variance, artists set scattering coefficients and turbidity instead of picking a color, and foam from two phase-offset samples gathers at shores, rocks and splashes.",
-   "tells": "A tiling normal pattern is visible from above; the distance sparkles and crawls; rocks and shorelines have no foam, or foam that pulses in place; a river's ripples ignore its bends.",
+   "tells": [
+    "A tiling normal pattern is visible from above",
+    "The distance sparkles and crawls",
+    "Rocks and shorelines have no foam, or foam that pulses in place",
+    "A river's ripples ignore its bends"
+   ],
    "source": "Water Rendering in Far Cry 5"
   }
  },
@@ -263,7 +289,12 @@
   ],
   "bar": {
    "shipped": "Trees step through mesh levels before the impostor, which stores albedo, normals and material from views around and above, is pushed into relief by a depth value on a tessellated card so side light and overlapping trees hold up, and keeps a little branch and leaf motion.",
-   "tells": "The distant forest is lit differently from the near one or stands perfectly still; crowns look like flat cards under a low sun; trees cut each other along straight lines; the shape jumps when circling or a line shows where mesh turns to card.",
+   "tells": [
+    "The distant forest is lit differently from the near one or stands perfectly still",
+    "Crowns look like flat cards under a low sun",
+    "Trees cut each other along straight lines",
+    "The shape jumps when circling or a line shows where mesh turns to card"
+   ],
    "source": "Rendering the World of Far Cry 4"
   }
  },
@@ -308,7 +339,12 @@
   ],
   "bar": {
    "shipped": "Small lookup tables for transmittance, multiple scattering, the sky view and aerial perspective replace per-pixel ray marching, include multiple scattering, update as the sun moves, and apply the same atmosphere to distant geometry as to the sky.",
-   "tells": "Distant mountains keep their full contrast against a hazy sky; the sky goes too dark in a dense atmosphere or near the horizon at sunset; bands show near the horizon; the sky changes with the time of day while the light on geometry does not.",
+   "tells": [
+    "Distant mountains keep their full contrast against a hazy sky",
+    "The sky goes too dark in a dense atmosphere or near the horizon at sunset",
+    "Bands show near the horizon",
+    "The sky changes with the time of day while the light on geometry does not"
+   ],
    "cost": "0.31 ms at 1280x720 on an NVIDIA 1080 with all tables updated; about 1 ms for the sky in Fortnite on an iPhone 6s.",
    "source": "A Scalable and Production Ready Sky and Atmosphere Rendering Technique"
   }
@@ -355,7 +391,12 @@
   ],
   "bar": {
    "shipped": "Light and density go into a low-resolution volume aligned to the camera with more slices nearby, sun shadows are read from a downsampled and filtered copy of the shadow maps so shafts do not flicker, transparent objects take the same fog, and fog in shadow is lit by the sky.",
-   "tells": "Shafts flicker or crawl when leaves move or the camera turns; glass and particles stand out sharp from the fog; shadowed areas in fog turn much darker than without it; depth slices show as bands.",
+   "tells": [
+    "Shafts flicker or crawl when leaves move or the camera turns",
+    "Glass and particles stand out sharp from the fog",
+    "Shadowed areas in fog turn much darker than without it",
+    "Depth slices show as bands"
+   ],
    "cost": "Assassin's Creed IV: about 1.1 ms for a 160x90x64 volume or its 128-slice variant depending on the platform, 1.6 ms at double resolution.",
    "source": "Volumetric Fog: Unified Compute Shader Based Solution to Atmospheric Scattering"
   }
@@ -494,7 +535,12 @@
   ],
   "bar": {
    "shipped": "Height, material control and color live in streamed clipmaps around the camera, normals, height error and terrain shadows are generated from them at run time, tessellation puts triangles where the height error asks for them, and tiles can have holes for cave meshes.",
-   "tells": "Cracks or steps at level boundaries; flat fields as densely triangulated as cliffs, or cliffs that turn faceted; shadows on distant terrain shimmer or vanish; a hitch or a late patch of low detail when the camera moves fast.",
+   "tells": [
+    "Cracks or steps at level boundaries",
+    "Flat fields as densely triangulated as cliffs, or cliffs that turn faceted",
+    "Shadows on distant terrain shimmer or vanish",
+    "A hitch or a late patch of low detail when the camera moves fast"
+   ],
    "source": "Landscape creation and rendering in REDengine 3"
   }
  },

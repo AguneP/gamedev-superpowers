@@ -68,7 +68,11 @@
   ],
   "bar": {
    "shipped": "Instances are batched into single draws, a compute pass removes back-facing, off-screen and tiny triangles and writes the survivors of different meshes that share pipeline state into one index buffer drawn with one indirect call, so opaque and depth draws almost disappear.",
-   "tells": "Draw count tracks the number of different meshes on screen; shadow passes cost as many calls as the main view; vertex work is spent on triangles smaller than a pixel.",
+   "tells": [
+    "Draw count tracks the number of different meshes on screen",
+    "Shadow passes cost as many calls as the main view",
+    "Vertex work is spent on triangles smaller than a pixel"
+   ],
    "source": "Rendering the Hellscape of Doom Eternal"
   }
  },
@@ -141,7 +145,11 @@
   ],
   "bar": {
    "shipped": "Particle and cloud sprites are drawn as polygons fitted to their visible texels by a tool instead of full quads, with more corners where the fill saved is worth the vertices and atlas neighbors kept out.",
-   "tells": "The overdraw view shows solid rectangles around smoke, clouds or leaves; frame time climbs when the camera is inside an effect; large transparent margins in sprite textures.",
+   "tells": [
+    "The overdraw view shows solid rectangles around smoke, clouds or leaves",
+    "Frame time climbs when the camera is inside an effect",
+    "Large transparent margins in sprite textures"
+   ],
    "cost": "In Just Cause 2, 4 vertices per sprite for clouds and 8 for particle effects; trimming the cloud atlas more than doubled its performance.",
    "source": "Graphics Gems for Games: Findings from Avalanche Studios"
   }
@@ -217,7 +225,12 @@
   ],
   "bar": {
    "shipped": "Every check-in is built and run with a screenshot and stats tied to it, and each night the game is teleported to the known worst places in every level, stays a while, and records the share of time at target frame rate with CPU and GPU times, shown against the night before so a regression leads to its change.",
-   "tells": "Performance is measured by hand near the end; only an average frame rate is kept; a slowdown cannot be traced to a change; a build that renders nothing still reports good numbers.",
+   "tells": [
+    "Performance is measured by hand near the end",
+    "Only an average frame rate is kept",
+    "A slowdown cannot be traced to a change",
+    "A build that renders nothing still reports good numbers"
+   ],
    "source": "Automated Testing and Profiling for Call of Duty"
   }
  },
@@ -261,7 +274,12 @@
   ],
   "bar": {
    "shipped": "Internal resolution follows the load from any size in its range, not only half or full, a temporal upsampler always outputs the same size and adapts its subpixel jitter to motion, so the picture degrades gradually from supersampled to native.",
-   "tells": "Sharpness jumps between two fixed levels; the output size itself changes; thin lines shimmer at low scale; the interface blurs with the scene.",
+   "tells": [
+    "Sharpness jumps between two fixed levels",
+    "The output size itself changes",
+    "Thin lines shimmer at low scale",
+    "The interface blurs with the scene"
+   ],
    "source": "Dynamic Temporal Antialiasing and Upsampling in Call of Duty"
   }
  },
@@ -335,7 +353,12 @@
   ],
   "bar": {
    "shipped": "Visibility from each leaf is computed offline and stored as compressed bit vectors, levels are sealed and split with leaf count in mind to keep the sets small, and at run time only the leaves in the set of the camera's leaf are considered before frustum culling.",
-   "tells": "Frame time swings widely between open and closed views; data grows with the square of the room count; rooms vanish or appear at cell borders; geometry outside the sealed level is still processed.",
+   "tells": [
+    "Frame time swings widely between open and closed views",
+    "Data grows with the square of the room count",
+    "Rooms vanish or appear at cell borders",
+    "Geometry outside the sealed level is still processed"
+   ],
    "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
   }
  },
@@ -445,7 +468,11 @@
   ],
   "bar": {
    "shipped": "Where the variants cannot all be known ahead, a new one is drawn at once with a general shader compiled at startup while the specialized one compiles in the background, and takes over when ready, so nothing stalls and nothing is skipped.",
-   "tells": "A hitch the first time an effect, area or material appears; objects missing for a moment; a test run that is smooth only because the cache is already warm.",
+   "tells": [
+    "A hitch the first time an effect, area or material appears",
+    "Objects missing for a moment",
+    "A test run that is smooth only because the cache is already warm"
+   ],
    "source": "Ubershaders: A Ridiculous Solution to an Impossible Problem"
   }
  },
@@ -597,7 +624,12 @@
   ],
   "bar": {
    "shipped": "History is fetched with camera and per-object velocity, taking the velocity of the closest depth in a 3x3 neighborhood so moving edges carry their background correctly, and is clipped toward the colors around the current pixel before blending, with motion blur covering where it has to be thrown away.",
-   "tells": "Ghost trails behind characters; a halo of aliasing around moving silhouettes; transparent or unwritten motion smears; history survives a camera cut.",
+   "tells": [
+    "Ghost trails behind characters",
+    "A halo of aliasing around moving silhouettes",
+    "Transparent or unwritten motion smears",
+    "History survives a camera cut"
+   ],
    "source": "Temporal Reprojection Anti-Aliasing in INSIDE"
   }
  },
@@ -669,7 +701,12 @@
   ],
   "bar": {
    "shipped": "Culling runs in two phases: objects and clusters are tested against the depth pyramid of the last frame and the survivors drawn, the pyramid is rebuilt, and only what was rejected is tested again and drawn if it is now visible, with no separate low-poly occluder pass.",
-   "tells": "Objects blink or arrive a frame late after a camera turn; a hand-made occluder mesh has to be maintained; things visible through a gap vanish; nothing extra is culled indoors.",
+   "tells": [
+    "Objects blink or arrive a frame late after a camera turn",
+    "A hand-made occluder mesh has to be maintained",
+    "Things visible through a gap vanish",
+    "Nothing extra is culled indoors"
+   ],
    "source": "GPU-Driven Rendering Pipelines"
   }
  },
@@ -737,7 +774,11 @@
   ],
   "bar": {
    "shipped": "A rate image built by edge detection on the last frame's final color, reprojected to the current one, coarsens flat and blurred areas, sensitive passes can take a more conservative copy or stay at full rate, and dynamic resolution only steps in if the frame is still over budget.",
-   "tells": "Blocky text, edges or translucency; the frame is slower with it on because the rate image costs more than it saves; blurred areas under depth of field still shade at full rate.",
+   "tells": [
+    "Blocky text, edges or translucency",
+    "The frame is slower with it on because the rate image costs more than it saves",
+    "Blurred areas under depth of field still shade at full rate"
+   ],
    "cost": "Gears 5 on an AMD 6900 XT at 4K Ultra: 13.3 ms down to 12.3 ms at the quality setting.",
    "source": "Moving Gears to Tier 2 Variable Rate Shading"
   }
@@ -778,7 +819,11 @@
   ],
   "bar": {
    "shipped": "A GPU-driven pipeline culls whole meshes and then their meshlets, tests occlusion with everything in the scene able to occlude, down to single-pixel precision, and draws only what survives.",
-   "tells": "A whole mesh is submitted when a corner of it shows; only hand-picked occluders hide anything; meshlet bounds are never tested.",
+   "tells": [
+    "A whole mesh is submitted when a corner of it shows",
+    "Only hand-picked occluders hide anything",
+    "Meshlet bounds are never tested"
+   ],
    "source": "How Northlight makes Alan Wake 2 shine"
   }
  },
@@ -818,7 +863,12 @@
   ],
   "bar": {
    "shipped": "Meshes are cut into clusters with a level hierarchy chosen per cluster without cracks, culled and rasterized entirely on the GPU into a buffer of depth and IDs, with a software rasterizer for tiny triangles and streaming of the data on demand, so the triangle count stays about constant however complex the scene is.",
-   "tells": "Triangle count or frame time grows with scene detail; cracks between neighboring patches; detail pops when turning quickly; thin or deforming things fall apart or are missing.",
+   "tells": [
+    "Triangle count or frame time grows with scene detail",
+    "Cracks between neighboring patches",
+    "Detail pops when turning quickly",
+    "Thin or deforming things fall apart or are missing"
+   ],
    "cost": "In the Unreal Engine 5 demos on console, at about 1400p upsampled to 4K: about 2.5 ms to cull and rasterize and about 2 ms for materials.",
    "source": "Nanite: A Deep Dive"
   }

@@ -30,7 +30,13 @@
   ],
   "bar": {
    "shipped": "Materials are authored as base color, roughness and metallic instead of a painted specular intensity, nonmetals share one fixed reflectance of 4 percent, metallic is 0 or 1 with layer masks describing the transitions, small crevices get their own cavity map, and prefiltered environment reflections give every finish something to show.",
-   "tells": "Metallic sits at middle values across whole surfaces; paint and plastic have different reflection strengths set by hand; glossy objects look black or flat for lack of an environment; one roughness value covers an entire object; crevices shine as brightly as raised parts.",
+   "tells": [
+    "Metallic sits at middle values across whole surfaces",
+    "Paint and plastic have different reflection strengths set by hand",
+    "Glossy objects look black or flat for lack of an environment",
+    "One roughness value covers an entire object",
+    "Crevices shine as brightly as raised parts"
+   ],
    "source": "Real Shading in Unreal Engine 4"
   }
  },
@@ -81,7 +87,12 @@
   ],
   "bar": {
    "shipped": "Each decal is a thin box that rebuilds the surface position from depth and discards what falls outside, stretched sides are removed by comparing the box direction with the surface normal in the G-buffer (60 degrees worked), and the boxes are kept thin so early depth testing rejects most pixels; artists use them for decoration as well as effects.",
-   "tells": "Streaks smear down the sides of steps and pipes; a decal vanishes when the camera moves inside its box; large overlapping marks after explosions drop the frame rate; decals appear on only a few surfaces and only as bullet holes.",
+   "tells": [
+    "Streaks smear down the sides of steps and pipes",
+    "A decal vanishes when the camera moves inside its box",
+    "Large overlapping marks after explosions drop the frame rate",
+    "Decals appear on only a few surfaces and only as bullet holes"
+   ],
    "source": "Screen Space Decals in Warhammer 40,000: Space Marine"
   }
  },
@@ -132,7 +143,12 @@
   ],
   "bar": {
    "shipped": "Accumulation is computed from how far the surface normal, normal map included, faces up, a top-down depth map keeps it off everything under cover, its edges thin out and are broken by noise, and objects pick up the ground material where they meet it, so no model needs a second painted texture set.",
-   "tells": "Snow or dust lies under roofs and inside objects; it ends in a clean line at a fixed angle; rocks and props sit on snowy ground with clean bases; changing the amount means swapping textures.",
+   "tells": [
+    "Snow or dust lies under roofs and inside objects",
+    "It ends in a clean line at a fixed angle",
+    "Rocks and props sit on snowy ground with clean bases",
+    "Changing the amount means swapping textures"
+   ],
    "source": "Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2"
   }
  },
@@ -182,7 +198,12 @@
   ],
   "bar": {
    "shipped": "Cliffs are textured from world space where the flat terrain mapping would stretch them, and the cost is cut to one sample per pixel by choosing the projection stochastically while drawing into the virtual texture, which hides the seam and still has correct mips.",
-   "tells": "Textures stretch into vertical streaks on cliffs; a hard seam runs where the projection switches; cliff textures shimmer for lack of mips; the cliff shader takes three full material samples everywhere, flat ground included.",
+   "tells": [
+    "Textures stretch into vertical streaks on cliffs",
+    "A hard seam runs where the projection switches",
+    "Cliff textures shimmer for lack of mips",
+    "The cliff shader takes three full material samples everywhere, flat ground included"
+   ],
    "source": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile"
   }
  },
@@ -229,7 +250,11 @@
   ],
   "bar": {
    "shipped": "Near the camera the layers blend by their height maps and painted weight with an adjustable sharpness, so one material fills the low spots of the other, and with distance the blend eases into a plain linear one because the small mips of the height maps make height blending blocky.",
-   "tells": "Transitions look like a soft cross-fade up close; the same blend turns blocky or speckled in the distance; raising the sharpness leaves hard aliased edges.",
+   "tells": [
+    "Transitions look like a soft cross-fade up close",
+    "The same blend turns blocky or speckled in the distance",
+    "Raising the sharpness leaves hard aliased edges"
+   ],
    "source": "Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile"
   }
  },
@@ -281,7 +306,11 @@
   ],
   "bar": {
    "shipped": "Each terrain layer is rotated by a different amount from vertex to vertex and blended, so the repeat grid cannot be followed, and a second, magnified sample of the same albedo and normal takes over with distance so far ground keeps large-scale detail instead of collapsing into one color.",
-   "tells": "A grid of repeats is visible from a height; the far ground is one flat color; every layer is sampled four times even where the rotation adds nothing.",
+   "tells": [
+    "A grid of repeats is visible from a height",
+    "The far ground is one flat color",
+    "Every layer is sampled four times even where the rotation adds nothing"
+   ],
    "source": "Large Scale Terrain Rendering in Call of Duty"
   }
  },
@@ -338,7 +367,12 @@
   ],
   "bar": {
    "shipped": "Diffuse light alone is filtered with a diffusion profile, sampled densely near the center from a precomputed pattern and weighted by depth so it follows the surface, light through thin parts comes from an authored thickness map combined with shadow map depth, and pixels where the filter is smaller than a pixel skip it.",
-   "tells": "Light bleeds across silhouettes or from the nose onto the background; specular highlights turn soft with the skin; ears and nostrils stay opaque against the light; the blur has the same width near and far.",
+   "tells": [
+    "Light bleeds across silhouettes or from the nose onto the background",
+    "Specular highlights turn soft with the skin",
+    "Ears and nostrils stay opaque against the light",
+    "The blur has the same width near and far"
+   ],
    "source": "Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time"
   }
  },
@@ -387,7 +421,12 @@
   ],
   "bar": {
    "shipped": "GGX distribution with roughness squared into alpha, a matched Smith visibility term and Schlick Fresnel light both the analytic lights and the environment, which is read from a prefiltered cubemap and a lookup table of roughness against view angle, so a material keeps its character under either kind of light.",
-   "tells": "A material looks glossy under a lamp and matte under the sky, or the reverse; rough spheres show no broad highlight; reflections stay sharp as roughness rises; rims of rough objects glow or go black.",
+   "tells": [
+    "A material looks glossy under a lamp and matte under the sky, or the reverse",
+    "Rough spheres show no broad highlight",
+    "Reflections stay sharp as roughness rises",
+    "Rims of rough objects glow or go black"
+   ],
    "source": "Real Shading in Unreal Engine 4"
   }
  },
@@ -446,7 +485,11 @@
   ],
   "bar": {
    "shipped": "Fabric gets its own specular model fitted to cloth, with a lobe that peaks toward grazing angles and environment probes filtered to match it, anisotropic surfaces get a stretched GGX with its own direction, and both are separate choices beside the default material instead of tweaks to its roughness.",
-   "tells": "Velvet and wool look like matte plastic with no rim light; a fabric matches under lamps and changes character under ambient light alone; brushed metal shows a round highlight.",
+   "tells": [
+    "Velvet and wool look like matte plastic with no rim light",
+    "A fabric matches under lamps and changes character under ambient light alone",
+    "Brushed metal shows a round highlight"
+   ],
    "source": "Crafting a Next-Gen Material Pipeline for The Order: 1886"
   }
  },
@@ -481,7 +524,12 @@
   ],
   "bar": {
    "shipped": "The cornea and the iris are lit with separate normals, the dark ring at the iris edge comes from refraction and changes with the light, a caustic brightens the iris opposite the light, the eyelids and lashes cast short screen-space shadows, reflections are occluded by the lids, and the white gets subsurface light.",
-   "tells": "Eyes glow in shade because nothing occludes them; the highlight and the iris shade as one flat surface; the lids cast no shadow onto the eyeball; the eyes look painted and the same under every light.",
+   "tells": [
+    "Eyes glow in shade because nothing occludes them",
+    "The highlight and the iris shade as one flat surface",
+    "The lids cast no shadow onto the eyeball",
+    "The eyes look painted and the same under every light"
+   ],
    "cost": "The whole eye shader was under a millisecond of GPU time in a close-up shot in The Last of Us Part II.",
    "source": "The Technical Art of The Last of Us Part II"
   }
@@ -517,7 +565,12 @@
   ],
   "bar": {
    "shipped": "Strands are shaded with a fiber scattering model, self-shadow under every light including lights without shadow maps, lose strand count with distance while the rest thicken to keep the shape, and are composited as sorted transparency that writes depth and motion.",
-   "tells": "Hair glows from behind or looks flat for lack of self-shadowing; distant hair thins out or sparkles; hair swims under temporal anti-aliasing; lights without shadows pass straight through the head of hair.",
+   "tells": [
+    "Hair glows from behind or looks flat for lack of self-shadowing",
+    "Distant hair thins out or sparkles",
+    "Hair swims under temporal anti-aliasing",
+    "Lights without shadows pass straight through the head of hair"
+   ],
    "cost": "Indiana Jones and the Great Circle, all hair passes with async compute off: 1.94 ms on Xbox Series X at 1800p, 2.39 ms on Series S at 1080p.",
    "source": "Strand-based hair and fur in Indiana Jones and the Great Circle"
   }
