@@ -12,6 +12,7 @@
      "hardware-generations",
      "tiles-and-sprites",
      "mode-7",
+     "line-and-column-scroll",
      "racing-the-beam"
     ]
    },
@@ -22,6 +23,8 @@
      "raycast-rendering",
      "build-portals",
      "playstation-polygons",
+     "saturn-quads",
+     "n64-rdp",
      "doom-renderer",
      "quake-surface-cache"
     ]
@@ -229,7 +232,8 @@
      "texel-density",
      "trim-sheets",
      "topology-for-deformation",
-     "normal-map-baking"
+     "normal-map-baking",
+     "xrd-2d-look-3d"
     ]
    },
    "audio": {
@@ -560,6 +564,7 @@
      "multithreading",
      "gpu-frame-captures",
      "memory-bandwidth",
+     "tile-based-gpus",
      "temporal-reprojection",
      "upscaling",
      "hi-z-occlusion-culling",
@@ -621,7 +626,8 @@
      "single-pass-stereo",
      "foveated-rendering",
      "reprojection",
-     "vr-frame-budget"
+     "vr-frame-budget",
+     "vr-stereo-tricks"
     ]
    }
   }

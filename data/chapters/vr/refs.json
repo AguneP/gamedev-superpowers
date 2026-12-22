@@ -376,5 +376,78 @@
    "why": "Multi-view and variable-rate shading features for VR rendering on PC GPUs.",
    "url": "https://developer.nvidia.com/vrworks"
   }
+ ],
+ "vr-stereo-tricks": [
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering (slides)",
+   "by": "Alex Vlachos",
+   "year": "2015",
+   "venue": "GDC 2015",
+   "url": "https://cdn.cloudflare.steamstatic.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
+   "where": "Stencil mesh slides",
+   "why": "The hidden-area mesh with pixel counts before and after.",
+   "first": true
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering Performance (slides)",
+   "by": "Alex Vlachos",
+   "year": "2016",
+   "venue": "GDC 2016",
+   "url": "https://cdn.cloudflare.steamstatic.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "where": "Radial density masking and adaptive quality",
+   "why": "The mask pattern, the quality ladder and the rules that move along it."
+  },
+  {
+   "kind": "docs",
+   "title": "IVRSystem::GetHiddenAreaMesh",
+   "by": "Valve",
+   "year": "",
+   "venue": "OpenVR wiki",
+   "url": "https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetHiddenAreaMesh",
+   "where": "Description",
+   "why": "How the runtime hands the mesh to a game and where to draw it."
+  },
+  {
+   "kind": "spec",
+   "title": "The OpenXR Specification: XR_KHR_visibility_mask",
+   "by": "Khronos",
+   "year": "",
+   "venue": "registry.khronos.org",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+   "where": "XR_KHR_visibility_mask",
+   "why": "The portable way to ask for the mask and to hear that it changed."
+  },
+  {
+   "kind": "docs",
+   "title": "XRSettings.useOcclusionMesh",
+   "by": "Unity",
+   "year": "",
+   "venue": "Unity Scripting API",
+   "url": "https://docs.unity3d.com/ScriptReference/XR.XRSettings-useOcclusionMesh.html",
+   "where": "Description",
+   "why": "The switch in Unity and why some effects need it off."
+  },
+  {
+   "kind": "docs",
+   "title": "OpenXRVisibilityMask",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "Godot documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_openxrvisibilitymask.html",
+   "where": "Description",
+   "why": "The same mask as a node in Godot."
+  },
+  {
+   "kind": "docs",
+   "title": "XR Performance Features in Unreal Engine",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "Unreal Engine documentation",
+   "url": "https://docs.unrealengine.com/5.0/en-US/xr-performance-features-in-unreal-engine/",
+   "where": "Variable rate shading and instanced stereo",
+   "why": "Unreal's fixed foveation settings and their limits."
+  }
  ]
 }

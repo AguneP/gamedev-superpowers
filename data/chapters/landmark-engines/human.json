@@ -226,5 +226,97 @@
     "Texture filtering"
    ]
   ]
+ },
+ {
+  "slug": "saturn-quads",
+  "num": "493",
+  "name": "Sega Saturn's quads",
+  "level": "core",
+  "tagline": "Draw a 3D world out of bent sprites, and see which problems a triangle would not have had.",
+  "text": "The Sega Saturn drew its 3D with a chip made for sprites. Give VDP1 four screen corners and it pulls a picture to fit them. Sega called the result a ==distorted sprite==, and walls, roads and fighters are all built from them.\n\nA triangle renderer usually walks over the pixels of the screen and asks which texel each one shows. VDP1 goes the other way, called ==forward texture mapping==: it walks through the texture and plots lines of it across the four-cornered shape. Neighboring lines can leave holes, so the chip fills them in, and some pixels get written twice.\n\nWriting a pixel twice does no harm when the color is opaque. It ruins blending. A half-transparent quad mixes some pixels once and others twice, and Sega's manual says the result is not guaranteed. Some games gave up on see-through 3D. Others faked it with a ==mesh== pattern that leaves every other pixel empty and counts on the television's blur.\n\nThere is no depth buffer either, so the game sorts its quads from far to near and draws them in that order, the ==painter's algorithm==. Sega's SGL library did the sorting in software. The rivals drew triangles. Ezra Dreisbach, who programmed the Saturn, later counted its lack of them among the worst things about the machine.",
+  "sections": [
+   [
+    "Implementation example",
+    "Take a 32 × 32 texture and give it four corners on screen. Step down the texture's left and right sides, and for each step draw a line between the matching points, reading texels along the way. Now pull the two top corners together. Every texel row is still walked, so the narrow end plots many texels onto the same few pixels."
+   ],
+   [
+    "When to use it",
+    "Rebuild this renderer when you want the Saturn's own look or its failures, such as in a retro style or an emulator. For any other 3D, use your engine's triangles and a depth buffer."
+   ],
+   [
+    "Why it matters today",
+    "The choice of primitive reaches the whole pipeline: modeling tools, ports between machines, blending and visibility. Today's hardware settled on triangles, whose three corners are always flat and easy to sample from the screen side."
+   ],
+   [
+    "Common myths",
+    "“The Saturn could not do 3D.” It drew many 3D games. It asked for quads in the right order and careful use of its two video chips. “Quads are two triangles.” A forward-mapped quad warps its texture differently and writes some pixels twice."
+   ]
+  ],
+  "related": [
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ],
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
+   ],
+   [
+    "billboarding",
+    "Billboards"
+   ],
+   [
+    "mode-7",
+    "Mode 7 and the road to the horizon"
+   ]
+  ]
+ },
+ {
+  "slug": "n64-rdp",
+  "num": "494",
+  "name": "Nintendo 64 and its 4 KB of texture memory",
+  "level": "core",
+  "tagline": "Smooth, correct textures, as long as every one of them fits through a 4 KB window.",
+  "text": "Next to a PlayStation, a Nintendo 64 game looks steady and soft. Its drawing chip, the ==RDP==, corrects textures for perspective, blends neighboring texels, can switch between mipmaps and keeps a depth buffer. Then it asks you to draw it all from 4 KB.\n\nThat memory is called ==TMEM==, and every textured triangle samples from it, never straight from main RAM. A 32 × 64 texture at 16 bits per texel fills it exactly. A 64 × 64 one is twice too big. Colors from a palette help, at 4 bits per texel, but the palette takes the upper half of the memory. Turning mipmaps on leaves about half the room for the largest image.\n\nTreat it as a ==texture cache== that you fill by hand. Loading takes bandwidth from main memory, so you load a tile and draw everything that uses it before loading the next. A picture larger than the memory has to be cut up, and the triangles with it, so that each one stays inside one piece.\n\nThis is where the console's look comes from. Small textures stretched over big walls turn to blur once filtered, and Super Mario 64 leaned on smooth vertex colors for much of its surfaces. Even the blur is special: the chip blends ==three texels== instead of the usual four, which leaves a faint diagonal pattern that artists had to draw around.",
+  "sections": [
+   [
+    "Implementation example",
+    "Count bytes as width × height × bits per texel ÷ 8. A 32 × 32 texture at 16 bits is 2,048 bytes, half the memory. The same size with a 16-color palette is 512 bytes of indices. A 64 × 64 texture at 4 bits is 2,048 bytes and fits beside its palette."
+   ],
+   [
+    "When to use it",
+    "Use these limits when you want the console's look or are writing for it. In a modern game the lesson to take is the habit: know the size of your fastest memory and arrange draws so that data is loaded once and used many times."
+   ],
+   [
+    "Why it matters today",
+    "Modern GPUs manage their texture caches for you, yet the same pattern decides speed: nearby samples are cheap, scattered ones are not. Mipmaps and atlases still exist to keep samples close together."
+   ],
+   [
+    "Common myths",
+    "“N64 textures look blurry because of the video output alone.” The output filter softens the picture, and the textures are also small because of the 4 KB limit and then filtered."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlases"
+   ],
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ],
+   [
+    "memory-bandwidth",
+    "Memory bandwidth"
+   ]
+  ]
  }
 ]

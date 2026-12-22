@@ -1456,5 +1456,68 @@
    "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf",
    "why": "The earlier cluster-based GPU-driven pipeline (64-triangle clusters culled in compute) that Nanite builds on."
   }
+ ],
+ "tile-based-gpus": [
+  {
+   "kind": "article",
+   "title": "The Mali GPU: An Abstract Machine, Part 2 - Tile-based Rendering",
+   "by": "Peter Harris",
+   "year": "",
+   "venue": "Arm Community",
+   "url": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/the-mali-gpu-an-abstract-machine-part-2---tile-based-rendering",
+   "where": "Whole post",
+   "why": "The model of tiles and local memory, what it saves and what geometry costs in return.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Appropriate use of render pass attachments",
+   "by": "Khronos Vulkan Samples",
+   "year": "",
+   "venue": "docs.vulkan.org",
+   "url": "https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html",
+   "where": "Load and store operations, best practice summary",
+   "why": "Measured bandwidth for right and wrong load and store choices."
+  },
+  {
+   "kind": "docs",
+   "title": "Enabling AFBC and MSAA resolve (MSAA sample)",
+   "by": "Khronos Vulkan Samples",
+   "year": "",
+   "venue": "docs.vulkan.org",
+   "url": "https://docs.vulkan.org/samples/latest/samples/performance/msaa/README.html",
+   "where": "Color and depth resolve",
+   "why": "What a separate resolve costs on a phone, with counters."
+  },
+  {
+   "kind": "docs",
+   "title": "Advanced GPU Pipelines and Loads, Stores, and Passes",
+   "by": "Meta",
+   "year": "",
+   "venue": "Meta Horizon OS Developers",
+   "url": "https://developers.meta.com/horizon/documentation/unity/po-advanced-gpu-pipelines/",
+   "where": "Load and store operations",
+   "why": "The same ideas on Quest, with a profiler output that shows the wasted stages."
+  },
+  {
+   "kind": "docs",
+   "title": "glInvalidateFramebuffer",
+   "by": "Khronos",
+   "year": "",
+   "venue": "OpenGL ES 3 Reference Pages",
+   "url": "https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glInvalidateFramebuffer.xhtml",
+   "where": "Description",
+   "why": "The call that says an attachment's contents need not be kept."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to the render graph system",
+   "by": "Unity",
+   "year": "",
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/render-graph-introduction.html",
+   "where": "How the render graph optimizes rendering",
+   "why": "How Unity merges passes to keep images in tile memory."
+  }
  ]
 }

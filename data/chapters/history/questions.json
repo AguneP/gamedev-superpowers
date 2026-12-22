@@ -183,5 +183,34 @@
     "why": "A single longer path can miss the local deadline even when average time looks safe."
    }
   ]
+ },
+ "line-and-column-scroll": {
+  "question": "A 2D floor should seem to recede, but you only have one background picture. What do you change each frame?",
+  "answers": [
+   "The horizontal offset of every line, growing toward the bottom",
+   "The vertical offset of the whole picture, following the camera",
+   "The size of the source picture, redrawn larger near the bottom"
+  ],
+  "why": "Lines lower on the screen stand for nearer ground, so they should slide farther. Only the read positions change.",
+  "practice": [
+   {
+    "question": "Your line-scrolled lake has a tree standing in it, drawn in the same plane. The tree bends with the water. What fixes it?",
+    "answers": [
+     "Draw the tree as a sprite or on the other plane",
+     "Give the tree's lines a much smaller sine wave",
+     "Switch those lines to the 8-pixel row mode"
+    ],
+    "why": "An offset moves everything on the line. Whatever must stay still has to live somewhere the table does not reach."
+   },
+   {
+    "question": "A ripple built from column scroll looks like a staircase. Which change suits the hardware?",
+    "answers": [
+     "Use gentler waves so neighboring columns differ little",
+     "Update the column table twice during every frame",
+     "Add one more horizontal table for the same columns"
+    ],
+    "why": "Columns are 16 pixels wide, so the step between neighbors is what shows. A small difference between them hides it."
+   }
+  ]
  }
 }
