@@ -761,7 +761,7 @@
  "evaluating-competitive-game-balance-with-restricted-play": {
   "kind": "paper",
   "title": "Evaluating Competitive Game Balance with Restricted Play",
-  "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popovic",
+  "by": "Alexander Jaffe, Alex Miller, Erik Andersen, Yun-En Liu, Anna Karlin, Zoran Popović",
   "year": 2012,
   "venue": "AIIDE 2012",
   "url": "https://homes.cs.washington.edu/~zoran/jaffe2012ecg.pdf",
@@ -1685,7 +1685,7 @@
  "motion-graphs": {
   "kind": "paper",
   "title": "Motion graphs",
-  "by": "Lucas Kovar, Michael Gleicher, Frederic Pighin",
+  "by": "Lucas Kovar, Michael Gleicher, Frédéric Pighin",
   "year": 2002,
   "venue": "SIGGRAPH 2002",
   "doi": "10.1145/566654.566605"

@@ -56,9 +56,9 @@ In a headset the periphery is blurrier and lower contrast, so the most important
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Illustrative rendering in Team Fortress 2](https://doi.org/10.1145/1281500.1281666) (Mitchell, Francke, Eng, 2007). Value, saturation and rim light used to pull characters out of muted environments.
+- [Illustrative Rendering in Team Fortress 2](https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf) (Jason Mitchell, Moby Francke, Dhabih Eng, 2007). Value, saturation and rim light used to pull characters out of muted environments.
 - [Visual Effects Bootcamp: Artistic Principles of VFX](https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles) (Hadidjah Chamberlain, Jason Keyser, GDC 2017). Contrast, readability and hierarchy in game VFX, with League of Legends and Hearthstone examples.
-- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games, dev blog). Why gameplay information must win over decoration on screen.
+- [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) (Riot Games). Why gameplay information must win over decoration on screen.
 - [Color and Light: A Guide for the Realist Painter](https://gurneyjourney.blogspot.com/) (James Gurney, 2010, Value, saturation and color relationships). A painter's account of why value carries form and saturation carries attention.
 
 Shipped games:

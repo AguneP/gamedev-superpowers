@@ -48,9 +48,9 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Update Method](https://gameprogrammingpatterns.com/update-method.html) (Robert Nystrom, 2014). Per-object update, its ordering pitfalls and modifying the object list during update.
 - [Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). The frame structure that update phases live in, including fixed steps and interpolation.
-- [Event function execution order](https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html) (Unity Technologies, 2024). The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering.
+- [Event function execution order](https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html) (Unity Technologies). The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering.
 - [Actor Ticking in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-ticking-in-unreal-engine) (Epic Games, 2024). Tick groups, tick dependencies and what is safe to read in each group.
-- [Idle and Physics Processing](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html) (Godot Engine contributors, 2024). _process vs _physics_process and when each runs.
+- [Idle and Physics Processing](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html) (Godot Engine). _process vs _physics_process and when each runs.
 - [10000 Update() calls](https://unity.com/blog/engine-platform/10000-update-calls) (Valentin Simonov, 2015). Measured overhead of engine-called Update methods versus one manager looping over objects.
 - [System groups](https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html) (Unity Technologies, 2024). Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes.
 - [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (Blizzard), 2017, Minute 2 for the order, 18 to 21 for deferred effects, 45 for entity creation). Order in a shipped entity component system: systems ticked in a listed order, large side effects put off to one place in the frame, and the one-frame delays that late entity creation caused.

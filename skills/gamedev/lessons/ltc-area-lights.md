@@ -70,7 +70,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Real-Time Polygonal-Light Shading with Linearly Transformed Cosines](https://eheitzresearch.wordpress.com/415-2/) (Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt, 2016). The idea itself: transform a clamped cosine to approximate the BRDF, and integrate over the inverse-transformed polygon.
 - [Real-Time Area Lighting: a Journey from Research to Production](https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf) (Stephen Hill, Eric Heitz, 2016). What broke on the way to production: acos precision, table storage, horizon clipping and textured lights, with a PS4 cost.
-- [ltc_code: LTC reference implementation and WebGL demos](https://github.com/selfshadow/ltc_code) (Stephen Hill and co-authors, 2016). Fitting code, tables and shaders. Its tables are parameterized and stored differently from the paper.
+- [ltc_code: LTC reference implementation and WebGL demos](https://github.com/selfshadow/ltc_code) (Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt). Fitting code, tables and shaders. Its tables are parameterized and stored differently from the paper.
 - [LTC Fresnel Approximation](https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf) (Stephen Hill, 2016). Why the norm and a second Fresnel term are stored beside the matrix.
 - [Geometric Derivation of the Irradiance of Polygonal Lights](https://hal.science/hal-01458129) (Eric Heitz, 2017). Why summing one term per edge gives the irradiance of a polygon.
 - [AreaLight3D](https://docs.godotengine.org/en/stable/classes/class_arealight3d.html) (Godot Engine contributors, 2026). Size, texture, range and shadow settings of Godot's rect light and its renderer limits.

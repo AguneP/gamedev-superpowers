@@ -66,10 +66,10 @@ Rollback suits VR fighting and sports games with few players, but hands and head
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (Tony Cannon, GitHub). The rollback library many fighting games adopted, with its API for save, load and advance.
+- [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (Tony Cannon and GGPO contributors). The rollback library many fighting games adopted, with its API for save, load and advance.
   - Verified fact: Core rollback contract: deterministic save_game_state(frame), load_game_state(frame), and advance_frame(inputs) with identical step order and checksums per frame.
   - Verified fact: On mispredicted remote input at frame T < current_frame: load snapshot at T, overwrite remote input at T, and resimulate T..current_frame without emitting audio/render side effects until caught up.
-- [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), GDC 2018). Moving a shipped engine from lockstep to rollback, and fitting re-simulation into one frame.
+- [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), 2018). Moving a shipped engine from lockstep to rollback, and fitting re-simulation into one frame.
 - [GGPO](https://www.ggpo.net/) (GGPO, site). How rollback hides latency compared with input delay.
 - [Netcode [p1]: Fightin' Words](https://words.infil.net/w02-netcode.html) (Infil, 2020). An illustrated comparison of delay-based and rollback netcode in real fighting games.
 - [Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/) (Glenn Fiedler, 2014). The determinism rollback depends on, and input-only networking.

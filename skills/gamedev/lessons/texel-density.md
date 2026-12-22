@@ -44,8 +44,8 @@ Headsets show surfaces close up at high pixel density per degree, so near-field 
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Texels Per Meter](https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429) (Crytek, CRYENGINE 5 docs). A studio target for texel density and how it was applied across assets.
+- [Texels Per Meter](https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429) (Crytek). A studio target for texel density and how it was applied across assets.
 - [Texel Density](https://learn.foundry.com/modo/content/help/pages/uving/texel_density.html) (Foundry (Modo), docs). Measuring and setting pixels per unit on UV islands.
-- [UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). UV layout tools used to scale islands to a target density.
+- [UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation). UV layout tools used to scale islands to a target density.
 - [UDIMs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html) (Blender, manual). How large assets spread one density across several texture tiles.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Chapter 6, Texturing). Texture sampling and mipmapping, which decide what density actually reaches the screen.

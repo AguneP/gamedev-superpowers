@@ -42,12 +42,12 @@ Present this fixed-horizon renderer on a virtual screen. It cannot track arbitra
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, From designer screen to player screen, and the big picture of runtime). Follows the first level from the editor through the tree to the screen, with pictures and videos of every pass.
+- [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, 2010, From designer screen to player screen, and the big picture of runtime). Follows the first level from the editor through the tree to the screen, with pictures and videos of every pass.
 - [DOOM Open Source Release](https://github.com/id-Software/DOOM) (id Software, John Carmack’s README and GPL license). Carmack discusses the renderer in the 1997 release notes. The repository separates source code from game data.
 - [r_bsp.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_bsp.c) (id Software, R_RenderBSPNode and R_ClipSolidWallSegment). Follow the viewer-side child and the screen ranges already covered by solid walls.
 - [r_segs.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_segs.c) (id Software, R_RenderSegLoop). Trace upper and lower wall strips and updates to the ceiling and floor clips.
 - [r_plane.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_plane.c) (id Software, R_FindPlane, R_CheckPlane and R_MakeSpans). Shows plane grouping, overlap handling and the conversion to horizontal spans.
-- [r_main.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c) (id Software, R_InitLightTables and R_ExecuteSetViewSize). Shows light tables indexed by distance or scale.
+- [DOOM source: r_main.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_main.c) (id Software, 1997, R_InitLightTables and R_ExecuteSetViewSize). Shows light tables indexed by distance or scale.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software renderer). Reconstructs a frame and dates the original release.
 - [Classic Game Postmortem - DOOM](https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem) (Tom Hall and John Romero, 2011, GDC 2011). The original developers recall designing the game around its evolving capabilities.
 

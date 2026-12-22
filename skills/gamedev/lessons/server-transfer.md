@@ -68,9 +68,9 @@ Continue local head tracking during a stall. Avoid snapping the tracking origin 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [High-Level Development of Multiserver Online Games](https://doi.org/10.1155/2008/327387) (Frank Glinka et al., 2008, Section 7 · Seamless Game World and Zone Migration). Explains how overlapping regions can prepare a destination before the crossing.
-- [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman, 2015, GDC 2015 · Public bubbles and physics hosts). Bungie separates mission continuity from the machines simulating a local encounter.
+- [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman (Bungie), 2015, GDC 2015 · Public bubbles and physics hosts). Bungie separates mission continuity from the machines simulating a local encounter.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 9, Scalability (server partitioning and instancing)). Covers server authority handoffs, session state and cross-zone persistence.
-- [Shared World Shooter: Destiny's Networked Mission Architecture (slides)](https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf) (Justin Truman (Bungie), GDC 2015). Slides on moving players between activity hosts and the shared world.
+- [Shared World Shooter: Destiny's Networked Mission Architecture (slides)](https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf) (Justin Truman (Bungie), 2015). Slides on moving players between activity hosts and the shared world.
 
 Shipped games:
 

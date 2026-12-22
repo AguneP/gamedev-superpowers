@@ -70,11 +70,11 @@ Do not predict or correct the head: it follows the headset on the client. Predic
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford, 2017). The source of this lesson: the ECS rules, singletons and deferment from minute 1, the clock, prediction and input loss from minute 25, hit registration from minute 35.
+- [Overwatch Gameplay Architecture and Netcode](https://www.youtube.com/watch?v=W3aieHjyNvw) (Timothy Ford (Blizzard), 2017). The source of this lesson: the ECS rules, singletons and deferment from minute 1, the clock, prediction and input loss from minute 25, hit registration from minute 35.
 - [Introduction to prediction](https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html) (Unity Technologies, 2025). A shipping ECS netcode package: the client running ahead by a few ticks, rollback and replay, and what resimulation costs.
 - [Prediction in Netcode for Entities](https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html) (Unity Technologies, 2025). Which systems belong in the predicted group and which entities a resimulated tick touches.
-- [Overview of Mass Entity](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) (Epic Games, UE 5). Unreal's data-oriented framework: fragments hold data, processors are stateless. Read what it gives you before planning netcode on it.
-- [I Shot You First: Networking the Gameplay of Halo: Reach](https://www.youtube.com/watch?v=h47zZrqjgLc) (David Aldridge, 2011). A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature.
+- [Overview of Mass Entity in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) (Epic Games). Unreal's data-oriented framework: fragments hold data, processors are stateless. Read what it gives you before planning netcode on it.
+- [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc) (David Aldridge (Bungie), 2011). A different answer from a game without prediction of most mechanics: the host decides, and the lag is hidden feature by feature.
 
 Shipped games:
 

@@ -75,7 +75,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) (Martin Fowler). The practices and the reasons for them: one mainline, a self-testing build and fixing breaks at once.
 - [Adopting Continuous Delivery (In Sea of Thieves)](https://www.youtube.com/watch?v=cKfz2nEgaX8) (Jafar Soltani, 2018). Automated tests, a locked repository on a broken build and builds in hours on Sea of Thieves.
 - [The Legends Of Runeterra CI/CD Pipeline](https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline) (Guy Kisel). A real game pipeline: scale, build machines, branches, caching and failure notices.
-- [Automated Testing for League of Legends](https://www.riotgames.com/en/news/automated-testing-league-legends) (Jim Merrill). What running tests on every new build looks like at a large studio.
+- [Automated Testing for League of Legends](https://www.riotgames.com/en/news/automated-testing-league-legends) (Jim Merrill (Riot Games), 2016). What running tests on every new build looks like at a large studio.
 - [Builder](https://game.ci/docs/github/builder) (GameCI). A free action that builds Unity projects in GitHub Actions, with license and cache setup.
 - [Unity Editor command line arguments](https://docs.unity3d.com/Manual/EditorCommandLineArguments.html) (Unity). Batch mode, running a build method and the exit codes.
 - [Command line tutorial](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) (Godot Engine). Exporting a Godot project headless from a script.

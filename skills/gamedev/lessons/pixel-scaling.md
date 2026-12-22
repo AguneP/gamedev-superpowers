@@ -53,7 +53,7 @@ Check the final projected size. A tilted world-space panel cannot guarantee inte
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot contributors, Integer scaling). See examples of uneven pixel sizes and integer scaling.
+- [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine, Integer scaling). See examples of uneven pixel sizes and integer scaling.
 - [Pixel Perfect Camera component reference for URP](https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html) (Unity Technologies, Reference Resolution, Grid Snapping and Crop Frame). Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Section 6.2, Image Texturing (magnification)). Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints.
 - [Choosing the resolution of your 2D art assets](https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets) (Unity, blog). Reference resolutions, pixels per unit and scaling for 2D games.

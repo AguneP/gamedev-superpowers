@@ -41,7 +41,7 @@ Signs of the first-try version, to look for in a render or a run:
 - An option nobody picks has survived several builds
 - Balance is argued from the designers' own playstyle
 
-From [How Slay the Spire's devs use data to balance their roguelike deck-builder](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+From [How Slay the Spire's devs use data to balance their roguelike deck-builder](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
 
 ## Targets and checks
 
@@ -73,5 +73,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Interesting Decisions](https://www.gdcvault.com/play/1015756/Interesting) (Sid Meier, 2012). The talk itself: which kinds of decision are interesting, and how pacing, information and feedback affect them.
 - [Agency Reconsidered](https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf) (Noah Wardrip-Fruin, Michael Mateas, Steven Dow, Serdar Sali, 2009). Traces Murray's and Church's ideas and argues agency happens when what players want to do matches what the game's model supports.
 - [Formal Abstract Design Tools](https://www.gamedeveloper.com/design/formal-abstract-design-tools) (Doug Church, 1999). Intention and perceivable consequence, worked through Super Mario 64, role-playing, sports and fighting games.
-- [GD Column 17: Water Finds a Crack](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) (Soren Johnson, 2011). How players find the degenerate strategy and repeat it, with Civilization and Morrowind examples and what to do about it.
-- [How Slay the Spire's devs use data to balance their roguelike deck-builder](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder) (Game Developer, 2018). Which choice data a shipped deck-builder records, and how pick rate and win appearances drive card changes.
+- [Game Developer Column 17: Water Finds a Crack](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) (Soren Johnson, 2011). How players find the degenerate strategy and repeat it, with Civilization and Morrowind examples and what to do about it.
+- [How Slay the Spire's devs use data to balance their roguelike deck-builder](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder) (Game Developer, 2018). Which choice data a shipped deck-builder records, and how pick rate and win appearances drive card changes.

@@ -69,7 +69,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [The Vertical Slice Challenge](https://www.youtube.com/watch?v=1h4M7zDPg1Y) (Greg Donovan, 2015). Vertical slices from several Volition games: what each proved, what it hid and what Donovan would do now.
 - [The Vertical Slice](https://grumpygamer.com/vertical_slice) (Ron Gilbert). The case against: pay for careful preproduction and prototypes of the risky parts instead.
-- [Blockout](https://book.leveldesignbook.com/process/blockout) (The Level Design Book). Where gray boxes stop working, with the Firewatch example.
+- [The Level Design Book: Blockout](https://book.leveldesignbook.com/process/blockout) (The Level Design Book). Where gray boxes stop working, with the Firewatch example.
 - [République: Episode 1 Postmortem](https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem) (Camouflaj). A slice that impressed and was still far from the truth, told by the studio that made it.
 - [Get One Piece Done](https://basecamp.com/shapeup/3.2-chapter-11) (Ryan Singer). A much smaller kind of slice: one thin piece connected from screen to data in the first week.
 - [Myth vs. Method](https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf) (Mark Cerny and Michael John, 2002). The neighboring idea of a publishable first playable, which asks for at least two levels.

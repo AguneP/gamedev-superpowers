@@ -70,7 +70,7 @@ Pair spatial audio with a visible marker kept well inside the view and, where th
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [XBOX Accessibility Guideline 103: Additional channels for visual and audio cues](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) (Microsoft). The rule of a second channel for color, sight and sound, shown on shipped games.
+- [XBOX Accessibility Guideline 103](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues) (Microsoft). The rule of a second channel for color, sight and sound, shown on shipped games.
 - [Understanding Success Criterion 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) (W3C). When a difference in lightness is enough and when color needs a real partner.
 - [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) (W3C). The contrast icons, control states and other graphics need to be seen at all.
 - [Color Universal Design](https://jfly.uni-koeln.de/color/) (Masataka Okabe and Kei Ito). How colors look with each deficiency, a palette that survives them and why shapes and patterns should carry the same message.

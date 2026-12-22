@@ -84,9 +84,9 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Solver2D](https://box2d.org/posts/2024/02/solver2d/) (Erin Catto, 2024). Eight solvers on the same scenes, with the soft constraint formulas and loop counts. Start here.
 - [Releasing Box2D 3.0](https://box2d.org/posts/2024/08/releasing-box2d-3.0/) (Erin Catto, 2024). What Box2D 3.0 shipped, and where the new solver is better and worse than the old one.
 - [Solver2D source](https://github.com/erincatto/solver2d) (Erin Catto, 2024). The test bed itself: read two solvers side by side and run the samples.
-- [Box2D v3 solver.c: warm start, solve, relax, restitution](https://github.com/erincatto/box2d/blob/main/src/solver.c) (Erin Catto, 2024). The stage order of the shipping soft step solver.
+- [Box2D v3 solver.c](https://github.com/erincatto/box2d/blob/main/src/solver.c) (Erin Catto, 2024, Warm start, solve, relax and restitution). The stage order of the shipping soft step solver.
 - [Soft Constraints: Reinventing the Spring](https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf) (Erin Catto, 2011). Where the frequency and damping ratio form of a soft constraint comes from.
 - [Iterative Dynamics with Temporal Coherence](https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf) (Erin Catto, 2005). Projected Gauss-Seidel with warm starting, written out in full.
 - [PhysX 5: Rigid Body Dynamics](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html) (NVIDIA, 2024). How PhysX's PGS and TGS differ: TGS turns position iterations into substeps.
-- [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) (Miles Macklin et al., 2019). The measurement behind substeps: n steps of one iteration against one step of n.
+- [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) (Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Müller, 2019). The measurement behind substeps: n steps of one iteration against one step of n.
 - [Detailed Rigid Body Simulation with Extended Position Based Dynamics](https://matthias-research.github.io/pages/publications/PBDBodies.pdf) (Matthias Muller, Miles Macklin, Nuttapong Chentanez, Stefan Jeschke, Tae-Yong Kim, 2020). The XPBD rigid body solver that Solver2D compares.

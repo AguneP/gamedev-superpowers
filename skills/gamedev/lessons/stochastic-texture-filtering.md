@@ -56,7 +56,7 @@ Each eye gets its own noise, and grain that differs between eyes is hard to fuse
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Stochastic Texture Filtering](https://arxiv.org/pdf/2305.05810) (Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr, 2023). Filtering after shading, the sampling estimators, anisotropy and bicubic filters, and the measured costs.
+- [Stochastic Texture Filtering](https://arxiv.org/abs/2305.05810) (Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr, 2023). Filtering after shading, the sampling estimators, anisotropy and bicubic filters, and the measured costs.
 - [Filtering After Shading with Stochastic Texture Filtering](https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/) (Matt Pharr, Bartlomiej Wronski, Marco Salvi, Marcos Fajardo, 2024). The published version and its summary.
 - [Improved Stochastic Texture Filtering Through Sample Reuse](https://arxiv.org/pdf/2504.05562) (Bartlomiej Wronski, Matt Pharr, Tomas Akenine-Möller, 2025). Why magnification aliases and how sharing texels between pixels reduces it.
 - [NVIDIA RTX Texture Filtering SDK](https://github.com/NVIDIA-RTX/RTXTF) (NVIDIA, 2025). A working implementation with its known issues: alpha test, off-screen targets and the need for a resolve.

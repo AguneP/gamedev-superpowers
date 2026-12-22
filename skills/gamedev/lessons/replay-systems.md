@@ -51,7 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Determinism in League of Legends: Introduction](https://technology.riotgames.com/news/determinism-league-legends-introduction) (Rick Hoskinson, 2017). Follow a tournament recovery from saved match settings and inputs to a replacement server that players can rejoin.
 - [Developing Your Own Replay System](https://www.gamedeveloper.com/programming/developing-your-own-replay-system) (Cyrille Wagner, 2004). A practical overview of input versus state recording, file formats and pitfalls.
 - [Replay System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/replay-system-in-unreal-engine) (Epic Games, 2024). Unreal's built-in replays record the network stream (a snapshot approach) and play it back through the replication system.
-- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
 
 Shipped games:
 

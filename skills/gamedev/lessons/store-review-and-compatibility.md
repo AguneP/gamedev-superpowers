@@ -70,8 +70,8 @@ Each VR store has its own technical rules; read the current ones for the store y
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Review Process](https://partner.steamgames.com/doc/store/review_process) (Valve, 2026). What Steam reviewers do with a build and a store page, and the common reasons they send one back.
-- [Steam Deck and Steam Machine Compatibility Review](https://partner.steamgames.com/doc/steamdeck/compat) (Valve, 2026). Testable rules for controller support, glyphs, text size and default frame rate.
+- [Review Process](https://partner.steamgames.com/doc/store/review_process) (Valve). What Steam reviewers do with a build and a store page, and the common reasons they send one back.
+- [Steam Deck and Steam Machine Compatibility Review](https://partner.steamgames.com/doc/steamdeck/compat) (Valve). Testable rules for controller support, glyphs, text size and default frame rate.
 - [Certification tested Xbox requirements for Xbox games](https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/certification-requirements) (Microsoft, 2026). Public test steps with pass and fail examples; the archived copy, so check the current one.
 - [Top failing test cases](https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-topfailingtestcases) (Microsoft, 2026). Which certification checks fail most, on console and PC, and how to try for them yourself.
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (Apple, 2026). The rules for iPhone, iPad, Mac and other Apple stores; section 2.1 covers completeness and crashes.

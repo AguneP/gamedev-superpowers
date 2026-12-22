@@ -67,8 +67,8 @@ Page requests come from what both eyes see, and small head motion keeps asking f
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Virtual Shadow Maps in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine) (Epic Games, 2026). Pages, clipmaps, caching and invalidation, ray traced filtering, statistics and limits.
-- [Virtual Shadow Maps in Fortnite Battle Royale Chapter 4](https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4) (Andrew Lauritzen, Ola Olsson, 2023). What a shipping game had to change, including giving up sun shadow caching at 60 fps.
+- [Virtual Shadow Maps in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine) (Epic Games). Pages, clipmaps, caching and invalidation, ray traced filtering, statistics and limits.
+- [Virtual Shadow Maps in Fortnite Battle Royale Chapter 4](https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4) (Andrew Lauritzen and Ola Olsson (Epic Games), 2023). What a shipping game had to change, including giving up sun shadow caching at 60 fps.
 - [Sparse Virtual Shadow Maps](https://ktstephano.github.io/rendering/stratusgfx/svsm) (J Stephano, 2023). Page tables, page faults, clipmaps and caching built from scratch for a small engine.
 - [Efficient Virtual Shadow Maps for Many Lights](https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf) (Ola Olsson, Erik Sintorn, Viktor Kämpe, Markus Billeter, Ulf Assarsson, 2014). Virtual cube shadow maps for hundreds of lights inside a bounded memory budget.
 - [Fitted Virtual Shadow Maps](https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/) (Markus Giegl, Michael Wimmer, 2007). An earlier form of the idea: sample the view to find where shadow resolution is needed, then render tiles there.

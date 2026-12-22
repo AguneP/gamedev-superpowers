@@ -86,7 +86,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Dithering part three: real world 2D quantization dithering](https://www.bartwronski.com/2016/10/30/dithering-part-three-real-world-2d-quantization-dithering/) (Bart Wronski, 2016). Compares ordered, blue-noise and error-diffusion dithers for real image quantization, with the cost and the artefacts of each.
 - [Joel Yliluoma's arbitrary-palette positional dithering algorithm](https://bisqwit.iki.fi/story/howto/dither/jy/) (Joel Yliluoma, 2011). How to do ordered dithering when the palette is not evenly spaced, such as the fixed colors of old consoles, and why it stays stable between frames.
 - [Dither node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Dither-Node.html) (Unity Technologies, 2024). The built-in screen-space Bayer dither, used both to hide banding and to fake transparency on opaque objects.
-- [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot contributors, 2025). Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
+- [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#transparency) (Godot contributors, 2025). Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
 
 Shipped games:
 

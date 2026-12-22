@@ -59,7 +59,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [GGPO Developer Guide](https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md) (Tony Cannon and GGPO contributors, 2019). The integration in order: callbacks, the per-frame calls, frame delay, keeping state apart and the sync test.
 - [ggponet.h](https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h) (GroundStorm Studios, 2009). Every call and callback with its contract, and the limits: 4 players, 8 predicted frames, 32 spectators.
-- [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (Tony Cannon and GGPO contributors, 2019). The source, the Vector War sample and the MIT license.
+- [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (Tony Cannon and GGPO contributors). The source, the Vector War sample and the MIT license.
 - [Netcode: developer interview with Iron Galaxy](https://words.infil.net/w02-netcode-p6.html) (Infil, with Ramón Franco and Adam Heart, 2019). What shipping GGPO games taught two developers, including what move start-up does to how a rollback looks.
 - [8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2](https://www.youtube.com/watch?v=7jb0FOcImdg) (Michael Stallone, 2018). Rollback built in-house and added to a shipped game: serialization, optimization and desync hunting.
 - [netfox](https://github.com/foxssake/netfox) (Fox's Sake Studio, 2025). A Godot addon with rollback in a client-server setup, to compare with GGPO's peer-to-peer one.

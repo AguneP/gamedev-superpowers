@@ -69,7 +69,7 @@ Put intent on the world next to the enemy at a readable size, not on a head-lock
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Road to the IGF: Subset Games' Into the Breach](https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-) (Game Developer). Why Subset telegraphs attacks, and how one extra enemy changes a fight.
+- [Road to the IGF: Subset Games' Into the Breach](https://www.gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-) (Joel Couture, with Justin Ma, 2018). Why Subset telegraphs attacks, and how one extra enemy changes a fight.
 - [Reimagining failure in strategy game design in Into the Breach](https://www.gamedeveloper.com/design/reimagining-failure-in-strategy-game-design-in-i-into-the-breach-i-) (Game Developer). Once every attack was known, dodging was trivial, so the cities became the target.
 - [Into the Breach dev on UI design: 'Sacrifice cool ideas for the sake of clarity every time'](https://gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-) (Game Developer, 2018). Weapons were cut when their effect could not be shown.
 - ['Into the Breach' Design Postmortem](https://www.gdcvault.com/play/1025772/) (Matthew Davis (Subset Games), 2019). The design history, including how much randomness to keep.

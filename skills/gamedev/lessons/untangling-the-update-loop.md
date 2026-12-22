@@ -49,7 +49,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Game Loop](https://gameprogrammingpatterns.com/game-loop.html) (Robert Nystrom, 2014). Why a game needs its own loop, and how input, update and render are separated in it.
 - [Update Method](https://gameprogrammingpatterns.com/update-method.html) (Robert Nystrom, 2014). The per-object update and its traps: objects modified or deleted during iteration, and order-dependent results.
 - [Double Buffer](https://gameprogrammingpatterns.com/double-buffer.html) (Robert Nystrom, 2014). Keeping a 'current' and a 'next' copy of state so everyone in a phase reads the same consistent world.
-- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
+- ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
 - [Event function execution order](https://docs.unity3d.com/Manual/execution-order.html) (Unity Technologies, 2024). Unity's phases (FixedUpdate, Update, LateUpdate) and why cameras belong in LateUpdate.
 
 Shipped games:

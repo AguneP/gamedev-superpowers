@@ -72,7 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Hierarchical Z-Buffer Visibility](https://doi.org/10.1145/166117.166147) (Ned Greene, Michael Kass, Gavin Miller, 1993). The original Z-pyramid: a hierarchy of depth values that rejects hidden geometry with a few comparisons.
 - [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf) (Ulrich Haar, Sebastian Aaltonen (Ubisoft), 2015). The talk covers Assassin's Creed Unity cluster culling and separately demonstrates two-phase culling with a refreshed depth pyramid.
 - [Hierarchical-Z map based occlusion culling](https://www.rastergrid.com/blog/2010/10/hierarchical-z-map-based-occlusion-culling/) (Daniel Rákos (RasterGrid), 2010). A clear walkthrough with shaders: building the max-depth mip chain, handling odd sizes, choosing the level and the four-texel test.
-- [Optimizing the Graphics Pipeline With Compute](https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite, EA), 2016). Compute culling of clusters and triangles in Frostbite, including depth-pyramid tests and their cost.
+- [Optimizing the Graphics Pipeline With Compute](https://www.gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With) (Graham Wihlidal (Frostbite / EA), 2016). Compute culling of clusters and triangles in Frostbite, including depth-pyramid tests and their cost.
 - [niagara](https://github.com/zeux/niagara) (Arseny Kapoulkine, 2024). A small open-source Vulkan renderer with a complete depth pyramid build and two-phase occlusion culling you can read in an afternoon.
 
 Shipped games:
