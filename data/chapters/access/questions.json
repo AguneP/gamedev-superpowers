@@ -1,0 +1,234 @@
+{
+ "planning-accessibility": {
+  "question": "A two-person team can afford one accessibility pass before their action game ships in a year. When does it do the most good?",
+  "answers": [
+   "Now, while controls, text and feedback can still be shaped around it",
+   "In the last month, when the game is finished and the whole of it can be tested",
+   "After launch, when real players have said which options they are missing"
+  ],
+  "why": "Some options are cheap only while the systems they touch are still being built. Testing and player reports still matter later, but they cannot make a late rebuild cheap.",
+  "practice": [
+   {
+    "question": "A puzzle game signals a solved lock only with a click. What is the best first fix?",
+    "answers": [
+     "Show the unlock on screen too, for every player and with no setting",
+     "Add a hearing preset that turns on a visual unlock icon when it is chosen",
+     "Make the click louder and give it its own volume slider in the options"
+    ],
+    "why": "When a second cue costs nobody anything, build it into the game. An option is for things that some players want and others do not."
+   },
+   {
+    "question": "Playtesters who cannot mash buttons are stuck at one door. The mashing adds tension that the designer wants to keep. What do you ship?",
+    "answers": [
+     "Mashing by default, with a setting that turns it into one steady hold",
+     "Mashing with a lower target, so that fewer presses are needed by everyone",
+     "Mashing on normal difficulty, and an automatic door on the easy difficulty"
+    ],
+    "why": "The option removes the physical barrier without changing anyone else's game. Tying it to difficulty would force a player to accept an easier game to get past a button."
+   }
+  ]
+ },
+ "readable-text": {
+  "question": "White damage numbers read well in your cave level and vanish on the snow level. What do you change?",
+  "answers": [
+   "Give the numbers a dark outline, and check them over the brightest snow",
+   "Make the numbers yellow, and check that they stand apart from the white snow",
+   "Make the numbers twice as large, and check them again from the player's seat"
+  ],
+  "why": "The background changes, so the text has to bring its own contrast. Another light color fails on the same snow, and size does not repair a low ratio.",
+  "practice": [
+   {
+    "question": "Your HUD passes on a 27-inch monitor at desk distance. The game is coming to consoles. What should you expect?",
+    "answers": [
+     "The text will likely be too small and needs a larger minimum of its own",
+     "The text will look the same, because both screens run the same 1080p image",
+     "The text will look larger, because a television is much bigger than a monitor"
+    ],
+    "why": "A TV is watched from much further away, so the same pixels cover a smaller angle. Guidance asks for taller letters on console than on PC at the same resolution."
+   },
+   {
+    "question": "At 200% text scale the inventory names run into the item icons. What is the right fix?",
+    "answers": [
+     "Let the row grow or wrap, and scroll the list in one direction if needed",
+     "Cap the scale at 130% in the inventory and keep 200% everywhere else",
+     "Shrink each name to fit its box, so that the layout stays as designed"
+    ],
+    "why": "Capping or shrinking takes away the size the player asked for. The layout has to move, and one scroll direction stays usable."
+   }
+  ]
+ },
+ "subtitles-and-captions": {
+  "question": "A character delivers a fast speech of 30 words in 6 seconds. How should it be subtitled?",
+  "answers": [
+   "Split into timed parts of two lines at most, following the voice",
+   "Shown at once in small text, so that the whole speech fits for 6 seconds",
+   "Cut down to a short summary, so that there is time to read it at ease"
+  ],
+  "why": "Parts that follow the voice keep the words and the pace. A block of small text is hard to read while playing, and a summary gives readers less than listeners get.",
+  "practice": [
+   {
+    "question": "In a stealth game, a guard behind the player says \"Did you hear that?\" What does the line need?",
+    "answers": [
+     "The guard's label and an arrow that shows the side they are on",
+     "The guard's name in red, the color the game uses for enemies",
+     "A larger font size than usual, so that the warning stands out"
+    ],
+    "why": "A deaf player needs to know who spoke and from where. Color alone says neither to everyone, and size says nothing about direction."
+   },
+   {
+    "question": "Testers complain that combat subtitles bury the story dialogue. What do you do?",
+    "answers": [
+     "Give barks their own switch and lower priority than story lines",
+     "Show both at once as four lines, so that nothing said is ever lost",
+     "Remove combat subtitles, because barks do not matter to the story"
+    ],
+    "why": "Barks can carry warnings, so removing them hurts. Separate control and priority let each player choose, without filling the screen."
+   }
+  ]
+ },
+ "more-than-one-cue": {
+  "question": "Loot rarity is shown by the color of a glow. What is the most useful addition?",
+  "answers": [
+   "A different icon or border shape for each tier, on the item and its card",
+   "A colorblind setting that swaps the glow colors for three other palettes",
+   "A brighter and wider glow, so that the colors are easier to tell apart"
+  ],
+  "why": "A shape carries the tier to anyone, whatever they see as color. Other palettes help some people and leave color as the only channel, and brightness does not separate hues.",
+  "practice": [
+   {
+    "question": "A boss telegraphs its slam with a roar and no visible change. What do you add?",
+    "answers": [
+     "A clear wind-up pose and a mark where the slam will land",
+     "A much louder roar that ducks the music and the other effects",
+     "A controller rumble at the start of the roar, on by default"
+    ],
+    "why": "The visible tell reaches every player who is looking, on any hardware. Loudness helps no deaf player, and rumble is absent on a keyboard."
+   },
+   {
+    "question": "You must ship two team colors and have time for one change. Which helps most?",
+    "answers": [
+     "Different lightness for the teams, plus a shape above each player",
+     "Red and green kept, plus a filter that players can turn on in options",
+     "Orange and blue instead of red and green, with no change to the markers"
+    ],
+    "why": "Orange and blue with equal lightness is better than red and green, but still rests on hue. Lightness and shape keep working without it."
+   }
+  ]
+ },
+ "remappable-controls": {
+  "question": "Your game lets players remap every button. A player with weak grip still cannot climb, because climbing means holding a trigger for minutes. What fixes it?",
+  "answers": [
+   "A setting that makes climbing a toggle, with the same press to let go",
+   "Moving climb to a face button by default, which takes less force to hold",
+   "A stamina bar that drains slower, so that each climb ends sooner than now"
+  ],
+  "why": "The barrier is the holding itself. Another button still has to be held, and slower drain does not shorten the time the finger stays down.",
+  "practice": [
+   {
+    "question": "On a French keyboard, your prompt says to press W but the player has to press Z. What is wrong?",
+    "answers": [
+     "The game binds the key position and prints the US letter for it",
+     "The game binds the letter W and should bind the letter Z in France",
+     "The player needs to remap movement before the prompts can be right"
+    ],
+    "why": "Binding by position is good, since the shape of the keys stays. The label has to come from the player's layout."
+   },
+   {
+    "question": "Which change asks the least new code once gameplay reads actions instead of keys?",
+    "answers": [
+     "Letting players bind any action to any button, with a swap on conflict",
+     "Turning a charged attack that fills while held into an attack that toggles",
+     "Making a two-stick aiming mini-game playable with one hand on one side"
+    ],
+    "why": "Rebinding only changes what feeds an action. The other two change what the action asks, which is design work in that feature."
+   }
+  ]
+ },
+ "photosensitivity": {
+  "question": "Each explosion in your game flashes once and passes on its own. A barrel room sets off eight in a second. What is true?",
+  "answers": [
+   "It can fail, so the flashes need one shared limit across all explosions",
+   "It passes, because every effect was tested and each one is under the limit",
+   "It passes, if the game shows a clear warning about flashing before it starts"
+  ],
+  "why": "The limits apply to what reaches the eye in any one second, whatever produced it. A warning leaves the flashes where they are.",
+  "practice": [
+   {
+    "question": "Your damage effect turns the whole screen bright red on every hit, up to six times a second. What is the best change?",
+    "answers": [
+     "A dim, less saturated vignette at the edges that fades instead of blinking",
+     "The same full-screen red, with an option in the menu to switch it off",
+     "A full-screen white flash instead, which avoids the separate rule for red"
+    ],
+    "why": "Lower contrast, smaller area, less saturation and no blinking all act on the trigger itself. White is still a large fast flash, and an option leaves the default as it was."
+   },
+   {
+    "question": "An analyzer reports no failures on your captured footage. What can you write on the store page?",
+    "answers": [
+     "Nothing about safety: it lowers risk for what was tested, and no more",
+     "That the game is safe for players with photosensitive epilepsy",
+     "That the game meets the standard, so no flashing warning is needed"
+    ],
+    "why": "A tool checks the footage it was given against its rules. It cannot promise anything about a person, and the standards say risk cannot be removed for everyone."
+   }
+  ]
+ },
+ "localization-ready-text": {
+  "question": "A programmer builds \"Picked up \" + item_name. Why will a translator ask you to change it?",
+  "answers": [
+   "The other words may need to change with the item or move around it",
+   "The joined string will be too long for the pickup message in German",
+   "The two parts cannot both be looked up in a table while the game runs"
+  ],
+  "why": "Order, article and agreement can all depend on the item, so the translator needs the whole sentence with a placeholder. Length is a separate problem, and both parts could be looked up.",
+  "practice": [
+   {
+    "question": "The word \"Charge\" is a button that attacks and a label for battery level. How should it be stored?",
+    "answers": [
+     "Under two keys or contexts, each with a note about where it is shown",
+     "Under one key, so that the translator only pays for the word once",
+     "Under one key, with the button using an icon instead of the word"
+    ],
+    "why": "The two meanings are likely different words in other languages. An icon changes the design and still leaves the next duplicate to break."
+   },
+   {
+    "question": "A button fits \"Start\" exactly and the game is getting five more languages. What do you do?",
+    "answers": [
+     "Let the button grow with its label and test it with much longer text",
+     "Ask translators to keep every label as short as the English one",
+     "Shrink the font of each language until its label fits the button"
+    ],
+    "why": "Short words often double or triple. Limiting translators forces bad abbreviations, and shrinking ends below a readable size."
+   }
+  ]
+ },
+ "pseudolocalization": {
+  "question": "With pseudolocalization on, one tooltip reads [Ðéàls ····] [fîŕé ····] with two pairs of brackets. What does that tell you?",
+  "answers": [
+   "The sentence is joined from two strings and has to become one",
+   "The tooltip was padded twice and needs a setting that pads only once",
+   "The box is too narrow and has split one string into two bracketed parts"
+  ],
+  "why": "Brackets are added per string, so two pairs mean two strings. A narrow box wraps or clips text but does not add brackets.",
+  "practice": [
+   {
+    "question": "After a pseudo pass, the word \"Paused\" on the pause screen is still plain. What is the likely fix?",
+    "answers": [
+     "Move the word into the string table and read it by key",
+     "Add more accented characters to the pseudo-locale settings",
+     "Widen the pause title so that the padded version has room"
+    ],
+    "why": "Plain text never passed through localization, so no setting of the pseudo-locale can reach it."
+   },
+   {
+    "question": "A project has no translations planned until next year. Is a pseudo pass worth it now?",
+    "answers": [
+     "Yes, because fixing layout and hard-coded text is cheaper while screens are being built",
+     "No, because the padding will not match the real languages that are chosen later",
+     "No, because the translators will report every one of these problems when they start"
+    ],
+    "why": "It finds structural faults that any language would hit. Waiting means fixing many finished screens at once."
+   }
+  ]
+ }
+}

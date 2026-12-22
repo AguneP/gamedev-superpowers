@@ -1,0 +1,365 @@
+{
+ "planning-accessibility": {
+  "prompt": "Before building features, list everything the game asks of the player: what they must see, hear, press, time and remember, taken from the design document or from the code. For each, name who it stops, the option or design change that gives another way through, the cost, and the system that must exist for it. Do first the items that shape architecture: actions instead of keys, sizes from one style table, text in string tables, one place that owns game speed and settings. Show the list to the developer and let them choose; do not add options nobody asked for without saying so.",
+  "symptoms": [
+   "how do I make my game accessible",
+   "which accessibility options should my game have",
+   "we want to add accessibility before launch",
+   "players with disabilities can't finish the game",
+   "where do I start with accessibility"
+  ],
+  "engines": {
+   "unity": "Keep options in one settings class saved with PlayerPrefs or your save system and loaded before the first scene. Let each system read from it: Time.timeScale for game speed, Input System binding overrides for controls, the Canvas Scaler for UI size.",
+   "unreal": "UEnhancedInputUserSettings is made for player-facing settings such as key mappings, aim sensitivity and accessibility options, and saves them with SaveSettings. Put the rest behind one subsystem so that menus and gameplay read the same values.",
+   "godot": "Save options with ConfigFile under user:// and load them in an autoload before the first scene. Engine.time_scale sets game speed, InputMap holds controls and the theme holds text size."
+  },
+  "vr": "Add the body to the list: height, reach, standing, turning around, using both hands and tolerating camera motion. Each needs a way through, such as seated play, snap turning or a one-controller option.",
+  "avoid": "Do not copy the option list of a large studio game into a small one: an option that is not tested is a bug with a menu entry. Do not claim the game is accessible; say which barriers were removed and how that was checked.",
+  "verify": "Every row of the barrier list ends as built, deferred with a reason, or part of the intended challenge. Walk from first launch to the first minute of play with sound off, with one hand and from three meters away, and check that the options can be reached and read in each case. Ask disabled players to try it; a checklist does not replace them.",
+  "terms": [
+   "accessibility",
+   "barrier",
+   "assist mode",
+   "presets",
+   "options menu",
+   "disabled players",
+   "Xbox Accessibility Guidelines",
+   "Game Accessibility Guidelines"
+  ],
+  "levers": [
+   "timing of the decision: whether an option is a setting or a rebuild",
+   "defaults: what a player gets who never opens the menu",
+   "options at first launch: whether they can be found before they are needed",
+   "presets: how many settings one choice turns on",
+   "individual settings: how closely the game fits one person",
+   "a design change for everyone: removes the barrier with no option at all",
+   "game speed and assists: how much the game asks of reaction and strength",
+   "testing with disabled players: whether the options work for the people they are for"
+  ],
+  "bar": {
+   "shipped": "Presets for vision, hearing and motor needs that each set many options at once, with every setting behind them still adjustable on its own; more than 60 settings that include full control remapping, HUD size and color, subtitle styling, cues that show sounds on screen and a way to skip puzzles.",
+   "tells": [
+    "An options menu with only volume and brightness",
+    "One difficulty slider as the whole answer",
+    "Options that cannot be changed during play"
+   ],
+   "source": "The Last of Us Part II: Accessibility features detailed"
+  }
+ },
+ "readable-text": {
+  "prompt": "Give every on-screen string a style from one table (font, size, weight, color, backing) and remove sizes set by hand. Choose the size from the rendered body height, descender to ascender, in screen pixels at the target resolution: Xbox guidance asks at least 26 px on console and 18 px on PC at 1080p, and twice that at 4K. Add a text size option up to 200% and make containers grow and wrap with it. Put text that sits over gameplay on a panel or give it an outline. Check contrast against the lowest-contrast background behind each string: 4.5:1, or 3:1 for large text.",
+  "symptoms": [
+   "text is too small to read on the TV",
+   "UI is unreadable on Steam Deck",
+   "HUD text disappears against the sky",
+   "players say the font is hard to read",
+   "text overlaps when I make it bigger"
+  ],
+  "engines": {
+   "unity": "In uGUI set the Canvas Scaler to Scale With Screen Size with a reference resolution, then apply the player's text scale. TextMeshPro Auto Size can shrink text below your minimum and costs time on text that changes often; set its minimum or grow the box.",
+   "unreal": "Project Settings > Engine > User Interface holds Application Scale, the DPI Scale Rule and the DPI Curve. Check what the curve gives at 1280x800, 1080p and 4K before sizing single widgets.",
+   "godot": "Choose the stretch mode and aspect under Project Settings > Display > Window, and set Theme.default_font_size so that one value scales the Controls that use the theme. Set autowrap_mode on Labels and give backing through the normal StyleBox."
+  },
+  "vr": "World text is read by the angle it covers, so set it by size at its distance and judge it in the headset. The desktop mirror looks sharper than what the wearer sees.",
+  "avoid": "Do not raise every size by eye. Measure one glyph per font and derive the sizes. Do not force the HUD minimum on decorative lettering inside the world.",
+  "verify": "Screenshot each screen at the target resolution. Measure the body height of the smallest string in pixels, counting an outline only if it contrasts with what is behind it by more than 2:1, and compare with the minimum. Capture gameplay text over the brightest and busiest view and compute contrast from the pixels. Set text scale to 200% and check that nothing is clipped, overlaps or needs scrolling in two directions.",
+  "terms": [
+   "text size",
+   "font size",
+   "readability",
+   "contrast ratio",
+   "body height",
+   "UI scale",
+   "10-foot UI",
+   "legibility"
+  ],
+  "levers": [
+   "body height: whether letters are large enough from where the player sits",
+   "font face: how large and clear a given size reads",
+   "panel or outline: contrast that holds over any scene",
+   "text color: the ratio against its backing",
+   "line length and spacing: how hard a paragraph is to follow",
+   "amount of text: whether it has to be read at all",
+   "UI scaling rule: how sizes change with resolution and screen",
+   "player text scale: the range each person can reach"
+  ]
+ },
+ "subtitles-and-captions": {
+  "prompt": "Make every voice clip carry its text, speaker and kind (conversation, bark, cinematic, sound) and show all of them through one subtitle view. Wrap at 40 characters and show at most 2 lines (3 only as an exception), split longer lines into timed parts, keep each part at least 1 s and no faster than about 180 words a minute unless the speech is faster. Name the speaker when the speaker changes, show a direction for off-screen sources, draw a backing box with opacity from 0 to 100%, offer text size up to 200% and a switch per kind. Caption sounds that change what the player should do. Turn subtitles on by default or ask before the first line of audio.",
+  "symptoms": [
+   "subtitles are too small",
+   "can't tell who is talking",
+   "subtitles flash by too fast",
+   "deaf players can't hear enemies coming",
+   "subtitle text covers the HUD",
+   "subtitles are hard to read"
+  ],
+  "engines": {
+   "unity": "Key each line by its clip in a Localization string table and show it with TextMeshPro with wrapping on. Drive the on-screen time from the clip's length with the floor above.",
+   "unreal": "The Subtitles and Closed Captions plugin attaches USubtitleAssetUserData (text, duration, start offset, priority, type) to a sound, and QueueSingleSubtitle shows one by hand. Set Duration on each entry, since it starts at 3 seconds.",
+   "godot": "Start the text from the code that plays the voice: pass the line's key through tr() to a Label with autowrap_mode set and a normal StyleBox as its backing, and hide it on a timer."
+  },
+  "vr": "Keep subtitles in front of the player with a soft follow instead of locking them to the head, at a depth that does not cut into walls, and show direction to the speaker, since anyone can be out of view.",
+  "avoid": "Do not rewrite dialogue to make it shorter without saying so. Do not rely on speaker color alone. Do not bake subtitle text into video files, where it cannot be resized or turned off.",
+  "verify": "With sound muted, play a combat scene and a dialogue scene: everything you learned from audio must still reach the screen. Log each subtitle shown with its characters per line, line count and seconds, and fail lines over 40 characters, more than 2 lines that were not flagged, anything under 1 s and reading speeds above about 180 words a minute that the voice does not force. Read them over the brightest scene at the largest size.",
+  "terms": [
+   "subtitles",
+   "captions",
+   "closed captions",
+   "speaker name",
+   "reading speed",
+   "barks",
+   "deaf and hard of hearing"
+  ],
+  "levers": [
+   "characters per line: how far the eye has to travel",
+   "lines on screen: how much of the view and attention the text takes",
+   "time on screen: whether a line can be finished",
+   "speaker label and direction: knowing who is talking and from where",
+   "backing box: contrast over the scene",
+   "text size: whether it reads from the couch",
+   "which sounds are captioned: information without noise",
+   "priority rules: what survives when lines overlap",
+   "default state: whether a player ever sees them"
+  ],
+  "bar": {
+   "shipped": "A choice between story lines and story plus combat lines, three sizes, a background option, speaker names with their own colors and an arrow toward a speaker who is off screen.",
+   "tells": [
+    "One fixed text size",
+    "No speaker names",
+    "Text straight on the scene",
+    "Combat barks that cannot be turned off apart from the story"
+   ],
+   "source": "The Last of Us Part II: Accessibility features detailed"
+  }
+ },
+ "more-than-one-cue": {
+  "prompt": "List every signal the game relies on (teams, states, rarity, warnings, cooldowns, objectives) with the channels that carry it now. Give each one a channel besides color (shape, icon, pattern, label, position or motion) and besides sound (an on-screen indicator with type and direction). Use rumble as an extra, never as the only one. Where color stays the main cue, let players choose the colors or ship presets. Keep 3:1 contrast for icons and control states against what is next to them.",
+  "symptoms": [
+   "colorblind players can't tell teams apart",
+   "I didn't see the enemy warning",
+   "players with sound off miss the cue",
+   "a red and green puzzle is impossible for some players",
+   "the colorblind mode doesn't help"
+  ],
+  "engines": {
+   "unity": "Change the sprite or material pattern together with the color from one data asset per state, so the two cannot drift apart. For rumble call SetMotorSpeeds on Gamepad.current and allow for no gamepad.",
+   "unreal": "The Set Color Vision Deficiency Type node takes a type and a severity and can simulate or correct: use it to review your screens. Add rumble with a Force Feedback effect next to the sound.",
+   "godot": "Keep icon and color in one Resource per state so they change together. Use Input.start_joy_vibration for rumble, and Camera3D.unproject_position with is_position_in_frustum to place an arrow toward a source off screen."
+  },
+  "vr": "Pair spatial audio with a visible marker kept well inside the view and, where the source has a side, a pulse in that hand's controller.",
+  "avoid": "Do not treat a full-screen filter as the fix. Do not add a second cue that only exists in an accessibility mode when it would help everyone.",
+  "verify": "Render each screen through a color vision simulation, such as the matrices of Machado and others at severity 1.0 for the three types, and in grayscale: every pair of states must stay distinct. Then play with audio muted and write down every event you learned about too late or not at all.",
+  "terms": [
+   "color blindness",
+   "color vision deficiency",
+   "redundant coding",
+   "colorblind mode",
+   "visual sound cue",
+   "damage indicator",
+   "color alone"
+  ],
+  "levers": [
+   "second visual channel: shape, icon, pattern or label",
+   "lightness difference: whether two hues still differ without hue",
+   "size at play distance: whether the second cue can be seen",
+   "position and motion: recognizing a signal without looking straight at it",
+   "on-screen indicator for sounds: type and direction without hearing",
+   "rumble: a channel that needs neither eyes nor ears",
+   "player-chosen colors: fitting one person's vision",
+   "correction filter: shifts the whole image, adds no new channel"
+  ],
+  "bar": {
+   "shipped": "Awareness and damage indicators that point at the source, vibration cues in combat, distinct audio cues for traversal and combat with a glossary, colorblind palettes for the HUD, adjustable HUD colors and a high contrast view that colors allies, enemies and items.",
+   "tells": [
+    "A global filter is the only color support",
+    "With the sound off there is no way to know where an attack came from",
+    "Markers that differ by hue only"
+   ],
+   "source": "The Last of Us Part II: Accessibility features detailed"
+  }
+ },
+ "remappable-controls": {
+  "prompt": "Route all input through named actions grouped by context. Add in-game rebinding for keyboard, mouse and gamepad, stick swap and inversion per axis included; save only overrides; swap on conflict within a context; keep reset to default and a cancel that cannot be bound away. Read every prompt glyph from the current binding. Offer toggle for each held action, a hold or a skip for rapid presses, no required simultaneous presses, and analog sensitivity adjustable at least 50% each way from the default. Keep menus usable with single presses.",
+  "symptoms": [
+   "can't rebind keys",
+   "holding the button hurts my hand",
+   "quick time events are impossible for me",
+   "controls don't work on AZERTY keyboards",
+   "prompts show the wrong button after remapping"
+  ],
+  "engines": {
+   "unity": "With the Input System, start a rebind with PerformInteractiveRebinding on the action, save with SaveBindingOverridesAsJson and restore with LoadBindingOverridesFromJson. Hold and Tap are Interactions on a binding or action.",
+   "unreal": "With Enhanced Input and UEnhancedInputUserSettings, MapPlayerKey and UnMapPlayerKey change a mapping, ResetAllPlayerKeysInRow restores it and ApplySettings with SaveSettings keep it. Press and hold are Triggers; build the toggle in your own state.",
+   "godot": "Call InputMap.action_erase_events and action_add_event with the captured event, save your list with ConfigFile and restore defaults with load_from_project_settings. Bind physical_keycode to keep positions across layouts and name the key from key_label."
+  },
+  "vr": "Offer a swap of hands, seated play, a grab that toggles so nobody squeezes a grip for minutes and, where the design allows, a way to play with one controller.",
+  "avoid": "Do not build a rebinding screen that lists only keyboard keys. Do not count system or Steam Input remapping as enough: it moves buttons but leaves your holds, mashes and prompts as they were.",
+  "verify": "Rebind every action, save, restart and play through: no action is lost and every prompt shows the new input. Turn on every toggle and alternative and finish a section with no held button, no repeated fast presses and never two buttons at once. If the game claims one-handed play, finish it with one side of the controller.",
+  "terms": [
+   "remapping",
+   "rebinding",
+   "key bindings",
+   "hold to toggle",
+   "quick time event",
+   "one-handed",
+   "adaptive controller",
+   "motor accessibility",
+   "input actions"
+  ],
+  "levers": [
+   "bindings: where each action sits",
+   "stick swap, inversion and dead zone: how analog input reads",
+   "hold or toggle: how long a muscle stays tense",
+   "rapid press alternative: speed and endurance asked",
+   "simultaneous presses: fingers needed at once",
+   "timing windows: how precise a press has to be",
+   "sensitivity: how far a movement goes",
+   "game speed and automatic actions: how much input is needed at all",
+   "prompt glyphs: whether the player can follow what they changed"
+  ],
+  "bar": {
+   "shipped": "Every command remappable, touchpad swipes and controller shake included; every button hold can be a toggle and every rapid press a hold; default, right hand only, left hand only and custom control schemes.",
+   "tells": [
+    "Rebinding covers face buttons only",
+    "Prompts show fixed glyphs after a rebind",
+    "A quick time event has no other way through"
+   ],
+   "source": "The Last of Us Part II: Accessibility features detailed"
+  }
+ },
+ "photosensitivity": {
+  "prompt": "Find every source of sudden brightness or color change: hit and damage flashes, explosions, lightning, muzzle flashes, blinking UI, transitions, cutscenes, moving stripes. Send large and full-screen flashes through one limiter that counts all sources together, allows no more than three flashes in any one-second window, lowers their luminance change and keeps them off saturated red. Make the default pass, then add a reduce flashing option. Capture the worst moments and analyze the frames. Report what was tested, against which standard, and say that passing is not a medical guarantee.",
+  "symptoms": [
+   "the screen flashes a lot",
+   "the lightning effect is too intense",
+   "someone had a seizure or felt unwell playing",
+   "do I need a photosensitivity warning",
+   "explosions strobe the whole screen",
+   "add a reduce flashing option"
+  ],
+  "engines": {
+   "unity": "Record the worst scenes with the Unity Recorder package as video or an image sequence. Put the limiter where the overlay or post-processing weight is set, and count flashes in real time so that slow motion and hit stop do not change the result.",
+   "unreal": "Render cinematics with Movie Render Pipeline and capture gameplay as video. Check what auto exposure does after a bright effect, since the recovery is a brightness change too.",
+   "godot": "Movie Maker mode, or --write-movie with --fixed-fps, renders at a fixed frame rate, so the frames you analyze do not depend on the speed of your machine."
+  },
+  "vr": "The image covers most of the view, so assume a flash is large: an area exemption worked out for a monitor at a distance does not carry over. Remove the flash or lower its contrast.",
+  "avoid": "Do not say a game is seizure safe. Do not use Trace PEAT on a game, since its terms prohibit gaming use. Do not rely on a warning or an opt-in setting in place of fixing the effect.",
+  "verify": "Capture the worst scenes at a fixed frame rate and full size. Run them through EA IRIS, or compute relative luminance per frame (0.2126R + 0.7152G + 0.0722B on linear values), mark opposing changes of 0.1 or more where the darker state is below 0.80, and count flashes and flashing area in every one-second window, plus transitions to or from saturated red. Check striped patterns by eye and tool. Report a pass as lower risk, never as safe for everyone.",
+  "terms": [
+   "photosensitivity",
+   "photosensitive epilepsy",
+   "seizure",
+   "flashing",
+   "strobe",
+   "three flashes",
+   "red flash",
+   "reduce flashing",
+   "IRIS"
+  ],
+  "levers": [
+   "frequency: flashes in any one second",
+   "area: how much of the view changes at once",
+   "luminance contrast: how big each jump is",
+   "red saturation: a stricter case of its own",
+   "stacking: effects that add up only in busy moments",
+   "patterns: high-contrast stripes, still or moving",
+   "duration: a long run of flashes that each pass",
+   "viewing distance: how much of the eye the screen fills",
+   "default setting: what protects a player who never opens the menu"
+  ],
+  "bar": {
+   "shipped": "Flashes measured from captured video instead of judged by eye: luminance flashes, red flashes and harmful spatial patterns, a run of 2 to 3 flashes a second over 5 seconds flagged too, and the results written to a report.",
+   "tells": [
+    "An effect was only judged by looking at it",
+    "A warning screen is the only measure",
+    "Each effect has its own limiter and nothing counts them together"
+   ],
+   "source": "IRIS: EA's photosensitivity analysis tool"
+  }
+ },
+ "localization-ready-text": {
+  "prompt": "Move every player-facing string into the engine's localization tables under a stable key, with a note on where it appears. Replace concatenation with whole sentences and named placeholders. Format counts with the engine's plural support, never with a branch in code. Give identical English words separate keys or a context when their meaning differs. Let labels wrap or containers grow, plan for labels of up to ten characters to reach two to three times their English length, and check that the fonts cover every target language.",
+  "symptoms": [
+   "translated text overflows the buttons",
+   "German words don't fit",
+   "sentences read wrong in other languages",
+   "it says 1 items",
+   "how do I prepare my game for translation"
+  ],
+  "engines": {
+   "unity": "Use the Localization package: string tables, and Smart Strings with the plural formatter, such as {0:plural:an apple|{} apples}, which follows the plural rules of the locale.",
+   "unreal": "Mark text with LOCTEXT or NSLOCTEXT or keep it in String Tables, fill it with FText::Format and named arguments, and write counts as {NumCats}|plural(one=cat,other=cats) instead of branching in code.",
+   "godot": "Wrap strings in tr(), use tr_n for counts, give words with two meanings a context as the second argument, and fill named placeholders with format() so they can be reordered. The default font covers only part of Latin-1, so add fonts for other scripts."
+  },
+  "vr": "World-space panels sized around English clip or grow into walls. Let them resize with their text and read the longest language at the distance the player stands.",
+  "avoid": "Do not concatenate, not even a name and a colon that a language may order or punctuate another way. Do not abbreviate to make a translation fit before trying a layout that grows.",
+  "verify": "Search the code for string concatenation and literals passed to the UI: there should be none. Run with a pseudo-locale: no plain English is left and no label clips. In a language with several plural forms, such as Ukrainian, format each counted string with 1, 2, 5, 21 and 1.5 and have someone who reads it check the results.",
+  "terms": [
+   "localization",
+   "internationalization",
+   "i18n",
+   "string table",
+   "placeholder",
+   "plural rules",
+   "CLDR",
+   "ICU MessageFormat",
+   "text expansion"
+  ],
+  "levers": [
+   "string storage: whether text can be changed without touching code",
+   "sentence structure: whether a translator can reorder it",
+   "plural and gender forms: whether the grammar can be right",
+   "context notes: whether the translator knows what a word means",
+   "container sizing: room for longer text",
+   "font coverage and line height: whether the script can be drawn",
+   "text in images and audio: what a table cannot reach",
+   "text direction: layout for right-to-left languages"
+  ]
+ },
+ "pseudolocalization": {
+  "prompt": "Add a pseudo-locale, using the engine's own where it has one: accented letters, brackets around each string, padding of 30 to 50% (the most for short strings), placeholders and markup left intact. Make it selectable by a launch flag or debug menu and keep it out of release builds. Then visit every screen, dialogue and HUD state, capture each and list plain text (hard-coded), cut-off brackets, missing glyphs and brackets in the middle of a sentence (joined strings). Fix the cause, not the one string.",
+  "symptoms": [
+   "how do I test localization without translations",
+   "some text stays in English after translating",
+   "text is cut off in other languages",
+   "missing characters show as boxes",
+   "find hardcoded strings"
+  ],
+  "engines": {
+   "unity": "In the Localization package create a Pseudo-Locale (Assets > Create > Localization > Pseudo-Locale) and select it in the Game view locale menu. Its methods include Preserve Tags, Expander, Accenter and Encapsulator, and Character Substitutor helps find hard-coded text.",
+   "unreal": "Run with -culture=keys to show localization keys in place of text: whatever still reads as words did not come from the localization system. It does not test length, so add an expanded test culture of your own.",
+   "godot": "Turn on pseudolocalization in Project Settings: accented letters, doubled vowels, fake right-to-left, asterisks, expansion_ratio (0.3 covers most cases), prefix and suffix. TranslationServer.pseudolocalization_enabled switches it while the game runs."
+  },
+  "vr": "World-space panels and wrist menus need the same pass, checked in the headset at the distance they are read from.",
+  "avoid": "Do not write pseudo text into source tables or ship it. Do not fix a clipped label by shrinking the font below your minimum size.",
+  "verify": "With the pseudo-locale on, every visible player-facing string starts with [ and ends with ]. Automate it: walk the text nodes of each screen and fail any without both brackets or larger than its box.",
+  "terms": [
+   "pseudolocalization",
+   "pseudo-locale",
+   "text expansion",
+   "hard-coded strings",
+   "localization testing",
+   "i18n testing",
+   "truncation"
+  ],
+  "levers": [
+   "padding amount: how hard the layout is tested",
+   "accented and foreign characters: font and encoding coverage",
+   "brackets: seeing cut ends and joined strings",
+   "mirroring: readiness for right-to-left languages",
+   "where it is applied: at run time or on export",
+   "screen coverage: states that are rarely visited",
+   "automated check: whether problems are found again after each change"
+  ],
+  "bar": {
+   "shipped": "Pseudo text from the first English strings, padded by 30 to 50% depending on length with characters specific to the target language, made at export so that the string database is not polluted.",
+   "tells": [
+    "One pass near release",
+    "Only the main menu was checked",
+    "Players find the hard-coded words and missing capitals"
+   ],
+   "source": "Pseudo-Localization – A Must in Video Gaming"
+  }
+ }
+}

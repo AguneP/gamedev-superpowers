@@ -17448,5 +17448,450 @@
   "final": "https://www.cs.mcgill.ca/~jeromew/data/COMP766/CHI2016/p5608-gutwin.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-102-contrast": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-102-contrast",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 102 - XBOX Game Development Documentation"
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-101-text-display": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-101-text-display",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 101 - XBOX Game Development Documentation"
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xbox-accessibility-guidelines": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xbox-accessibility-guidelines",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guidelines - XBOX Game Development Documentation"
+ },
+ "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "blocked": false,
+  "page_title": "Understanding Success Criterion 1.4.3: Contrast (Minimum) | WAI | W3C"
+ },
+ "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+  "blocked": false,
+  "page_title": "Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C"
+ },
+ "https://developer.apple.com/design/human-interface-guidelines/typography": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.apple.com/design/human-interface-guidelines/typography",
+  "blocked": false,
+  "page_title": "Typography | Apple Developer Documentation"
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-104-subtitles-captions": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-104-subtitles-captions",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 104 - XBOX Game Development Documentation"
+ },
+ "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements",
+  "blocked": false,
+  "page_title": "Timed Text Style Guide: General Requirements &ndash; Netflix | Partner Help Center"
+ },
+ "https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/",
+  "blocked": false,
+  "page_title": "BBC Subtitle Guidelines"
+ },
+ "https://www.gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices",
+  "blocked": false,
+  "page_title": "How to do subtitles well – basics and good practices"
+ },
+ "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+  "blocked": false,
+  "page_title": "Understanding Success Criterion 1.4.1: Use of Color | WAI | W3C"
+ },
+ "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "blocked": false,
+  "page_title": "Understanding Success Criterion 1.4.11: Non-text Contrast | WAI | W3C"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-CanvasScaler.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-CanvasScaler.html",
+  "blocked": false,
+  "page_title": "Canvas Scaler | uGUI | 2.0.0"
+ },
+ "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+  "blocked": false,
+  "page_title": "A Physiologically-based Model for Simulation of Color Vision\r\n      Deficiency"
+ },
+ "https://docs.unrealengine.com/4.26/BlueprintAPI/Widget/Accessibility/SetColorVisionDeficiencyType/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://docs.unrealengine.com/4.26/BlueprintAPI/Widget/Accessibility/SetColorVisionDeficiencyType/",
+  "blocked": true
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/subtitles-and-closed-captions-plugin-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/subtitles-and-closed-captions-plugin-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Subtitles and Closed Captions Plugin in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 107 - XBOX Game Development Documentation"
+ },
+ "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+  "blocked": false,
+  "page_title": "The Last of Us Part II: Accessibility features detailed &#8211; PlayStation.Blog"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html",
+  "blocked": false,
+  "page_title": "InputEventKey &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gameaccessibilityguidelines.com/why-and-how/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/why-and-how/",
+  "blocked": false,
+  "page_title": "Why and how &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/basic/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/basic/",
+  "blocked": false,
+  "page_title": "Basic &#8211; Game Accessibility Guidelines"
+ },
+ "https://www.gdcvault.com/play/1027451/Independent-Games-Summit-Accessibility-on": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1027451/Independent-Games-Summit-Accessibility-on",
+  "blocked": false,
+  "page_title": "GDC Vault - Independent Games Summit: Accessibility on a Shoestring"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html",
+  "blocked": false,
+  "page_title": "Input Bindings | Input System | 1.11.2"
+ },
+ "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
+  "blocked": false,
+  "page_title": "KeyboardEvent: code property - Web APIs | MDN"
+ },
+ "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-118-photosensitivity": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-118-photosensitivity",
+  "blocked": false,
+  "page_title": "XBOX Accessibility Guideline 118 - XBOX Game Development Documentation"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings",
+  "blocked": false,
+  "page_title": "UEnhancedInputUserSettings | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.vice.com/en/article/celeste-assist-mode-change-and-accessibility": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.vice.com/en/article/celeste-assist-mode-change-and-accessibility/",
+  "blocked": false,
+  "page_title": "The Small But Important Change &#039;Celeste&#039; Made to Its Celebrated Assist Mode"
+ },
+ "https://github.com/electronicarts/IRIS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/electronicarts/IRIS",
+  "blocked": false,
+  "page_title": "GitHub - electronicarts/IRIS: EA’s photosensitivity analysis tool · GitHub"
+ },
+ "https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity",
+  "blocked": true
+ },
+ "https://unicode-org.github.io/icu/userguide/format_parse/messages/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unicode-org.github.io/icu/userguide/format_parse/messages/",
+  "blocked": false,
+  "page_title": "Formatting Messages | ICU Documentation"
+ },
+ "https://www.gdcvault.com/play/1025738/Subtitles-Are-Changing-Don-t": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025738/Subtitles-Are-Changing-Don-t",
+  "blocked": false,
+  "page_title": "GDC Vault - Subtitles Are Changing, Don't Be Left Behind"
+ },
+ "https://cldr.unicode.org/index/cldr-spec/plural-rules": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cldr.unicode.org/index/cldr-spec/plural-rules",
+  "blocked": false,
+  "page_title": "Plural Rules"
+ },
+ "https://www.w3.org/International/articles/article-text-size": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/International/articles/article-text-size",
+  "blocked": false,
+  "page_title": "Text size in translation"
+ },
+ "https://www.w3.org/International/articles/composite-messages/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.w3.org/International/articles/composite-messages/",
+  "blocked": false,
+  "page_title": "Working with Composite Messages"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html",
+  "blocked": false,
+  "page_title": "Internationalizing games &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionRebindingExtensions.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputActionRebindingExtensions.html",
+  "blocked": false,
+  "page_title": "Class InputActionRebindingExtensions\r\n | Input System | 1.11.2"
+ },
+ "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming",
+  "blocked": false,
+  "page_title": "Pseudo-Localization – A Must in Video Gaming"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/text-localization-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/text-localization-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Text Localization in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Smart/Plural-Formatter.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Smart/Plural-Formatter.html",
+  "blocked": false,
+  "page_title": "Plural Localization Formatter | Localization | 1.5.14"
+ },
+ "https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization",
+  "blocked": false,
+  "page_title": "Pseudolocalization - Globalization | Microsoft Learn"
+ },
+ "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness",
+  "blocked": false,
+  "page_title": "Color Blindness | National Eye Institute"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.localization@1.4/manual/Pseudo-Localization.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.localization@1.4/manual/Pseudo-Localization.html",
+  "blocked": false,
+  "page_title": "Pseudo-Localization | Localization | 1.4.5"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html",
+  "blocked": false,
+  "page_title": "Pseudolocalization &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://trace.umd.edu/peat/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://trace.umd.edu/peat/",
+  "blocked": false,
+  "page_title": "Photosensitive Epilepsy Analysis Tool (PEAT) - TRACE RERC"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Pseudo-Localization-Methods.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Pseudo-Localization-Methods.html",
+  "blocked": false,
+  "page_title": "Methods | Localization | 1.5.14"
+ },
+ "https://www.gdcvault.com/play/1027139/Accessibility-Best-Practices-Mobility": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1027139/Accessibility-Best-Practices-Mobility",
+  "blocked": false,
+  "page_title": "GDC Vault - Accessibility Best Practices: Mobility Considerations"
+ },
+ "https://www.gdcvault.com/play/1024114/Game-Accessibility-Practical-Visual-Fixes": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024114/Game-Accessibility-Practical-Visual-Fixes",
+  "blocked": false,
+  "page_title": "GDC Vault - Game Accessibility: Practical Visual Fixes from EA's 'Madden NFL' Franchise"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-localization-keys-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-localization-keys-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Debugging Localization Keys in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1702-3-202311-I!!PDF-E.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1702-3-202311-I!!PDF-E.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://caniplaythat.com/2023/12/04/ea-open-sources-photosensitivity-tool-and-adds-more-patents-to-pledge/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://caniplaythat.com/2023/12/04/ea-open-sources-photosensitivity-tool-and-adds-more-patents-to-pledge/",
+  "blocked": false,
+  "page_title": "EA open sources photosensitivity tool and adds more patents to pledge - Can I Play That?"
+ },
+ "https://www.epilepsy.org.uk/info/seizure-triggers/photosensitive-epilepsy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.epilepsy.org.uk/info/seizure-triggers/photosensitive-epilepsy",
+  "blocked": false,
+  "page_title": "Photosensitive epilepsy - Epilepsy Action"
+ },
+ "https://www.gdcvault.com/play/1020482/Crowdsourcing-the-Localization-of-Gone": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1020482/Crowdsourcing-the-Localization-of-Gone",
+  "blocked": false,
+  "page_title": "GDC Vault - Crowdsourcing the Localization of Gone Home"
+ },
+ "https://developer.android.com/guide/topics/resources/pseudolocales": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.android.com/guide/topics/resources/pseudolocales?auto_signin=false",
+  "blocked": false,
+  "page_title": "Test your app with pseudolocales &nbsp;|&nbsp; App architecture &nbsp;|&nbsp; Android Developers"
+ },
+ "https://crdg.jp/studio-tech-1/en/2025/07/10/3588/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://crdg.jp/studio-tech-1/en/2025/07/10/3588/",
+  "blocked": false,
+  "page_title": "Localization basics in Unreal Engine 5 | Game Foundry Studio Blog"
+ },
+ "https://jfly.uni-koeln.de/color/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://jfly.uni-koeln.de/color/",
+  "blocked": true
+ },
+ "https://www.vice.com/en/article/celeste-difficulty-assist-mode": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.vice.com/en/article/celeste-difficulty-assist-mode/",
+  "blocked": false,
+  "page_title": "Why The Very Hard &#039;Celeste&#039; is Perfectly Fine With You Breaking Its Rules"
  }
 }
