@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Tire grip: how hard the car can brake or turn, which sets the acceleration in the formula
 - Camera: whether the player sees the lean at all
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Rocket League applies tire friction forces at the height of the center of mass, so turning makes no roll torque and a car can turn as hard as the player asks without flipping. The lean that real weight transfer would show is faked in the animation, where it can be as loose as wanted without changing how the car drives.
+
+Signs of the first-try version, to look for in a render or a run:
+- The car rolls over or lifts two wheels on a sharp turn at speed
+- Flips are prevented by cutting steering or grip until the car feels dull
+- Making the body lean more changes the handling
+- The car turns flat and rigid with no visible lean after the torque was removed
+
+From [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://www.gdcvault.com/play/1024972/It-IS-Rocket-Science-The).
+
 ## Targets and checks
 
 Drive in a straight line and brake at a known deceleration a. The front load must rise by (h/L)*m*a within 5% once the springs settle, and the four loads must add up to m*g at all times on a flat road. Hold a steady turn and check the same across the track. Set the height to 0: the loads must stop moving.

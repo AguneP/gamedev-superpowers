@@ -18,6 +18,29 @@ Use for planned movement between zones. Loading scenery, subscribing to neighbor
 
 Do not build a multi-server handoff protocol for a game that runs in one server process, uses lobbies and matches, or changes areas behind a loading screen; a scene change that saves state through a session service is enough. Signals that you need it: one continuous world split across several server processes, and players crossing the border during play. Start with the loading screen version and add early preparation only when the measured pause at the border is unacceptable. Check first whether the freeze at the border is the client loading assets; streaming fixes that, a handoff does not.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Where the boundary sits: a passage that hides the swap or open ground
+- How early loading and the new connection start, against the time the player takes to reach the swap
+- What travels with the player, and what stays with the server
+- Who must stay together: party, fighters, onlookers
+- Overlap: what is visible or hittable across the boundary
+- Failure path when the new server is not ready
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Destiny splits its world into areas that each run as their own simulation, and hides the hand-over in a connecting passage: about 15 seconds before the swap it starts loading the next area, at about the 10-second mark it starts matchmaking a new host, and on arrival it drops the old area and creates the new one at once. A fireteam is guaranteed to land in the same instance on the other side; a stranger running beside you may not and simply fades out. Mission state lives on a host in the cloud, so it does not move with the players.
+
+Signs of the first-try version, to look for in a render or a run:
+- Crossing a boundary shows a loading screen, a freeze or a black frame
+- Loading and finding a new host begin only when the player reaches the line
+- Party members end up in different copies of the next area
+- Objective progress resets or differs after the crossing
+
+From [Shared World Shooter: Destiny’s Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s).
+
 ## Targets and checks
 
 Simulate a crossing at 150 ms latency and 2% loss and measure the pause, from the last tick simulated on A to the first accepted input on B. Report it for a cold transfer and for one prepared early, and assert the prepared one stays under your limit (for example 500 ms). After the transfer let A send one more write with the old epoch to the database and to B, and assert both reject it and the state is unchanged. Kill B mid-transfer and assert the player resumes with exactly one owner. Run 1,000 random transfers with random drops and assert no duplicated or lost entities and rewards. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

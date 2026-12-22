@@ -20,6 +20,31 @@ Use skeletal skinning for anything that must bend: characters, creatures, tentac
 
 Do not skin what does not bend: armor plates, weapons and props parent to one bone. Do not write dual quaternion skinning just because a forearm looks thin; first check the weights and add twist bones, since most engines ship only linear blend skinning and a custom skinner loses their GPU skin cache, batching and tooling. Do not raise the influence count for everyone: more weights make vertices bigger and skinning slower, so give hero faces and hands 8 and keep crowds at 1 or 2. For hundreds of identical background characters, bake the clips into a vertex animation texture instead.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Where skinning runs: CPU, vertex shader, compute or baked textures
+- Bones per character and influences per vertex
+- Animation storage: sample rate and encoding
+- Instancing: what differs per character
+- Blending between clips and its extra reads
+- Which characters update less often by distance
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Spellsouls, on phones, had CPU skinning taking two full cores and mesh uploads every frame with 40 units on screen. It moved to GPU skinning from textures: bones are sampled at intervals and baked as dual quaternions into two textures, an instance carries only its animation time, bilinear filtering does the interpolation, and a sampling rate of 15 per second looked good enough. Blending two animations costs double the texture reads.
+
+Signs of the first-try version, to look for in a render or a run:
+- Frame time rises with the number of animated characters and sits on the CPU
+- Vertex buffers are uploaded every frame
+- Identical characters cannot be drawn instanced
+- Each vertex rebuilds and interpolates full matrices with six texture reads per bone
+
+Measured cost: On their mobile target, CPU skinning of a 40-unit endgame took two full cores (slide 29).
+
+From [Shading of 'Spellsouls': Achieving AAA Quality on Mobile](https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf).
+
 ## Targets and checks
 
 Test three things. With every bone at its bind transform, skinned vertices must equal the mesh within 1e-5 and each weight set must sum to 1 within 1e-3 (this catches wrong inverse binds and bone order). Twist a forearm bone 180 degrees and print the smallest wrist-vertex distance to the axis: linear blend drops half-weighted vertices to about 0, dual quaternion stays above 95% of the rest radius. Skin the compressed and the raw clip at every frame and assert the largest vertex difference is under 1 mm for hero characters (3 mm for background ones), and log skinning time per 1000 vertices. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -66,6 +91,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Skeletal Mesh Rendering Paths in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine) (Epic Games, 2026). How a real engine skins: GPU vertex shader, compute Skin Cache, Deformer Graph, bone limits per section, default versus unlimited bone influences.
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 4 Animation in the "Dawn" Demo). A complete early GPU skinning walkthrough, including how bone matrices reach the vertex shader and how it combines with blend shapes.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 12 Animation Systems). Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer.
+- [Shading of 'Spellsouls': Achieving AAA Quality on Mobile](https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf) (Srdja Stetic-Kozic, 2018). A shipped mobile game moves skinning to the GPU with baked dual quaternion textures and instancing.
 
 Shipped games:
 

@@ -18,6 +18,29 @@ Use requests for intent, state for persistent consequences and transient events 
 
 Do not carry lasting state (door open, score, owner) in a one-shot RPC: anyone who joins or reconnects later never sees it. Do not replicate a variable for a pure event such as a hit sound or muzzle flash either; use a transient RPC or event for that. Skip network wrappers entirely in a single-player or local-only game. The signal that you need replicated state is a late joiner or reconnecting player seeing the wrong world (a closed gate that is open). A request that toggles state should send an explicit value, not 'flip it', because a retry undoes it.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- State or event: whether a client who missed the moment still needs the result
+- Reliability and ordering of each message
+- Who is sent it: the owner, those who can see it, or everyone
+- Priority when the packet is full
+- Frequency and size of each update
+- What happens to state for a client who joins or returns late
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Halo: Reach keeps two kinds of traffic apart. State data is guaranteed to arrive eventually, so a late or distant client still ends up correct. Events only explain a change, such as why a vehicle lost a wheel, carry no delivery guarantee and can be dropped for someone who could not see it happen. Because nothing is fully reliable, a priority layer can fill each packet with what matters to that client and never build a backlog.
+
+Signs of the first-try version, to look for in a render or a run:
+- A player who joins late, or walks into the room later, sees a door, pickup or wreck in its old state
+- A lasting change is sent only as a one-off call, so one lost or skipped packet leaves machines different
+- Cosmetic effects are sent reliably and delay the data that matters when the connection is bad
+- Latency grows and stays high during a busy fight because reliable messages queue up
+
+From [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc).
+
 ## Targets and checks
 
 Join-late test: on the host open the gate, then connect a second client and assert it reads gate.open == true on the first frame after spawn (log the value). Send a request from a wrong sender or from out of range and assert the server ignores it and the flag is unchanged. Deliver the same request twice and assert the final state equals one delivery. Repeat with network emulation of 150 ms latency and 2% loss and assert all peers converge within about one second of the last change. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

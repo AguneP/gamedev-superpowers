@@ -18,6 +18,31 @@ Use for player-hosted sessions that must survive a departure. Decide which state
 
 Do not build host migration for dedicated-server games, for short matches where ending the session is acceptable, or for turn-based games with small state: restore the last save or let players rejoin. Check whether your networking layer already provides it (some provide a migration token) before writing your own. Replaying inputs only works with a deterministic simulation; if yours is not, restore the checkpoint and accept the rollback.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- What state must survive, and where its copy lives
+- Atomicity: which values must change together
+- How the new host is chosen and how soon the loss is detected
+- What clients keep predicting while no host answers
+- Whether mission scripts and physics can be hosted apart
+- How often the path is tested, including an unclean disconnect
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Halo: Reach showed a black screen for a few seconds when the host changed and could come back with inconsistent state. In Destiny's public areas a player goes through a migration about every 160 seconds, so Bungie moved the state a mission depends on (which squads are alive, whether a door was opened) to a host in the cloud that never migrates, updates it atomically at 10 Hz, and has a new physics host rebuild a consistent state from it, while combat stays peer to peer.
+
+Signs of the first-try version, to look for in a render or a run:
+- The game stops on a black or loading screen when the host leaves
+- A switch stays pressed but its door is closed, or a flag exists twice, after the change
+- Enemies already killed come back, or the mission stops advancing
+- Migration is only ever tried by quitting cleanly, never by pulling the cable
+
+Measured cost: A cloud mission-state process of about 45 MB (29:57).
+
+From [Shared World Shooter: Destiny's Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s).
+
 ## Targets and checks
 
 In a three-peer test, kill the host process abruptly (no clean disconnect) between checkpoints. Assert exactly one successor is elected within a limit (for example 5 s), no two peers believe they are host, and a hash of world state at the same tick is equal on all peers after replay. Assert each external purchase or reward is issued once, not again on replay. Run it 100 times with random kill ticks, under 150 ms latency and 2% loss. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

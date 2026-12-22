@@ -20,6 +20,32 @@ Use procedural animation where the world, the player or a physics event decides 
 
 Do not use procedural motion for acting beats like attacks, emotes and cutscenes; code gives you correct motion, not appealing motion. Skip foot IK on flat ground, in top-down or side views, and on distant characters; each foot costs a ray and a solve every frame, so limit it by distance and importance in crowds. Do not make a humanoid walk fully procedurally if you can afford clips: start with keyframes and correct them with IK. If feet floating on slopes is the only problem, a slope or stride warp is smaller than a full IK pass.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Gameplay body: acceleration and collision decide the motion; the pose follows and never changes it
+- Phase: advance the cycle by distance moved, with stride length per speed
+- Key poses: which extremes are authored, and the curve between them
+- Transitions: a spring's stiffness and damping, or a timed blend
+- Body response: tilt into acceleration, facing toward real velocity, bounce per step
+- Contacts: IK targets for feet, hands and gaze, and when a foot is allowed to move
+- Secondary motion: softness per bone and on attachments
+- The clips underneath: poor key poses stay poor however they are blended
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Wolfire's Overgrowth builds locomotion from a handful of key poses (13 cover its moves) and lets code do the rest. Physics moves the character first and the pose follows: it faces its real velocity, tilts into acceleration and advances the walk by distance covered, blending walk and run with their stride lengths. Keys are joined by bicubic curves, so joints keep their speed through a key, poses change through a spring with stiffness and damping, a landing is a downward push on the crouch spring instead of a clip, and each bone has a softness for follow-through.
+
+Signs of the first-try version, to look for in a render or a run:
+- Feet slide because the cycle plays on a timer instead of distance moved
+- A visible jerk at each key pose, where linear blending reverses a limb at once
+- The character faces the stick while sliding along a wall, or runs on the spot into it
+- The body stays upright while speeding up, braking and turning
+- Crouch and stand, or landing, switch with no ease and no settle
+
+From [Animation Bootcamp: An Indie Approach to Procedural Animation](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach).
+
 ## Targets and checks
 
 Build a test course with flat ground, a 30 degree slope, 20 cm stairs and a 15 cm bump, and for each planted foot log ankle height above the ground (error under 2 cm), world speed (under 5 cm/s) and pelvis height change per frame (under 2 cm at 60 fps, so no pops). On the flat part the pelvis must match the plain clip within 0.5 cm. Assert the hip-to-ankle distance stays under 99% of leg length, so no knee locks straight. For stepping, assert at least one foot is planted on every frame up to your design speed and that steps per metre vary by under 10%. For springs, record the step response (a critically damped spring with half-life 0.15 s, in Holden's form, covers about 40% of the distance in 0.15 s, half in 0.18 s and 90% in 0.42 s, with no overshoot), and measure IK cost per character with 50 characters on screen. Runnable recipes: [visual](../../game-verify/visual.md).

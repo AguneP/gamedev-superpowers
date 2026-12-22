@@ -19,6 +19,30 @@ In every VR title. Multi-pass is a fallback for old hardware or for debugging a 
 
 Do not leave multi-pass on as the answer to one-eye shader bugs: switch to it only to confirm the bug is a missing stereo macro, then fix the shader. Do not enable single-pass on hardware or APIs that do not support it. It only cuts CPU and draw cost, so check the CPU render time before switching modes to chase a GPU problem. Do not judge draw calls in the flat editor view; measure in the headset.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- How the second eye is drawn: twice, instanced or multiview
+- Hidden-area mesh, which removes pixels before shading
+- What is shared between eyes: culling, shadows, simulation
+- Passes and effects that still run once per eye
+- Eye buffer resolution and MSAA, which often outweigh the draw call saving
+- Whether the frame is CPU or GPU bound: instancing mostly helps the CPU
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Valve's The Lab draws both eyes by instancing the geometry, which takes half the API calls of submitting the scene twice and keeps vertex and texture reads coherent. It also stencils out the pixels the lenses can never show, about 17% of the fill, and trims the distortion mesh by another 15% of its pixels.
+
+Signs of the first-try version, to look for in a render or a run:
+- The frame capture shows every draw call twice, one per eye
+- The corners of each eye buffer are fully shaded though the lens never shows them
+- A geometry shader is used to duplicate triangles for the second eye
+
+Measured cost: At 1512x1680 per eye and 90 Hz the stencil mesh takes the pixel load from 457 to 378 million per second.
+
+From [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf).
+
 ## Targets and checks
 
 Print the active stereo rendering mode at startup (assert Single Pass Instanced or Multiview) and log draw calls and CPU render-thread ms per frame in the headset, then compare with multi-pass on the same scene; expect roughly half the draw calls. Capture both eyes for every custom shader and post effect and assert each eye shows the effect. Put a marker that only the right eye should show in a screen-space effect and check it appears in the right eye and not the left. Runnable recipes: [performance](../../game-verify/performance.md).

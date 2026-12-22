@@ -19,6 +19,31 @@ Decide it before writing any networked gameplay. Competitive games, games with t
 
 Do not pay for dedicated servers and full validation in a small co-op or local-network game among friends where cheating does not matter; host authority is enough there.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Who decides each outcome: host or server, the owner, or each machine
+- What the client may predict, and how a wrong guess is taken back
+- Where the wait is hidden: a wind-up animation, an effect, or nowhere
+- Whether the mechanic itself can change to make room for the wait
+- Who hosts: a dedicated server, a player or peers, which sets cost, cheating and who has the advantage
+- Trust: what a modified client could claim
+- Round trip, jitter and loss of the connections you actually serve
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Halo: Reach has no dedicated servers: one player's machine hosts and owns almost everything, including health, damage and projectiles, because the game is competitive, and clients get limited authority over their own character. Bungie decides mechanic by mechanic what waits for the host and what is predicted: the throw animation of a grenade starts on the button press while the host alone creates the grenade, so the wait is hidden behind the arm. When hiding it that way failed for the armor lock, the host opened the protection window early by the measured round trip.
+
+Signs of the first-try version, to look for in a render or a run:
+- With added latency, pressing a button does nothing visible until the round trip ends
+- A client can report its own hits, damage or projectiles and the host believes it
+- A player raises a shield in time on their screen and takes the damage anyway
+- Two machines both decide the same outcome and then disagree
+- After an animation that two players share, one of them warps
+
+From [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc).
+
 ## Targets and checks
 
 Write a hostile client test: send pickup requests from out of range, repeated requests, and requests for items another player owns, and assert the server rejects them and state is unchanged. Have two clients grab the same item within 5 ms under simulated latency and assert exactly one owner results on every machine. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

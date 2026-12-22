@@ -18,6 +18,31 @@ Use it for 2D characters, effects and animated icons. Pixel art usually looks be
 
 Do not use flipbook frames for a character with many outfits or one that must aim in any direction; a 2D skeleton avoids redrawing every combination. Do not write your own animator when the engine has one (AnimatedSprite2D, Animator, Paper2D flipbook): use it and check that its speed comes from a clock. Do not give pixel art 24 or more drawings per second; 8 to 12 usually looks better. It does not apply to 3D characters.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Key poses and their silhouettes
+- Hold time of each frame, which sets weight and response
+- Where extra frames go: anticipation and recovery or the strike itself
+- Smears, trails and effects around the strike
+- Pivot and frame size, which decide whether the sprite jitters
+- Scaling and camera: integer scale, pixel snapping and filtering
+- Sheet packing: trimming, padding and bleeding
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Dead Cells' animations are posed on a simple 3D model, rendered very small without antialiasing with a normal map and a basic toon shader, and exported frame by frame. An attack is first timed with as few key poses as work, pose to pose; extra frames are added before or after the keys and never between them, and effects carry the sense of movement and impact. Because timing lives in keys, a weapon can be retimed for gameplay in minutes.
+
+Signs of the first-try version, to look for in a render or a run:
+- An attack's extra frames sit between the key poses and soften the strike
+- The swing has no effect, so the hit reads only from the character's pose
+- Gameplay timing is changed by scaling playback speed and the motion turns mushy
+- Edges of a downscaled render are blurred by antialiasing
+- Single pixels flicker from frame to frame
+
+From [Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-).
+
 ## Targets and checks
 
 Log the cell index against time at simulated refresh rates of 30, 60 and 144 Hz for 2 s and assert the cell at time t is floor(t * rate) modulo the cell count at every rate. Assert one loop takes cells / rate seconds within one frame. Switch animation and assert it starts at cell 0. Inject a 100 ms hitch and assert a footstep event still fires exactly once per loop. Overlay all cells in one screenshot and check the feet stay within 1 px of each other and no neighbour pixels leak in at 1.5x scale. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -47,6 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [What is a sprite sheet?](https://www.codeandweb.com/what-is-a-sprite-sheet) (CodeAndWeb, 2024). Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls.
 - [Unity Manual — Sprite Editor: slicing](https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html) (Unity, 2024). Grid and automatic slicing with pivot settings.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Timing and spacing; Walks; Runs). The poses of a walk and a run (contact, down, passing, up), and why 12 drawings per second still read as smooth.
+- [Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-) (Thomas Vasseur (Motion Twin), 2018). How a shipped game timed its attack sprites: few key poses, extra frames only around them, and effects for the impact.
 
 Shipped games:
 

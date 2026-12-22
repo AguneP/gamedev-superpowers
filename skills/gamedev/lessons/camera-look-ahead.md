@@ -19,6 +19,30 @@ Use look-ahead in side-scrollers and top-down games where the player moves fast 
 
 Do not use velocity-based look-ahead in games with frequent direction changes, such as fighting or tight platforming; use a deadzone. Do not apply vertical look-ahead when falls are short and frequent.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Offset distance, set by how far ahead a threat must be seen at run speed
+- What picks the side: facing, velocity, aim or a held direction
+- Threshold before the side switches
+- Speed of the switch, alone or tied to the player's speed
+- Vertical rule, separate from the horizontal one
+- Level limits and regions, which cut the offset short
+- Smoothing, which adds lag on top of the offset
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Shipped games keep the forward offset from flipping on every turn. Super Mario World holds its current anchor while the player heads back, until Mario crosses a set threshold. Cave Story slides the focus from one side to the other and faster the faster the player walks. Bonanza Bros. moves the focus at about twice the walk speed and only while the character moves. Jazz Jackrabbit 2 moves it with the held direction and returns when the button is released.
+
+Signs of the first-try version, to look for in a render or a run:
+- The camera swings across the screen each time the player taps the other way
+- The view jumps to the other side in a frame or two after a turn
+- The focus keeps sliding while the character stands still
+- Running at full speed, the character sits at center or ahead of it, with less view in front than behind
+
+From [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gdcvault.com/play/1022243/Scroll-Back-The-Theory-and).
+
 ## Targets and checks
 
 Log the screen distance ahead of the player in the facing direction and check it stays above 60% of the screen while running at full speed. A camera locked on the player gives 50%, so a lower limit would pass without any look-ahead. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths. Runnable recipes: [feel](../../game-verify/feel.md).

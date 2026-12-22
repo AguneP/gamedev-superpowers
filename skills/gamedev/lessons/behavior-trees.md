@@ -30,6 +30,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Animation and movement: an NPC that chose well but blends badly or gets stuck reads as stupid.
 - The debug view: shows which of the above it is.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Halo 2 runs a graph of about 50 behaviors whose children compete, mostly as prioritized lists where a higher one can interrupt at any time. Impulses lift a behavior's priority when a condition holds, events such as a leader dying add a temporary behavior into the tree for a second or two so that higher priorities still get their say, a style switches sets of behaviors on and off per character or order, and level designers direct squads with orders instead of editing trees.
+
+Signs of the first-try version, to look for in a render or a run:
+- An agent flips back and forth between two actions on alternate ticks
+- An urgent event waits for the current long action to finish
+- Reactions are hard-coded in event handlers and fire even when something more important is happening
+- Every character type is a separate copy of the tree
+- A player cannot guess why the agent did what it did
+
+From [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai).
+
 ## Targets and checks
 
 Add a debug view that logs the active branch or the action scores per NPC. Write scenario tests: low health with an enemy near must pick the expected action; a higher-priority condition appearing mid-patrol must interrupt within one tick. For utility AI, set two scores within 5% and run 10 s and assert no more than one or two action switches (commitment works). Profile 200 NPCs and assert AI time stays under your budget (for example 1-2 ms per frame) at the designed tick rate (for example 5 Hz). Runnable recipes: [performance](../../game-verify/performance.md).

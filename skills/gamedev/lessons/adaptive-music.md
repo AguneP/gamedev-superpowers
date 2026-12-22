@@ -20,6 +20,30 @@ Games where pacing changes a lot: combat versus exploration, stealth detection, 
 
 Don't build an adaptive system for a short game, a single mood, cutscenes or arcade loops: a few tracks with crossfades at scene changes are enough. Without a composer to author stems and transitions, layers made from generic loops sound worse than linear music. For a small project, start with two states (explore, combat) and one stinger instead of a full stem matrix. Don't drive music from a raw gameplay value without smoothing.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- segment length: how long the music takes to react
+- switch points: beat, bar or phrase
+- layers or segments: intensity against structure
+- hold times: how often the state flips
+- segment count and order: how soon repetition is heard
+- silence: how much room the player gets
+- which game state drives the change
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: ['The score is cut into segments with markers where the game may switch, on a beat, a bar or a chosen point.', 'Progress moves a song on through its own sections, so reaching new content is heard.', 'Music that loops under open-ended play has many segments in random order, with room for silence; Spyder has over thirty segments per level.', 'A boss track that should sound continuous hides the switches between its three steps of rising drama.']
+
+Signs of the first-try version, to look for in a render or a run:
+- One loop repeats in the same order for as long as the player stays.
+- A change of state cuts the music off mid-bar.
+- Puzzle or stealth sections have a full arrangement playing without a break.
+- Progress through a level or a fight cannot be heard.
+
+From [Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-).
+
 ## Targets and checks
 
 Log every music change with a timestamp, bar and beat position, and the reason. Assert section changes land on a bar boundary (time modulo bar length within about 20 ms). Flip the intensity input ten times a second for 60 seconds and check the music changes state no more than once per hold time (for example 8 s). Start all stems from one scheduled call and measure drift after 5 minutes; they should stay within a few milliseconds. Record the output and look for clicks or gaps at each transition.
