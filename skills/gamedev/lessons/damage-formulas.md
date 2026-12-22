@@ -46,8 +46,8 @@ Physics-based melee and shooting in VR (on Quest/standalone, PC VR and PSVR2) pr
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Comparing items by the HP they save, plus linear vs diminishing-returns relationships.
 - [The Simplest Non-Problematic Damage Formula](https://tung.github.io/posts/simplest-non-problematic-damage-formula/) (Tung (Tung's Word Box), 2022). Starts from attack minus defense, shows where it breaks, and arrives at the ratio that never reaches zero. A five-minute read.
+- [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Comparing items by the HP they save, plus linear vs diminishing-returns relationships.
 - [Level 3: Transitive Mechanics and Cost Curves](https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/) (Ian Schreiber, 2010). Putting a defense stat on the same cost curve as offense.
 - [Diablo 3 Damage Reduction Explained](https://maxroll.gg/d3/resources/damage-reduction-explained) (Northwar, 2020). A worked shipped example: multiplicative stacking of reduction sources and toughness as effective HP.
 - [GASDocumentation: Gameplay Effect Execution Calculation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). How damage is computed in Unreal's GAS with an execution calculation that reads attacker and target attributes.

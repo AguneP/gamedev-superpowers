@@ -356,5 +356,80 @@
    "UI hit target",
    "infinite screen edges"
   ]
+ },
+ "readable-text": {
+  "prompt": "Define every text size in one style table and multiply it by a single text scale setting from 100% to at least 200%. Measure the rendered height from ascender to descender: at least 26 px at 1080p on console and 18 px on PC, doubled at 4K. Keep a contrast ratio of 4.5:1 for standard text and 3:1 for large text against the worst background it can appear over, using a backing box or outline where the world shows through. Let containers grow with their text.",
+  "symptoms": [
+   "players lean in to read the text",
+   "text is too small on the TV",
+   "white text disappears over snow or sky",
+   "subtitles or menus are unreadable on a handheld",
+   "the text size option makes labels overflow"
+  ],
+  "engines": {
+   "unity": "Set the Canvas Scaler to Scale With Screen Size with a 1920x1080 reference so sizes mean pixels at 1080p. Use TextMeshPro style sheets and one scale factor. Give containers a Content Size Fitter or a Layout Group.",
+   "unreal": "Keep sizes in shared text styles (Common UI) and scale them from one setting. Check the DPI curve in the User Interface project settings, because it changes the final pixel height. Avoid fixed Size Boxes around text.",
+   "godot": "Set sizes in one Theme with type variations for each text role, scale them from a setting, and lay labels out in containers. Check the stretch mode, because it changes the final pixel height."
+  },
+  "vr": "Pixels say little in a headset. Set text by the angle it covers and its distance, and test it in the headset.",
+  "avoid": "Do not turn on automatic font shrinking to make long text fit: it hides the overflow and breaks the minimum size.",
+  "verify": "Capture each screen at 1080p and measure the letter height in pixels from ascender to descender. Sample the text color and the lightest and darkest background pixels around it in several places of the game, and compute the contrast ratio. Repeat at the largest text scale and list every label that is cut off or overlaps.",
+  "terms": [
+   "text size",
+   "font size",
+   "legibility",
+   "readability",
+   "contrast ratio",
+   "text scaling",
+   "10-foot UI",
+   "couch distance",
+   "accessibility"
+  ],
+  "levers": [
+   "Letter height: whether the text can be resolved at that distance",
+   "Contrast with the background: whether it stands out",
+   "A box, outline or shadow: whether contrast holds when the world moves behind it",
+   "Line length and spacing: how fast it is read",
+   "Fewer words: how much has to be read at all",
+   "Time on screen: whether slow readers finish"
+  ]
+ },
+ "more-than-one-cue": {
+  "prompt": "List every piece of information the player needs in order to act and the channel that carries it: color, shape, text, motion, sound or haptics. Give each at least two channels that fail separately, with one that is not color and one that is not sound. Separate paired colors by brightness as well as hue. Let players change the colors of teams, enemies and the crosshair. Add an on-screen indicator with direction for important off-screen sounds.",
+  "symptoms": [
+   "colorblind players confuse the teams",
+   "players cannot tell the good item from the bad one",
+   "players with the sound off never see the attack coming",
+   "the puzzle depends on telling two colors apart",
+   "players do not notice low health"
+  ],
+  "engines": {
+   "unity": "Keep cue colors in one ScriptableObject that a setting can swap, and pair each with a sprite. Check scenes through a color vision simulation in a full-screen pass.",
+   "unreal": "Keep cue colors in a data asset or material parameter collection. The editor can preview the interface with deuteranope, protanope and tritanope simulation.",
+   "godot": "Keep cue colors in one resource and pair each with an icon. Simulate color vision with a full-screen shader on a CanvasLayer while testing."
+  },
+  "vr": "Haptics in the matching hand are a strong second channel, but some players turn them off, so do not let them be the only backup.",
+  "avoid": "Do not ship a full-screen color filter as the only fix, and do not treat a simulation as a replacement for testing with colorblind players.",
+  "verify": "Capture the key moments and view them in grayscale and through a deuteranopia filter: each important item must still be named correctly from the picture. Play the same moments with the sound off and with rumble off. Report every message that disappears in any of the runs.",
+  "terms": [
+   "redundant coding",
+   "redundant cues",
+   "colorblind",
+   "color vision deficiency",
+   "deuteranopia",
+   "protanopia",
+   "tritanopia",
+   "colorblind mode",
+   "visual sound cue",
+   "accessibility"
+  ],
+  "levers": [
+   "Shape or symbol: meaning that survives without color",
+   "Brightness difference: separates colors for almost everyone",
+   "Player-chosen colors: helps when there is no time for a symbol",
+   "Position and motion: draws the eye without color",
+   "Sound and haptics: reach the player who is looking elsewhere",
+   "Fewer color-coded things: less to tell apart"
+  ]
  }
 }

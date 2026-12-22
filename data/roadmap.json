@@ -2015,7 +2015,7 @@
         },
         {
           "slug": "readable-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text people can read",
           "level": "intro",
@@ -2025,11 +2025,12 @@
               "title": "Xbox Accessibility Guideline 101: Text display",
               "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101"
             }
-          ]
+          ],
+          "chapter": "design"
         },
         {
           "slug": "subtitles-and-captions",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Subtitles and captions",
           "level": "intro",
@@ -2039,11 +2040,12 @@
               "title": "Xbox Accessibility Guideline 104: Subtitles and captions",
               "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104"
             }
-          ]
+          ],
+          "chapter": "audio"
         },
         {
           "slug": "more-than-one-cue",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "More than color, more than sound",
           "level": "core",
@@ -2053,7 +2055,8 @@
               "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
               "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103"
             }
-          ]
+          ],
+          "chapter": "design"
         },
         {
           "slug": "remappable-controls",
@@ -2071,7 +2074,7 @@
         },
         {
           "slug": "photosensitivity",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Flashing and photosensitivity",
           "level": "core",
@@ -2081,11 +2084,12 @@
               "title": "Xbox Accessibility Guideline 118: Photosensitivity",
               "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118"
             }
-          ]
+          ],
+          "chapter": "post"
         },
         {
           "slug": "localization-ready-text",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Text that survives translation",
           "level": "core",
@@ -2099,11 +2103,12 @@
               "title": "ICU, Formatting Messages",
               "url": "https://unicode-org.github.io/icu/userguide/format_parse/messages/"
             }
-          ]
+          ],
+          "chapter": "tools"
         },
         {
           "slug": "pseudolocalization",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Pseudolocalization",
           "level": "core",
@@ -2117,7 +2122,8 @@
               "title": "Pseudo-Localization: A Must in Video Gaming",
               "url": "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming"
             }
-          ]
+          ],
+          "chapter": "tools"
         }
       ]
     },

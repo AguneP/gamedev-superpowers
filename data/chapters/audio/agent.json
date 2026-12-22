@@ -231,5 +231,44 @@
    "AAudio",
    "real-time audio thread"
   ]
+ },
+ "subtitles-and-captions": {
+  "prompt": "Store each line as data with speaker, text, start, end, source actor and kind (speech, chatter, sound). Draw speech with the speaker's name whenever the speaker changes, wrapped at 40 characters and two lines at most, over a solid box with adjustable opacity. Split longer lines over time. Caption important sounds in brackets with an arrow toward an off-screen source. Offer size up to 200%, box opacity and separate switches per kind, with a live preview, before the first cutscene.",
+  "symptoms": [
+   "players with the sound off miss what is happening",
+   "subtitles are hard to read",
+   "nobody can tell who is talking",
+   "subtitles cover too much of the screen",
+   "deaf players miss an off-screen enemy"
+  ],
+  "engines": {
+   "unity": "Keep lines in a data asset or string table, trigger them from the same event that plays the clip or from a Timeline track, and draw them with TextMeshPro over an Image whose alpha is a setting.",
+   "unreal": "Sound waves can carry subtitle cues. Route them to your own widget instead of the default text, so names, box, size and direction are under your control.",
+   "godot": "Emit a signal with the line resource when the AudioStreamPlayer starts, and draw it in a RichTextLabel inside a PanelContainer that a setting can restyle."
+  },
+  "vr": "Text fixed to the head is tiring to focus on. Attach captions near the speaker and keep a hint toward speakers who are out of view.",
+  "avoid": "Do not identify speakers by color alone, and do not shrink the font to fit a long line: split the line instead.",
+  "verify": "Play a scene with the sound muted and write down who spoke and what each important sound was, then compare with the script. Log the longest line in characters, the most lines shown at once and the shortest time on screen. Repeat at the largest size and check that nothing important is covered.",
+  "terms": [
+   "subtitles",
+   "closed captions",
+   "captions",
+   "speaker name",
+   "line length",
+   "letterbox",
+   "sound caption",
+   "deaf",
+   "hard of hearing",
+   "accessibility"
+  ],
+  "levers": [
+   "Line length and number of lines: how fast a line is taken in",
+   "Size: whether it can be read from the couch",
+   "Box and opacity: whether it holds over bright scenes",
+   "Speaker name: who is talking",
+   "Arrow or indicator: where the sound comes from",
+   "Time on screen: whether slow readers finish",
+   "Which sounds get a caption: whether the important one stands out"
+  ]
  }
 }

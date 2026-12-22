@@ -72,6 +72,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - turning up sharpness makes noise and shimmer worse: [Sharpening after TAA](../lessons/contrast-adaptive-sharpening.md)
 - toon shadow edges are jagged or noisy on a character's face; toon bands shimmer when the light moves: [Toon and cel shading](../lessons/toon-shading.md)
 - focus pumps or flickers when the camera moves: [Depth of field and bokeh](../lessons/depth-of-field.md)
+- the screen flashes too much; the damage blink flickers every frame: [Flashing and photosensitivity](../lessons/photosensitivity.md)
 - raymarched scene is slow or noisy at the edges: [Raymarching signed distance fields](../lessons/raymarching-sdf.md)
 
 ## Environment rendering

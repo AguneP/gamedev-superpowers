@@ -578,5 +578,85 @@
     "why": "Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off."
    }
   }
+ },
+ {
+  "slug": "readable-text",
+  "num": "",
+  "name": "Text people can read",
+  "level": "intro",
+  "tagline": "Big enough for the couch, and strong enough over any background",
+  "text": "You build the menu on a monitor an arm's length away. A player sees it on a TV across the room, and leans forward to read a word. Nothing in the game is broken, and they still miss the quest.\n\nTwo separate things decide whether text can be read. One is ==size==, counted in pixels on the screen the player uses. Xbox asks for letters at least 26 pixels tall at 1080p on a console and 18 on a PC, measured from the top of the tall letters to the bottom of the low ones. The other is ==contrast ratio==: how much lighter one color is than the other, from 1:1 (the same) to 21:1 (black on white). The usual minimum for normal text is 4.5:1.\n\nIn the demo, white text over a pale winter sky starts too small and too pale. Making it bigger does not fix the contrast, and a dark box does not fix the size.\n\nThe cost is space. Large text needs shorter sentences and boxes that grow, which is cheap to plan at the start and painful to add to a finished interface.",
+  "sections": [
+   [
+    "When to use it",
+    "Set a smallest text size and a minimum contrast before you build the first menu, and check them again on the real screen: a TV from the couch, a handheld at arm's length. Text over the game world needs its own background or outline, because the picture behind it keeps changing. Decorative text that carries no information, such as a sign in the distance, can stay small."
+   ],
+   [
+    "Implementation example",
+    "```\n// One table, so no label picks its own size\nsmallest at 1080p:  console 26 px, PC 18 px\nsmallest at 4K:     console 52 px, PC 36 px\n\nfontSize = style.size * settings.textScale   // 1.0 to 2.0\n\nratio = (L_light + 0.05) / (L_dark + 0.05)   // relative luminance\npass  = ratio >= (large ? 3.0 : 4.5)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging text on the monitor it was made on. Checking the font size setting instead of the height of the letters on screen, which changes with the font and the resolution. Testing contrast against one calm screenshot instead of the brightest and darkest places in the game. Adding a text size option whose larger sizes overflow every box."
+   ]
+  ],
+  "related": [
+   [
+    "silhouette-readability",
+    "Silhouette readability"
+   ],
+   [
+    "value-grouping",
+    "Value grouping"
+   ],
+   [
+    "hicks-law-choice",
+    "Hick's law and choices"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ]
+  ]
+ },
+ {
+  "slug": "more-than-one-cue",
+  "num": "",
+  "name": "More than color, more than sound",
+  "level": "core",
+  "tagline": "Give every important message a second way in",
+  "text": "Poison is red, health is green. It reads at once, for most people. Around one man in twelve has trouble telling some reds and greens apart, and for some of them those two bottles are the same bottle.\n\nThe fix is ==redundant coding==: say the same thing in two ways that fail separately. Color plus a symbol. A sound plus an icon. A flash on the screen plus a buzz in the controller. If one is lost, the other still arrives.\n\nThe demo filters the bottles with a published model of ==color vision deficiency==. The red and the green were picked to be equally bright, so with the filter on they land almost on the same color. Add a symbol, and the question goes away for everyone, with any color vision.\n\nThe same goes for sound. A player with the volume down, or with no hearing, needs the off-screen shot to show up somewhere on the screen.\n\nThe cost is clutter. Every extra cue takes room and attention, so spend them on the things a player must know, and let the rest stay simple.",
+  "sections": [
+   [
+    "When to use it",
+    "For anything that changes what the player should do: team, danger, item type, puzzle state, low health, an attack from outside the view. Start with the shape or the text and let color speed it up. Where there is no time to read a symbol, as in fast online matches, also let players choose the colors. A change of the whole screen's palette is a last resort, because it alters colors that were never a problem."
+   ],
+   [
+    "Implementation example",
+    "```\ncue(danger) = {\n  color:  red,\n  shape:  triangle with !,\n  sound:  sting from the left,\n  haptic: two short pulses\n}\n\ntest: remove one channel at a time\n  grayscale screenshot  -> still clear?\n  sound off             -> still clear?\n  rumble off            -> still clear?\n```"
+   ],
+   [
+    "Common mistakes",
+    "Swapping red and green for red and orange and calling it done. Relying on a simulation filter as proof: it finds problems, and players find the rest. Adding a symbol so small that it is only a smudge in motion. Giving a sound cue a visual twin that is off by default and never mentioned."
+   ]
+  ],
+  "related": [
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ],
+   [
+    "color-value-hierarchy",
+    "Color and value hierarchy"
+   ],
+   [
+    "shape-language",
+    "Shape language"
+   ],
+   [
+    "feedback-latency",
+    "Feedback latency"
+   ]
+  ]
  }
 ]

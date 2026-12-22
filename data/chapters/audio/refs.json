@@ -422,5 +422,43 @@
    "why": "The rules for a real-time-safe audio callback: no locks, allocation or I/O, and why.",
    "url": "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing"
   }
+ ],
+ "subtitles-and-captions": [
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 104: Subtitles and captions",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104",
+   "first": true,
+   "why": "The full checklist: names, direction, 40 characters, two lines, background, size and preview, with examples from shipped games."
+  },
+  {
+   "kind": "article",
+   "title": "How to do subtitles well: basics and good practices",
+   "by": "Ian Hamilton",
+   "url": "https://www.gamedeveloper.com/audio/how-to-do-subtitles-well-basics-and-good-practices",
+   "why": "Compares good and bad subtitles in shipped games with television standards for size, line length and time on screen."
+  },
+  {
+   "kind": "docs",
+   "title": "BBC Subtitle Guidelines",
+   "by": "BBC",
+   "url": "https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/",
+   "why": "How a broadcaster breaks lines, times them, names speakers and describes sounds."
+  },
+  {
+   "kind": "article",
+   "title": "If any subtitles / captions are used, present them in a clear, easy to read way",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/if-any-subtitles-captions-are-used-present-them-in-a-clear-easy-to-read-way/",
+   "why": "A short summary of what makes game subtitles readable."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by sounds alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "why": "The simplest test: let someone play for the first time with the sound muted."
+  }
  ]
 }

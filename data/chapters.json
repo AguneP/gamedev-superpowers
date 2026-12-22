@@ -39,6 +39,7 @@
      "mda-framework",
      "teaching-through-level-design",
      "telegraphing",
+     "readable-text",
      "feedback-latency",
      "flow-and-difficulty",
      "risk-reward",
@@ -46,6 +47,7 @@
      "player-motivation-sdt",
      "dynamic-difficulty-adjustment",
      "hicks-law-choice",
+     "more-than-one-cue",
      "fitts-law"
     ]
    },
@@ -156,6 +158,7 @@
     "lessons": [
      "audio-attenuation",
      "sound-variation",
+     "subtitles-and-captions",
      "audio-ducking",
      "sound-occlusion",
      "voice-limiting",
@@ -336,6 +339,8 @@
      "asset-pipeline",
      "telemetry-heatmaps",
      "automated-playtest-bots",
+     "localization-ready-text",
+     "pseudolocalization",
      "replay-systems"
     ]
    }
@@ -436,6 +441,7 @@
      "toon-shading",
      "outline-rendering",
      "depth-of-field",
+     "photosensitivity",
      "motion-blur",
      "screen-space-reflections",
      "raymarching-sdf"

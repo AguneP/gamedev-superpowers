@@ -206,5 +206,81 @@
    "rewind",
    "desync detection"
   ]
+ },
+ "localization-ready-text": {
+  "prompt": "Move every player-visible string into a string table with a stable key and a note on where it appears. Store whole sentences with named placeholders, never fragments joined in code. Select plurals through the engine's plural formatter, which follows the Unicode rules, not through n == 1. Use separate keys for the same English word in different roles. Lay text out in containers that wrap and grow. Format numbers, dates and money by locale.",
+  "symptoms": [
+   "translated text has the wrong word order",
+   "the plural is wrong in Russian or Polish",
+   "German text does not fit the button",
+   "some words stay in English after switching language",
+   "squares appear instead of letters"
+  ],
+  "engines": {
+   "unity": "Localization package: string tables with Smart Strings, and the plural formatter for counts, such as {0:plural:an apple|{} apples}.",
+   "unreal": "Use FText with LOCTEXT or string tables and FText::Format with named arguments. The plural modifier covers counts: {n}|plural(one=key,other=keys). Converting FText to FString loses the localization data.",
+   "godot": "Use tr() for text and tr_n() for counts with gettext PO files, and named placeholders with String.format(). Give fonts fallbacks for other scripts."
+  },
+  "vr": "Panels cannot always grow in the world, so plan for wrapping to a second line and keep signs free of text where a picture can do the job.",
+  "avoid": "Do not join translated fragments in code, and do not shrink the font until a long translation fits.",
+  "verify": "Search the code for player-visible literals and for string joins around translated text. For each supported language, render every counted message with 0, 1, 2, 5, 11, 21 and 22, and check the form against the Unicode plural rules. Switch the language at runtime, capture each screen and list text that is cut, untranslated or missing letters.",
+  "terms": [
+   "localization",
+   "l10n",
+   "internationalization",
+   "i18n",
+   "string table",
+   "plural rules",
+   "CLDR",
+   "ICU MessageFormat",
+   "placeholders",
+   "text expansion",
+   "word order"
+  ],
+  "levers": [
+   "Whole messages: free word order",
+   "Plural rules: correct counts in every language",
+   "Notes and screenshots for translators: the right meaning",
+   "Layout that grows: room for long words",
+   "Font fallbacks: every letter exists",
+   "Shorter source text: less to fit"
+  ]
+ },
+ "pseudolocalization": {
+  "prompt": "Add a debug-only locale that transforms strings as they are read from the table: replace letters with accented ones, pad short strings by about 50% and long ones by about 30%, and wrap each string in brackets. Leave placeholders and markup untouched. Never write the result back to the table. Capture every screen in this locale and fix the layout or the string source, not the test text. Exclude the locale from release builds.",
+  "symptoms": [
+   "the translated menu is cut off",
+   "text overflows after translation",
+   "some strings never change language",
+   "translation problems are found right before release",
+   "a font is missing accented letters"
+  ],
+  "engines": {
+   "unity": "Localization package: create a Pseudo-Locale asset. Its default methods are Preserve Tags, Expander, Accenter and Encapsulator.",
+   "unreal": "Add a test culture in the Localization Dashboard, export its PO file, fill it with a script that transforms the source strings, and import it. Keep the culture out of packaged release builds.",
+   "godot": "Project Settings, Internationalization, Pseudolocalization: turn on accents, an expansion ratio of 0.3 and a prefix and suffix. It can be toggled at runtime through TranslationServer."
+  },
+  "vr": "Check panels in the headset too: padded text that wraps to a third line can end up outside a comfortable view.",
+  "avoid": "Do not treat a clean run as proof that a translation is good, and do not ship the fake locale.",
+  "verify": "Walk through every screen in the pseudo locale and capture it. Count labels with a missing bracket, labels in plain letters, sentences with brackets in the middle and missing glyphs. Fix them and run again until all four counts are zero.",
+  "terms": [
+   "pseudolocalization",
+   "pseudo-localization",
+   "pseudo locale",
+   "pseudotranslation",
+   "text expansion",
+   "hard-coded string",
+   "localization testing",
+   "LQA",
+   "i18n testing"
+  ],
+  "levers": [
+   "Accents: reveal hard-coded text and missing glyphs",
+   "Padding: reveals boxes that are too small",
+   "Brackets: reveal cut and glued text",
+   "Mirroring: reveals layouts that assume left to right",
+   "Layout that grows: fixes what padding found",
+   "Shorter source text: gives every language more room"
+  ]
  }
 }

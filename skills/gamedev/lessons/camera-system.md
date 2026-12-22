@@ -55,6 +55,6 @@ Avoid forced view rotation or cinematic travel in a headset.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Cameras in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine) (Epic Games). Trace view targets and the camera manager’s final point of view.
 - [Cinemachine Brain component](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html) (Unity). How the camera is chosen by priority, when it updates, and how cuts and blends are set per pair.
+- [Cameras in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine) (Epic Games). Trace view targets and the camera manager’s final point of view.
 - [Camera2D](https://docs.godotengine.org/en/stable/classes/class_camera2d.html) (Godot Engine). Check position smoothing, limits, processing callbacks and reset behavior.

@@ -15,6 +15,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
+## Game design
+
+- white text disappears over snow or sky: [Text people can read](../lessons/readable-text.md)
+
 ## Visual foundations
 
 - Arms disappear against the body: [Silhouette readability](../lessons/silhouette-readability.md)
@@ -46,6 +50,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - an asset pops in late or appears untextured after being requested: [Soft references and async loading](../lessons/async-asset-loading.md)
 - loading a save shows the default state for a frame before the saved state pops in: [Save games](../lessons/save-games.md)
+
+## Tools & pipeline
+
+- the translated menu is cut off: [Pseudolocalization](../lessons/pseudolocalization.md)
 
 ## 3D graphics
 

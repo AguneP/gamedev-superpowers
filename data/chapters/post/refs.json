@@ -807,5 +807,43 @@
    "url": "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html",
    "why": "The hook for custom full-screen passes in Godot, with the stages at which the callback can run."
   }
+ ],
+ "photosensitivity": [
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 118: Photosensitivity",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118",
+   "first": true,
+   "why": "The limits the demo uses for brightness, red, area and stripes, and how to fix each failure."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "why": "Where the three-flash limit comes from, how area is measured by viewing angle, and what changes in HDR."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid flickering images and repetitive patterns",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/",
+   "why": "What happened in 1997 with a television cartoon, the triggers to avoid in games, and why no mode should be called safe."
+  },
+  {
+   "kind": "code",
+   "title": "IRIS: photosensitivity analysis",
+   "by": "Electronic Arts",
+   "url": "https://github.com/electronicarts/IRIS",
+   "why": "An open source analyzer that finds flashes and patterns in recorded video."
+  },
+  {
+   "kind": "tool",
+   "title": "Photosensitive Epilepsy Analysis Tool (PEAT)",
+   "by": "Trace RERC",
+   "url": "https://trace.umd.edu/peat/",
+   "why": "A free analyzer built for web and software content, with its terms of use."
+  }
  ]
 }

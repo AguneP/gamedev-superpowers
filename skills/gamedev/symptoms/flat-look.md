@@ -32,6 +32,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Audio
 
+- subtitles are hard to read: [Subtitles and captions](../lessons/subtitles-and-captions.md)
 - VR audio feels flat: [HRTF and spatial audio](../lessons/hrtf-spatial-audio.md)
 
 ## Collisions & queries

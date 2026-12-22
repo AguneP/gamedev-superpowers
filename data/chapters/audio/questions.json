@@ -114,5 +114,14 @@
    "Switch globally to 2048-frame buffers so mid-range phones always have scheduling headroom"
   ],
   "why": "Crackles come from the worst case, not the average: a callback blocked on a mutex misses its deadline. Making the callback real-time safe and using the native buffer size fixes the cause; priority does not help a thread waiting on a lock held by another, and 2048 frames adds about 40 ms per buffer of latency."
+ },
+ "subtitles-and-captions": {
+  "question": "A character says a 110-character sentence in one breath. Your limit is 40 characters a line and two lines at once. What do you do?",
+  "answers": [
+   "Split it into two subtitles that follow each other in time with the voice",
+   "Show three lines at a smaller size, so the sentence stays in one piece",
+   "Let the line run wider for this sentence, since it happens only once"
+  ],
+  "why": "110 characters do not fit in 80. Two subtitles in step with the voice keep both the size and the line length. Shrinking the text or widening the line breaks reading exactly when there is most to read."
  }
 }

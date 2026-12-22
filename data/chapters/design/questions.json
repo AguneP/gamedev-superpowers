@@ -194,5 +194,23 @@
     "why": "Analog sticks control turn velocity with deadzones and limited travel, so aim slowdown expands an enemy's effective Fitts width. Mice map hand displacement directly to angle; altering gain mid-flick breaks established muscle memory."
    }
   ]
+ },
+ "readable-text": {
+  "question": "Playtesters on a TV say the quest text is hard to read. You raise it from 16 to 30 pixels tall. In the snow level they still miss it. What do you check next?",
+  "answers": [
+   "The contrast between the letters and the brightest snow behind them",
+   "Whether the font should be raised again, to about 40 pixels tall",
+   "Whether the text stays on screen for enough time in that level"
+  ],
+  "why": "At 30 pixels the text passes the console minimum, and it fails only where the background is bright. Size and contrast are separate, so a larger pale letter over pale snow is still pale. Give the text its own background."
+ },
+ "more-than-one-cue": {
+  "question": "Enemies are outlined in red and allies in green. Colorblind testers mix them up in fast matches. Which change helps the most people?",
+  "answers": [
+   "Mark allies with a shape over the head, and let players pick both colors",
+   "Apply a filter to the whole screen that shifts red and green further apart",
+   "Make both outlines thicker and brighter, so that they are easier to notice"
+  ],
+  "why": "The shape works with any color vision, and choosing colors helps when there is no time to read it. A filter also changes everything that was fine, and thicker outlines are noticed sooner but confused just as often."
  }
 }

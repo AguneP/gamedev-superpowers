@@ -114,5 +114,23 @@
     "why": "A 400-slot trail cannot hold 600 post-tick samples at once. Compare the same tick on both sides and keep a full reference trace or stream the samples in order."
    }
   ]
+ },
+ "localization-ready-text": {
+  "question": "In Polish your counter reads correctly for 1 and for 2 to 4 keys, and wrongly from 5 up. The code picks between two strings with n == 1. What is the right fix?",
+  "answers": [
+   "Use the plural rules of the language, with one full message for each form",
+   "Add a special case to the code that handles five or more keys in Polish",
+   "Rewrite the text as \"Keys: 5\", so that no language needs a plural form"
+  ],
+  "why": "Polish has more forms than English, and which numbers use them follows a rule: 22 goes with 2, and 25 with 5. A special case for five gets 22 wrong. \"Keys: 5\" is a fair way out for a counter on the HUD, but not for speech or a sentence."
+ },
+ "pseudolocalization": {
+  "question": "In the pseudo locale, one sentence on the quest screen reads `[Ţåļķ ţô~~] Mara [ţôñîĝĥţ~~~]`. What did it just find?",
+  "answers": [
+   "The sentence is glued from pieces, so translators cannot change its order",
+   "The name Mara was forgotten and has to be added to the string table too",
+   "The box is too narrow, so the text was cut and the brackets have moved"
+  ],
+  "why": "Each pair of brackets is one string from the table, and here two of them make one sentence. Languages with another word order cannot use it. Both ends are visible, so nothing was cut, and a character's name is usually a placeholder inside one message."
  }
 }

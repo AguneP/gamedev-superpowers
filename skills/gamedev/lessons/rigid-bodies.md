@@ -52,8 +52,8 @@ Cap thrown-object impulses from noisy tracking samples.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Rigid Body Dynamics](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html) (NVIDIA PhysX). Inspect inertia, forces at positions and wake conditions.
 - [Physics in 3D](https://gafferongames.com/post/physics_in_3d/) (Glenn Fiedler (Gaffer On Games), 2004). Goes from a moving point to a spinning cube in small steps: torque, angular momentum, inertia and orientation, each with a few lines of code.
+- [Rigid Body Dynamics](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html) (NVIDIA PhysX). Inspect inertia, forces at positions and wake conditions.
 - [Box2D documentation: Simulation](https://box2d.org/documentation/md_simulation.html) (Erin Catto, 2024). States the engine's contract: a fixed time step (1/60 s is usual, with 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys.
 - [Architecture of Jolt Physics](https://jrouwe.github.io/JoltPhysics/) (Jolt Physics). Find the solver jobs, island building and sleeping rules.
 

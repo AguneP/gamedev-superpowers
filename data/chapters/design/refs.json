@@ -601,5 +601,83 @@
    "doi": "10.1038/29528",
    "why": "Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off."
   }
+ ],
+ "readable-text": [
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 101: Text display",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101",
+   "first": true,
+   "why": "The minimum letter heights for console, PC and mobile, how to measure them, and scaling text up to 200%."
+  },
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 102: Contrast",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102",
+   "why": "Asks for 4.5:1 for standard text and important elements and 3:1 for large ones, with examples from shipped games."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum)",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "why": "Where the 4.5:1 and 3:1 limits come from and how the ratio is computed."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.4: Resize Text",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+   "why": "Why text should grow to 200% without losing content or function."
+  },
+  {
+   "kind": "article",
+   "title": "Use an easily readable default font size",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/",
+   "why": "Players on small text, and the 28 px at 1080p that TV interface guidelines ask for as a minimum."
+  }
+ ],
+ "more-than-one-cue": [
+  {
+   "kind": "docs",
+   "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103",
+   "first": true,
+   "why": "Color alone should never carry information. Shows how shipped games add symbols, text, sound and haptics."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by a fixed colour alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/",
+   "why": "How common red and green confusion is, why free color choice beats presets, and why whole-screen filters are a blunt tool."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by sounds alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "why": "The same rule for sound, with the mute test."
+  },
+  {
+   "kind": "paper",
+   "title": "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+   "by": "Gustavo M. Machado, Manuel M. Oliveira, Leandro A. F. Fernandes",
+   "year": 2009,
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "url": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+   "why": "The simulation the demo runs, with its matrices for each type and strength."
+  },
+  {
+   "kind": "docs",
+   "title": "Understanding Success Criterion 1.4.1: Use of Color",
+   "by": "W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+   "why": "The same principle for interfaces, with worked examples."
+  }
  ]
 }

@@ -44,6 +44,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - Players miss the objective: [Value grouping](../lessons/value-grouping.md)
 - color-blind players miss enemies: [Color and value hierarchy](../lessons/color-value-hierarchy.md)
 
+## Audio
+
+- deaf players miss an off-screen enemy: [Subtitles and captions](../lessons/subtitles-and-captions.md)
+
 ## AI & navigation
 
 - weak players get overwhelmed and quit: [AI director](../lessons/ai-director.md)

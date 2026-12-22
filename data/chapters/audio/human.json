@@ -302,5 +302,45 @@
     "Multithreading"
    ]
   ]
+ },
+ {
+  "slug": "subtitles-and-captions",
+  "num": "",
+  "name": "Subtitles and captions",
+  "level": "intro",
+  "tagline": "Show who speaks, what they say and what else can be heard",
+  "text": "Turn the sound off and play your own game. Someone is talking, and you cannot tell who. Something is coming from the right, and you find out when it hits you.\n\n==Subtitles== write down speech. ==Captions== write down every sound that matters: footsteps, a knock, the music turning tense. Deaf and hard of hearing players need them, and so does anyone with a sleeping baby or a noisy train.\n\nThe demo is one short scene with no sound. Add the speaker's name, and you know who is talking. Shorten the lines, and you can read each one at a glance: Xbox advises at most 40 characters in a line and two lines at once, close to what television has settled on. Put a dark box behind the words, and they survive a bright sky. Caption the footsteps with an arrow, and you know where to look.\n\nThe cost is data more than code. Each line needs a speaker, a time and a source in the world, so store them with the audio from the first recording.",
+  "sections": [
+   [
+    "When to use it",
+    "For all speech and for every sound a player needs in order to act. Offer the setting before the first cutscene plays, or start with subtitles on. Let players turn dialogue, background chatter and sound captions on separately, because a crowded street can bury the line that matters."
+   ],
+   [
+    "Implementation example",
+    "```\nline = {\n  speaker: \"Mara\", color: yellow,\n  text: \"Did you lock the gate?\",\n  start: 12.4, end: 14.9,\n  source: MaraActor,          // for the arrow when off screen\n  kind: speech | chatter | sound\n}\n\nshow the name when the speaker changes\nwrap at 40 characters, at most 2 lines, split long lines in time\nif source is off screen: add < or >\n```"
+   ],
+   [
+    "Common mistakes",
+    "Showing a whole paragraph at once, so the player reads ahead of the actor and misses the scene. Telling speakers apart by color alone. Setting subtitles as small as menu text, although they vanish after two seconds. Captioning every sound equally, so the important one is lost. Hiding the option in a menu that opens only after the intro."
+   ]
+  ],
+  "related": [
+   [
+    "sound-variation",
+    "Sound variation and footstep systems"
+   ],
+   [
+    "audio-ducking",
+    "Mixing, ducking and sidechain"
+   ],
+   [
+    "voice-limiting",
+    "Voice limiting and priority"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ]
+  ]
  }
 ]

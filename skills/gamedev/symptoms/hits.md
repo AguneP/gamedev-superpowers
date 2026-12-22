@@ -14,6 +14,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - tutorial completion is high but later deaths cluster on that mechanic: [Teaching through level design](../lessons/teaching-through-level-design.md)
 - players say they got hit by nothing; deaths cluster on one enemy type; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack: [Telegraphing attacks](../lessons/telegraphing.md)
+- players with the sound off never see the attack coming: [More than color, more than sound](../lessons/more-than-one-cue.md)
 
 ## Game feel
 
@@ -65,6 +66,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Tools & pipeline
 
 - i cannot tell why the attack did not hit; networked objects look right but hits do not register: [Debug drawing and in-game tools](../lessons/debug-visualization.md)
+
+## Shaders & post-processing
+
+- the damage blink flickers every frame: [Flashing and photosensitivity](../lessons/photosensitivity.md)
 
 ## Multiplayer
 

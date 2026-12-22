@@ -382,5 +382,81 @@
     "Seeded noise"
    ]
   ]
+ },
+ {
+  "slug": "localization-ready-text",
+  "num": "",
+  "name": "Text that survives translation",
+  "level": "core",
+  "tagline": "Hand translators whole sentences, plural forms and room to grow",
+  "text": "`\"You found \" + n + \" key\" + (n == 1 ? \"\" : \"s\")` works, and it can never be translated. German puts the verb at the end. Polish says 1 klucz, 2 klucze, 5 kluczy. The code has already decided the word order and the number of plural forms, and it decided in English.\n\nThe idea is to keep each sentence whole. Give the translator one ==message== with named placeholders, `Znaleziono {n} kluczy`, and let the ==plural rules== of the language choose between the versions they wrote. Unicode publishes those rules, and every engine and browser can read them. The demo asks your browser for them live.\n\nThen leave room. English is short: a word under ten letters can double or triple in another language, while a full paragraph grows by about a third. The labels that hurt are the small ones on the small buttons.\n\nThe cost is discipline while nobody is translating yet: every string goes through the table, with a note about where it appears. Doing that later means finding thousands of strings by hand.",
+  "sections": [
+   [
+    "When to use it",
+    "From the first string that a player can see, even in a game that ships in one language, because it costs almost nothing then. Debug text, logs and internal tools can stay as plain strings. Dates, numbers and money also change with the language, so format them with the engine's functions."
+   ],
+   [
+    "Implementation example",
+    "```\n// no: the order and the plural are frozen in code\ntext = tr(\"You found\") + \" \" + n + \" \" + tr(\"key\") + (n == 1 ? \"\" : \"s\")\n\n// yes: one message, and the translator owns all of it\nfound_keys (en) = {n, plural, one {You found # key} other {You found # keys}}\nfound_keys (pl) = {n, plural, one {Znaleziono # klucz} few {Znaleziono # klucze}\n                              many {Znaleziono # kluczy} other {Znaleziono # klucza}}\nnote: \"shown when the player opens a chest\"\n```"
+   ],
+   [
+    "Common mistakes",
+    "Reusing one string in two places because the English is the same: \"Open\" on a door and \"Open\" on a shop sign can be different words. Testing n == 1 and treating everything else as the plural. Placeholders that translators cannot reorder. Words painted into textures. A font that lacks the letters of a language you just added."
+   ]
+  ],
+  "related": [
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ]
+  ]
+ },
+ {
+  "slug": "pseudolocalization",
+  "num": "",
+  "name": "Pseudolocalization",
+  "level": "core",
+  "tagline": "Fake a translation today and see what the real one would break",
+  "text": "Real translations arrive late, often weeks before release. That is when the German build shows a menu with its words cut in half, and when someone finds a sentence that was never in the string table.\n\n==Pseudolocalization== brings those faults forward. A small function turns every string from the table into a fake language that you can still read: `Options` becomes `[Ôþţîôñš~~~]`. Each part is a test. The ==accents== show which text went through translation, and whether the font has the letters. The ==padding== makes it longer, the way a translation would. The ==brackets== mark both ends, so a missing one means the text was cut.\n\nThe demo runs that on a menu. Three labels lose their closing bracket and one badge stays in plain English. Switch to German: two of those three labels are cut for real, and the badge is still in English. The fake language is a little too strict on purpose, because the next language may be longer.\n\nIt costs an afternoon to add and nothing to run. It cannot tell you whether a translation is right, or natural, or funny, so testing with real speakers still comes later.",
+  "sections": [
+   [
+    "When to use it",
+    "As soon as there is a string table, and then all the time: make it a language in the debug menu and let testers play in it for a day. It suits any game that might be translated one day. Turn it off in release builds. A game that will only ever ship in one language can skip it, although the brackets still find text that overflows."
+   ],
+   [
+    "Implementation example",
+    "```\nfunction pseudo(text) {\n  const extra = text.length <= 10 ? 0.5 : text.length <= 20 ? 0.4 : 0.3;\n  const body = keepPlaceholders(text, (ch) => ACCENTS[ch] || ch);\n  return '[' + body + '~'.repeat(Math.ceil(text.length * extra)) + ']';\n}\n\nplain letters on screen   -> hard-coded string\nmissing bracket           -> cut off\n[one][two] in a sentence  -> glued from pieces\nempty squares             -> letters missing from the font\n```"
+   ],
+   [
+    "Common mistakes",
+    "Changing the placeholders too, so that `{player}` becomes `{þļåýéŕ}` and nothing is filled in. Padding every string by the same share, when short labels grow the most. Writing the fake text into the real string table. Running it once, a week before release, when the point was to run it early."
+   ]
+  ],
+  "related": [
+   [
+    "in-game-console",
+    "In-game console and cheats"
+   ],
+   [
+    "debug-visualization",
+    "Debug drawing and in-game tools"
+   ],
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "automated-playtest-bots",
+    "Automated playtest bots"
+   ]
+  ]
  }
 ]

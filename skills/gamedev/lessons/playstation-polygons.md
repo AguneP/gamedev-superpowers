@@ -53,7 +53,7 @@ Keep tracked geometry stable. Confine deliberate snapping to a flat display insi
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Graphics Processing Unit (GPU)](https://psx-spx.consoledev.net/graphicsprocessingunitgpu/) (PSX-SPX, GPU Depth Ordering and GPU (MISC)). Details the absent depth buffer, ordering table and linear interpolation.
 - [Why PlayStation 1 Graphics Warped and Wobbled so much](https://www.youtube.com/watch?v=x8TO-nrUtSI) (Modern Vintage Gamer, 2020). The jumping corners and the bent textures in real games, with the cause of each and how it could have been avoided.
+- [Graphics Processing Unit (GPU)](https://psx-spx.consoledev.net/graphicsprocessingunitgpu/) (PSX-SPX, GPU Depth Ordering and GPU (MISC)). Details the absent depth buffer, ordering table and linear interpolation.
 - [Geometry Transformation Engine (GTE)](https://psx-spx.consoledev.net/geometrytransformationenginegte/) (PSX-SPX, Screen coordinate FIFOs and AVSZ3). Shows where integer screen coordinates and an average depth for the ordering table come from.
 - [PlayStation Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/playstation/) (Rodrigo Copetti, Model, memory and graphics). Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion.

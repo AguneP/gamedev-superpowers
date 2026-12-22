@@ -868,5 +868,45 @@
     "Render scale and dynamic resolution"
    ]
   ]
+ },
+ {
+  "slug": "photosensitivity",
+  "num": "",
+  "name": "Flashing and photosensitivity",
+  "level": "core",
+  "tagline": "Which flashes can hurt someone, and how to count them",
+  "text": "An explosion turns the screen white, then black, then white again. It looks great. For a small number of people, about 1 in 4,000, images like that can start a seizure, and many of them do not know it until it happens.\n\nThree things together make a flash dangerous: how ==often== it repeats, how ==large== it is, and how ==strong== the change in brightness is. Xbox counts a flash when brightness changes by 10% or more, and warns above roughly three flashes a second over about a fifth of the screen. Saturated red has a stricter limit. High-contrast stripes can do it with no flashing at all.\n\nThe demo never flashes. It draws the brightness of an effect as a line and counts the flashes with those limits. Slow the effect, shrink it or soften it, and any one of the three can bring it under.\n\nThe cost is some spectacle, though less than you might expect. One flash that fades has more weight than ten that flicker. No test makes a game safe for everyone, so name an option for what it does, such as \"screen flashes\", and never call it epilepsy safe.",
+  "sections": [
+   [
+    "When to use it",
+    "Check every game, even one with no intended strobe: explosions, muzzle flashes, lightning, damage flashes, glitch effects, fast cuts and scrolling stripes all count, and several small effects can add up when they overlap. Test recordings of the busiest fights and all videos. A warning screen does not replace the check, because many people do not know they are at risk."
+   ],
+   [
+    "Implementation example",
+    "```\n// per region of a recorded frame, L = relative luminance 0..1\nif |L - lastExtreme| >= 0.10 and min(L, lastExtreme) < 0.8:\n    transitions.push(now); lastExtreme = L\n\nflashes = transitions in the last second / 2\nfail    = flashes > 3 and flashingArea >= 20% of the screen\n\n// gentler by design\nflash = one peak, then fade over 200-400 ms\nminimum time between full-screen flashes: 0.5 s\n```\n\nThe fade and the gap in the last lines are starting points to tune, not part of any standard."
+   ],
+   [
+    "Common mistakes",
+    "Testing one effect alone, when ten of them overlap in a real fight. Flashing at the frame rate, as an every-other-frame damage blink does. Offering a switch and leaving the dangerous version on by default. Forgetting that a flash that is small on a TV fills the view in a headset. Promising that a mode is safe."
+   ]
+  ],
+  "related": [
+   [
+    "hit-stop",
+    "Hit stop"
+   ],
+   [
+    "juice-and-feedback-layers",
+    "Juice and feedback layers"
+   ],
+   [
+    "feedback-latency",
+    "Feedback latency"
+   ],
+   [
+    "telegraphing",
+    "Telegraphing attacks"
+   ]
+  ]
  }
 ]

@@ -192,5 +192,14 @@
     "why": "On a flat patch of value v the numerator is 4wv + v = v(1 + 4w), so dividing by 1 + 4w returns v: sharpening changes only the places where neighbours differ. The division does not keep results in range, which is why the code still clamps, and it is not an average of the neighbours."
    }
   ]
+ },
+ "photosensitivity": {
+  "question": "Each explosion makes one soft flash and passes the test alone. A recording of the final battle fails with six flashes a second. What is the best fix?",
+  "answers": [
+   "Send all flashes through one limiter that spaces them out and caps the total",
+   "Make each explosion's flash shorter, so that it is over before the next one",
+   "Show a warning about flashing lights before the player starts the last battle"
+  ],
+  "why": "The effects add up, so the limit has to sit where they meet. Shorter flashes are just as many, and many people do not know they are at risk until a seizure happens, so a warning protects few of them."
  }
 }

@@ -394,5 +394,89 @@
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   }
+ ],
+ "localization-ready-text": [
+  {
+   "kind": "docs",
+   "title": "Formatting Messages",
+   "by": "ICU, Unicode Consortium",
+   "url": "https://unicode-org.github.io/icu/userguide/format_parse/messages/",
+   "first": true,
+   "why": "Why a message must be one unit, and why the plural choice should wrap full sentences."
+  },
+  {
+   "kind": "article",
+   "title": "Working with Composite Messages",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/composite-messages/",
+   "why": "Worked examples of messages split into parts that cannot be translated, and how to write them instead."
+  },
+  {
+   "kind": "article",
+   "title": "Text size in translation",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/article-text-size",
+   "why": "Average growth from English by length: the shorter the text, the more it grows."
+  },
+  {
+   "kind": "docs",
+   "title": "Language Plural Rules",
+   "by": "Unicode CLDR",
+   "url": "https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html",
+   "why": "The plural forms of each language, with the numbers that use each one."
+  },
+  {
+   "kind": "docs",
+   "title": "Text Localization in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/text-localization-in-unreal-engine",
+   "why": "FText, string tables, and the plural and gender forms of its text formatter."
+  },
+  {
+   "kind": "docs",
+   "title": "Plural Localization Formatter",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Smart/Plural-Formatter.html",
+   "why": "Plural forms in Unity's Smart Strings, which follow the Unicode categories."
+  }
+ ],
+ "pseudolocalization": [
+  {
+   "kind": "article",
+   "title": "Pseudo-Localization: A Must in Video Gaming",
+   "by": "Adolfo Gómez-Urda, IGDA Localization SIG",
+   "year": 2018,
+   "url": "https://www.gamedeveloper.com/programming/pseudo-localization-a-must-in-video-gaming",
+   "first": true,
+   "why": "How games use it, how much padding to add by length, and a hard-coded string caught in Mad Max."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudo-Localization",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Pseudo-Localization.html",
+   "why": "A menu that breaks in the fake language, and then in Spanish in the same place."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudolocalization",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html",
+   "why": "Each setting and the fault it finds, including fake right-to-left text."
+  },
+  {
+   "kind": "docs",
+   "title": "Pseudolocalization in Windows globalization",
+   "by": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization",
+   "why": "Why delimiters show both cut and glued text, and how far real translations can stretch."
+  },
+  {
+   "kind": "article",
+   "title": "Text size in translation",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/article-text-size",
+   "why": "How much short and long English text grows in other languages."
+  }
  ]
 }

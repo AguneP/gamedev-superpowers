@@ -56,7 +56,7 @@ Limit cloth near hands to reduce collision work.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Ten Minute Physics 14: The secret of cloth simulation (notes and demo)](https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf) (Matthias Muller, 2022). Compare a distance across a fold with an angle between triangles. The distance changes very little near flat.
 - [Cloth Simulation (live demo)](https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.html) (Matthias Müller). Drag a sheet around in the browser, then view the page source: the mesh, the substeps and both constraints are in one short file.
+- [Ten Minute Physics 14: The secret of cloth simulation (notes and demo)](https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.pdf) (Matthias Muller, 2022). Compare a distance across a fold with an angle between triangles. The distance changes very little near flat.
 - [Position Based Dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) (Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff, 2006). Derive position projections and velocity reconstruction from the original workshop paper.
 - [Small Steps in Physics Simulation](https://mmacklin.com/smallsteps.pdf) (Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Muller, 2019). Compare cloth stretch and frame cost when the same number of XPBD iterations is split across smaller steps.

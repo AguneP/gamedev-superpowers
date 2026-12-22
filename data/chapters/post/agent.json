@@ -474,5 +474,44 @@
    "Color space: linear input, encoded output.",
    "Order: after the curve, before grain and interface."
   ]
+ },
+ "photosensitivity": {
+  "prompt": "Route every full-screen or large flash through one function that limits it: a single peak followed by a fade, a minimum interval so that no more than three can occur in any second, and an intensity setting that reaches zero. Cap overlapping effects by their total added brightness. Avoid saturated red flashes and large high-contrast stripes. Then record the busiest gameplay and run a flash analysis on the video.",
+  "symptoms": [
+   "the screen flashes too much",
+   "a player reported a headache or a seizure",
+   "explosions strobe the whole screen",
+   "the damage blink flickers every frame",
+   "the game fails a photosensitivity test"
+  ],
+  "engines": {
+   "unity": "Drive flashes from one component that owns the full-screen Volume weight or overlay alpha and enforces the interval. Record test footage with the Unity Recorder.",
+   "unreal": "Send camera fades, post-process pulses and full-screen widgets through one subsystem that enforces the interval and the setting. Record test footage of gameplay or render sequences with Movie Render Queue.",
+   "godot": "Use one autoload that owns a ColorRect on a CanvasLayer and enforces the interval. Record test footage with Movie Maker mode."
+  },
+  "vr": "Treat every flash as full-screen, because the display covers the whole view. Keep large flashes out and fade instead.",
+  "avoid": "Do not label an option \"epilepsy safe\", do not rely on a warning screen, and do not test only isolated effects.",
+  "verify": "Record the busiest minute of gameplay at the shipping frame rate. For each region of the frame, count pairs of opposing luminance changes of at least 10% whose darker side is below 0.8, in every one-second window. Report the highest count together with the share of the screen it covered, and run the same video through a dedicated analyzer. More than three a second over about 20% of the screen fails.",
+  "terms": [
+   "photosensitivity",
+   "photosensitive epilepsy",
+   "strobe",
+   "flashing lights",
+   "flash frequency",
+   "Harding test",
+   "red flash",
+   "seizure",
+   "screen flash",
+   "accessibility"
+  ],
+  "levers": [
+   "Frequency: how many flashes fit in a second",
+   "Area: how much of the view changes at once",
+   "Brightness change: whether it counts as a flash at all",
+   "Color: saturated red has a lower limit",
+   "Fade shape: one peak and a decay reads as strong without repeating",
+   "Overlap of effects: many small flashes add up",
+   "Player setting: lets sensitive players remove what is left"
+  ]
  }
 }
