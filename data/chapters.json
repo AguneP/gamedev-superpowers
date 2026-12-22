@@ -25,6 +25,17 @@
      "doom-renderer",
      "quake-surface-cache"
     ]
+   },
+   "engine-history": {
+    "title": "Where engines come from",
+    "description": "How the engines games are built on got their shape.",
+    "lessons": [
+     "unreal-engine-history",
+     "unity-engine-history",
+     "godot-engine-history",
+     "in-house-engines",
+     "choosing-an-engine"
+    ]
    }
   }
  },

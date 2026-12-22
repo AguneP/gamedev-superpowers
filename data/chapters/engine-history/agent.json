@@ -1,0 +1,191 @@
+{
+ "unreal-engine-history": {
+  "prompt": "In an Unreal project, find where the project's gameplay framework already puts each job before writing code. Data that must outlive a level load goes in the GameInstance or one of its subsystems; match rules in the GameMode; state that every client reads in GameState and PlayerState; input and decisions in a PlayerController or AIController; the body in a Pawn or Character; shared behaviour in components. Define systems in C++ and tune instances in Blueprint subclasses, following the split the project already uses. Before building a tool to speed up work, time the loop from a change to seeing it in Play In Editor and fix the slowest step first.",
+  "symptoms": [
+   "my score resets when the level changes",
+   "it takes minutes to see a change in the Unreal editor",
+   "where should this logic go in Unreal",
+   "the game gets slow with hundreds of actors",
+   "a Blueprint graph has grown too big to follow"
+  ],
+  "engines": {
+   "unity": "The same idea under other names: GameObjects with components in scenes. To shorten the wait for Play, check the Enter Play Mode settings; with domain reload off, static fields and events keep their values between runs, so reset them in code.",
+   "unreal": "Gameplay Framework classes (GameInstance, GameMode, GameState, PlayerState, PlayerController, AIController, Pawn), Actor components, Blueprint subclasses of C++ classes, Live Coding for C++ changes, Unreal Insights for profiles, MassEntity for very large crowds.",
+   "godot": "A tree of nodes saved as scenes, talking through signals. Use an autoload for data that must survive a scene change, and @tool scripts for editor tools."
+  },
+  "vr": "Every check in a headset costs time. Keep a flat-screen way to test logic, and test scale, comfort and frame rate in the headset.",
+  "avoid": "Do not restructure a working project to fit the framework better while fixing something else. Do not move a system to MassEntity or rewrite a Blueprint in C++ without a profile that shows the cost.",
+  "verify": "Time five change-to-play cycles before and after any tooling change. Travel to another level and back, and confirm that persistent data survives and per-level state resets. With the largest expected number of actors, capture an Unreal Insights trace and report game thread time.",
+  "terms": [
+   "UnrealEd",
+   "ZZT",
+   "UnrealScript",
+   "Kismet",
+   "Blueprint",
+   "actor",
+   "gameplay framework",
+   "iteration time",
+   "game engine history"
+  ],
+  "levers": [
+   "Where a piece of state lives: whether it survives a level load and which clients can see it",
+   "Blueprint or C++: who can change it and how fast it runs",
+   "Compile and reload path: how long a code change takes to see",
+   "Asset and map size: how long loading and Play In Editor take",
+   "Actor count and ticking: what the game thread pays every frame"
+  ]
+ },
+ "unity-engine-history": {
+  "prompt": "In a Unity project, read ProjectSettings/ProjectVersion.txt and Packages/manifest.json before writing code, and use the APIs of that editor version and those packages. Build with GameObjects and components the way the project does. Propose the Entities package only when a profile shows that main-thread time goes into updating very many similar objects, and add it only after the user agrees. Never upgrade the editor, change the render pipeline or add a paid asset as a side effect of another task. If a question depends on license terms or price, read Unity's own pricing and terms pages that day and give the date.",
+  "symptoms": [
+   "a Unity upgrade broke my project",
+   "should I move to DOTS",
+   "thousands of MonoBehaviour updates are slow",
+   "do I have to pay Unity for installs",
+   "an Asset Store package stopped working after an update"
+  ],
+  "engines": {
+   "unity": "GameObjects and components, prefabs, the Entities package for ECS, the Profiler, the Enter Play Mode settings to shorten the wait for Play, and Packages/manifest.json for the packages in use.",
+   "unreal": "Actors with components; MassEntity for very large numbers of similar things. Check the project's engine version before using an API.",
+   "godot": "Nodes with scripts, composed into scenes. Godot's nodes do not work like components, so redesign a component setup instead of porting it one to one."
+  },
+  "vr": "Keep the XR plugins and versions the project already uses. An upgrade can change input and rendering on every headset, so test on the devices the project ships to.",
+  "avoid": "Do not rewrite working GameObject code in ECS for speed you have not measured. Do not state license prices or thresholds from memory.",
+  "verify": "Open the project in its own editor version and confirm no new errors or warnings. For a performance claim, capture the Profiler on a target device before and after, and report the frame time.",
+  "terms": [
+   "Unity history",
+   "GooBall",
+   "Asset Store",
+   "Runtime Fee",
+   "DOTS",
+   "ECS",
+   "GameObject",
+   "component",
+   "editor first"
+  ],
+  "levers": [
+   "Editor version: which APIs, packages and terms the project has",
+   "Target platform: the memory and frame budget the game must fit",
+   "GameObjects or Entities: how many similar things fit in a frame",
+   "Store assets and packages: work saved against code you do not control",
+   "Revenue and funding: which plan the team must buy"
+  ]
+ },
+ "godot-engine-history": {
+  "prompt": "In a Godot project, read project.godot and find the engine version before writing any code, and use that version's names and syntax. Follow the project's language, GDScript or C#. Build with nodes and scenes, and connect them with signals where one node should react to another without holding a reference to it. Do not upgrade from Godot 3 to Godot 4 inside another task: propose it separately with what will break. When the user mentions a console release, say early that it needs an approved developer account, a development kit and a port from a third party or their own.",
+  "symptoms": [
+   "Godot 3 code does not work in Godot 4",
+   "can I release my Godot game on Switch",
+   "do I have to credit Godot",
+   "the Godot upgrade broke my project",
+   "nodes are all reaching into each other"
+  ],
+  "engines": {
+   "unity": "The closest parts are GameObjects, components and prefabs. A Godot node is not a component, so redesign instead of translating line by line.",
+   "unreal": "The closest parts are Actors, components and Blueprint classes. License terms differ from MIT, so do not carry assumptions about fees or source code across.",
+   "godot": "Nodes, scenes and signals; autoloads for data shared between scenes; @tool scripts to run code in the editor; GDExtension for native code without rebuilding the engine; export templates per platform."
+  },
+  "vr": "Check what the project's Godot version and XR add-ons support on the target headset before promising it, and test on the device.",
+  "avoid": "Do not upgrade a major version to get one feature without testing the whole game. Do not assume that a free license covers the work of a console port.",
+  "verify": "Run the project with its own Godot version and confirm no new errors. After an upgrade on a branch, play every level and compare saves, input and rendering. Check that the build's credits or documentation carry the Godot license notice.",
+  "terms": [
+   "Godot history",
+   "MIT license",
+   "open source engine",
+   "nodes and scenes",
+   "signals",
+   "console port",
+   "Godot Foundation",
+   "Godot 4 upgrade"
+  ],
+  "levers": [
+   "Engine major version: which API exists and which tutorials apply",
+   "Backward compatibility: how much you must rewrite to get a fix",
+   "GDScript, C# or GDExtension: writing speed against running speed",
+   "Source access: whether you can fix the engine yourself",
+   "Target platforms: which exports you get free and which port you pay for"
+  ]
+ },
+ "in-house-engines": {
+  "prompt": "In a project on a private engine, treat the engine's source and existing content as the documentation. Before writing a feature, find the nearest thing the engine already does and follow its pattern for update order, memory, saving and editor exposure. Do not assume Unity or Unreal behaviour. Find out who owns the engine code and whether game programmers may change it. When the game needs something the engine lacks, write the gap down with who will use it and what content it needs, then build the smallest version inside the engine's existing structure, including the way a designer edits it. Time the loop from change to play and report it if it takes minutes.",
+  "symptoms": [
+   "our engine was made for another genre",
+   "designers wait minutes to see a change",
+   "there is no documentation for the engine",
+   "a feature works in code but designers cannot edit it",
+   "the new game needs systems the engine never had"
+  ],
+  "engines": {
+   "unity": "A studio's shared packages and editor tools raise the same question: check what they assume about genre before reusing them.",
+   "unreal": "A studio's fork of Unreal is a private engine too. Read the fork's changes before assuming stock behaviour, and prefer a plugin to editing engine source.",
+   "godot": "A studio build with custom C++ modules behaves like a private engine. Read the modules first, and prefer GDExtension when new native code need not be compiled into the engine."
+  },
+  "vr": "Before planning VR content, measure the engine drawing both eyes on the target headset. A renderer built for one screen may never have had to.",
+  "avoid": "Do not replace an engine system with one of your own because the old one is unfamiliar. Do not add an abstraction for a future game nobody has planned.",
+  "verify": "Run the engine's existing tests and a sample level before and after the change. Create and edit the new content using only the editor, without touching code. Report the change-to-play time and the frame time on the target hardware.",
+  "terms": [
+   "in-house engine",
+   "proprietary engine",
+   "Frostbite",
+   "Decima",
+   "RE Engine",
+   "tools pipeline",
+   "internal engine",
+   "engine gap list"
+  ],
+  "levers": [
+   "Genre distance: how much the new game needs that the engine never did",
+   "Tools: how fast a creator sees a change, which limits how much content gets made",
+   "Where the engine team sits: how quickly a game team's need reaches it",
+   "Shared or forked code: whether one game's work reaches the next",
+   "Migration order: which team moves to new tools first and what stays supported"
+  ]
+ },
+ "choosing-an-engine": {
+  "prompt": "Work in the engine and version the project already uses. Treat a bug, a slow frame or a missing feature as something to solve there: reproduce it, profile it, then try settings, the engine's documented feature, a plugin or native extension and custom code, in that order. Never suggest another engine as the fix for a bug, and never start a port, add a second engine or write a framework of your own unless the user asks for that. If you find a real engine limit, show the measurement or a minimal reproduction and the options inside the engine with their cost; raise switching only as a separate question, with its full cost, for the user to decide. When the user asks you to compare or choose: ask for the game's hardest feature, the team's experience, target platforms, expected revenue, need for source code and release date; read each engine's current license page and give the date; list for each option what it costs, what it lacks and what would be rewritten to leave; say what you do not know; then propose a time-boxed spike of the riskiest feature on target hardware. For a new project with no engine chosen, ask before creating one.",
+  "symptoms": [
+   "which engine should I use for my game",
+   "should we switch from Unity to Godot",
+   "is it time to write our own engine",
+   "the engine cannot do what we need",
+   "the license terms changed, should we move"
+  ],
+  "engines": {
+   "unity": "Solve inside the engine first: packages from the Package Manager, native plug-ins for C or C++ code, the Profiler to find where the time goes. Read plans and terms on unity.com the day you answer.",
+   "unreal": "Solve inside the engine first: plugins that add or change features, C++ beside Blueprint, Unreal Insights to find where the time goes. Read license terms on unrealengine.com/license.",
+   "godot": "Solve inside the engine first: GDExtension for native code without rebuilding the engine, C++ modules, the built-in profiler. Read the MIT terms on godotengine.org/license."
+  },
+  "vr": "Run the spike in the headset at its refresh rate before comparing anything else. A result on a desktop screen says little about drawing two views in time.",
+  "avoid": "Do not recommend an engine from popularity or your own familiarity. Do not turn a task into a migration plan. Do not quote license terms or prices from memory. Do not call a spike done with an empty test scene.",
+  "verify": "For a fix: the change stays in the project's engine and the reproduction now passes. For a comparison: every cost claim has a page and a date, each option ran the same spike with the same content on the same device, and the answer states what was not tested.",
+  "terms": [
+   "choose a game engine",
+   "engine comparison",
+   "write your own engine",
+   "switch engines",
+   "engine migration",
+   "engine spike",
+   "engine license",
+   "royalty",
+   "custom engine"
+  ],
+  "levers": [
+   "Hardest feature: whether an engine already does it and what you must write",
+   "Team experience: how fast the first playable arrives and whom you can hire",
+   "Platforms: which ports come with the engine and which you pay for",
+   "Source access: whether an engine bug can block the release",
+   "License terms: cost at your revenue, and what can change under you",
+   "Exit cost: the code, tools and content that would be rewritten",
+   "Scope: a smaller game can remove the need to switch at all"
+  ],
+  "bar": {
+   "shipped": "The engine test builds a real slice of the game with the same rigor, process and fidelity as a shipped game, not a tech demo, with content that could go into the game.",
+   "tells": [
+    "A tech demo made with tricks that would not hold up across a whole game",
+    "Placeholder boxes in an empty scene",
+    "Only the look was tested, not how the game feels to play"
+   ],
+   "source": "Halo Studios: New Name, New Engine, New Games, New Philosophy - XBOX Wire"
+  }
+ }
+}

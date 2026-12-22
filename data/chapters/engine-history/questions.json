@@ -1,0 +1,147 @@
+{
+ "unreal-engine-history": {
+  "question": "A shooter's engine is licensed for a stealth game. Its editor works well, but guards act like shooter enemies. What is the sounder plan?",
+  "answers": [
+   "Prototype the guards early and plan to replace systems made for the other genre",
+   "Keep the built-in AI and add special scripts to each mission until guards feel right",
+   "Change engines now, because shooter AI shows that this engine cannot do stealth"
+  ],
+  "why": "Deus Ex built its AI on a shooter's and kept adjusting it until the end. Its director wrote that some systems should have been replaced, and that this risk was not faced early.",
+  "practice": [
+   {
+    "question": "The score in an Unreal game resets whenever a new level loads. Where should it live?",
+    "answers": [
+     "In the game instance, which lasts until the program closes",
+     "In the game state, which holds what all the players share",
+     "In the game mode, which holds the rules that decide scoring"
+    ],
+    "why": "The game mode and game state belong to the level that is loaded. What must persist between levels goes in the game instance."
+   },
+   {
+    "question": "A review calls a Blueprint door slow, because Blueprint is slower than C++. The door opens once a minute. What do you do?",
+    "answers": [
+     "Profile first, and keep the Blueprint unless the trace shows a cost",
+     "Move it to C++ now, while it is small and nothing depends on it",
+     "Rebuild it in MassEntity so that all the doors are processed in batches"
+    ],
+    "why": "Epic's own guidance is that the difference is usually small. It matters in heavy loops and in ticking classes with many instances, which this is not."
+   }
+  ]
+ },
+ "unity-engine-history": {
+  "question": "A Unity game slows down with 5,000 moving coins, each with its own Update. A profile shows most of the frame in rendering. What first?",
+  "answers": [
+   "Cut the drawing cost, for example with fewer draw calls",
+   "Move the coins to Entities, which is built for large counts",
+   "Replace the 5,000 Update calls with one loop in a manager"
+  ],
+  "why": "The profile says where the time goes. The other two changes attack script cost, which is not what is slow here.",
+  "practice": [
+   {
+    "question": "A team is a month from release on an older editor. A newer version promises faster rendering. What do you advise?",
+    "answers": [
+     "Release on this version and try the upgrade on a branch afterwards",
+     "Upgrade now, so the extra speed leaves room for the last features",
+     "Upgrade now, since each version skipped makes the next one harder"
+    ],
+    "why": "An upgrade can change APIs, packages and terms, and a month is not enough to find out what broke."
+   },
+   {
+    "question": "A client asks whether their Unity game will owe a fee for each install. How do you answer?",
+    "answers": [
+     "Say it was canceled for games in 2024, then check today's terms and date the answer",
+     "Say yes, since it was announced to cover every game, including older ones",
+     "Say no Unity game ever owes money, since the Personal plan costs nothing"
+    ],
+    "why": "The fee was announced, cut back and then canceled. Subscriptions remain, with thresholds that can change, so read the current page."
+   }
+  ]
+ },
+ "godot-engine-history": {
+  "question": "A team's Godot 3 game is nearly done. Godot 4 fixes a minor bug they care about. What do you advise?",
+  "answers": [
+   "Stay on Godot 3, work around the bug and revisit after release",
+   "Upgrade now, since Godot 4 gets longer support and has the fix",
+   "Upgrade on a branch and merge once it opens without errors"
+  ],
+  "why": "A major version breaks code and behavior. A minor bug does not justify testing the whole game again, and opening without errors proves little.",
+  "practice": [
+   {
+    "question": "A studio opens its in-house tool to outsiders, who call it confusing. Why does Godot's history say to expect that?",
+    "answers": [
+     "Its makers learned the quirks as they built it, so nothing forced a fix",
+     "Outsiders are less skilled than its makers, so they mainly need training",
+     "Open-source users complain more than clients do, whatever the quality"
+    ],
+    "why": "Godot had only been used by its makers and licensees. Usability was the main complaint for several releases, and fixing it was real work."
+   },
+   {
+    "question": "A solo developer wants their finished Godot game on Switch next month. What is missing?",
+    "answers": [
+     "A Nintendo developer account, a devkit, a port and approval time",
+     "A Switch export template, downloaded in the editor like the others",
+     "A commercial license from the Godot Foundation for console sales"
+    ],
+    "why": "The MIT license needs no payment, but the project ships no Switch export. The console maker's process applies to every engine."
+   }
+  ]
+ },
+ "in-house-engines": {
+  "question": "A studio's shooter engine will be used for a role-playing game. Which plan is most likely to hold up?",
+  "answers": [
+   "Build the riskiest missing systems and their tools first, with both teams",
+   "Start making quests and areas now, and add engine features as they ask",
+   "Spend the first year making every system general enough for any genre"
+  ],
+  "why": "The missing systems and the tools to fill them with content limit everything else. Content made before them waits or is redone.",
+  "practice": [
+   {
+    "question": "Tools must be rebuilt while a game is in production. What keeps the risk low?",
+    "answers": [
+     "Move one small team first, keep the old tools working and freeze their features",
+     "Switch every team on one date, so nobody maintains two sets of tools",
+     "Wait until release, since tools should not change while content is made"
+    ],
+    "why": "Guerrilla started with its audio team, supported the old tools without extending them and moved others over as the new tools caught up."
+   },
+   {
+    "question": "A shared engine renders beautifully, yet a new team falls behind as it grows. Where do you look first?",
+    "answers": [
+     "At how long content takes from edit to play, and where it waits",
+     "At the renderer, since newer lighting would finish scenes sooner",
+     "At headcount, since a team that still lags needs more people"
+    ],
+    "why": "Tools and pipelines decide how much a team can make. Adding people to a slow pipeline can make it slower."
+   }
+  ]
+ },
+ "choosing-an-engine": {
+  "question": "Midway through a project, a fast object sometimes passes through a thin wall. A teammate says another engine has better physics. What do you do?",
+  "answers": [
+   "Reproduce it, then try continuous collision, step size and wall thickness",
+   "Build the level in the other engine and see whether it still passes through",
+   "Write your own physics for thin walls so the engine stops mattering"
+  ],
+  "why": "Fast objects crossing thin walls is a known problem with known fixes inside an engine. A switch costs the whole project and may bring the same bug.",
+  "practice": [
+   {
+    "question": "Three developers want a world made entirely of sand that flows and reacts pixel by pixel. How should they decide?",
+    "answers": [
+     "Test the sand at full size in an existing engine and in a small custom one",
+     "Write a general engine first, so the sand and later games can share it",
+     "Pick the most popular engine, whose users will have solved this already"
+    ],
+    "why": "The unusual feature decides the question, and only a test of it shows what each route costs. A general engine adds work the game does not need."
+   },
+   {
+    "question": "A studio's plan says: compare license fees and take the cheapest. What is most important to add?",
+    "answers": [
+     "A test of the hardest feature and an estimate of what leaving would cost",
+     "A count of games shipped on each engine, to show which is most mature",
+     "A comparison of each editor's newest graphics features on a strong PC"
+    ],
+    "why": "A fee is one cost. An engine that cannot do the core of the game, or cannot be left, costs far more."
+   }
+  ]
+ }
+}
