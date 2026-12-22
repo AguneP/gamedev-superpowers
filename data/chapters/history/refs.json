@@ -326,5 +326,214 @@
    "why": "Shows the beam and the program side by side, one line at a time, with real game screens.",
    "first": true
   }
+ ],
+ "line-and-column-scroll": [
+  {
+   "kind": "article",
+   "title": "Mega Drive / Genesis Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+   "where": "Graphics: Background and Foreground",
+   "why": "The two scrolling planes, the scroll memory and how offsets per line simulate perspective.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Line Scrolling",
+   "by": "Raster Scroll Books",
+   "year": "",
+   "venue": "rasterscroll.com",
+   "url": "https://rasterscroll.com/mdgraphics/graphical-effects/line-scrolling/",
+   "where": "Whole page",
+   "why": "Frames from released games with the planes pulled apart: floors, water, tunnels and ripples."
+  },
+  {
+   "kind": "docs",
+   "title": "VDP",
+   "by": "Sega development wiki contributors",
+   "year": "",
+   "venue": "md.railgun.works",
+   "url": "https://md.railgun.works/index.php?title=VDP",
+   "where": "Register $0B, Horizontal Scrolling and Vertical Scrolling",
+   "why": "The exact scroll modes, the table sizes and why games keep a copy in work RAM and transfer it during blanking."
+  },
+  {
+   "kind": "code",
+   "title": "SGDK vdp_bg.h",
+   "by": "Stephane Dallongeville",
+   "year": "",
+   "venue": "GitHub",
+   "url": "https://raw.githubusercontent.com/Stephane-D/SGDK/master/inc/vdp_bg.h",
+   "where": "VDP_setHorizontalScrollLine and VDP_setVerticalScrollTile",
+   "why": "The calls a homebrew game makes for per-line and per-column scrolling."
+  },
+  {
+   "kind": "docs",
+   "title": "Setting up the VDP",
+   "by": "Plutiedev",
+   "year": "",
+   "venue": "plutiedev.com",
+   "url": "https://plutiedev.com/vdp-setup",
+   "where": "Registers and video memory sizes",
+   "why": "Where the scroll table and the 80 bytes of vertical scroll memory sit in the machine."
+  }
+ ],
+ "ega-smooth-scrolling": [
+  {
+   "kind": "article",
+   "title": "Commander Keen's Adaptive Tile Refresh",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/ega/",
+   "where": "Smooth scrolling, sprites and drifting",
+   "why": "Draws the registers, the redraw and the later wrap-around method, step by step.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "id_rf.c",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/keendreams/keen/blob/master/id_rf.c",
+   "where": "RF_Scroll, RF_Refresh and RFL_EraseBlocks",
+   "why": "The tile-crossing test, the new strip, the dirty marks and the fallback for cards that do not wrap."
+  },
+  {
+   "kind": "code",
+   "title": "id_vw_ae.asm",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/keendreams/keen/blob/master/id_vw_ae.asm",
+   "where": "VW_SetScreen",
+   "why": "The start address and pel panning writes, timed to the display."
+  },
+  {
+   "kind": "code",
+   "title": "id_rf_a.asm",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/keendreams/keen/blob/master/id_rf_a.asm",
+   "where": "RFL_UpdateTiles",
+   "why": "Copies the marked tiles from the clean screen."
+  },
+  {
+   "kind": "article",
+   "title": "Drawing Functions",
+   "by": "Cosmodoc",
+   "year": "",
+   "venue": "cosmodoc.org",
+   "url": "https://cosmodoc.org/topics/assembly-drawing-functions/",
+   "where": "EGA memory and latches",
+   "why": "Explains the four planes and why a copy inside video memory is cheap."
+  },
+  {
+   "kind": "article",
+   "title": "Adaptive tile refresh",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Adaptive_tile_refresh",
+   "where": "History",
+   "why": "Where the technique first appeared and what each card feature is used for."
+  },
+  {
+   "kind": "article",
+   "title": "Enhanced Graphics Adapter",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Enhanced_Graphics_Adapter",
+   "where": "Hardware",
+   "why": "The date of the card and how much memory it carried."
+  },
+  {
+   "kind": "video",
+   "title": "The Early Days of id Software",
+   "by": "John Romero",
+   "year": 2016,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=E2MIpi8pIvY",
+   "where": "3:50 to 6:30",
+   "why": "Romero on seeing the first smooth-scrolling demo and making the first Keen trilogy."
+  }
+ ],
+ "elite-procedural-galaxy": [
+  {
+   "kind": "article",
+   "title": "Twisting the system seeds",
+   "by": "Mark Moxon",
+   "year": "",
+   "venue": "elite.bbcelite.com",
+   "url": "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html",
+   "where": "Whole page",
+   "why": "The recurrence, the starting seeds and how galaxies are derived.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Galaxy and system seeds",
+   "by": "Mark Moxon",
+   "year": "",
+   "venue": "elite.bbcelite.com",
+   "url": "https://elite.bbcelite.com/deep_dives/galaxy_and_system_seeds.html",
+   "where": "Bit map",
+   "why": "A map of which bits make which fact, with Lave worked through."
+  },
+  {
+   "kind": "article",
+   "title": "Generating system data",
+   "by": "Mark Moxon",
+   "year": "",
+   "venue": "elite.bbcelite.com",
+   "url": "https://elite.bbcelite.com/deep_dives/generating_system_data.html",
+   "where": "Economy to radius",
+   "why": "The rules that turn raw bits into sensible worlds."
+  },
+  {
+   "kind": "article",
+   "title": "Generating system names",
+   "by": "Mark Moxon",
+   "year": "",
+   "venue": "elite.bbcelite.com",
+   "url": "https://elite.bbcelite.com/deep_dives/generating_system_names.html",
+   "where": "Letter pairs",
+   "why": "How names are built from two-letter pieces."
+  },
+  {
+   "kind": "code",
+   "title": "elite-source.asm",
+   "by": "Ian Bell and David Braben, annotated by Mark Moxon",
+   "year": 1984,
+   "venue": "github.com",
+   "url": "https://github.com/markmoxon/elite-source-code-bbc-micro-cassette/blob/main/1-source-files/main-sources/elite-source.asm",
+   "where": "TT54, TT20, Ghy and TT25",
+   "why": "The original 6502 routines with a comment on each step."
+  },
+  {
+   "kind": "article",
+   "title": "The Elite memory map",
+   "by": "Mark Moxon",
+   "year": "",
+   "venue": "elite.bbcelite.com",
+   "url": "https://elite.bbcelite.com/deep_dives/the_elite_memory_map.html",
+   "where": "Cassette version",
+   "why": "How full the 32 KB machine was."
+  },
+  {
+   "kind": "article",
+   "title": "Elite (video game)",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Elite_(video_game)",
+   "where": "Gameplay and development",
+   "why": "Release, galaxy count, unreachable systems and the discarded galaxy."
+  }
  ]
 }

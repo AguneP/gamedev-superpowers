@@ -183,5 +183,92 @@
     "why": "A single longer path can miss the local deadline even when average time looks safe."
    }
   ]
+ },
+ "line-and-column-scroll": {
+  "question": "A 2D floor should seem to recede, but you only have one background picture. What do you change each frame?",
+  "answers": [
+   "The horizontal offset of every line, growing toward the bottom",
+   "The vertical offset of the whole picture, following the camera",
+   "The size of the source picture, redrawn larger near the bottom"
+  ],
+  "why": "Lines lower on the screen stand for nearer ground, so they should slide farther. Only the read positions change.",
+  "practice": [
+   {
+    "question": "Your line-scrolled lake has a tree standing in it, drawn in the same plane. The tree bends with the water. What fixes it?",
+    "answers": [
+     "Draw the tree as a sprite or on the other plane",
+     "Give the tree's lines a much smaller sine wave",
+     "Switch those lines to the 8-pixel row mode"
+    ],
+    "why": "An offset moves everything on the line. Whatever must stay still has to live somewhere the table does not reach."
+   },
+   {
+    "question": "A ripple built from column scroll looks like a staircase. Which change suits the hardware?",
+    "answers": [
+     "Use gentler waves so neighboring columns differ little",
+     "Update the column table twice during every frame",
+     "Add one more horizontal table for the same columns"
+    ],
+    "why": "Columns are 16 pixels wide, so the step between neighbors is what shows. A small difference between them hides it."
+   }
+  ]
+ },
+ "ega-smooth-scrolling": {
+  "question": "Your scrolling cache looks right at walking speed, but a fast dash leaves bands of old level on screen. What do you check first?",
+  "answers": [
+   "That every row and column which entered is drawn",
+   "That the display offset is snapped to whole pixels",
+   "That sprites are restored before they are redrawn"
+  ],
+  "why": "A dash can cross more than one tile in a frame. Code that draws one strip per crossing leaves the others stale.",
+  "practice": [
+   {
+    "question": "A game draws its whole tile map in a small part of the frame on the slowest target. Should you add a scrolling cache?",
+    "answers": [
+     "Leave the full redraw and spend the time elsewhere",
+     "Add the cache now so later levels have headroom",
+     "Add the cache for the background layer alone"
+    ],
+    "why": "A cache adds wrap, repair and invalidation bugs. It earns that only when a measurement shows the redraw matters."
+   },
+   {
+    "question": "With two buffers flipping, a moving sprite leaves a ghost on every other frame. What is the likely cause?",
+    "answers": [
+     "Its old rectangle is restored in only one buffer",
+     "The display offset is set before the buffers flip",
+     "The background copy is taken from the wrong tile"
+    ],
+    "why": "Each buffer was last drawn two frames ago, so each needs its own record of what to repair."
+   }
+  ]
+ },
+ "elite-procedural-galaxy": {
+  "question": "A space game adds a moon count to each star by drawing one more number from the star's stream. Players report new names everywhere. What fixes the design?",
+  "answers": [
+   "Give each attribute its own sub-seed",
+   "Store every star's name in the save",
+   "Raise the world seed to more bits"
+  ],
+  "why": "One extra draw shifts every later value. Independent sub-seeds let attributes be added without moving the old ones.",
+  "practice": [
+   {
+    "question": "A generated galaxy has one star no ship can reach. It shipped last month and players share coordinates. What do you do?",
+    "answers": [
+     "Patch that one star with a stored exception",
+     "Change the recurrence until the gap closes",
+     "Pick a new world seed and reissue the map"
+    ],
+    "why": "An exception fixes the fault and leaves every other place where players know it. Changing the generator or seed moves them all."
+   },
+   {
+    "question": "A game has forty hand-tuned towns. A teammate proposes generating them from seeds to save memory. What is the better call?",
+    "answers": [
+     "Keep them as data, since authors need control",
+     "Generate them and search for the best seeds",
+     "Generate the layouts and keep names as data"
+    ],
+    "why": "Forty places cost little to store, and tuning by hand is what generation takes away."
+   }
+  ]
  }
 }

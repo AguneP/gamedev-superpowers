@@ -27,6 +27,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Texel density: more detail than the screen can show fills the cache for nothing.
 - Repeating textures: detail maps on a plain texture often replace unique texels.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Pages carry borders wide enough for filtering, anisotropy included, a missing page is filled at once by upsampling a coarser one and the finer data is blended in when it arrives, and the feedback level bias is raised until the working set fits the physical cache.
+
+Signs of the first-try version, to look for in a render or a run:
+- Seams or bleeding lines at page borders
+- Surfaces snap from blurry to sharp
+- Holes or flat colors while pages load
+- The same pages load and drop over and over when the view is complex
+
+From [id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization](https://notkyon.moe/vt/05-JP_id_Tech_5_Challenges.pdf).
+
 ## Targets and checks
 
 Teleport across the map. Verify zero invalid reads, bounded cache size and fallback coverage during every miss. Runnable recipes: [visual](../../game-verify/visual.md).

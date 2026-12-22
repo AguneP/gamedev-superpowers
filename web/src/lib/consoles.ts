@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { ImageMetadata } from 'astro';
 import { consoles, type ConsoleKind, type ConsoleRecord } from './handbook';
+
+export { formatBytes } from './bytes';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/consoles/*.webp', { eager: true });
 
@@ -9,10 +13,19 @@ export function consoleImage(slug: string): ImageMetadata {
   return image.default;
 }
 
+// The consoles on the dial of the one-scene demo, in its order.
+const scene = readFileSync(resolve('public/handbook/demos/one-scene.js'), 'utf8');
+export const sceneConsoles = [...scene.matchAll(/\{ slug: '([a-z0-9-]+)', name:/g)].map(([, slug]) => {
+  const item = consoles.find((entry) => entry.slug === slug);
+  if (!item) throw new Error(`The one-scene demo names an unknown console: ${slug}`);
+  return item;
+});
+
 export const KIND_LABEL: Record<ConsoleKind, string> = {
   home: 'Home',
   handheld: 'Handheld',
   hybrid: 'Hybrid',
+  addon: 'Add-on',
 };
 
 const GENERATIONS: Record<number, { name: string; summary: string }> = {
@@ -51,12 +64,6 @@ export function formatSold(millions: number): string {
   return `${millions.toLocaleString('en-US', { maximumFractionDigits: 2 })} million`;
 }
 
-export function formatBytes(bytes: number): string {
-  const units = ['bytes', 'KB', 'MB', 'GB'];
-  const step = Math.min(Math.floor(Math.log2(bytes) / 10), units.length - 1);
-  return `${bytes / 1024 ** step} ${units[step]}`;
-}
-
 export const SPEC_LABEL: Record<keyof ConsoleRecord['specs'], string> = {
   cpu: 'Processor',
   graphics: 'Graphics',
@@ -64,6 +71,7 @@ export const SPEC_LABEL: Record<keyof ConsoleRecord['specs'], string> = {
   video: 'Video memory',
   display: 'Picture',
   sound: 'Sound',
+  controls: 'Controls',
   media: 'Games on',
   storage: 'Storage',
 };

@@ -9,11 +9,25 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Origins
 
 - A rotated track still looks like a flat map: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
+- A floor or road in a 2D game looks flat: [Line and column scroll on the Mega Drive](../lessons/line-and-column-scroll.md)
+
+## Engines that changed games
+
+- Curved walls look faceted up close: [Quake III shader scripts and Bézier patches](../lessons/quake3-shaders-patches.md)
+
+## Story & dialogue
+
+- interface feels pasted on top of the world: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)
+- moral choices feel fake: [Ludonarrative alignment](../lessons/ludonarrative-alignment.md)
+- ending feels flat: [Narrative pacing and framing](../lessons/narrative-pacing-and-framing.md)
 
 ## Visual foundations
 
 - Character pose is hard to read: [Silhouette readability](../lessons/silhouette-readability.md)
 - Exit blends into scenery: [Value grouping](../lessons/value-grouping.md)
+- the scene looks flat: [Tangents and depth clarity](../lessons/tangents-and-depth-clarity.md)
+- characters are hard to read from a top-down camera: [Scale, proportion and consistency](../lessons/scale-proportion-and-consistency.md)
+- scene looks flat: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
 
 ## 2D game art
 
@@ -98,13 +112,21 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Environment rendering
 
 - rain looks like flat gray lines; puddles have no ripples or the ripples look fake: [Rain, snow and wet weather](../lessons/weather-effects.md)
+- snow trails look flat or cannot be seen: [Deformable snow and mud](../lessons/deformable-snow.md)
 - my grass looks flat and fake from the ground: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../lessons/water-shading.md)
 - distant trees look like flat cardboard cutouts: [Vegetation impostors](../lessons/vegetation-impostors.md)
 - the sky looks flat or painted and does not change with the time of day: [Sky and atmospheric scattering](../lessons/atmospheric-scattering.md)
+- smoke looks flat and gray: [Explosions, fire and smoke](../lessons/explosions-fire-and-smoke.md)
 - water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../lessons/ocean-waves.md)
 - clouds look like flat cards or a painted skybox: [Volumetric clouds](../lessons/volumetric-clouds.md)
+- clouds fall apart or look flat when the player flies into them: [Voxel clouds: Nubis³](../lessons/nubis-cubed.md)
 
 ## VR
 
 - VR text is blurry or hard to read: [UI in VR](../lessons/vr-ui.md)
+
+## Accessibility & localization
+
+- players say the font is hard to read: [Text people can read](../lessons/readable-text.md)
+- subtitles are hard to read: [Subtitles and captions](../lessons/subtitles-and-captions.md)

@@ -21,6 +21,28 @@ Use it for any physically based 3D game: it is the cheapest way to make metals, 
 
 Skip IBL in flat, toon, pixel-art and 2D games where a two-color hemisphere ambient does the job. Do not use one global sky probe inside rooms; use baked local probes or a GI system plus specular occlusion. If the engine already has a Sky Light, Environment or Reflection Probe system, set it up instead of writing a prefilter. For a day and night cycle prefer a procedural sky with a re-captured probe (spread over several frames) over a library of fixed HDRIs.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Environment source: a probe that does not match the room looks wrong however well it is filtered.
+- Specular prefilter with the shader's own distribution, one mip per roughness.
+- The 2D table for Fresnel and visibility: without it rough and grazing reflections have the wrong strength.
+- Diffuse irradiance: spherical harmonics or a small cubemap.
+- Occlusion: without it, cavities and interiors glow with sky light.
+- Probe count, placement and box correction: decides whether reflections line up with the room.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Unreal Engine 4 splits the specular integral in two: the environment is importance-sampled with GGX ahead of time into cubemap mips by roughness, and the BRDF part is read from a 2D table by roughness and N dot V. At runtime each local map costs one sample, which is what makes blending several maps per pixel affordable.
+
+Signs of the first-try version, to look for in a render or a run:
+- Rough metals show a sharp mirror image of the sky
+- Speckles on glossy surfaces, the sign of sampling the environment live with too few samples
+- Every material reflects the sky at the same strength, with no change toward grazing angles
+
+From [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf).
+
 ## Targets and checks
 
 White furnace test: put a white Lambertian sphere (albedo 1) in a constant environment of radiance 1.0; the SH diffuse output must be 1.0 within 0.01, which checks the constants and the divide by pi. Repeat with a specular-only sphere (F0 = 1): it should stay within about 5 percent of 1.0 for roughness up to 0.3 and fall at high roughness unless you add multiple-scattering compensation, so log the curve. Compare irradianceSH against a brute-force cubemap convolution for 64 random normals: average error under 3 percent (the paper reports about 1 percent average, 9 percent worst case). Log the brightest environment texel before and after clamping; it must be finite and below 65504. Isolate indirect specular and compare an open patch with a fully occluded patch using the same material and view. Check that the occlusion term suppresses the latter. In a sealed room check the diffuse probe contribution separately. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -71,3 +93,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Stupid Spherical Harmonics (SH) Tricks](https://www.ppsloan.org/publications/StupidSH36.pdf) (Peter-Pike Sloan, 2008). What ringing (Gibbs) is, why SH lighting can go negative next to a bright source, and how a windowing function trades ringing against blur.
 - [Sky Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-lights-in-unreal-engine) (Epic Games, 2026). Source Type, Real Time Capture, Cubemap Resolution, lower-hemisphere handling and the occlusion settings, including the note that Lumen computes sky occlusion itself.
 - [Lighting window reference](https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window) (Unity Technologies, 2025). The Environment tab: Skybox Material, Environment Lighting Source (Skybox, Gradient, Color), Environment Reflections Source and their intensity multipliers.
+
+Shipped games:
+
+- **Ghost of Tsushima**: Capture albedo, normals and depth cubes offline, then relight one probe a frame in async compute. Far shadow maps could not shadow interiors, so the depth cube is traced for occlusion with 4×4 filtering, which the talk calls crude but cheap. [Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima](https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf)

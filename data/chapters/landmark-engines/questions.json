@@ -107,5 +107,208 @@
     "why": "A conservative set can include false positives. Current visibility can change when the door opens."
    }
   ]
+ },
+ "saturn-quads": {
+  "question": "A translucent window built from a forward-mapped quad shows darker speckles. Where do they come from?",
+  "answers": [
+   "Some pixels are written twice while gaps between lines are filled",
+   "The texture is sampled with filtering that darkens its edges",
+   "The window is sorted behind the wall it should sit on"
+  ],
+  "why": "Blending a pixel twice mixes it twice. An opaque quad hides the double write.",
+  "practice": [
+   {
+    "question": "A distant wall uses a large texture and draws slowly although it covers few pixels. Why, on a forward mapper?",
+    "answers": [
+     "It walks the texture, so most texels land on shared pixels",
+     "It tests every screen pixel against all four wall edges",
+     "It sorts the wall's texels by depth before plotting them"
+    ],
+    "why": "Work follows what is walked. A smaller texture for distant walls, or skipping texels, cuts it."
+   },
+   {
+    "question": "Two quads cross each other and one jumps fully in front as you turn. What is the honest fix in this renderer?",
+    "answers": [
+     "Split them where they cross so each piece has one order",
+     "Raise the precision of the depth values used to sort",
+     "Draw both of them with the mesh pattern turned on"
+    ],
+    "why": "A single sort key per quad cannot say that one half is in front and the other behind."
+   }
+  ]
+ },
+ "n64-rdp": {
+  "question": "A 64 × 64 wall texture at 16 bits per texel will not load on the console. Which change keeps the detail's resolution?",
+  "answers": [
+   "Store it as 4-bit indices into a palette of 16 colors",
+   "Turn on mipmaps so the memory holds smaller copies",
+   "Load the same texture twice into the eight tiles"
+  ],
+  "why": "At 4 bits per texel the image is 2,048 bytes, which fits beside its palette. The cost is color variety.",
+  "practice": [
+   {
+    "question": "A room with forty small props runs slowly although each texture fits. The props are drawn nearest first. What helps the loading?",
+    "answers": [
+     "Draw all props that share a texture one after another",
+     "Give every prop its own copy of the shared texture",
+     "Raise each texture to the full 4 KB of the memory"
+    ],
+    "why": "Every change of texture is a load from main memory. Grouping draws loads each image once."
+   },
+   {
+    "question": "Your three-point filter shows diagonal streaks on a soft gradient. An artist wants them gone without changing the shader. What can they do?",
+    "answers": [
+     "Draw the texture so its gradients survive the blend of three",
+     "Store the gradient with more colors in a larger palette",
+     "Scale the textured wall up so that each texel is bigger"
+    ],
+    "why": "The pattern comes from blending three neighbors. Art adapted to it hides it; more colors do not change which texels are used."
+   }
+  ]
+ },
+ "first-raycasters": {
+  "question": "Your wall follower draws a long hall correctly but loses a wall when the player stands against an outside corner. What do you do first?",
+  "answers": [
+   "Compare that view against a ray-per-column render",
+   "Raise the number of angles in the sine table",
+   "Add more entries to the list of walls to draw"
+  ],
+  "why": "A reference image shows which columns differ and where the walk left the right path. Finer angles and a longer list do not tell you why it went wrong.",
+  "practice": [
+   {
+    "question": "A grid maze renderer draws 320 columns and most views show three long walls. You double the width. Which design feels it most?",
+    "answers": [
+     "A ray per column, which now walks twice as often",
+     "A wall follower, which now walks twice as far",
+     "Both equally, since both read the same grid map"
+    ],
+    "why": "The follower's walk depends on the walls in view. A ray per column repeats the grid walk for every column. Filling pixels costs more for both."
+   },
+   {
+    "question": "Enemies drawn as sprites show through walls in your renderer. Which data is missing?",
+    "answers": [
+     "A wall depth stored for each screen column",
+     "A sorted list of the walls by their map row",
+     "A second ray cast toward every enemy tile"
+    ],
+    "why": "A sprite can then be clipped column by column against the wall in front of it. A single ray per enemy cannot hide part of a sprite."
+   }
+  ]
+ },
+ "descent-portals": {
+  "question": "A room visible through two windows of a space station shows only through the left one. What is wrong in the cell walk?",
+  "answers": [
+   "The second window never widens the first",
+   "The depth cap stops before reaching the room",
+   "The room's faces are drawn from near to far"
+  ],
+  "why": "The walk marked the room as done on the first visit. It has to merge the new rectangle and process the room's exits again.",
+  "practice": [
+   {
+    "question": "Frame time spikes in one large hall built from many small cells joined on every face. What should you try first?",
+    "answers": [
+     "Merge the hall into fewer, larger convex cells",
+     "Raise the list cap so no cell is ever dropped",
+     "Sort each cell's exits by distance from camera"
+    ],
+    "why": "In an open hall the windows barely shrink, so the walk itself is the cost and fewer cells cut it."
+   },
+   {
+    "question": "A fast projectile ends up with the wrong cell and is culled. Which fix holds up best?",
+    "answers": [
+     "Follow each face its movement segment crosses",
+     "Search every cell for its position each frame",
+     "Draw every projectile without testing its cell"
+    ],
+    "why": "Walking the crossed faces is local and correct even over several cells. A full search costs more and drawing everything hides the fault."
+   }
+  ]
+ },
+ "quake-pvs-build": {
+  "question": "A new level compiles, but vis cannot run and the compiler wrote a trail of points. What does the trail lead to?",
+  "answers": [
+   "An opening between the outside and an entity",
+   "A leaf that can see more than the list can hold",
+   "A portal whose clipping planes have no area"
+  ],
+  "why": "The outside flood reached something inside, so the level is not sealed. Follow the trail to the gap.",
+  "practice": [
+   {
+    "question": "A courtyard leaf sees almost the whole level and runs slowly. Which change helps most?",
+    "answers": [
+     "Add bends or walls that block the long views",
+     "Split the courtyard into many smaller leaves",
+     "Run vis again with its strictest test level"
+    ],
+    "why": "The list is right: the views exist. Changing what can be seen changes the list, while finer cells or tighter math mostly do not."
+   },
+   {
+    "question": "Designers wait hours for full bakes while adjusting monster placement. What should you set up?",
+    "answers": [
+     "A fast rough bake for daily work, full for release",
+     "A runtime occlusion test that replaces the bake",
+     "A larger leaf size for both testing and release"
+    ],
+    "why": "The rough set is a safe superset, so the game stays correct while drawing more."
+   }
+  ]
+ },
+ "quake2-hardware-lightmaps": {
+  "question": "After a rocket flies past, a bright patch stays on the wall until the level reloads. What was done wrong?",
+  "answers": [
+   "The moving light was written into the baked patch",
+   "The lightmap atlas was packed without any padding",
+   "The draws were sorted by albedo ahead of atlas"
+  ],
+  "why": "A temporary light belongs in a scratch texture, or the baked values must be restored when it leaves.",
+  "practice": [
+   {
+    "question": "A level with many flickering lamps spends its frame uploading textures. What should you try first?",
+    "answers": [
+     "Shrink or merge the areas those lamps touch",
+     "Move every lightmap into one very large atlas",
+     "Draw the lit walls in two passes instead of one"
+    ],
+    "why": "Upload cost follows the number of texels that change. Atlas size and pass count do not reduce it."
+   },
+   {
+    "question": "You port a surface-cache renderer to a GPU with two texture units. What can you delete?",
+    "answers": [
+     "The cache of combined texels and its eviction",
+     "The code that rebuilds animated light values",
+     "The baked lightmap layers for switched lights"
+    ],
+    "why": "The card combines color and light per pixel. Light values still have to be computed when lights change."
+   }
+  ]
+ },
+ "quake3-shaders-patches": {
+  "question": "Two curved pipe pieces meet cleanly up close but show a flickering gap from across the room. What is the cause?",
+  "answers": [
+   "They drop different rows along the shared edge",
+   "They use different blend modes on their passes",
+   "Their control points were subdivided too finely"
+  ],
+  "why": "Detail is picked by stored error and distance. Shared points need the same values so both sides keep or drop them together.",
+  "practice": [
+   {
+    "question": "A wall material has five passes and fills most of the screen on a weak target. What do you do first?",
+    "answers": [
+     "Merge layers that can be baked or combined",
+     "Sort that material to draw after the others",
+     "Subdivide the wall so each pass has less work"
+    ],
+    "why": "Each pass shades the same pixels again. Order and triangle count do not reduce that."
+   },
+   {
+    "question": "You raise render detail on curves and players report getting stuck as before. Why?",
+    "answers": [
+     "Collision builds its own mesh from the points",
+     "Render detail takes effect after a map reload",
+     "Stitched edges add collision faces at the joins"
+    ],
+    "why": "The two subdivisions are independent, so the fix belongs in the collision tolerance or the control points."
+   }
+  ]
  }
 }

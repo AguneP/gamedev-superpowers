@@ -264,5 +264,91 @@
    "Combinations: two fair options can be broken together",
    "The copy of the rules: a sheet that differs from the game balances another game"
   ]
+ },
+ "value-chains": {
+  "prompt": "Write every chain as text before changing numbers: action (inputs) -> outputs, down to a named player motivation. Flag resources with no consumer, actions whose output no chain uses, chains with no anchor and currencies with several interchangeable sources. Mark each source (capped, trickle, grind, investment, random) and sink (fixed, repeatable, exponential, competitive), and never let a source grow faster than the sinks it feeds. Keep sinks slightly ahead of sources. Where two activities should both matter, give them different outputs or caps. Show players what the next step or anchor is.",
+  "symptoms": [
+   "players ask what the point is",
+   "players ignore crafting materials",
+   "the inventory fills with useless items",
+   "players only farm one activity and skip the rest",
+   "gathering is boring",
+   "rewards stop mattering after a few hours"
+  ],
+  "engines": {
+   "unity": "Recipes and drops as ScriptableObjects, so a script can walk the graph and list dead ends; log each resource's gains and spends with Analytics custom events.",
+   "unreal": "Recipes and rewards in Data Tables; export them to check the graph; record gains and spends by source and sink through the Analytics plugin.",
+   "godot": "Recipes and drops as custom Resources; an editor script that walks them and reports unused outputs; log transactions to a file or your analytics."
+  },
+  "vr": "Physical gathering costs more effort per unit than a button press, so long chains tire players sooner. Shorten chains or raise yields.",
+  "avoid": "Don't build a value chain for a game whose actions are their own reward, such as a short arcade or sandbox toy. Don't add currencies only to make the graph look complete: each one adds something to learn. Don't use the chain to prop up an action that feels bad to perform.",
+  "verify": "Run the graph check in CI: every resource has a source and a sink, and every chain reaches an anchor. From play logs, list per resource the stock held over time and spend rate, and per activity its share of play. Investigate stocks that only grow and activities nobody chooses. Ask testers why they are collecting something and compare with the chain.",
+  "terms": [
+   "value chain",
+   "economy design",
+   "faucet and drain",
+   "sources and sinks",
+   "motivation anchor",
+   "crafting economy",
+   "meaningless resources",
+   "content treadmill",
+   "currency design",
+   "taut economy"
+  ],
+  "levers": [
+   "anchor: why the whole chain matters",
+   "next step: whether a resource is wanted at all",
+   "source type and rate: scarcity or glut",
+   "sink type and price: how strong the pull is",
+   "storage caps: how long pooled stock removes the pull",
+   "distinct outputs or caps per activity: whether both get played",
+   "visibility of later steps: whether early actions make sense",
+   "chain length: effort before the payoff",
+   "the action itself: whether repeating it is pleasant"
+  ]
+ },
+ "systemic-feedback": {
+  "prompt": "List every in-match rule where the current standing changes future power (income, levels, lost units, respawn time, bounties, catch-up items). From logs or simulated matches, measure the leader's win rate at set times, the size of the lead and match length, per skill bracket. Choose a target for how decided the game may be at each point. To soften a snowball, make the advantage temporary, capped or spent once, or pay the trailing side for a specific success against the leader. To stop empty endgames, end or concede decided matches. Show players what triggered a bonus. Change one loop at a time and re-measure.",
+  "symptoms": [
+   "the match is decided in the first few minutes",
+   "players surrender or quit early",
+   "leading feels like a punishment",
+   "comeback mechanics feel unfair",
+   "players cannot tell why they lost",
+   "matches drag after the winner is obvious",
+   "rubber banding"
+  ],
+  "engines": {
+   "unity": "Record standing and resource events per match with a match id through Analytics custom events or your server; run headless builds for bot matches.",
+   "unreal": "Emit match events from the server's GameState; aggregate by match id; use dedicated server builds for automated matches.",
+   "godot": "Log server-side events as JSON lines per match; run the project with --headless for bot matches."
+  },
+  "vr": "Standing is harder to check with little HUD. Make the cause of a lead and of a bonus visible in the world or a glanceable panel.",
+  "avoid": "Don't add catch-up to a short round where a fresh start already limits the snowball. Don't use hidden rubber banding in ranked play: it breaks what the result says about skill. Don't tune from one bracket, a few matches or raw win rate without accounting for which side was already stronger.",
+  "verify": "Plot the leader's win rate against time and lead size, before and after a change, per bracket, with the number of matches. Count comebacks and check what the winning side did to earn them. Ask losing testers to name the decision that cost them the match and compare with the log.",
+  "terms": [
+   "systemic feedback",
+   "snowball",
+   "slippery slope",
+   "perpetual comeback",
+   "comeback mechanic",
+   "catch-up",
+   "bounty",
+   "rubber banding",
+   "win probability",
+   "competitive balance",
+   "match length"
+  ],
+  "levers": [
+   "how long an advantage lasts: whether it compounds",
+   "cap on the lead's benefit: the depth of the slope",
+   "catch-up trigger and size: whether a comeback is earned",
+   "respawn and rebuild time: how long one loss hurts",
+   "match and round length: how much one early mistake costs",
+   "early concede or end conditions: time spent in decided games",
+   "randomness: whether cause can be traced",
+   "information shown: whether players understand the result",
+   "matchmaking: whether the match starts even"
+  ]
  }
 }

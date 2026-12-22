@@ -42,3 +42,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Percentage-Closer Soft Shadows](https://download.nvidia.com/developer/SDK/Individual_Samples/MEDIA/docPix/docs/PCSS.pdf) (Randima Fernando). Derive penumbra width from similar triangles.
 - [Integrating Realistic Soft Shadows Into Your Game Engine](https://developer.download.nvidia.com/assets/gamedev/docs/PCSS_Integration.pdf) (Kevin Myers, Randima Fernando and Louis Bavoil, 2008). Turn a blocker search into a variable filter radius.
 - [Common Techniques to Improve Shadow Depth Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps) (Microsoft, 2020). Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.
+
+Shipped games:
+
+- **Call of Duty: Black Ops Cold War**: Scale shadow quality automatically: true ray-traced shadows at the high end, falling back to dynamic-resolution shadow maps that support plausible contact hardening. [Shadows of Cold War: A Scalable Approach to Shadowing](https://research.activision.com/publications/2021/10/shadows-of-cold-war--a-scalable-approach-to-shadowing)

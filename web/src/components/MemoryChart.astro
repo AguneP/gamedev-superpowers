@@ -1,0 +1,380 @@
+---
+// Memory against release year, one mark per console, on a logarithmic scale. The page that
+// holds it marks the chosen consoles with `data-chosen` and calls `labelChosen` to name them.
+import { KIND_LABEL, firstRelease, formatBytes, releaseYear } from '../lib/consoles';
+import { consoles, type ConsoleKind } from '../lib/handbook';
+import { consolePageUrl, url } from '../lib/site';
+
+// An add-on's memory is only what it adds, so add-ons stay off the chart.
+const systems = consoles.filter((item) => item.kind !== 'addon');
+const known = systems.filter((item) => item.ramBytes);
+const missing = systems.filter((item) => !item.ramBytes);
+
+const time = (date: string) => Number(date.slice(0, 4)) + (Number(date.slice(5, 7) || 7) - 1) / 12;
+const years = known.map(releaseYear);
+const from = Math.min(...years) - 1;
+const to = Math.max(...years) + 1;
+
+// Each gridline holds 16 times the memory of the one below it, and one of them is 1 KB.
+const STEP = 4;
+const sizes = known.map((item) => Math.log2(item.ramBytes!));
+const low = Math.floor((Math.min(...sizes) - 10) / STEP) * STEP + 10;
+const high = Math.ceil((Math.max(...sizes) - 10) / STEP) * STEP + 10;
+
+const x = (year: number) => `${(((year - from) / (to - from)) * 100).toFixed(2)}%`;
+const y = (bits: number) => `${(((bits - low) / (high - low)) * 100).toFixed(2)}%`;
+
+const sizeTicks = Array.from({ length: (high - low) / STEP + 1 }, (_, index) => low + index * STEP);
+const yearTicks = Array.from({ length: (to - from) / 10 + 1 }, (_, index) => Math.ceil(from / 10) * 10 + index * 10).filter(
+  (year) => year < to,
+);
+
+const marks = (Object.keys(KIND_LABEL) as ConsoleKind[]).filter((kind) => kind !== 'addon');
+---
+
+<figure class="memory" data-memory>
+  <ul class="legend" aria-label="Legend">
+    {marks.map((kind) => <li><i class="mark" data-mark={kind} aria-hidden="true" />{KIND_LABEL[kind]}</li>)}
+    <li><i class="mark" data-mark="home" data-chosen aria-hidden="true" />Chosen above</li>
+  </ul>
+
+  <div class="frame">
+    <div class="sizes" aria-hidden="true">
+      {sizeTicks.map((bits) => <span style={`--y: ${y(bits)}`}>{formatBytes(2 ** bits)}</span>)}
+    </div>
+    <div class="plot">
+      {sizeTicks.map((bits) => <i class="line" style={`--y: ${y(bits)}`} aria-hidden="true" />)}
+      <ul aria-label="Memory by release year. Use the arrow keys to move between consoles.">
+        {known.map((item) => (
+          <li style={`--x: ${x(time(firstRelease(item)))}; --y: ${y(Math.log2(item.ramBytes!))}`}>
+            <a
+              href={consolePageUrl(item.slug)}
+              data-point={item.slug}
+              data-name={item.name}
+              data-facts={`${formatBytes(item.ramBytes!)} · ${releaseYear(item)}`}
+              aria-label={`${item.name}, ${releaseYear(item)}, ${formatBytes(item.ramBytes!)} of memory`}
+            >
+              <i class="mark" data-mark={item.kind} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="names" data-names aria-hidden="true"></div>
+      <p class="tip" data-tip aria-hidden="true" hidden><strong></strong><span></span></p>
+    </div>
+    <div class="years" aria-hidden="true">
+      {yearTicks.map((year) => <span style={`--x: ${x(year)}`}>{year}</span>)}
+    </div>
+  </div>
+
+  <figcaption>
+    <p>
+      Main memory against the first release, on a logarithmic scale: each line holds {2 ** STEP} times as much as the one
+      below. The figures are also in the <a href={url('consoles/#compare')}>sortable table</a>.
+    </p>
+    {missing.length > 0 && (
+      <p>
+        Not in the chart, because we have no memory figure for them:{' '}
+        {missing.map((item, index) => (
+          <>
+            {index > 0 && ', '}
+            <a href={consolePageUrl(item.slug)}>{item.name}</a>
+          </>
+        ))}
+        .
+      </p>
+    )}
+  </figcaption>
+</figure>
+
+<script>
+  const chart = document.querySelector<HTMLElement>('[data-memory]')!;
+  const plot = chart.querySelector<HTMLElement>('.plot')!;
+  const points = [...chart.querySelectorAll<HTMLAnchorElement>('[data-point]')];
+  const names = chart.querySelector<HTMLElement>('[data-names]')!;
+  const tip = chart.querySelector<HTMLElement>('[data-tip]')!;
+
+  // A label sits at its mark's share of the width and is shifted by the same share of its
+  // own width, so it never leaves the plot.
+  const place = (element: HTMLElement, point: HTMLElement) => {
+    const { style } = point.parentElement!;
+    element.style.setProperty('--x', style.getPropertyValue('--x'));
+    element.style.setProperty('--y', style.getPropertyValue('--y'));
+  };
+
+  const overlaps = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+  const SIDES = ['above', 'left', 'right', 'below', 'higher', 'lower'];
+  const frame = chart.querySelector<HTMLElement>('.frame')!;
+  /** Between the sides of the plot, and between the top of the frame and the foot of the plot. */
+  const inside = (box: DOMRect) => {
+    const [area, around] = [plot.getBoundingClientRect(), frame.getBoundingClientRect()];
+    return box.left >= area.left && box.right <= area.right && box.top >= around.top && box.bottom <= area.bottom;
+  };
+
+  /** Names the chosen consoles, each on the side of its mark where the name hides the least. */
+  const labelChosen = () => {
+    names.replaceChildren();
+    const placed: DOMRect[] = [];
+    const marks = points.map((point) => ({
+      box: point.firstElementChild!.getBoundingClientRect(),
+      chosen: point.hasAttribute('data-chosen'),
+    }));
+    for (const point of points.filter((item) => item.hasAttribute('data-chosen'))) {
+      const label = document.createElement('span');
+      label.textContent = point.dataset.name!;
+      place(label, point);
+      names.append(label);
+      // A name on another name, on a chosen mark or outside the plot is worse than one over a few other marks.
+      const cost = (side: string) => {
+        label.dataset.side = side;
+        const box = label.getBoundingClientRect();
+        const blocked = placed.some((other) => overlaps(other, box)) || !inside(box);
+        return marks
+          .filter((mark) => overlaps(mark.box, box))
+          .reduce((sum, mark) => sum + (mark.chosen ? marks.length : 1), blocked ? marks.length * marks.length : 0);
+      };
+      const costs = SIDES.map(cost);
+      label.dataset.side = SIDES[costs.indexOf(Math.min(...costs))];
+      placed.push(label.getBoundingClientRect());
+    }
+  };
+
+  const show = (point: HTMLAnchorElement) => {
+    tip.querySelector('strong')!.textContent = point.dataset.name!;
+    tip.querySelector('span')!.textContent = point.dataset.facts!;
+    place(tip, point);
+    tip.hidden = false;
+  };
+
+  // One tab stop for the whole chart; the arrow keys walk through it in release order.
+  const reach = (index: number) => points.forEach((point, at) => (point.tabIndex = at === index ? 0 : -1));
+  reach(0);
+  plot.addEventListener('keydown', (event) => {
+    const at = points.indexOf(event.target as HTMLAnchorElement);
+    if (at < 0) return;
+    const to = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: points.length - 1 }[
+      event.key
+    ];
+    if (to === undefined) return;
+    event.preventDefault();
+    const next = Math.max(0, Math.min(points.length - 1, to));
+    reach(next);
+    points[next].focus();
+  });
+  points.forEach((point) => {
+    point.addEventListener('pointerenter', () => show(point));
+    point.addEventListener('focus', () => show(point));
+    point.addEventListener('pointerleave', () => (tip.hidden = true));
+    point.addEventListener('blur', () => (tip.hidden = true));
+  });
+
+  chart.addEventListener('chosen', labelChosen);
+  new ResizeObserver(labelChosen).observe(plot);
+  document.fonts.ready.then(labelChosen);
+</script>
+
+<style>
+  .memory {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .frame {
+    display: grid;
+    grid-template-columns: var(--chart-axis) minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-5) var(--space-5) var(--space-3) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .sizes,
+  .plot,
+  .years {
+    position: relative;
+  }
+
+  .plot {
+    height: var(--chart-height);
+  }
+
+  .years {
+    grid-column: 2;
+    height: var(--space-5);
+  }
+
+  .sizes span,
+  .years span {
+    position: absolute;
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sizes span {
+    right: 0;
+    bottom: var(--y);
+    translate: 0 50%;
+  }
+
+  .years span {
+    left: var(--x);
+    translate: -50% 0;
+  }
+
+  .line {
+    position: absolute;
+    bottom: var(--y);
+    left: 0;
+    width: 100%;
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  /* The hit area is larger than the mark. */
+  .plot li {
+    position: absolute;
+    bottom: var(--y);
+    left: var(--x);
+    translate: -50% 50%;
+  }
+
+  .plot a {
+    display: grid;
+    place-items: center;
+    width: var(--space-5);
+    height: var(--space-5);
+    border-radius: var(--radius-full);
+  }
+
+  .plot li:has([data-chosen]),
+  .plot li:has(a:is(:hover, :focus-visible)) {
+    z-index: var(--layer-content);
+  }
+
+  .mark {
+    display: block;
+    flex: none;
+    width: var(--chart-mark);
+    height: var(--chart-mark);
+    border-radius: var(--radius-full);
+    background: var(--color-text-muted);
+    box-shadow: 0 0 0 var(--size-focus) var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .mark[data-mark='handheld'] {
+    border: var(--size-focus) solid currentColor;
+    background: var(--color-surface);
+  }
+
+  .mark[data-mark='hybrid'] {
+    border-radius: var(--radius-none);
+    rotate: 45deg;
+  }
+
+  [data-chosen] .mark,
+  .mark[data-chosen] {
+    background: var(--signal);
+    color: var(--signal);
+    scale: 1.4;
+  }
+
+  [data-chosen] .mark[data-mark='handheld'] {
+    background: var(--color-surface);
+  }
+
+  .names :global(span),
+  .tip {
+    position: absolute;
+    bottom: var(--y);
+    left: var(--x);
+    z-index: var(--layer-content);
+    width: max-content;
+    translate: calc(-1 * var(--x)) 0;
+    pointer-events: none;
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .names :global(span) {
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-mark);
+    background: var(--color-surface);
+    font-weight: var(--weight-strong);
+  }
+
+  .names :global(span[data-side='above']) {
+    margin-bottom: var(--space-3);
+  }
+
+  .names :global(span[data-side='left']) {
+    translate: calc(-100% - var(--space-3)) 50%;
+  }
+
+  .names :global(span[data-side='right']) {
+    translate: var(--space-3) 50%;
+  }
+
+  .names :global(span[data-side='below']) {
+    margin-bottom: calc(-1 * var(--space-6));
+  }
+
+  .names :global(span[data-side='higher']) {
+    margin-bottom: var(--space-6);
+  }
+
+  .names :global(span[data-side='lower']) {
+    margin-bottom: calc(-1 * var(--space-8));
+  }
+
+  .tip {
+    z-index: var(--layer-header);
+    display: grid;
+    margin-bottom: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .tip span {
+    color: var(--color-text-muted);
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--size-measure);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  figcaption a {
+    color: inherit;
+  }
+
+  @media (width < 40rem) {
+    .frame {
+      padding-inline: var(--space-2) var(--space-4);
+    }
+  }
+</style>

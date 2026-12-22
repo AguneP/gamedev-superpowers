@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Normal map mips, geometric filtering and TAA: sparkle.
 - Minimum roughness and light size: single hot pixels.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: GGX distribution with roughness squared into alpha, a matched Smith visibility term and Schlick Fresnel light both the analytic lights and the environment, which is read from a prefiltered cubemap and a lookup table of roughness against view angle, so a material keeps its character under either kind of light.
+
+Signs of the first-try version, to look for in a render or a run:
+- A material looks glossy under a lamp and matte under the sky, or the reverse
+- Rough spheres show no broad highlight
+- Reflections stay sharp as roughness rises
+- Rims of rough objects glow or go black
+
+From [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf).
+
 ## Targets and checks
 
 Run three checks. White furnace: render spheres with base color 1, metallic 1 and roughness 0, 0.25, 0.5, 0.75 and 1 in a uniform white environment with tone mapping off, and print each sphere's mean; with compensation every mean should be within 3 percent of 1.0, and without it the roughness 1 sphere should read well below 1 (Kulla and Conty report close to 60 percent missing). Normalization: integrate D(h) * cos(theta_h) over the hemisphere numerically for alpha 0.1, 0.5 and 1; each should come out within 1 percent of 1. Sparkle: rotate a roughness 0.15 sphere with a high-frequency normal map for 120 frames and record the per-pixel standard deviation of highlight luminance; specular AA should cut it by at least half while the mean highlight brightness moves less than 10 percent (starting thresholds). Runnable recipes: [visual](../../game-verify/visual.md).
@@ -76,3 +88,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Revisiting Physically Based Shading at Imageworks](https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_slides_v2.pdf) (Christopher Kulla, Alejandro Conty (Sony Pictures Imageworks), 2017). Shows the white furnace loss (close to 60 percent at roughness 1) and the (1 - E) energy-compensation lobe built from a precomputed albedo table. The speaker notes carry the reasoning.
 - [Practical multiple scattering compensation for microfacet models](https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf) (Emmanuel Turquin (Industrial Light & Magic), 2019). The cheapest compensation: scale the single-scatter lobe by 1 + F0 * (1/E - 1). Compares it with Kulla-Conty and Heitz's stochastic reference, with furnace tests.
 - [Stable Geometric Specular Antialiasing with Projected-Space NDF Filtering](https://jcgt.org/published/0010/02/02/) (Yusuke Tokuyoshi, Anton S. Kaplanyan, 2021). A complete HLSL listing for roughness filtering from half-vector derivatives, with the constants (variance 1/(2 pi), clamp 0.18) and the grazing-angle failure of earlier versions.
+
+Shipped games:
+
+- **Call of Duty: Black Ops II**: Treyarch kept a Cook-Torrance microfacet model with a Blinn-Phong distribution, used cheaper Fresnel and visibility approximations, and fitted a new environment BRDF so reflections follow the same model as lights. Check a material by comparing its highlight from a lamp with its reflection of the room. [Getting More Physical in Call of Duty: Black Ops II](https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf)

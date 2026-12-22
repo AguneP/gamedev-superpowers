@@ -21,6 +21,31 @@ Use a plain ragdoll for deaths, knockouts and big hits, where the body only has 
 
 Use a clip for a brief repeatable hit flinch. For a death with no recovery, skip the motors. Keep cosmetic simulation separate from authoritative hit detection and movement.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Handover: which frame it starts on and the velocities the bodies inherit
+- Start position: overlap with the world removed before the first step
+- Impulse: direction, point of application and size, timed to the contact
+- Body and joint design: which bones have bodies, shape thickness, mass spread, angle limits
+- Collision filtering between parts of the same body and between corpses
+- Solver: step size, iterations and sleep
+- What animation still drives: leaf bones, dismemberment, a delay before going limp
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Diablo III spawns the bodies where the bones are and gives them the linear and angular velocity of the death animation, taken from two frames. Before simulating, it casts rays along the bones from the pelvis and shifts the whole ragdoll out of the terrain. It drops hand and foot collision, overlaps and fattens shapes, keeps heavy parts off light ones, and fires a directed explosion on the attack's contact frame, applied at the closest point of each shape so the body spins. The culling sphere is rebuilt from the bones, and animation triggers choose when the ragdoll starts and which joints break for dismemberment.
+
+Signs of the first-try version, to look for in a render or a run:
+- The body stops dead or snaps as it turns into a ragdoll, losing the motion it had
+- A corpse twitches or crawls on the ground with a limb caught under the terrain
+- Every death falls the same way, whatever hit it and from where
+- The corpse vanishes or loses its lighting when it is thrown far from where it died
+- A ragdoll with thin or tiny parts jitters, spins and never sleeps
+
+From [Diablo 3 Ragdolls](https://media.gdcvault.com/gdc2012/slides/Programming%20Track/Catto_Erin_Diablo%203%20Ragdolls.pdf).
+
 ## Targets and checks
 
 Log the largest joint anchor gap each step (stay under 1 cm) and the largest body speed (after a 3 m drop nothing should pass about 15 m/s without an impulse). Drop the ragdoll from 2 m onto flat ground at 60 and 120 Hz: every body should be under 0.05 m/s or asleep within 5 s, with no limb folded past a limit. For a powered ragdoll, plot the mean angle between each body and its animated bone: under about 5 degrees at strength 1 while idle, rising when you shove it, and back under 5 degrees within 0.5 s of the shove. Runnable recipes: [visual](../../game-verify/visual.md).

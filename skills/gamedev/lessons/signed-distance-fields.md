@@ -32,6 +32,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Compression and color flag: errors at 0.5 move the edge. Store the field uncompressed and linear.
 - Canvas scale: text rendered to a small texture stays blurry whatever the font does.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, such as a 64x64 field from a 4096x4096 drawing, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.
+
+Signs of the first-try version, to look for in a render or a run:
+- Edges turn blurry or stair-stepped up close
+- Outlines are baked into a second texture
+- Thin strokes break up at distance
+- Sharp corners come out rounded where only one channel is stored
+
+From [Improved Alpha-Tested Magnification for Vector Textures and Special Effects](https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
+
 ## Targets and checks
 
 Render the same glyph or icon at 8 px, 32 px and 512 px on screen, rotated, and in perspective, and compare each with a vector reference render: edges should stay crisp and, for MSDF, corners sharp. Draw all glyphs with the widest outline and glow you use and check the effect does not clip (the distance range is large enough) and neighbours do not bleed (padding is enough). Check the shader uses fwidth or screen pixel range rather than a fixed smoothstep width. Compare atlas memory against a bitmap alternative, and confirm the atlas is not block-compressed in a way that adds error at the 0.5 edge. Runnable recipes: [visual](../../game-verify/visual.md).

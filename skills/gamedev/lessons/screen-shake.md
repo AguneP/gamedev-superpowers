@@ -18,6 +18,31 @@ Use it sparingly for explosions, heavy landings, huge enemies and heavy damage�
 
 Don't shake the camera in VR; shake the object or use haptics instead. Don't use screen shake as a crutch for weak animation, target recoil or impact audio, and skip it for ordinary shots, footsteps, or precision-aim scenes where camera jitter breaks readability. Never ship it without a setting that scales down to zero.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Amplitude per event: how much each hit, shot and explosion adds, so small ones stay small
+- Decay: how fast the shake drains; a long tail blurs the next action
+- Signal: smooth noise reads as weight, a new random offset each frame reads as jitter
+- Axes: translation, roll and a directional kick; the kick tells where the force came from
+- Who was hit: the player's own damage needs less shake than a blow they land
+- Companions: contact pause, sound, recoil and target reaction carry most of the impact
+- Player setting: a scale down to zero, for comfort
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Vlambeer treats shake as one layer of several on the same impact. A shot also kicks the camera back against the direction of fire, the camera eases after the player and leans toward where they aim, a hit and a death each freeze the game for about 20 ms, and casings, smoke and bodies stay behind afterwards. Nuclear Throne ships an option that turns the shake off, because some players got nauseous.
+
+Signs of the first-try version, to look for in a render or a run:
+- The shake is the only thing that moves: the view does not kick away from the shot and the gun has no recoil
+- The camera is locked to the player and shows as much behind them as in front
+- A hit and a kill play through with no frame held
+- Nothing is left on the ground or in the air a second after the fight
+- There is no setting that turns the shake off
+
+From [The Art of Screenshake](https://www.youtube.com/watch?v=AJdEqssNZ-U).
+
 ## Targets and checks
 
 Write tests: at trauma 0 the offset is exactly 0; at trauma 1 it never exceeds the maximum offset; trauma 0.3 gives 0.09 of the full effect (trauma squared); trauma drains to 0 within about 1 s of the last hit. After the shake ends the camera must be back within 0.001 units of its true position. Sample noise by time, not by frame, and check the offset curve over time matches at 30 and 144 fps. Set the accessibility slider to 0 and assert zero offset. Runnable recipes: [feel](../../game-verify/feel.md).
@@ -47,3 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). Origin of the trauma model: shake = trauma² × noise, translational vs rotational shake, and why Perlin noise beats random offsets. Also covers smoothing and framing.
 - [The Art of Screenshake](https://www.youtube.com/watch?v=AJdEqssNZ-U) (Jan Willem Nijman (Vlambeer), 2013). Shows shake as one of about 30 small feedback tweaks that change how a shooter feels, and how much is too much.
 - [Bevy example: 2D screen shake](https://bevy.org/examples/camera/2d-screen-shake/) (Bevy contributors, 2025). Compact open-source implementation of the trauma model, explicitly derived from the Eiserloh talk.
+
+Shipped games:
+
+- **Dreamscaper**: Player hits freeze attacker and target for about 115 ms while effects and camera keep moving, eased in and out by a curve. Shake depends on the kind of attack, and the dodge is invincible from the start, for a generous time. [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4)

@@ -30,6 +30,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Blend window: how hard the edge is. Very small values shimmer at distance.
 - Which channels use the weights: if normals or roughness still cross-fade, the edge looks blurred.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Near the camera the layers blend by their height maps and painted weight with an adjustable sharpness, so one material fills the low spots of the other, and with distance the blend eases into a plain linear one because the small mips of the height maps make height blending blocky.
+
+Signs of the first-try version, to look for in a render or a run:
+- Transitions look like a soft cross-fade up close
+- The same blend turns blocky or speckled in the distance
+- Raising the sharpness leaves hard aliased edges
+
+From [Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile](https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf).
+
 ## Targets and checks
 
 Render the debug view that shows the winning layer as a flat color next to the normal output, and check at a sand-to-rock border that the border follows the stone shapes and not a straight soft line. Check that a pixel painted at weight 1 for one layer shows only that layer (the other three w_i must be exactly 0). Try a high unpainted layer beside three painted layers, empty paint and zero width. Require finite nonnegative weights summing to one and the specified fallback. Measure packed and separate height inputs against plain blending on the target GPU. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -72,3 +83,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Landscape Materials](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-materials-in-unreal-engine) (Epic Games, 2026). The Landscape Layer Blend node with its Weight, Alpha and Height blend types, and the black-spot trap when every layer uses Height Blend.
 - [Shader Design (Terrain3D)](https://terrain3d.readthedocs.io/en/latest/docs/shader_design.html) (Cory Petkovsek, Roope Palmroos and contributors, 2026). A Godot terrain shader explained line by line: splat maps versus an index map of two texture IDs and a blend value per vertex, with measured lookups and VRAM, and where height blending is applied.
 - [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine) (Epic Games, 2026). How Unreal caches the shaded landscape in a virtual texture so road splines and decal-like materials can write into it, the usual answer to blending props into terrain.
+- [Delta Force: Performant High-Quality Terrain and Biome Technology for PC and Mobile](https://media.gdcvault.com/gdc2025/Slides/Jiao_Hang_Delta+Force+Performant.pdf) (Lichuan Wang, Hang Jiao (TiMi Studio Group, Tencent Games), 2025, Slides 66 and 82). Gives a height-blend formula with painted weight and sharpness, then shows it turning blocky in the distance, where high mips lose height precision, and the fade to a linear blend that fixes it.
+
+Shipped games:
+
+- **Far Cry 5**: Ubisoft combines the two masks in one equation where 0 gives the first material, 1 gives the second, and in between the detail mask decides which parts change first. On painted wood, paint flakes off in the cracks between planks first. [The Challenges of Rendering an Open World in Far Cry 5: Blending Materials](https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf)

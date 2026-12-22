@@ -50,8 +50,12 @@ Flat tilemaps can be used as floors or wall panels in VR; there is no sprite lim
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [NesPpu.cpp](https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp) (Mesen 2 contributors, ProcessSpriteEvaluation). Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.
 - [NES Graphics Explained](https://www.youtube.com/watch?v=7Co_8dC2zb8) (NesHacker, 2021). Tiles, palettes, the nametable and the sprite list in one go, put together at the end in a frame of Mega Man.
+- [NesPpu.cpp](https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/NES/NesPpu.cpp) (Mesen 2 contributors, ProcessSpriteEvaluation). Trace the vertical range test and the 32-byte secondary buffer that holds eight four-byte sprite records.
 - [NES / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nes/) (Rodrigo Copetti, Model, memory and graphics). Covers the Famicom launch, work RAM, background tiles and limits on sprites.
 - [Nintendo Entertainment System Documentation](https://raw.githubusercontent.com/camsaul/nesasm/master/nes_technical_documentation.txt) (NES documentation contributors, PPU, Name Tables and Attribute Tables). Check the background layout against the sprite storage.
 - [NES Sprites, OAM, and the Battle for Priority - Behind the Code](https://www.youtube.com/watch?v=8M2V5Pv6_1A) (Displaced Gamers, 2023). How the chip picks its eight sprites for a line, and where the flicker comes from.
+
+Shipped games:
+
+- **Micro Mages**: Small player sprites stay under the line limit and leave tile space. A boss is split into parts that reuse and flip tiles, taking its top from 16 tiles to 4. Levels are tiles built of smaller tiles, 60 bytes a screen instead of 960, and mirroring halves that to 30. [How we fit an NES game into 40 Kilobytes](https://www.youtube.com/watch?v=ZWQ0591PAxM)

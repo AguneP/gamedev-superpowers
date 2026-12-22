@@ -259,5 +259,456 @@
    "where": "Release date",
    "why": "Dates the original game to 1996."
   }
+ ],
+ "saturn-quads": [
+  {
+   "kind": "article",
+   "title": "Sega Saturn Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/sega-saturn/",
+   "where": "Graphics: VDP1, visibility and transparency",
+   "why": "The whole machine, forward mapping, the sort in SGL and the transparency workarounds in shipped games.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "VDP1 User's Manual",
+   "by": "Sega",
+   "year": "1994",
+   "venue": "antime.kapsi.fi",
+   "url": "https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf",
+   "where": "Distorted sprites, anti-aliasing, polygons and color calculation",
+   "why": "Sega's own words on how lines fill a quad, why pixels are written twice and what blending costs."
+  },
+  {
+   "kind": "docs",
+   "title": "VDP2 User's Manual",
+   "by": "Sega",
+   "year": "1994",
+   "venue": "antime.kapsi.fi",
+   "url": "https://antime.kapsi.fi/sega/files/ST-058-R2-060194.pdf",
+   "where": "Scroll screens and rotation",
+   "why": "The second chip, which drew the planes that games used for floors, skies and blending."
+  },
+  {
+   "kind": "article",
+   "title": "Sega Saturn",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sega_Saturn",
+   "where": "Hardware and reception",
+   "why": "Developers' complaints about quads, with links to the interviews they come from."
+  },
+  {
+   "kind": "article",
+   "title": "PlayStation Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/playstation/",
+   "where": "Graphics",
+   "why": "The rival that drew triangles, for a side-by-side view of the two choices."
+  }
+ ],
+ "n64-rdp": [
+  {
+   "kind": "article",
+   "title": "Nintendo 64 Architecture | A Practical Analysis",
+   "by": "Rodrigo Copetti",
+   "year": "",
+   "venue": "www.copetti.org",
+   "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+   "where": "Graphics and Texture memory",
+   "why": "The chips, the three-point filter and what 4 KB did to the games.",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "N64 Programming Manual, 13.8 Texture Memory",
+   "by": "Nintendo",
+   "year": "1999",
+   "venue": "ultra64.ca",
+   "url": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-08.html",
+   "where": "Memory organization and maximum tile sizes",
+   "why": "Nintendo's advice to treat the memory as a cache, with the size limit for every texel format."
+  },
+  {
+   "kind": "docs",
+   "title": "N64 Programming Manual, 13.1 Texture Mapping",
+   "by": "Nintendo",
+   "year": "1999",
+   "venue": "ultra64.ca",
+   "url": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro13/13-01.html",
+   "where": "Overview",
+   "why": "The eight tiles, the split of large images and perspective correction."
+  },
+  {
+   "kind": "docs",
+   "title": "N64 Programming Manual, 12.4 Texture Engine",
+   "by": "Nintendo",
+   "year": "1999",
+   "venue": "ultra64.ca",
+   "url": "https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro12/12-04.html",
+   "where": "Texture tiles and color-indexed textures",
+   "why": "Why palettes must sit in the upper half of the texture memory."
+  },
+  {
+   "kind": "article",
+   "title": "Colour and image format types for the N64",
+   "by": "N64 Squid",
+   "year": "",
+   "venue": "n64squid.com",
+   "url": "https://n64squid.com/homebrew/n64-sdk/textures/image-formats/",
+   "where": "Reference table",
+   "why": "A homebrew table of the largest sizes that fit for each format."
+  }
+ ],
+ "first-raycasters": [
+  {
+   "kind": "code",
+   "title": "HOVTRACE.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C",
+   "where": "FollowWalls and BackTrace",
+   "why": "The wall walk itself, with its corner cases and its overflow escape.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "HOVDRAW.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C",
+   "where": "NewScene, TraceRay, DrawWall and DrawWallList",
+   "why": "Shows the two edge rays, the solid-color walls and the depth list for sprites."
+  },
+  {
+   "kind": "code",
+   "title": "C3_DRAW.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_DRAW.C",
+   "where": "DrawVWall",
+   "why": "The step that turns a wall between two corners into textured columns."
+  },
+  {
+   "kind": "code",
+   "title": "C3_SCALE.C",
+   "by": "id Software",
+   "year": 1991,
+   "venue": "github.com",
+   "url": "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_SCALE.C",
+   "where": "BuildCompScale",
+   "why": "Machine code generated ahead of time to stretch a texture strip to each height."
+  },
+  {
+   "kind": "code",
+   "title": "WL_DR_A.ASM",
+   "by": "id Software",
+   "year": 1992,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM",
+   "where": "pixxloop",
+   "why": "The next step: a ray for every screen column."
+  },
+  {
+   "kind": "article",
+   "title": "Hovertank One",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Hovertank_3D",
+   "where": "Development",
+   "why": "Why the team chose walls only, and when the game shipped."
+  },
+  {
+   "kind": "article",
+   "title": "Catacomb 3-D",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Catacomb_3-D",
+   "where": "Introduction",
+   "why": "Release date, textures and the 2014 source release."
+  }
+ ],
+ "descent-portals": [
+  {
+   "kind": "code",
+   "title": "RENDER.C",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C",
+   "where": "build_segment_list and render_mine",
+   "why": "The breadth-first walk, the windows, the merge and the back-to-front draw.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "SEGMENT.H",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H",
+   "where": "side and segment structures",
+   "why": "Six sides, six neighbors and eight vertices per block."
+  },
+  {
+   "kind": "code",
+   "title": "GAMESEG.C",
+   "by": "Parallax Software",
+   "year": 1995,
+   "venue": "github.com",
+   "url": "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C",
+   "where": "get_seg_masks, trace_segs and find_point_seg",
+   "why": "How the game finds which segment a point is in by crossing sides."
+  },
+  {
+   "kind": "article",
+   "title": "Descent (video game)",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Descent_(video_game)",
+   "where": "Development",
+   "why": "Release dates and why levels are built from deformable cubes."
+  },
+  {
+   "kind": "article",
+   "title": "Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "where": "Portals",
+   "why": "Where portal clipping sat among the options id weighed for Quake."
+  }
+ ],
+ "quake-pvs-build": [
+  {
+   "kind": "code",
+   "title": "FLOW.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C",
+   "where": "RecursiveLeafFlow, ClipToSeperators and BasePortalVis",
+   "why": "The heart of the bake: rough pass, then clipping through chains of portals.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "VIS.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C",
+   "where": "GetNextPortal, CompressRow and LeafFlow",
+   "why": "Work order, the fast option, merging and compression."
+  },
+  {
+   "kind": "code",
+   "title": "QBSP.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C",
+   "where": "ProcessEntity",
+   "why": "The order of the two tree builds, portals, the outside fill and the portal file."
+  },
+  {
+   "kind": "code",
+   "title": "OUTSIDE.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C",
+   "where": "FillOutside",
+   "why": "How a leak is found and traced."
+  },
+  {
+   "kind": "code",
+   "title": "model.c",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
+   "where": "Mod_DecompressVis and Mod_LeafPVS",
+   "why": "Reading a compressed row at run time."
+  },
+  {
+   "kind": "code",
+   "title": "sv_main.c",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c",
+   "where": "SV_FatPVS and SV_WriteEntitiesToClient",
+   "why": "The server uses the same data to pick entities to send."
+  },
+  {
+   "kind": "article",
+   "title": "Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "where": "Precalculating potential visibility",
+   "why": "Why id chose a precomputed set, its size and its overdraw."
+  }
+ ],
+ "quake2-hardware-lightmaps": [
+  {
+   "kind": "code",
+   "title": "gl_rsurf.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c",
+   "where": "GL_RenderLightmappedPoly, R_BlendLightmaps and LM_AllocBlock",
+   "why": "Both draw paths, the atlas packer and how changed lightmaps are uploaded.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "gl_light.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c",
+   "where": "R_BuildLightMap and R_AddDynamicLights",
+   "why": "The CPU work that remains for moving and animated lights."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 2 Source Code Review: OpenGL renderer",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php",
+   "where": "Lightmap management",
+   "why": "Pictures of the atlases and the difference from the software renderer."
+  },
+  {
+   "kind": "code",
+   "title": "r_surf.c",
+   "by": "id Software",
+   "year": 1997,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c",
+   "where": "D_CacheSurface",
+   "why": "The surface cache that the software renderer kept."
+  },
+  {
+   "kind": "article",
+   "title": "Quake II",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Quake_II",
+   "where": "Release and technology",
+   "why": "Release date and native OpenGL support."
+  }
+ ],
+ "quake3-shaders-patches": [
+  {
+   "kind": "code",
+   "title": "tr_curve.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c",
+   "where": "R_SubdividePatchToGrid",
+   "why": "Subdivision by error, row removal and the error table used later.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "tr_shader.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c",
+   "where": "ParseShader, CollapseMultitexture, FinishShader and R_FindShader",
+   "why": "From script text to passes, merging, sort order and defaults."
+  },
+  {
+   "kind": "code",
+   "title": "tr_shade.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c",
+   "where": "RB_StageIteratorGeneric",
+   "why": "One draw per remaining pass over the same vertices."
+  },
+  {
+   "kind": "code",
+   "title": "tr_surface.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c",
+   "where": "LodErrorForVolume and RB_SurfaceGrid",
+   "why": "Choosing rows and columns by distance."
+  },
+  {
+   "kind": "code",
+   "title": "tr_bsp.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c",
+   "where": "R_FixSharedVertexLodError and R_StitchAllPatches",
+   "why": "How cracks between patches are closed at load."
+  },
+  {
+   "kind": "code",
+   "title": "cm_patch.c",
+   "by": "id Software",
+   "year": 1999,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c",
+   "where": "CM_SubdivideGridColumns",
+   "why": "The separate subdivision used for collision."
+  },
+  {
+   "kind": "article",
+   "title": "Quake III Arena Shader Manual, stage directives",
+   "by": "id Software and community authors",
+   "year": "",
+   "venue": "q3map2.robotrenegade.com",
+   "url": "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html",
+   "where": "Whole page",
+   "why": "What each pass keyword does, written for level makers."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 3 Source Code Review: Renderer",
+   "by": "Fabien Sanglard",
+   "year": "",
+   "venue": "fabiensanglard.net",
+   "url": "https://fabiensanglard.net/quake3/renderer.php",
+   "where": "Shaders",
+   "why": "How the shader system sits on fixed-function OpenGL."
+  },
+  {
+   "kind": "article",
+   "title": "Quake III Arena",
+   "by": "Wikipedia contributors",
+   "year": "",
+   "venue": "en.wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/Quake_III_Arena",
+   "where": "Release and source code",
+   "why": "Release date, shader scripts, curved surfaces and the 2005 source release."
+  }
  ]
 }

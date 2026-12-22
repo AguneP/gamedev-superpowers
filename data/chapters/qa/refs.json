@@ -1,0 +1,393 @@
+{
+ "running-a-playtest": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Valve's Approach to Playtesting: The Application of Empiricism",
+   "by": "Mike Ambinder (Valve)",
+   "year": 2009,
+   "venue": "GDC 2009 slides",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ValvesApproachToPlaytesting.pdf",
+   "why": "Treats every design decision as a hypothesis and compares watching, think aloud, interviews, surveys and logged data, with what each gets wrong."
+  },
+  {
+   "kind": "article",
+   "title": "Halo 3: How Microsoft Labs Invented a New Science of Play",
+   "by": "Clive Thompson",
+   "year": 2007,
+   "venue": "WIRED",
+   "url": "https://www.wired.com/2007/08/ff-halo-2/",
+   "why": "Shows a playtest lab at work: video, position maps, and the fixes for lost players, wasted ammunition and tank self-kills."
+  },
+  {
+   "kind": "article",
+   "title": "Thinking Aloud: The #1 Usability Tool",
+   "by": "Jakob Nielsen",
+   "year": 2012,
+   "venue": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+   "why": "How to run a think aloud session, and how prompting a user spoils it."
+  },
+  {
+   "kind": "article",
+   "title": "Why You Only Need to Test with 5 Users",
+   "by": "Jakob Nielsen",
+   "year": 2000,
+   "venue": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+   "why": "The argument for several small rounds over one large one, and what that number does not cover."
+  },
+  {
+   "kind": "article",
+   "title": "RITE Method",
+   "by": "Wikipedia contributors",
+   "year": 2026,
+   "venue": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RITE_Method",
+   "why": "The Microsoft practice of fixing a problem as soon as it and its solution are clear, then testing the fix on the next participant."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Playtest",
+   "by": "Valve",
+   "year": 2026,
+   "venue": "Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/features/playtest",
+   "why": "How to hand a separate playtest build to strangers through Steam, and what it does not provide."
+  },
+  {
+   "kind": "talk",
+   "title": "Playtesting 'God of War'",
+   "by": "Ed Dearien (Santa Monica Studio)",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://www.gdcvault.com/play/1025978/Playtesting-God-of-War",
+   "why": "A large studio's account of how playtests shaped a shipped game."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total."
+  },
+  {
+   "kind": "article",
+   "title": "Best Practices: Five Tips for Better Playtesting",
+   "by": "Vin St. John",
+   "year": 2013,
+   "url": "https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting",
+   "why": "Whom to invite, how to put them at ease, how to word a survey, and why to look at all players together."
+  }
+ ],
+ "bug-reports-and-triage": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Painless Bug Tracking",
+   "by": "Joel Spolsky",
+   "year": 2000,
+   "venue": "Joel on Software",
+   "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+   "why": "The whole life of a bug on one page: steps, expected, actual, how it gets resolved and who may close it."
+  },
+  {
+   "kind": "article",
+   "title": "How to Report Bugs Effectively",
+   "by": "Simon Tatham",
+   "year": 1999,
+   "url": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+   "why": "What a programmer needs from a report, and how to describe what you saw without guessing at the cause."
+  },
+  {
+   "kind": "paper",
+   "title": "What Makes a Good Bug Report?",
+   "by": "Nicolas Bettenburg, Sascha Just, Adrian Schröter, Cathrin Weiß, Rahul Premraj, Thomas Zimmermann",
+   "year": 2007,
+   "venue": "Saarland University technical report",
+   "url": "https://www.st.cs.uni-saarland.de/publications/files/bettenburg-tr-2007.pdf",
+   "why": "A survey of 156 developers: steps to reproduce matter most, and wrong steps and missing information hurt most."
+  },
+  {
+   "kind": "article",
+   "title": "Hard-assed Bug Fixin'",
+   "by": "Joel Spolsky",
+   "year": 2001,
+   "venue": "Joel on Software",
+   "url": "https://www.joelonsoftware.com/2001/07/31/hard-assed-bug-fixin/",
+   "why": "When a bug is not worth fixing, and why crash reports should be collected automatically."
+  },
+  {
+   "kind": "docs",
+   "title": "How to write a good issue report",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "Contributing to Godot",
+   "url": "https://contributing.godotengine.org/en/latest/feedback/issues/issue_report_writing.html",
+   "why": "A live checklist from an engine project: versions, system details and a minimal project that shows the bug."
+  },
+  {
+   "kind": "docs",
+   "title": "The Life of a Bug",
+   "by": "Blender developers",
+   "year": 2026,
+   "venue": "Blender Developer Documentation",
+   "url": "https://developer.blender.org/docs/handbook/bug_reports/a_bugs_life/",
+   "why": "How a large project confirms, rates and schedules reports before anyone fixes them."
+  },
+  {
+   "kind": "article",
+   "title": "Introducing the Quality Assurance Pipeline",
+   "by": "Game Developer community blog",
+   "year": 2018,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline",
+   "why": "The game studio version: find, report, assign, fix and check again, with severity classes."
+  },
+  {
+   "kind": "article",
+   "title": "Friday Facts #366 - The only way to go fast, is to go well!",
+   "by": "kovarex (Wube Software)",
+   "year": 2021,
+   "venue": "Factorio blog",
+   "url": "https://factorio.com/blog/post/fff-366",
+   "why": "Factorio's rule that a found bug gets a test before it gets a fix."
+  },
+  {
+   "kind": "docs",
+   "title": "Defect Severity",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html",
+   "why": "Real bugs sorted by severity, with the reason each one is not a level higher."
+  },
+  {
+   "kind": "docs",
+   "title": "Priority Definitions",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html",
+   "why": "Priority as a promise about when: this release, the next ones, the backlog, or never."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix."
+  }
+ ],
+ "embedded-qa": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Video: Inside BioWare's embedded QA process",
+   "by": "Game Developer",
+   "year": 2019,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/production/video-inside-bioware-s-embedded-qa-process",
+   "why": "A short introduction to how BioWare seats QA analysts in the teams they support, with the talk attached."
+  },
+  {
+   "kind": "talk",
+   "title": "BioWare QA - Partners in Development (Embed Model)",
+   "by": "Tulay Tetiker McNally, Arone Le Bray (BioWare)",
+   "year": 2013,
+   "venue": "GDC 2013",
+   "url": "https://www.gdcvault.com/play/1018976/BioWare-QA-Partners-in-Development",
+   "why": "The challenges, gains and costs of the embedded model, with Mass Effect 3's narrative pipeline as the case."
+  },
+  {
+   "kind": "talk",
+   "title": "BioWare Embedded QA: Your Support Class",
+   "by": "Barbara Klimek (BioWare)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.gdcvault.com/play/1023996/BioWare-Embedded-QA-Your-Support",
+   "why": "Why BioWare kept investing in analysts who work inside development teams."
+  },
+  {
+   "kind": "talk",
+   "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+   "by": "Robert Masella (Rare)",
+   "year": 2019,
+   "venue": "GDC 2019 slides",
+   "url": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf",
+   "why": "How test automation moved routine checks to developers and changed what a much smaller test team did."
+  },
+  {
+   "kind": "talk",
+   "title": "Using Technical Testers to Reduce Cost and Improve Quality in Your Titles",
+   "by": "Greg Derk (Turn 10 Studios)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://www.gdcvault.com/play/1016021/Using-Technical-Testers-to-Reduce",
+   "why": "Forza Motorsport's move to testers with technical skills, discussed with bug and production data."
+  },
+  {
+   "kind": "article",
+   "title": "Evolving Test in the Video Game Industry",
+   "by": "Game Developer community blog",
+   "year": 2014,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/evolving-test-in-the-video-game-industry",
+   "why": "The case against testing as a wall at the end of the pipeline, and for testers in the feature team."
+  },
+  {
+   "kind": "article",
+   "title": "Automated Testing for League of Legends",
+   "by": "Jim Merrill (Riot Games)",
+   "year": 2016,
+   "venue": "Riot Games tech blog",
+   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "why": "What automation left for QA to do: harder destructive testing and stopping defects earlier."
+  }
+ ],
+ "automated-gameplay-tests": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+   "by": "Robert Masella (Rare)",
+   "year": 2019,
+   "venue": "GDC 2019 slides",
+   "url": "https://media.gdcvault.com/gdc2019/presentations/Masella_Robert_AutomatedTestingOf.pdf",
+   "why": "Test sizes, timings, flaky test handling and counts from a shipped online game, with speaker notes."
+  },
+  {
+   "kind": "article",
+   "title": "Automated Testing for League of Legends",
+   "by": "Jim Merrill (Riot Games)",
+   "year": 2016,
+   "venue": "Riot Games tech blog",
+   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "why": "Tests that drive a whole game, why sleeps were banned, and how new tests earn a place in the blocking set."
+  },
+  {
+   "kind": "article",
+   "title": "Friday Facts #366 - The only way to go fast, is to go well!",
+   "by": "kovarex (Wube Software)",
+   "year": 2021,
+   "venue": "Factorio blog",
+   "url": "https://factorio.com/blog/post/fff-366",
+   "why": "Factorio's tests, down to clicking through its interface with simulated input."
+  },
+  {
+   "kind": "talk",
+   "title": "Automated Testing and Instant Replays in Retro City Rampage",
+   "by": "Brian Provinciano (VBlank Entertainment)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.gdcvault.com/play/1021826/Automated-Testing-and-Instant-Replays",
+   "why": "A solo developer's recorded input replayed against a deterministic engine as a whole-game test."
+  },
+  {
+   "kind": "article",
+   "title": "Eradicating Non-Determinism in Tests",
+   "by": "Martin Fowler",
+   "year": 2011,
+   "url": "https://martinfowler.com/articles/nonDeterminism.html",
+   "why": "The causes of flaky tests and the cure for each: isolation, polling, clocks, and quarantine with a limit."
+  },
+  {
+   "kind": "docs",
+   "title": "Automation Test Framework in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine",
+   "why": "Unreal's test types and its rules for tests that do not depend on each other."
+  },
+  {
+   "kind": "docs",
+   "title": "Running tests from the command line (Unity Test Framework)",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "Unity package documentation",
+   "url": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-command-line.html",
+   "why": "The arguments for running Unity tests in CI, including filters, random order and retries."
+  },
+  {
+   "kind": "docs",
+   "title": "GUT Command Line Interface",
+   "by": "GUT contributors",
+   "year": 2026,
+   "venue": "GUT documentation",
+   "url": "https://gut.readthedocs.io/en/latest/Command-Line.html",
+   "why": "Running Godot tests from the command line with a test folder and an exit at the end."
+  }
+ ],
+ "store-review-and-compatibility": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "Review Process",
+   "by": "Valve",
+   "year": 2026,
+   "venue": "Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/store/review_process",
+   "why": "What Steam reviewers do with a build and a store page, and the common reasons they send one back."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Deck and Steam Machine Compatibility Review",
+   "by": "Valve",
+   "year": 2026,
+   "venue": "Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+   "why": "Testable rules for controller support, glyphs, text size and default frame rate."
+  },
+  {
+   "kind": "docs",
+   "title": "Certification tested Xbox requirements for Xbox games",
+   "by": "Microsoft",
+   "year": 2026,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/certification-requirements",
+   "why": "Public test steps with pass and fail examples; the archived copy, so check the current one."
+  },
+  {
+   "kind": "docs",
+   "title": "Top failing test cases",
+   "by": "Microsoft",
+   "year": 2026,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-topfailingtestcases",
+   "why": "Which certification checks fail most, on console and PC, and how to try for them yourself."
+  },
+  {
+   "kind": "docs",
+   "title": "App Review Guidelines",
+   "by": "Apple",
+   "year": 2026,
+   "venue": "Apple Developer",
+   "url": "https://developer.apple.com/app-store/review/guidelines/",
+   "why": "The rules for iPhone, iPad, Mac and other Apple stores; section 2.1 covers completeness and crashes."
+  },
+  {
+   "kind": "docs",
+   "title": "App Review",
+   "by": "Apple",
+   "year": 2026,
+   "venue": "Apple Developer",
+   "url": "https://developer.apple.com/distribute/app-review/",
+   "why": "Review times and the problems that stop most submissions."
+  },
+  {
+   "kind": "docs",
+   "title": "Use a pre-launch report to identify issues",
+   "by": "Google",
+   "year": 2026,
+   "venue": "Play Console Help",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9842757?hl=en",
+   "why": "Google Play's automatic run on test devices, and the game loop a game needs to get one."
+  },
+  {
+   "kind": "docs",
+   "title": "Getting your game ready for Steam Deck and Steam Machine",
+   "by": "Valve",
+   "year": 2026,
+   "venue": "Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/steamdeck/recommendations",
+   "why": "Advice past the pass mark: mixed input, graphics settings per device, offline play and aspect ratios."
+  }
+ ]
+}

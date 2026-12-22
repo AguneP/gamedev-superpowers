@@ -42,6 +42,26 @@
    "why": "Compare layers, masks and query types before wiring combat triggers.",
    "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
+  },
+  {
+   "kind": "talk",
+   "title": "Dreamscaper: Killer Combat on an Indie Budget",
+   "by": "Ian Cofino (Afterburner Studios)",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+   "why": "Boxes bent for feel in an action game: generous for the player's attacks, precise for the enemies', and a separate one per target type, so a projectile lands easily without catching on scenery.",
+   "where": "Minutes 34 to 36"
+  },
+  {
+   "kind": "talk",
+   "title": "Forgiveness Mechanics: Reading Minds for Responsive Gameplay",
+   "by": "Seth Coster (Butterscotch Shenanigans)",
+   "year": 2020,
+   "venue": "GDC 2020",
+   "url": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+   "why": "Shaping boxes in the player's favor: hazards smaller than their art, the area that counts for a stomp larger than the enemy, and a pinched movement box that does not snag on ledges.",
+   "where": "Minutes 16 to 26"
   }
  ],
  "raycasting": [
@@ -279,6 +299,16 @@
    "why": "Compare broad phases and inspect the material rules for friction and bounce.",
    "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
+  },
+  {
+   "kind": "paper",
+   "title": "Efficient Large-Scale Sweep and Prune Methods with AABB Insertion and Removal",
+   "by": "Daniel J. Tracy, Samuel R. Buss, Bryan M. Woods",
+   "year": 2009,
+   "venue": "IEEE VR 2009",
+   "url": "https://mathweb.ucsd.edu/~sbuss/ResearchWeb/EnhancedSweepPrune/SAP_paper_online.pdf",
+   "doi": "10.1109/VR.2009.4811022",
+   "why": "What to do when objects are created and destroyed in a large world: segmented interval lists add and remove boxes without re-sorting whole axes, compared in tests with other sweep and prune variants and octrees."
   }
  ],
  "separating-axis": [
@@ -303,6 +333,16 @@
    "why": "Compare shape casts, distance queries, manifolds and time of impact.",
    "kind": "docs",
    "url": "https://box2d.org/documentation/md_collision.html"
+  },
+  {
+   "kind": "talk",
+   "title": "Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra",
+   "by": "Dirk Gregorius (Valve)",
+   "year": 2013,
+   "venue": "GDC 2013",
+   "url": "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The",
+   "why": "The test between 3D convex shapes: overlaying their Gauss maps shows which pairs of edges can give a separating axis, the step that 2D explanations never need.",
+   "where": "The Gauss maps start around minute 18, at slide 29"
   }
  ],
  "kinematic-controller": [
@@ -349,6 +389,16 @@
    "facts": [
     "platform_floor_layers selects the floor bodies that act as moving platforms and propagate their velocity (all by default); platform_on_leave chooses between adding the platform's velocity on leaving, adding it without downward motion, or doing nothing."
    ]
+  },
+  {
+   "kind": "talk",
+   "title": "Understanding Constraints",
+   "by": "Erin Catto (Blizzard)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+   "why": "Two ways to move a character against several surfaces: clipping velocity, which suffers from precision error, and solving for position against planes collected with shape casts, with the sharp corner where that converges slowly.",
+   "where": "Slides 57 to 62"
   }
  ],
  "conservative-advancement": [

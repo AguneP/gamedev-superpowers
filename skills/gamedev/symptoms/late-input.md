@@ -6,6 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Where engines come from
+
+- scripts update in the wrong order and something lags a frame behind: [What a game engine does](../lessons/what-a-game-engine-does.md)
+
+## What a game is made of
+
+- the game freezes while it waits for input: [Turns, real time and hybrids](../lessons/time-space-and-game-logic.md)
+
 ## Game design
 
 - players press buttons twice; rhythm inputs feel off on TVs; online shooting feels unresponsive: [Feedback latency](../lessons/feedback-latency.md)
@@ -49,6 +57,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - your own character responds a ping-length after you press a key; movement feels fine on LAN but terrible at 100 ms: [Client-side prediction and reconciliation](../lessons/client-prediction.md)
 - input feels delayed by a fixed amount even on a LAN: [Deterministic lockstep and input replays](../lessons/deterministic-lockstep.md)
 - online inputs feel delayed: [Rollback netcode](../lessons/rollback-netcode.md)
+- a shield or parry was pressed in time and did not count: [Who shot first: Halo: Reach networking](../lessons/who-shot-first.md)
 
 ## VR
 

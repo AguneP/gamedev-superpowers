@@ -25,6 +25,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Vertex fetch: scattered reads in the resolve can cost more than the G-buffer saved.
 - Gradients: a wrong derivative shows up as blur or noise at triangle borders.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: The first pass writes only depth, cluster and triangle IDs; each material then runs once over the screen, limited to its own pixels by a material depth buffer and culled in coarse tiles so absent materials cost little, and texture derivatives are computed analytically from the triangle so mips do not break at triangle, seam and object edges.
+
+Signs of the first-try version, to look for in a render or a run:
+- Sparkling or blurry lines along silhouettes and UV seams
+- Material cost grows with the number of materials even when they are off screen
+- Blended or displaced surfaces are missing
+
+From [A Deep Dive into Nanite Virtualized Geometry](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf).
+
 ## Targets and checks
 
 Compare a reference G-buffer at silhouettes, alpha cutouts and skinned poses. Time visibility and resolve together. Runnable recipes: [visual](../../game-verify/visual.md).

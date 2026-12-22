@@ -20,6 +20,30 @@ RTS and other games with many units and few players, fighting games (with rollba
 
 Don't use lockstep for games with many players, join-in-progress, hidden information that clients must not see, or physics and animation you can't make deterministic (built-in PhysX, Chaos, Unity's Animator). With few players and moderate state, server-authoritative sync plus client prediction is much easier. Don't use floats in the simulation and hope for the best: use fixed-point or restrict to one build and one CPU type. Adding determinism to an existing game with a built-in physics engine is a rewrite, not a patch.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Input delay: turns ahead and turn length, fixed or adapted
+- How fast the delay rises and falls
+- What goes over the wire: commands only, plus how they are resent
+- Determinism: math, random streams, iteration order, anything local read by the simulation
+- Divergence detection: what is hashed and how often
+- Local response to a click before the command executes
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Age of Empires sends only commands and schedules each two communication turns ahead, typically 200 ms per turn, so the game keeps simulating while messages travel. The turn length follows the slowest machine and the longest ping, rising quickly on a spike and settling back slowly, because players accepted a steady delay far better than one that jumped: they did not notice 250 ms of command latency in an RTS, found 250 to 500 ms very playable, and a constant 500 ms felt better than one swinging between 80 and 500. Checksums over world, objects, pathfinding and targeting caught divergence, which ends the game.
+
+Signs of the first-try version, to look for in a render or a run:
+- The game stops and starts while it waits for each turn's messages
+- Command delay swings from short to long from one click to the next
+- No checksum is compared, so two machines drift apart unnoticed
+- A single extra random call for a sound or an effect changes the simulation on one machine
+- One slow machine or one lost packet freezes everyone with no adjustment of the turn
+
+From [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond).
+
 ## Targets and checks
 
 Run two instances with the same seed and inputs, checksum the full game state every tick (or every 10 ticks), and stop on the first mismatching tick with a state dump. Run it for 100,000 ticks, then across debug and release builds, different machines and different CPUs. Replay a recorded input log in a fresh process and compare the final hash with the live run. Fuzz it: random inputs with random frame stalls on one client must still give matching hashes. Search the simulation code for banned APIs: delta time, system time, unseeded random, hash-map iteration, float maths. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
@@ -46,13 +70,14 @@ Lockstep's input delay is felt more in VR, but head and hand tracking should nev
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond) (Paul Bettner, 2001). How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.
+- [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond) (Paul Bettner, Mark Terrano, 2001). How Ensemble Studios synced large armies over modems by sending only commands, scheduling them two communication turns ahead, chasing desyncs with checksums, and stopping the game when a client went out of sync.
 - [DOOM source: d_net.c — lockstep netplay](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/d_net.c) (id Software, 1997). Peers swap only ticcmds kept in a BACKUPTICS ring buffer; no game tic runs until every player's input for it has arrived.
 - [DOOM source: g_game.c — demos and consistency check](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c) (id Software, 1997). Demos record each tic's ticcmd; in netgames each command carries a consistancy value (player x position or the random index) and a mismatch stops the game with 'consistency failure'.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018). Book-length walkthrough of DOOM's engine and the early-90s PC it had to run on, including the 35 Hz tic loop and input-only netplay.
 - [Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/) (Glenn Fiedler, 2014). Networks a physics simulation by sending only inputs, with a playout delay buffer to hide jitter; shows why it only works if the simulation is exactly deterministic.
 - [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/) (Glenn Fiedler, 2010). Collects what developers report about getting identical float results across machines: same compiler, same instruction set and controlled FPU settings, or switch to fixed point.
 - [GGPO: Good Game, Peace Out Rollback Network SDK](https://github.com/pond3r/ggpo) (GroundStorm Studios, 2019). Rollback on top of a deterministic simulation: predict remote inputs, run ahead, and re-simulate when the real inputs arrive.
+- [Cheat-Proof Playout for Centralized and Distributed Online Games](https://forensics.umass.edu/pubs/baughman.infocom01.pdf) (Nathaniel E. Baughman, Brian Neil Levine, 2001). What a peer can cheat at when everyone waits for everyone's moves, and protocols with provable guarantees against it, with their cost in speed.
 
 Shipped games:
 

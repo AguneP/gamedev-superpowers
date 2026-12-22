@@ -32,6 +32,15 @@
    "year": 2024,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-commands-reference",
    "why": "A searchable list of built-in commands, a good model for naming and grouping your own."
+  },
+  {
+   "kind": "talk",
+   "title": "In-Game Debugging and Visualization Tools",
+   "by": "David \"Rez\" Graham (Electronic Arts)",
+   "year": 2012,
+   "venue": "GDC 2012",
+   "url": "https://www.gdcvault.com/play/1015714/In-Game-Debugging-and-Visualization",
+   "why": "What debug tools need beyond typed commands: presenting data so the problem can be found, keeping its history, changing game state, and keeping the tools modular. GDC Vault shows the session summary."
   }
  ],
  "debug-visualization": [
@@ -393,6 +402,129 @@
    "venue": "GDC 2017",
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
+  }
+ ],
+ "crash-reporting": [
+  {
+   "first": true,
+   "kind": "docs",
+   "title": "Crashpad Overview Design",
+   "by": "Crashpad authors",
+   "year": 2025,
+   "venue": "Chromium source",
+   "url": "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md",
+   "why": "Why capture runs in another process, what goes in a snapshot, the cases that leave no report, throttling and consent."
+  },
+  {
+   "kind": "docs",
+   "title": "Getting started with Breakpad",
+   "by": "Breakpad authors",
+   "year": 2025,
+   "venue": "Chromium source",
+   "url": "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md",
+   "why": "The three parts of the pipeline, client, symbol dumper and processor, and what a minidump holds."
+  },
+  {
+   "kind": "docs",
+   "title": "MiniDumpWriteDump function",
+   "by": "Microsoft",
+   "year": 2024,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump",
+   "why": "The Windows call and why to make it from another process."
+  },
+  {
+   "kind": "docs",
+   "title": "Custom Symbol Stores and Symbol Servers",
+   "by": "Microsoft",
+   "year": 2024,
+   "venue": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers",
+   "why": "How debuggers find the symbols that match a module."
+  },
+  {
+   "kind": "docs",
+   "title": "Crash Reporting in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine",
+   "why": "What a report contains, packaging the reporter client and adding game data."
+  },
+  {
+   "kind": "docs",
+   "title": "Sentry for Godot Engine",
+   "by": "Sentry",
+   "year": 2026,
+   "venue": "Sentry Docs",
+   "url": "https://docs.sentry.io/platforms/godot/",
+   "why": "A hosted option for Godot: which platforms get native crashes and script errors."
+  },
+  {
+   "kind": "article",
+   "title": "Whose bug is this anyway?!?",
+   "by": "Patrick Wyatt",
+   "year": 2012,
+   "venue": "Code of Honor",
+   "url": "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway",
+   "why": "Crash reports from Guild Wars players, compiler surprises and the hardware failures hiding among them."
+  }
+ ],
+ "asset-pipeline-at-scale": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "The Witcher 3: Optimizing Content Pipelines for Open-World Games",
+   "by": "Martin Thorzen",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=p8CMYD_5gE8",
+   "why": "A content database over the built world: how it was made, what it found and what the author would change."
+  },
+  {
+   "kind": "talk",
+   "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
+   "by": "Brandon Moro",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+   "why": "A dependency-graph pipeline for several studios, and where it bends the rules for iteration. The page gives a summary."
+  },
+  {
+   "kind": "talk",
+   "title": "Asset Systems and Scalability",
+   "by": "Chris Butcher",
+   "year": 2016,
+   "venue": "HandmadeCon 2016",
+   "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+   "why": "How and why the Destiny 1 pipeline was built. The timestamped episode guide shows where each problem is discussed."
+  },
+  {
+   "kind": "talk",
+   "title": "Pipeline Support for Feature Branches in 'Destiny'",
+   "by": "Pete Kugler",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches",
+   "why": "What branches ask of build and data caching and of content merging. The page gives a summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Derived Data Cache in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+   "why": "A hierarchy of caches from local to shared, and why derived data stays out of source control."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to Unity Accelerator",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/UnityAccelerator.html",
+   "why": "A team cache for imports, shader variants and texture compression."
   }
  ]
 }

@@ -78,3 +78,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
   - Verified fact: Variable height uses a hold window, not a cut: for VarJumpTime = 0.2 s after launch, holding jump keeps the upward speed at the launch speed, and releasing ends the window at once.
 - [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (Mark Brown (Game Maker's Toolkit), 2022). Playable: change jump height, duration and fall gravity while you play and see the arc.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Case study: Super Mario Brothers (measured jump and gravity values)). Frame measurements of a classic jump with different rising and falling gravity.
+
+Shipped games:
+
+- **Psychonauts 2**: Raz's jump is split into launch, two float and fall phases, tuned apart. The shipped ground jump uses 1.45 times default gravity on the way up, 0.26 while floating and 1.5 in the drop. [Behind the Code: Designing Raz's Jump](https://www.doublefine.com/news/devin-article-raz-jump)

@@ -20,6 +20,32 @@ Use it for walkable fields where the player sees silhouettes up close: third-per
 
 Do not draw per-blade grass in a top-down, isometric or far-camera game: ground texture plus instanced clumps looks identical and costs a fraction. On weak mobile GPUs or an integrated GPU, cap yourself to terrain details or cross-quad cards. If grass never moves or the player never walks through it, skip trample and interaction entirely. And do not tie gameplay to blade visibility; keep a coverage map for stealth.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- blade density and draw distance: how full the field reads, against vertex and overdraw cost
+- vertices per blade near and far: silhouette smoothness against vertex cost
+- clumping: whether height, facing and color vary in patches or evenly
+- wind noise scale, speed and per-blade phase: whether gusts travel or everything nods together
+- blade shading normal, gloss by distance and base-to-tip color: depth near, glitter far
+- far representation: what the ground shows where blades stop
+- shadows: what grounds the field without drawing every blade into the shadow map
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Blades are individual curves culled per tile on the GPU and drawn indirectly, with fewer vertices and fewer blades in far tiles and a blend between the two levels. Blades gather in clumps that share height and facing, a scrolled noise field moves gusts across them with a different phase on each blade, edge-on blades are thickened, the color darkens toward the root, and far away the normals move toward the clump's and gloss drops before the ground texture takes over.
+
+Signs of the first-try version, to look for in a render or a run:
+- The field looks like an even lawn or golf turf
+- Distant grass glitters or breaks into noise
+- Blades appear or vanish in a visible line as the camera moves
+- The whole field bends in one phase
+
+Measured cost: Ghost of Tsushima on PS4: just over one million blades considered, about 83,000 drawn, about 2.5 ms.
+
+From [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y).
+
 ## Targets and checks
 
 Print blades after culling, vertices drawn and draw calls per frame: the draw count should stay in the single digits and blades should fall as the camera rises or looks at the sky. Capture the GPU time for the grass passes at the target resolution and set a budget (start with 1.5 to 3 ms for the whole field on your lowest target); halve the density and the time should drop roughly in proportion, or overdraw is the real cost. Stand still and screenshot twice: the pixel difference with wind off must be zero (no random flicker). Walk a circle in the field, then check the trample texture: the trail should fade over the chosen half-life and not swim when you move. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -66,3 +92,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Grass and other details (Terrain)](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html) (Unity Technologies, 2026). The built-in route: Instanced Mesh detail mode, Grass mesh and Grass Texture modes, noise seed and spread, and the density and distance settings.
 - [Grass Quick Start in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine) (Epic Games, 2026). Landscape Grass Types, Grass Varieties and the Landscape Grass Output node that spawns instances from landscape layers.
 - [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html) (Godot Engine contributors, 2026). The Godot instancing node: instance_count, visible_instance_count, per-instance custom data and the transform format.
+
+Shipped games:
+
+- **Ghost of Tsushima**: A compute shader writes data for each blade, and each blade is a Bézier curve with 15 vertices near the camera and 7 farther away. A scene considers just over a million blades and draws about 83,000 in about 2.5 ms. Blades are grouped into Voronoi clumps, because random variation alone looked like a golf course. [Procedural Grass in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=Ibe1JBF5i5Y)

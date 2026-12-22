@@ -31,6 +31,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Random offsets or hex cells: remove the repeat itself, for two or three times the samples.
 - Gradients: lines at cell borders come from these, not from the texture.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Each terrain layer is rotated by a different amount from vertex to vertex and blended, so the repeat grid cannot be followed, and a second, magnified sample of the same albedo and normal takes over with distance so far ground keeps large-scale detail instead of collapsing into one color.
+
+Signs of the first-try version, to look for in a render or a run:
+- A grid of repeats is visible from a height
+- The far ground is one flat color
+- Every layer is sampled four times even where the rotation adds nothing
+
+From [Large Scale Terrain Rendering in Call of Duty](https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf).
+
 ## Targets and checks
 
 First render a flat numbered or checker test texture on the surface to see tile borders and rotation directly, and confirm there is no thin line at any border (compare neighboring pixels across a border; a mip bug shows as a 1-pixel bright line). Then take a screenshot of open ground at the farthest visible distance with the technique on and off, and compute the autocorrelation of the luminance: the peak at the tile period should drop by at least half (a starting threshold, not a law). Record GPU time: expect the sample count to rise by the number of extra fetches, 2x or 3x. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -79,3 +90,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) (Unity Technologies, 2026). Relative GPU cost of the same terrain with simple, rotation, procedural and hex break-up (hex is about 3 to 4 times the cost of the basic shader).
 - [Terrain3DMaterial](https://terrain3d.readthedocs.io/en/latest/api/class_terrain3dmaterial.html) (Terrain3D contributors, 2026). Godot's ready-made options: macro variation noise, dual scaling by camera distance, and the per-texture detiling settings on the texture asset.
 - [Free tool: Hextile for Houdini and Unreal Engine](https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/) (Jim Thacker, CG Channel, 2023). Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look.
+- [Large Scale Terrain Rendering in Call of Duty](https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf) (Stephane Etienne, 2023). How a shipped series hides terrain tiling with per-vertex rotation and magnified UVs, and what the rotation costs.
+
+Shipped games:
+
+- **Call of Duty**: Each terrain vertex gets one of 16 rotations, chosen from its world position, and the material is sampled with rotated UVs. The team calls it tile hiding and found it very effective. [Large Scale Terrain Rendering in Call of Duty](https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf)

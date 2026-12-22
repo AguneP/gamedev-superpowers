@@ -6,6 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- A muzzle flash stalls the frame: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
+
+## What a game is made of
+
+- the game freezes while it waits for input: [Turns, real time and hybrids](../lessons/time-space-and-game-logic.md)
+
 ## Systems design
 
 - progress stalls with no way to earn: [Resource flow diagrams (Machinations)](../lessons/resource-flow-diagrams.md)
@@ -21,6 +29,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Physics engines
 
 - A pendulum freezes at the top of its arc: [Sleeping and simulation islands](../lessons/simulation-islands.md)
+- frame spikes when a level streams in; raycasts stall waiting for the physics thread: [Multicore physics](../lessons/multicore-physics.md)
 
 ## Animation
 
@@ -43,6 +52,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Architecture
 
 - hitches when many entities change type at once (adding/removing components): [Entity Component System (ECS)](../lessons/entity-component-system.md)
+- network spikes when players click repeatedly: [A simulation built for the network](../lessons/lockstep-architecture.md)
 
 ## Tools & pipeline
 
@@ -68,4 +78,5 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Multiplayer
 
+- the game stalls when the opponent's connection dips: [Using a rollback library: GGPO](../lessons/using-ggpo.md)
 - freeze at zone border; seamless travel stalls: [Server transfer](../lessons/server-transfer.md)

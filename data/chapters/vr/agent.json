@@ -28,7 +28,17 @@
    "Missed frames: an old picture stays up for one more refresh, which feels like latency; check the missed-frame counter first.",
    "GPU queue: every extra queued frame adds one refresh, 11 ms at 90 Hz.",
    "Frame time: a shorter frame means a shorter prediction, so smaller errors when a turn starts or reverses."
-  ]
+  ],
+  "bar": {
+   "shipped": "Valve keeps the time from predicted pose to photons short and accurate: it re-predicts head and controller transforms and updates the global constants right before submitting, and starts submitting to the GPU 2 ms before vsync (a running start), which regains 1.5 to 2.0 ms of GPU time at the price of predicting that much further ahead.",
+   "tells": [
+    "The pose is read at the start of the frame and reused for rendering",
+    "Controllers lag the head or the real hand",
+    "The GPU sits idle at the start of each frame waiting for commands",
+    "Prediction time was never written down or checked"
+   ],
+   "source": "Advanced VR Rendering"
+  }
  },
  "vr-comfort": {
   "prompt": "Ship comfort options on by default and let players turn them off: snap turn (30° or 45° steps, no animation) with smooth turn as an option, a movement vignette that fades in with speed, teleport as a locomotion choice with a fade under 0.2 s, constant-speed movement with instant starts and stops, no camera bob, and never rotate, shake or move the camera without player input.",
@@ -207,7 +217,25 @@
    "SPI",
    "UNITY_VERTEX_OUTPUT_STEREO",
    "render both eyes"
-  ]
+  ],
+  "levers": [
+   "How the second eye is drawn: twice, instanced or multiview",
+   "Hidden-area mesh, which removes pixels before shading",
+   "What is shared between eyes: culling, shadows, simulation",
+   "Passes and effects that still run once per eye",
+   "Eye buffer resolution and MSAA, which often outweigh the draw call saving",
+   "Whether the frame is CPU or GPU bound: instancing mostly helps the CPU"
+  ],
+  "bar": {
+   "shipped": "Valve's The Lab draws both eyes by instancing the geometry, which takes half the API calls of submitting the scene twice and keeps vertex and texture reads coherent. It also stencils out the pixels the lenses can never show, about 17% of the fill, and trims the distortion mesh by another 15% of its pixels.",
+   "tells": [
+    "The frame capture shows every draw call twice, one per eye",
+    "The corners of each eye buffer are fully shaded though the lens never shows them",
+    "A geometry shader is used to duplicate triangles for the second eye"
+   ],
+   "cost": "At 1512x1680 per eye and 90 Hz the stencil mesh takes the pixel load from 457 to 378 million per second.",
+   "source": "Advanced VR Rendering"
+  }
  },
  "foveated-rendering": {
   "prompt": "Enable foveated rendering through the platform's API (variable rate shading, fragment density maps or the vendor's foveation levels), start at the medium level, use eye-tracked foveation where the headset has it, keep text and HUD out of the low-rate rings, and verify by capturing the shading-rate image and by glancing at the edges in the headset for shimmer.",
@@ -236,7 +264,25 @@
    "fragment density map",
    "gaze-tracked rendering",
    "Tier 2 VRS"
-  ]
+  ],
+  "levers": [
+   "Radius and shape of the full-resolution region",
+   "Method: variable rate shading, fragment density map, density masking or layered resolution",
+   "Fixed or following the eyes, and the tracker's latency",
+   "Content at the edge: text and thin lines show it first",
+   "Pixel shader cost: cheap shaders leave nothing to save",
+   "Cost of reconstruction, and whether temporal shimmer appears"
+  ],
+  "bar": {
+   "shipped": "Valve saves shading at the edge of each eye without eye tracking by skipping 2x2 pixel blocks in a checkerboard outside the center and filling them from their neighbors in a reconstruction pass. In Aperture Robot Repair that saved 5 to 15%, and more on low-end GPUs; where reconstruction costs more than the skipped pixel shading there is no gain.",
+   "tells": [
+    "The edge saves shading on paper and the frame time does not move",
+    "A visible checker or crawl at the edge because skipped blocks are not reconstructed",
+    "The same reduced rate is used in the center of the view"
+   ],
+   "cost": "5 to 15% GPU performance saved in Aperture Robot Repair.",
+   "source": "Advanced VR Rendering Performance"
+  }
  },
  "reprojection": {
   "prompt": "Treat reprojection as a safety net, not a frame rate: budget every frame to finish under the display refresh (11.1 ms at 90 Hz, 8.3 ms at 120 Hz) with ~1 ms spare, submit the predicted head pose and depth (and motion vectors where the platform supports it) with every frame, and track missed and reprojected frames in your performance capture. If the game cannot hold the rate, drop to a half-rate mode the platform reprojects deliberately (e.g. 60→120 Hz) rather than missing frames at random.",
@@ -267,7 +313,25 @@
    "judder",
    "missed frames VR",
    "late latching"
-  ]
+  ],
+  "levers": [
+   "What is reprojected: rotation only, position with depth, or motion vectors",
+   "When: only on a miss, or a fixed half rate",
+   "What moves in the view: near objects, hands, locomotion",
+   "Draw and dispatch length, which sets when the warp can cut in",
+   "Layers for text and panels, resampled apart from the scene",
+   "Frame timing and prediction time"
+  ],
+  "bar": {
+   "shipped": "Valve treats reprojection as the last safety net for a missed frame, not as a way to make budget: rotation-only reprojection is acceptable for a single miss, while moving the head, animation and objects in tracked hands show judder as a double image. Where a GPU cannot reproject asynchronously, the app asks for a steady half rate and reprojects every other frame. An asynchronous warp also needs the long passes split, such as tiled post-processing, so it can cut in before vsync.",
+   "tells": [
+    "Frame times show the app missing vsync for long stretches and relying on the runtime",
+    "A double image on hands, held objects or moving characters",
+    "The frame rate swings between full and half rate",
+    "One long full-screen pass blocks the warp and the old frame is shown unwarped"
+   ],
+   "source": "Advanced VR Rendering Performance"
+  }
  },
  "vr-frame-budget": {
   "prompt": "Budget every VR frame at 1000 / refresh ms minus 1–2 ms of margin for the compositor and spikes, separately for CPU and GPU. Use single-pass (multiview) stereo, fixed or eye-tracked foveation, and 4× MSAA instead of TAA and heavy post-processing on mobile. Add adaptive resolution that lowers render scale when GPU time exceeds about 85% of budget and raises it below about 70%, waiting two frames after each change because GPU timings arrive late; stop at about 0.8 if the game has text to read. Profile on the headset with the platform tools (OVR Metrics Tool, SteamVR frame timing) and track stale or reprojected frames per minute.",
@@ -293,6 +357,71 @@
    "GPU bound",
    "OVR Metrics Tool",
    "multiview"
-  ]
+  ],
+  "levers": [
+   "Frame time of CPU and of GPU, measured apart",
+   "Resolution scale and MSAA level",
+   "Thresholds and waiting time of the adaptive controller",
+   "Pixel savings: hidden-area mesh, radial density masking, foveation",
+   "Shader and overdraw cost in the worst view",
+   "Safety net: reprojection, which hides a miss at a cost in judder"
+  ],
+  "bar": {
+   "shipped": "Valve's Aperture Robot Repair changes quality from GPU timings instead of fixing it for one card. It aims for 70 to 90% of the 11.1 ms frame: past 90% it drops two levels at once, it raises one level only after three frames under 70%, and it predicts a spike from the last two frames. The levels trade MSAA, resolution scale from 1.4 down to 0.65 and radial density masking, so a low-end card holds frame rate and a strong one gets a sharper picture.",
+   "tells": [
+    "The frame rate is met on the development GPU only, with one fixed quality",
+    "A heavy view drops frames for as long as the player looks at it",
+    "Quality jumps up and down every few frames",
+    "Text becomes unreadable when the resolution scales down",
+    "Reprojection is what keeps the game at frame rate on supported hardware"
+   ],
+   "source": "Advanced VR Rendering Performance"
+  }
+ },
+ "vr-stereo-tricks": {
+  "prompt": "1) Hidden area: take the mesh from the runtime (xrGetVisibilityMaskKHR or the engine's occlusion mesh option), draw it first for each eye to stencil or near depth, and make full-screen passes respect it or use the same mesh. 2) Adaptive quality: a table of levels, each a pair of MSAA and resolution scale, with a default in the middle and a floor where text is still readable. Read GPU frame time from the XR runtime. Above 90% of the frame interval, drop two levels; above 85% with a linear extrapolation over 90%, drop two; below 70% for three frames, raise one; wait two frames after any change. Change the viewport inside a target allocated at the largest size, never reallocate during play. 3) Only if pixel shading still dominates and no foveation is available, mask 2 x 2 blocks in a checker pattern outside a radius and reconstruct. Log level, GPU time and missed frames.",
+  "symptoms": [
+   "VR game drops frames when the player leans into something",
+   "VR frame time varies a lot between scenes and headsets",
+   "VR GPU bound on pixel shading",
+   "Text gets blurry when dynamic resolution kicks in"
+  ],
+  "engines": {
+   "unity": "XRSettings.useOcclusionMesh is on by default; keep it. Scale with XRSettings.renderViewportScale or eyeTextureResolutionScale; renderViewportScale does not support deferred rendering.",
+   "unreal": "Turn on Instanced Stereo, and use image-based variable rate shading with vr.VRS.HMDFixedFoveationLevel where the hardware supports it.",
+   "godot": "Add an OpenXRVisibilityMask node under the XR camera, and use the xr/openxr/foveation_level and foveation_dynamic project settings where supported."
+  },
+  "vr": "This lesson is VR only. Check every step in the headset: a wrong mask shows as black edges when the eye moves, and a ladder that changes too often shows as pulsing sharpness.",
+  "avoid": "Do not mask the spectator view or a recording with the same mesh. Do not switch off shadows or specular highlights on the fly to save time, which players see at once. Do not let the interface render at the scaled resolution if the platform offers a separate layer for it.",
+  "verify": "Show the mask in a debug color and compare shaded pixel counts with it on and off. Drive a synthetic load up and down and plot the level against GPU time: it should fall within a frame or two of a spike, climb slowly and not oscillate at a steady load. Read the smallest in-game text at the lowest level.",
+  "terms": [
+   "hidden area mesh",
+   "visibility mask",
+   "occlusion mesh",
+   "stencil mask",
+   "radial density masking",
+   "adaptive quality",
+   "dynamic resolution",
+   "GPU timer"
+  ],
+  "levers": [
+   "Hidden-area mask: pixels outside the lens",
+   "Resolution scale: every shaded pixel, and text sharpness",
+   "MSAA level: edge quality and memory",
+   "Density mask or foveation: shading at the edge of view",
+   "Shader and lighting cost: what none of these reduce per pixel",
+   "Draw calls and CPU time: a CPU-bound frame gets nothing from fewer pixels"
+  ],
+  "bar": {
+   "shipped": "The hidden-area mesh is drawn, quality follows measured GPU time with headroom left for the runtime, and reprojection is only the safety net.",
+   "tells": [
+    "Corners of the eye texture are fully shaded in a capture",
+    "One fixed resolution for every GPU",
+    "Quality that climbs and falls every other frame",
+    "Frame rate held by reprojection during ordinary play"
+   ],
+   "cost": "Vlachos reported 17% fewer shaded pixels from the stencil mesh at 1512 x 1680 per eye, 5 to 15% saved by density masking in Aperture Robot Repair, and a 90% high threshold leaving about 1 ms of each 90 Hz frame idle for other processes.",
+   "source": "Advanced VR Rendering Performance (slides)"
+  }
  }
 }

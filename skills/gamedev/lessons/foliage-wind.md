@@ -20,6 +20,30 @@ Use it for trees, bushes, vines, banners and grass: any plant repeated hundreds 
 
 Do not build a three-layer wind system for a game whose trees are few, far away or low-poly: one sine lean about the root with a per-instance phase is enough and nobody will miss the rest. Do not use vertex wind where the wind has to touch gameplay, ropes or physics; keep a CPU wind field and sample it. For hero trees, use SpeedTree or Pivot Painter data instead of hand-painting weights. If you are on Nanite meshes in Unreal, WPO wind has a real culling cost, so look at Nanite skinning first.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- wind direction and strength over time: whether gusts are visible crossing the scene
+- trunk, branch and leaf amplitudes: which scale of motion dominates
+- per-plant and per-branch phase: whether neighbors move in lockstep
+- bend axis and length preservation: whether plants rotate from their pivots or stretch
+- interaction displacement: whether characters push grass and branches
+- coverage: which plants, LODs and impostors move at all
+- shadow and motion vector passes: whether they use the same displaced position
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Grass, bushes, trees and most tree impostors read one wind, whose strength varies with scrolling noise so that gusts can be seen travelling. Trees bend on a three-level branch hierarchy in the vertex shader with a phase hashed from position, and a displacement buffer around the camera lets the player push grass and branches aside.
+
+Signs of the first-try version, to look for in a render or a run:
+- Every plant sways in the same phase
+- Grass moves while trees or distant trees stand still
+- The player walks through branches that do not react
+- Leaves wobble while the branch under them stays rigid
+
+From [Blowing from the West: Simulating Wind in 'Ghost of Tsushima'](https://gdcvault.com/play/1027350/Blowing-from-the-West-Simulating).
+
 ## Targets and checks
 
 With only the trunk layer on, print the distance of every vertex from the root before and after bending for wind strengths from 0 to the maximum: the ratio must stay within 1 percent of 1.0, and the trunk base must not move at all. With only the branch layer on, do the same for the distance to each branch's pivot. With both on, the gap between a branch's first vertices and the trunk must stay closed. Place 100 instances in one wind and log the top-vertex offsets: their standard deviation must be well above zero, or the trees are in sync. Turn on the motion-vector buffer and the shadow map: leaves must show non-zero vectors and the shadow must move with them, with no ghost trail behind the leaves under temporal anti-aliasing. Fly the camera to the screen edge with the wind at maximum and confirm no tree pops out of view. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -65,3 +89,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Using vorticles to simulate wind in Ghost of Tsushima](https://gamedeveloper.com/design/using-vorticles-to-simulate-wind-in-i-ghost-of-tsushima-i-) (Game Developer staff, 2021). A readable summary of the talk: heuristics over fluid dynamics, a single authored wind vector outside the Guiding Wind, and small wind volumes (circular vortices and linear gusts) for local swirl.
 - [Built-in shader support for motion vectors in URP](https://docs.unity3d.com/Manual/urp/features/motion-vectors-shader-support.html) (Unity Technologies, 2026). Shader Graph vertex animation gets motion vectors only through the Additional Motion Vectors setting (Time-Based or Custom), and Time-Based breaks if the animation depends on parameters that change between frames.
 - [Shading language: global uniforms](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html) (Godot Engine contributors, 2026). Global uniforms let one script set the wind direction and strength for every material; the reference also lists the spatial vertex built-ins you read the painted weights from.
+
+Shipped games:
+
+- **Ghost of Tsushima**: The wind is mostly one vector toward the goal, its strength varied by Perlin noise, with no fluid simulation. The vertex shader bends each tree on three levels of branches, using branch end points stored in the vertices and a phase taken from each branch's position so neighbors do not sway in step. [Blowing from the West: Simulating Wind in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=d61_o4CGQd8)

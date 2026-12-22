@@ -1,0 +1,708 @@
+{
+ "roles-on-a-game-team": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "The Door Problem",
+   "by": "Liz England",
+   "year": 2014,
+   "url": "https://lizengland.com/blog/2014/04/the-door-problem/",
+   "why": "The designer's questions about one door, then everyone else who touches it: the clearest map of the jobs there is."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "year": 1999,
+   "venue": "Gamasutra / Game Developer",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Half-Life's design group had no dedicated designers: each member built what their design asked for."
+  },
+  {
+   "kind": "docs",
+   "title": "Handbook for New Employees",
+   "by": "Valve",
+   "year": 2012,
+   "url": "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf",
+   "why": "How one studio works without fixed job descriptions, and what it means by T-shaped people."
+  },
+  {
+   "kind": "article",
+   "title": "The Code/Art Divide: How Technical Artists Bridge The Gap",
+   "by": "Jason Hayes",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/programming/the-code-art-divide-how-technical-artists-bridge-the-gap",
+   "why": "One studio's account of what a technical artist does between the art side and the code side."
+  },
+  {
+   "kind": "slides",
+   "title": "Valve's Design Process for Creating Half-Life 2",
+   "by": "David Speyrer, Brian Jacobson",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "why": "How design, art and sound people were arranged on a bigger game, and what their playtests looked like."
+  }
+ ],
+ "scope-and-cutting": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Dealing with Scope Change in Heat Signature and Gunpoint",
+   "by": "Tom Francis",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=r4-O_7wSyAQ",
+   "why": "Two shipped games that grew far past their plans, and the questions Francis now asks about what to build."
+  },
+  {
+   "kind": "article",
+   "title": "Finishing a Game",
+   "by": "Derek Yu",
+   "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+   "why": "Short, direct advice from the maker of Spelunky: cut to the core, save ideas for the next game."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Decide When to Stop",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/3.5-chapter-14",
+   "why": "How to decide what is good enough to ship, with a list of questions for cutting."
+  },
+  {
+   "kind": "talk",
+   "title": "Fear of Scope: The #1 Reason We Make Ludicrous Production Decisions",
+   "by": "Blazej Zywiczynski",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.gdcvault.com/play/1027880/",
+   "why": "Why scope makes teams anxious and gets cut late. The page gives only a summary of the talk."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+   "by": "Politowski, Petrillo, Ullmann and Guéhéneuc",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2009.02440",
+   "why": "Problems reported in 200 postmortems, including cut features, feature creep and optimistic estimates."
+  },
+  {
+   "kind": "paper",
+   "title": "What Went Right and What Went Wrong: An Analysis of 155 Postmortems from Game Development",
+   "by": "Washburn and others",
+   "year": 2016,
+   "venue": "ICSE 2016",
+   "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+   "why": "What 155 postmortems list as going right and wrong, with scope as one category."
+  },
+  {
+   "kind": "slides",
+   "title": "Simulating a City, One Page at a Time",
+   "by": "Stone Librande",
+   "year": 2013,
+   "venue": "GDC 2013",
+   "url": "https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf",
+   "why": "Includes a scoping pass down to ten resources, made by looking at a printed diagram of how they connect."
+  },
+  {
+   "kind": "article",
+   "title": "République: Episode 1 Postmortem",
+   "by": "Camouflaj",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem",
+   "why": "A studio that planned five episodes a year, then had to refocus everyone on the first."
+  },
+  {
+   "kind": "article",
+   "title": "Evidence Based Scheduling",
+   "by": "Joel Spolsky",
+   "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
+   "why": "How to correct estimates with your own history, why to plan a buffer, and the wood blocks that do not shrink."
+  },
+  {
+   "kind": "book",
+   "title": "Set Boundaries",
+   "by": "Basecamp, Shape Up",
+   "url": "https://basecamp.com/shapeup/1.2-chapter-03",
+   "why": "Start from the time you want to spend and shape the feature to fit it: fixed time, variable scope."
+  }
+ ],
+ "one-page-design-docs": [
+  {
+   "first": true,
+   "kind": "slides",
+   "title": "One-Page Designs",
+   "by": "Stone Librande",
+   "year": 2010,
+   "venue": "GDC 2010",
+   "url": "https://www.stonetronix.com/gdc-2010/OnePageDesigns.ppt",
+   "why": "The talk that sets out the method, with speaker notes: why long documents go unread and how to lay out a page. Turn on the notes view."
+  },
+  {
+   "kind": "slides",
+   "title": "Simulating a City, One Page at a Time",
+   "by": "Stone Librande",
+   "year": 2013,
+   "venue": "GDC 2013",
+   "url": "https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf",
+   "why": "The method tried on a whole game, with SimCity's real pages and where it broke down."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Find the Elements",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/1.3-chapter-04",
+   "why": "Two quick ways to sketch a feature before detail: a map of places and actions, and rough marker drawings."
+  },
+  {
+   "kind": "article",
+   "title": "Myth vs. Method",
+   "by": "Mark Cerny and Michael John",
+   "year": 2002,
+   "venue": "Game Developer magazine",
+   "url": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf",
+   "why": "The case against writing a huge design document before the game can be played."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "year": 1999,
+   "venue": "Gamasutra / Game Developer",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "The other side: a team that wrote more than 200 pages, and gave one person the job of keeping it."
+  }
+ ],
+ "preproduction-first-playable": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "Myth vs. Method",
+   "by": "Mark Cerny and Michael John",
+   "year": 2002,
+   "venue": "Game Developer magazine",
+   "url": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf",
+   "why": "The article that defines the publishable first playable, with its checklist and the advice to cancel when it fails. Find it inside the June 2002 issue."
+  },
+  {
+   "kind": "slides",
+   "title": "Valve's Design Process for Creating Half-Life 2",
+   "by": "David Speyrer, Brian Jacobson",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "why": "What Valve settled before building Half-Life 2's chapters, and the playtest loop used after."
+  },
+  {
+   "kind": "talk",
+   "title": "The Art of Pre-Production",
+   "by": "Greg Foertsch",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=s2u4jhpZkTQ",
+   "why": "XCOM: Enemy Unknown's preproduction: artists and a designer, no engine, and a faked video of play to find the questions."
+  },
+  {
+   "kind": "talk",
+   "title": "Dealing with Scope Change in Heat Signature and Gunpoint",
+   "by": "Tom Francis",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=r4-O_7wSyAQ",
+   "why": "Why some ideas cannot be judged until nearly all of them exist, and what to ask before starting."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Place Your Bets",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/2.3-chapter-09",
+   "why": "Treats a new product differently: first a stage of experiments that nobody expects to ship."
+  },
+  {
+   "kind": "article",
+   "title": "Forging Zelda's future by revisiting its past",
+   "by": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/forging-i-zelda-i-s-future-by-revisiting-its-past",
+   "why": "How Nintendo tried Breath of the Wild's ideas in a tiny 2D prototype."
+  },
+  {
+   "kind": "video",
+   "title": "D.I.C.E. Summit 2002 - Mark Cerny",
+   "by": "D.I.C.E. Summit",
+   "year": 2002,
+   "url": "https://www.youtube.com/watch?v=QOAW9ioWAvE",
+   "why": "Mark Cerny speaking at the D.I.C.E. Summit in 2002, the year the article appeared."
+  }
+ ],
+ "vertical-slice": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "The Vertical Slice Challenge",
+   "by": "Greg Donovan",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=1h4M7zDPg1Y",
+   "why": "Vertical slices from several Volition games: what each proved, what it hid and what Donovan would do now."
+  },
+  {
+   "kind": "article",
+   "title": "The Vertical Slice",
+   "by": "Ron Gilbert",
+   "url": "https://grumpygamer.com/vertical_slice",
+   "why": "The case against: pay for careful preproduction and prototypes of the risky parts instead."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Blockout",
+   "by": "The Level Design Book",
+   "venue": "The Level Design Book",
+   "url": "https://book.leveldesignbook.com/process/blockout",
+   "why": "Where gray boxes stop working, with the Firewatch example."
+  },
+  {
+   "kind": "article",
+   "title": "République: Episode 1 Postmortem",
+   "by": "Camouflaj",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem",
+   "why": "A slice that impressed and was still far from the truth, told by the studio that made it."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Get One Piece Done",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/3.2-chapter-11",
+   "why": "A much smaller kind of slice: one thin piece connected from screen to data in the first week."
+  },
+  {
+   "kind": "article",
+   "title": "Myth vs. Method",
+   "by": "Mark Cerny and Michael John",
+   "year": 2002,
+   "venue": "Game Developer magazine",
+   "url": "https://media.gdcvault.com/GD_Mag_Archives/GDM_June_2002.pdf",
+   "why": "The neighboring idea of a publishable first playable, which asks for at least two levels."
+  }
+ ],
+ "small-mixed-teams": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "year": 1999,
+   "venue": "Gamasutra / Game Developer",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "The first-hand account: who was in the group, how often it met, how it playtested and what went wrong."
+  },
+  {
+   "kind": "slides",
+   "title": "Valve's Design Process for Creating Half-Life 2",
+   "by": "David Speyrer, Brian Jacobson",
+   "year": 2006,
+   "venue": "GDC 2006",
+   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "why": "How the sequel split design among small teams, with groups for the problems that crossed them."
+  },
+  {
+   "kind": "talk",
+   "title": "Valve's Design Process for Creating Half-Life 2 (session summary)",
+   "by": "David Speyrer, Brian Jacobson",
+   "venue": "GDC Vault",
+   "url": "https://www.gdcvault.com/play/1013450/",
+   "why": "Summary of the same talk: the six teams of the sequel and the cost of depending on one another."
+  },
+  {
+   "kind": "docs",
+   "title": "Handbook for New Employees",
+   "by": "Valve",
+   "year": 2012,
+   "url": "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf",
+   "why": "Cabals as Valve described them later: temporary, mixed, self-organised project teams."
+  },
+  {
+   "kind": "article",
+   "title": "10 Learnings from 10 Years",
+   "by": "Supercell",
+   "url": "https://supercell.com/en/news/10-learnings-10-years/7436/",
+   "why": "Lessons on small teams from the studio behind Clash of Clans."
+  },
+  {
+   "kind": "article",
+   "title": "Quality is worth killing for: Supercell's ruthless approach to production",
+   "by": "Game Developer",
+   "url": "https://www.gamedeveloper.com/business/quality-is-worth-killing-for-supercell-s-ruthless-approach-to-production",
+   "why": "How small teams at Supercell decide for themselves when to stop a game."
+  },
+  {
+   "kind": "article",
+   "title": "How do committees invent?",
+   "by": "Adrian Colyer",
+   "year": 2019,
+   "venue": "the morning paper",
+   "url": "https://blog.acolyer.org/2019/12/13/how-do-committees-invent/",
+   "why": "A readable summary of the 1968 paper behind Conway's law."
+  }
+ ],
+ "fixed-time-variable-scope": [
+  {
+   "first": true,
+   "kind": "book-chapter",
+   "title": "Set Boundaries",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/1.2-chapter-03",
+   "why": "Where the idea of an appetite comes from: set the time first, then shape the work to fit."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "The Betting Table",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/2.2-chapter-08",
+   "why": "Six-week cycles, cool-down weeks and the rule that unfinished work is not extended by default."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Decide When to Stop",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/3.5-chapter-14",
+   "why": "How to cut while building: compare with today, mark nice-to-haves and ask who would notice."
+  },
+  {
+   "kind": "docs",
+   "title": "Chapter 10: MoSCoW Prioritisation",
+   "by": "Agile Business Consortium",
+   "url": "https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html",
+   "why": "The Must, Should, Could, Won't sorting, with the test for each and how much effort the Musts may take."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Get One Piece Done",
+   "by": "Ryan Singer",
+   "venue": "Shape Up",
+   "url": "https://basecamp.com/shapeup/3.2-chapter-11",
+   "why": "Why one finished piece early beats many half-built layers when the clock is fixed."
+  },
+  {
+   "kind": "paper",
+   "title": "Exploring the \"Planning Fallacy\": Why People Underestimate Their Task Completion Times",
+   "by": "Roger Buehler, Dale Griffin and Michael Ross",
+   "year": 1994,
+   "venue": "Journal of Personality and Social Psychology",
+   "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+   "why": "Experiments on why people underestimate their own finishing times, and what reduces the error."
+  },
+  {
+   "kind": "article",
+   "title": "Finishing a Game",
+   "by": "Derek Yu",
+   "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+   "why": "Why a real deadline, such as a competition, forces the decisions a solo developer puts off."
+  }
+ ],
+ "finishing-a-game": [
+  {
+   "kind": "article",
+   "title": "Finishing a Game",
+   "by": "Derek Yu",
+   "venue": "Make Games",
+   "url": "https://makegames.tumblr.com/post/1136623767/finishing-a-game",
+   "first": true,
+   "why": "Fifteen habits from the maker of Spelunky, from prototyping first to cutting and getting through the last 10 percent."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "A solo developer with a job and a family gives the hours, the money, the shortcuts and what they cost."
+  },
+  {
+   "kind": "paper",
+   "title": "Exploring the \"planning fallacy\": Why people underestimate their task completion times",
+   "by": "Roger Buehler, Dale Griffin, Michael Ross",
+   "year": 1994,
+   "venue": "Journal of Personality and Social Psychology 67(3)",
+   "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+   "doi": "10.1037/0022-3514.67.3.366",
+   "why": "The study behind the optimism of finishing dates: predictions follow the plan, not the record of past tasks."
+  },
+  {
+   "kind": "paper",
+   "title": "\"What Went Right and What Went Wrong\": An Analysis of 155 Postmortems from Game Development",
+   "by": "Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird",
+   "year": 2016,
+   "venue": "ICSE 2016 Companion",
+   "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+   "doi": "10.1145/2889160.2889253",
+   "why": "What 155 game teams said went wrong, with obstacles and schedule at the top."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+   "by": "Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc",
+   "year": 2020,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2009.02440",
+   "why": "Underestimation and missing people are among the most repeated problems in 200 postmortems."
+  },
+  {
+   "book": "spelunky",
+   "where": "The pages on finishing the first version and remaking it",
+   "why": "Yu follows one game from a small free version to a released remake."
+  },
+  {
+   "kind": "docs",
+   "title": "Release Process",
+   "by": "Valve, Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/store/releasing",
+   "why": "The checklists, the reviews and the two weeks as coming soon that stand between a finished build and a sale on Steam."
+  },
+  {
+   "kind": "docs",
+   "title": "Review Process",
+   "by": "Valve, Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/store/review_process",
+   "why": "What Valve checks in the store page and the build, and why to submit at least seven business days ahead."
+  },
+  {
+   "kind": "article",
+   "title": "Evidence Based Scheduling",
+   "by": "Joel Spolsky",
+   "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
+   "why": "Shows how to track the ship date over time, and what it means when it moves away faster than the days pass."
+  },
+  {
+   "kind": "book",
+   "title": "Decide When to Stop",
+   "by": "Basecamp, Shape Up",
+   "url": "https://basecamp.com/shapeup/3.5-chapter-14",
+   "why": "How a team tells must-haves from nice-to-haves at the end, and treats found bugs as optional until proven otherwise."
+  },
+  {
+   "kind": "docs",
+   "title": "Exporting projects",
+   "by": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+   "why": "How to make a release build from the command line in one engine, so that it can happen every week."
+  }
+ ],
+ "learning-from-postmortems": [
+  {
+   "kind": "paper",
+   "title": "\"What Went Right and What Went Wrong\": An Analysis of 155 Postmortems from Game Development",
+   "by": "Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird",
+   "year": 2016,
+   "venue": "ICSE 2016 Companion",
+   "url": "https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf",
+   "doi": "10.1145/2889160.2889253",
+   "first": true,
+   "why": "A short paper that counts what went right and wrong across 155 game postmortems."
+  },
+  {
+   "kind": "paper",
+   "title": "Game Industry Problems: an Extensive Analysis of the Gray Literature",
+   "by": "Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc",
+   "year": 2020,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2009.02440",
+   "why": "Sorts 927 problems into twenty types, follows them over the years and states the limits of the data."
+  },
+  {
+   "kind": "code",
+   "title": "postmortem-problems (dataset)",
+   "by": "game-dev-database",
+   "url": "https://github.com/game-dev-database/postmortem-problems",
+   "why": "The coded problems behind Politowski's study, to search for games like yours."
+  },
+  {
+   "kind": "article",
+   "title": "Postmortem Culture: Learning from Failure",
+   "by": "Google",
+   "venue": "Site Reliability Engineering",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "why": "How to write one without blame, have it reviewed and follow up the actions. It is about service outages, and the method carries over."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "A one-person postmortem with real numbers, as an example to learn from."
+  },
+  {
+   "book": "spelunky",
+   "where": "The pages on what worked and what did not",
+   "why": "A book-length account of one game by its maker."
+  }
+ ],
+ "version-control-for-games": [
+  {
+   "kind": "docs",
+   "title": "Git Large File Storage",
+   "by": "Git LFS",
+   "url": "https://git-lfs.com/",
+   "first": true,
+   "why": "What LFS does and the three commands that set it up."
+  },
+  {
+   "kind": "docs",
+   "title": "File Locking",
+   "by": "Git LFS",
+   "url": "https://github.com/git-lfs/git-lfs/wiki/File-Locking",
+   "why": "Why binary conflicts are hard, and how lockable files and git lfs lock work."
+  },
+  {
+   "kind": "docs",
+   "title": "Smart merge",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Manual/SmartMerge.html",
+   "why": "Setting up UnityYAMLMerge, and which Unity files it merges."
+  },
+  {
+   "kind": "docs",
+   "title": "One File Per Actor in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/one-file-per-actor-in-unreal-engine",
+   "why": "How actors get their own files, so that people can work in one level at once."
+  },
+  {
+   "kind": "docs",
+   "title": "Version control systems",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html",
+   "why": "What to ignore in a Godot project and how to set up Git and LFS."
+  },
+  {
+   "kind": "docs",
+   "title": "About large files on GitHub",
+   "by": "GitHub",
+   "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+   "why": "The size limits a game repository meets on GitHub."
+  },
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "why": "A game studio with a large Git LFS repository, and what it built so that artists and designers can use it."
+  },
+  {
+   "kind": "talk",
+   "title": "Adopting Continuous Delivery (In Sea of Thieves)",
+   "by": "Jafar Soltani",
+   "year": 2018,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=cKfz2nEgaX8",
+   "why": "Rare on working on one branch when almost all of the content is binary."
+  },
+  {
+   "book": "gea3",
+   "where": "Chapter 2, Tools of the Trade: version control",
+   "why": "How version control fits into a game programmer's tools."
+  }
+ ],
+ "build-automation": [
+  {
+   "kind": "article",
+   "title": "Continuous Integration",
+   "by": "Martin Fowler",
+   "url": "https://martinfowler.com/articles/continuousIntegration.html",
+   "first": true,
+   "why": "The practices and the reasons for them: one mainline, a self-testing build and fixing breaks at once."
+  },
+  {
+   "kind": "talk",
+   "title": "Adopting Continuous Delivery (In Sea of Thieves)",
+   "by": "Jafar Soltani",
+   "year": 2018,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=cKfz2nEgaX8",
+   "why": "Automated tests, a locked repository on a broken build and builds in hours on Sea of Thieves."
+  },
+  {
+   "kind": "article",
+   "title": "The Legends Of Runeterra CI/CD Pipeline",
+   "by": "Guy Kisel",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline",
+   "why": "A real game pipeline: scale, build machines, branches, caching and failure notices."
+  },
+  {
+   "kind": "article",
+   "title": "Automated Testing for League of Legends",
+   "by": "Jim Merrill",
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/automated-testing-league-legends",
+   "why": "What running tests on every new build looks like at a large studio."
+  },
+  {
+   "kind": "docs",
+   "title": "Builder",
+   "by": "GameCI",
+   "url": "https://game.ci/docs/github/builder",
+   "why": "A free action that builds Unity projects in GitHub Actions, with license and cache setup."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Editor command line arguments",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Manual/EditorCommandLineArguments.html",
+   "why": "Batch mode, running a build method and the exit codes."
+  },
+  {
+   "kind": "docs",
+   "title": "Command line tutorial",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html",
+   "why": "Exporting a Godot project headless from a script."
+  },
+  {
+   "kind": "docs",
+   "title": "BuildGraph for Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine",
+   "why": "Unreal's scripted build steps that run across several machines."
+  },
+  {
+   "kind": "tool",
+   "title": "GameCI",
+   "by": "GameCI",
+   "url": "https://game.ci/",
+   "why": "Open source build and test actions for Unity, with a workflow file you can copy."
+  },
+  {
+   "kind": "docs",
+   "title": "Build Operations: Cooking, Packaging, Deploying, and Running Projects in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine",
+   "why": "The stages of an Unreal build and the command that runs them without the editor window."
+  },
+  {
+   "kind": "docs",
+   "title": "Exporting projects",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+   "why": "Exporting from the command line, and which export files should stay out of version control."
+  },
+  {
+   "kind": "docs",
+   "title": "git-bisect",
+   "by": "Git",
+   "url": "https://git-scm.com/docs/git-bisect",
+   "why": "The search by halves the demo runs, for the day a fault did get past the builds."
+  }
+ ]
+}

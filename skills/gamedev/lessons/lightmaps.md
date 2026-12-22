@@ -20,6 +20,30 @@ Static or mostly static scenes where lighting quality matters and runtime GI is 
 
 Don't bake lightmaps for scenes with a time-of-day cycle, destructible or player-built levels, mostly moving geometry, or huge open worlds where memory and bake time explode; use realtime GI, probes or a few dynamic lights. In a small stylised game with simple lighting, unlit or vertex-lit materials may look the same with no UV2 work. If you only target desktop and console and the engine has realtime GI, try that before committing to a bake workflow. Never ship a bake without checked lightmap UVs.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- texel density: shadow sharpness against memory and bake time
+- UV charts and padding: seams and bleeding
+- samples and denoising in the bake: noise and lost detail
+- directional encoding: whether normal maps respond
+- probes for moving objects: whether they match the level
+- compression format: banding and blocks
+- invalid texel handling: leaks and dark spots
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: The bake stores light for a few fixed directions instead of one color, so normal maps respond to baked lighting, and moving characters read a grid of directional ambient samples from the same bake so they sit in the same light as the level.
+
+Signs of the first-try version, to look for in a render or a run:
+- Normal maps vanish in indirectly lit areas
+- Characters glow or go flat against baked rooms
+- Seams along chart edges
+- Light leaks from texels inside geometry
+
+From [Shading in Valve's Source Engine](https://cdn.fastly.steamstatic.com/apps/valve/2006/SIGGRAPH06_Course_ShadingInValvesSourceEngine.pdf).
+
 ## Targets and checks
 
 Use the engine's checkers: Unity Scene view Global Illumination modes (UV Overlap, Texel Validity, UV Charts), Unreal's Lightmap Density view mode. Fail overlapping charts or insufficient margins at the packed resolution. Check the compressed atlas for bleed at the coarsest sampled mip and compare density against each asset’s target. Log total atlas memory against your budget, and record bake time. Screenshot with lightmaps on and off to find seams, black patches and light leaks, and stand a dynamic character in baked shadow and in baked sun to check the probes match. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -54,3 +78,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Understanding Lightmapping in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-lightmapping-in-unreal-engine) (Epic Games, 2025). Why every face needs unique, padded lightmap UV space and how Unreal generates lightmap UVs on import.
 - [GPU Lightmass Global Illumination in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine) (Epic Games, 2025). Unreal's GPU path-traced lightmap baker, the faster replacement for CPU Lightmass.
 - [Using Lightmap global illumination](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html) (Godot Engine contributors, 2024). Godot's LightmapGI: GPU baking, the UV2 slot it reserves, and how it compares with VoxelGI and SDFGI.
+
+Shipped games:
+
+- **The Witness**: Encode them as ETC2 with RGBM, lower the resolution, pack tighter and bake per-vertex light by least squares for small meshes used many times, such as pebbles. At the most expensive location lightmap memory fell from 234 MB to 60 MB, and in the package from 1781 MB to 304 MB. [Lightmap Optimizations for iOS](https://www.ludicon.com/castano/blog/2017/10/lightmap-optimizations-ios/)

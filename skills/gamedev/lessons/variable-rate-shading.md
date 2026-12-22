@@ -20,6 +20,30 @@ Use VRS when a game is held back by the pixel shaders of its draws: complex mate
 
 Skip VRS when pixel shading is cheap, at 1080p and below, when lighting and materials run in compute shaders, on hardware without Tier 2 for content-adaptive use, and on 2D, pixel-art or text-heavy games. Lower the render scale with a temporal upscaler instead. Never coarsen UI or the passes that write the final image.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- rate source, per draw or screen tile: where coarse shading lands
+- edge threshold: saving against visible blocks
+- which passes opt in: artifacts in sensitive ones
+- render resolution: the saving shrinks at low resolution
+- cost of building the rate image: it can exceed the saving
+- interaction with dynamic resolution: which one gives way first
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: A rate image built by edge detection on the last frame's final color, reprojected to the current one, coarsens flat and blurred areas, sensitive passes can take a more conservative copy or stay at full rate, and dynamic resolution only steps in if the frame is still over budget.
+
+Signs of the first-try version, to look for in a render or a run:
+- Blocky text, edges or translucency
+- The frame is slower with it on because the rate image costs more than it saves
+- Blurred areas under depth of field still shade at full rate
+
+Measured cost: Gears 5 on an AMD 6900 XT at 4K Ultra: 13.3 ms down to 12.3 ms at the quality setting.
+
+From [Moving Gears to Tier 2 Variable Rate Shading](https://devblogs.microsoft.com/directx/gears-vrs-tier2/).
+
 ## Targets and checks
 
 Show the rate overlay and check calm areas are coarse while edges, text and detailed materials stay at 1x1. Compare screenshots with VRS on and off at 100 percent zoom; differences should be invisible at normal viewing. Measure GPU time of the geometry and lighting passes on and off in the same view; report saved percentage alongside the share of tiles at each rate. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -52,6 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [AMD FidelityFX Variable Shading](https://gpuopen.com/fidelityfx-variable-shading/) (AMD GPUOpen, 2020). Open-source rate-image generation from last frame's luminance and motion vectors, ready to drop in.
 - [Advanced API Performance: Variable Rate Shading](https://developer.nvidia.com/blog/advanced-api-performance-variable-rate-shading/) (NVIDIA, 2022). Short performance rules: when VRS pays off, what it does not save, and how to combine it with other techniques.
 - [Variable rate shading](https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html) (Godot Engine, 2025). Godot's texture-based VRS mode, how to author a rate texture and its XR foveation use.
+- [Software-based Variable Rate Shading in Call of Duty: Modern Warfare](https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war) (Michal Drobot (Infinity Ward), 2020). Variable rate built from compute, so it does not depend on hardware support: how rates are estimated and pixels packed for the shading kernels.
 
 Shipped games:
 

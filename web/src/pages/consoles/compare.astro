@@ -1,0 +1,378 @@
+---
+import ConsolePhoto from '../../components/ConsolePhoto.astro';
+import MemoryChart from '../../components/MemoryChart.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import Base from '../../layouts/Base.astro';
+import { KIND_LABEL, SPEC_LABEL, firstRelease, formatBytes, formatDate, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { consoles, type ConsoleRecord } from '../../lib/handbook';
+import { consolePageUrl, url } from '../../lib/site';
+
+// What shows before a link or a choice says otherwise.
+const FIRST = ['nes', 'playstation'];
+const PICKS = ['First console', 'Second console', 'Third console'];
+
+const rows: [label: string, value: (item: ConsoleRecord) => string | undefined][] = [
+  ['First release', (item) => formatDate(firstRelease(item))],
+  ['Maker', (item) => item.maker],
+  ['Type', (item) => KIND_LABEL[item.kind]],
+  ['Launch price', (item) => item.price],
+  ['Sold', (item) => item.sold && `${formatSold(item.sold.millions)}${item.sold.note ? `, ${item.sold.note}` : ''}`],
+  // Memory has its own row above these.
+  ...(Object.keys(SPEC_LABEL) as (keyof typeof SPEC_LABEL)[]).filter((key) => key !== 'memory').map(
+    (key): (typeof rows)[number] => [SPEC_LABEL[key], (item) => item.specs[key]],
+  ),
+];
+
+const chosenFirst = [...consoles].sort((a, b) => Number(!FIRST.includes(a.slug)) - Number(!FIRST.includes(b.slug)));
+---
+
+<Base
+  title="Compare video game consoles side by side | GameDev Superpowers"
+  description="Put two or three video game consoles side by side: photos, release dates, processor, graphics and memory, with a chart of memory from the first cartridge machines to today."
+>
+  <section class="container page" data-compare-page>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('consoles/')}>Consoles</a>
+      <span aria-hidden="true">/</span>
+      <span>Side by side</span>
+    </nav>
+
+    <header class="head">
+      <h1 class="page-title">Side by side</h1>
+      <p class="lead">Pick two or three consoles and see how far apart their hardware is.</p>
+    </header>
+
+    <form class="picker" data-picker>
+      {PICKS.map((label, index) => (
+        <label>
+          <span>{label}</span>
+          <select data-pick>
+            <option value="">{index > 1 ? 'None' : 'Pick a console'}</option>
+            {generations.map((generation) => (
+              <optgroup label={generation.name}>
+                {generation.items.map((item) => (
+                  <option value={item.slug} selected={item.slug === FIRST[index]}>{item.name} ({releaseYear(item)})</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      ))}
+      <button type="button" class="btn btn-secondary btn-sm" data-copy>Copy link</button>
+      <p class="copied" role="status" data-copied></p>
+    </form>
+
+    <noscript><p>Choosing other consoles needs JavaScript.</p></noscript>
+
+    <p class="jump" role="status" data-jump></p>
+
+    <div class="versus" data-versus style={`--rows: ${rows.length + 1}`}>
+      {chosenFirst.map((item) => (
+        <article data-compare={item.slug} data-name={item.name} data-year={releaseYear(item)} data-ram={item.ramBytes} hidden={!FIRST.includes(item.slug)}>
+          <header>
+            <div class="stage"><ConsolePhoto item={item} widths={[320, 640]} sizes="(width < 40rem) 45vw, 20rem" /></div>
+            <h2><a href={consolePageUrl(item.slug)}>{item.name}</a></h2>
+            <p class="credit"><PhotoCredit photo={item.photo} /></p>
+          </header>
+          <dl>
+            <div data-row="Memory">
+              <dt>Memory</dt>
+              <dd class="memory-value">{item.ramBytes ? formatBytes(item.ramBytes) : 'No figure'}</dd>
+              {item.specs.memory && <dd>{item.specs.memory}</dd>}
+            </div>
+            {rows.map(([label, value]) => (
+              <div data-row={label}>
+                <dt>{label}</dt>
+                <dd data-empty={value(item) ? undefined : true}>{value(item) ?? '–'}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+
+    <section class="over-time" aria-labelledby="over-time">
+      <h2 id="over-time">Memory over time</h2>
+      <MemoryChart />
+    </section>
+  </section>
+</Base>
+
+<script>
+  import { formatBytes } from '../../lib/bytes';
+
+  const root = document.querySelector<HTMLElement>('[data-compare-page]')!;
+  const picks = [...root.querySelectorAll<HTMLSelectElement>('[data-pick]')];
+  const versus = root.querySelector<HTMLElement>('[data-versus]')!;
+  const cards = new Map([...versus.querySelectorAll<HTMLElement>('[data-compare]')].map((card) => [card.dataset.compare!, card]));
+  const jump = root.querySelector<HTMLElement>('[data-jump]')!;
+  const copied = root.querySelector<HTMLElement>('[data-copied]')!;
+  const chart = root.querySelector<HTMLElement>('[data-memory]')!;
+
+  const times = (ratio: number) =>
+    ratio.toLocaleString('en-US', { maximumFractionDigits: ratio < 10 ? 1 : 0 });
+
+  /** One sentence per step from the oldest chosen console to the newest. */
+  const describe = (chosen: HTMLElement[]) => {
+    if (chosen.length < 2) return 'Pick a second console to compare.';
+    const byYear = [...chosen].sort((a, b) => Number(a.dataset.year) - Number(b.dataset.year));
+    return byYear
+      .slice(1)
+      .map((later, index) => {
+        const earlier = byYear[index];
+        const [from, to] = [Number(earlier.dataset.ram), Number(later.dataset.ram)];
+        const years = Number(later.dataset.year) - Number(earlier.dataset.year);
+        const gap = years === 0 ? 'the same year' : years === 1 ? '1 year later' : `${years} years later`;
+        const [newer, older] = [later.dataset.name, earlier.dataset.name];
+        if (!from || !to) return `We have no memory figure for ${!from ? older : newer}.`;
+        if (from === to) return `${newer}, ${gap}, has as much memory as ${older}: ${formatBytes(to)}.`;
+        return to > from
+          ? `${newer}, ${gap}, has ${times(to / from)} times the memory of ${older}.`
+          : `${newer}, ${gap}, has 1/${times(from / to)} of the memory of ${older}.`;
+      })
+      .join(' ');
+  };
+
+  const show = () => {
+    const slugs = [...new Set(picks.map((pick) => pick.value).filter(Boolean))];
+    const chosen = slugs.map((slug) => cards.get(slug)!);
+    cards.forEach((card) => (card.hidden = true));
+    chosen.forEach((card) => (card.hidden = false));
+    versus.append(...chosen);
+    versus.dataset.count = String(chosen.length);
+    // A row none of the chosen consoles can fill is left out.
+    const labels = new Set(
+      chosen.flatMap((card) => [...card.querySelectorAll<HTMLElement>('[data-row]:not(:has([data-empty]))')].map((row) => row.dataset.row)),
+    );
+    chosen.forEach((card) => card.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => (row.hidden = !labels.has(row.dataset.row))));
+    jump.textContent = describe(chosen);
+    chart.querySelectorAll<HTMLElement>('[data-point]').forEach((point) => point.toggleAttribute('data-chosen', slugs.includes(point.dataset.point!)));
+    chart.dispatchEvent(new Event('chosen'));
+    return slugs;
+  };
+
+  const asked = new URLSearchParams(location.search).get('c');
+  if (asked !== null) {
+    const slugs = [...new Set(asked.split(','))].filter((slug) => cards.has(slug));
+    picks.forEach((pick, index) => (pick.value = slugs[index] ?? ''));
+  }
+  show();
+
+  picks.forEach((pick) =>
+    pick.addEventListener('change', () => {
+      const slugs = show();
+      copied.textContent = '';
+      history.replaceState(null, '', slugs.length ? `?c=${slugs.join(',')}` : location.pathname);
+    }),
+  );
+  root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+    const address = new URL(`?c=${show().join(',')}`, location.href).href;
+    history.replaceState(null, '', address);
+    try {
+      await navigator.clipboard.writeText(address);
+      copied.textContent = 'Link copied';
+    } catch {
+      copied.textContent = 'Copy the address from the address bar';
+    }
+  });
+  root.querySelector('[data-picker]')!.addEventListener('submit', (event) => event.preventDefault());
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .crumbs a {
+    color: inherit;
+  }
+
+  .crumbs a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+  }
+
+  .picker label {
+    display: grid;
+    flex: 1 1 var(--size-filter-min);
+    gap: var(--space-1);
+    max-width: var(--size-filter-max);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  select {
+    width: 100%;
+    min-height: var(--size-control);
+    padding: var(--space-2) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-small);
+  }
+
+  .copied,
+  .credit {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  .credit :global(a) {
+    color: inherit;
+  }
+
+  .jump {
+    max-width: var(--size-measure);
+    font-family: var(--font-serif);
+    font-size: var(--text-lead-prose);
+    line-height: var(--leading-body);
+  }
+
+  /* Every card shares the rows of the grid, so the same fact lines up across consoles. */
+  .versus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .versus[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  article {
+    display: grid;
+    grid-row: span calc(var(--rows) + 1);
+    grid-template-rows: subgrid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  article > header {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-panel);
+    background: var(--console-stage);
+  }
+
+  .stage :global(img) {
+    display: block;
+    width: 100%;
+    height: var(--console-photo);
+    object-fit: contain;
+    filter: drop-shadow(var(--console-shadow));
+  }
+
+  h2 {
+    font: var(--weight-strong) var(--headline-small) / var(--leading-tight) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  article h2 {
+    font-size: var(--text-feature);
+  }
+
+  article h2 a {
+    text-decoration: none;
+  }
+
+  article h2 a:hover {
+    color: var(--signal);
+  }
+
+  dl {
+    display: grid;
+    grid-row: span var(--rows);
+    grid-template-rows: subgrid;
+  }
+
+  dl > div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-half);
+    padding-block: var(--space-2);
+    border-top: var(--size-hairline) solid var(--color-line);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .memory-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-feature);
+  }
+
+  .over-time {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: var(--size-hairline) solid var(--color-line);
+  }
+
+  @media (width < 40rem) {
+    .picker label {
+      flex-basis: 100%;
+      max-width: none;
+    }
+
+    .versus {
+      column-gap: var(--space-3);
+    }
+
+    .stage {
+      padding: var(--space-2);
+    }
+
+    .stage :global(img) {
+      height: calc(var(--console-photo) * 0.6);
+    }
+
+    article h2 {
+      font-size: var(--text-body);
+    }
+
+    .memory-value {
+      font-size: var(--text-body);
+    }
+  }
+</style>

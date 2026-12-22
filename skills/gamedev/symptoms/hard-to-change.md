@@ -6,9 +6,17 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Where engines come from
+
+- writers cannot add dialogue without a programmer: [How one game's code became an engine](../lessons/first-game-engines.md)
+
 ## Creative craft & ideation
 
 - Every interaction requires bespoke level scripting: [Systemic toys & emergence](../lessons/emergent-play-systems.md)
+
+## Story & dialogue
+
+- writers need a programmer to add a line: [Dialogue scripting](../lessons/dialogue-scripting.md)
 
 ## Gameplay systems
 
@@ -32,3 +40,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## 3D graphics
 
 - moving doors or platforms need special-case code to draw and collide: [BSP trees](../lessons/bsp-trees.md)
+
+## Making the game
+
+- the designer and the programmer each assumed the other had decided how it behaves: [Who does what on a game team](../lessons/roles-on-a-game-team.md)

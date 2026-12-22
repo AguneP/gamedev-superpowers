@@ -61,6 +61,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [DOOM source: g_game.c — demo record/playback](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/g_game.c) (id Software, 1997). Demos store only each tic's player input (ticcmd); playback feeds those inputs back into the same deterministic game loop.
 - [Determinism in League of Legends: Fixing Divergences](https://www.riotgames.com/en/news/determinism-league-legends-fixing-divergences) (Rick Hoskinson, 2018). Compare original and replay logs by frame and by field. See how Riot limits the cost of detailed logging.
 - [Determinism in League of Legends: Implementation](https://www.riotgames.com/en/news/determinism-league-legends-implementation) (Riot Games, 2017). How a finished game was made repeatable: a list of every input, one controlled random stream and one clock.
+- [Cross-Platform Determinism in Warhammer Age of Sigmar: Realms of Ruin](https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf) (Bradley Pollard (Frontier Developments), 2024, Slides 12 to 39). How a strategy game stayed in step across PC, two consoles and a Linux server: floats banned at compile time, traps in argument order, padding bytes and type sizes, and a tool that diffs state dumps to find a desync.
+- [The pitfalls of verifying floating-point computations](https://arxiv.org/abs/cs/0701192) (David Monniaux, 2008). Concrete examples of the same source code giving different floating-point results because of what the compiler and the processor do. Read it before trusting floats to match across builds.
 
 Shipped games:
 

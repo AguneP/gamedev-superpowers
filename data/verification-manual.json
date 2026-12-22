@@ -65,5 +65,55 @@
   "how": "manual",
   "blocked": true,
   "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
+ },
+ "https://docs.unrealengine.com/udk/Three/UnrealScriptReference.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.unrealengine.com/en-US/blog/transitioning-from-ue3-to-ue4": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.unrealengine.com/en-US/license": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-finalizes-order-requiring-fortnite-maker-epic-games-pay-245-million-tricking-users-making": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://www.ftc.gov/news-events/news/press-releases/2025/01/genshin-impact-game-developer-will-be-banned-selling-lootboxes-teens-under-16-without-parental": {
+  "ok": true,
+  "how": "manual",
+  "note": "ftc.gov answers the checker with 404; page opened and read through the research library on 2026-12-22"
+ },
+ "https://shmuplations.com/nishikado/": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
+ },
+ "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Automated requests time out. Page read by hand: it gives the 22 September 2024 change and the M and R 18+ classifications."
+ },
+ "https://shmuplations.com/mario64/": {
+  "ok": true,
+  "how": "manual",
+  "note": "opened by hand on 2026-12-22; the checker's browser User-Agent gets no response"
  }
 }

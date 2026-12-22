@@ -31,6 +31,16 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Normal and roughness maps: sparkling highlights need wider roughness in small levels.
 - Edge aliasing: shimmer on outlines is a job for anti-aliasing.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Cut-out textures keep their coverage down the mip chain: for each level the alpha is rescaled so the same share of texels passes the alpha test as in the base level, and the same is done where alpha-to-coverage is used.
+
+Signs of the first-try version, to look for in a render or a run:
+- Tree crowns, fences and grass cards thin out and turn see-through as they get farther away
+- The far forest looks sparser than the near one
+
+From [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/).
+
 ## Targets and checks
 
 Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, compare the opaque share of the card (opaque pixels / pixels the card covers) at 1 m and at 100 m and assert the two are within about 10%. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -57,8 +67,8 @@ Aliasing and shimmer are far more noticeable in a headset because the head never
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
 - [Introduction to mipmaps](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-mipmaps-introduction.html) (Unity). What the levels are, when they help, when they do not and what they cost in memory.
+- [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
 - [The Mipmap Streaming system](https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html) (Unity). Set priorities, a memory budget and cameras for preloading.
 - [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/) (Ignacio Castaño, 2010). Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip.
 - [Ray Tracing Gems: High-Quality and Real-Time Rendering with DXR and Other APIs](https://link.springer.com/book/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Möller (eds.), 2019, Ch. 20 Texture Level of Detail Strategies for Real-Time Ray Tracing). Ray cones and ray differentials pick a mip level when there are no screen-space derivatives.

@@ -9,6 +9,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Engines that changed games
 
 - A moving light leaves a bright patch behind: [Quake and the cost of lighting a wall](../lessons/quake-surface-cache.md)
+- A glow stays on the wall after the light is gone: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
+
+## Visual foundations
+
+- players miss the way forward in a dark area: [Lighting for readability and mood](../lessons/lighting-for-readability-and-mood.md)
 
 ## Retro hardware tricks
 
@@ -54,6 +59,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - reflections in puddles disappear when looking down; reflections cut off at the edge of the screen; indoor floors reflect the bright sky: [Reflections](../lessons/reflections.md)
 - indoor lighting looks flat and dull even with several lights; interiors glow with outdoor sky light; bright sparkles in rough reflections when the sky has a sun; the sun makes everything too bright because it is counted twice: [Image-based lighting](../lessons/image-based-lighting.md)
 - bright lamps disappear or flicker in dense areas when the camera turns: [Clustered shading](../lessons/clustered-shading.md)
+- rectangle lights leave dark patches on surfaces right next to them; bright area lights show rings or banding on smooth floors; a custom rect light does not match the brightness of point lights: [Area lights with linearly transformed cosines](../lessons/ltc-area-lights.md)
 - small bright lights are lost in noise: [Path tracing](../lessons/path-tracing.md)
 - reservoir reuse changes brightness: [ReSTIR for many lights](../lessons/restir.md)
 - a light switches off but the room fades to dark over a second: [Ray tracing denoisers](../lessons/denoising.md)

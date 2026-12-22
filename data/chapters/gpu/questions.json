@@ -103,5 +103,63 @@
     "why": "Moving frustum + occlusion culling into a compute pass that fills DrawIndexedIndirect arguments lets the CPU issue a handful of indirect calls regardless of instance count."
    }
   ]
+ },
+ "work-graphs": {
+  "question": "A GPU culling system has two fixed passes: test instances, then draw the survivors. The pass sizes are bounded by the instance count. Is this a case for a work graph?",
+  "answers": [
+   "No: an indirect dispatch or draw covers a fixed chain with bounded sizes, on far more hardware",
+   "Yes: removing the barrier between the two passes is worth the extra backing memory on any target",
+   "Yes: culling produces a variable number of results, which indirect arguments cannot express well"
+  ],
+  "why": "A count that varies is what indirect arguments are for. Work graphs pay off when the stages and their fan-out are irregular. Here they would add a memory buffer and drop older GPUs for little gain.",
+  "practice": [
+   {
+    "question": "Your graph generates foliage and draws one mesh node record per plant. The GPU time is dominated by launching tiny draws. What is the first change?",
+    "answers": [
+     "Collect records for the same mesh in a coalescing node and issue fewer, instanced launches",
+     "Raise the declared maximum records on the producer so the scheduler can queue more of them",
+     "Split the producer into two nodes so that each one carries half of the plants to the mesh node"
+    ],
+    "why": "The overhead is per launch, so fewer and fuller launches help. A larger limit only reserves more memory, and splitting the producer leaves the number of launches unchanged."
+   },
+   {
+    "question": "A node that builds a list works on one GPU and gives a different triangle order each frame on another, causing flicker where surfaces overlap. What explains it?",
+    "answers": [
+     "Records may be processed in any order, so overlapping output needs depth separation or an ordered mode",
+     "The backing memory was not cleared each frame, so records from the last frame are replayed first",
+     "The recursion limit differs between vendors, so one GPU truncates the deepest branches of the list"
+    ],
+    "why": "The scheduler promises no order unless a mode that orders rasterization is requested. A stale or truncated graph would change which items exist, not only their order."
+   }
+  ]
+ },
+ "decoupled-lookback-scan": {
+  "question": "Your single-pass scan is correct on a desktop NVIDIA card and sometimes hangs the device on an integrated GPU. What is the most likely cause?",
+  "answers": [
+   "A tile spins on a predecessor that the scheduler is not guaranteed to run while others are waiting",
+   "The inclusive prefix overflows 32 bits there, because the integrated GPU processes smaller tiles first",
+   "The descriptors were not cleared, so each tile reads a finished prefix left over from the last frame"
+  ],
+  "why": "A hang points at the spin loop. Without forward progress a waiting tile can starve the one it waits for. Stale descriptors or overflow give wrong numbers quickly, not a stuck dispatch.",
+  "practice": [
+   {
+    "question": "To remove the hang, a colleague adds a spin limit: after it, the tile reduces the stalled predecessor's input itself and carries on. What must still be true for this to be safe?",
+    "answers": [
+     "The predecessor's input is still unchanged, so it cannot have been overwritten by an earlier tile",
+     "The predecessor has already set its aggregate flag, so the value being recomputed matches it",
+     "The dispatch has a single tile per thread group, so that no two tiles can recompute the same one"
+    ],
+    "why": "Recomputing reads the source data again, so an in-place scan that overwrote it would break. A tile that had published its aggregate would not be stalled, and duplicate recomputation is only wasted work."
+   },
+   {
+    "question": "A compaction of 3,000 items per frame runs a three-pass scan that costs almost nothing in the profiler. A rewrite to look-back is proposed. What do you say?",
+    "answers": [
+     "Keep it: the saving is in memory traffic on large arrays, and the new path adds a risk of hangs",
+     "Do it: one pass always beats three, since each dispatch has a fixed cost regardless of its size",
+     "Do it: look-back halves the number of additions, which matters most when arrays are very small"
+    ],
+    "why": "At this size the bandwidth saved is negligible. Look-back does some additions twice, not fewer, and needs careful synchronization and testing on every vendor."
+   }
+  ]
  }
 }

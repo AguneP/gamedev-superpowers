@@ -33,6 +33,17 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Contrast with the background: rim light or a brighter backdrop can replace the line.
 - Normal maps in the buffer: noise on flat surfaces.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Arc System Works draws its Guilty Gear outlines as an inverted hull whose width follows camera distance and field of view, is scaled per vertex from a vertex color channel, can be pushed back in depth to hide lines, and is extruded along a second set of smooth normals (stored in the unused tangent) so lighting normals stay free to be hard or hand-edited.
+
+Signs of the first-try version, to look for in a render or a run:
+- Gaps in the outline at hard edges or where normals were edited for lighting
+- Lines heavy in close-ups and lost in long shots, or changing weight when the camera zooms its field of view
+- One width everywhere, with no places thinned or switched off
+
+From [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng).
+
 ## Targets and checks
 
 Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer: doubling the width should add one pass. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -68,8 +79,8 @@ Screen-space outlines must be computed per eye with that eye's depth, and thin o
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Arc System Works, 2025). The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
 - [5 ways to draw an outline](https://ameye.dev/notes/rendering-outlines/) (Alexander Ameye). Rim, hull, blurred buffer, jump flood and edge detection side by side, with a picture and the main trade-off of each.
+- [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Arc System Works, 2025). The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
 - [The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9) (Ben Golus, 2020). Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser.
 - [JumpFloodOutline shader (gist)](https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195) (Ben Golus, 2020). The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line.
 - [Jump flooding in GPU with applications to Voronoi diagram and distance transform](https://doi.org/10.1145/1111411.1111431) (Guodong Rong, Tiow-Seng Tan, 2006). The original jump flooding algorithm: propagate nearest-seed positions with steps of N/2, N/4 ... 1, so the cost depends on the log of the width.

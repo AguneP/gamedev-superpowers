@@ -20,6 +20,28 @@ Any PC or console game on DirectX 12, Vulkan or Metal, and Android: the first ti
 
 Tell it apart from the other hitches this way: shader compilation happens only the first time a material, effect or vertex layout is drawn, is smooth the second time, and comes back after you clear the shader or driver cache. The capture shows CPU time inside pipeline or shader creation on the render thread (in Unity, a marker such as Shader.CreateGPUProgram), not file reads. If the hitch repeats on every spawn it is garbage collection or instantiation, and if the first use stalls on file reads or texture uploads it is asset loading; a warm-up will fix neither. Skip building a warm-up system on consoles that ship precompiled pipelines, on OpenGL ES or WebGL targets, or in a game with a handful of materials that shows no first-use stall on a cold cache.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- number of shader and state variants: how much there is to compile
+- precompiling and caching: what is paid at load and what mid-game
+- background compilation: no stall, but something must be drawn meanwhile
+- fallback shader: what that something is and what it costs
+- driver cache: first run against later runs
+- test from an empty cache: whether the hitch is seen at all
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Where the variants cannot all be known ahead, a new one is drawn at once with a general shader compiled at startup while the specialized one compiles in the background, and takes over when ready, so nothing stalls and nothing is skipped.
+
+Signs of the first-try version, to look for in a render or a run:
+- A hitch the first time an effect, area or material appears
+- Objects missing for a moment
+- A test run that is smooth only because the cache is already warm
+
+From [Ubershaders: A Ridiculous Solution to an Impossible Problem](https://dolphin-emu.org/blog/2017/07/30/ubershaders/).
+
 ## Targets and checks
 
 Use a clean test environment. Replay the same first-use route cold and warm. Log worst frame time and check for blocking pipeline creation during play. Investigate Unreal PSOPrecache Missed and Too late, Unity Shader.CreateGPUProgram stalls or Godot Draw compilations. Allow background specialization. Confirm every hazard is visible on its first active frame. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -52,6 +74,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Reducing stutter from shader (pipeline) compilations](https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html) (Godot Engine, 2026). Godot 4's approach: ubershaders and background pipeline compilation, plus what the developer still has to do.
 - [Ubershaders: A Ridiculous Solution to an Impossible Problem](https://dolphin-emu.org/blog/2017/07/30/ubershaders/) (Dolphin Emulator team, 2017). Clear explanation of the problem and of the ubershader alternative: run one generic shader while the specialized pipeline compiles in the background.
 - [Managing Graphics Pipeline State in Direct3D 12](https://learn.microsoft.com/en-us/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12) (Microsoft, 2026). The API-level definition of a pipeline state object and why switching to a new one is not free.
+- [Reduce Draw Time Hitching with Vulkan Graphics Pipeline Library Extension](https://www.khronos.org/developers/linkto/improving-hitching-with-vk-ext-graphics-pipeline-library) (Chris Glover (Google), with Dan Ginsburg (Valve) and Tobias Hector (AMD), 2022). Slides on compiling pipeline stages ahead, linking them at draw time and optimizing the result in a background job, for when materials and other assets multiply pipelines past what you can build ahead.
 
 Shipped games:
 

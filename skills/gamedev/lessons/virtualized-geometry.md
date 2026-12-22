@@ -20,6 +20,31 @@ Use virtualized geometry for dense environment art: photogrammetry, sculpted roc
 
 Avoid it for translucent surfaces, meshes with morph targets, VR, and low-poly stylized games where triangle count is not the bottleneck: use automatic LODs with instancing there. For grass and leaves compare it with LOD meshes and impostors first. A custom compute rasterizer needs 64-bit atomics, so keep a hardware path for GPUs without them.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- screen-space error threshold: triangles drawn against visible faceting
+- cluster size and hierarchy: how finely detail follows distance
+- streaming pool and disk format: pop-in against memory
+- software against hardware rasterization: cost of tiny triangles
+- material count: cost of the shading passes
+- what it cannot hold, such as deforming or translucent meshes: the second path
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Meshes are cut into clusters with a level hierarchy chosen per cluster without cracks, culled and rasterized entirely on the GPU into a buffer of depth and IDs, with a software rasterizer for tiny triangles and streaming of the data on demand, so the triangle count stays about constant however complex the scene is.
+
+Signs of the first-try version, to look for in a render or a run:
+- Triangle count or frame time grows with scene detail
+- Cracks between neighboring patches
+- Detail pops when turning quickly
+- Thin or deforming things fall apart or are missing
+
+Measured cost: In the Unreal Engine 5 demos on console, at about 1400p upsampled to 4K: about 2.5 ms to cull and rasterize and about 2 ms for materials.
+
+From [Nanite: A Deep Dive](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf).
+
 ## Targets and checks
 
 View clusters colored by LOD level and fly toward a large mesh: detail should increase smoothly with no visible pop. Check for cracks by rendering on a bright background. Log triangles drawn per frame; it should track screen resolution, not scene triangle count. Zoom in and out on one mesh and count selected clusters that overlap: every patch of the surface must be covered exactly once. Compare GPU time and disk size against a three-LOD version of the same scene. Runnable recipes: [performance](../../game-verify/performance.md).

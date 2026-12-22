@@ -14,9 +14,16 @@ import {
 
 export const DISCIPLINE_META: Record<PersonDiscipline, { label: string; tone: string }> = {
   design: { label: 'Game design & feel', tone: '2' },
+  levels: { label: 'Level design', tone: '1' },
+  narrative: { label: 'Narrative', tone: '6' },
+  art: { label: 'Art', tone: '3' },
+  animation: { label: 'Animation & craft', tone: '3' },
+  audio: { label: 'Audio', tone: '6' },
+  production: { label: 'Production', tone: '1' },
+  accessibility: { label: 'Accessibility', tone: '2' },
+  engines: { label: 'Engine pioneers', tone: '4' },
   engineering: { label: 'Engineering & physics', tone: '4' },
   rendering: { label: 'Graphics & rendering', tone: '5' },
-  animation: { label: 'Animation & craft', tone: '3' },
 };
 
 export interface PersonProfile extends PersonRecord {

@@ -57,7 +57,24 @@
    "Frame Debugger",
    "RenderMeshInstanced",
    "draw call count"
-  ]
+  ],
+  "levers": [
+   "instancing and merging: how many calls remain for the same objects",
+   "material and pipeline variety: what can be merged at all",
+   "batch size against culling granularity: a merged mesh is drawn whole",
+   "shadow and depth passes: the same objects submitted again",
+   "API and submission threading: cost of each call",
+   "triangle and bounds culling: work sent to the vertex stage"
+  ],
+  "bar": {
+   "shipped": "Instances are batched into single draws, a compute pass removes back-facing, off-screen and tiny triangles and writes the survivors of different meshes that share pipeline state into one index buffer drawn with one indirect call, so opaque and depth draws almost disappear.",
+   "tells": [
+    "Draw count tracks the number of different meshes on screen",
+    "Shadow passes cost as many calls as the main view",
+    "Vertex work is spent on triangles smaller than a pixel"
+   ],
+   "source": "Rendering the Hellscape of Doom Eternal"
+  }
  },
  "frustum-culling": {
   "prompt": "Leave the engine's culling on. Make sure each object's bounds cover everything it can show, including animation, particles and vertices moved by a shader. Split very large meshes so parts of them can be skipped. Test shadow casters against the light's view, because something behind you can still throw a shadow in front of you.",
@@ -117,7 +134,25 @@
    "transparent layers",
    "pixel cost",
    "alpha-tested"
-  ]
+  ],
+  "levers": [
+   "layer count of particles, foliage and interface: the multiplier",
+   "empty texels inside quads: fill spent on nothing",
+   "opaque draw order and depth prepass: hidden pixels shaded",
+   "pixel shader cost per layer: what each layer costs",
+   "resolution of the transparent pass: fill against sharpness",
+   "alpha test and discard: whether early depth still works"
+  ],
+  "bar": {
+   "shipped": "Particle and cloud sprites are drawn as polygons fitted to their visible texels by a tool instead of full quads, with more corners where the fill saved is worth the vertices and atlas neighbors kept out.",
+   "tells": [
+    "The overdraw view shows solid rectangles around smoke, clouds or leaves",
+    "Frame time climbs when the camera is inside an effect",
+    "Large transparent margins in sprite textures"
+   ],
+   "cost": "In Just Cause 2, 4 vertices per sprite for clouds and 8 for particle effects; trimming the cloud atlas more than doubled its performance.",
+   "source": "Graphics Gems for Games: Findings from Avalanche Studios"
+  }
  },
  "level-of-detail": {
   "prompt": "Make two to four versions, each with a half to a quarter of the triangles before it. Choose by the share of the screen the object covers, not by distance alone, so zoom and field of view are included. Switch back at a slightly larger size than you switch down, about 10%, to stop flicker. Fade between versions where the swap is visible.",
@@ -179,7 +214,25 @@
    "CPU profiling",
    "bottleneck",
    "Profile Analyzer"
-  ]
+  ],
+  "levers": [
+   "markers and counters: what a slow frame can be traced to",
+   "test route and locations: whether the worst places are measured",
+   "how often it runs: how close to the change a regression is caught",
+   "percentage of time on target against average: whether spikes show",
+   "stored history: comparison with last week",
+   "screenshots beside numbers: whether the build drew what it should"
+  ],
+  "bar": {
+   "shipped": "Every check-in is built and run with a screenshot and stats tied to it, and each night the game is teleported to the known worst places in every level, stays a while, and records the share of time at target frame rate with CPU and GPU times, shown against the night before so a regression leads to its change.",
+   "tells": [
+    "Performance is measured by hand near the end",
+    "Only an average frame rate is kept",
+    "A slowdown cannot be traced to a change",
+    "A build that renders nothing still reports good numbers"
+   ],
+   "source": "Automated Testing and Profiling for Call of Duty"
+  }
  },
  "render-scale": {
   "prompt": "Render the 3D scene into a viewport of renderScale × the output size and upscale it before drawing the UI at native resolution; drive renderScale from GPU frame time (not CPU or fps) with a target ~10 % under the budget, separate up/down thresholds and a few frames of smoothing, clamp it to a minimum the art still survives (e.g. 0.6), and, only if the engine or upscaler does not already handle it, start with a texture mip bias of log2(renderScale) so textures do not blur.",
@@ -210,7 +263,25 @@
    "dynamic resolution scaling",
    "ScalableBufferManager",
    "lower resolution rendering"
-  ]
+  ],
+  "levers": [
+   "internal resolution range: GPU time against sharpness",
+   "controller response: how fast it drops and recovers",
+   "upscaling filter and history: what the lower resolution looks like",
+   "jitter pattern: detail recovered over frames",
+   "which passes scale: interface and text stay native",
+   "CPU-bound frames: where scaling gains nothing"
+  ],
+  "bar": {
+   "shipped": "Internal resolution follows the load from any size in its range, not only half or full, a temporal upsampler always outputs the same size and adapts its subpixel jitter to motion, so the picture degrades gradually from supersampled to native.",
+   "tells": [
+    "Sharpness jumps between two fixed levels",
+    "The output size itself changes",
+    "Thin lines shimmer at low scale",
+    "The interface blurs with the scene"
+   ],
+   "source": "Dynamic Temporal Antialiasing and Upsampling in Call of Duty"
+  }
  },
  "occlusion-culling": {
   "prompt": "Enable occlusion culling where large opaque occluders hide many objects (cities, interiors, terrain ridges): mark big static walls, buildings and terrain as occluders, small props only as occludees, bake visibility for static levels or use GPU hierarchical-Z culling for dynamic ones, and confirm with the engine's culling visualization and draw-call counts that it removes more than it costs.",
@@ -271,7 +342,25 @@
    "visibility sets",
    "Occlusion Areas",
    "offline visibility"
-  ]
+  ],
+  "levers": [
+   "cell size and placement: set tightness against memory",
+   "sealing and portals in the level: what the builder can prove hidden",
+   "compression: storage per level",
+   "bake time: how often it is rebuilt during work",
+   "runtime tests after the set: overdraw that remains",
+   "dynamic objects and doors: what a static set cannot know"
+  ],
+  "bar": {
+   "shipped": "Visibility from each leaf is computed offline and stored as compressed bit vectors, levels are sealed and split with leaf count in mind to keep the sets small, and at run time only the leaves in the set of the camera's leaf are considered before frustum culling.",
+   "tells": [
+    "Frame time swings widely between open and closed views",
+    "Data grows with the square of the room count",
+    "Rooms vanish or appear at cell borders",
+    "Geometry outside the sealed level is still processed"
+   ],
+   "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
+  }
  },
  "portal-rendering": {
   "prompt": "Implement see-through portals: for each visible portal (frustum test plus screen size above a threshold), use rigid portal frames with local +Z outward and +Y up. Compute virtualCam = otherPortal.world * rotateY(180 degrees) * inverse(thisPortal.world) * currentCam.world, build an oblique projection whose near plane is the destination portal plane, and render into either a stencil-masked region of the main target or a render texture sampled in screen space on the portal mesh. Recurse to depth 2 at most, drawing a flat fallback color at the limit. Also cull the scene through cells and portals: clip the view rectangle by each portal's screen bounds and only recurse into neighbors whose rectangle is non-empty and which are absent from the current path. Start a new path in the exit cell for each virtual view.",
@@ -368,7 +457,24 @@
    "GraphicsStateCollection",
    "ubershaders",
    "pipeline cache"
-  ]
+  ],
+  "levers": [
+   "number of shader and state variants: how much there is to compile",
+   "precompiling and caching: what is paid at load and what mid-game",
+   "background compilation: no stall, but something must be drawn meanwhile",
+   "fallback shader: what that something is and what it costs",
+   "driver cache: first run against later runs",
+   "test from an empty cache: whether the hitch is seen at all"
+  ],
+  "bar": {
+   "shipped": "Where the variants cannot all be known ahead, a new one is drawn at once with a general shader compiled at startup while the specialized one compiles in the background, and takes over when ready, so nothing stalls and nothing is skipped.",
+   "tells": [
+    "A hitch the first time an effect, area or material appears",
+    "Objects missing for a moment",
+    "A test run that is smooth only because the cache is already warm"
+   ],
+   "source": "Ubershaders: A Ridiculous Solution to an Impossible Problem"
+  }
  },
  "multithreading": {
   "prompt": "Profile a single-threaded baseline first. Split a large update into ranges of 64 items to start. Reuse a worker pool and two state buffers. Each job reads the current tick and writes its own range in the next buffer. Run independent main-thread work, wait for the group, then swap once and apply scene changes on the main thread. Add a timeline showing dispatch, each job, the longest wait and the point where the new tick becomes visible. Compare one worker, several workers and the serial loop on identical input.",
@@ -507,7 +613,25 @@
    "YCoCg",
    "disocclusion",
    "ghosting"
-  ]
+  ],
+  "levers": [
+   "motion vector coverage: what ghosts",
+   "disocclusion handling: trails behind moving edges",
+   "history constraint: ghosting against flicker",
+   "blend weight: stability against lag",
+   "history filter: blur after many frames",
+   "jitter sequence: which detail is recovered"
+  ],
+  "bar": {
+   "shipped": "History is fetched with camera and per-object velocity, taking the velocity of the closest depth in a 3x3 neighborhood so moving edges carry their background correctly, and is clipped toward the colors around the current pixel before blending, with motion blur covering where it has to be thrown away.",
+   "tells": [
+    "Ghost trails behind characters",
+    "A halo of aliasing around moving silhouettes",
+    "Transparent or unwritten motion smears",
+    "History survives a camera cut"
+   ],
+   "source": "Temporal Reprojection Anti-Aliasing in INSIDE"
+  }
  },
  "upscaling": {
   "prompt": "For temporal reconstruction, feed the upscaler the low-resolution color, depth, per-pixel motion vectors for everything that moves (skinned meshes, particles, scrolling UVs), the sub-pixel jitter (Halton sequence) and a reactive mask for transparent effects; use the SDK's mip bias and motion vector convention, accounting for automatic engine bias; upscale before post-processing that should run at output resolution and before the UI; reset history on camera cuts; and offer quality presets (Quality ≈ 67 %, Balanced ≈ 58 %, Performance 50 %) on PC.",
@@ -566,7 +690,25 @@
    "two-phase occlusion culling",
    "GPU occlusion culling",
    "Z-pyramid"
-  ]
+  ],
+  "levers": [
+   "which depth builds the pyramid: how stale the occluders are",
+   "second test pass: whether newly visible objects pop",
+   "reduction rule and depth convention: false culling against weak culling",
+   "bounds tightness: how often an object passes that could be rejected",
+   "object against cluster tests: granularity",
+   "views covered, main and shadow: where the saving shows"
+  ],
+  "bar": {
+   "shipped": "Culling runs in two phases: objects and clusters are tested against the depth pyramid of the last frame and the survivors drawn, the pyramid is rebuilt, and only what was rejected is tested again and drawn if it is now visible, with no separate low-poly occluder pass.",
+   "tells": [
+    "Objects blink or arrive a frame late after a camera turn",
+    "A hand-made occluder mesh has to be maintained",
+    "Things visible through a gap vanish",
+    "Nothing extra is culled indoors"
+   ],
+   "source": "GPU-Driven Rendering Pipelines"
+  }
  },
  "frame-generation": {
   "prompt": "Integrate frame generation through the vendor SDK (FSR 3 frame generation via the FidelityFX SDK, DLSS Frame Generation via Streamline, XeSS Frame Generation) after upscaling. Provide per frame: color before UI, depth, motion vectors in the SDK's required convention and resolution, the camera matrices and a flag on camera cuts to reset. Render UI to a separate texture or use the SDK's UI callback so HUD elements are not interpolated. Follow the SDK latency requirements and use supported latency controls. Pace presentation so generated and rendered frames alternate at even intervals. Expose it as a player option, off by default when the base frame rate is under about 60 fps, and show base and output frame rates separately in the performance overlay. Measure input-to-photon latency with and without it.",
@@ -621,7 +763,25 @@
    "foveated rendering",
    "contrast adaptive shading",
    "Tier 2 VRS"
-  ]
+  ],
+  "levers": [
+   "rate source, per draw or screen tile: where coarse shading lands",
+   "edge threshold: saving against visible blocks",
+   "which passes opt in: artifacts in sensitive ones",
+   "render resolution: the saving shrinks at low resolution",
+   "cost of building the rate image: it can exceed the saving",
+   "interaction with dynamic resolution: which one gives way first"
+  ],
+  "bar": {
+   "shipped": "A rate image built by edge detection on the last frame's final color, reprojected to the current one, coarsens flat and blurred areas, sensitive passes can take a more conservative copy or stay at full rate, and dynamic resolution only steps in if the frame is still over budget.",
+   "tells": [
+    "Blocky text, edges or translucency",
+    "The frame is slower with it on because the rate image costs more than it saves",
+    "Blurred areas under depth of field still shade at full rate"
+   ],
+   "cost": "Gears 5 on an AMD 6900 XT at 4K Ultra: 13.3 ms down to 12.3 ms at the quality setting.",
+   "source": "Moving Gears to Tier 2 Variable Rate Shading"
+  }
  },
  "mesh-shaders": {
   "prompt": "Build meshlets offline with meshoptimizer: meshopt_buildMeshlets with 64 vertices, 96 triangles and cone_weight 0.25, then meshopt_computeMeshletBounds for sphere and normal cone. Treat the size as a setting: NVIDIA recommends up to 64/126, AMD up to 128/256. Store per meshlet: vertex index list, packed 8-bit local triangle indices, bounding sphere, cone axis and cutoff. Task/amplification shader: one thread per meshlet, skipping ids past the meshlet count. With d = center - cameraPos, cull if the sphere is outside the frustum, if it fails the Hi-Z test, or if dot(d, coneAxis) >= coneCutoff * length(d) + radius (all triangles face away). Skip the cone test for two-sided materials, and move camera and cone into the same space for scaled or animated meshes. Compact survivors with a wave/subgroup prefix count if one wave covers the group, else with a groupshared atomic counter, and dispatch one mesh group per survivor. Mesh shader: 64-128 threads; call SetMeshOutputCounts, then transform vertices and write primitive indices. Fall back to an index-buffer path where mesh shaders are unsupported. Report meshlets tested, culled by each test, and vertices shaded per frame.",
@@ -648,7 +808,24 @@
    "cone culling",
    "VK_EXT_mesh_shader",
    "DispatchMesh"
-  ]
+  ],
+  "levers": [
+   "meshlet size: culling precision against per-meshlet cost",
+   "per-meshlet frustum, cone and occlusion tests: how much is rejected",
+   "task stage amplification: whether it saves more than it costs",
+   "payload and vertex output size: bandwidth between stages",
+   "level of detail selection: tiny triangles",
+   "fallback path: hardware without mesh shaders"
+  ],
+  "bar": {
+   "shipped": "A GPU-driven pipeline culls whole meshes and then their meshlets, tests occlusion with everything in the scene able to occlude, down to single-pixel precision, and draws only what survives.",
+   "tells": [
+    "A whole mesh is submitted when a corner of it shows",
+    "Only hand-picked occluders hide anything",
+    "Meshlet bounds are never tested"
+   ],
+   "source": "How Northlight makes Alan Wake 2 shine"
+  }
  },
  "virtualized-geometry": {
   "prompt": "For opaque, high-poly meshes, build a cluster hierarchy offline. Use meshoptimizer's demo/clusterlod.h, or do the steps yourself: split triangles into clusters of up to 128 (meshopt_buildMeshletsFlex); group 8-32 adjacent clusters (meshopt_partitionClusters); merge each group and simplify it to half its triangles with the group's border vertices locked (meshopt_simplifyWithAttributes with a vertex lock, or meshopt_SimplifyLockBorder); split the result into new clusters; regroup and repeat until nothing simplifies further. Store for each group one bounding sphere and one error. The error must be at least the largest error of its children, and the sphere must contain their spheres. Every cluster keeps the values of the group it came from and of the group it was simplified into, and all clusters of a group must share exactly the same values, or cracks appear. At runtime in compute: traverse the hierarchy, cull by frustum and two-phase Hi-Z, and select a cluster when its projected error is at most 1 pixel and its parent's is above 1 pixel. Start by drawing everything with the hardware rasterizer; add a compute rasterizer for clusters with edges under 32 pixels once profiling shows that small triangles are the limit. Write a 64-bit visibility buffer (depth, cluster id, triangle id), then shade in a deferred material pass. Stream cluster pages on demand and always keep the root loaded.",
@@ -675,6 +852,116 @@
    "visibility buffer",
    "software rasterization",
    "micropolygon"
-  ]
+  ],
+  "levers": [
+   "screen-space error threshold: triangles drawn against visible faceting",
+   "cluster size and hierarchy: how finely detail follows distance",
+   "streaming pool and disk format: pop-in against memory",
+   "software against hardware rasterization: cost of tiny triangles",
+   "material count: cost of the shading passes",
+   "what it cannot hold, such as deforming or translucent meshes: the second path"
+  ],
+  "bar": {
+   "shipped": "Meshes are cut into clusters with a level hierarchy chosen per cluster without cracks, culled and rasterized entirely on the GPU into a buffer of depth and IDs, with a software rasterizer for tiny triangles and streaming of the data on demand, so the triangle count stays about constant however complex the scene is.",
+   "tells": [
+    "Triangle count or frame time grows with scene detail",
+    "Cracks between neighboring patches",
+    "Detail pops when turning quickly",
+    "Thin or deforming things fall apart or are missing"
+   ],
+   "cost": "In the Unreal Engine 5 demos on console, at about 1400p upsampled to 4K: about 2.5 ms to cull and rasterize and about 2 ms for materials.",
+   "source": "Nanite: A Deep Dive"
+  }
+ },
+ "tile-based-gpus": {
+  "prompt": "Audit every render pass on the target device before changing anything. From a capture (Arm Performance Studio, the vendor's render stage trace, RenderDoc or Xcode), list for each pass its attachments, sizes, sample count, load action and store action. Then: 1) set load to clear or don't care unless the pass reads the old contents; 2) set store to don't care for depth, stencil and multisampled attachments that no later pass samples; 3) resolve MSAA through the pass's resolve attachment, not a later resolve or blit; 4) make attachments that never leave the tile transient and lazily allocated (memoryless on Metal); 5) merge passes where the second reads only the same pixel of the first, using subpasses or framebuffer fetch; 6) on OpenGL ES call glInvalidateFramebuffer before the framebuffer is unbound. Change one thing at a time and measure external read and write bytes and GPU time.",
+  "symptoms": [
+   "Game is slow on a phone or Quest although the scene is simple",
+   "Adding one post effect costs several milliseconds on mobile",
+   "MSAA is very expensive on mobile",
+   "Phone gets hot and battery drains quickly while playing"
+  ],
+  "engines": {
+   "unity": "In URP with the Render Graph, check that passes merge into native render passes in the Render Graph Viewer. In custom code set RenderBufferLoadAction and RenderBufferStoreAction on the render target. Turn off the URP asset's Depth Texture and Opaque Texture when nothing reads them.",
+   "unreal": "Use the mobile renderer and choose the path with r.Mobile.ShadingPath. Each scene capture and full-screen effect adds passes, so profile them on the device.",
+   "godot": "Use the Mobile renderer (or Compatibility) on tile-based hardware, and avoid screen and depth texture reads in shaders that force the frame out of tile memory."
+  },
+  "vr": "Standalone headsets are tilers with a tight budget. Use multiview, resolve in the pass, discard depth unless the runtime is given it for reprojection, and keep full-screen passes out.",
+  "avoid": "Do not carry these rules to desktop cards as tuning; measure there. Do not discard an attachment a later pass or the headset's reprojection reads, which shows as garbage or as a broken effect on some devices only.",
+  "verify": "Capture before and after on the device. Every unneeded load and store should be gone from the trace, external bandwidth should fall by about width x height x bytes per sample x samples x frames per second for each one, and the picture should match on at least two GPU families.",
+  "terms": [
+   "tile-based rendering",
+   "TBDR",
+   "tile memory",
+   "gmem",
+   "load action",
+   "store action",
+   "loadOp",
+   "storeOp",
+   "transient attachment",
+   "lazily allocated",
+   "subpass"
+  ],
+  "levers": [
+   "Load actions: reading the previous image costs a full-screen read",
+   "Store actions: writing an unused image costs a full-screen write",
+   "Pass count: every break flushes and refetches tiles",
+   "Attachment size and sample count: smaller tiles mean more of them",
+   "Resolution and overdraw: shading cost that load and store flags do not touch"
+  ],
+  "bar": {
+   "shipped": "Every pass names what it loads and stores, depth and multisampled images never reach main memory unless something reads them, and MSAA resolves inside the pass.",
+   "tells": [
+    "A trace shows color or depth loads at the start of the main pass",
+    "Depth or stencil stores after the last pass that used them",
+    "A separate resolve or screen copy in the middle of the frame",
+    "A second pass for a tone curve that only reads the same pixel"
+   ],
+   "cost": "Meta's example profile of a 1216 x 1344 eye buffer shows about 1.5 ms in unneeded color and depth loads and 0.9 ms in the depth and stencil store, of 10.6 ms.",
+   "source": "Advanced GPU Pipelines and Loads, Stores, and Passes"
+  }
+ },
+ "visibility-buffer-materials": {
+  "prompt": "First measure: capture the GPU frame on the target hardware and record the material or base pass time and quad overdraw. Only if small triangles dominate, build the resolve: a 32-bit visibility target holding instance and triangle IDs; a compute pass that counts pixels per material, prefix sums, and writes a pixel list; one indirect compute dispatch per material shader that fetches indices and vertices from buffers, computes perspective-correct barycentrics with screen derivatives, interpolates attributes, and writes the existing G-buffer so lighting is unchanged. In the material graph compiler, emit derivatives for each node on a path to a texture coordinate and sample with explicit gradients. Keep alpha-tested and vertex-animated geometry correct in the visibility pass, or leave them on the old path.",
+  "symptoms": [
+   "material pass cost rises steeply as meshes get denser at the same resolution",
+   "textures are blurry or sparkle along triangle edges after moving shading to compute",
+   "one material with a UV distortion samples the wrong mip",
+   "visibility path is slower than deferred on simple scenes",
+   "deformed or skinned meshes shade with wrong attributes"
+  ],
+  "engines": {
+   "unity": "No built-in path is assumed. Plan it as custom Scriptable Render Pipeline work with its own shader compilation.",
+   "unreal": "Nanite already resolves materials from a visibility buffer, with GPU-driven material passes. Tune material count and complexity there instead of writing a resolve.",
+   "godot": "No built-in path is assumed. Plan it as engine rendering code and a material compiler change."
+  },
+  "vr": "The fixed classification cost and vertex fetches are paid at high resolution and frame rate, and standalone headsets use tile-based GPUs where forward with MSAA is the usual path. Do not adopt it for VR without a measured win on the headset.",
+  "avoid": "Don't build it for scenes with large triangles and cheap materials. Don't replace derivatives with a fixed or distance-based mip. Don't write a custom resolve inside Unreal for Nanite meshes. Don't dispatch over the full screen once per material.",
+  "verify": "Compare mip level and final color against the rasterized G-buffer on the same camera, including grazing angles, tiled UVs, UV distortion and triangle edges. Time each pass (visibility, classification, material, lighting) on big-triangle, ten-pixel and one-pixel scenes, and compare with the old path on the minimum GPU. Assert that the per-material counts sum to the number of covered pixels.",
+  "terms": [
+   "visibility buffer",
+   "material classification",
+   "indirect dispatch",
+   "prefix sum",
+   "analytic derivatives",
+   "barycentric coordinates",
+   "quad utilization",
+   "material depth"
+  ],
+  "levers": [
+   "Triangle size in pixels, set by LOD and resolution: the main source of the gain or loss.",
+   "Material cost: long graphs hide the fetch and interpolation overhead and short ones expose it.",
+   "Classification method: per-pixel lists, tiles or a material depth test.",
+   "Vertex data packing and coherence: small triangles make each pixel fetch different vertices.",
+   "The cheaper alternative: better LODs that remove small triangles from a deferred or forward renderer."
+  ],
+  "bar": {
+   "shipped": "Nanite of 2021 rasterized visibility once, built a material depth buffer in compute, and culled per-material screen tiles from a 32-bit mask before shading, so that a material covering little of the screen cost little.",
+   "tells": [
+    "A full-screen pass for every material",
+    "Mip selection that differs from the rasterized path at triangle edges"
+   ],
+   "source": "A Deep Dive into Nanite Virtualized Geometry"
+  }
  }
 }

@@ -361,5 +361,63 @@
    "Draw the clusters on a border at both levels, so that one always covers the gap in the other"
   ],
   "why": "If each cluster moves its own border vertices during simplification, two neighbours at different levels no longer share an edge. Nanite simplifies groups of clusters and locks the group boundary, then regroups differently at the next level so no edge stays locked forever."
+ },
+ "tile-based-gpus": {
+  "question": "A mobile game's main pass loads depth at the start and stores it at the end. No other pass reads depth. What do you set?",
+  "answers": [
+   "Clear it on load and do not store it at the end",
+   "Load it as before and store it at half the size",
+   "Clear it on load and store it for the next frame"
+  ],
+  "why": "Old depth is never needed and new depth is never read, so neither trip to memory is.",
+  "practice": [
+   {
+    "question": "Turning on 4x MSAA on a phone costs far more than expected. The capture shows a resolve after the pass. What do you change?",
+    "answers": [
+     "Resolve inside the pass and discard the sample images",
+     "Drop to 2x and keep the resolve where it is now",
+     "Move the resolve after the post-processing passes"
+    ],
+    "why": "Samples that stay in tile memory are cheap. Writing them all out and reading them back is what hurts."
+   },
+   {
+    "question": "A distortion effect copies the screen halfway through the frame. It is fine on desktop and slow on a headset. Why?",
+    "answers": [
+     "The pass breaks, so tiles are stored and then loaded again",
+     "The copy shades each screen pixel twice in each eye's buffer",
+     "The headset sorts the triangles again after every copy"
+    ],
+    "why": "A tiler can only keep an image local while the same pass goes on. Reading it elsewhere sends it through main memory."
+   }
+  ]
+ },
+ "visibility-buffer-materials": {
+  "question": "After moving materials to a compute resolve, one material that warps its UVs with a noise texture looks sharp and noisy while the others match. What is wrong?",
+  "answers": [
+   "The warp changes the coordinate but its derivatives were not carried through to the sample",
+   "The material's pixel list was written without atomics, so some pixels are shaded twice",
+   "The visibility buffer lacks bits for the triangle ID of the mesh that uses this material"
+  ],
+  "why": "Every operation on a texture coordinate, including an offset read from another texture, has to apply to the derivatives too, or the mip is chosen for the unwarped surface.",
+  "practice": [
+   {
+    "question": "A game has large flat architecture, short materials and a deferred renderer. A programmer proposes a visibility buffer to speed up the material pass. What do you expect?",
+    "answers": [
+     "Little gain or a loss, since quads are already well used and the new passes add fixed cost",
+     "A large gain, since each material then runs exactly once per pixel instead of four times",
+     "A large gain, since the G-buffer disappears and lighting reads the vertices directly"
+    ],
+    "why": "Helper pixels are few with large triangles. In Hable's large triangle test the visibility path was slower than deferred."
+   },
+   {
+    "question": "With 300 materials, the resolve spends its time in dispatches that shade almost nothing. What is the first fix?",
+    "answers": [
+     "Dispatch indirectly over each material's own pixels or tiles and skip the empty ones",
+     "Merge all materials into one large shader that branches on the material ID per pixel",
+     "Sort the triangles by material before the visibility pass is rasterized"
+    ],
+    "why": "The point of classification is that work is sized by the pixels a material covers. A single branching shader brings back divergence and worst-case register use."
+   }
+  ]
  }
 }

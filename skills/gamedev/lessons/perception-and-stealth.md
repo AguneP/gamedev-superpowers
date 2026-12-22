@@ -32,6 +32,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Collision layers: a guard that sees through one wall and not another is hitting a wrong layer or a missing collider.
 - Feedback: a cone, a meter or a sound. Fair detection still feels random when the player cannot see it building.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Splinter Cell: Blacklist casts rays to eight bones of the player and needs a number of them visible, set by stance, before detection starts. A timer then runs, scaled by distance, light and the guard's state, and the HUD shows it so there is time to break line of sight. Far vision is a coffin-shaped box that widens and then narrows instead of an ever-widening cone. Sound distance is measured through the chain of doors and windows between rooms, so walls do not leak it, and guards react to changes such as a door left open, with a bark that says why.
+
+Signs of the first-try version, to look for in a render or a run:
+- A guard detects the player on the first frame a single ray touches them
+- The player cannot tell they are being noticed until the alarm
+- Guards far down a wide cone spot the player well off their line of sight
+- A step on the other side of a wall is heard as if the wall were not there
+- A guard the player never saw reacts and nothing shows what they heard or where they were
+
+From [Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist](http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf).
+
 ## Targets and checks
 
 Count raycasts per second at peak guard count and keep under budget. Write test scenes: player behind full wall (never detected), behind half wall crouching (never), standing (detected within designed time), in the dark at range (slower, measure seconds). Check sound through a wall with a long path around is not heard. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -62,3 +75,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [AI Perception in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine) (Epic Games, 2024). Sight with peripheral angle and lose-sight radius, hearing from noise events, and how stimuli age in memory.
 - [GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai) (Damian Isla, 2005). Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions.
 - [Building an AI Sensory System: Examining the Design of Thief: The Dark Project](https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-) (Tom Leonard, 2003). How Thief turns light, movement and exposure into one visibility value and stores what a guard is sure of in steps, with Half-Life's simpler version for comparison.
+- [Modeling AI Perception and Awareness in Splinter Cell: Blacklist](https://www.youtube.com/watch?v=RFWrKHM0vAg) (Martin Walsh (Ubisoft Toronto), 2014, Vision tuning from minute 5, group behaviour from minute 16). The Game AI Pro chapter's system told by the same author, with clips: how playtests changed the shape and timing of the vision model, and how guards react to an interrupted conversation or a player on an unreachable roof.

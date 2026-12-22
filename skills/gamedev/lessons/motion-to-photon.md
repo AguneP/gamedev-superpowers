@@ -28,6 +28,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - GPU queue: every extra queued frame adds one refresh, 11 ms at 90 Hz.
 - Frame time: a shorter frame means a shorter prediction, so smaller errors when a turn starts or reverses.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Valve keeps the time from predicted pose to photons short and accurate: it re-predicts head and controller transforms and updates the global constants right before submitting, and starts submitting to the GPU 2 ms before vsync (a running start), which regains 1.5 to 2.0 ms of GPU time at the price of predicting that much further ahead.
+
+Signs of the first-try version, to look for in a render or a run:
+- The pose is read at the start of the frame and reused for rendering
+- Controllers lag the head or the real hand
+- The GPU sits idle at the start of each frame waiting for commands
+- Prediction time was never written down or checked
+
+From [Advanced VR Rendering](https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf).
+
 ## Targets and checks
 
 Check the runtime's reported motion-to-photon or app latency in its performance overlay during fast head turns; keep it stable. Film a high-speed video of the headset lens and a physical marker while turning (the method Carmack describes) to measure end-to-end latency. Confirm no script modifies the camera after the tracked pose is applied. Runnable recipes: [performance](../../game-verify/performance.md).

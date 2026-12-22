@@ -57,3 +57,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Pixel Perfect Camera component reference for URP](https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html) (Unity Technologies, Reference Resolution, Grid Snapping and Crop Frame). Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Section 6.2, Image Texturing (magnification)). Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints.
 - [Choosing the resolution of your 2D art assets](https://unity.com/blog/engine-platform/choosing-the-resolution-of-your-2d-art-assets) (Unity, blog). Reference resolutions, pixels per unit and scaling for 2D games.
+
+Shipped games:
+
+- **Crawl**: Draw screens only about 150 pixels high and spend the time saved on movement. Few of the in-between frames sit halfway between two poses. Most stay close to the pose before or after, with a smear where the blade travels, so each strike snaps. Sprites are also scaled, rotated and placed off the pixel grid on purpose. [Game Design Deep Dive: Creating the striking pixel art of Crawl](https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-)

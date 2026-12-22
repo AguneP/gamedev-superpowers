@@ -25,6 +25,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - What there is to reflect: with no sky or probe, polished surfaces look flat whatever the roughness.
 - Lamp size, bloom and exposure: each widens or blows out the same highlight without the material changing.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Materials are authored as base color, roughness and metallic instead of a painted specular intensity, nonmetals share one fixed reflectance of 4 percent, metallic is 0 or 1 with layer masks describing the transitions, small crevices get their own cavity map, and prefiltered environment reflections give every finish something to show.
+
+Signs of the first-try version, to look for in a render or a run:
+- Metallic sits at middle values across whole surfaces
+- Paint and plastic have different reflection strengths set by hand
+- Glossy objects look black or flat for lack of an environment
+- One roughness value covers an entire object
+- Crevices shine as brightly as raised parts
+
+From [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf).
+
 ## Targets and checks
 
 At fixed metallic and exposure, set roughness to 0.1, 0.3, 0.5, 0.7 and 0.9: the highlight must get wider and dimmer at every step. Set metallic to 1 and check that the highlight takes the base color and the diffuse color disappears. Print one roughness texel in the shader and compare it with the value in the image file. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -51,3 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Physically-Based Shading at Disney](https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf) (Brent Burley (Walt Disney Animation Studios), 2012). Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.
 - [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf) (Brian Karis (Epic Games), 2013). A shipped game's decisions one by one: GGX, Schlick-Smith with k = alpha/2, Schlick Fresnel with a Spherical Gaussian power, and the warning that the roughness remap for G is for analytic lights only.
 - [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). The best single page on the whole model: GGX, height-correlated Smith, Schlick, the roughness remap, the F0 and reflectance mapping, the white furnace test and multi-scatter compensation, all with copyable GLSL. Read sections on the specular BRDF and energy loss first.
+
+Shipped games:
+
+- **Call of Duty: Black Ops**: Treyarch measures the variance of the normal map when textures are built and folds it into the authored gloss, so a surface gets rougher as its bumps disappear into the mips. This solved most of their specular intensity problems and tends to reduce specular aliasing. [Physically-based lighting in Call of Duty: Black Ops](https://advances.realtimerendering.com/s2011/Lazarov-Physically-Based-Lighting-in-Black-Ops%20(Siggraph%202011%20Advances%20in%20Real-Time%20Rendering%20Course).pptx)

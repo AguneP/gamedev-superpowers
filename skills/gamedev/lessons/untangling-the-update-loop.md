@@ -51,3 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Double Buffer](https://gameprogrammingpatterns.com/double-buffer.html) (Robert Nystrom, 2014). Keeping a 'current' and a 'next' copy of state so everyone in a phase reads the same consistent world.
 - ['Overwatch' Gameplay Architecture and Netcode](https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford, 2017). Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay.
 - [Event function execution order](https://docs.unity3d.com/Manual/execution-order.html) (Unity Technologies, 2024). Unity's phases (FixedUpdate, Update, LateUpdate) and why cameras belong in LateUpdate.
+
+Shipped games:
+
+- **Overwatch**: An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)

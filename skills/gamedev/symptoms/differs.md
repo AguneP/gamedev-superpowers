@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## How play was invented
+
+- turn order bugs that cannot be reproduced: [From tabletop to code](../lessons/tabletop-roots-of-video-games.md)
+
 ## Game feel
 
 - shake is not frame-rate independent: [Screen shake](../lessons/screen-shake.md)
@@ -63,6 +67,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - pause state gets out of sync: [Game state stack](../lessons/game-state-stack.md)
 - behavior differs between editor and build, or between runs: [Update order and tick groups](../lessons/update-order-and-tick-groups.md)
 - NullReferenceException on Instance because a scene loaded in a different order: [Service locator and dependency injection](../lessons/service-locator-and-dependency-injection.md)
+- desync that shows up minutes after its cause; the replay diverges from the match: [A simulation built for the network](../lessons/lockstep-architecture.md)
 
 ## Tools & pipeline
 
@@ -82,5 +87,6 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - game state differs per player: [Authority models](../lessons/authority-models.md)
 - far away objects drift out of sync on clients: [State sync with a priority accumulator](../lessons/state-sync-priority.md)
+- desync a few seconds into an online match: [Using a rollback library: GGPO](../lessons/using-ggpo.md)
 - players see different outcomes of the same battle; desyncs only between PC builds from different compilers or CPUs: [Deterministic lockstep and input replays](../lessons/deterministic-lockstep.md)
 - desync after rollback: [Rollback netcode](../lessons/rollback-netcode.md)

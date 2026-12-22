@@ -82,9 +82,10 @@ This page is a summary. Open a source when a number, a limit or a failure case d
   - Verified fact: The reference says to call it from Update, since the state gets reset each frame.
 - [Input](https://docs.godotengine.org/en/stable/classes/class_input.html) (Godot Engine). How Godot defines a just-pressed query for both the frame and the physics tick.
   - Verified fact: is_action_just_pressed returns true when the action started being pressed in the current frame or physics tick, and only on that frame or tick.
+- [It IS Rocket Science! The Physics of Rocket League Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE) (Jared Cone (Psyonix), 2018, Minutes 5 to 8, and the client cost at minute 42). A tick rate chosen in a shipped game: 120 Hz physics for consistent ball hits, what it made more expensive, and why a lagging client has to rerun many ticks at once. The speaker says they wish they had found another fix.
 
 Shipped games:
 
-- **Overwatch**: An ECS architecture with a fixed simulation tick made prediction, rollback and resimulation manageable in a competitive shooter. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
+- **Overwatch**: An entity component system on a fixed tick made prediction and resimulation manageable: components hold state and no behavior, systems hold behavior and no state, and systems run in a set order. One-off state moved into singleton components. Large side effects such as impact effects are queued and created in one place later in the frame. ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and)
 - **Rocket League**: A fixed 120 Hz physics tick with client prediction and server corrections keeps a physics-driven car game playable online. [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://gdcvault.com/play/1024972/It-IS-Rocket-Science-The)
 - **DOOM (1993)**: Every gameplay step runs at a fixed 35 tics per second and depends only on player input and a fixed random table. That makes demos tiny (input only) and lets netplay send just inputs in lockstep. The cost: one out-of-sync machine desyncs the whole game. [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/)

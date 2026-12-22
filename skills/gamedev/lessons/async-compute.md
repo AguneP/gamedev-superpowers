@@ -20,6 +20,30 @@ Use it on D3D12, Vulkan or consoles when a frame has a compute job (light cullin
 
 Do not pair two passes bound by the same unit. Do not ship async without a measured gain on each target GPU, and keep a synchronous fallback. Do not use queue priorities to order work. Do not add async compute on WebGL or platforms without separate queues.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- which passes pair: whether they fight for the same hardware
+- what has to wait for the result: sync points and their gaps
+- pass length: overlap against switching overhead
+- queue priority and occupancy: which side slows down
+- platform differences: a gain on one GPU and a loss on another
+- a path with it off: the measurement
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Work that later passes need early stays on the graphics queue, self-contained work such as strand rasterization and shading overlaps the opaque lighting passes on the compute queue, and the frame is measured with it on and off.
+
+Signs of the first-try version, to look for in a render or a run:
+- No measurement with async disabled
+- Per-pass timings grow and the frame does not shrink
+- The graphics queue waits on a fence for the compute result
+
+Measured cost: In Indiana Jones and the Great Circle, async compute hid about 0.5 ms of the hair passes on average.
+
+From [Strand-based hair and fur in Indiana Jones and the Great Circle](https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf).
+
 ## Targets and checks
 
 Capture with async off and on and compare GPU frame time over 300 frames per target GPU. In the profiler timeline, confirm the compute work overlaps the intended graphics pass and that the graphics queue does not stall at the fence. Check unit throughput during the overlap: neither unit pinned above its solo peak, and no new cache-thrash stalls. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -51,3 +75,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Advanced API Performance: Async Compute and Overlap](https://developer.nvidia.com/blog/advanced-api-performance-async-compute-and-overlap) (Vladimir Bondarev and Sriharsha Niverty (NVIDIA), 2021). NVIDIA's do and don't list: pick pairs by unit throughput, not only by occupancy; throughputs cannot stack past 100 percent; do not use queue priorities to order work; fences between the async and sync queues.
 - [Multi-engine synchronization](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization) (Microsoft, 2025). The D3D12 model of 3D, compute and copy engines, one queue per engine, and fences as the only way to order work between them, with a worked copy, compute and draw example.
 - [Using async compute to saturate GPU](https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html) (Khronos Vulkan Samples). A runnable Vulkan sample that moves a compute post pass to a second queue beside fragment work, with queue family ownership transfers, and reports a modest measured win (21.8 ms against 22.9 ms).
+- [Strand-based hair and fur in Indiana Jones and the Great Circle](https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf) (Sergei Kulikov, 2025). A shipped feature split between the graphics and compute queues, with its timings with async compute off.

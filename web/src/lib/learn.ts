@@ -61,6 +61,16 @@ const CHAPTER_PLACES: Record<string, string> = {
   gpu: 'space',
   net: 'dusk',
   vr: 'space',
+  'engine-history': 'lab',
+  'play-history': 'snow',
+  levels: 'cavern',
+  'design-problems': 'castle',
+  rules: 'snow',
+  production: 'dawn',
+  marketing: 'dusk',
+  qa: 'lab',
+  access: 'city',
+  story: 'night',
 };
 
 export const areas = stages.map((stage, index) => ({

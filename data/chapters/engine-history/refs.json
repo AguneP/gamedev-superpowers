@@ -1,0 +1,799 @@
+{
+ "what-a-game-engine-does": [
+  {
+   "kind": "docs",
+   "title": "Godot's architecture overview",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/engine_details/architecture/godot_architecture_diagram.html",
+   "why": "One page that shows a real engine as layers: scenes, servers, drivers and platform, core and main loop.",
+   "first": true
+  },
+  {
+   "book": "gea3",
+   "where": "Chapter 1, Introduction",
+   "why": "Gregory's book-length tour of engine parts starts with what an engine is and why the term appeared."
+  },
+  {
+   "kind": "video",
+   "title": "Classic Game Postmortem: Maniac Mansion",
+   "by": "Ron Gilbert",
+   "year": 2011,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=WD64ExGHBWE",
+   "why": "Gilbert describes names, colors and verbs built into the first SCUMM engine and later moved out."
+  },
+  {
+   "kind": "docs",
+   "title": "PlayerLoop",
+   "by": "Unity Technologies",
+   "year": "",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/LowLevel.PlayerLoop.html",
+   "why": "Unity's frame as a list of systems that run in order, which a script can read and change."
+  },
+  {
+   "kind": "docs",
+   "title": "Event function execution order",
+   "by": "Unity Technologies",
+   "year": "",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+   "why": "When Unity calls your code, and which orders it does not promise."
+  },
+  {
+   "kind": "docs",
+   "title": "Actor Ticking",
+   "by": "Epic Games",
+   "year": "",
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine",
+   "why": "How Unreal groups per-frame work around the physics step."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Engine Terminology",
+   "by": "Epic Games",
+   "year": "",
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-terminology",
+   "why": "Unreal's names for things in the world: Actor, Component, Level and more."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Godot's key concepts",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/key_concepts_overview.html",
+   "why": "Nodes, scenes, the scene tree and signals."
+  },
+  {
+   "kind": "docs",
+   "title": "Idle and Physics Processing",
+   "by": "Godot Engine",
+   "year": "",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+   "why": "The two callbacks of a Godot frame and the fixed physics rate."
+  },
+  {
+   "kind": "code",
+   "title": "Jolt Physics",
+   "by": "Jorrit Rouwe",
+   "year": "",
+   "url": "https://github.com/jrouwe/JoltPhysics",
+   "why": "A physics library on its own, the clearest example of a part that is not an engine."
+  }
+ ],
+ "first-game-engines": [
+  {
+   "kind": "article",
+   "title": "Game Engines and Game History",
+   "by": "Henry Lowood",
+   "year": 2014,
+   "venue": "Kinephanos",
+   "url": "https://www.kinephanos.ca/2014/game-engines-and-game-history/",
+   "why": "A historian traces the idea and the word from id's Keen engine and its failed seminar to DOOM's open assets.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The SCUMM Diary: Stories behind one of the greatest game engines ever made",
+   "by": "Aric Wilmunder with Mike Bevan",
+   "year": 2013,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/the-scumm-diary-stories-behind-one-of-the-greatest-game-engines-ever-made",
+   "why": "A builder of SCUMM on the interpreter, the four-byte command, multitasking scripts, tools and porting."
+  },
+  {
+   "kind": "video",
+   "title": "Classic Game Postmortem: Maniac Mansion",
+   "by": "Ron Gilbert",
+   "year": 2011,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=WD64ExGHBWE",
+   "why": "Why a scripting language replaced writing the whole game in assembly, told by its author."
+  },
+  {
+   "kind": "docs",
+   "title": "A short history of the Z-machine",
+   "by": "Graham Nelson, The Z-Machine Standards Document",
+   "year": "",
+   "url": "https://inform-fiction.org/zmachine/standards/current/appd.html",
+   "why": "When Berez and Blank designed Infocom's imaginary computer and which machines got interpreters."
+  },
+  {
+   "kind": "article",
+   "title": "Classic Tools Retrospective: John Romero talks about creating TEd",
+   "by": "David Lightbown",
+   "year": 2017,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/classic-tools-retrospective-john-romero-talks-about-creating-ted-the-tile-editor-that-shipped-over-30-games",
+   "why": "Romero on the tile editor that outlived game after game, with advice for tool programmers."
+  },
+  {
+   "kind": "article",
+   "title": "DOOM Press Release",
+   "by": "id Software, copy preserved by 5 Years of Doom",
+   "year": 1992,
+   "url": "https://web.archive.org/web/2024/https://5years.doomworld.com/doombible/section15.shtml",
+   "why": "The announcement itself, dated December 1992, with Carmack speaking of the DOOM engine before the game existed."
+  }
+ ],
+ "engine-family-trees": [
+  {
+   "kind": "code",
+   "title": "halflife/dlls/world.cpp",
+   "by": "Valve",
+   "year": "",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/world.cpp",
+   "why": "Read the notice at the top, then find the light styles further down.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "Quake-Tools qcc/v101qc/world.qc",
+   "by": "id Software",
+   "year": 1996,
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/world.qc",
+   "why": "Quake's game script with the same light strings and the same note about a and z."
+  },
+  {
+   "kind": "code",
+   "title": "source-sdk-2013 src/game/server/world.cpp",
+   "by": "Valve",
+   "year": 2013,
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/world.cpp",
+   "why": "The same strings again, now in an array in Source's game code."
+  },
+  {
+   "kind": "code",
+   "title": "Quake GPL source release",
+   "by": "id Software",
+   "year": "",
+   "url": "https://github.com/id-Software/Quake",
+   "why": "Carmack's note on what the GPL lets you do and why the game data is not included."
+  },
+  {
+   "kind": "article",
+   "title": "Quake 3 Source Code Review",
+   "by": "Fabien Sanglard",
+   "year": 2012,
+   "url": "https://fabiensanglard.net/quake3/index.php",
+   "why": "What Quake III kept from Quake II and what was new: renderer, networking, virtual machines and bots."
+  },
+  {
+   "kind": "interview",
+   "title": "Doom3 Source Code Review: Interviews",
+   "by": "Fabien Sanglard, with John Carmack",
+   "year": 2012,
+   "url": "https://fabiensanglard.net/doom3/interviews.php",
+   "why": "Carmack on moving to C++ and on starting the Doom 3 renderer inside the Quake III framework."
+  },
+  {
+   "kind": "article",
+   "title": "The Source engine should've died a decade ago, but Valve kept finding ways to keep it alive",
+   "by": "XDA Developers",
+   "year": 2026,
+   "url": "https://www.xda-developers.com/source-engine-shouldve-died-decade-ago-valve-finding-ways/",
+   "why": "A secondary account of what Valve rewrote and how the code split into GoldSrc and Source."
+  },
+  {
+   "kind": "article",
+   "title": "Star Citizen switches from CryEngine to Amazon's Lumberyard",
+   "by": "PC Gamer, quoting Chris Roberts",
+   "year": 2016,
+   "url": "https://www.pcgamer.com/star-citizen-switches-from-cryengine-to-amazons-lumberyard",
+   "why": "A team moves between two forks of one build and explains why the move was small."
+  },
+  {
+   "kind": "article",
+   "title": "Linux Foundation to Form New Open 3D Foundation",
+   "by": "The Linux Foundation",
+   "year": 2021,
+   "url": "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-form-new-open-3d-foundation",
+   "why": "The announcement that an updated Lumberyard became the Apache-licensed Open 3D Engine."
+  },
+  {
+   "kind": "docs",
+   "title": "The Open Source Definition",
+   "by": "Open Source Initiative",
+   "year": 2007,
+   "url": "https://opensource.org/osd",
+   "why": "The test for calling a license open source, including no ban on any field of use."
+  }
+ ],
+ "renderware-and-middleware": [
+  {
+   "kind": "article",
+   "title": "IP Profile: Burnout",
+   "by": "MCV/DEVELOP",
+   "year": 2008,
+   "url": "https://mcvuk.com/development-news/ip-profile-burnout/",
+   "why": "Criterion's history, why RenderWare 3 found a market and what happened to licensing after the sale.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "EA Acquires Criterion",
+   "by": "Electronic Arts press release, Nintendo World Report",
+   "year": 2004,
+   "url": "http://www.nintendoworldreport.com/pr/9757/ea-acquires-criterion",
+   "why": "EA's own statement, including the plan to keep licensing RenderWare."
+  },
+  {
+   "kind": "article",
+   "title": "Electronic Arts to acquire Criterion Software",
+   "by": "NBC News",
+   "year": 2004,
+   "url": "https://www.nbcnews.com/id/wbna5539819",
+   "why": "How widely RenderWare was used at the time and why shared technology looked attractive."
+  },
+  {
+   "kind": "article",
+   "title": "Criterion to Provide Middleware for Playstation2",
+   "by": "Game Developer",
+   "year": "",
+   "url": "https://www.gamedeveloper.com/game-platforms/criterion-to-provide-middleware-for-playstation2",
+   "why": "Sony puts RenderWare in its middleware program for the next PlayStation."
+  },
+  {
+   "kind": "docs",
+   "title": "RenderWare 3 white papers and user guide",
+   "by": "Criterion Software, published by EA",
+   "year": 2003,
+   "url": "https://github.com/electronicarts/RenderWare3Docs",
+   "why": "The manual itself: what the graphics library covers, its plugins, toolkits and exporters."
+  },
+  {
+   "kind": "article",
+   "title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA",
+   "by": "Gameranx, quoting Obbe Vermeij",
+   "year": "",
+   "url": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/",
+   "why": "Vermeij on what RenderWare covered, what a modern engine adds and why Rockstar stopped using it."
+  },
+  {
+   "kind": "article",
+   "title": "Rockstar founder reveals the truth about Table Tennis",
+   "by": "Gamereactor, quoting Jamie King",
+   "year": "",
+   "url": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/",
+   "why": "King on the EA purchase, how the RAGE team was put together and why a table tennis game came first."
+  },
+  {
+   "kind": "article",
+   "title": "Inside Rockstar North - Part 3: The Tech",
+   "by": "MCV/DEVELOP, with Adam Fowler and Phil Hooker",
+   "year": 2013,
+   "url": "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/",
+   "why": "Rockstar North's technical leads on streaming, rewriting parts of RenderWare and building on the RAGE components."
+  },
+  {
+   "kind": "talk",
+   "title": "Architecting Jolt Physics for Horizon Forbidden West",
+   "by": "Jorrit Rouwe",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.guerrilla-games.com/read/architecting-jolt-physics-for-horizon-forbidden-west",
+   "why": "Why Guerrilla replaced a commercial physics engine. The page has the talk's summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Havok: physics, navigation and cloth middleware",
+   "by": "Havok",
+   "year": "",
+   "url": "https://www.havok.com/",
+   "why": "Middleware sold by the part today, for proprietary engines and Unreal."
+  }
+ ],
+ "rage-engine-history": [
+  {
+   "kind": "article",
+   "title": "Rockstar founder reveals the truth about Table Tennis",
+   "by": "Gamereactor, quoting Jamie King",
+   "year": "",
+   "url": "https://www.gamereactor.eu/rockstar-founder-reveals-the-truth-about-table-tennis-1263653/",
+   "why": "King on the EA purchase, how the RAGE team was put together and why a table tennis game came first.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "The tech that built an empire: how Rockstar created the world of GTA 5",
+   "by": "TechRadar, quoting Aaron Garbut",
+   "year": 2013,
+   "url": "https://techradar.com/news/gaming/the-tech-that-built-an-empire-how-rockstar-created-the-world-of-gta-5-1181281",
+   "why": "Garbut on RAGE starting as components and becoming one engine across studios."
+  },
+  {
+   "kind": "interview",
+   "title": "Interview with Obbe Vermeij, ex Technical Director at Rockstar North",
+   "by": "GTABase",
+   "year": "",
+   "url": "https://www.gtabase.com/articles/interview-with-obbe-vermeij-ex-technical-director-at-rockstar-north",
+   "why": "How the move from RenderWare to RAGE went inside Rockstar North."
+  },
+  {
+   "kind": "article",
+   "title": "We Now Know Why Rockstar Dropped RenderWare For HD Universe GTA",
+   "by": "Gameranx, quoting Obbe Vermeij",
+   "year": "",
+   "url": "https://gameranx.com/updates/id/562036/article/we-now-know-why-rockstar-dropped-renderware-for-hd-universe-gta/",
+   "why": "Vermeij on what RenderWare covered, what a modern engine adds and why Rockstar stopped using it."
+  },
+  {
+   "kind": "article",
+   "title": "Inside Rockstar North - Part 3: The Tech",
+   "by": "MCV/DEVELOP, with Adam Fowler and Phil Hooker",
+   "year": 2013,
+   "url": "https://www.mcvuk.com/inside-rockstar-north-part-3-the-tech/",
+   "why": "Rockstar North's technical leads on streaming, rewriting parts of RenderWare and building on the RAGE components."
+  },
+  {
+   "kind": "talk",
+   "title": "Creating the Atmospheric World of Red Dead Redemption 2: A Complete and Integrated Solution",
+   "by": "Fabian Bauer",
+   "year": 2019,
+   "venue": "SIGGRAPH 2019, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2019/index.htm",
+   "why": "Slides on the sky, cloud and fog system of an open world, with its maps and budgets."
+  },
+  {
+   "kind": "article",
+   "title": "GTA V - Graphics Study",
+   "by": "Adrian Courrèges",
+   "year": 2015,
+   "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+   "why": "An outside reading of one captured frame, pass by pass."
+  },
+  {
+   "kind": "article",
+   "title": "GTA V - Graphics Study - Part 2: LOD and Reflections",
+   "by": "Adrian Courrèges",
+   "year": 2015,
+   "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/",
+   "why": "Levels of detail, streaming and what reflections are built from."
+  }
+ ],
+ "unreal-engine-history": [
+  {
+   "kind": "article",
+   "title": "Classic Tools Retrospective: Tim Sweeney on the first version of the Unreal Editor",
+   "by": "David Lightbown",
+   "year": 2018,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/classic-tools-retrospective-tim-sweeney-on-the-first-version-of-the-unreal-editor",
+   "why": "Sweeney on ZZT, the Visual Basic front end, the live BSP rebuild and why the first licensees came before the game shipped.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "From The Past To The Future: Tim Sweeney Talks",
+   "by": "Benj Edwards",
+   "year": 2009,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/from-the-past-to-the-future-tim-sweeney-talks",
+   "why": "How ZZT began as a text editor, why its editor shipped free, and how that structure carried into Unreal."
+  },
+  {
+   "kind": "article",
+   "title": "Postmortem: Ion Storm's Deus Ex",
+   "by": "Warren Spector",
+   "year": 2000,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-",
+   "where": "Licensing technology, and We didn't front-load all of our risks",
+   "why": "What a licensed shooter engine gave a role-playing game, and which shooter systems kept getting in the way."
+  },
+  {
+   "kind": "docs",
+   "title": "UnrealScript Language Reference",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "docs.unrealengine.com",
+   "url": "https://docs.unrealengine.com/udk/Three/UnrealScriptReference.html",
+   "where": "Overview",
+   "why": "Sweeney's design goals for the scripting language: time, state and networking built in, speed traded for simplicity."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Kismet User Guide",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "docs.unrealengine.com",
+   "url": "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html",
+   "why": "The visual scripting of Unreal Engine 3: actions, conditions and events wired into sequences that level designers share."
+  },
+  {
+   "kind": "article",
+   "title": "Transitioning from UE3 to UE4",
+   "by": "Matt Stafford",
+   "year": 2014,
+   "venue": "unrealengine.com",
+   "url": "https://www.unrealengine.com/en-US/blog/transitioning-from-ue3-to-ue4",
+   "why": "A licensee lists what changed: Blueprint in place of Kismet, C++ in place of UnrealScript."
+  },
+  {
+   "kind": "docs",
+   "title": "Coding in Unreal Engine: Blueprint vs. C++",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "dev.epicgames.com",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus",
+   "why": "Who each language is for today, and when the speed difference matters."
+  },
+  {
+   "kind": "docs",
+   "title": "Gameplay Framework in Unreal engine",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "dev.epicgames.com",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine",
+   "why": "What each framework class owns and how long it lives."
+  },
+  {
+   "kind": "docs",
+   "title": "Actors in Unreal Engine",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "dev.epicgames.com",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine",
+   "why": "Actors, their components and ticking."
+  },
+  {
+   "kind": "docs",
+   "title": "Overview of Mass Entity in Unreal Engine",
+   "by": "Epic Games",
+   "year": "",
+   "venue": "dev.epicgames.com",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "why": "The data-oriented path beside actors: fragments, archetypes and processors."
+  }
+ ],
+ "unity-engine-history": [
+  {
+   "kind": "article",
+   "title": "How Unity built the world's most popular game engine",
+   "by": "Eric Peckham",
+   "year": 2019,
+   "venue": "TechCrunch",
+   "url": "https://techcrunch.com/2019/10/17/how-unity-built-the-worlds-most-popular-game-engine/",
+   "why": "Founder interviews: GooBall, the Mac start, the price list, the ports, the free tier and the Asset Store.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Unity introducing new fee attached to game installs",
+   "by": "Game Developer",
+   "year": 2023,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/business/unity-to-start-charging-fee-pegged-to-game-installs",
+   "why": "The Runtime Fee as first announced, with its thresholds and per-install prices."
+  },
+  {
+   "kind": "article",
+   "title": "Unity apologizes to devs, reveals updated Runtime Fee policy",
+   "by": "Game Developer",
+   "year": 2023,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/business/unity-apologizes-to-devs-reveals-updated-runtime-fee-policy",
+   "why": "The apology ten days later, what was cut back, and what the first version had covered."
+  },
+  {
+   "kind": "article",
+   "title": "Unity is Canceling the Runtime Fee",
+   "by": "Matt Bromberg",
+   "year": 2024,
+   "venue": "unity.com",
+   "url": "https://unity.com/blog/unity-is-canceling-the-runtime-fee",
+   "why": "The cancellation, the price changes that replaced it and the promise about older terms."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to GameObjects",
+   "by": "Unity Technologies",
+   "year": "",
+   "venue": "docs.unity3d.com",
+   "url": "https://docs.unity3d.com/Manual/GameObjects.html",
+   "why": "A GameObject is a container; components give it behavior."
+  },
+  {
+   "kind": "article",
+   "title": "On DOTS: Entity Component System",
+   "by": "Lucas Meijer",
+   "year": "",
+   "venue": "blog.unity.com",
+   "url": "https://blog.unity.com/technology/on-dots-entity-component-system",
+   "why": "A Unity engineer on what aged well about components, what did not, and what ECS changes."
+  },
+  {
+   "kind": "docs",
+   "title": "Entities overview",
+   "by": "Unity Technologies",
+   "year": "",
+   "venue": "docs.unity3d.com",
+   "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html",
+   "why": "The package that carries Unity's data-oriented path, and the editor versions it supports."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Plans & Pricing",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "unity.com",
+   "url": "https://unity.com/products/pricing-updates",
+   "why": "Who must buy which plan, as read on 22 December 2026. Check it again before deciding."
+  }
+ ],
+ "godot-engine-history": [
+  {
+   "kind": "article",
+   "title": "A decade in retrospective and future",
+   "by": "Juan Linietsky",
+   "year": 2020,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/article/retrospective-and-future/",
+   "why": "The lead developer on the in-house years, the complaints, the 3.0 rewrite and how the project got paid for.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "First public release!",
+   "by": "Juan Linietsky",
+   "year": 2014,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/article/first-public-release/",
+   "why": "Why an in-house engine was opened, under which license, and what the makers hoped users would add."
+  },
+  {
+   "kind": "article",
+   "title": "Godot 3.0 is out and ready for the big leagues",
+   "by": "Juan Linietsky",
+   "year": 2018,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/article/godot-3-0-released/",
+   "why": "Why the team decided to break compatibility once and fix everything it could."
+  },
+  {
+   "kind": "docs",
+   "title": "Godot's design philosophy",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "docs.godotengine.org",
+   "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/godot_design_philosophy.html",
+   "why": "Scenes and nodes, why nodes are not components, and an editor that runs on the engine."
+  },
+  {
+   "kind": "docs",
+   "title": "Using signals",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "docs.godotengine.org",
+   "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+   "why": "How nodes react to each other without holding references."
+  },
+  {
+   "kind": "docs",
+   "title": "Upgrading from Godot 3 to Godot 4",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "docs.godotengine.org",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html",
+   "why": "When to upgrade, when to stay, and what breaks."
+  },
+  {
+   "kind": "docs",
+   "title": "Console support in Godot",
+   "by": "Godot Engine contributors",
+   "year": "",
+   "venue": "docs.godotengine.org",
+   "url": "https://docs.godotengine.org/en/4.4/tutorials/platform/consoles.html",
+   "why": "Why an open-source engine cannot ship console ports itself, and what publishing takes."
+  },
+  {
+   "kind": "docs",
+   "title": "Console Support",
+   "by": "Godot Foundation",
+   "year": 2026,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/consoles/",
+   "why": "Who sells console ports, as read on 22 December 2026."
+  },
+  {
+   "kind": "docs",
+   "title": "License",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/license/",
+   "why": "The MIT terms in plain words and the notice every game must carry, as read on 22 December 2026."
+  },
+  {
+   "kind": "article",
+   "title": "Godot Foundation",
+   "by": "Godot Foundation",
+   "year": 2026,
+   "venue": "godot.foundation",
+   "url": "https://godot.foundation/",
+   "why": "The non-profit that receives donations and what it spends them on."
+  }
+ ],
+ "in-house-engines": [
+  {
+   "kind": "talk",
+   "title": "Creating a Tools Pipeline for Horizon: Zero Dawn",
+   "by": "Dan Sumaili, Sander van der Steen",
+   "year": 2017,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=KRJkBxKv1VM",
+   "where": "0:47 to 12:10 and 52:25 to 53:11",
+   "why": "Guerrilla moves from shooters to an open world and rebuilds its tools while the game is in production.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "From Battlefield to Mass Effect: How one engine is shaping the future of EA Games",
+   "by": "Engadget",
+   "year": 2013,
+   "venue": "engadget.com",
+   "url": "https://www.engadget.com/2013-11-19-electronic-arts-frostbite-battlefield-mass-effect.html",
+   "why": "DICE, EA and BioWare on why one engine was shared and what each genre had to add to it."
+  },
+  {
+   "kind": "article",
+   "title": "Frostbite was a big roadblock for BioWare, was 'very hard to manage'",
+   "by": "TweakTown",
+   "year": 2019,
+   "venue": "tweaktown.com",
+   "url": "https://www.tweaktown.com/news/68870/frostbite-big-roadblock-bioware-very-hard-manage/index.html",
+   "why": "A former BioWare head looks back at the same engine six years later."
+  },
+  {
+   "kind": "article",
+   "title": "Announcing a new look and vision for EA's Frostbite engine",
+   "by": "Electronic Arts",
+   "year": 2023,
+   "venue": "ea.com",
+   "url": "https://www.ea.com/news/frostbite-rebrand-2024",
+   "why": "EA states that its teams may develop on any engine they choose."
+  },
+  {
+   "kind": "article",
+   "title": "RE ENGINE Philosophy",
+   "by": "CAPCOM R&D",
+   "year": 2023,
+   "venue": "CAPCOM Open Conference",
+   "url": "https://docswell.com/s/CAPCOM_RandD/5RXJ42-RE2023",
+   "where": "History and development structure",
+   "why": "How Capcom built an engine inside one game team and then grew it to serve many."
+  },
+  {
+   "kind": "article",
+   "title": "RE ENGINE's Past and Future",
+   "by": "CAPCOM R&D",
+   "year": 2023,
+   "venue": "CAPCOM Open Conference",
+   "url": "https://docswell.com/s/CAPCOM_RandD/ZGXVYD-RE2023",
+   "why": "Fast iteration, modules for different games and the cost of keeping every title on the latest engine."
+  },
+  {
+   "kind": "article",
+   "title": "Classic Tools Retrospective: Tim Sweeney on the first version of the Unreal Editor",
+   "by": "David Lightbown",
+   "year": 2018,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/classic-tools-retrospective-tim-sweeney-on-the-first-version-of-the-unreal-editor",
+   "why": "Sweeney on ZZT, the Visual Basic front end, the live BSP rebuild and why the first licensees came before the game shipped."
+  }
+ ],
+ "choosing-an-engine": [
+  {
+   "kind": "article",
+   "title": "Halo Studios: New Name, New Engine, New Games, New Philosophy - XBOX Wire",
+   "by": "Xbox Wire",
+   "year": 2024,
+   "venue": "news.xbox.com",
+   "url": "https://news.xbox.com/en-us/2024/10/06/halo-studios-unreal-engine-interview/",
+   "why": "Why Halo left its own engine, what Unreal gave the studio and how it tested the move first.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "New Witcher Saga Announced. CD PROJEKT RED Begins Development on Unreal Engine 5",
+   "by": "CD PROJEKT RED",
+   "year": 2022,
+   "venue": "cdprojekt.com",
+   "url": "https://www.cdprojekt.com/en/media/news/new-witcher-saga-announced-cd-projekt-red-begins-development-on-unreal-engine-5-as-part-of-a-strategic-partnership-with-epic-games/",
+   "why": "A studio leaves its engine and negotiates work on the new one as part of the deal."
+  },
+  {
+   "kind": "article",
+   "title": "Cyberpunk 2077 director says studio's switch from REDengine to Unreal Engine 5 'isn't starting from scratch'",
+   "by": "PC Gamer",
+   "year": 2023,
+   "venue": "pcgamer.com",
+   "url": "https://www.pcgamer.com/cyberpunk-2077-director-says-studios-switch-from-redengine-to-unreal-engine-5-isnt-starting-from-scratch/",
+   "why": "What moves with a team when the code does not."
+  },
+  {
+   "kind": "article",
+   "title": "Postmortem: Ion Storm's Deus Ex",
+   "by": "Warren Spector",
+   "year": 2000,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-",
+   "where": "Licensing technology, and We didn't front-load all of our risks",
+   "why": "The costs of a licensed engine: time learning it, a black box and systems made for another genre."
+  },
+  {
+   "kind": "video",
+   "title": "Exploring the Tech and Design of Noita",
+   "by": "Petri Purho (Nolla Games)",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=prXuyMCgbTc",
+   "where": "0:02 to 9:24",
+   "why": "A game built around one unusual simulation, on a custom engine that still uses a library for rigid bodies."
+  },
+  {
+   "kind": "article",
+   "title": "Write Games, Not Engines",
+   "by": "Josh Petrie (mirrored by Agatha Mallett)",
+   "year": "",
+   "venue": "geometrian.com",
+   "url": "https://geometrian.com/projects/blog/write_games_not_engines.html",
+   "why": "The case for finishing games and pulling shared code out of them, not building an engine first."
+  },
+  {
+   "kind": "article",
+   "title": "Unity is Canceling the Runtime Fee",
+   "by": "Matt Bromberg",
+   "year": 2024,
+   "venue": "unity.com",
+   "url": "https://unity.com/blog/unity-is-canceling-the-runtime-fee",
+   "why": "An example of terms changing under projects in progress, and of being able to stay on older ones."
+  },
+  {
+   "kind": "docs",
+   "title": "Unreal Engine (UE5) licensing options",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "unrealengine.com",
+   "url": "https://www.unrealengine.com/en-US/license",
+   "why": "Royalty and seat terms, as read on 22 December 2026. Check them again before deciding."
+  },
+  {
+   "kind": "docs",
+   "title": "Unity Plans & Pricing",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "unity.com",
+   "url": "https://unity.com/products/pricing-updates",
+   "why": "Plan thresholds and what each plan allows, as read on 22 December 2026."
+  },
+  {
+   "kind": "docs",
+   "title": "License",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "godotengine.org",
+   "url": "https://godotengine.org/license/",
+   "why": "The MIT terms, as read on 22 December 2026."
+  }
+ ]
+}

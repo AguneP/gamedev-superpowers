@@ -1,0 +1,347 @@
+{
+ "rules-state-and-formal-systems": [
+  {
+   "kind": "paper",
+   "title": "The Game, the Player, the World: Looking for a Heart of Gameness",
+   "by": "Jesper Juul",
+   "year": 2003,
+   "venue": "Level Up, DiGRA",
+   "url": "https://jesperjuul.net/text/gameplayerworld/",
+   "first": true,
+   "why": "Readable definition of the classic game: rules, variable outcome, goals, effort. Compares earlier definitions and separates the rules from what stores the state."
+  },
+  {
+   "kind": "paper",
+   "title": "MDA: A Formal Approach to Game Design and Game Research",
+   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
+   "year": 2004,
+   "venue": "AAAI Workshop on Challenges in Game AI",
+   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "why": "Separates the rules and data (mechanics) from the behavior they produce in play (dynamics) and what the player feels."
+  },
+  {
+   "kind": "docs",
+   "title": "FIDE Laws of Chess",
+   "by": "FIDE",
+   "year": 2023,
+   "url": "https://handbook.fide.com/chapter/E012023",
+   "why": "A complete rule set in use. Article 9 shows that two positions are the same only if the same player is to move with the same moves available."
+  },
+  {
+   "kind": "docs",
+   "title": "Portable Game Notation Specification and Implementation Guide",
+   "by": "Steven J. Edwards",
+   "year": 1994,
+   "url": "https://www.saremba.de/chessgml/standards/pgn/pgn-complete.htm",
+   "why": "Defines FEN, the six fields that hold a whole chess position, including what the board does not show."
+  },
+  {
+   "kind": "article",
+   "title": "Game Description Language",
+   "by": "Wikipedia contributors",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Game_Description_Language",
+   "why": "A game written as initial facts, legal moves, state update, termination and goals, with tic-tac-toe as the example."
+  },
+  {
+   "kind": "article",
+   "title": "Designing Baba is You's delightfully innovative rule-writing system",
+   "by": "John Harris, with Arvi Teikari",
+   "year": 2019,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/designing-i-baba-is-you-i-s-delightfully-innovative-rule-writing-system",
+   "why": "How a shipped game rebuilds its rule table when the words move, resolves contradicting rules, and was caught out by stacked words."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Game Programming Patterns: State",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "url": "https://gameprogrammingpatterns.com/state.html",
+   "why": "Turns states, inputs and transitions into code, starting from the bugs that loose flags cause."
+  },
+  {
+   "book": "rulesofplay",
+   "where": "The definition of a game (p. 96, as quoted by Juul)",
+   "why": "A system of artificial conflict, defined by rules, with a quantifiable outcome."
+  }
+ ],
+ "agency-and-meaningful-choices": [
+  {
+   "kind": "article",
+   "title": "GDC 2012: Sid Meier on how to see games as sets of interesting decisions",
+   "by": "Leigh Alexander",
+   "year": 2012,
+   "venue": "Game Developer",
+   "url": "https://gamedeveloper.com/design/gdc-2012-sid-meier-on-how-to-see-games-as-sets-of-interesting-decisions",
+   "first": true,
+   "why": "Meier's tests for a dull decision, the kinds that hold interest (trade-off, situation, playstyle, time span) and the need to inform and respond."
+  },
+  {
+   "kind": "talk",
+   "title": "Interesting Decisions",
+   "by": "Sid Meier",
+   "year": 2012,
+   "venue": "GDC",
+   "url": "https://www.gdcvault.com/play/1015756/Interesting",
+   "why": "The talk itself: which kinds of decision are interesting, and how pacing, information and feedback affect them."
+  },
+  {
+   "kind": "paper",
+   "title": "Agency Reconsidered",
+   "by": "Noah Wardrip-Fruin, Michael Mateas, Steven Dow, Serdar Sali",
+   "year": 2009,
+   "venue": "DiGRA",
+   "url": "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf",
+   "why": "Traces Murray's and Church's ideas and argues agency happens when what players want to do matches what the game's model supports."
+  },
+  {
+   "kind": "article",
+   "title": "Formal Abstract Design Tools",
+   "by": "Doug Church",
+   "year": 1999,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/formal-abstract-design-tools",
+   "why": "Intention and perceivable consequence, worked through Super Mario 64, role-playing, sports and fighting games."
+  },
+  {
+   "kind": "article",
+   "title": "GD Column 17: Water Finds a Crack",
+   "by": "Soren Johnson",
+   "year": 2011,
+   "venue": "Designer Notes",
+   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "why": "How players find the degenerate strategy and repeat it, with Civilization and Morrowind examples and what to do about it."
+  },
+  {
+   "kind": "article",
+   "title": "How Slay the Spire's devs use data to balance their roguelike deck-builder",
+   "by": "Game Developer",
+   "year": 2018,
+   "url": "https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+   "why": "Which choice data a shipped deck-builder records, and how pick rate and win appearances drive card changes."
+  }
+ ],
+ "affordances-signifiers-and-mental-models": [
+  {
+   "kind": "article",
+   "title": "Signifiers, not affordances",
+   "by": "Don Norman",
+   "year": 2008,
+   "venue": "ACM Interactions 15(6)",
+   "url": "https://jnd.org/signifiers-not-affordances/",
+   "first": true,
+   "why": "Short essay: where the two words come from and why the perceivable clue is what a designer has to provide."
+  },
+  {
+   "kind": "article",
+   "title": "Affordance, Conventions and Design (Part 2)",
+   "by": "Don Norman",
+   "year": 1999,
+   "venue": "ACM Interactions 6(3)",
+   "url": "https://jnd.org/affordance-conventions-and-design-part-2/",
+   "why": "Separates real from perceived affordances and shows how much screen design rests on learned conventions."
+  },
+  {
+   "kind": "article",
+   "title": "Mental Models and User Experience Design",
+   "by": "Nielsen Norman Group",
+   "year": 2024,
+   "url": "https://www.nngroup.com/articles/mental-models/",
+   "why": "What a mental model is, where it comes from, and how a wrong one derails someone."
+  },
+  {
+   "kind": "article",
+   "title": "Living On The Edge: DICE's Owen O'Brien Speaks",
+   "by": "Christian Nutt",
+   "year": 2008,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/living-on-the-edge-dice-s-owen-o-brien-speaks",
+   "why": "Why Mirror's Edge turns usable objects red, how the first static version felt contrived, and what the dynamic version tunes."
+  },
+  {
+   "kind": "paper",
+   "title": "Illustrative Rendering in Team Fortress 2",
+   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
+   "year": 2007,
+   "venue": "NPAR",
+   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "why": "Silhouette, value and color designed so players identify class and threat at a glance."
+  },
+  {
+   "kind": "article",
+   "title": "Formal Abstract Design Tools",
+   "by": "Doug Church",
+   "year": 1999,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/formal-abstract-design-tools",
+   "why": "Why a consistent world lets players form plans and understand failure."
+  },
+  {
+   "kind": "docs",
+   "title": "XBOX Accessibility Guideline 103",
+   "by": "Microsoft",
+   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues",
+   "why": "Give important cues a second channel, so that color alone never carries them."
+  },
+  {
+   "kind": "article",
+   "title": "Overheard@GDC: Seeing red in Mirror's Edge",
+   "by": "Alexander Sliwinski",
+   "year": 2010,
+   "venue": "Engadget",
+   "url": "https://www.engadget.com/2010-08-17-overheard-gdc-mirrors-edges-odd-go-here-color.html",
+   "why": "A level designer on the game on why red is an odd color for 'go here', and why it stayed."
+  },
+  {
+   "book": "everydaythings",
+   "where": "Affordances, signifiers and conceptual models",
+   "why": "The full account of affordances, signifiers and the model a user builds, worked through everyday objects."
+  }
+ ],
+ "information-uncertainty-and-randomness": [
+  {
+   "kind": "article",
+   "title": "Randomness and Game Design",
+   "by": "Keith Burgun",
+   "year": 2014,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/randomness-and-game-design",
+   "first": true,
+   "why": "Defines input and output randomness and argues against the second in strategy games, answering the usual objections."
+  },
+  {
+   "kind": "article",
+   "title": "Sources of Uncertainty",
+   "by": "Fabian Fischer",
+   "year": 2015,
+   "venue": "Game Developer",
+   "url": "https://gamedeveloper.com/design/sources-of-uncertainty",
+   "why": "Complexity, execution, hidden information, opponents and both kinds of randomness, building on Greg Costikyan's Uncertainty in Games."
+  },
+  {
+   "kind": "article",
+   "title": "Game Theory",
+   "by": "Don Ross",
+   "year": 2023,
+   "venue": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/game-theory/",
+   "why": "The precise meaning of perfect and imperfect information, and why simultaneous moves count as the second."
+  },
+  {
+   "kind": "article",
+   "title": "Jake Solomon explains the careful use of randomness in XCOM 2",
+   "by": "Game Developer",
+   "year": 2016,
+   "url": "https://www.gamedeveloper.com/design/jake-solomon-explains-the-careful-use-of-randomness-in-i-xcom-2-i-",
+   "why": "How players read a percentage, how lower difficulties tilt it, and why trimming the worst surprises trims the best ones too."
+  },
+  {
+   "kind": "article",
+   "title": "GDC: Sid Meier's Lessons On Gamer Psychology",
+   "by": "Kris Graft",
+   "year": 2010,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology",
+   "why": "Meier on the suspicion that random events raise and the care they need."
+  },
+  {
+   "kind": "article",
+   "title": "Road to the IGF: Subset Games' Into the Breach",
+   "by": "Joel Couture, with Justin Ma",
+   "year": 2018,
+   "venue": "Game Developer",
+   "url": "https://gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+   "why": "Why the team cut chance and showed enemy attacks, and what that did to balance."
+  },
+  {
+   "kind": "article",
+   "title": "Demolishing Wallhacks with VALORANT's Fog of War",
+   "by": "Paul Chamberlain",
+   "year": 2020,
+   "venue": "Riot Games",
+   "url": "https://www.riotgames.com/en/news/demolishing-wallhacks-valorants-fog-war",
+   "why": "Enforcing hidden information on a server: relevancy, look-ahead for latency, precomputed visibility and the cost."
+  },
+  {
+   "kind": "article",
+   "title": "GD Column 17: Water Finds a Crack",
+   "by": "Soren Johnson",
+   "year": 2011,
+   "venue": "Designer Notes",
+   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "why": "Civilization III's saved random seed against reloading, and how players took it."
+  }
+ ],
+ "time-space-and-game-logic": [
+  {
+   "kind": "article",
+   "title": "GD Column 8: Turn-Based vs. Real-Time",
+   "by": "Soren Johnson",
+   "year": 2009,
+   "venue": "Designer Notes",
+   "url": "https://www.designer-notes.com/game-developer-column-8-turn-based-vs-real-time/",
+   "first": true,
+   "why": "The trade-offs side by side, Civilization's real-time prototype, and the hybrids between the two."
+  },
+  {
+   "kind": "article",
+   "title": "A Turn-Based Game Loop",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "url": "https://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/",
+   "why": "Actions as objects, speed through energy, and a loop that waits for the player without blocking."
+  },
+  {
+   "kind": "book-chapter",
+   "title": "Game Programming Patterns: Game Loop",
+   "by": "Robert Nystrom",
+   "year": 2014,
+   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "why": "Why even a turn-based game needs a loop that does not block on input."
+  },
+  {
+   "kind": "docs",
+   "title": "Diplomacy rules",
+   "by": "Wizards of the Coast",
+   "year": 2015,
+   "url": "https://media.wizards.com/2015/rules/diplomacy_rules.pdf",
+   "why": "A complete simultaneous-turn system: secret orders, joint reveal and written rules for standoffs."
+  },
+  {
+   "kind": "article",
+   "title": "FTL: Faster Than Light",
+   "by": "Wikipedia contributors",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light",
+   "why": "A shipped real-time game whose pause lets the player assess the fight and give orders."
+  },
+  {
+   "kind": "article",
+   "title": "The origin and future of frozen time FPS hit SUPERHOT, and the positive crunching behind it",
+   "by": "John Polson",
+   "year": 2013,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/disciplines/the-origin-and-future-of-frozen-time-fps-hit-superhot-and-the-positive-crunching-behind-it",
+   "why": "Time that moves only when the player does, as a way to reward spatial awareness."
+  },
+  {
+   "kind": "article",
+   "title": "Baldur's Gate 3 Devs Went With Turn-Based Combat Because They Find the Real Time Pause System “Messy”",
+   "by": "Shubhankar Parijat",
+   "year": 2020,
+   "venue": "GamingBolt",
+   "url": "https://gamingbolt.com/baldurs-gate-3-devs-went-with-turn-based-combat-because-they-find-the-real-time-pause-system-messy",
+   "why": "Larian's reasons for turns over pause in a series known for real time with pause."
+  },
+  {
+   "kind": "article",
+   "title": "GDC: Sid Meier's Lessons On Gamer Psychology",
+   "by": "Kris Graft",
+   "year": 2010,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology",
+   "why": "Why the Civilization prototype moved from real time to turns."
+  }
+ ]
+}

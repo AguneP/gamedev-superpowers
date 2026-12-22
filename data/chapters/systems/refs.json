@@ -21,6 +21,16 @@
    "why": "Inspect bindings, action deadzones and runtime rebinding.",
    "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
+  },
+  {
+   "kind": "talk",
+   "title": "Steam Controller",
+   "by": "Jeff Bellinghausen (Valve), Lars Doucet (Level Up Labs)",
+   "year": 2016,
+   "venue": "Steamworks Development",
+   "url": "https://www.youtube.com/watch?v=7I4SiAiKqqk",
+   "why": "Actions in place of buttons, from a platform that depends on them: a set of actions for each context, such as menu and battle, and a thin layer that derives just pressed and just released from the previous frame.",
+   "where": "From minute 16; pressed and released states around minute 36"
   }
  ],
  "state-machine": [
@@ -86,6 +96,16 @@
    "why": "Check position smoothing, limits, processing callbacks and reset behavior.",
    "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/classes/class_camera2d.html"
+  },
+  {
+   "kind": "talk",
+   "title": "Designing and Implementing a Dynamic Camera System",
+   "by": "Phil Wilkins (SCEA Santa Monica)",
+   "year": 2008,
+   "venue": "GDC 2008",
+   "url": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/camera.pdf",
+   "why": "A whole designer-driven camera: trigger zones that do not flicker where they overlap, limits on where the player may sit on screen, blends driven by time or position, and cameras on rails.",
+   "where": "Zones from slide 22, blending from slide 94"
   }
  ],
  "particle-system": [
@@ -160,6 +180,15 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-garbage-collection-subsystem/",
    "why": "Explains why pooling matters in Unreal beyond spawn cost: every destroyed actor or temporary UObject is garbage the collector must later process, which shows up as a GC hitch."
+  },
+  {
+   "kind": "paper",
+   "title": "Fast Efficient Fixed-Size Memory Pool: No Loops and No Overhead",
+   "by": "Ben Kenwright",
+   "year": 2022,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2210.16471",
+   "why": "The smallest version of a pool: the free list lives in the unused slots, so it needs no loop and no extra memory, with timings against the system allocator."
   }
  ],
  "seeded-noise": [
@@ -277,6 +306,16 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-gameplaytags-data-driven-design/",
    "why": "Hierarchical tags as the shared state language between abilities, items and AI: starting abilities by tag, tag events, and replacing casts."
+  },
+  {
+   "kind": "talk",
+   "title": "Data-Driven Dynamic Gameplay Effects on For Honor",
+   "by": "Aurelie Le Chevalier (Ubisoft)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=JgSvuSaXs3E",
+   "why": "The effects half of an ability system in a shipped game: modifiers with a duration and conditions, a debug display showing where each came from, and the limits per stat added once simple addition made stacks too strong.",
+   "where": "Debug display at minute 21, stacking from minute 28"
   }
  ],
  "animation-blending-ik": [
@@ -523,6 +562,15 @@
    "why": "Compare appending, deprecating and assigning stable field IDs.",
    "kind": "docs",
    "url": "https://flatbuffers.dev/evolution/"
+  },
+  {
+   "kind": "paper",
+   "title": "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications",
+   "by": "Thanumalayan Sankaranarayana Pillai, Vijay Chidambaram, Ramnatthan Alagappan, Samer Al-Kiswany, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau",
+   "year": 2014,
+   "venue": "OSDI 2014",
+   "url": "https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-pillai.pdf",
+   "why": "Why a write that looks safe can lose data in a crash: the authors found 60 vulnerabilities in the update steps of 11 widely used programs, and the steps that are safe depend on the file system."
   }
  ],
  "save-migrations": [
@@ -549,6 +597,16 @@
    "venue": "Godot Engine (stable) documentation",
    "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
    "why": "Engine-neutral walk-through: a 'persist' group, each node serializes itself to a dictionary, JSON versus binary."
+  },
+  {
+   "kind": "paper",
+   "title": "Cambria: Schema Evolution in Distributed Systems with Edit Lenses",
+   "by": "Geoffrey Litt, Peter van Hardenberg, Orion Henry",
+   "year": 2021,
+   "venue": "PaPoC 2021",
+   "url": "https://dspace.mit.edu/handle/1721.1/145983",
+   "doi": "10.1145/3447865.3457963",
+   "why": "Small two-way translation rules in a layer of their own, in place of compatibility code spread through the program, so that old and new versions can share data. It is also frank that some changes lose information."
   }
  ],
  "script-vm": [
@@ -580,6 +638,15 @@
    "by": "Robert Nystrom",
    "url": "https://craftinginterpreters.com/a-virtual-machine.html",
    "why": "Step through a dispatch loop and watch how the instruction pointer changes at each fetch."
+  },
+  {
+   "kind": "paper",
+   "title": "The Implementation of Lua 5.0",
+   "by": "Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes",
+   "year": 2005,
+   "venue": "Journal of Universal Computer Science 11(7)",
+   "url": "https://www.lua.org/doc/jucs05.pdf",
+   "why": "The authors of a scripting language widely used in games explain its insides: a register-based virtual machine, tables used as arrays, closures and coroutines."
   }
  ],
  "fixed-point-math": [
@@ -635,6 +702,67 @@
    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
    "kind": "docs",
    "url": "https://box2d.org/posts/2024/08/determinism/"
+  },
+  {
+   "kind": "talk",
+   "title": "The Great Divide: Unique Visuals and Deterministic Gameplay in Deserts of Kharak",
+   "by": "Yossarian King (Blackbird Interactive)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+   "why": "Why a shipped strategy game wrote its own fixed-point library, what the operators have to handle, and how a 32.32 format still overflowed on squared distances across large maps.",
+   "where": "Minutes 33 to 37"
+  }
+ ],
+ "camera-mistakes": [
+  {
+   "kind": "talk",
+   "title": "50 Game Camera Mistakes",
+   "by": "John Nesky (thatgamecompany)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.youtube.com/watch?v=C7307qRmlMI",
+   "why": "Fifty failures with a fix for each, from Journey and other games.",
+   "where": "Minutes 11 to 23 on occlusion, 24 to 28 on cuts, 29 to 34 on guidance, 43 to 56 on control and comfort",
+   "first": true
+  },
+  {
+   "kind": "docs",
+   "title": "Cinemachine Deoccluder",
+   "by": "Unity",
+   "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html",
+   "why": "Its strategies and timing settings for keeping the target visible."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Spring Arm Components",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine",
+   "why": "The component that shortens the camera boom when geometry is in the way."
+  },
+  {
+   "kind": "docs",
+   "title": "Third-person camera with spring arm",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+   "why": "SpringArm3D sweeps a shape each physics frame; why a plain ray is not enough."
+  },
+  {
+   "kind": "article",
+   "title": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers",
+   "by": "Itay Keren",
+   "year": 2015,
+   "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers",
+   "why": "The 2D counterpart: what to show and when to move."
+  },
+  {
+   "kind": "book",
+   "title": "Real-Time Cameras",
+   "by": "Mark Haigh-Hutchinson",
+   "year": 2009,
+   "venue": "Morgan Kaufmann",
+   "url": "https://www.sciencedirect.com/book/9780123116345/real-time-cameras",
+   "why": "The book-length treatment of game cameras, which the talk names."
   }
  ]
 }

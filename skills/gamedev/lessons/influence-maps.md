@@ -20,6 +20,30 @@ Use an influence map when many agents keep asking the same spatial question: whe
 
 Do not build a map to answer one question about one enemy: a distance check is cheaper and easier to debug. It does not replace line-of-sight or cover queries, which need ray casts, and it is not worth it for danger that never changes, which you can bake into the level. Do not let it make decisions: it only supplies information to a utility, behavior-tree or planner layer. In a level with walls, straight-line distance gives wrong answers, so budget for path distance or choose another technique.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- cell size: positioning precision against stamping time
+- refresh interval: how stale the picture is
+- template curve and radius: how far a unit's presence reaches
+- map weights: which danger or goal wins
+- interest falloff: how far a character will travel for a better cell
+- path distance or straight line: whether walls block influence
+- query rate and re-pick margin: how often a character changes its mind
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: ['Base maps are zeroed and stamped again about once a second, not faster than every 0.5 s and not slower than every 2 s.', 'The cell size is the finest distance at which a character should choose where to stand, such as 1 m.', "Stamps come from precomputed templates picked by each agent's speed or threat range, with different curves for where a unit can get to and what it can hit.", 'Each decision combines maps in a temporary working map around the asking agent, reused between queries, and weighs the result by distance so a near good cell beats a far better one.']
+
+Signs of the first-try version, to look for in a render or a run:
+- Characters act on positions that are several seconds old.
+- The maps are rebuilt every frame and stamping shows in the profile.
+- A character crosses the level to reach a slightly better cell.
+- A melee unit and a ranged unit project the same threat shape.
+
+From [Modular Tactical Influence Maps](http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf).
+
 ## Targets and checks
 
 Stamp one unit of strength 2 with range 6 and n = 4 on an empty grid: assert each cell equals 2 x (1 - (d / 6)^4), with d measured to the cell centre, that cells at distance 6 or more are exactly 0, and that two overlapping stamps equal the sum of the separate stamps. For the safe-spot recipe, assert the returned cell matches an independent brute-force search over every cell within reach; with one enemy beside the agent and open ground behind it, assert the returned cell has threat below 0.05; then move the enemy and assert the choice changes. In crowded layouts a near cell with some threat can win over a clear one further away: that is the recipe working, so do not assert zero threat there. Assert the query returns no cell, rather than the agent's own, when every reachable cell is at full threat. With walls, compare straight-line and path-distance maps and assert threat does not reach the far side of a solid wall. Time stamping at the largest unit count and radius and keep it under the refresh interval, and log how often the chosen cell changes between refreshes: it should be rare. Runnable recipes: [performance](../../game-verify/performance.md).

@@ -201,6 +201,16 @@ A named fix ("add ECS", "raise the buffer", "more solver iterations") is a guess
 - Every car looks new, or the rust looks painted on: `lessons/rust-growth.md`
 - Traffic crashes, moves like a train or never queues: `lessons/traffic-following.md`
 
+### The story falls flat, or players ignore it
+
+- The HUD buries the screen, or players miss what a diegetic display shows: `lessons/diegetic-and-non-diegetic.md`
+- Rooms say nothing about what happened in them: `lessons/environmental-storytelling.md`
+- Choices seem not to matter, or branches multiply past what you can write: `lessons/branching-structures.md`, `lessons/storylets.md`
+- Every new line or condition needs a programmer: `lessons/dialogue-scripting.md`
+- The story says one thing and play rewards another: `lessons/ludonarrative-alignment.md`
+- Story plays over fights, or every stretch has the same intensity: `lessons/narrative-pacing-and-framing.md`
+- Characters repeat lines or ignore what is happening: `lessons/dynamic-dialogue-rules.md`
+
 ### Generated levels or worlds look bad or samey
 
 - Rooms are disconnected, unreachable or have no purpose: `lessons/dungeon-generation.md`

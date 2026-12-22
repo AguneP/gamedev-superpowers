@@ -20,6 +20,31 @@ Use it for tile-based 2D levels, retro or demake builds with a hard tile budget,
 
 Subtract already allocated tiles from the total budget. Only deduplicate flips the target can draw. Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Tile size and the levels of grouping above it
+- Mirroring, flipping and rotation of pieces
+- Palette swaps for variants
+- What varies per instance, so repeats do not show
+- Whether the limit is memory, draw calls or authoring time
+- Decode cost and random access to the map
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Morphcat's Micro Mages builds a screen from 8x8 tiles grouped into metatiles and those into larger metatiles, taking a screen from 960 bytes to 60, then mirrors each half for 30 and uses spare bits to shift the mirror axis row by row, because plain symmetry was dull to play. A boss is split into parts animated apart, keeps one copy of each repeated tile and flips tiles in hardware, and a hard mode changes palettes and a few key tiles for about 7 bytes a screen.
+
+Signs of the first-try version, to look for in a render or a run:
+- A screen is stored as one byte per tile
+- Large sprites store every animation frame whole, with identical and mirrored tiles repeated
+- Mirrored levels read as obviously symmetric
+- A second difficulty or variant stores full copies of the maps
+
+Measured cost: 40 KB cartridge: about 30 bytes of level map per screen.
+
+From [How we fit an NES game into 40 Kilobytes](https://www.youtube.com/watch?v=ZWQ0591PAxM).
+
 ## Targets and checks
 
 After packing print four counts: tiles before dedup, unique after exact dedup, after flip dedup, and after the budget merge, and assert the final library is at or under the budget (for example 256). Rebuild the image from tilemap plus library and print PSNR against the input; as a rough guide for flat art, 35 dB or more is hard to tell apart and under 28 dB shows blocks, so look at the difference image too. Save the difference image. Print total bytes (library plus map) against the raw bitmap to prove the saving is real. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -65,3 +90,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Cinepak](https://en.wikipedia.org/wiki/Cinepak) (Wikipedia contributors, Technology). The 1990s video codec BX3D credits as inspiration: it stores small blocks as indices into a codebook of up to 256 entries, which is tile merging under a budget.
 - [Sparse Virtual Textures](https://silverspaceship.com/src/svt/) (Sean Barrett, 2008). The modern descendant: a huge texture is split into pages, a page table maps the view to the pages actually resident, and a shader does the lookup.
 - [Virtual Texturing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine) (Epic Games, 2025). How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine.
+- [How we fit an NES game into 40 Kilobytes](https://www.youtube.com/watch?v=ZWQ0591PAxM) (Morphcat Games, 2018). A shipped NES game shows every level of its tile reuse with byte counts.
+
+Shipped games:
+
+- **Micro Mages**: Small player sprites stay under the line limit and leave tile space. A boss is split into parts that reuse and flip tiles, taking its top from 16 tiles to 4. Levels are tiles built of smaller tiles, 60 bytes a screen instead of 960, and mirroring halves that to 30. [How we fit an NES game into 40 Kilobytes](https://www.youtube.com/watch?v=ZWQ0591PAxM)

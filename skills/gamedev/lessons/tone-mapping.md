@@ -33,6 +33,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Grading: contrast and saturation on top of the curve.
 - Local exposure: dark rooms with bright windows.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Exposure comes mainly from the light arriving at surfaces, falling back to on-screen luminance only for very bright sources so dark materials are not brightened, and large ranges such as interior against sky are compressed locally with an edge-preserving filter before the tone curve, which is tuned so skies keep their color.
+
+Signs of the first-try version, to look for in a render or a run:
+- Exposure jumps when a dark or white object fills the view
+- Interiors are black while the window is correct, or the sky burns out
+- Skies turn gray or pale after tone mapping
+- Artists darken albedo to fight the exposure
+
+From [Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima](https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf).
+
 ## Targets and checks
 
 Render a linear gray ramp from 0 to 16 plus patches at 0.18, 1 and 16, and log the output of each curve: Reinhard gives about 0.15, 0.5 and 0.94, the Narkowicz ACES fit about 0.27, 0.80 and 1.0, and Neutral about 0.14, 0.87 and 1.0, all monotonic. Render a blue patch (0.02, 0.05, 1.0) multiplied by 1, 4 and 16 and read its HSV hue in the sRGB output: the ACES fit moves it from about 230 to 204 degrees, toward cyan, while Neutral stays within 6 degrees. Do not use pure (0, 0, 1): it never shifts. For auto exposure, step a constant scene's brightness by 8x and log the exposure value per frame: it should reach 90 percent of its target in 1 to 2 seconds with no oscillation, and stay within 1 percent frame to frame in a still scene. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -81,6 +93,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine) (Epic Games, 2025). Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because the ACES color space turns electric blues violet.
 - [Tonemapping in URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/tonemapping) (Unity Technologies, 2025). The three modes in Unity 6 URP: None, Neutral and ACES, plus the HDR output options.
 - [Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) (Godot Engine contributors, 2025). Godot's Linear, Reinhard, Filmic, ACES and AgX options with the trade-offs of each, and where exposure and white point live.
+- [Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima](https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf) (Jasmin Patry, 2021). A shipped game's exposure, local tone mapping and tone mapping color space, each with the problem it fixed.
 
 Shipped games:
 

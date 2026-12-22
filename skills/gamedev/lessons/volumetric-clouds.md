@@ -20,6 +20,17 @@ Use it when clouds are part of the world, not wallpaper: the sun moves, the weat
 
 Do not raymarch clouds when the player stays on the ground at one time of day, on mobile or standalone VR, or when the style is flat or painted. A dome texture or a cloud layer with a flow map costs one texture fetch, and cloud meshes (Sea of Thieves shipped art-directed storms without raymarching) give real silhouettes and parallax for a few draws. Add volumetric clouds when clouds follow weather and time of day, the camera flies or climbs through them, or they must cast shadows. Even then, start with one octave of multiple scattering and a half-resolution trace.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- weather map and coverage: where clouds form
+- density noise and erosion: shape and edge detail
+- step counts and ray length: banding against cost
+- light samples and phase function: silver edges and dark cores
+- render resolution and reprojection: cost against ghosting
+- composition with sky and aerial perspective: whether they sit at a distance
+
 ## Shipping bar
 
 What a shipped version does that a first working version leaves out: Horizon: Zero Dawn marches with cheap samples until the ray may be inside a cloud and only then takes full samples (64 potential steps overhead, up to 128 toward the horizon), with 6 light samples in a cone toward the sun. Its noise textures are small (128^3, 32^3 and 128^2). Each frame it traces a buffer a quarter as wide and as high as the screen, which fills 1 pixel of every 4 x 4 block, and reprojects the previous frame for the other 15.

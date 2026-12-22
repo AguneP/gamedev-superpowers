@@ -90,8 +90,64 @@ body.noscroll {
 .sim-stage .demo-stage { border-radius: var(--radius-control); }
 .sim-stage .demo-bar { flex-wrap: wrap; }
 .sim-stage .demo-bar .icon-button { border-color: var(--glass-edge); border-radius: var(--radius-full); }
+.demo[data-slug="dialogue-scripting"] .demo-turn { top: 0; bottom: auto; }
 .demo[data-slug="shadow-maps"] canvas { touch-action: none; cursor: ns-resize; }
 .demo[data-slug="weather-effects"] canvas { touch-action: pan-y; cursor: ew-resize; }
+.demo[data-slug="showing-enemy-intent"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-blockout"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="level-blockout"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="guiding-with-shape-and-light"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="guiding-with-shape-and-light"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-flow"] canvas { touch-action: pan-y; cursor: pointer; }
+.demo[data-slug="level-flow"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="level-design-principles"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 34%; }
+.demo[data-slug="encounter-design"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="encounter-design"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="encounter-design"] .demo-turn { bottom: 29%; }
+.demo[data-slug="multiplayer-maps"] canvas { touch-action: pan-y; }
+.demo[data-slug="multiplayer-maps"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="multiplayer-maps"] .demo-turn { bottom: 26%; }
+.demo[data-slug="environmental-storytelling"] canvas { touch-action: pan-y; }
+.demo[data-slug="environmental-storytelling"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="environmental-storytelling"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 48%; }
+.demo[data-slug="puzzle-design"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="cursed-design-problems"] .demo-turn { bottom: 37%; }
+.demo[data-slug="optimizing-the-fun-out"] .demo-turn { bottom: 29.5%; }
+.demo[data-slug="metrics-driven-balance"] .demo-turn { bottom: calc(39.6% + var(--space-2)); }
+.demo[data-slug="skill-based-matchmaking"] .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="skill-based-matchmaking"] canvas { touch-action: manipulation; }
+.demo[data-slug="dark-patterns"] .demo-turn { display: none; }
+.demo[data-slug="dark-patterns"] canvas { touch-action: manipulation; }
+.demo[data-slug="onboarding-tutorials"] .demo-turn { display: none; }
+.demo[data-slug="onboarding-tutorials"] canvas { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
+.demo[data-slug="onboarding-tutorials"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="rules-state-and-formal-systems"] .demo-turn { bottom: 23.5%; }
+.demo[data-slug="agency-and-meaningful-choices"] .demo-turn { bottom: 21%; }
+.demo[data-slug="affordances-signifiers-and-mental-models"] .demo-turn { bottom: 25.5%; }
+.demo[data-slug="information-uncertainty-and-randomness"] .demo-turn { bottom: 82%; }
+.demo[data-slug="time-space-and-game-logic"] .demo-turn { bottom: 28.8%; }
+.demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="tile-based-gpus"] .demo-turn { bottom: 25%; max-width: 34%; }
+.demo[data-slug="diegetic-and-non-diegetic"] .demo-turn { right: var(--space-2); bottom: calc(25% + var(--space-2)); left: auto; max-width: 58%; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) canvas { touch-action: pan-y; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"]) .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="readable-text"] .demo-turn { max-width: 45%; }
+.demo[data-slug="tangents-and-depth-clarity"] canvas { touch-action: pan-y; cursor: grab; }
+.demo[data-slug="tangents-and-depth-clarity"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="areas-of-rest-and-detail-density"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="scale-proportion-and-consistency"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="lighting-for-readability-and-mood"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="composition-and-focal-point"] .demo-turn { bottom: calc(13% + var(--space-2)); }
+.demo:is([data-slug="scale-proportion-and-consistency"], [data-slug="lighting-for-readability-and-mood"]) .demo-turn { bottom: calc(14% + var(--space-2)); }
+.demo[data-slug="subtitles-and-captions"] .demo-turn,
+.demo[data-slug="more-than-one-cue"] .demo-turn { top: var(--space-2); bottom: auto; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) canvas { touch-action: pan-y; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]).is-your-turn canvas { touch-action: none; }
+.demo:is([data-slug="one-scene"], [data-slug="line-and-column-scroll"], [data-slug="saturn-quads"], [data-slug="n64-rdp"], [data-slug="xrd-2d-look-3d"]) .demo-turn { top: var(--space-2); bottom: auto; }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);

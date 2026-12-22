@@ -27,6 +27,20 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Level of detail bias and quality settings: can cap the resolution below what streaming delivers.
 - Disk and decompression: the real limit on slow drives.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Small mips stay resident, larger ones are added and dropped one at a time and ranked by how many screen pixels each would actually cover, not just by visibility, using coverage precomputed offline for static geometry, with a memory budget, a cap on uploads per frame and debug views that show wanted against loaded mips.
+
+Signs of the first-try version, to look for in a render or a run:
+- A surface behind a doorway loads sharp while the wall around it stays blurry
+- Textures pop or stay soft after a fast turn or spawn
+- Memory keeps growing with content
+- No view shows which mip is missing
+
+Measured cost: Titanfall 2: under a millisecond of CPU time in a typical busy scene, about half of it gathering coverage.
+
+From [Efficient Texture Streaming in Titanfall 2](https://www.youtube.com/watch?v=4BuvKotqpWo).
+
 ## Targets and checks
 
 Replay a camera cut cold and warm. Record frames to sharpness, peak bytes and repeated uploads. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -53,7 +67,8 @@ Rank by the larger footprint across both eyes.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Texture Streaming Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine) (Epic Games). Follow the update cycle from wanted resolution to scheduled transfers.
 - [The Mipmap Streaming system](https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html) (Unity). Set priorities, a memory budget and cameras for preloading.
+- [Texture Streaming Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-overview-for-unreal-engine) (Epic Games). Follow the update cycle from wanted resolution to scheduled transfers.
 - [Streaming Virtual Texturing](https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine) (Epic Games). Inspect feedback latency, tile borders and the page table.
 - [Texture streaming](https://docs.godotengine.org/en/stable/tutorials/rendering/texture_streaming.html) (Godot contributors). The settings, the memory budget and the limits of the engine's own streamer.
+- [Efficient Texture Streaming in Titanfall 2](https://www.youtube.com/watch?v=4BuvKotqpWo) (Chad Barb (Respawn Entertainment), 2017, From 6:00 for the priority metric). Respawn precomputes how many screen pixels each material covers, then loads and drops mips by coverage per texel instead of by distance or visibility alone.

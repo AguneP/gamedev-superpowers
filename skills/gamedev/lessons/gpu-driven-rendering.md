@@ -20,6 +20,30 @@ Use it when the scene has tens of thousands of instances or very dense meshes, w
 
 Do not go GPU-driven for a few hundred or a few thousand objects. CPU frustum culling with instancing is simpler, debuggable on every platform (GLES, WebGL, old phones) and often just as fast. It also does not help a frame that is bound by shading or overdraw, and Ubisoft's own numbers show a small GPU gain in the geometry passes (under 10%); the win is draw calls on the CPU. Do not write virtualized geometry yourself; use Nanite where it is available. Do not use it where transparency sorting or per-object shader state dominates, because indirect draws share one pipeline state.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- culling granularity, object, cluster or triangle: rejected work against the cost of testing
+- occlusion depth source: how much hides behind what and how late disocclusion shows
+- draw merging and material binding: how many state changes survive
+- CPU work left per object: what still scales with scene size
+- cluster size: culling precision against overhead
+- shadow and other views: whether they are culled too
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Objects and then triangle clusters are culled on the GPU and drawn with a few indirect calls, occlusion is tested first against last frame's depth pyramid and what was rejected is tested again against this frame's, and shadow views are culled as well, so the CPU no longer scales with the object count.
+
+Signs of the first-try version, to look for in a render or a run:
+- CPU frame time still climbs with the number of objects
+- Objects appear a frame late when the camera swings or something moves out of the way
+- Shadow passes submit geometry the main view culled
+
+Measured cost: In Assassin's Creed Unity the CPU cost was about 75 percent of the previous game's with about 10 times the objects.
+
+From [GPU-Driven Rendering Pipelines](https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf).
+
 ## Targets and checks
 
 Print two numbers per frame: instances submitted and instances visible after culling, read back two frames late in a debug build only. In a dense street, expect visible to be well under submitted (for example below 20%), and CPU render-thread time to drop. Time the cull and pyramid passes with GPU timestamps: tens of thousands of instances should take a few tenths of a millisecond (Ubisoft measured 0.28 and 0.26 ms for 250,000 objects on Xbox One) and must cost less than the draws they remove. Add a freeze-culling toggle and fly a second camera to check nothing visible is dropped. Flip between the CPU and GPU path and diff the screenshots; they should match. Runnable recipes: [performance](../../game-verify/performance.md).

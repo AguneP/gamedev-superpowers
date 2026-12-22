@@ -45,3 +45,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Pong](https://www.falstad.com/pong/index.html) (Paul Falstad, Circuit simulation and schematics). Inspect the mix of logic chips and timers and the linked board diagrams.
 - [50 Years of Fun With Pong](https://computerhistory.org/blog/50-years-of-fun-with-pong/) (Dag Spicer, 2022, The first prototype). Places Alcorn’s prototype at Atari and explains the constraints of building a cabinet.
 - [Odyssey video game system](https://www.computerhistory.org/revolution/computer-games/16/190/782) (Computer History Museum, Date introduced). Dates the home console and explains why its games used screen overlays.
+
+Shipped games:
+
+- **Pong**: A circuit counts paddle hits and raises the ball's horizontal speed in three steps. For sound, Alcorn gated out tones that already existed in the circuit that generates the television sync signal. [Transcript of an interview with Allan E. Alcorn](https://www.si.edu/media/NMAH/NMAH-AC1498_Transcript_AllanAlcorn.pdf)

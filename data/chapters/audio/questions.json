@@ -114,5 +114,34 @@
    "Switch globally to 2048-frame buffers so mid-range phones always have scheduling headroom"
   ],
   "why": "Crackles come from the worst case, not the average: a callback blocked on a mutex misses its deadline. Making the callback real-time safe and using the native buffer size fixes the cause; priority does not help a thread waiting on a lock held by another, and 2048 frames adds about 40 ms per buffer of latency."
+ },
+ "baked-reverb": {
+  "question": "A player outside a stone hall hears a gunshot fired inside it as dry as the street. What is wrong?",
+  "answers": [
+   "The reverb is chosen from the listener's position alone, ignoring the space around the source",
+   "The hall's reverb preset has a decay time that is too short for its size and materials",
+   "The distance falloff of the gunshot is so steep that the tail is lost before it arrives"
+  ],
+  "why": "The tail belongs to where the sound bounced, which is the source's room. Both ends have to choose it.",
+  "practice": [
+   {
+    "question": "Twenty sources in three differently sized rooms all need their own decay. What keeps the cost fixed?",
+    "answers": [
+     "A few shared reverbs of different lengths, with each source's send levels set from its data",
+     "One convolution reverb per source, with the impulse response of the room it is in",
+     "One reverb for the whole game, with its decay changed as each new sound starts"
+    ],
+    "why": "Sends blend the shared reverbs into in-between decays. A convolution per source grows with the voices, and changing one global reverb moves every sound at once."
+   },
+   {
+    "question": "The baked acoustics are accurate, but players miss dialog in a tiled room. What do you do?",
+    "answers": [
+     "Let the designer override that space with a shorter and quieter reverb than the simulation gave",
+     "Bake again with more rays and bounces, so that the result is closer to the real room",
+     "Turn up the dialog until it is louder than the reflections in every part of the room"
+    ],
+    "why": "The simulation may be right and still be wrong for the scene. A louder line raises the reverb too and eats the dynamic range."
+   }
+  ]
  }
 }

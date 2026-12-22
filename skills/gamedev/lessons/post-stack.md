@@ -32,6 +32,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Pass merging: per-pixel steps in one shader save bandwidth.
 - Resolution: bloom and blur at half size, the final pass at full size.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: One frame runs temporal anti-aliasing and motion blur from a velocity buffer, builds bloom from a downscaled chain, measures average luminance, then adds bloom and lens effects to the HDR image and applies exposure, filmic tone mapping and grading in one final pass, with the interface drawn to its own premultiplied buffer and blended on last.
+
+Signs of the first-try version, to look for in a render or a run:
+- The interface blooms, grades or blurs with the scene
+- Bloom is added after tone mapping
+- Several full-screen passes each read and write the whole image for one small effect
+- Grain or vignette is smeared by the temporal pass
+
+From [DOOM (2016) - Graphics Study](https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/).
+
 ## Targets and checks
 
 Toggle each pass and capture before and after: with a pass disabled the output must match the previous pass exactly. Check in a frame capture (RenderDoc, PIX) that passes run in the order listed and that the UI is drawn after the last post pass. Read GPU timestamps around the whole stack and per pass; compare the total with your budget, and check that it stays the same when the scene gets busier. Confirm the scene target is a float format (RGBA16F or R11G11B10F) by inspecting it in the capture. Runnable recipes: [visual](../../game-verify/visual.md).

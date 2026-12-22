@@ -2,7 +2,9 @@
 
     python tools/consoles.py [--only nes,game-boy]
 
-data/console-photos.json names one Commons file per console. A photo on a white backdrop is
+data/console-photos.json names one Commons file per photo: one for each console, under its
+slug, and one for each version or model in data/consoles.json that names a `photo`. --only
+takes a console's slug, which refreshes its models too, or the name of one photo. A photo on a white backdrop is
 cut out: `white` is the lightness (0 to 255) that counts as backdrop. A photo with a real
 background needs an `outline`, the corners of the console from 0 to 1.
 Writes web/src/assets/consoles/<slug>.webp and stores the author and license the page has to
@@ -26,10 +28,12 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
+CONSOLES = ROOT / "data/consoles.json"
 PHOTOS = ROOT / "data/console-photos.json"
 OUT = ROOT / "web/src/assets/consoles"
 FETCH_WIDTH = 1280
 SIZE = (960, 800)
+MODEL_SIZE = (640, 540)  # Models are shown smaller than their console.
 FREE = re.compile(r"public domain|cc0|cc by(-sa)? \d", re.I)
 
 
@@ -102,7 +106,7 @@ def follow(image, outline):
     return result
 
 
-def make(slug, entry, address):
+def make(name, entry, address, size):
     image = Image.open(io.BytesIO(fetch(address)))
     if outline := entry.get("outline"):
         image = follow(image, outline)
@@ -110,8 +114,8 @@ def make(slug, entry, address):
         image = cut_out(image, entry.get("white", 250))
     image = image.convert("RGBA")
     image = image.crop(image.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox())
-    image.thumbnail(SIZE, Image.Resampling.LANCZOS)
-    image.save(OUT / f"{slug}.webp", quality=86)
+    image.thumbnail(size, Image.Resampling.LANCZOS)
+    image.save(OUT / f"{name}.webp", quality=86)
 
 
 def plain(value):
@@ -120,11 +124,13 @@ def plain(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", help="slugs to refresh, separated by commas")
+    parser.add_argument("--only", help="console slugs or photo names to refresh, separated by commas")
     options = parser.parse_args()
     photos = json.loads(PHOTOS.read_text(encoding="utf-8"))
+    consoles = json.loads(CONSOLES.read_text(encoding="utf-8"))
+    models = {c["slug"]: [m["photo"] for m in c.get("models", []) if "photo" in m] for c in consoles}
     only = options.only.split(",") if options.only else list(photos)
-    chosen = {slug: photos[slug] for slug in only}
+    chosen = {name: photos[name] for slug in only for name in (slug, *models.get(slug, []))}
     details = commons([entry["file"] for entry in chosen.values()])
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -143,7 +149,8 @@ def main():
 
     addresses = [details[entry["file"]]["thumburl"].split("?")[0] for entry in chosen.values()]
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(make, chosen, chosen.values(), addresses))
+        sizes = [SIZE if name in models else MODEL_SIZE for name in chosen]
+        list(pool.map(make, chosen, chosen.values(), addresses, sizes))
     PHOTOS.write_text(json.dumps(photos, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(chosen)} photos written")
 

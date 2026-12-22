@@ -48,3 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Overscan](https://www.nesdev.org/wiki/Overscan) (NESdev Wiki, wiki). NES output geometry and the pixel aspect ratio of NTSC and PAL machines.
 - [Developers Speak on Designing Game Artwork for CRTs](https://crtdatabase.com/articles/art-design) (CRT Database, ongoing). What artists of the era say about drawing for televisions.
 - [Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) (Godot Engine, stable). Aspect handling and stretch modes for low-resolution games.
+
+Shipped games:
+
+- **Streets of Rage 2**: The design documents told artists to draw 107×100 pixels to get a square. Spotlights are a checkerboard of solid and clear pixels that a television blends into a see-through beam, and bold colors plus that bleed gave the picture contrast. [3Dベア・ナックルＩＩ配信記念特別企画【パート１】](http://ancgames.blog28.fc2.com/blog-entry-55.html)

@@ -132,6 +132,15 @@
    "book": "gameaudio",
    "where": "Mixing",
    "why": "Bus structure and priority in game mixes."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch: The Elusive Goal: Play by Sound",
+   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "why": "How a team shooter replaces loudest-wins mixing with a threat ranking that sets gain and filters for each enemy."
   }
  ],
  "sound-occlusion": [
@@ -194,6 +203,15 @@
    "book": "gameaudio",
    "where": "Chapters on Geometry Occlusion & Obstruction",
    "why": "Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch: The Elusive Goal: Play by Sound",
+   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "why": "A shipped shooter's answer to on-off ray occlusion: muffle by how much longer the walkable path is, with a curve per sound category."
   }
  ],
  "voice-limiting": [
@@ -421,6 +439,72 @@
    "year": 2011,
    "why": "The rules for a real-time-safe audio callback: no locks, allocation or I/O, and why.",
    "url": "http://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing"
+  }
+ ],
+ "baked-reverb": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "Gears of War 4, Project Triton: Pre-Computed Environmental Wave Acoustics",
+   "by": "Nikunj Raghuvanshi and John Tennant",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=qCUEGvIgco8",
+   "why": "Baking to perceptual numbers, the bake and memory cost, and from minute 23 how a sound designer turned them into a mix."
+  },
+  {
+   "kind": "talk",
+   "title": "Finding Space For Sound: Environmental Acoustics in Tom Clancy's The Division 2",
+   "by": "Robert Bantin",
+   "year": 2020,
+   "venue": "GDC 2020",
+   "url": "https://www.youtube.com/watch?v=mN56EauPhPQ",
+   "why": "Measuring the space with rays at run time, and from minute 26 a generated impulse response for each of thousands of rooms."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Audio C API: Programmer's Guide",
+   "by": "Valve",
+   "year": 2025,
+   "venue": "Steam Audio documentation",
+   "url": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+   "why": "Probes, the reflection bake with its ray and bounce counts, convolution effects and pathing, in code."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Audio Unity Integration: User's Guide",
+   "by": "Valve",
+   "year": 2025,
+   "venue": "Steam Audio documentation",
+   "url": "https://valvesoftware.github.io/steam-audio/doc/unity/guide.html",
+   "why": "The same pipeline in an editor: geometry, materials, probe batches, baked reverb and what stays dynamic."
+  },
+  {
+   "kind": "docs",
+   "title": "Convolution Reverb in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/convolution-reverb-in-unreal-engine",
+   "why": "What convolution is, why it is costly, and how to run an impulse response on a submix."
+  },
+  {
+   "kind": "docs",
+   "title": "Reverb Zones",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/class-AudioReverbZone.html",
+   "why": "The hand-placed baseline to compare against."
+  },
+  {
+   "kind": "docs",
+   "title": "Area3D",
+   "by": "Godot Engine contributors",
+   "year": "Godot 4",
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_area3d.html",
+   "why": "Godot's per-area reverb send."
   }
  ]
 }

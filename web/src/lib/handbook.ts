@@ -18,7 +18,18 @@ export interface Reference {
   bookId?: string;
 }
 
-export type PersonDiscipline = 'design' | 'engineering' | 'rendering' | 'animation';
+export type PersonDiscipline =
+  | 'design'
+  | 'levels'
+  | 'narrative'
+  | 'art'
+  | 'animation'
+  | 'audio'
+  | 'production'
+  | 'accessibility'
+  | 'engines'
+  | 'engineering'
+  | 'rendering';
 
 export interface PersonRecord {
   slug: string;
@@ -35,7 +46,13 @@ export interface PersonRecord {
   totalWorks: number;
 }
 
-export type ConsoleKind = 'home' | 'handheld' | 'hybrid';
+export type ConsoleKind = 'home' | 'handheld' | 'hybrid' | 'addon';
+
+export interface ConsoleSource {
+  title: string;
+  url: string;
+  by?: string;
+}
 
 export interface ConsoleRecord {
   slug: string;
@@ -43,6 +60,8 @@ export interface ConsoleRecord {
   alsoCalled?: string;
   maker: string;
   kind: ConsoleKind;
+  /** Only for an add-on: the slug of the console it plugs into. */
+  plugsInto?: string;
   generation: number;
   tagline: string;
   text: string;
@@ -51,12 +70,40 @@ export interface ConsoleRecord {
   discontinued?: string;
   price?: string;
   sold?: { millions: number; note?: string };
-  specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'media' | 'storage', string>>;
+  specs: Partial<Record<'cpu' | 'graphics' | 'memory' | 'video' | 'display' | 'sound' | 'controls' | 'media' | 'storage', string>>;
   ramBytes?: number;
-  models?: { name: string; year: number }[];
+  models?: ConsoleModel[];
   lessons: string[];
-  refs: { title: string; url: string; by?: string }[];
-  photo: { author: string; license: string; licenseUrl?: string; page: string };
+  refs: ConsoleSource[];
+  /** Only for the controllers that changed how games are designed. */
+  controller?: { text: string; lessons: string[]; refs: ConsoleSource[] };
+  games?: { game: string; year: number; text: string; source: ConsoleSource; lesson?: string; case?: string }[];
+  limits?: {
+    around: string[];
+    memory: { at: string; holds: string }[];
+    bus: string;
+    tools: string;
+    claims: string;
+    refs: ConsoleSource[];
+  };
+  photo: PhotoCredit;
+}
+
+export interface PhotoCredit {
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  page: string;
+}
+
+/** A regional version or a later model of a console. */
+export interface ConsoleModel {
+  name: string;
+  year: number;
+  region?: string;
+  /** What the model changed for the people making its games. */
+  note?: string;
+  photo?: PhotoCredit & { slug: string };
 }
 
 export interface SourceLessonLink {
@@ -169,6 +216,8 @@ export interface CaseStudy {
   takeaway: string;
   tradeoff?: string;
   concepts: string[];
+  /** Slug of the console in data/consoles.json that the game shipped on, when one is certain. */
+  console?: string;
   personSlugs?: string[];
   cartridge?: { cover: string; shell: string };
 }
@@ -222,6 +271,10 @@ export const chapterTitle = (id: string) => data.chapters[id]?.[0] ?? id;
 export const chapterSummary = (id: string) => data.chapters[id]?.[1] ?? '';
 export const chapterIds = data.stages.flatMap((stage) => stage.ids);
 export const casesFor = (slug: string) => cases.filter((study) => study.concepts.includes(slug));
+
+export const consolesFor = (slug: string) => consoles.filter((item) => item.lessons.includes(slug));
+
+export const getConsole = (slug: string) => consoles.find((item) => item.slug === slug)!;
 
 export const caseSlug = (study: CaseStudy) =>
   study.title

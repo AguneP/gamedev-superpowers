@@ -25,6 +25,20 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Shadow from lids and lashes: without it eyes glow and look pasted on.
 - Gaze animation: eyes that never make small movements look lifeless with any shader.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: The cornea and the iris are lit with separate normals, the dark ring at the iris edge comes from refraction and changes with the light, a caustic brightens the iris opposite the light, the eyelids and lashes cast short screen-space shadows, reflections are occluded by the lids, and the white gets subsurface light.
+
+Signs of the first-try version, to look for in a render or a run:
+- Eyes glow in shade because nothing occludes them
+- The highlight and the iris shade as one flat surface
+- The lids cast no shadow onto the eyeball
+- The eyes look painted and the same under every light
+
+Measured cost: The whole eye shader was under a millisecond of GPU time in a close-up shot in The Last of Us Part II.
+
+From [The Technical Art of The Last of Us Part II](https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx).
+
 ## Targets and checks
 
 Freeze the gaze, sweep the lamp and check that the glint moves while the pupil does not. Then freeze the lamp, turn the gaze and check that the glint stays near its place. Look from 80 degrees to the side: the iris must look sunken, with no stretched texels. Turn direct light off: a reflection of the room must remain. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -54,3 +68,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [High-Quality Capture of Eyes](https://studios.disneyresearch.com/2014/11/19/high-quality-capture-of-eyes/) (Disney Research, 2014). See how the iris and the transparent cornea have different geometry.
 - [Digital Humans](https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27) (Epic Games). Inspect eye geometry, corneal refraction and skin shading together.
 - [Specular Reflection and Transmission](https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission) (Pharr, Jakob and Humphreys). Implement refraction and Fresnel reflection at an interface.
+- [The Technical Art of The Last of Us Part II](https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx) (Waylon Brinck and Qingzhou Tang, 2020). Its eye section builds a shipped eye shader one observed feature at a time, from lid shadows to caustics.
+
+Shipped games:
+
+- **The Last of Us Part II**: Naughty Dog shot its own reference and rebuilt the shader: a diffuse normal for the inner iris and a specular normal for the cornea, a computed limbus, screen-space shadows from lids and lashes, and a caustic tuned by hand. [The Technical Art of The Last of Us Part II](https://advances.realtimerendering.com/s2020/NaughtyDog_TechArt_TLOU2-final.pptx)

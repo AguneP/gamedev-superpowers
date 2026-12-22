@@ -27,7 +27,27 @@
    "sprite animation",
    "hframes vframes",
    "run cycle"
-  ]
+  ],
+  "levers": [
+   "Key poses and their silhouettes",
+   "Hold time of each frame, which sets weight and response",
+   "Where extra frames go: anticipation and recovery or the strike itself",
+   "Smears, trails and effects around the strike",
+   "Pivot and frame size, which decide whether the sprite jitters",
+   "Scaling and camera: integer scale, pixel snapping and filtering",
+   "Sheet packing: trimming, padding and bleeding"
+  ],
+  "bar": {
+   "shipped": "Dead Cells' animations are posed on a simple 3D model, rendered very small without antialiasing with a normal map and a basic toon shader, and exported frame by frame. An attack is first timed with as few key poses as work, pose to pose; extra frames are added before or after the keys and never between them, and effects carry the sense of movement and impact. Because timing lives in keys, a weapon can be retimed for gameplay in minutes.",
+   "tells": [
+    "An attack's extra frames sit between the key poses and soften the strike",
+    "The swing has no effect, so the hit reads only from the character's pose",
+    "Gameplay timing is changed by scaling playback speed and the motion turns mushy",
+    "Edges of a downscaled render are blurred by antialiasing",
+    "Single pixels flicker from frame to frame"
+   ],
+   "source": "Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells"
+  }
  },
  "parallax-layers": {
   "prompt": "Give each depth plane a factor and place its repeating strip at -cameraX * factor in screen space, using this frame's final camera position. Starting values: sky 0.1, clouds 0.2 to 0.3, hills 0.5, forest 0.7, ground and everything the player touches 1.0, foreground 1.2 or more. Use a smaller factor or none for vertical movement, so the horizon stays put. Wrap by the drawn width and draw enough copies to cover the widest window.",
@@ -54,7 +74,25 @@
    "parallax background",
    "infinite scrolling background",
    "camera-relative scrolling"
-  ]
+  ],
+  "levers": [
+   "Number of layers and the scroll factor of each",
+   "Contrast, saturation and detail by depth",
+   "Vertical parallax and where layers end",
+   "Pixel snapping of each layer",
+   "Repetition length of each tiled layer",
+   "Overdraw cost of full-screen transparent layers"
+  ],
+  "bar": {
+   "shipped": "Shovel Knight scrolls 5 to 6 background layers on average, more than an NES could without tricks, and the team found it made the play layer easier to read. It draws at a virtual 400x240 with every art pixel 4.5 pixels wide at 1080p, and keeps a large boss against black or very dark background.",
+   "tells": [
+    "One flat background, or layers that all move at nearly the same speed",
+    "Background detail and contrast compete with the player and hazards",
+    "A large boss is lost against a busy backdrop",
+    "Layers drift between pixels of different sizes from the sprites"
+   ],
+   "source": "Breaking the NES for Shovel Knight"
+  }
  },
  "pixel-scaling": {
   "prompt": "Use nearest sampling. For a viewport that fits the base image, take the floor of the smaller width and height ratios, then center the integer-scaled result.",

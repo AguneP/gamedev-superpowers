@@ -26,6 +26,16 @@
     "Clamp incoming frameTime (e.g. min(frameTime, 0.25)) before adding to accumulator to prevent spiral of death after hitches.",
     "Step simulation strictly by fixed dt while accumulator >= dt, then render interpolated state: prev * (1 - alpha) + curr * alpha where alpha = accumulator / dt."
    ]
+  },
+  {
+   "kind": "talk",
+   "title": "Parallelizing the Naughty Dog Engine Using Fibers",
+   "by": "Christian Gyrling (Naughty Dog)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "http://www.swedishcoding.com/wp-content/uploads/2015/03/parallelizing_the_naughty_dog_engine_using_fibers.pdf",
+   "why": "How a shipped console engine ran game logic, render logic and the GPU at the same time on different frames, and why it came to treat a frame as data passed between those stages rather than a span of time.",
+   "where": "Slides 53 to 74"
   }
  ],
  "delta-time": [
@@ -241,6 +251,16 @@
    "facts": [
     "is_action_just_pressed returns true when the action started being pressed in the current frame or physics tick, and only on that frame or tick."
    ]
+  },
+  {
+   "kind": "talk",
+   "title": "It IS Rocket Science! The Physics of Rocket League Detailed",
+   "by": "Jared Cone (Psyonix)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=ueEmiDM94IE",
+   "why": "A tick rate chosen in a shipped game: 120 Hz physics for consistent ball hits, what it made more expensive, and why a lagging client has to rerun many ticks at once. The speaker says they wish they had found another fix.",
+   "where": "Minutes 5 to 8, and the client cost at minute 42"
   }
  ],
  "physics-interpolation": [
@@ -270,6 +290,16 @@
    "why": "Compare the one-step visual delay with the overshoot of extrapolation.",
    "kind": "docs",
    "url": "https://docs.unity3d.com/Manual/rigidbody-interpolation.html"
+  },
+  {
+   "kind": "talk",
+   "title": "The Great Divide: Unique Visuals and Deterministic Gameplay in Deserts of Kharak",
+   "by": "Yossarian King (Blackbird Interactive)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=wwLW6CjswxM",
+   "why": "A strategy game that keeps the simulation apart from what is drawn: the drawing side holds the state of one tick and the next, interpolates between them, and queues events by the tick they happen on.",
+   "where": "Around minute 30"
   }
  ],
  "time-slicing": [
@@ -435,6 +465,26 @@
    "year": 2017,
    "url": "https://www.riotgames.com/en/news/determinism-league-legends-implementation",
    "why": "How a finished game was made repeatable: a list of every input, one controlled random stream and one clock."
+  },
+  {
+   "kind": "talk",
+   "title": "Cross-Platform Determinism in Warhammer Age of Sigmar: Realms of Ruin",
+   "by": "Bradley Pollard (Frontier Developments)",
+   "year": 2024,
+   "venue": "GDC 2024",
+   "url": "https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Pollard_Bradley_CrossPlatformDeterminism+2024-03-26+09.34.19.pdf",
+   "why": "How a strategy game stayed in step across PC, two consoles and a Linux server: floats banned at compile time, traps in argument order, padding bytes and type sizes, and a tool that diffs state dumps to find a desync.",
+   "where": "Slides 12 to 39"
+  },
+  {
+   "kind": "paper",
+   "title": "The pitfalls of verifying floating-point computations",
+   "by": "David Monniaux",
+   "year": 2008,
+   "venue": "ACM TOPLAS 30(3)",
+   "url": "https://arxiv.org/abs/cs/0701192",
+   "doi": "10.1145/1353445.1353446",
+   "why": "Concrete examples of the same source code giving different floating-point results because of what the compiler and the processor do. Read it before trusting floats to match across builds."
   }
  ]
 }

@@ -20,6 +20,30 @@ Use GOAP when agents have many actions that combine in different orders to reach
 
 Do not use GOAP when behavior is a handful of fixed sequences, or when designers must guarantee exact behavior in set pieces. Do not use it with hundreds of facts; trim the state or switch to HTN.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Actions and goals: what exists sets what can be planned
+- Costs, which pick between valid plans
+- World state facts, and checks done in code
+- Memory of failures, so replanning changes
+- Replan triggers and how often the planner runs
+- Squad layer above the individuals
+- Animation and barks, without which the player cannot see the plan
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: F.E.A.R. gives characters goals and actions and lets the planner find the order, with a cost per action to prefer one plan and a check in code for whether an action is possible here. A character records what blocked it, such as a door, and plans around it. Squads are formed by proximity and run group behaviors such as one member laying suppression fire while others advance, and the lines the characters speak tell the player the coordination is intended.
+
+Signs of the first-try version, to look for in a render or a run:
+- After an action fails, the same plan is made and fails again
+- Two valid plans are picked arbitrarily because actions have no cost
+- A new behavior needs hand-written transitions to every old one
+- Enemies act together and nothing the player hears or sees says so, so it reads as chance
+
+From [Three States and a Plan: The A.I. of F.E.A.R.](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf).
+
 ## Targets and checks
 
 Log plan time and expansions per plan; set a cap and count how often it is hit (target: rare). Write unit tests: given facts X, the plan equals Y. Count replans per agent per minute and look for thrashing. Fuzz: random fact sets must either plan or fail within the cap. Runnable recipes: [performance](../../game-verify/performance.md).

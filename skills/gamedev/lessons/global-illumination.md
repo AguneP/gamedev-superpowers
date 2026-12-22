@@ -20,6 +20,30 @@ Bake a room when its walls and lights stay put. Sample nearby probes for moving 
 
 Don't turn on dynamic GI (Lumen, SDFGI, VoxelGI) when nothing about the lighting changes at runtime, or on mobile, standalone VR and low-end PCs; bake lightmaps and probes instead. Don't bake for levels built at runtime or generated procedurally. Check which surfaces and bounces each system covers. A screen-space pass can supplement a bake, but adding the same bounce twice brightens the scene.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- baked, probe or traced method: what can change at run time
+- probe or texel density: leaks and missing contact detail
+- rays per frame and history: noise against lag
+- emissive and sky contribution: what else lights the scene
+- specular indirect: reflections agreeing with diffuse
+- exposure: whether bounce is visible at all
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Indirect diffuse and reflections follow changes to lights and geometry, surfaces cache their lighting for rays to read, the update work has a fixed budget spent first where the view needs it, and the final gather traces few rays and reuses them across neighbors and frames.
+
+Signs of the first-try version, to look for in a render or a run:
+- Rooms with a closed door stay lit
+- A moved light takes seconds to show in the bounce
+- Glowing patches leak through thin walls
+- Noise boils in corners
+- Reflections show a different lighting from the diffuse
+
+From [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf).
+
 ## Targets and checks
 
 Lock exposure. Compare direct-only, indirect-only and combined captures. Move a bright light outside a sealed, unlit room and check that its interior stays dark. In a dynamic setup, switch the light off and plot the lit wall’s indirect brightness until it settles. Compare with a fresh render of the off state. Time the update and shading passes on target hardware. For baked surfaces inspect texel density and seams at gameplay distance. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

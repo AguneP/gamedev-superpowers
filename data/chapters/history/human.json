@@ -306,5 +306,137 @@
     "Mode 7 and the road to the horizon"
    ]
   ]
+ },
+ {
+  "slug": "line-and-column-scroll",
+  "num": "492",
+  "name": "Line and column scroll on the Mega Drive",
+  "level": "core",
+  "tagline": "Give each line its own offset, and two background planes turn into a floor, a tunnel or a lake.",
+  "text": "Two background layers give you two speeds: near hills and far hills. A floor that recedes to the horizon needs a different speed on every line, and the Mega Drive has no third, fourth or fiftieth plane to spend on it.\n\nIts video chip reads the horizontal offset from a table in video memory, and the table can hold one value for the whole plane, one for each row of 8 pixels, or one for every scanline. That last mode is ==line scroll==. The picture in memory never changes. Each line of the screen simply starts reading it from a different place, so a flat checkerboard leans and stretches like a floor as you walk.\n\nThe other direction is coarser. Vertically, you move the whole plane or give each strip 16 pixels wide its own offset, which is ==column scroll==. It bends a picture up and down, but the steps between strips show on anything with a steep slope.\n\nGames got a lot out of a table of numbers. Thunder Force IV scrolls every line of its water at its own rate, and Ranger-X sends a sine wave through the lines around a wading player to make ripples. The price is that a whole line moves together: two objects on the same line of one plane cannot slide separately, so scenery has to be drawn around the trick.",
+  "sections": [
+   [
+    "Implementation example",
+    "Say the horizon sits on line 112 of a 224-line screen and the camera has moved 90 pixels. Give line 112 an offset of 0 and line 223 an offset of 90, with the lines between in proportion: line 168 gets about 45. The floor now appears to have depth, although it is one flat picture. Add a small sine of the line number to the same table and the floor turns into water."
+   ],
+   [
+    "When to use it",
+    "Use per-line offsets when many depths or a wobble share one picture: floors, water, heat haze, a logo that ripples in. Use separate layers when things at different depths overlap on the same line."
+   ],
+   [
+    "Why it matters today",
+    "A pixel shader that shifts its texture coordinate by a value looked up per row is the same table, with no 16-pixel columns and no limit on planes. The habit worth keeping is the cheap one: move the read position and leave the picture alone."
+   ],
+   [
+    "Common mistakes",
+    "Offsetting screen rows by a sine without snapping to whole pixels makes pixel art shimmer. Scrolling a repeating strip whose two edges do not match shows a seam that jumps from line to line."
+   ]
+  ],
+  "related": [
+   [
+    "parallax-layers",
+    "Parallax layers"
+   ],
+   [
+    "mode-7",
+    "Mode 7 and the road to the horizon"
+   ],
+   [
+    "racing-the-beam",
+    "Racing the beam"
+   ],
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites"
+   ]
+  ]
+ },
+ {
+  "slug": "ega-smooth-scrolling",
+  "num": "486",
+  "name": "Smooth scrolling on EGA PCs",
+  "level": "core",
+  "tagline": "Move the window, then redraw only the tiles that changed.",
+  "text": "An EGA screen of 320 by 200 pixels in 16 colors is 32,000 bytes, spread over four planes. A PC of the Commander Keen years could not rewrite all of it for every step of a scroll, and it had no tile hardware like a console to do the job.\n\nWhat the card did have was a ==start address==, which says where in video memory the picture begins, and ==pel panning==, which shifts it by a few pixels more. Draw a picture larger than the screen, then move those two registers and the view slides without a single pixel being written.\n\nThe buffer runs out after one tile. In ==Keen Dreams== the engine then moves its screens by one tile in memory and draws only the new row or column. Under that, only what changed is repaired: an animated tile, or the patch a sprite stood on, copied from a clean third screen.\n\nThe bill is memory and care. There are three screens in video memory, and the trick leans on the address wrapping around at the end of 64 KB. Some later cards did not wrap, so the code carries a fallback that copies the whole screen back.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the idea when redrawing the whole layer costs too much and the view moves less than a tile per frame: a huge tile world on a weak target, a terrain or clipmap texture that follows the player, or a retro renderer."
+   ],
+   [
+    "Implementation example",
+    "Keep a buffer one tile wider and taller than the view: 21 by 14 tiles of 16 pixels in Keen Dreams, of which 20 by 13 are on screen. The camera sits 37 pixels into the level. That is 2 whole tiles and 5 pixels: the buffer starts at tile 2 and the display is offset by 5. Move to 47 pixels and only the offset changes. At 48 the camera enters tile 3, so the buffer's start moves one tile on and a single new column is drawn."
+   ],
+   [
+    "Why it matters today",
+    "The same plan drives any scrolling cache: treat the texture as a ==ring==, move the offset and fill in only the strip that came into view. Virtual texturing and terrain clipmaps reuse work for the same reason."
+   ],
+   [
+    "Timeline",
+    "1984|IBM introduces the EGA card.\n1990|A demo of smooth scrolling on a PC leads to Commander Keen, released that December.\n2014|The source of Keen Dreams is released under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"Every Keen game scrolled the same way.\" John Carmack has said the second trilogy used a better method than the first: keep panning and let the screen wrap around video memory. Keen Dreams, whose source you can read, works that way."
+   ]
+  ],
+  "related": [
+   [
+    "tiles-and-sprites",
+    "NES tiles and the missing ninth sprite"
+   ],
+   [
+    "line-and-column-scroll",
+    "Line and column scroll on the Mega Drive"
+   ],
+   [
+    "racing-the-beam",
+    "Racing the Atari 2600 beam"
+   ]
+  ]
+ },
+ {
+  "slug": "elite-procedural-galaxy",
+  "num": "487",
+  "name": "Elite's galaxy in 32 KB",
+  "level": "core",
+  "tagline": "Six bytes and an addition name a star, then give you the next one.",
+  "text": "David Braben and Ian Bell's ==Elite== came out in 1984 on the BBC Micro, a machine with 32 KB of memory that already had to hold 3D ships, trading and combat. It offers eight galaxies of 256 star systems. None of them is stored.\n\nEach system is three 16-bit numbers, the ==seeds==. To get the next set, drop the first, shift the other two down and add all three to make a new third, the way a Fibonacci sequence grows. Four such steps lead to the next system.\n\nEverything you read about a world is cut from those bits: its position on the chart, economy, government, tech level, size, species and name. The name is assembled from two-letter pairs, which is why Lave, Diso and Reorte sound like one language.\n\nThe price is that you take what the recipe gives. A designer cannot move one star without changing how it is generated, and some systems landed too far from any neighbor to reach by ordinary jumps. The team checked the output: it is reported that a whole galaxy was dropped over one rude name.",
+  "sections": [
+   [
+    "When to use it",
+    "Generate from a seed when the world is far larger than what you can store or ship, must be identical on every visit, and can be judged by reading samples of it."
+   ],
+   [
+    "Implementation example",
+    "The start system, Lave, has the seeds AD38, 149C and 151D in hexadecimal. The low five bits of the top byte of the third seed are 21, which picks the pair LA. Add the three seeds, keep 16 bits and shift: the new third seed is D6F1, whose five bits are 22 and pick VE. Nothing about the word Lave is saved anywhere."
+   ],
+   [
+    "Why it matters today",
+    "A seed and a fixed function still replace storage in space games, voxel worlds and daily challenges. The new hazard is change: once players share places and save files, editing the generator moves every star."
+   ],
+   [
+    "Timeline",
+    "1984|Acornsoft publishes Elite for the BBC Micro.\n1985|Acornsoft announces a richer version for a BBC Micro with a second processor."
+   ],
+   [
+    "Common myths",
+    "\"The galaxy is random.\" It is a fixed sequence. The same seeds give the same 2,048 systems on every machine that runs the same arithmetic."
+   ]
+  ],
+  "related": [
+   [
+    "seeded-noise",
+    "Seeded noise"
+   ],
+   [
+    "designed-randomness",
+    "Designed randomness"
+   ],
+   [
+    "first-video-games",
+    "From Tennis for Two to Spacewar!"
+   ]
+  ]
  }
 ]

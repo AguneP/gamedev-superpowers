@@ -43,3 +43,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [SAT (Separating Axis Theorem)](https://dyn4j.org/2010/01/sat/) (dyn4j). Work through polygon projections and the containment case.
 - [Box2D manifold.c](https://raw.githubusercontent.com/erincatto/box2d/main/src/manifold.c) (Box2D). Inspect polygon separation tests and clipping of the incident edge.
 - [Collision](https://box2d.org/documentation/md_collision.html) (Box2D). Compare shape casts, distance queries, manifolds and time of impact.
+- [Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra](https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The) (Dirk Gregorius (Valve), 2013, The Gauss maps start around minute 18, at slide 29). The test between 3D convex shapes: overlaying their Gauss maps shows which pairs of edges can give a separating axis, the step that 2D explanations never need.

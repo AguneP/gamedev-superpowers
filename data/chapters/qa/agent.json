@@ -1,0 +1,233 @@
+{
+ "running-a-playtest": {
+  "prompt": "Before building anything, state the one or two questions the playtest must answer and what behavior would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest. Turn each question into a guess with a measure and a limit, such as time from the closed door to the lever under 10 seconds. Mark any moment where someone helped.",
+  "symptoms": [
+   "how do I playtest my game",
+   "players get stuck and I do not know why",
+   "testers say it is fine but stop playing",
+   "nobody finds the mechanic",
+   "I only get vague feedback"
+  ],
+  "engines": {
+   "unity": "Write the log with File.AppendAllText under Application.persistentDataPath and put Application.version in the first line. Unity Recorder records video only in Play mode in the Editor, so record a player build with a screen capture tool.",
+   "unreal": "Record sessions with the Replay System (console commands demorec, demostop and demoplay) so a designer can watch a stuck moment again. Write the event log too, because a replay counts nothing for you.",
+   "godot": "Write events with FileAccess to user:// and put the ProjectSettings value application/config/version in the first line. Movie Maker mode renders offline and is not meant for recording a person playing; use a screen capture tool."
+  },
+  "vr": "Watch the mirror view and the player's body together: reaching, leaning and stopping show what the screen does not. Stay close enough to keep them from hitting anything, ask about discomfort during the session and stop at the first sign of sickness.",
+  "avoid": "Do not mix a playtest with a bug hunt, a balance survey or a marketing focus group; each needs different people and questions. Do not build an analytics service for a round of five players. A text log and a screen recording are enough. Do not count a success after a hint as a pass.",
+  "verify": "Open the log of one full session and answer from it alone where the player died most, how long each section took and where they quit. Read the session sheet for any task that names a control or a solution. Every proposed change cites at least one observation with its time. For each guess, report the measured value for every player beside the limit. After a change, run new players through the same task and compare.",
+  "terms": [
+   "playtest",
+   "think aloud",
+   "observation",
+   "usability test",
+   "user research",
+   "RITE",
+   "session script"
+  ],
+  "levers": [
+   "Who plays: strangers from the target audience show problems that friends and teammates no longer see",
+   "What you say before and during: every hint hides a problem",
+   "Task wording: a goal in the player's words shows whether the game explains itself",
+   "Round size: small rounds with a fix in between find more than one large round",
+   "Recording: video shows why, event logs show how often",
+   "Timing: a gray box is cheap to change, a finished level is not"
+  ],
+  "bar": {
+   "shipped": "Each round records video and logs where players are at short intervals (every five seconds in Halo 3's tests), so a complaint can be traced to a place and watched, and each fix is checked in a later round.",
+   "tells": [
+    "The only evidence is what players said afterwards",
+    "Someone explains the game during the session",
+    "No record says where players died or got lost"
+   ],
+   "source": "Halo 3: How Microsoft Labs Invented a New Science of Play"
+  }
+ },
+ "bug-reports-and-triage": {
+  "prompt": "When you find or are told about a bug, write the report before changing code: a title saying what happens and when, the build or commit, the platform, numbered steps from a known save or level, the expected result, the actual result, and tries against successes (such as 2 of 10), with the log and a save or input recording attached. Reproduce it and cut the steps to the fewest that still fail. If you cannot reproduce it, say so and list what you tried; do not guess a fix and call it fixed. In the game, give testers a one-key report that saves a screenshot, the build id, level, position, recent log lines and the current save into one folder. When asked to triage, sort by harm to the player, how many will meet it and cost to fix, propose now, later or never with a reason, and leave the decision to the person. Close a report only after its steps pass on a build that contains the fix.",
+  "symptoms": [
+   "how do I write a bug report",
+   "testers send reports I cannot reproduce",
+   "my bug list keeps growing",
+   "which bugs should I fix before release",
+   "players say it crashed but give no details"
+  ],
+  "engines": {
+   "unity": "Attach the Player log (the Console window menu has Open Player Log; the file sits in a different place on each platform), include Application.version, and keep the last log lines for the report button with Application.logMessageReceived. ScreenCapture.CaptureScreenshot saves the frame.",
+   "unreal": "The Cheat Manager command BugIt takes a screenshot and prints your location as a line to paste into the report, and BugItGo returns to it; the Cheat Manager is not created in shipping builds. Crash Reporter collects call stacks, and the editor keeps its crash reports under Saved/Crashes.",
+   "godot": "On desktop the log is user://logs/godot.log, with a few older runs beside it. Save a screenshot with get_viewport().get_texture().get_image().save_png(). Turn on Debug > Settings > GDScript > Always Track Call Stacks to get GDScript backtraces from release builds."
+  },
+  "vr": "Put the headset, controllers, runtime and refresh rate in every report and attach a mirror view video; a tracking or comfort bug may not happen on a different headset.",
+  "avoid": "Do not write steps you did not run. Do not close, delete or downgrade a report on your own; propose it. Do not collect players' saves, logs or screenshots without telling them, and leave names and account ids out.",
+  "verify": "Give the report to someone with no context and check they reproduce the bug from the steps alone. After the fix, run the same steps on the new build and record its id. Press the report key once and open the folder: every file it promises is there and matches that moment. Repeat the steps at least as many times after the fix as before it, and report both rates.",
+  "terms": [
+   "bug report",
+   "repro steps",
+   "triage",
+   "severity",
+   "priority",
+   "regression",
+   "won't fix",
+   "crash log"
+  ],
+  "levers": [
+   "Repro steps: the shortest path from a known save decides how fast a bug is fixed",
+   "Attachments: logs, call stacks, saves and video replace guesswork",
+   "Build id: separates a live bug from one already fixed",
+   "Priority rule: whether new bugs come before new features decides if the list grows",
+   "Automatic crash reports: find what players never write in",
+   "A test added with each fix: stops the same bug coming back"
+  ],
+  "bar": {
+   "shipped": "A found bug is covered by a test before it is fixed, where a test can reach it, as Factorio's QA does, so the fix is proven and the bug cannot quietly return.",
+   "tells": [
+    "Reports with no build id or no steps",
+    "Bugs closed because the code changed, with nobody running the steps",
+    "The same bug reported and fixed twice"
+   ],
+   "source": "Friday Facts #366 - The only way to go fast, is to go well!"
+  }
+ },
+ "embedded-qa": {
+  "prompt": "Act as the tester of a feature before you implement it. Read the request and the code it touches, then write a short test note: what must work, what must not change, the states and interruptions to try (pause, quit, death, load, disconnect, focus loss, controller unplugged, skipping, doing it twice, doing things out of order), the data limits and any platform rule that applies. Ask the person about each case the design does not answer before writing code. Build a fast way to reach each state: a debug command, a start-here flag, a fixed seed. Turn the cases a program can judge into tests and run them, and list the rest with what a person should look at. Report which cases you ran, and ask for someone who did not write the change to try to break it.",
+  "symptoms": [
+   "we only find bugs at the end",
+   "QA gets the feature when it is already done",
+   "fixing late bugs means redoing content",
+   "do I need a tester on a small team",
+   "tests get written after release"
+  ],
+  "engines": {
+   "unity": "Gate debug commands and test menus behind Debug.isDebugBuild, which is true in a build made with Development Build ticked, and group tests with [Category] so a tester can run one feature's checks with the testCategory option.",
+   "unreal": "Add feature commands as Exec functions on a CheatManager subclass, which shipping builds do not create. Put content rules in Data Validation, which by default runs when an asset is saved and can run in CI with -run=DataValidation.",
+   "godot": "Gate debug shortcuts with OS.is_debug_build() and let a tester jump to a state with arguments after -- on the command line, read with OS.get_cmdline_user_args()."
+  },
+  "vr": "Put a tester in a headset from the first gray box of a VR feature: reach, comfort and play space limits are design problems, and they are cheap to change only before content is built around them.",
+  "avoid": "Do not write a long test plan for a throwaway prototype. Do not let the test note stand in for playing the feature. Do not call your own change tested when only the main path ran.",
+  "verify": "The test note exists before the first code change and covers the interruptions that apply, each marked automated, manual or not applicable with a reason. Every question was answered by the person or is listed as an assumption. Each manual case can be reached in under a minute with the debug command or flag.",
+  "terms": [
+   "embedded QA",
+   "shift left",
+   "test plan",
+   "test case",
+   "feature team",
+   "exploratory testing",
+   "sign-off",
+   "technical tester"
+  ],
+  "levers": [
+   "When the tester joins: at design they change the plan, at the end they can only report",
+   "Who writes the checks: developers testing their own change leave testers free to explore",
+   "Debug commands and test levels: how long it takes to reach the state under test",
+   "Tester skills: one who reads code and data finds causes as well as symptoms",
+   "Fresh eyes: someone outside the feature sees what its team stopped seeing",
+   "Bug priority rule: whether early findings get fixed early"
+  ],
+  "bar": {
+   "shipped": "Whoever makes a change writes its automated checks, and testers who work with the team judge the result from the player's side, as on Sea of Thieves.",
+   "tells": [
+    "The test note is written after the code",
+    "Testers see a feature for the first time when it is called done",
+    "The same setup is clicked through by hand before every check"
+   ],
+   "source": "Automated Testing of Gameplay Features in 'Sea of Thieves'"
+  }
+ },
+ "automated-gameplay-tests": {
+  "prompt": "Add automated tests that drive the real game, using the test framework the project already has. Start from outcomes a player would notice and size each test to the outcome: a rule in plain code gets a unit test; a rule that needs actors, physics or components gets a small test that builds only those and advances frames itself; a whole feature gets one test of its main path in a small level. Use a fixed timestep and seed, feed input as actions on numbered frames, and wait by checking a condition every frame with a timeout, never by sleeping. Each test builds its own state and removes it. Run each new test without your change and watch it fail. Give one command that runs every test headless, exits non-zero on failure and prints how long it took. The game-verify skill has the headless commands and probes for each engine.",
+  "symptoms": [
+   "how do I write tests for my game",
+   "the same bug keeps coming back",
+   "my game tests are flaky",
+   "tests take too long to run",
+   "something breaks every time I change the code",
+   "run game tests in CI"
+  ],
+  "engines": {
+   "unity": "Unity Test Framework: [Test] for plain code, [UnityTest] coroutines in PlayMode for frames, yield return new WaitForFixedUpdate() to advance physics, InputTestFixture to press virtual devices, Time.captureDeltaTime for a fixed frame step. Run with -runTests -batchmode -testPlatform PlayMode -testResults results.xml, without -quit.",
+   "unreal": "IMPLEMENT_SIMPLE_AUTOMATION_TEST for code, latent commands to wait across frames, Functional Test actors in small test maps for features. Run with UnrealEditor-Cmd <project> -ExecCmds=\"Automation RunTests <filter>; Quit\" -unattended -nullrhi -ReportExportPath=<dir>.",
+   "godot": "GUT, gdUnit4 or a plain probe scene. Run with godot --headless --path . --fixed-fps 60, advance with await get_tree().physics_frame, and press actions with Input.action_press, or Input.parse_input_event when the code reads _input()."
+  },
+  "vr": "Drive head and hand poses from a recorded or scripted track and test grab, snap and teleport rules with no headset attached. Comfort and reach still need a person wearing one.",
+  "avoid": "Do not chase a coverage number. Do not add a new test framework or rewrite input or simulation code in a project that did not ask for it; test through what exists and say what you could not reach. Do not delete, skip or loosen a failing test to get a green run.",
+  "verify": "Break the rule on purpose: its test fails and says what went wrong. Run the suite 20 times in a row, shuffled where the framework allows it: no test changes its result. Run it with the frame rate capped low: no test fails from timing. The run prints its duration.",
+  "terms": [
+   "unit test",
+   "integration test",
+   "functional test",
+   "smoke test",
+   "flaky test",
+   "quarantine",
+   "headless",
+   "regression test",
+   "continuous integration"
+  ],
+  "levers": [
+   "Test size: a test that builds two objects is fast and steady, one that loads a level is neither",
+   "Waiting: polling with a timeout removes most timing failures",
+   "Determinism: a fixed step, seed and scripted input make a failure repeat",
+   "Isolation: state shared between tests makes results depend on their order",
+   "What is asserted: outcomes survive refactoring, internal steps do not",
+   "When it runs: before each merge, a failure points at one change",
+   "Flaky policy: retry once, track, quarantine, then fix or delete"
+  ],
+  "bar": {
+   "shipped": "Tests run on every change and a failure blocks it; waits poll for a condition with a timeout; a failing test is retried once, tracked, and quarantined with its author told if it keeps failing; most tests build only the actors they need and a few load a map.",
+   "tells": [
+    "Fixed sleeps or frame counts where the test means 'wait until it happens'",
+    "Every test loads a full level",
+    "A test that sometimes fails is run by hand until it passes",
+    "The suite runs only when someone remembers"
+   ],
+   "cost": "At Rare a unit test took about 0.1 s and a typical integration test about 20 s; the Sea of Thieves suite shown in 2019 held 23,212 tests, about 5% of them integration tests.",
+   "source": "Automated Testing of Gameplay Features in 'Sea of Thieves'"
+  }
+ },
+ "store-review-and-compatibility": {
+  "prompt": "Find out which stores and platforms the game targets and read their current public rules before writing a checklist; do not work from memory, and name any rules behind a developer agreement that you cannot read. Turn each rule that applies into a check with steps and a pass condition, split into what a script can assert and what a person must do on hardware. Build what is missing: full controller navigation, prompts that follow the device last used, taking over with a new controller after a disconnect, pause on focus loss or suspend, UI inside the safe area, a quit option on desktop, settings and saves that persist across restarts and updates, and a message when the network drops. Run the checks on a packaged release build installed the way a player gets it, and report each as pass, fail or not tested.",
+  "symptoms": [
+   "my game was rejected in store review",
+   "what does Steam Deck Verified need",
+   "the game works on my machine but not for players",
+   "how do I check my game before submitting",
+   "controller stops working after reconnecting"
+  ],
+  "engines": {
+   "unity": "Watch InputSystem.onDeviceChange for InputDeviceChange.Disconnected and Reconnected and switch prompts to the device last used. Lay out UI inside Screen.safeArea, pause from OnApplicationPause and OnApplicationFocus, and test a player build, not Play mode.",
+   "unreal": "Wrap menus and HUD in a Safe Zone widget, handle controller loss through IPlatformInputDeviceMapper's OnInputDeviceConnectionChange and backgrounding through FCoreDelegates::ApplicationWillDeactivateDelegate, and test a build packaged with RunUAT BuildCookRun, not Play In Editor.",
+   "godot": "Listen to Input.joy_connection_changed, pause on NOTIFICATION_APPLICATION_FOCUS_OUT and, on Android and iOS, NOTIFICATION_APPLICATION_PAUSED, place UI with DisplayServer.get_display_safe_area(), and test an exported release build."
+  },
+  "vr": "Each VR store has its own technical rules; read the current ones for the store you target. Check the headset taken off and put back on, a lost controller, recentering and a seated player.",
+  "avoid": "Do not state a rule you did not read, and do not promise that passing your checks means approval. Do not submit, publish or edit a store page yourself; the person does that. Do not add platform features the target store does not ask for.",
+  "verify": "Install the packaged build on a clean machine or a new user account through the channel players use. With only a controller, reach every menu and finish the first level. Unplug it mid-play and plug it back: input works again without a restart. Change every setting, restart and confirm each held. At the smallest target resolution capture every screen and measure the smallest letter; on Steam Deck it must be at least 9 px tall at 1280x800.",
+  "terms": [
+   "certification",
+   "compatibility review",
+   "lotcheck",
+   "Xbox Requirements",
+   "Steam Deck Verified",
+   "pre-launch report",
+   "safe area",
+   "clean install"
+  ],
+  "levers": [
+   "Target stores: each has its own list, so the targets decide the work",
+   "Controller support: menu navigation, prompts and reconnecting are cheap early and slow to retrofit",
+   "Text and layout: font sizes and anchors decide handhelds and TVs",
+   "Defaults: the first launch must run well with nothing changed",
+   "Interruptions: suspend, focus, disconnect and network loss",
+   "Packaging: redistributables and release settings decide whether it starts at all",
+   "Store page: every feature and language listed must exist in the build"
+  ],
+  "bar": {
+   "shipped": "The installed build survives the platform's own failure list: entering and leaving every menu quickly, random input on every screen, suspending in every menu and mode, and an install from the store rather than a side-loaded copy.",
+   "tells": [
+    "Only ever launched from the editor or the build folder",
+    "Keyboard prompts shown while a pad is in use",
+    "Input is dead after a controller reconnects",
+    "The game keeps running while another app has focus"
+   ],
+   "source": "Top failing test cases"
+  }
+ }
+}

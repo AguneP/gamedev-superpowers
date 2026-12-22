@@ -64,3 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Using PCG Generation Modes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-pcg-generation-modes-in-unreal-engine) (Epic Games, 2026). Partitioned, Hierarchical and Runtime Generation: a large grid for trees and boulders, a small grid for grass and stones, and how it ties into World Partition.
 - [Add trees to the terrain](https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Trees.html) (Unity Technologies, 2026). Paint Trees and Mass Place Trees, Tree Density and spacing, and how trees are billboarded beyond a distance; the built-in baseline before you write your own scatter.
 - [Optimization using MultiMeshes](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) (Godot Engine contributors, 2026). How to draw thousands of scattered instances with one node in Godot, including the transform and custom data buffers your scatter writes.
+
+Shipped games:
+
+- **Far Cry 5**: Vegetation is generated from the terrain: each species gets a viability score from data such as altitude and water flow, and a priority radius decides who keeps a spot. Artists draw splines for rivers, roads, fences and power lines, and the tools build along them and clear trees out of the way. A nightly build regenerates the world, giving the same result for the same inputs. [Procedural World Generation of Far Cry 5](https://www.youtube.com/watch?v=JBp8zvLVsgg)

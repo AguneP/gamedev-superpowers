@@ -20,6 +20,28 @@ Use sphere and tube lights for bulbs, lamps, neon and fluorescent tubes: they ar
 
 Do not use real-time area lights where a baked light, an emissive mesh in a lightmap bake or a soft point light would look the same: mobile, standalone VR, stylized games and static interiors. Do not reach for LTC when you only need a nicer highlight: a sphere light with the representative point is a few instructions and covers lamps and bulbs. If the problem is soft shadows rather than highlight shape, change the shadow technique (PCSS, ray-traced or baked shadows), not the light shape.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Source size and shape: sets how broad and how soft the highlight is, and most of how real the lamp reads.
+- Energy normalization: decides whether a bigger source keeps the same total light in the highlight.
+- Surface roughness: rough surfaces hide most of the difference from a point light, polished ones expose it.
+- Units: lumens keep total output fixed when the size changes, nits add light as the source grows.
+- Shadows: a soft highlight over a hard point-light shadow still reads as a point light.
+- Attenuation radius: cuts the cost and, set too small, cuts the light off visibly.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Unreal Engine 4 keeps its point-light shading for sphere and tube lights: it moves the light vector to the representative point on the source closest to the reflection ray, then renormalizes the specular term by the square of the original over the widened roughness so the highlight does not gain energy.
+
+Signs of the first-try version, to look for in a render or a run:
+- A lamp with a visible size still leaves a pinpoint highlight on polished metal
+- Polished materials look rough under a large light, the sign of widening roughness instead of moving the light vector
+- The highlight gains total brightness as the source radius grows
+
+From [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf).
+
 ## Targets and checks
 
 Lock exposure. Put a diffuse patch facing a uniform sphere entirely above the horizon. Keep the center fixed and outside the largest radius. At fixed lumens its direct illuminance should stay constant as the sphere grows. At fixed nits it should scale with surface area. On a glossy surface check that the highlight broadens. Compare the unshadowed rectangle with converged numerical integration including projected area and distance. Slide it below the horizon and check for a smooth fall to zero. Draw the sphere representative point. A ray through the sphere can select an interior point, but a miss must clamp to the surface. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -66,3 +88,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Rectangular Area Lights in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/rectangular-area-lights-in-unreal-engine) (Epic Games, 2026). Source Width and Height, Barn Door Angle and Length, Source Texture, and the rule that intensity is averaged over the surface, so a larger light needs more of it.
 - [Using IES Light Profiles in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-ies-light-profiles-in-unreal-engine) (Epic Games, 2026). How to assign an IES texture, Use IES Intensity versus the light's own Intensity, and which light types accept a profile.
 - [3D lights and shadows](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) (Godot Engine contributors, 2026). The AreaLight3D node added in Godot 4.7: size, energy normalization, textured area lights, renderer limits and a candid list of its approximations.
+
+Shipped games:
+
+- **Killzone Shadow Fall**: Give every light a shape: spheres, discs, rectangles and textured rectangles, each integrated over its area for highlights. Guerrilla reported an easier workflow and high-quality results, and said it was time to say goodbye to point lights. [Lighting Killzone: Shadow Fall](https://d3d3g8mu99pzk9.cloudfront.net/MichalDrobot/drobotlightingofkillzoneshadowfall.pdf)

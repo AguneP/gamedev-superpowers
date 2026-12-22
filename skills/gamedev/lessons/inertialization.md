@@ -30,6 +30,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Order in the frame: before foot IK, or the feet slide
 - Pops that remain with this on: root motion, a level of detail change or an IK weight that switches in one frame
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: The Coalition dropped crossfades for a post-process in Gears of War: only the new animation is evaluated, so a frame costs the same whether or not anyone is changing state, and the old pose's offset and speed decay on a fifth-order curve. A speed that points away from the target is set to zero, and the blend is shortened when the offset would otherwise overshoot. Offsets are taken from the poses last shown, so a transition can interrupt another. The same request also hides root snaps, such as turning the character at once when a sprint starts.
+
+Signs of the first-try version, to look for in a render or a run:
+- A one-frame pose pop on a transition, or on the second of two quick transitions
+- The motion slows to a near stop and starts again at the change, a kink in the joint curve
+- A hand or weapon dips well past the new pose before coming back
+- A periodic motion bleeds through the next clip while the two are mixed
+- Animation cost rises when many characters change state on the same frame
+
+From [Inertialization: High-Performance Animation Transitions in 'Gears of War'](https://www.gdcvault.com/play/1025331/Inertialization-High-Performance-Animation).
+
 ## Targets and checks
 
 Record every joint's shown angle for one frame before and two after a cut: at 60 fps the first step may exceed what the shown speed explains by at most 3% of the offset x (a hard cut gives 100%). With x = 50 degrees, v = 0 and a half-life of 0.1 s, 60% must remain at 0.1 s, 8% at 0.3 s and under 1% at 0.5 s. Cut again halfway through the fade and repeat the first test. Run at 30 and 144 fps: the shown angle at 0.2 s must agree within 1 degree. Log the largest overshoot. Assert that exactly one clip is evaluated during the transition, and that no gameplay event was lost. Runnable recipes: [visual](../../game-verify/visual.md).

@@ -28,6 +28,15 @@
    "url": "https://developer.nvidia.com/blog/visualizing-depth-precision/",
    "why": "Compare the float distributions before and after reversing depth.",
    "kind": "article"
+  },
+  {
+   "kind": "paper",
+   "title": "Triangle Scan Conversion using 2D Homogeneous Coordinates",
+   "by": "Marc Olano, Trey Greer",
+   "year": 1997,
+   "venue": "SIGGRAPH/Eurographics Workshop on Graphics Hardware",
+   "url": "https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf",
+   "why": "Rasterizes a triangle straight from homogeneous coordinates with edge tests and added clip edges, so one that crosses the camera plane never has to be split."
   }
  ],
  "camera-projection": [
@@ -52,6 +61,15 @@
    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
    "why": "Follow one vertex through a working WebGL example.",
    "kind": "docs"
+  },
+  {
+   "kind": "talk",
+   "title": "Projection Matrix Tricks",
+   "by": "Eric Lengyel (Terathon Software)",
+   "year": 2007,
+   "venue": "GDC 2007",
+   "url": "https://terathon.com/gdc07_lengyel.pdf",
+   "why": "Slides that take the projection matrix apart and then change it: a far plane at infinity, a depth offset without polygon offset, and a near plane tilted to clip against any plane."
   }
  ],
  "coordinate-spaces": [
@@ -76,6 +94,16 @@
    "url": "https://docs.godotengine.org/en/stable/classes/class_transform3d.html",
    "why": "Compare composing in local and parent coordinates.",
    "kind": "docs"
+  },
+  {
+   "kind": "talk",
+   "title": "Math for Game Programmers: Understanding Homogeneous Coordinates",
+   "by": "Squirrel Eiserloh (SMU Guildhall)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=o1n02xKP138",
+   "where": "From 16:00 for perspective and clip space",
+   "why": "Builds the fourth coordinate from 2D pictures: why directions carry w = 0 and positions w = 1, and how a perspective matrix just puts depth in w so the later divide shrinks what is far."
   }
  ],
  "normals": [
@@ -161,6 +189,15 @@
    "url": "http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/",
    "why": "Four ways to do it with code, including one that turns only around the vertical axis for trees and lamps.",
    "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Spherical Billboards and their Application to Rendering Explosions",
+   "by": "Tamás Umenhoffer, László Szirmay-Kalos, Gábor Szijártó",
+   "year": 2006,
+   "venue": "Graphics Interface 2006",
+   "url": "https://graphicsinterface.org/proceedings/gi2006/gi2006-8",
+   "why": "Treats each particle card as a sphere in the pixel shader, against the hard cut where a billboard meets geometry and the pop when the camera flies into smoke."
   }
  ],
  "fragment-shader": [
@@ -390,6 +427,15 @@
    "venue": "YouTube (@tom.looman)",
    "url": "https://www.youtube.com/watch?v=JSub3PQz76M",
    "why": "Short visual comparison of temporal AA against DLSS in motion; companion video to his DLSS article."
+  },
+  {
+   "kind": "talk",
+   "title": "Temporal Reprojection Anti-Aliasing in INSIDE",
+   "by": "Lasse Jon Fuglsang Pedersen",
+   "year": 2016,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=2XXS5UyNjjU",
+   "why": "A shipped temporal anti-aliasing pass explained step by step, with its artifacts and what was done about each."
   }
  ],
  "rasterization": [
@@ -562,6 +608,15 @@
    "venue": "NVIDIA Technical Blog",
    "url": "https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/",
    "why": "How a BVH can be rebuilt from scratch every frame in parallel on the GPU, which is why dynamic scenes moved to BVHs instead of BSP trees."
+  },
+  {
+   "kind": "article",
+   "title": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": 1997,
+   "venue": "Graphics Programming Black Book",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "why": "How Quake went from BSP order and beam trees to a precomputed visible set, told while the engine was being built."
   }
  ]
 }

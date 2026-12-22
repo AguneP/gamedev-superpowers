@@ -29,6 +29,20 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Simulation tick: how finely the server resolves movement and shots, in proportion to CPU.
 - Entities per client and bytes per entity: bandwidth without touching the rate.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Riot chose 128 ticks to limit the advantage of the player who peeks a corner, then had to make a server frame cheap enough to host it, from 50 ms at the start to under 2 ms. It measured cost per subsystem and set a budget for each, replaced polled property replication with events sent only when something changes, and computes server animation every fourth frame, interpolating between saved poses when a shot rewinds.
+
+Signs of the first-try version, to look for in a render or a run:
+- The tick rate is raised and the server frame takes longer than the tick
+- Server cost is one number, with no breakdown by system
+- Unchanged values are compared for every client on every tick
+- The server animates every character fully each tick though only some shots need it
+
+Measured cost: Budget of 2.34 ms per server frame for three games per core on 36-core hosts; animating every fourth frame cut server animation cost by 75%.
+
+From [VALORANT's 128-Tick Servers](https://technology.riotgames.com/news/valorants-128-tick-servers).
+
 ## Targets and checks
 
 Log bytes sent per client per second in a full match and compare with the computed budget; the 95th percentile must stay under it. Measure the visible lag of a strafing target (rendered versus server position) at each candidate rate and choose the lowest rate that meets the design target. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
@@ -61,3 +75,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Overwatch's high bandwidth update is live, here's a rundown of what it means](https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/) (PC Gamer, 2016). The move from 21 to 63 updates a second in a shipped shooter, and why players asked for it.
 - [Tickrate](https://developer.valvesoftware.com/wiki/Tickrate) (Valve, wiki). How the Source engine tick rate relates to update and command rates.
 - [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 9, Scalability). Bandwidth arithmetic and techniques for large player counts.
+
+Shipped games:
+
+- **VALORANT**: Give each subsystem a budget and track it. Sending remote procedure calls when state changes, in place of polling replicated variables, was often 100 to 10,000 times faster. The server animates every fourth frame, interpolates when it rewinds to check a hit, and skips animation during the buy phase. [VALORANT's 128-Tick Servers](https://technology.riotgames.com/news/valorants-128-tick-servers)

@@ -114,7 +114,15 @@
    "Alpha coverage: cut-out leaves thin out with distance without it.",
    "Normal and roughness maps: sparkling highlights need wider roughness in small levels.",
    "Edge aliasing: shimmer on outlines is a job for anti-aliasing."
-  ]
+  ],
+  "bar": {
+   "shipped": "Cut-out textures keep their coverage down the mip chain: for each level the alpha is rescaled so the same share of texels passes the alpha test as in the base level, and the same is done where alpha-to-coverage is used.",
+   "tells": [
+    "Tree crowns, fences and grass cards thin out and turn see-through as they get farther away",
+    "The far forest looks sparser than the near one"
+   ],
+   "source": "Computing Alpha Mipmaps"
+  }
  },
  "gamma-linear": {
   "prompt": "Use the engine's linear color space; mark albedo, emissive and UI color textures as sRGB and every data texture (normal, roughness, metallic, AO, masks, flow) as linear; light, blend and filter in linear; output through tonemapping and the sRGB transfer once at the end; and pick colors in the color picker's sRGB but feed them to shaders as linear.",
@@ -194,7 +202,17 @@
    "Normal map convention: a flipped green channel turns bumps into dents.",
    "Exposure and tone mapping: make correct materials look flat or burnt.",
    "Smoothness or roughness: an inverted map swaps shiny and dull."
-  ]
+  ],
+  "bar": {
+   "shipped": "Every material fills the same few attributes, base color, smoothness, metal mask, reflectance and normal, chosen so decals can blend them, fine crevices come from a baked micro-occlusion applied to direct and indirect light, and debug views flag texture values outside their valid range for artists.",
+   "tells": [
+    "Materials that look right in one lighting and wrong in another",
+    "Base color maps with shadows or near-black and near-white values",
+    "Nobody can tell which texture is out of range without opening it",
+    "Crevices lit as brightly as the surface"
+   ],
+   "source": "Moving Frostbite to Physically Based Rendering 3.0"
+  }
  },
  "normal-map": {
   "prompt": "Match the tangent basis used for baking. Decode normal channels as linear data and reconstruct missing Z if needed. Apply the tangent handedness when building the bitangent. Normalize after transforming. Start at a strength of 1, the baked value. Test a mirrored seam under a rotating light before changing the green-channel convention.",
@@ -277,7 +295,18 @@
    "Parallax step count and depth: too few steps or too much depth makes layers and swimming.",
    "Import filter: a color flag or 8-bit conversion on import destroys a good 16-bit file.",
    "Collision resolution: a coarser collider makes feet float or sink."
-  ]
+  ],
+  "bar": {
+   "shipped": "One heightfield drives a mesh generated at run time, ground clamping of vegetation and objects, and composited ground textures; it is streamed as quadtree tiles with overlapping borders in priority order, and newly composited texture tiles fade in over the coarser ones.",
+   "tells": [
+    "Trees and rocks float or sink where the drawn ground differs from the placement data",
+    "Cracks between tiles",
+    "Ground snaps to sharp as tiles arrive",
+    "Terraced steps from too little height precision"
+   ],
+   "cost": "Battlefield 3 on PS3: about 2.5 to 3 ms to render the full screen from the composited virtual texture.",
+   "source": "Terrain in Battlefield 3: A modern, complete and scalable system"
+  }
  },
  "texture-compression": {
   "prompt": "Choose a format per texture and platform. Desktop and consoles: BC7 for color, BC1 for opaque color where memory is tight, BC5 for normal maps, BC4 for one channel, BC6H for HDR. Mobile: ASTC 4x4 for normal maps and small text, 6x6 for most color, 8x8 for soft or distant textures, with ETC2 as the fallback for old devices. Leave pixel art and data tables uncompressed. Compare each important texture with its source at the same mip, and log the bytes of every level.",
@@ -345,7 +374,18 @@
    "UV scale and bounds: a wrong texel density or bounding box asks for the wrong level.",
    "Level of detail bias and quality settings: can cap the resolution below what streaming delivers.",
    "Disk and decompression: the real limit on slow drives."
-  ]
+  ],
+  "bar": {
+   "shipped": "Small mips stay resident, larger ones are added and dropped one at a time and ranked by how many screen pixels each would actually cover, not just by visibility, using coverage precomputed offline for static geometry, with a memory budget, a cap on uploads per frame and debug views that show wanted against loaded mips.",
+   "tells": [
+    "A surface behind a doorway loads sharp while the wall around it stays blurry",
+    "Textures pop or stay soft after a fast turn or spawn",
+    "Memory keeps growing with content",
+    "No view shows which mip is missing"
+   ],
+   "cost": "Titanfall 2: under a millisecond of CPU time in a typical busy scene, about half of it gathering coverage.",
+   "source": "Efficient Texture Streaming in Titanfall 2"
+  }
  },
  "signed-distance-fields": {
   "prompt": "Render UI text and icons with multi-channel SDF atlases: generate MSDF glyphs offline (e.g. msdfgen, 32-48 px per em, distance range 4-8 px), pack an atlas with padding equal to the range, and in the shader compute sd = median(r, g, b) - 0.5, screenPxRange = max(range * (screen pixels per atlas texel), 1), alpha = clamp(sd * screenPxRange + 0.5, 0, 1). Support outline (second threshold), soft shadow (offset sample) and glow as material parameters. Fall back to single-channel SDF for effects that need true distance far from the edge.",
@@ -385,7 +425,17 @@
    "Padding: must be at least the range, or glyphs leak into each other.",
    "Compression and color flag: errors at 0.5 move the edge. Store the field uncompressed and linear.",
    "Canvas scale: text rendered to a small texture stays blurry whatever the font does."
-  ]
+  ],
+  "bar": {
+   "shipped": "Decals, signs and HUD shapes are stored as distance fields generated from far larger source art, such as a 64x64 field from a 4096x4096 drawing, so a small texture keeps crisp edges under magnification with a threshold or a smooth step, and the same channel draws outlines and drop shadows.",
+   "tells": [
+    "Edges turn blurry or stair-stepped up close",
+    "Outlines are baked into a second texture",
+    "Thin strokes break up at distance",
+    "Sharp corners come out rounded where only one channel is stored"
+   ],
+   "source": "Improved Alpha-Tested Magnification for Vector Textures and Special Effects"
+  }
  },
  "virtual-texturing": {
   "prompt": "Build a tiled mip pyramid with pages of 128 x 128 texels, a border of 4 texels (enough for 4x anisotropic filtering) and a root page that never leaves memory. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.",
@@ -417,6 +467,86 @@
    "Upload limit per frame: detail against hitches.",
    "Texel density: more detail than the screen can show fills the cache for nothing.",
    "Repeating textures: detail maps on a plain texture often replace unique texels."
+  ],
+  "bar": {
+   "shipped": "Pages carry borders wide enough for filtering, anisotropy included, a missing page is filled at once by upsampling a coarser one and the finer data is blended in when it arrives, and the feedback level bias is raised until the working set fits the physical cache.",
+   "tells": [
+    "Seams or bleeding lines at page borders",
+    "Surfaces snap from blurry to sharp",
+    "Holes or flat colors while pages load",
+    "The same pages load and drop over and over when the view is complex"
+   ],
+   "source": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization"
+  }
+ },
+ "stochastic-texture-filtering": {
+  "prompt": "Add it as an option beside hardware filtering, never as a blind replacement. In the material shader, pick one texel per lookup with probability equal to the filter weight (bilinear: offset by one when a per pixel, per frame random value is below the fractional coordinate; trilinear: pick the mip with the same rule), use the same choice for all maps that share UVs, and shade once. Drive the random value from a spatiotemporal blue noise texture and keep the camera jitter of TAA or the upscaler on. Order the passes so the temporal resolve runs after it. Keep alpha test, shadow passes, lookup tables, UI and data textures on hardware filtering. First measure what the hardware sampler costs: with ordinary block-compressed textures it is close to free, and stochastic filtering only adds noise.",
+  "symptoms": [
+   "grain or sparkle on textured surfaces that was not there with ordinary sampling",
+   "glints and surface detail disappear on distant normal-mapped surfaces",
+   "material decompression in the shader costs several samples per pixel",
+   "textures look noisy while the camera moves but clean when still",
+   "cutout foliage flickers after a sampling change"
+  ],
+  "engines": {
+   "unity": "No built-in switch is assumed. A Shader Graph Custom Function node can do the texel choice; pair it with TAA or an upscaler.",
+   "unreal": "A Custom material expression can do the texel choice; it relies on TSR, TAA or DLSS to resolve. Check the engine version's own options before writing one.",
+   "godot": "In a spatial shader, texelFetch with your own texel choice does it. It needs TAA or a temporal upscaler enabled, or the noise stays."
+  },
+  "vr": "Each eye gets its own noise, and grain that differs between eyes is hard to fuse. Low-resolution temporal resolves also ghost under head motion. Try it only where texel decode cost forces it, and judge it in the headset with head movement.",
+  "avoid": "Don't use it without a temporal resolve or high sample count. Don't use it for ordinary hardware-filtered textures to save time. Don't apply it to alpha test, shadow maps, cube maps rendered off screen, decals or lookup tables without testing each.",
+  "verify": "Compare against a reference made by averaging many stochastic frames, or supersampling, of the shaded result, not against the hardware-filtered image: they are meant to differ where shading is nonlinear. Check a still view, a slow pan and a fast pan with the real temporal pass at the shipping resolution scale. Zoom into a magnified high contrast texture and look for crawl. Time the material pass before and after.",
+  "terms": [
+   "stochastic texture filtering",
+   "filtering after shading",
+   "filter importance sampling",
+   "spatiotemporal blue noise",
+   "minification",
+   "magnification",
+   "temporal accumulation"
+  ],
+  "levers": [
+   "Noise source: white noise or spatiotemporal blue noise changes how visible the grain is.",
+   "Temporal resolve: TAA, DLAA or an upscaler with a low internal resolution average very differently.",
+   "Filter footprint: bilinear, bicubic or Gaussian changes sharpness and noise at no extra reads.",
+   "Sharing texels between neighboring pixels reduces magnification noise for a little more shader work.",
+   "Which textures take it: the gain is in expensive or nonlinear ones."
+  ]
+ },
+ "neural-texture-compression": {
+  "prompt": "Start from the constraint: disk and download, or video memory. If disk, use NTC (or a similar encoder) with decode on load and transcode to BC or ASTC, keeping the shaders unchanged. If video memory, prototype decode on sample on one material behind a material switch: integrate the SDK's decoder, use stochastic filtering with blue noise and a temporal resolve, batch work by material so the same weights are used together, and provide a block-compressed fallback for unsupported GPUs. Group only maps that share resolution and alignment, and compress opacity or displacement separately if other passes read them alone. Do not adopt it before measuring how much of the memory budget is material textures at all.",
+  "symptoms": [
+   "material textures dominate download size or video memory",
+   "compressed materials show color shifts or detail leaking between maps",
+   "material pass became much slower after switching texture format",
+   "textures shimmer when decoded in the shader",
+   "surfaces seen at grazing angles look blurrier than with block compression"
+  ],
+  "engines": {
+   "unity": "No built-in path is assumed. It needs a native plugin around the decoder or a custom compute or shader implementation.",
+   "unreal": "No built-in path is assumed. Integrating RTXNTC means engine source or a plugin, plus a cooking step for compression.",
+   "godot": "No built-in path is assumed. Load-time decode to the formats Godot already uploads is the smallest experiment."
+  },
+  "vr": "Shader decode is paid per pixel in both eyes and at high frame rates, and stochastic filtering noise differs between eyes. Prefer load-time transcoding for headsets and keep ordinary sampling at runtime.",
+  "avoid": "Don't use it for single textures, UI, pixel art or lookup data. Don't use decode on sample on hardware the SDK lists only as functional but very slow. Don't ship the preview Direct3D 12 path. Don't claim memory savings from the load-time mode.",
+  "verify": "Compare decoded materials against the uncompressed source in a lit render at the closest camera distance, plus a difference image for each channel: check normals, color shifts and fine noise. Report disk size, resident video memory and the material pass GPU time against the block-compressed baseline on the minimum GPU. Record compression time per material for the content pipeline.",
+  "terms": [
+   "neural texture compression",
+   "latent",
+   "multi-layer perceptron",
+   "random access",
+   "inference on load",
+   "inference on sample",
+   "cooperative vectors",
+   "bits per texel"
+  ],
+  "levers": [
+   "Latent size and bit rate: quality against storage, per material.",
+   "Where decoding runs: at load, on feedback or on sample decides whether memory, shader time or neither changes.",
+   "Network size: larger layers raise quality and shader cost.",
+   "Hardware matrix support: cooperative vectors change inference cost several times over.",
+   "Channel grouping and authoring: aligned, correlated maps compress well.",
+   "Alternatives: a lower mip bias, texture streaming or virtual texturing may reach the memory target without a new format."
   ]
  }
 }

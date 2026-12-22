@@ -20,6 +20,31 @@ Use it when the time of day changes, the player can see the horizon at dawn or d
 
 Do not build a physical atmosphere for a game with a fixed time of day, a stylized palette, or a ceiling the player never looks past; paint or bake a sky and match the light color to it. Do not run a nested per-pixel march at full resolution every frame; precompute transmittance and a sky-view texture. If you only need a sunset mood, key a few colors to sun elevation first and see whether that is already enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Rayleigh, Mie and ozone coefficients and scale heights: sky color and haze
+- multiple scattering: brightness of thick atmosphere and the horizon
+- step counts and LUT resolutions: banding against cost
+- sun transmittance on scene lights: whether geometry matches the sky at sunset
+- aerial perspective range and resolution: depth of distant geometry
+- exposure and tone mapping: whether the sun-facing sky clips
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Small lookup tables for transmittance, multiple scattering, the sky view and aerial perspective replace per-pixel ray marching, include multiple scattering, update as the sun moves, and apply the same atmosphere to distant geometry as to the sky.
+
+Signs of the first-try version, to look for in a render or a run:
+- Distant mountains keep their full contrast against a hazy sky
+- The sky goes too dark in a dense atmosphere or near the horizon at sunset
+- Bands show near the horizon
+- The sky changes with the time of day while the light on geometry does not
+
+Measured cost: 0.31 ms at 1280x720 on an NVIDIA 1080 with all tables updated; about 1 ms for the sky in Fortnite on an iPhone 6s.
+
+From [A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://sebh.github.io/publications/egsr2020.pdf).
+
 ## Targets and checks
 
 Render the sky at sun elevations of 90, 30, 10, 0 and -6 degrees and log the zenith and horizon colors: at noon the zenith should have blue greater than green greater than red; near 0 degrees the horizon toward the sun should be orange or red and the zenith darker. For Earth coefficients, the sun-to-ground transmittance at the zenith without ozone should be near (0.95, 0.89, 0.76). Render a gray ramp from zenith to horizon and look for banding. Time the sky and any lookup-texture updates with a GPU timer; on a desktop GPU the sky should cost well under 0.5 ms. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -64,3 +89,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Simulating the Colors of the Sky](https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/simulating-sky/simulating-colors-of-the-sky.html) (Scratchapixel, 2022). A step-by-step tutorial with C++ code for Nishita-style single scattering: Rayleigh, Mie, optical depth, aerial perspective and light shafts. Note that its constants differ slightly from Hillaire's.
 - [Why Is the Sky Blue?](https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue) (NOAA NESDIS, 2025). A short, reliable explanation of why blue scatters more and why long paths at sunset leave red. Use it to check your own explanation of what the shader should do.
 - [Sky Atmosphere component](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine) (Epic Games, 2025). Every artist-facing parameter of the engine implementation, with Earth-like values, and how it combines with height fog and clouds.
+
+Shipped games:
+
+- **Red Dead Redemption 2**: Sky scattering uses precomputed lookup tables with support for the earth's shadow, updated over several frames. Along each ray it is applied once, at a depth weighted by transmittance, and a separate visibility term keeps the light shafts. [Creating the Atmospheric World of Red Dead Redemption 2](https://advances.realtimerendering.com/s2019/slides_public_release.pptx)

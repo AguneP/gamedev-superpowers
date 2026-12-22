@@ -19,6 +19,29 @@ Always: every VR title runs on top of the compositor's reprojection. Design for 
 
 Do not use reprojection, SpaceWarp or motion smoothing as the fix for a scene that is too slow; it is a safety net, and the half-rate modes add warping artifacts. Turn a half-rate mode on only after optimizing and still missing full rate. Do not write your own timewarp on top of OpenXR; the compositor does it. Reprojection hides missed frames, so the frame counter can look fine while the player sees judder: check the runtime's missed-frame counters, not an fps readout. Submit real depth with correct near and far planes, or the warp artifacts get worse.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- What is reprojected: rotation only, position with depth, or motion vectors
+- When: only on a miss, or a fixed half rate
+- What moves in the view: near objects, hands, locomotion
+- Draw and dispatch length, which sets when the warp can cut in
+- Layers for text and panels, resampled apart from the scene
+- Frame timing and prediction time
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Valve treats reprojection as the last safety net for a missed frame, not as a way to make budget: rotation-only reprojection is acceptable for a single miss, while moving the head, animation and objects in tracked hands show judder as a double image. Where a GPU cannot reproject asynchronously, the app asks for a steady half rate and reprojects every other frame. An asynchronous warp also needs the long passes split, such as tiled post-processing, so it can cut in before vsync.
+
+Signs of the first-try version, to look for in a render or a run:
+- Frame times show the app missing vsync for long stretches and relying on the runtime
+- A double image on hands, held objects or moving characters
+- The frame rate swings between full and half rate
+- One long full-screen pass blocks the warp and the old frame is shown unwarped
+
+From [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf).
+
 ## Targets and checks
 
 On the headset, record CPU and GPU ms per frame for 60 s over a representative path. Assert p99 stays below the refresh budget minus about 1 ms (about 10 ms at 90 Hz, 7.3 ms at 120 Hz). Read the runtime's missed or reprojected frame counter (OVR Metrics Tool, SteamVR frame timing, PSVR2 performance HUD) and assert it is zero in steady play and stays at a handful per minute at worst. Confirm in the runtime log that depth submission is on. If you use a half-rate mode, record video of a fast-moving object and look for warping. Runnable recipes: [performance](../../game-verify/performance.md).

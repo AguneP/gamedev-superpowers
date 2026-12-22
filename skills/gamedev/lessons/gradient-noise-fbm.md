@@ -53,3 +53,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Simplex noise demystified](https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/simplexnoise.pdf) (Stefan Gustavson, 2005). Explains classic and simplex noise step by step with code, and why simplex grows cheaper in higher dimensions.
 - [Efficient computational noise in GLSL](https://arxiv.org/abs/1204.1461) (Ian McEwan, David Sheets, Stefan Gustavson, Mark Richardson, 2012). Noise computed in a shader without lookup textures, with timings. Use it when noise must run on the GPU.
 - [fBm](https://iquilezles.org/articles/fbm/) (Inigo Quilez). What gain and lacunarity do to the spectrum of fBm, with pictures for each setting.
+
+Shipped games:
+
+- **No Man's Sky**: Hello Games layers several kinds of noise with domain warping and uses the analytical derivative to vary detail with slope, which imitates erosion. Keeping the first octave weak avoids the same mountains repeating. [Building Worlds in No Man's Sky Using Math(s)](https://www.youtube.com/watch?v=C9RyEiEzMiU)

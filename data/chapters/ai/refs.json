@@ -302,6 +302,16 @@
    "venue": "Game Developer",
    "url": "https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-",
    "why": "How Thief turns light, movement and exposure into one visibility value and stores what a guard is sure of in steps, with Half-Life's simpler version for comparison."
+  },
+  {
+   "kind": "talk",
+   "title": "Modeling AI Perception and Awareness in Splinter Cell: Blacklist",
+   "by": "Martin Walsh (Ubisoft Toronto)",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.youtube.com/watch?v=RFWrKHM0vAg",
+   "why": "The Game AI Pro chapter's system told by the same author, with clips: how playtests changed the shape and timing of the vision model, and how guards react to an interrupted conversation or a player on an unreachable roof.",
+   "where": "Vision tuning from minute 5, group behaviour from minute 16"
   }
  ],
  "flow-fields": [
@@ -408,6 +418,16 @@
    "year": 2008,
    "url": "http://www.ai-blog.net/archives/000152.html",
    "why": "Why waypoint graphs give bad paths and a navmesh does not, worked through on towns from World of Warcraft."
+  },
+  {
+   "kind": "paper",
+   "title": "A Comparative Study of Navigation Meshes",
+   "by": "Wouter van Toll, Roy Triesscheijn, Marcelo Kallmann, Ramon Oliva, Nuria Pelechano, Julien Pettré, Roland Geraerts",
+   "year": 2016,
+   "venue": "Motion in Games 2016",
+   "url": "https://webspace.science.uu.nl/~gerae101/pdf/comparative_study_of_navigation_meshes.pdf",
+   "doi": "10.1145/2994258.2994262",
+   "why": "Measures Recast against other navmesh builders on coverage, connectivity, size and build time. Voxel methods, Recast among them, sometimes missed areas or connected what should stay apart: what to check on a generated mesh."
   }
  ],
  "goap-planning": [
@@ -544,6 +564,53 @@
    "venue": "Game AI Pro, chapter 6",
    "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
    "why": "The reactive alternative: how a behavior tree ticks and chooses, to compare with deciding a whole plan ahead of time."
+  }
+ ],
+ "mcts": [
+  {
+   "kind": "paper",
+   "title": "A Survey of Monte Carlo Tree Search Methods",
+   "by": "Cameron Browne, Edward Powley, Daniel Whitehouse, Simon Lucas, Peter Cowling and others",
+   "year": 2012,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "url": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+   "why": "The algorithm, the UCT formula and its constant, the many variants and where the method is weak.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Integrating Monte Carlo Tree Search with Knowledge-Based Methods to Create Engaging Play in a Commercial Mobile Game",
+   "by": "Daniel Whitehouse, Peter Cowling, Edward Powley, Jeff Rollason",
+   "year": 2013,
+   "venue": "AIIDE 2013",
+   "url": "https://cdn.aaai.org/ojs/12679/12679-52-16196-1-2-20201228.pdf",
+   "why": "A shipped card game: the pass budget on phones, what testers disliked and how game knowledge was mixed in."
+  },
+  {
+   "kind": "paper",
+   "title": "Information Set Monte Carlo Tree Search",
+   "by": "Peter Cowling, Edward Powley, Daniel Whitehouse",
+   "year": 2012,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
+   "why": "How to search with hidden cards and chance, and why solving each guessed deal separately goes wrong."
+  },
+  {
+   "kind": "article",
+   "title": "Revolutionary Warfare | The AI of Total War (Part 3)",
+   "by": "Tommy Thompson",
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-",
+   "why": "Where tree search sits in the campaign AI of Total War: Rome II, and the long turn times at launch."
+  },
+  {
+   "kind": "talk",
+   "title": "Rolling the Dice: Leveraging Monte-Carlo Tree Search in Game AI",
+   "by": "Nathan Sturtevant, Jeff Rollason, Peter Cowling, David Churchill",
+   "year": 2014,
+   "venue": "GDC 2014",
+   "url": "https://www.gdcvault.com/play/1020807/Rolling-the-Dice-Leveraging-Monte",
+   "why": "Developers and researchers on using tree search in commercial mobile games and in a StarCraft bot."
   }
  ]
 }

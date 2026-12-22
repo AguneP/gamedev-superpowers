@@ -9,11 +9,23 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Origins
 
 - Sprites vanish on crowded lines: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+- A new column pops in at the screen edge: [Smooth scrolling on EGA PCs](../lessons/ega-smooth-scrolling.md)
 
 ## Engines that changed games
 
+- Walls vanish when the camera stands against a corner: [Before Wolfenstein: Hovertank and Catacomb 3-D](../lessons/first-raycasters.md)
 - A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+- Rooms vanish when seen through two doorways; An object disappears as it crosses between rooms: [Descent's six-axis portal engine](../lessons/descent-portals.md)
+- Walls disappear at one spot after baking: [Building Quake's PVS](../lessons/quake-pvs-build.md)
+
+## Where engines come from
+
+- buildings and textures pop in late: [RAGE: the engine Rockstar built](../lessons/rage-engine-history.md)
+
+## How play was invented
+
+- things pop in at the far edge: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
 
 ## Visual foundations
 
@@ -51,6 +63,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - mesh disappears at the edge of the screen while part of it should still show: [From triangle to pixel](../lessons/triangle-to-pixel.md)
 
+## Textures & materials
+
+- glints and surface detail disappear on distant normal-mapped surfaces: [Stochastic texture filtering](../lessons/stochastic-texture-filtering.md)
+
 ## Materials & surfaces
 
 - the highlight on a very smooth surface is a single hot pixel or vanishes: [Microfacet BRDF: GGX, Fresnel and energy](../lessons/microfacet-brdf.md)
@@ -69,6 +85,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Environment rendering
 
+- trails disappear behind the player: [Deformable snow and mud](../lessons/deformable-snow.md)
 - grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - visible popping ring where trees switch LOD: [Vegetation impostors](../lessons/vegetation-impostors.md)
 - god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../lessons/volumetric-fog.md)
@@ -90,3 +107,12 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## VR
 
 - a custom shader only shows in one eye; post effect is offset or missing in the right eye: [Single-pass stereo](../lessons/single-pass-stereo.md)
+
+## Making the game
+
+- someone's scene changes disappeared after a merge: [Version control for games](../lessons/version-control-for-games.md)
+
+## Accessibility & localization
+
+- HUD text disappears against the sky: [Text people can read](../lessons/readable-text.md)
+- text is cut off in other languages: [Pseudolocalization](../lessons/pseudolocalization.md)

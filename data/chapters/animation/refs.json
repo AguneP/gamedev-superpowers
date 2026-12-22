@@ -104,6 +104,15 @@
    "book": "gea3",
    "where": "Ch. 12 Animation Systems",
    "why": "Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer."
+  },
+  {
+   "kind": "slides",
+   "title": "Shading of 'Spellsouls': Achieving AAA Quality on Mobile",
+   "by": "Srdja Stetic-Kozic",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf",
+   "why": "A shipped mobile game moves skinning to the GPU with baked dual quaternion textures and instancing."
   }
  ],
  "root-motion": [
@@ -878,6 +887,16 @@
    "url": "https://nfrechette.github.io/2016/10/21/anim_compression_toc",
    "why": "A free series that explains how animation clips are stored and shrunk: constant tracks, range reduction, quantization, sample reduction, and how to measure the error at the skin instead of the bone.",
    "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Simple and Powerful Animation Compression",
+   "by": "Nicholas Frechette (Eidos-Montreal)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=85uOa2m_kBc",
+   "why": "A compression scheme explained end to end: a bit rate picked for each track, and error measured in object space on virtual vertices around each bone, so that it matches what a skinned mesh would show.",
+   "where": "Bit rates from minute 21, the error metric from minute 28"
   }
  ],
  "inertialization": [
@@ -1031,6 +1050,67 @@
    "year": 2022,
    "url": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-6/news-updates/27176jslYNMPt7vBfCaRQ1/far-cry-6-how-ai-helped-animate-yaras-hero",
    "why": "Compare the cost of the motion database in Far Cry 6 with the learned alternative Ubisoft was researching. The developers explicitly separate the prototype from the shipped game."
+  }
+ ],
+ "phase-functioned-nn": [
+  {
+   "kind": "paper",
+   "title": "Phase-Functioned Neural Networks for Character Control",
+   "by": "Daniel Holden, Taku Komura, Jun Saito",
+   "year": 2017,
+   "venue": "ACM Transactions on Graphics 36(4), SIGGRAPH 2017",
+   "url": "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf",
+   "why": "Data processing, the phase function, runtime and measured costs. Start here.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Phase-Functioned Neural Networks: project page",
+   "by": "Daniel Holden",
+   "year": 2017,
+   "url": "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control",
+   "why": "Video, slides, demo and code links."
+  },
+  {
+   "kind": "talk",
+   "title": "Character Control with Neural Networks and Machine Learning",
+   "by": "Daniel Holden (Ubisoft)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=o-QLSjSSyVk",
+   "why": "From state machines to motion matching to the phase function, with what you give up; the network starts near 34:50."
+  },
+  {
+   "kind": "code",
+   "title": "AI4Animation",
+   "by": "Sebastian Starke",
+   "year": 2022,
+   "url": "https://github.com/sebastianstarke/AI4Animation",
+   "why": "The follow-up research code: PFNN demo, mode-adaptive networks and Neural State Machine, with a non-commercial license."
+  },
+  {
+   "kind": "article",
+   "title": "Learned Motion Matching",
+   "by": "Daniel Holden et al.",
+   "year": 2020,
+   "url": "https://theorangeduck.com/page/learned-motion-matching",
+   "why": "Where the same author went next, keeping motion matching's behavior."
+  },
+  {
+   "kind": "doc",
+   "title": "Neural Network Engine in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine",
+   "why": "Running a trained model inside Unreal."
+  },
+  {
+   "kind": "doc",
+   "title": "Unity Inference Engine",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html",
+   "why": "Running an ONNX model inside Unity."
   }
  ]
 }

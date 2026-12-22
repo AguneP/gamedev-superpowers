@@ -7,6 +7,8 @@ import { consoles, type ConsoleKind, type ConsoleRecord } from '../../lib/handbo
 import { consolePageUrl, url } from '../../lib/site';
 
 const years = consoles.map(releaseYear);
+// An add-on is listed with the consoles but is not counted as one.
+const systems = consoles.filter((item) => item.kind !== 'addon').length;
 const kinds = (Object.keys(KIND_LABEL) as ConsoleKind[]).map((id) => ({
   id,
   label: KIND_LABEL[id],
@@ -43,7 +45,7 @@ const columns = [
 
 <Base
   title="Video game consoles: years, hardware and specs | GameDev Superpowers"
-  description={`${consoles.length} video game consoles from ${Math.min(...years)} to ${Math.max(...years)} with photos, release dates, hardware specs and sales, and what each one meant for the people making its games.`}
+  description={`${systems} video game consoles and their add-ons from ${Math.min(...years)} to ${Math.max(...years)} with photos, release dates, hardware specs and sales, and what each one meant for the people making its games.`}
 >
   <section class="container page" data-consoles-page>
     <StudioCover art="consoles" label="Consoles">
@@ -53,7 +55,7 @@ const columns = [
         did about its limits.
       </p>
       <ul class="hero-stats" aria-label="Consoles overview">
-        <li><strong>{consoles.length}</strong><span>consoles</span></li>
+        <li><strong>{systems}</strong><span>consoles</span></li>
         <li><strong>{Math.min(...years)}–{Math.max(...years)}</strong><span>first to latest</span></li>
         <li><strong>{new Set(consoles.flatMap((item) => item.lessons)).size}</strong><span>lessons linked</span></li>
       </ul>
@@ -90,6 +92,8 @@ const columns = [
         <button type="button" class="pill" data-view="shelf" aria-pressed="true">Shelf</button>
         <button type="button" class="pill" data-view="table" aria-pressed="false">Compare</button>
       </div>
+      <a class="pill versus" href={url('consoles/compare/')}>Side by side →</a>
+      <a class="pill versus" href={url('consoles/one-scene/')}>One scene, every machine →</a>
       <p class="count" role="status" data-count>{consoles.length} consoles</p>
     </div>
 
@@ -152,6 +156,11 @@ const columns = [
         </tbody>
       </table>
     </div>
+
+    <p class="note">
+      To see how far apart two or three machines are, <a href={url('consoles/compare/')}>put them side by side</a>, with a
+      chart of memory over time.
+    </p>
 
     <p class="note">
       A dash means we have no figure with a source. Sales are the maker's own number where it published one.
@@ -331,6 +340,12 @@ const columns = [
     border-color: var(--color-accent-line);
     background: var(--color-accent-soft);
     color: var(--color-accent);
+  }
+
+  .versus {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
 
   .pill small {

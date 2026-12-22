@@ -32,6 +32,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Blend weight between areas: how sudden the mood change is.
 - Sliders: saturation or contrast alone need no texture.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Grades are authored in a standard grading tool on the HDR image and stored as a 33-point 3D lookup table in a perceptual HDR encoding with 10 bits, sampled before the display mapping, so one grade serves SDR and HDR screens.
+
+Signs of the first-try version, to look for in a render or a run:
+- Banding or hue shifts in gradients after grading
+- Highlights clip at white because the table only takes values up to one
+- SDR and HDR outputs need separate grades
+- Effects change hue when the tone mapper changes
+
+From [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite).
+
 ## Targets and checks
 
 Feed a neutral LUT through the pipeline and compare the output with the input on a gradient and a gray ramp: the maximum difference per channel should be at most 1 of 255 (one 8-bit level). Then grade one screenshot in the photo editor, bake the same change into the LUT and compare the game with the edited screenshot: they should agree within 2 of 255, also in the darks. Render a dark ramp from 0 to 0.1 through the real LUT and count distinct output levels; a 16-point LUT or an 8-bit LUT on HDR input shows steps that a 32-point LUT does not. Compare screenshots with intensity 0 against the ungraded baseline and they must be identical. Confirm the LUT texture import settings (sRGB off, no compression, no mipmaps, clamp) by re-running the neutral test after every reimport. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -66,8 +78,8 @@ A LUT is one texture read per pixel and is fine on standalone headsets. Apply th
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) (Jeremy Selan, 2005). Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
 - [Lookup Table (LUT), 3D Game Shaders For Beginners](https://lettier.github.io/3d-game-shaders-for-beginners/lookup-table.html) (David Lettier, 2019). The whole workflow with pictures: a neutral strip, a graded screenshot and the shader that reads the result. Its shader uses 16 points per side.
+- [Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) (Jeremy Selan, 2005). Why a 3D LUT with hardware trilinear filtering turns any color transform into one lookup, typical sizes around 32 points per side, and a 1D shaper to spread precision for HDR values.
 - [High Dynamic Range Color Grading and Display in Frostbite](https://www.slideshare.net/DICEStudio/high-dynamic-range-color-grading-and-display-in-frostbite) (Alex Fry (DICE), 2017). How a shipped engine moved grading to HDR: a 33x33x33 LUT with a perceptual (PQ) input encoding in a 10-bit format, instead of an 8-bit LUT applied after tone mapping.
 - [Cinematic Color: From Your Monitor to the Big Screen](https://cinematiccolor.org/) (Jeremy Selan, 2012). The film-industry explanation of scene-referred color, log encodings and LUTs that the game techniques descend from. Read it for the vocabulary colorists use.
 - [ACEScct: A Quasi-Logarithmic Encoding of ACES Data for use within Color Grading Systems](https://docs.acescentral.com/encodings/acescct/) (Academy Color Encoding System, 2016). The log encoding that colorists grade in because it makes lift, gamma and gain behave like they do on film. Includes the exact transfer function constants.

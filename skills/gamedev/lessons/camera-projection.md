@@ -55,3 +55,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Projective Camera Models](https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models) (Pharr, Jakob and Humphreys). Compare the origins and directions of camera rays for both projections.
 - [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) (Godot contributors). Try the projection modes and inspect which axis keeps its field of view.
 - [WebGL model view projection](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection) (MDN contributors). Follow one vertex through a working WebGL example.
+- [Projection Matrix Tricks](https://terathon.com/gdc07_lengyel.pdf) (Eric Lengyel (Terathon Software), 2007). Slides that take the projection matrix apart and then change it: a far plane at infinity, a depth offset without polygon offset, and a near plane tilted to clip against any plane.

@@ -31,6 +31,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Light settings: in Unreal, light passes through an ear only when Transmission is on for that light.
 - Depth and profile checks in the blur: halos at the silhouette.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Diffuse light alone is filtered with a diffusion profile, sampled densely near the center from a precomputed pattern and weighted by depth so it follows the surface, light through thin parts comes from an authored thickness map combined with shadow map depth, and pixels where the filter is smaller than a pixel skip it.
+
+Signs of the first-try version, to look for in a render or a run:
+- Light bleeds across silhouettes or from the nose onto the background
+- Specular highlights turn soft with the skin
+- Ears and nostrils stay opaque against the light
+- The blur has the same width near and far
+
+From [Efficient Screen-Space Subsurface Scattering Using Burley's Normalized Diffusion in Real-Time](http://advances.realtimerendering.com/s2018/Efficient%20screen%20space%20subsurface%20scattering%20Siggraph%202018.pdf).
+
 ## Targets and checks
 
 Four numbers. Energy: blur a flat white SSS plane lit by a directional light and compare the mean of a 128 by 128 region before and after; the ratio should be within 1 percent of 1.0. Halo: put an SSS head 0.5 m in front of a bright red wall and compare red in the head's silhouette pixels (within 3 pixels of the edge) before and after the blur; change only the wall color with indirect bounce disabled. The filtered skin should not pick up that change. Check a same-depth different-profile neighbor too. Specular: the specular buffer must be bit-identical before and after the pass. Transmission: the term must read 0 (within 0.01) when the light is on the camera side of a thin plane seen head-on and clearly above 0 when it is behind; log the SSS pixel count at 1, 5 and 20 meters and expect it to drop to 0 where the radius falls under a pixel. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -79,3 +91,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics](https://developer.nvidia.com/gpugems/gpugems/contributors) (Randima Fernando (ed.), 2004, Ch. 16 Real-Time Approximations to Subsurface Scattering). Simon Green's wrap lighting and the reasoning for why scattering softens lighting and shifts shadow edges toward red. The cheapest rung of the ladder.
 - [Skin and diffusive surfaces (subsurface scattering) in HDRP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/skin-and-diffusive-surfaces-subsurface-scattering.html) (Unity Technologies, 2025). How the HDRP setup works: the Diffusion Profile asset, Texturing Mode, thin versus thick Transmission Mode, the High Quality option and the frame settings that must be on.
 - [Subsurface Profile Shading Model](https://dev.epicgames.com/documentation/en-us/unreal-engine/subsurface-profile-shading-model-in-unreal-engine) (Epic Games, 2025). Unreal's screen-space SSS: Scatter Radius, Falloff Color, Boundary Color Bleed, the Enable Burley option with Mean Free Path and Transmission settings, and the console variables for scale and sample set.
+
+Shipped games:
+
+- **Battlefield 3**: A thickness map is baked by computing ambient occlusion with the normals inverted and then inverting the result. A short shader term uses it so thin parts let more light through. [Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look](https://www.slideshare.net/slideshow/colin-barrebrisebois-gdc-2011-approximating-translucency-for-a-fast-cheap-and-convincing-subsurfacescattering-look-7170855/7170855)

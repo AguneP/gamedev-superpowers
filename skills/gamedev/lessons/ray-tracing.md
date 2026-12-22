@@ -55,3 +55,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Video Series: Shiny Pixels and Beyond: Real-Time Ray Tracing at SEED](https://developer.nvidia.com/blog/video-series-shiny-pixels-and-beyond-real-time-raytracing-at-seed/) (NVIDIA, 2018). The GDC 2018 SEED talk in video form: early hybrid RT with half-resolution reflections and spatiotemporal filtering.
 - [Hardware Ray Tracing in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine) (Epic Games, 2024). Which effects use hardware RT in UE5, project settings and performance notes.
 - [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) (Peter Shirley, Trevor David Black & Steve Hollasch, 2025, Rays, a Simple Camera, and Background). Follow a primary ray from a pixel through a virtual camera into the scene.
+
+Shipped games:
+
+- **Battlefield V**: Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut most of the bottom-level rebuilds. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms. [It Just Works: Ray-Traced Reflections in Battlefield V](https://www.youtube.com/watch?v=ncUNLDQZMzQ)

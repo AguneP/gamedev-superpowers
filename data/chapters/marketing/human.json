@@ -1,0 +1,136 @@
+[
+ {
+  "slug": "store-page-and-wishlists",
+  "num": "422",
+  "name": "Store pages, wishlists and demos",
+  "level": "intro",
+  "tagline": "Show what the player will do before they scroll past",
+  "text": "Someone scrolls through a store. Your game is a small picture among many. They point at it, four screenshots go by, and they decide. Your trailer opens with a studio logo, and they never see it.\n\nA store page answers one question fast: ==what will I be doing in this game?== Valve says you may have less than ten seconds, often with the sound off, and advises a first trailer that is mostly gameplay. When Chris Zukowski watched people shop on Steam, most skipped the trailer, clicked through the screenshots and looked for the genre in the interface and the camera angle. The demo plays those first ten seconds. Reorder the screenshots and the trailer, and it counts how long the visitor sees the game being played.\n\nA visitor who likes it but cannot buy yet can add it to a ==wishlist== and gets an email when the game releases. So the ==Coming Soon page== should be up long before that. Steam requires at least two weeks (rules read in December 2026). The First Tree had about 12,000 wishlists at launch, and David Wehle regrets that its page was not yet up when a Reddit post took off.\n\nA ==demo== lets people try the game, and is one more build to test and keep working. Steam Next Fest puts demos of unreleased games in front of players for a week, and each game can take part once.\n\nThe cost is time taken from making the game. And no number of wishlists predicts sales, as Valve says itself.",
+  "sections": [
+   [
+    "When to use it",
+    "Open the page once the art direction and the core of the game are settled enough to show, and well before release. A jam game that will not be sold may need no more than a web build and a short description."
+   ],
+   [
+    "Implementation example",
+    "```\nRead the page as a stranger with five seconds:\n  capsule:            art and name, readable when small\n  short description:  genre, what you do, what is different\n  trailer, first 5 s: gameplay with the HUD, no logos first\n  sound off:          does the trailer still make sense?\n\nSteam timeline (check the current pages):\n  submit the page     7 business days before it must be live\n  page public         2 weeks before release at the very least\n  Next Fest           once, with a public demo\n```"
+   ],
+   [
+    "Common mistakes",
+    "A trailer that opens with logos and a slow camera. Review quotes, awards or discount text on a capsule, which Steam's rules do not allow. Publishing the page the week of launch. A demo made as an afterthought. Reading a wishlist count as a sales forecast: Valve says there is no formula. Showing four beautiful landscapes and no play. Hiding the interface, which is what tells people the genre."
+   ]
+  ],
+  "related": [
+   [
+    "early-access",
+    "Early access"
+   ],
+   [
+    "finishing-a-game",
+    "Finishing a game"
+   ],
+   [
+    "age-ratings",
+    "Age ratings"
+   ]
+  ],
+  "brain": {
+   "fact": "People form a view of how attractive a web page looks within about 50 milliseconds, and those quick ratings agree closely with ratings of visual appeal made after a longer look.",
+   "source": {
+    "kind": "paper",
+    "title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
+    "by": "Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown",
+    "year": 2006,
+    "venue": "Behaviour & Information Technology 25(2)",
+    "doi": "10.1080/01449290500330448",
+    "why": "Volunteers rated web pages seen for 50 ms much as they did after longer viewing."
+   },
+   "caveat": "Measured on web pages and visual appeal, not on game store pages, trust or buying."
+  }
+ },
+ {
+  "slug": "early-access",
+  "num": "423",
+  "name": "Early access",
+  "level": "core",
+  "tagline": "Sell the game that exists today, and let the rest be a bonus",
+  "text": "Your game is half built, and you would love to know whether strangers enjoy it. You would also love some income. ==Early access== offers both: people buy the unfinished game, play it now, and tell you what is wrong while you can still change it.\n\nThe hard part is what they believe they bought. You see a work in progress. They see a product with a price. So sell the ==current build==, and treat everything after it as a plan. Steam's rules, read in December 2026, say it plainly: it is not a pre-purchase, and not a place for specific promises about the future.\n\nThe demo runs one ==roadmap== of six updates. With dates on the store page, every slip becomes a broken promise. Sell only what works today, and a delay takes nothing away from anyone.\n\nResults differ enormously. Valheim sold 5 million copies in its first month. 20XX sold 64 on its first day. Batterystaple Games then patched it every other Wednesday for about two and a half years, and it had sold more than 220,000 copies by the time Chris King told the story in 2019. Jonathan Smårs of Iron Gate, the studio behind Valheim, says that if you have to ask whether your game suits early access, the answer is probably no, above all for a story meant to be played once.\n\nThe cost is living in public. Offworld Trading Company shipped ten major updates in 14 months, and its designer writes that the constant shipping wore the team down. First impressions form on the unfinished version, and on Steam those reviews stay after release.",
+  "sections": [
+   [
+    "When to use it",
+    "When the game is already fun to play, gains from the time of many players (replayable, co-operative or built from systems), and you can keep updating it for as long as it takes. Not for a short story game, a game with nothing playable yet, or a finished game looking for a second launch."
+   ],
+   [
+    "Implementation example",
+    "```\nBefore launch, write down:\n  what is in the build today, and what a session is like\n  how 1.0 should differ, with no dates you cannot keep\n  price now and later\n  an update rhythm you can hold in a bad month\n  where reports arrive, and who reads them\n  saves: carry a version number, migrate or say they break\n\nEach update:\n  plain notes: added / changed / fixed / known problems\n  does an old save load? say so before the patch\n```"
+   ],
+   [
+    "Common mistakes",
+    "Launching to pay the bills with a game that is not yet fun. Publishing a roadmap with dates. Breaking saves without warning. Going quiet: Steam shows a notice when a game has had no new build, or no update post, for more than 12 months. A store page that still describes the build from a year ago."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "save-migrations",
+    "Save formats and migrations"
+   ],
+   [
+    "playtesting-and-kill-your-darlings",
+    "Playtesting & killing your darlings"
+   ]
+  ],
+  "brain": {
+   "fact": "Players tend to judge an unfinished game more kindly. In a study of Steam, games that had left early access had a median of 88% positive reviews during it and 69% after it.",
+   "source": {
+    "kind": "paper",
+    "title": "An empirical study of early access games on the Steam platform",
+    "by": "Dayi Lin, Cor-Paul Bezemer, Ahmed E. Hassan",
+    "year": 2018,
+    "venue": "Empirical Software Engineering 23(2)",
+    "doi": "10.1007/s10664-017-9531-3",
+    "why": "Compares reviews and update history of 1,182 early access games."
+   },
+   "caveat": "Review data, not an experiment: people who buy early may differ from later buyers, and they post fewer reviews."
+  }
+ },
+ {
+  "slug": "age-ratings",
+  "num": "424",
+  "name": "Age ratings",
+  "level": "core",
+  "tagline": "One game, several boards, and one detail that can move the number",
+  "text": "Your friendly pirate game is done, and someone added a dice table to the tavern as a joke. In Europe that joke can move the game to 18.\n\nAn ==age rating== tells buyers, and parents above all, who a game is suitable for, and console makers and many stores will not sell a game without one. There is no single world rating. The ESRB covers North America, PEGI much of Europe, the USK Germany and CERO Japan, and each has its own criteria. The strictest item sets the age, however small it is.\n\nIn the demo, three boards read the same scene. Give the hero a beer: PEGI's text puts alcohol at 16, while the ESRB prints a note that has no age attached.\n\nFor most digital games you fill in one questionnaire, and ==IARC==, or the store's own survey, turns your answers into a rating for each region.\n\nThe rules move. As read in December 2026, PEGI rates games submitted from June 2026 with paid random items 16. Brazil moved EA Sports FC 26 to not recommended under 18 because of loot boxes. Australia has rated games with paid chance-based purchases M since September 2024.\n\nThe cost of getting it wrong comes late, as cut content or a lost audience. The developer of Agony reframed violent scenes to get an M rating instead of Adults Only, which console makers would not certify. Decide early which age you are aiming for, while each risky detail is still cheap to change.",
+  "sections": [
+   [
+    "When to use it",
+    "Early in design for anything that touches violence, sex, drugs, gambling, paid random items or open chat; before submitting every release; and again when an update or add-on brings new content."
+   ],
+   [
+    "Implementation example",
+    "```\nContent log, kept from the first month:\n  violence:   cartoon, no blood            (level 3 boss)\n  language:   mild, two lines              (tavern)\n  gambling:   dice game, no real money     (act 2)  <- ask early\n  purchases:  cosmetic, fixed contents\n  chat:       text, with block and mute\n  unused:     cut cinematic still in build <- disclose or remove\n```"
+   ],
+   [
+    "Common mistakes",
+    "Finding out the rating at submission. Leaving cut content inside the build without declaring it. Adding loot boxes or timed offers in an update without answering the questionnaire again. Assuming one rating covers every country and store. Rating the game by its overall tone and forgetting the one scene that decides."
+   ]
+  ],
+  "related": [
+   [
+    "store-page-and-wishlists",
+    "Store pages, wishlists and demos"
+   ],
+   [
+    "loot-tables-and-pity",
+    "Loot tables and pity systems"
+   ],
+   [
+    "reward-schedules",
+    "Reward schedules and drops"
+   ]
+  ]
+ }
+]

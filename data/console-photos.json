@@ -26,12 +26,177 @@
   "page": "https://commons.wikimedia.org/wiki/File:RCA-Studio-II-FL.jpg"
  },
  "color-tv-game": {
-  "file": "Nintendo Color TV game 6 (Cut out).jpg",
-  "author": "User Chapuisat of Flickr, cut out by MagentaGreen",
+  "file": "Nintendo Color TV game 6.jpg",
+  "author": "User Chapuisat of Flickr",
+  "outline": [
+   [
+    0.065,
+    0.1748
+   ],
+   [
+    0.0675,
+    0.1604
+   ],
+   [
+    0.0731,
+    0.1481
+   ],
+   [
+    0.0819,
+    0.1403
+   ],
+   [
+    0.0938,
+    0.1381
+   ],
+   [
+    0.1562,
+    0.1347
+   ],
+   [
+    0.8375,
+    0.1125
+   ],
+   [
+    0.8812,
+    0.1114
+   ],
+   [
+    0.895,
+    0.1125
+   ],
+   [
+    0.9075,
+    0.1192
+   ],
+   [
+    0.9163,
+    0.1303
+   ],
+   [
+    0.9219,
+    0.1481
+   ],
+   [
+    0.925,
+    0.1759
+   ],
+   [
+    0.9344,
+    0.2628
+   ],
+   [
+    0.9444,
+    0.353
+   ],
+   [
+    0.9675,
+    0.6013
+   ],
+   [
+    0.975,
+    0.7016
+   ],
+   [
+    0.9812,
+    0.7483
+   ],
+   [
+    0.9844,
+    0.7817
+   ],
+   [
+    0.9819,
+    0.804
+   ],
+   [
+    0.9762,
+    0.8218
+   ],
+   [
+    0.9669,
+    0.8318
+   ],
+   [
+    0.9513,
+    0.8385
+   ],
+   [
+    0.9313,
+    0.8419
+   ],
+   [
+    0.9,
+    0.8441
+   ],
+   [
+    0.6875,
+    0.8508
+   ],
+   [
+    0.5,
+    0.8586
+   ],
+   [
+    0.3125,
+    0.8641
+   ],
+   [
+    0.1625,
+    0.8675
+   ],
+   [
+    0.0688,
+    0.8708
+   ],
+   [
+    0.0531,
+    0.8686
+   ],
+   [
+    0.0406,
+    0.8619
+   ],
+   [
+    0.0288,
+    0.853
+   ],
+   [
+    0.0206,
+    0.8474
+   ],
+   [
+    0.0163,
+    0.8241
+   ],
+   [
+    0.0163,
+    0.7929
+   ],
+   [
+    0.0213,
+    0.7572
+   ],
+   [
+    0.0213,
+    0.7127
+   ],
+   [
+    0.0306,
+    0.6013
+   ],
+   [
+    0.0481,
+    0.353
+   ],
+   [
+    0.0563,
+    0.2673
+   ]
+  ],
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Color_TV_game_6_(Cut_out).jpg",
-  "white": 215
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Color_TV_game_6.jpg"
  },
  "atari-2600": {
   "file": "Atari-2600-Wood-4Sw-Set.png",
@@ -362,11 +527,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg"
  },
  "xbox-series-x-s": {
-  "file": "Xbox Series X mit Controller (transparent background).png",
-  "author": "Der. Bellemer",
+  "file": "Xbox Series X and S with controllers (transparent background) (cropped).png",
+  "author": "Newfiebluejay",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png"
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_and_S_with_controllers_(transparent_background)_(cropped).png"
  },
  "playstation-5": {
   "file": "Black and white Playstation 5 base edition with controller.png",
@@ -454,5 +619,1330 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Steam_machine_front.jpg"
+ },
+ "famicom": {
+  "file": "Nintendo-Famicom-Console-Set-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-Set-FL.png"
+ },
+ "super-famicom": {
+  "file": "Nintendo-Super-Famicom-Set-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg"
+ },
+ "pc-engine": {
+  "file": "PC-Engine-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PC-Engine-Console-Set.png"
+ },
+ "mega-drive": {
+  "file": "Sega-Mega-Drive-JP-Mk1-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.png"
+ },
+ "mark-iii": {
+  "file": "Sega-Sg-1000-MkIII-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Sg-1000-MkIII-Console-FL.jpg"
+ },
+ "color-tv-game-15": {
+  "file": "Color TV-Game 15 (background removed).png",
+  "author": "Greg Dunlap (HeyRocker) derivative work: TKsdik8900",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Color_TV-Game_15_(background_removed).png"
+ },
+ "color-tv-game-block-breaker": {
+  "file": "Nintendo-Color-TV-Game-Blockbreaker-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Color-TV-Game-Blockbreaker-FL.png"
+ },
+ "computer-tv-game": {
+  "file": "Nintendo-TV-Game-Computer.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-TV-Game-Computer.jpg"
+ },
+ "atari-2600-jr": {
+  "file": "Atari-2600-Jr-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-2600-Jr-FL.jpg"
+ },
+ "intellivision-ii": {
+  "file": "Intellivision-II-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Intellivision-II-Console-Set.png"
+ },
+ "sg-1000-ii": {
+  "file": "Sega-SG-1000-MkII-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-SG-1000-MkII-Console-FL.jpg"
+ },
+ "nes-101": {
+  "file": "NES-101-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NES-101-Console-Set.jpg"
+ },
+ "master-system-ii": {
+  "file": "Sega-Mastery-System-MkII-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Mastery-System-MkII-Console-FL.jpg"
+ },
+ "turbografx-cd": {
+  "file": "NEC-TurboGrafx-16-CD-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NEC-TurboGrafx-16-CD-FL.png"
+ },
+ "turbo-duo": {
+  "file": "TurboDuo-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TurboDuo-Console-Set.png"
+ },
+ "sega-cd": {
+  "file": "Sega-Genesis-CD-Model-1-Bare.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-CD-Model-1-Bare.jpg"
+ },
+ "genesis-model-2": {
+  "file": "Sega-Genesis-Mod2-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod2-Set.png"
+ },
+ "32x": {
+  "file": "Sega-Genesis-32X-01.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-32X-01.jpg"
+ },
+ "game-boy-pocket": {
+  "file": "Game-Boy-Pocket-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-Pocket-FL.jpg"
+ },
+ "game-boy-light": {
+  "file": "Game-Boy-Light-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-Light-FL.png"
+ },
+ "lynx-ii": {
+  "file": "Atari-Lynx-II-Front-Flat.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-Lynx-II-Front-Flat.jpg"
+ },
+ "neo-geo-cd": {
+  "file": "Neo-Geo-CD-TL-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Neo-Geo-CD-TL-FL.png"
+ },
+ "jaguar-cd": {
+  "file": "Atari-Jaguar-CD-wController.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-Jaguar-CD-wController.jpg"
+ },
+ "ps-one": {
+  "file": "PSone-Console-Set-NoLCD.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PSone-Console-Set-NoLCD.png"
+ },
+ "wonderswan-color": {
+  "file": "WonderSwan-Color-Blue-Left.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:WonderSwan-Color-Blue-Left.jpg"
+ },
+ "swancrystal": {
+  "file": "Wonder-Swan-Crystal.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wonder-Swan-Crystal.jpg"
+ },
+ "neo-geo-pocket": {
+  "file": "Neo-Geo-Pocket-Anthra-Left.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Neo-Geo-Pocket-Anthra-Left.jpg"
+ },
+ "new-neo-geo-pocket-color": {
+  "file": "SNK New NEOGEOPOCKET Color.jpg",
+  "outline": [
+   [
+    0.188,
+    0.0759
+   ],
+   [
+    0.194,
+    0.0639
+   ],
+   [
+    0.208,
+    0.0613
+   ],
+   [
+    0.3,
+    0.0932
+   ],
+   [
+    0.6,
+    0.2024
+   ],
+   [
+    0.94,
+    0.3316
+   ],
+   [
+    0.951,
+    0.3435
+   ],
+   [
+    0.95,
+    0.3648
+   ],
+   [
+    0.925,
+    0.5193
+   ],
+   [
+    0.89,
+    0.7257
+   ],
+   [
+    0.87,
+    0.8322
+   ],
+   [
+    0.856,
+    0.8748
+   ],
+   [
+    0.84,
+    0.9015
+   ],
+   [
+    0.82,
+    0.9174
+   ],
+   [
+    0.8,
+    0.9201
+   ],
+   [
+    0.75,
+    0.9081
+   ],
+   [
+    0.7,
+    0.8921
+   ],
+   [
+    0.6,
+    0.8549
+   ],
+   [
+    0.49,
+    0.8123
+   ],
+   [
+    0.4,
+    0.775
+   ],
+   [
+    0.32,
+    0.7297
+   ],
+   [
+    0.288,
+    0.7137
+   ],
+   [
+    0.25,
+    0.6858
+   ],
+   [
+    0.2,
+    0.6591
+   ],
+   [
+    0.15,
+    0.6365
+   ],
+   [
+    0.1,
+    0.6138
+   ],
+   [
+    0.068,
+    0.5939
+   ],
+   [
+    0.05,
+    0.5672
+   ],
+   [
+    0.041,
+    0.5326
+   ],
+   [
+    0.04,
+    0.5126
+   ],
+   [
+    0.048,
+    0.4727
+   ],
+   [
+    0.055,
+    0.4527
+   ],
+   [
+    0.11,
+    0.2929
+   ],
+   [
+    0.183,
+    0.0905
+   ]
+  ],
+  "author": "軍事用懐中電灯",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SNK_New_NEOGEOPOCKET_Color.jpg"
+ },
+ "ps2-slimline": {
+  "file": "PS2-Slim-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PS2-Slim-Console-Set.png"
+ },
+ "game-boy-advance-sp": {
+  "file": "Game-Boy-Advance-SP-Mk1-Blue.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-Advance-SP-Mk1-Blue.png"
+ },
+ "game-boy-micro": {
+  "file": "Game-Boy-Micro.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-Micro.png"
+ },
+ "n-gage-qd": {
+  "file": "Nokia-NGage-QD-Front-Flat.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nokia-NGage-QD-Front-Flat.jpg"
+ },
+ "ds-lite": {
+  "file": "Nintendo-DS-Lite-w-stylus.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-w-stylus.png"
+ },
+ "dsi": {
+  "file": "Nintendo-DSi-Bl-Open.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-DSi-Bl-Open.png"
+ },
+ "dsi-xl": {
+  "file": "Nintendo-DSi-XL-Burg.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-DSi-XL-Burg.png"
+ },
+ "psp-2000": {
+  "file": "PSP-2000-trans.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PSP-2000-trans.png"
+ },
+ "psp-3000": {
+  "file": "PSP-3000-Silver.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PSP-3000-Silver.png"
+ },
+ "psp-go": {
+  "file": "PSP-Go-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PSP-Go-FL.jpg"
+ },
+ "xbox-360-s": {
+  "file": "Xbox-360S-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox-360S-Console-Set.png"
+ },
+ "xbox-360-e": {
+  "file": "Xbox-360-E-Flat-Front.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox-360-E-Flat-Front.jpg"
+ },
+ "ps3-slim": {
+  "file": "PS3-slim-console.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PS3-slim-console.png"
+ },
+ "ps3-super-slim": {
+  "file": "Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg"
+ },
+ "wii-mini": {
+  "file": "Wii-Mini-Console-Set-H.jpg",
+  "white": 244,
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wii-Mini-Console-Set-H.jpg"
+ },
+ "3ds-xl": {
+  "file": "Nintendo-3DS-XL-angled.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-3DS-XL-angled.jpg"
+ },
+ "2ds": {
+  "file": "Nintendo-2DS-angle.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-2DS-angle.png"
+ },
+ "new-3ds": {
+  "file": "New Nintendo 3DS.png",
+  "author": "Philip Terry Graham",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Nintendo_3DS.png"
+ },
+ "new-2ds-xl": {
+  "file": "New Nintendo 2ds XL.png",
+  "author": "LBDCOM12",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Nintendo_2ds_XL.png"
+ },
+ "vita-2000": {
+  "file": "PlayStation-Vita-2001-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PlayStation-Vita-2001-FL.jpg"
+ },
+ "ps4-slim": {
+  "file": "Sony PlayStation 4 Slim CUH-22xx - front three-quarter view.jpg",
+  "outline": [
+   [
+    0.153,
+    0.066
+   ],
+   [
+    0.158,
+    0.053
+   ],
+   [
+    0.17,
+    0.045
+   ],
+   [
+    0.248,
+    0.038
+   ],
+   [
+    0.262,
+    0.04
+   ],
+   [
+    0.298,
+    0.03
+   ],
+   [
+    0.314,
+    0.03
+   ],
+   [
+    0.34,
+    0.037
+   ],
+   [
+    0.848,
+    0.135
+   ],
+   [
+    0.855,
+    0.143
+   ],
+   [
+    0.856,
+    0.153
+   ],
+   [
+    0.853,
+    0.19
+   ],
+   [
+    0.83,
+    0.46
+   ],
+   [
+    0.812,
+    0.694
+   ],
+   [
+    0.808,
+    0.709
+   ],
+   [
+    0.798,
+    0.718
+   ],
+   [
+    0.56,
+    0.815
+   ],
+   [
+    0.34,
+    0.909
+   ],
+   [
+    0.322,
+    0.914
+   ],
+   [
+    0.298,
+    0.908
+   ],
+   [
+    0.283,
+    0.897
+   ],
+   [
+    0.262,
+    0.896
+   ],
+   [
+    0.218,
+    0.883
+   ],
+   [
+    0.202,
+    0.874
+   ],
+   [
+    0.196,
+    0.861
+   ],
+   [
+    0.193,
+    0.8
+   ],
+   [
+    0.176,
+    0.5
+   ],
+   [
+    0.157,
+    0.2
+   ],
+   [
+    0.153,
+    0.1
+   ]
+  ],
+  "author": "ITEagle Europe - Sebastiaan Broekhoven",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sony_PlayStation_4_Slim_CUH-22xx_-_front_three-quarter_view.jpg"
+ },
+ "ps4-pro": {
+  "file": "Sony-PlayStation4-Pro-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sony-PlayStation4-Pro-Console-FL.jpg"
+ },
+ "xbox-one-s": {
+  "file": "Microsoft-Xbox-One-S-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-S-Console-FL.jpg"
+ },
+ "xbox-one-x": {
+  "file": "Microsoft-Xbox-One-X-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-X-Console-Set.jpg"
+ },
+ "switch-lite": {
+  "file": "NintendoSwitchLiteConsole.png",
+  "author": "Photo:BugWarp Edit:TwinTurbo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NintendoSwitchLiteConsole.png"
+ },
+ "switch-oled": {
+  "file": "Nintendo Switch – OLED-Modell-Konsole 20230506 HOF01643 RAW-Export.png",
+  "author": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell-Konsole_20230506_HOF01643_RAW-Export.png"
+ },
+ "game-and-watch-multi-screen": {
+  "file": "Nintendo Game & Watch - Donkey Kong II.jpg",
+  "outline": [
+   [
+    0.1529,
+    0.238
+   ],
+   [
+    0.1589,
+    0.234
+   ],
+   [
+    0.4798,
+    0.233
+   ],
+   [
+    0.4828,
+    0.221
+   ],
+   [
+    0.4948,
+    0.219
+   ],
+   [
+    0.5472,
+    0.219
+   ],
+   [
+    0.5577,
+    0.222
+   ],
+   [
+    0.5577,
+    0.232
+   ],
+   [
+    0.8846,
+    0.229
+   ],
+   [
+    0.8921,
+    0.233
+   ],
+   [
+    0.8936,
+    0.262
+   ],
+   [
+    0.8936,
+    0.515
+   ],
+   [
+    0.901,
+    0.521
+   ],
+   [
+    0.901,
+    0.54
+   ],
+   [
+    0.8966,
+    0.545
+   ],
+   [
+    0.9115,
+    0.795
+   ],
+   [
+    0.907,
+    0.803
+   ],
+   [
+    0.8096,
+    0.803
+   ],
+   [
+    0.5997,
+    0.804
+   ],
+   [
+    0.2999,
+    0.805
+   ],
+   [
+    0.1499,
+    0.806
+   ],
+   [
+    0.1379,
+    0.8
+   ],
+   [
+    0.1379,
+    0.79
+   ],
+   [
+    0.1514,
+    0.545
+   ],
+   [
+    0.1514,
+    0.52
+   ],
+   [
+    0.1529,
+    0.5
+   ]
+  ],
+  "author": "Nintendo Corporation, Limited (costruttore/ produttore/ progettista), Miyamoto Shigeru (designer)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg"
+ },
+ "famicom-disk-system": {
+  "file": "Nintendo-Famicom-Disk-System.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Disk-System.jpg"
+ },
+ "satellaview": {
+  "file": "Satellaview with Super Famicom.jpg",
+  "author": "Muband",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Satellaview_with_Super_Famicom.jpg"
+ },
+ "nintendo-64dd": {
+  "file": "64DD-Attached.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:64DD-Attached.jpg"
+ },
+ "coleco-telstar": {
+  "file": "Coleco Telstar (1976) 1.jpg",
+  "outline": [
+   [
+    0.1781,
+    0.0469
+   ],
+   [
+    0.2047,
+    0.0292
+   ],
+   [
+    0.3906,
+    0.0156
+   ],
+   [
+    0.7812,
+    0.0167
+   ],
+   [
+    0.8656,
+    0.0354
+   ],
+   [
+    0.9094,
+    0.0625
+   ],
+   [
+    0.9266,
+    0.1042
+   ],
+   [
+    0.9539,
+    0.25
+   ],
+   [
+    0.9516,
+    0.3771
+   ],
+   [
+    0.9406,
+    0.4385
+   ],
+   [
+    0.9203,
+    0.4698
+   ],
+   [
+    0.8734,
+    0.4906
+   ],
+   [
+    0.5469,
+    0.5042
+   ],
+   [
+    0.2344,
+    0.4948
+   ],
+   [
+    0.1656,
+    0.4844
+   ],
+   [
+    0.1297,
+    0.4594
+   ],
+   [
+    0.1172,
+    0.4062
+   ],
+   [
+    0.1141,
+    0.3125
+   ],
+   [
+    0.1391,
+    0.1562
+   ],
+   [
+    0.1562,
+    0.0938
+   ]
+  ],
+  "author": "Jzh2074",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coleco_Telstar_(1976)_1.jpg"
+ },
+ "coleco-telstar-arcade": {
+  "file": "Coleco-Telstar-Arcade-Pongside-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Coleco-Telstar-Arcade-Pongside-L.jpg"
+ },
+ "bally-astrocade": {
+  "file": "Bally-Professional-Arcade-Console-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bally-Professional-Arcade-Console-FL.jpg"
+ },
+ "epoch-cassette-vision": {
+  "file": "Epoch-Cassette-Vision-Console.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Epoch-Cassette-Vision-Console.jpg"
+ },
+ "super-cassette-vision": {
+  "file": "Super-Cassette-Vision-Console-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Super-Cassette-Vision-Console-L.jpg"
+ },
+ "watara-supervision": {
+  "file": "Watara-Supervision-Tilted.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg"
+ },
+ "casio-loopy": {
+  "file": "Casio-Loopy-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Casio-Loopy-Console-Set.jpg"
+ },
+ "playdia": {
+  "file": "Playdia-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playdia-Console-Set.jpg"
+ },
+ "zeebo": {
+  "file": "Zeebo-Real Console.jpg",
+  "outline": [
+   [
+    0.0923,
+    0.1116
+   ],
+   [
+    0.2198,
+    0.1016
+   ],
+   [
+    0.4945,
+    0.0987
+   ],
+   [
+    0.6231,
+    0.1073
+   ],
+   [
+    0.6286,
+    0.2861
+   ],
+   [
+    0.6231,
+    0.4578
+   ],
+   [
+    0.633,
+    0.7153
+   ],
+   [
+    0.6418,
+    0.8956
+   ],
+   [
+    0.6352,
+    0.9027
+   ],
+   [
+    0.4396,
+    0.9027
+   ],
+   [
+    0.0879,
+    0.9027
+   ],
+   [
+    0.0747,
+    0.7153
+   ],
+   [
+    0.0802,
+    0.5007
+   ],
+   [
+    0.0923,
+    0.2861
+   ]
+  ],
+  "author": "CrazySpy (talk)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg"
+ },
+ "legion-go": {
+  "file": "Lenovo Legion Go.jpg",
+  "outline": [
+   [
+    0.0445,
+    0.2728
+   ],
+   [
+    0.0781,
+    0.2325
+   ],
+   [
+    0.1703,
+    0.204
+   ],
+   [
+    0.1781,
+    0.2135
+   ],
+   [
+    0.4297,
+    0.2017
+   ],
+   [
+    0.4305,
+    0.1886
+   ],
+   [
+    0.5484,
+    0.1886
+   ],
+   [
+    0.5492,
+    0.2028
+   ],
+   [
+    0.8164,
+    0.2159
+   ],
+   [
+    0.8594,
+    0.2254
+   ],
+   [
+    0.9086,
+    0.2586
+   ],
+   [
+    0.9375,
+    0.2847
+   ],
+   [
+    0.9484,
+    0.3179
+   ],
+   [
+    0.9477,
+    0.3796
+   ],
+   [
+    0.9398,
+    0.4745
+   ],
+   [
+    0.932,
+    0.5931
+   ],
+   [
+    0.9273,
+    0.6726
+   ],
+   [
+    0.9203,
+    0.7141
+   ],
+   [
+    0.8828,
+    0.7497
+   ],
+   [
+    0.7891,
+    0.7924
+   ],
+   [
+    0.7414,
+    0.7853
+   ],
+   [
+    0.7391,
+    0.7592
+   ],
+   [
+    0.2437,
+    0.7497
+   ],
+   [
+    0.1953,
+    0.7734
+   ],
+   [
+    0.125,
+    0.7355
+   ],
+   [
+    0.0781,
+    0.7082
+   ],
+   [
+    0.0609,
+    0.6643
+   ],
+   [
+    0.0563,
+    0.5931
+   ],
+   [
+    0.043,
+    0.395
+   ],
+   [
+    0.0375,
+    0.3084
+   ]
+  ],
+  "author": "TaurusEmerald",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Go.jpg"
+ },
+ "msi-claw": {
+  "file": "MSI Claw Takes On Asus Rog Ally; Intel Vs AMD Showdown (2160p 60fps AV1-128kbit AAC)-00.07.36.354.png",
+  "outline": [
+   [
+    0.1328,
+    0.1903
+   ],
+   [
+    0.1562,
+    0.1611
+   ],
+   [
+    0.2094,
+    0.1375
+   ],
+   [
+    0.2234,
+    0.1389
+   ],
+   [
+    0.2313,
+    0.1569
+   ],
+   [
+    0.8156,
+    0.15
+   ],
+   [
+    0.825,
+    0.1417
+   ],
+   [
+    0.8734,
+    0.1528
+   ],
+   [
+    0.9094,
+    0.1861
+   ],
+   [
+    0.9164,
+    0.2083
+   ],
+   [
+    0.9281,
+    0.3472
+   ],
+   [
+    0.9359,
+    0.6111
+   ],
+   [
+    0.9313,
+    0.6806
+   ],
+   [
+    0.9141,
+    0.7306
+   ],
+   [
+    0.8766,
+    0.7778
+   ],
+   [
+    0.85,
+    0.7819
+   ],
+   [
+    0.7617,
+    0.7514
+   ],
+   [
+    0.5469,
+    0.7611
+   ],
+   [
+    0.2734,
+    0.7653
+   ],
+   [
+    0.1953,
+    0.7611
+   ],
+   [
+    0.1547,
+    0.7681
+   ],
+   [
+    0.125,
+    0.7514
+   ],
+   [
+    0.107,
+    0.7014
+   ],
+   [
+    0.1039,
+    0.5833
+   ],
+   [
+    0.1156,
+    0.3472
+   ],
+   [
+    0.1234,
+    0.2111
+   ]
+  ],
+  "author": "Booredatwork.com",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MSI_Claw_Takes_On_Asus_Rog_Ally;_Intel_Vs_AMD_Showdown_(2160p_60fps_AV1-128kbit_AAC)-00.07.36.354.png"
+ },
+ "ayaneo-3": {
+  "file": "Tokyo-Game-Show-2025 0728.jpg",
+  "outline": [
+   [
+    0.6078,
+    0.1271
+   ],
+   [
+    0.6312,
+    0.1052
+   ],
+   [
+    0.6953,
+    0.0979
+   ],
+   [
+    0.7484,
+    0.1333
+   ],
+   [
+    0.8266,
+    0.2167
+   ],
+   [
+    0.875,
+    0.2812
+   ],
+   [
+    0.8898,
+    0.3333
+   ],
+   [
+    0.8875,
+    0.3698
+   ],
+   [
+    0.8633,
+    0.401
+   ],
+   [
+    0.8359,
+    0.4156
+   ],
+   [
+    0.8172,
+    0.4167
+   ],
+   [
+    0.7812,
+    0.4646
+   ],
+   [
+    0.7227,
+    0.5292
+   ],
+   [
+    0.6641,
+    0.6073
+   ],
+   [
+    0.5859,
+    0.7115
+   ],
+   [
+    0.5273,
+    0.774
+   ],
+   [
+    0.4883,
+    0.8229
+   ],
+   [
+    0.475,
+    0.8594
+   ],
+   [
+    0.4609,
+    0.9083
+   ],
+   [
+    0.4219,
+    0.9458
+   ],
+   [
+    0.3734,
+    0.9708
+   ],
+   [
+    0.3281,
+    0.9844
+   ],
+   [
+    0.2734,
+    0.975
+   ],
+   [
+    0.2344,
+    0.9385
+   ],
+   [
+    0.1812,
+    0.8562
+   ],
+   [
+    0.1391,
+    0.7708
+   ],
+   [
+    0.1156,
+    0.6875
+   ],
+   [
+    0.1086,
+    0.6354
+   ],
+   [
+    0.1133,
+    0.5833
+   ],
+   [
+    0.1328,
+    0.5417
+   ],
+   [
+    0.1672,
+    0.501
+   ],
+   [
+    0.2109,
+    0.4823
+   ],
+   [
+    0.2344,
+    0.4667
+   ],
+   [
+    0.275,
+    0.4375
+   ],
+   [
+    0.3906,
+    0.3333
+   ],
+   [
+    0.5,
+    0.2229
+   ],
+   [
+    0.5469,
+    0.1812
+   ]
+  ],
+  "author": "RuinDig/Yuki Uchida",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo-Game-Show-2025_0728.jpg"
  }
 }

@@ -32,6 +32,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Transparent objects: they write no depth and take the blur of what is behind them.
 - Composition: more distance between subject and background blurs it without any setting.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Call of Duty: Advanced Warfare gathers a circular 49-tap bokeh at half resolution over split foreground and background layers, sized by the largest circle of confusion in the tile and its neighbors, after a 9-tap bilateral prefilter that damps fireflies and before a 3x3 median; a small full-resolution filter is blended back so sharp areas stay sharp.
+
+Signs of the first-try version, to look for in a render or a run:
+- An out-of-focus object in front of a sharp one has a hard cut-out edge instead of bleeding over it
+- Bright points sparkle or leave single dots inside the bokeh disc
+- In-focus surfaces look soft because the whole frame comes from the half-resolution buffer
+
+Measured cost: 1.27 ms on Xbox One for a portrait shot, as reported in the 2014 talk.
+
+From [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare).
+
 ## Targets and checks
 
 Place a sharp object in front of a blurred wall and check that no halo appears around its silhouette; place a blurred object in front of a sharp one and check its edge is soft, not cut out. Print the CoC radius at the focus distance (must be 0) and at infinity (half of A * f / (zf - f), which is 12 px for the starting lens at 1080p). Pan the focus probe across an edge and check the focus distance eases over 0.1-0.3 s. Render a flat color with the pass on: it must not change. Time the pass at the target resolution and compare it with your budget. For scale: 1.27 ms on Xbox One for a portrait shot in Call of Duty: Advanced Warfare (2014), with the gather at half resolution. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -58,8 +71,8 @@ Do not use depth of field in VR: the eyes focus on their own and a blur that dis
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, a 49-tap gather at half resolution, and how a prefilter and a median remove the noise.
 - [Depth of Field: Bending Light](https://catlikecoding.com/unity/tutorials/advanced-rendering/depth-of-field/) (Jasper Flick (Catlike Coding), 2018). Builds the effect step by step with pictures: circle of confusion, bokeh kernel, half resolution, and separate foreground and background.
+- [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, a 49-tap gather at half resolution, and how a prefilter and a median remove the noise.
 - [Practical Post-Process Depth of Field, GPU Gems 3 chapter 28](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field) (Earl Hammon Jr. (Infinity Ward), 2007). The Call of Duty 4 technique: CoC from depth, downsampled blur, and the trick of blurring the near-field CoC so foreground blur spreads over sharp pixels behind it.
 - [Depth of Field: A Survey of Techniques, GPU Gems chapter 23](https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques) (Joe Demers (NVIDIA), 2004). The thin-lens circle of confusion formula and a survey of ray-traced, accumulation, layered and post-process methods with their artifacts.
 - [How To Fake Bokeh (And Make It Look Pretty Good)](https://therealmjp.github.io/posts/bokeh/) (Matt Pettineo, 2011). Sprite-scattered bokeh with code: how bright pixels become aperture-shaped discs and what it costs.

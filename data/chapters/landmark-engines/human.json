@@ -226,5 +226,329 @@
     "Texture filtering"
    ]
   ]
+ },
+ {
+  "slug": "saturn-quads",
+  "num": "493",
+  "name": "Sega Saturn's quads",
+  "level": "core",
+  "tagline": "Draw a 3D world out of bent sprites, and see which problems a triangle would not have had.",
+  "text": "The Sega Saturn drew its 3D with a chip made for sprites. Give VDP1 four screen corners and it pulls a picture to fit them. Sega called the result a ==distorted sprite==, and walls, roads and fighters are all built from them.\n\nA triangle renderer usually walks over the pixels of the screen and asks which texel each one shows. VDP1 goes the other way, called ==forward texture mapping==: it walks through the texture and plots lines of it across the four-cornered shape. Neighboring lines can leave holes, so the chip fills them in, and some pixels get written twice.\n\nWriting a pixel twice does no harm when the color is opaque. It ruins blending. A half-transparent quad mixes some pixels once and others twice, and Sega's manual says the result is not guaranteed. Some games gave up on see-through 3D. Others faked it with a ==mesh== pattern that leaves every other pixel empty and counts on the television's blur.\n\nThere is no depth buffer either, so the game sorts its quads from far to near and draws them in that order, the ==painter's algorithm==. Sega's SGL library did the sorting in software. The rivals drew triangles. Ezra Dreisbach, who programmed the Saturn, later counted its lack of them among the worst things about the machine.",
+  "sections": [
+   [
+    "Implementation example",
+    "Take a 32 × 32 texture and give it four corners on screen. Step down the texture's left and right sides, and for each step draw a line between the matching points, reading texels along the way. Now pull the two top corners together. Every texel row is still walked, so the narrow end plots many texels onto the same few pixels."
+   ],
+   [
+    "When to use it",
+    "Rebuild this renderer when you want the Saturn's own look or its failures, such as in a retro style or an emulator. For any other 3D, use your engine's triangles and a depth buffer."
+   ],
+   [
+    "Why it matters today",
+    "The choice of primitive reaches the whole pipeline: modeling tools, ports between machines, blending and visibility. Today's hardware settled on triangles, whose three corners are always flat and easy to sample from the screen side."
+   ],
+   [
+    "Common myths",
+    "“The Saturn could not do 3D.” It drew many 3D games. It asked for quads in the right order and careful use of its two video chips. “Quads are two triangles.” A forward-mapped quad warps its texture differently and writes some pixels twice."
+   ]
+  ],
+  "related": [
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ],
+   [
+    "triangle-to-pixel",
+    "From triangle to pixel"
+   ],
+   [
+    "billboarding",
+    "Billboards"
+   ],
+   [
+    "mode-7",
+    "Mode 7 and the road to the horizon"
+   ]
+  ]
+ },
+ {
+  "slug": "n64-rdp",
+  "num": "494",
+  "name": "Nintendo 64 and its 4 KB of texture memory",
+  "level": "core",
+  "tagline": "Smooth, correct textures, as long as every one of them fits through a 4 KB window.",
+  "text": "Next to a PlayStation, a Nintendo 64 game looks steady and soft. Its drawing chip, the ==RDP==, corrects textures for perspective, blends neighboring texels, can switch between mipmaps and keeps a depth buffer. Then it asks you to draw it all from 4 KB.\n\nThat memory is called ==TMEM==, and every textured triangle samples from it, never straight from main RAM. A 32 × 64 texture at 16 bits per texel fills it exactly. A 64 × 64 one is twice too big. Colors from a palette help, at 4 bits per texel, but the palette takes the upper half of the memory. Turning mipmaps on leaves about half the room for the largest image.\n\nTreat it as a ==texture cache== that you fill by hand. Loading takes bandwidth from main memory, so you load a tile and draw everything that uses it before loading the next. A picture larger than the memory has to be cut up, and the triangles with it, so that each one stays inside one piece.\n\nThis is where the console's look comes from. Small textures stretched over big walls turn to blur once filtered, and Super Mario 64 leaned on smooth vertex colors for much of its surfaces. Even the blur is special: the chip blends ==three texels== instead of the usual four, which leaves a faint diagonal pattern that artists had to draw around.",
+  "sections": [
+   [
+    "Implementation example",
+    "Count bytes as width × height × bits per texel ÷ 8. A 32 × 32 texture at 16 bits is 2,048 bytes, half the memory. The same size with a 16-color palette is 512 bytes of indices. A 64 × 64 texture at 4 bits is 2,048 bytes and fits beside its palette."
+   ],
+   [
+    "When to use it",
+    "Use these limits when you want the console's look or are writing for it. In a modern game the lesson to take is the habit: know the size of your fastest memory and arrange draws so that data is loaded once and used many times."
+   ],
+   [
+    "Why it matters today",
+    "Modern GPUs manage their texture caches for you, yet the same pattern decides speed: nearby samples are cheap, scattered ones are not. Mipmaps and atlases still exist to keep samples close together."
+   ],
+   [
+    "Common myths",
+    "“N64 textures look blurry because of the video output alone.” The output filter softens the picture, and the textures are also small because of the 4 KB limit and then filtered."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlases"
+   ],
+   [
+    "playstation-polygons",
+    "Why PlayStation textures wobble"
+   ],
+   [
+    "memory-bandwidth",
+    "Memory bandwidth"
+   ]
+  ]
+ },
+ {
+  "slug": "first-raycasters",
+  "num": "485",
+  "name": "Before Wolfenstein: Hovertank and Catacomb 3-D",
+  "level": "intro",
+  "tagline": "Cast two rays, then walk along the walls between them.",
+  "text": "In 1991 a PC could not fill the screen with arbitrary 3D polygons fast enough for an action game. id Software's answer in ==Hovertank One== was to draw only walls, standing on a square grid, always vertical. Each wall is then a flat shape with straight upright sides, and two corners describe it.\n\nThe surprise is in the released source. Hovertank does not cast one ray per screen column. It casts a ray at the right edge of the view and one at the left, then ==follows the wall== from the left hit, tile by tile, turning at corners, until it reaches the right one. The result is a short list of walls to draw, each in one solid color.\n\nCatacomb 3-D, later the same year, kept the wall follower and painted ==textures== on the walls. For every column it works out a height and which strip of the picture to show. Wolfenstein 3D, in 1992, changed how walls are found: it sends a ray through every column.\n\nFollowing walls does little work for a long flat corridor, and it is fragile. A hole in the map or a corner the code did not expect can send the walk the wrong way, and the source has an emergency exit for when the wall list overflows.",
+  "sections": [
+   [
+    "When to use it",
+    "Reach for a wall follower or a ray per column only in a renderer you write yourself for a grid map: a retro project, a tiny device, or a game that wants this exact look. In a general engine, build the maze as ordinary meshes."
+   ],
+   [
+    "Implementation example",
+    "Take a wall two tiles long, both the same color. The walk transforms its first corner, moves one tile along, sees the same color and keeps going, then transforms the far corner once. One wall with two corners covers both tiles. Paint the second tile a different color and the walk has to close the first wall at the joint and open another that shares that edge. A ray per column would test the grid once for every column the wall covers, whatever its color."
+   ],
+   [
+    "Why it matters today",
+    "The two methods are still the two choices: find the visible ==surfaces== and fill them, or ask each ==pixel column== what it sees. The first does work in proportion to the walls in view. The second does work in proportion to the resolution, is shorter to write and has no walk to get lost."
+   ],
+   [
+    "Timeline",
+    "1991|Softdisk publishes Hovertank One, id Software's first game seen from the driver's eye.\n1991|Catacomb 3-D adds textured walls and the player's hand on screen.\n1992|Wolfenstein 3D casts a ray for every screen column.\n2014|Flat Rock Software releases the source of Hovertank and Catacomb 3-D under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"Every early first-person game was a raycaster.\" Both of these cast rays only to find where the walk starts and ends, and to check the view. The walls come from following their edges."
+   ]
+  ],
+  "related": [
+   [
+    "raycast-rendering",
+    "Wolfenstein 3D and the grid maze"
+   ],
+   [
+    "build-portals",
+    "Build and the view through a door"
+   ],
+   [
+    "doom-renderer",
+    "Inside the DOOM renderer"
+   ]
+  ]
+ },
+ {
+  "slug": "descent-portals",
+  "num": "488",
+  "name": "Descent's six-axis portal engine",
+  "level": "deep",
+  "tagline": "Build the mine from six-sided rooms and you always know what is next door.",
+  "text": "In ==Descent== (Parallax, 1995) your ship flies and rolls in every direction through mine tunnels, so a floor plan with heights is no use. The whole level is built from ==segments==: six-sided blocks that can be bent out of shape while they stay convex.\n\nEach of the six sides is either rock or a door into a neighboring segment, and the segment stores that neighbor's number. That table is the whole visibility structure. Nothing is precomputed for the camera.\n\nDrawing starts in the segment you are in, with the whole screen as its ==window==. Every open side is projected to the screen, its bounding box is cut down to the parent's window, and if anything is left the neighbor joins the list with that smaller window. The walk goes outward level by level, then draws the list from the far end back.\n\nThe cost is in the building. Every space, however open, has to be assembled from connected blocks, and each frame walks them again. The game stops at a fixed depth and a fixed list length.",
+  "sections": [
+   [
+    "When to use it",
+    "Use connected convex cells for tight 3D spaces seen from any angle: tunnels, ship interiors, caves. It suits levels made from blocks in an editor, and games that also need to know which room each object is in."
+   ],
+   [
+    "Implementation example",
+    "The screen is 320 wide. An opening ahead projects to columns 100 to 180, so the next segment gets the window 100 to 180. Its side opening projects to 160 to 240, and only 160 to 180 survives. Later a second route reaches the same segment through columns 60 to 120. The list keeps one entry, widens its window to 60 to 180 and processes its exits again."
+   ],
+   [
+    "Why it matters today",
+    "==Cells and portals== are still how many engines cull interiors. The same table of neighbors answers other questions: which cell a moving object has entered, where a sound can travel and what the map should reveal."
+   ],
+   [
+    "Timeline",
+    "1994|A seven-level shareware demo goes out in December.\n1995|The full game ships for MS-DOS in March."
+   ],
+   [
+    "Common myths",
+    "\"A portal renderer draws each room once, through one opening.\" The same segment can be seen through two openings, so Descent merges their windows before drawing it."
+   ]
+  ],
+  "related": [
+   [
+    "portal-rendering",
+    "Portal rendering"
+   ],
+   [
+    "build-portals",
+    "Build and the view through a door"
+   ],
+   [
+    "quake-pvs-build",
+    "Building Quake's PVS"
+   ]
+  ]
+ },
+ {
+  "slug": "quake-pvs-build",
+  "num": "489",
+  "name": "Building Quake's PVS",
+  "level": "deep",
+  "tagline": "Two tools turn a pile of brushes into a list of what each room might see.",
+  "text": "Quake knows, for every small region of a level, which other regions could ever be seen from it. The game only reads that list. The work of making it happens before shipping, in two tools whose source id released: ==qbsp== and ==vis==.\n\nqbsp cuts the level with a BSP tree into convex ==leaves== and finds the ==portals==, the open polygons where one leaf meets the next. It then floods inward from outside the level. If the flood reaches a player or a monster, there is a hole somewhere: it writes a file tracing the ==leak==, and vis has nothing to work on until the level is sealed.\n\nvis follows chains of portals. Standing at one portal, it looks through the next, then through the next, narrowing the opening each time until nothing is left. Every leaf reached goes on the list.\n\nMichael Abrash, who worked on the engine, reports that the raw lists ran to several megabytes and came down to about 20 KB for a good-size level. Each leaf stores one bit per leaf, with runs of zeros squeezed out. The price is a build step, and a map that must be rebuilt when its walls move.",
+  "sections": [
+   [
+    "When to use it",
+    "Build one when a level is static, made of enclosed spaces, and the target cannot afford to work out occlusion every frame. The build time is paid on your machines, the lookup on the player's."
+   ],
+   [
+    "Implementation example",
+    "Take leaves numbered 0 to 23. Leaf 0 sees leaves 1, 2 and 17. As bits that is three bytes: 00000110, 00000000, 00000010. Quake keeps each nonzero byte and replaces a run of zero bytes with a zero and the length of the run, so the middle byte becomes two. In a short row that saves nothing. In a level with thousands of leaves, most bytes of a row are zero."
+   ],
+   [
+    "Why it matters today",
+    "Precomputed visibility is still offered for low-end targets, and the same offline habit of cells, portals, a conservative test and a compact table serves audio and network relevance. Quake itself used the list on the server to decide which entities to send."
+   ],
+   [
+    "Timeline",
+    "1996|Quake ships with visibility precomputed for its levels.\n1997|Michael Abrash's account of the design is collected in his Graphics Programming Black Book."
+   ],
+   [
+    "Common myths",
+    "\"The PVS removes everything hidden.\" It lists what might be seen from anywhere in the leaf. Abrash puts the typical overdraw that remains at about 50%, sometimes 150%."
+   ]
+  ],
+  "related": [
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ],
+   [
+    "descent-portals",
+    "Descent's six-axis portal engine"
+   ]
+  ]
+ },
+ {
+  "slug": "quake2-hardware-lightmaps",
+  "num": "490",
+  "name": "Quake II: from surface cache to GPU lightmaps",
+  "level": "deep",
+  "tagline": "Stop baking wall and light into one picture; let the card multiply two.",
+  "text": "Quake's software renderer multiplied a wall's texture by its lightmap on the CPU and kept the result in a cache. ==Quake II== (1997) shipped with OpenGL support, where the graphics card can do that multiply itself. Its GL renderer has no surface cache.\n\nWhen a level loads, the small lightmap of every wall, one sample per 16 texels, is packed into shared textures of 128 by 128. At draw time the card reads the wall texture on one ==texture unit== and the lightmap on a second, and multiplies them. On a card without multitexture the walls are drawn twice, the second pass blended over the first as a multiply.\n\nWhat the cache did for free now needs work. When a lamp flickers or a rocket lights a corridor, the CPU rebuilds that wall's lightmap and ==uploads== it again. A light that was switched changes its own patch in place. A passing light writes to a scratch texture, so the baked patch survives.\n\nThe software renderer shipped alongside, surface cache and all, so one game shows both designs.",
+  "sections": [
+   [
+    "When to use it",
+    "Keep surface color and baked light as separate textures whenever the hardware can sample both in one pass. It saves memory and lets one tiling texture serve many differently lit walls."
+   ],
+   [
+    "Implementation example",
+    "A wall 128 by 64 texels needs 9 by 5 light samples. Baking it into the color, as a cache does, builds 8,192 texels. Keeping them apart stores 45 samples beside one shared texture, and a flicker re-uploads only those 45."
+   ],
+   [
+    "Why it matters today",
+    "Albedo times lightmap is still how baked lighting is drawn. The habits around it also stayed: pack small maps into atlases, sort draws by texture and upload only what changed."
+   ],
+   [
+    "Timeline",
+    "1996|Quake ships with a software renderer and a surface cache.\n1997|Quake II ships with software and OpenGL renderers."
+   ],
+   [
+    "Common myths",
+    "\"Hardware made dynamic lights free.\" In Quake II the CPU still works out every changed lightmap; the card only does the multiply."
+   ]
+  ],
+  "related": [
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ],
+   [
+    "lightmaps",
+    "Lightmaps (baked lighting)"
+   ],
+   [
+    "texture-atlas",
+    "Texture atlas"
+   ],
+   [
+    "quake3-shaders-patches",
+    "Quake III shader scripts and Bézier patches"
+   ]
+  ]
+ },
+ {
+  "slug": "quake3-shaders-patches",
+  "num": "491",
+  "name": "Quake III shader scripts and Bézier patches",
+  "level": "deep",
+  "tagline": "Describe a surface in a text file, and a curve with nine points.",
+  "text": "In ==Quake III Arena== (1999) a level designer could make pulsing lava, a scrolling sign or a waving banner without touching engine code. A ==shader script== is a text file that lists passes: which texture, how it blends with what is already there, and how its coordinates or color change over time.\n\nThese are not the programs we call shaders today. They drive fixed-function OpenGL. The engine works out moving vertices, colors and texture coordinates on the CPU and draws the surface once per pass. When the card has two texture units, it folds a compatible pair of passes into one.\n\nThe second idea is the curved wall. A ==Bézier patch== is a grid of control points, three by three per piece. The game turns it into triangles when the level loads, adding rows until the flat pieces are close enough to the curve, and drops some again for patches far from the camera.\n\nBoth cost something. Each extra pass draws the same pixels again. Two neighboring patches that drop different rows open a ==crack== between them, and the loading code has to stitch them and force shared edges to agree.",
+  "sections": [
+   [
+    "When to use it",
+    "Put surface behavior in data when artists need many variations of a few operations. Use patches, or any mesh built at load from control points, when curves must be smooth on strong hardware and light on weak."
+   ],
+   [
+    "Implementation example",
+    "A curve from (0, 0) through control point (64, 64) to (128, 0) reaches height 32 at its middle, halfway to the control point. The straight chord stays at 0, so the error is 32 units, above a limit of 4: split. Each half then misses by 8 and splits again, and each quarter misses by 2 and stops. Two rounds of splitting have turned one chord into four flat pieces."
+   ],
+   [
+    "Why it matters today",
+    "Material files and material graphs keep the idea that a surface's look is data. Error-driven subdivision with a crack fix is still the core of terrain and tessellation."
+   ],
+   [
+    "Timeline",
+    "1999|Quake III Arena ships with shader scripts and curved surfaces.\n2005|id Software releases the source under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"The curve you see is the curve you hit.\" The collision code subdivides patches on its own, to its own tolerance, apart from the renderer's detail setting."
+   ]
+  ],
+  "related": [
+   [
+    "quake2-hardware-lightmaps",
+    "Quake II: from surface cache to GPU lightmaps"
+   ],
+   [
+    "splines",
+    "Splines: Bezier, Catmull-Rom and arc length"
+   ],
+   [
+    "fragment-shader",
+    "Fragment shader"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ]
+  ]
  }
 ]

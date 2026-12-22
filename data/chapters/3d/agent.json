@@ -328,7 +328,18 @@
    "History weight and clipping: trade trails for shimmer.",
    "Render resolution: a low upscaler input looks blurry whatever the AA.",
    "Dynamic lights and shadows: their own shimmer is not an edge problem."
-  ]
+  ],
+  "bar": {
+   "shipped": "The projection is jittered in a short repeating pattern, history is reprojected with a velocity buffer that samples the closest depth in a 3x3 neighborhood, the history color is clipped to what the current neighborhood allows, the blend keeps as much history as it can, and a little motion blur covers fast-moving places where the history is rejected.",
+   "tells": [
+    "Trails behind moving objects",
+    "Edges of moving silhouettes stay jagged",
+    "A shimmering or swimming still image",
+    "Fast turns that turn suddenly aliased",
+    "A soft picture with jitter visible in a still frame"
+   ],
+   "source": "Temporal Reprojection Anti-Aliasing in INSIDE"
+  }
  },
  "rasterization": {
   "prompt": "Normalize winding. Evaluate oriented edges at pixel centers in fixed-point integers. Accept a tie only on a top edge or a left edge. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.",
@@ -428,7 +439,16 @@
    "Material grouping: unsorted pixels run many shaders per tile.",
    "Vertex fetch: scattered reads in the resolve can cost more than the G-buffer saved.",
    "Gradients: a wrong derivative shows up as blur or noise at triangle borders."
-  ]
+  ],
+  "bar": {
+   "shipped": "The first pass writes only depth, cluster and triangle IDs; each material then runs once over the screen, limited to its own pixels by a material depth buffer and culled in coarse tiles so absent materials cost little, and texture derivatives are computed analytically from the triangle so mips do not break at triangle, seam and object edges.",
+   "tells": [
+    "Sparkling or blurry lines along silhouettes and UV seams",
+    "Material cost grows with the number of materials even when they are off screen",
+    "Blended or displaced surfaces are missing"
+   ],
+   "source": "A Deep Dive into Nanite Virtualized Geometry"
+  }
  },
  "bsp-trees": {
   "prompt": "Build a 2D BSP tree from a set of wall segments offline: pick a splitter (score = splits*8 + |front-back|), split any segment that straddles it, recurse until each leaf is convex. Store per node the plane and a bounding box per child. At runtime, traverse from the camera: visit the near child first, test the far child's box against the view frustum and a 1D 'covered columns' array, and stop once every screen column is covered. Use the same tree for point-in-leaf queries and segment-vs-world collision. Keep moving objects in a separate BVH or grid. Show a debug view of leaf ids and traversal order.",
@@ -467,6 +487,15 @@
    "Detail objects: keep small props out of the tree so they do not cut it.",
    "Moving parts: doors and lifts belong in a separate structure.",
    "Visibility bake: long compiles usually come from the PVS and lighting steps, not from the tree."
-  ]
+  ],
+  "bar": {
+   "shipped": "The level tree is walked front to back, whole subtrees outside the view are rejected by their bounds, and a potentially visible set computed offline for each leaf, stored as compressed bits, limits what is considered, so the worst view costs little more than the best; in Quake that set came to about 20 KB for a good-size level and typically left around 50 percent overdraw.",
+   "tells": [
+    "Frame time follows the size of the level instead of what is visible",
+    "The same pixels are drawn many times over in dense views",
+    "Rooms behind walls are still submitted"
+   ],
+   "source": "Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination"
+  }
  }
 }

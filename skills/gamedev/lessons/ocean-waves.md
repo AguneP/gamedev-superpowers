@@ -20,6 +20,17 @@ Use Gerstner for stylized water, mobile, lakes and bays, and anywhere gameplay n
 
 Do not build an FFT ocean for a pond, a lake seen from the shore, a river (use flow maps) or any camera that sees only a few waves: four Gerstner waves plus a scrolling normal map look the same there and cost almost nothing. Prefer Gerstner over FFT when you need exact CPU heights for floating objects in networked physics, a stylized look, or mobile hardware. Use FFT when the sea state is a feature: storms, wind-driven changes from calm to rough, a horizon full of swell. If the engine already ships water (HDRP Water, the Unreal Water plugin), take it and replace it only for a missing feature.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- wave spectrum and wind: the character of the sea
+- number of cascades and FFT size: repetition and detail against cost
+- horizontal displacement: sharp crests against rounded swell
+- foam from folding: where whitecaps form and how long they stay
+- shading, Fresnel, reflection and subsurface: whether it reads as water
+- mesh density and level of detail: silhouette near and aliasing far
+
 ## Shipping bar
 
 What a shipped version does that a first working version leaves out: Sea of Thieves simulates the surface with the FFT method from Tessendorf. It blends a deep-water colour with a sub-surface colour by view angle, sun direction and a wave-peak mask taken from the FFT choppiness offsets. Foam forms at wave peaks and around objects that cut the surface (found by depth comparison), and the foam buffer is blurred with feedback so the foam disperses.
@@ -76,3 +87,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [GodotOceanWaves](https://github.com/2Retr0/GodotOceanWaves) (2Retr0, 2024). A complete Godot 4 FFT ocean in compute shaders: JONSWAP and TMA spectra, directional spread and swell, Stockham FFT, cascades with an update-rate control, Jacobian foam and spray particles. The README explains each choice.
 - [Water system simulation (HDRP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/water-water-system-simulation.html) (Unity Technologies, 2025). Swell and ripple bands, distant and local wind, Chaos as the inverse of directionality, Patch versus Grid, and scripting queries for buoyancy.
 - [Simulating Waves Using the Water Waves Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine) (Epic Games, 2025). The Gerstner model in the Water plugin: Num Waves, wavelength and amplitude ranges with falloff, wind angle and spread, small and large wave steepness, and where to add your own wave model.
+
+Shipped games:
+
+- **Atlas**: An FFT ocean that depends only on time and the wave spectrum gives every machine the same surface. Four frequency bands use small FFTs, and the large waves distort the small tiles enough to hide their repeats. [Wakes, Explosions and Lighting: Interactive Water Simulation in 'Atlas'](https://www.youtube.com/watch?v=Dqld965-Vv0)

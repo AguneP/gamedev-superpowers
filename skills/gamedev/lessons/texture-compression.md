@@ -54,3 +54,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Block Compression](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression) (Microsoft). Choose a block layout for color, alpha or two independent signals.
 - [ASTC Format Overview](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md) (Arm). Compare footprints, weights and partitions in one 128-bit block.
 - [Block compression](https://learn.microsoft.com/en-us/windows/win32/direct2d/block-compression) (Microsoft). Work through endpoints and selectors in a BC1 block.
+- [Adaptive Scalable Texture Compression](https://diglib.eg.org/handle/10.2312/EGGH.HPG12.105-114) (Jørn Nystad, Anders Lassen, Andy Pomianowski, Sean Ellis, Tom Olson, 2012). The paper behind ASTC: how sparse weights and a procedural partition function let one format step from 8 bits per pixel to under 1.

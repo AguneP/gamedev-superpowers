@@ -50,3 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [erodr](https://github.com/henrikglass/erodr) (Henrik Glass, 2019). A small C implementation of Beyer's droplet algorithm, with a link to Beyer's 2015 thesis that describes it.
 - [The synthesis and rendering of eroded fractal terrains](https://doi.org/10.1145/74333.74337) (F. Kenton Musgrave, Craig E. Kolb, Robert S. Mace, 1989). The first erosion of fractal terrain in graphics: hydraulic and thermal erosion on a grid, and why noise alone looks wrong.
 - [Fast Hydraulic Erosion Simulation and Visualization on GPU](https://inria.hal.science/inria-00402079) (Xing Mei, Philippe Decaudin, Bao-Gang Hu, 2007). Grid-based shallow-water erosion on the GPU, fast enough to edit interactively. The method to use for rivers and lakes.
+
+Shipped games:
+
+- **Halo Wars**: McAnlis put hydraulic erosion in the terrain editor: millions of simulated raindrops move downhill, picking up and dropping dirt. Artists can erode a selected area and get masks back to texture it with. [The Terrain of Halo Wars](https://www.youtube.com/watch?v=In1wzUDopLM)

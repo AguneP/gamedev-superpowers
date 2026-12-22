@@ -13,6 +13,30 @@ Track what a probe can see as a room changes. Background for people (explanation
 
 Use baked lightmaps when geometry and lighting never change.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Trace representation: distance fields are cheap and coarse, hardware rays match the meshes and suffer under overlapping instances.
+- Lighting cache and its update budget: how fast indirect light follows a change.
+- Rays per pixel and spatial and temporal reuse: noise against lag.
+- Geometry thickness: walls thinner than the representation leak.
+- Screen traces in front of the world trace: fine contact detail, lost at the screen edges.
+- Emissive size: small bright emitters are the hardest source of noise.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Lumen traces rays against a simplified scene and looks up lighting from a surface cache that holds material and lighting on cards, updated under a fixed budget each frame and fed back into itself for multiple bounces; a final gather traces few rays adaptively and reuses them across neighbors and frames.
+
+Signs of the first-try version, to look for in a render or a run:
+- Light bleeds through walls or appears inside sealed rooms
+- Splotches that boil on indoor walls lit mostly by bounce
+- Indirect light stays for seconds after the lamp that made it is off
+
+Measured cost: Final gather tracing alone took 0.94 to 1.83 ms with software tracing on PS5 at 1080p across three Epic demos.
+
+From [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf).
+
 ## Targets and checks
 
 Close a door and plot leak intensity and frames to settle. Check probes inside geometry before raising ray count. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
@@ -39,3 +63,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [RTXGI-DDGI](https://github.com/NVIDIAGameWorks/RTXGI-DDGI) (NVIDIA). Inspect probe update shaders and visibility weighting.
 - [Lumen: Real-time Global Illumination in Unreal Engine 5](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf) (Daniel Wright et al., 2022). Compare the surface cache with the screen probes used in the final gather.
 - [Lumen Technical Details](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine) (Epic Games). Find uncovered surfaces and compare tracing modes.
+
+Shipped games:
+
+- **Fortnite Battle Royale**: Lumen computes global illumination and reflections in real time, within an average budget of 4 ms at 60 fps on next-generation consoles, at an average internal resolution of 55 to 60% of 4K. [Lumen brings real-time global illumination to Fortnite Battle Royale Chapter 4](https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4)

@@ -627,5 +627,161 @@
    "url": "https://inria.hal.science/inria-00402079",
    "why": "Grid-based shallow-water erosion on the GPU, fast enough to edit interactively. The method to use for rivers and lakes."
   }
+ ],
+ "constraint-level-gen": [
+  {
+   "kind": "paper",
+   "title": "Answer Set Programming for Procedural Content Generation: A Design Space Approach",
+   "by": "Adam M. Smith, Michael Mateas",
+   "year": 2011,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "url": "https://adamsmith.as/papers/tciaig-asp4pcg.pdf",
+   "why": "The method: describe the space of content as a program, then narrow it with constraints, with worked maze examples and timings.",
+   "first": true
+  },
+  {
+   "kind": "book-chapter",
+   "title": "ASP with applications to mazes and levels",
+   "by": "Mark J. Nelson, Adam M. Smith",
+   "venue": "Procedural Content Generation in Games, chapter 8",
+   "url": "https://www.pcgbook.com/chapter08.pdf",
+   "why": "A free tutorial from choice rules to dungeon levels with runnable clingo code."
+  },
+  {
+   "kind": "paper",
+   "title": "A Case Study of Expressively Constrainable Level Design Automation Tools for a Puzzle Game",
+   "by": "Adam M. Smith, Erik Andersen, Michael Mateas, Zoran Popović",
+   "year": 2012,
+   "venue": "FDG 2012",
+   "url": "https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf",
+   "why": "Refraction's puzzle tools built twice, by hand and with a solver, with code size and timings for both."
+  },
+  {
+   "kind": "paper",
+   "title": "Quantifying over Play: Constraining Undesirable Solutions in Puzzle Design",
+   "by": "Adam M. Smith, Eric Butler, Zoran Popović",
+   "year": 2013,
+   "venue": "FDG 2013",
+   "url": "https://grail.cs.washington.edu/wp-content/uploads/2015/08/smith2013qop.pdf",
+   "why": "Why a solvable puzzle can still be broken by a shortcut, and how to forbid every unwanted solution."
+  },
+  {
+   "kind": "code",
+   "title": "clingo",
+   "by": "Potassco",
+   "url": "https://potassco.org/clingo/",
+   "why": "The solver most ASP level generators are prototyped with."
+  },
+  {
+   "kind": "talk",
+   "title": "Beyond WaveFunctionCollapse: Constraint-Based Tile Map Generation and Editing",
+   "by": "Seth Cooper",
+   "year": 2023,
+   "venue": "GDC 2023",
+   "url": "https://www.gdcvault.com/play/1028925/AI-Summit-Beyond-WaveFunctionCollapse-Constraint",
+   "why": "General solvers for tile maps: constraints learned from examples, placement and reachability, infilling and repair."
+  }
+ ],
+ "mission-space-grammars": [
+  {
+   "kind": "paper",
+   "title": "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games",
+   "by": "Joris Dormans",
+   "year": 2010,
+   "venue": "PCGames workshop",
+   "url": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf",
+   "why": "The idea with its rules: graph grammars for the mission, shape grammars for the space and how one drives the other.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Dungeon Generation in Unexplored",
+   "by": "Boris the Brave",
+   "year": 2021,
+   "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "why": "The shipped generator step by step: the grid, the cycles, key links, late resolution and the number of rules."
+  },
+  {
+   "kind": "article",
+   "title": "Unexplored's Secret: 'Cyclic Dungeon Generation'",
+   "by": "Tommy Thompson",
+   "year": 2021,
+   "url": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+   "why": "Why loops make better levels than trees, and the many shapes a lock and key can take."
+  },
+  {
+   "kind": "paper",
+   "title": "Generating Missions and Spaces for Adaptable Play Experiences",
+   "by": "Joris Dormans, Sander Bakkes",
+   "year": 2011,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "doi": "10.1109/TCIAIG.2011.2149523",
+   "why": "The journal version, which also adapts the generated level to a model of the player."
+  },
+  {
+   "kind": "talk",
+   "title": "Practical Procedural Generation for Everyone",
+   "by": "Kate Compton",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+   "why": "Grammars among the other basic generators, with replacement grammars for dungeons from about 12:18.",
+   "where": "12:18"
+  }
+ ],
+ "text-grammars": [
+  {
+   "kind": "paper",
+   "title": "Tracery: An Author-Focused Generative Text Tool",
+   "by": "Kate Compton, Ben Kybartas, Michael Mateas",
+   "year": 2015,
+   "venue": "ICIDS 2015",
+   "doi": "10.1007/978-3-319-27036-4_14",
+   "why": "What a grammar tool for writers needs: portable data, modular lists and authoring by adding."
+  },
+  {
+   "kind": "code",
+   "title": "Tracery",
+   "by": "Kate Compton",
+   "url": "https://github.com/galaxykate/tracery",
+   "why": "The library and its README: the JSON format, saved variables and modifiers, with examples.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Making Interactive Fiction: Using Generative Prose",
+   "by": "Bruno Dias",
+   "year": 2018,
+   "venue": "sub-Q",
+   "url": "https://sub-q.com/making-interactive-fiction-using-generative-prose/",
+   "why": "The work behind Voyageur's generated prose and when generated text is worth it."
+  },
+  {
+   "kind": "article",
+   "title": "Bowls of Oatmeal and Text Generation",
+   "by": "Emily Short",
+   "year": 2016,
+   "url": "https://emshort.blog/2016/09/21/bowls-of-oatmeal-and-text-generation/",
+   "why": "How to make variation matter by tying it to what the player did."
+  },
+  {
+   "kind": "paper",
+   "title": "A Prototype Quest Generator Based on a Structural Analysis of Quests from Four MMORPGs",
+   "by": "Jonathon Doran, Ian Parberry",
+   "year": 2011,
+   "venue": "PCGames workshop",
+   "url": "https://ianparberry.com/pubs/pcg2011.pdf",
+   "why": "The motives, strategies and actions behind hundreds of real quests, written as a grammar."
+  },
+  {
+   "kind": "talk",
+   "title": "Practical Procedural Generation for Everyone",
+   "by": "Kate Compton",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=WumyfLEa6bU",
+   "why": "Grammars at about 11:14 and the oatmeal problem at about 24:46.",
+   "where": "11:14, 24:46"
+  }
  ]
 }

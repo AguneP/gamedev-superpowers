@@ -1189,5 +1189,97 @@
     "GPU-driven rendering"
    ]
   ]
+ },
+ {
+  "slug": "tile-based-gpus",
+  "num": "495",
+  "name": "Tile-based GPUs: what to load and store",
+  "level": "core",
+  "tagline": "On a phone, say what each pass needs to read and keep, or pay for whole screens nobody looks at.",
+  "text": "Your scene runs well on a desktop and, on a phone or a standalone headset, loses milliseconds before drawing anything interesting. Often the GPU is copying a whole screen into itself at the start of a pass, and writing a depth buffer back that nothing will ever read.\n\nA mobile GPU usually works in ==tiles==. It first finds which triangles touch each small square of the screen, then finishes one square at a time in a little memory next to the shader cores. Arm's Mali uses 16 × 16 pixel tiles. Blending and depth tests happen in that memory, so they are cheap. Only the trip to and from main memory costs power and time.\n\nYou control that trip for every attachment, the color, depth and stencil images a pass draws into. The ==load action== says what to fetch before the pass: the old contents, a clear color, or nothing. The ==store action== says what to write after it: keep it, or throw it away. Depth usually ends as throw it away. A forgotten setting looks correct on screen and only shows up in a profiler.\n\nThe same rule shapes ==MSAA==. The extra samples can be averaged in tile memory and only the finished pixels written out. Resolve them in a separate step instead and every sample goes to memory and back. Splitting one pass into two has the same effect, which is why extra full-screen passes hurt much more here than on a desktop card.",
+  "sections": [
+   [
+    "Implementation example",
+    "Meta shows a profile of a 1216 × 1344 eye buffer that loads and stores what it does not need. Loading color and depth takes about 1.5 ms of a 10.6 ms surface, and storing depth and stencil another 0.9 ms. Clear or invalidate at the start, discard depth at the end, and those lines shrink."
+   ],
+   [
+    "When to use it",
+    "Check load and store actions on any game that runs on phones, standalone headsets or other tile-based hardware, and again whenever you add a camera, a render texture or a post-processing pass."
+   ],
+   [
+    "Why it matters today",
+    "Clearing is often skipped on desktop to save work. On a tiler a clear or an invalidate is what tells the driver not to fetch the old image, so the habit has to be reversed."
+   ],
+   [
+    "Common mistakes",
+    "Leaving depth set to store because it is the default. Resolving MSAA as its own pass. Copying the screen mid-frame for one effect, which forces a store and a load. Keeping a transient image as a real allocation in memory."
+   ]
+  ],
+  "related": [
+   [
+    "memory-bandwidth",
+    "Memory bandwidth"
+   ],
+   [
+    "anti-aliasing",
+    "Anti-aliasing"
+   ],
+   [
+    "post-stack",
+    "Post-processing stack"
+   ],
+   [
+    "gpu-frame-captures",
+    "GPU frame captures"
+   ],
+   [
+    "vr-frame-budget",
+    "VR frame budget"
+   ]
+  ]
+ },
+ {
+  "slug": "visibility-buffer-materials",
+  "num": "532",
+  "name": "Visibility buffer material resolve",
+  "level": "deep",
+  "tagline": "run artists' material graphs from triangle IDs, one material at a time",
+  "text": "A visibility buffer tells you which triangle each pixel shows. It does not tell you how to run the two hundred materials your artists built, each a graph that compiled to its own shader. A compute pass cannot switch shaders per pixel.\n\nSo the pixels are sorted. In John Hable's version, one pass counts the pixels of each material, a ==prefix sum== gives each material a range in one list, a second pass writes the pixel positions into it, and then every material gets one ==indirect dispatch== over its own pixels and writes a normal G-buffer. Unreal's Nanite of 2021 reached the same goal another way, turning material ID into a depth value and drawing screen tiles per material with an equals test.\n\nThe second problem is texture blur and shimmer. A pixel shader gets mip levels free by comparing neighbors in a ==2x2 quad==. Here the neighbor may be another triangle or another material, so the shader computes ==analytic derivatives== from the triangle and carries them through every node that leads to a texture read.\n\nThe prize is that quad cost. Small triangles make hardware run the material several times per pixel. In Hable's test on an RTX 3070 at 1080p, with triangles around a pixel, the passes that differ took 4.34 ms against 6.43 ms for deferred. With huge triangles the visibility path was the slower one.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when dense geometry makes the material pass run on many helper pixels, and materials are expensive enough to matter. Measure quad overdraw first: with triangles of many pixels and simple materials, the classification passes and vertex fetches are pure cost. Every vertex that reaches the screen, deformed ones included, must sit in buffers a compute shader can read, and the engine needs to generate derivative code for material graphs. The fixed cost weighs most on weak GPUs. Hardware MSAA users and tile-based mobile GPUs have other options that may serve them better."
+   ],
+   [
+    "Implementation example",
+    "```\n// 1. classify\nfor each pixel: count[materialOf(visibility[pixel])] += 1\nstart = prefixSum(count)\nfor each pixel: list[start[m] + atomicAdd(written[m], 1)] = pixel\n\n// 2. resolve, one indirect dispatch per material, in its own compiled shader\npixel = list[start[m] + threadIndex]\ntri   = fetchTriangle(visibility[pixel])      // indices and vertices from buffers\nbary, dbary_dx, dbary_dy = barycentrics(tri, pixel)\nuv, duv_dx, duv_dy = interpolate(tri.uv, bary, dbary_dx, dbary_dy)\n\n// every operation between uv and a sample applies the chain rule\nuv2 = uv * tiling;   d2x = duv_dx * tiling;   d2y = duv_dy * tiling\nalbedo = tex.SampleGrad(sampler, uv2, d2x, d2y)\nwriteGBuffer(pixel, ...)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Differencing neighboring pixels to find the mip, which blurs or sparkles along every triangle edge. Tiling or offsetting a texture coordinate in the graph without applying the same operation to its derivatives. A texture that supplies the coordinate of another texture: it needs derivatives too, and costs extra samples. Wrong barycentric gradients, which look almost right: Hable's first published function had them and was corrected by others. Judging the technique on a scene of big quads, or on a fast GPU only."
+   ]
+  ],
+  "related": [
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "virtualized-geometry",
+    "Virtualized geometry (Nanite)"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "variable-rate-shading",
+    "Variable rate shading"
+   ]
+  ]
  }
 ]

@@ -18,6 +18,28 @@ Use clustered forward shading (Forward+) when a scene has dozens to thousands of
 
 Don't build a custom clustered renderer inside Unity, Unreal, or Godot when the engine's built-in Forward+ or deferred path already ships one. Don't use clustering for fewer than ~8 dynamic lights where a simple forward loop is faster and simpler.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Grid dimensions and depth slicing: how many false lights each cluster carries.
+- Light radius: overlap is what makes lists long.
+- What goes in the lists: decals and reflection probes can share them.
+- Where the lists are built: CPU jobs or a compute pass.
+- Cap per cluster: overflow drops lights and shows as square patches.
+- Shading path: forward keeps transparency and MSAA, deferred avoids overdraw cost.
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: idTech 666 (DOOM, 2016) voxelizes lights, decals and environment probes on the CPU, one job per depth slice with logarithmic slicing, into a 16 by 8 by 24 grid; each cluster stores an offset and counts, and opaque and transparent surfaces read the same lists. Its hotspot case is about 300 lights and 1.2 thousand decals.
+
+Signs of the first-try version, to look for in a render or a run:
+- Square patches where lighting changes along cluster boundaries when the camera moves
+- Transparent surfaces and particles lit differently from the opaque geometry behind them
+- Frame time follows the number of lights in the level instead of the number near each pixel
+
+From [The devil is in the details: idTech 666](https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf).
+
 ## Targets and checks
 
 Toggle a cluster-count heatmap and assert overflowCount stays 0 on the heaviest camera angle in the scene. Verify exponential slice indices increase monotonically from near to far without NaN on right-handed viewZ. Confirm every local light has a finite culling radius and that screenshots match an uncapped brute-force reference within floating-point tolerance. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).

@@ -64,3 +64,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Example-based model synthesis](https://doi.org/10.1145/1230100.1230119) (Paul Merrell, 2007). The earlier technique that WFC reimplements, aimed at 3D models. Read it to see which ideas are old and which are Gumin's.
 - [WaveFunctionCollapse is constraint solving in the wild](https://doi.org/10.1145/3102071.3110566) (Isaac Karth, Adam M. Smith, 2017). Places WFC in the constraint solving literature, so you can reuse known tricks such as better ordering and backtracking.
 - [How Townscaper Works: A Story Four Games in the Making](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making) (Tommy Thompson, 2021). Follows Stålberg from Bad North to Townscaper and shows how the same idea moved from a square grid to irregular grids.
+
+Shipped games:
+
+- **Bad North**: The island is collapsed from about 300 modules, starting with rules such as sky around the outside and water at the bottom. Each module carries a simple idea of how it can be walked, a heuristic keeps the walkable area growing, and islands without enough beach are discarded. [Wave Function Collapse in Bad North](https://www.youtube.com/watch?v=0bcZb-SsnrA)
