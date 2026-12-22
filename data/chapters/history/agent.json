@@ -269,5 +269,38 @@
    "Art in the source picture: converging lines and row spacing sell the depth that offsets alone cannot",
    "Sprites on top: objects that must move by their own amount"
   ]
+ },
+ "ega-smooth-scrolling": {
+  "prompt": "For a scrolling layer too expensive to redraw whole, keep a render target or texture one tile larger than the view in each axis and address it as a ring. Store the camera in sub-pixel units. Each frame set the display offset to the camera position modulo the buffer size, snapped to whole screen pixels, and draw only the rows and columns that entered since the last frame, however many there are. If the jump is at least the buffer size, redraw everything. Track the rectangles that moving objects covered in the last frame and restore them from the background before drawing the objects again; with two or more buffers, track this per buffer. Log tiles drawn per frame.",
+  "symptoms": [
+   "Scrolling stutters in steps of one tile",
+   "A new column pops in at the screen edge",
+   "Sprites leave trails on a scrolling background",
+   "Redrawing the tile map every frame is too slow"
+  ],
+  "engines": {
+   "unity": "Let Tilemap draw ordinary levels. For pixel-art scrolling use the Pixel Perfect Camera in URP. For a cached layer, draw into a RenderTexture and offset its UVs.",
+   "unreal": "Use Paper 2D tile maps for ordinary levels. For a cached layer, draw into a render target and move the UVs in the material.",
+   "godot": "Let TileMapLayer draw ordinary levels, and turn on rendering/2d/snap/snap_2d_transforms_to_pixel for pixel art. For a cached layer, use a SubViewport that is not cleared and scroll its UVs."
+  },
+  "vr": "Do not snap a world-locked view to whole pixels in a headset. Head motion needs full rendering each frame; keep this technique for flat panels.",
+  "avoid": "Do not build a dirty-rectangle cache on a GPU that draws the whole tile map in a fraction of the frame. Measure first. It also buys little when most tiles animate or lighting changes the whole screen.",
+  "verify": "Scroll in all four directions and diagonally at odd speeds, including jumps longer than the buffer. Compare every frame with a full redraw pixel by pixel, and confirm that a still camera draws no tiles.",
+  "terms": [
+   "EGA",
+   "adaptive tile refresh",
+   "CRTC start address",
+   "pel panning",
+   "dirty tiles",
+   "Commander Keen"
+  ],
+  "levers": [
+   "Camera speed: how many new strips enter per frame",
+   "Tile size: larger tiles cross less often and cost more each",
+   "Buffer margin: how far the view can move before anything is drawn",
+   "Number of moving objects: each one dirties background",
+   "Number of buffers: stops flicker and multiplies memory and repair work",
+   "Pixel snapping: trades smoothness for sharpness"
+  ]
  }
 }

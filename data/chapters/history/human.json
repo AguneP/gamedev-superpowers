@@ -350,5 +350,49 @@
     "Tiles and sprites"
    ]
   ]
+ },
+ {
+  "slug": "ega-smooth-scrolling",
+  "num": "486",
+  "name": "Smooth scrolling on EGA PCs",
+  "level": "core",
+  "tagline": "Move the window, then redraw only the tiles that changed.",
+  "text": "An EGA screen of 320 by 200 pixels in 16 colors is 32,000 bytes, spread over four planes. A PC of the Commander Keen years could not rewrite all of it for every step of a scroll, and it had no tile hardware like a console to do the job.\n\nWhat the card did have was a ==start address==, which says where in video memory the picture begins, and ==pel panning==, which shifts it by a few pixels more. Draw a picture larger than the screen, then move those two registers and the view slides without a single pixel being written.\n\nThe buffer runs out after one tile. In ==Keen Dreams== the engine then moves its screens by one tile in memory and draws only the new row or column. Under that, only what changed is repaired: an animated tile, or the patch a sprite stood on, copied from a clean third screen.\n\nThe bill is memory and care. There are three screens in video memory, and the trick leans on the address wrapping around at the end of 64 KB. Some later cards did not wrap, so the code carries a fallback that copies the whole screen back.",
+  "sections": [
+   [
+    "When to use it",
+    "Use the idea when redrawing the whole layer costs too much and the view moves less than a tile per frame: a huge tile world on a weak target, a terrain or clipmap texture that follows the player, or a retro renderer."
+   ],
+   [
+    "Implementation example",
+    "Keep a buffer one tile wider and taller than the view: 21 by 14 tiles of 16 pixels in Keen Dreams, of which 20 by 13 are on screen. The camera sits 37 pixels into the level. That is 2 whole tiles and 5 pixels: the buffer starts at tile 2 and the display is offset by 5. Move to 47 pixels and only the offset changes. At 48 the camera enters tile 3, so the buffer's start moves one tile on and a single new column is drawn."
+   ],
+   [
+    "Why it matters today",
+    "The same plan drives any scrolling cache: treat the texture as a ==ring==, move the offset and fill in only the strip that came into view. Virtual texturing and terrain clipmaps reuse work for the same reason."
+   ],
+   [
+    "Timeline",
+    "1984|IBM introduces the EGA card.\n1990|A demo of smooth scrolling on a PC leads to Commander Keen, released that December.\n2014|The source of Keen Dreams is released under the GPL."
+   ],
+   [
+    "Common myths",
+    "\"Every Keen game scrolled the same way.\" John Carmack has said the second trilogy used a better method than the first: keep panning and let the screen wrap around video memory. Keen Dreams, whose source you can read, works that way."
+   ]
+  ],
+  "related": [
+   [
+    "tiles-and-sprites",
+    "Tiles and sprites"
+   ],
+   [
+    "line-and-column-scroll",
+    "Mega Drive line and column scroll"
+   ],
+   [
+    "racing-the-beam",
+    "Racing the beam"
+   ]
+  ]
  }
 ]

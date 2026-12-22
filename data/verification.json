@@ -19422,5 +19422,69 @@
   "final": "https://github.com/CatacombGames/Catacomb3D/blob/master/C3_SCALE.C",
   "blocked": false,
   "page_title": "Catacomb3D/C3_SCALE.C at master · CatacombGames/Catacomb3D · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Enhanced_Graphics_Adapter": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Enhanced_Graphics_Adapter",
+  "blocked": false,
+  "page_title": "Enhanced Graphics Adapter - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Adaptive_tile_refresh": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Adaptive_tile_refresh",
+  "blocked": false,
+  "page_title": "Adaptive tile refresh - Wikipedia"
+ },
+ "https://www.youtube.com/watch?v=E2MIpi8pIvY": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=E2MIpi8pIvY",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/keendreams/keen/blob/master/id_vw_ae.asm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_vw_ae.asm",
+  "blocked": false,
+  "page_title": "keen/id_vw_ae.asm at master · keendreams/keen · GitHub"
+ },
+ "https://cosmodoc.org/topics/assembly-drawing-functions/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cosmodoc.org/topics/assembly-drawing-functions/",
+  "blocked": false,
+  "page_title": "Assembly Drawing Functions | Cosmodoc"
+ },
+ "https://fabiensanglard.net/ega/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/ega/",
+  "blocked": false,
+  "page_title": "Commander Keen's Adaptive Tile Refresh"
+ },
+ "https://github.com/keendreams/keen/blob/master/id_rf_a.asm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_rf_a.asm",
+  "blocked": false,
+  "page_title": "keen/id_rf_a.asm at master · keendreams/keen · GitHub"
+ },
+ "https://github.com/keendreams/keen/blob/master/id_rf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_rf.c",
+  "blocked": false,
+  "page_title": "keen/id_rf.c at master · keendreams/keen · GitHub"
  }
 }

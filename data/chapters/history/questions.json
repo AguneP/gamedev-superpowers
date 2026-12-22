@@ -212,5 +212,34 @@
     "why": "Columns are 16 pixels wide, so the step between neighbors is what shows. A small difference between them hides it."
    }
   ]
+ },
+ "ega-smooth-scrolling": {
+  "question": "Your scrolling cache looks right at walking speed, but a fast dash leaves bands of old level on screen. What do you check first?",
+  "answers": [
+   "That every row and column which entered is drawn",
+   "That the display offset is snapped to whole pixels",
+   "That sprites are restored before they are redrawn"
+  ],
+  "why": "A dash can cross more than one tile in a frame. Code that draws one strip per crossing leaves the others stale.",
+  "practice": [
+   {
+    "question": "A game draws its whole tile map in a small part of the frame on the slowest target. Should you add a scrolling cache?",
+    "answers": [
+     "Leave the full redraw and spend the time elsewhere",
+     "Add the cache now so later levels have headroom",
+     "Add the cache for the background layer alone"
+    ],
+    "why": "A cache adds wrap, repair and invalidation bugs. It earns that only when a measurement shows the redraw matters."
+   },
+   {
+    "question": "With two buffers flipping, a moving sprite leaves a ghost on every other frame. What is the likely cause?",
+    "answers": [
+     "Its old rectangle is restored in only one buffer",
+     "The display offset is set before the buffers flip",
+     "The background copy is taken from the wrong tile"
+    ],
+    "why": "Each buffer was last drawn two frames ago, so each needs its own record of what to repair."
+   }
+  ]
  }
 }
