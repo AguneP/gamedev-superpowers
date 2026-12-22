@@ -123,6 +123,15 @@
    "venue": "GDC 2016",
    "url": "https://gdcvault.com/play/1023109/Optimizing-the-Graphics-Pipeline-With",
    "why": "Culling and compacting triangles in compute before they reach the fixed-function pipeline, the GPU-side half of cutting draw and geometry cost."
+  },
+  {
+   "kind": "talk",
+   "title": "Rendering the Hellscape of Doom Eternal",
+   "by": "Jean Geffroy, Yixin Wang and Axel Gneiting",
+   "year": 2020,
+   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf",
+   "why": "How a shipped 60 fps shooter merged geometry and culled triangles on the GPU to get rid of most opaque draw calls."
   }
  ],
  "frustum-culling": [
@@ -1410,6 +1419,15 @@
    "venue": "Journal of Computer Graphics Techniques 12(2)",
    "url": "https://jcgt.org/published/0012/02/01/paper-lowres.pdf",
    "why": "Measures how the way a mesh is cut into meshlets changes render time, from 70 thousand to 39 million triangles; local, greedy builders come out ahead on the NVIDIA hardware tested."
+  },
+  {
+   "kind": "article",
+   "title": "How Northlight makes Alan Wake 2 shine",
+   "by": "Remedy Entertainment",
+   "year": 2023,
+   "venue": "Remedy blog",
+   "url": "https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine",
+   "why": "A shipped game's short account of its mesh shader pipeline with mesh and meshlet culling."
   }
  ],
  "virtualized-geometry": [

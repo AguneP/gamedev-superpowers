@@ -358,6 +358,15 @@
    "venue": "Vulkan Samples (GitHub)",
    "url": "https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html",
    "why": "A runnable Vulkan sample that moves a compute post pass to a second queue beside fragment work, with queue family ownership transfers, and reports a modest measured win (21.8 ms against 22.9 ms)."
+  },
+  {
+   "kind": "talk",
+   "title": "Strand-based hair and fur in Indiana Jones and the Great Circle",
+   "by": "Sergei Kulikov",
+   "year": 2025,
+   "venue": "SIGGRAPH, Advances in Real-Time Rendering",
+   "url": "https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf",
+   "why": "A shipped feature split between the graphics and compute queues, with its timings with async compute off."
   }
  ],
  "gpu-radix-sort": [
