@@ -61,6 +61,13 @@
    "why": "The rules and the reasons behind them: no specific promises, no tech demos, no finished games, and the questions your store page has to answer."
   },
   {
+   "kind": "docs",
+   "title": "User Reviews (Steamworks Documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/reviews",
+   "why": "What happens to early access reviews after release: they stay and are marked, while recent reviews get the prominent places."
+  },
+  {
    "kind": "article",
    "title": "Offworld Trading Company Early Access Postmortem",
    "by": "Soren Johnson, Mohawk Games",

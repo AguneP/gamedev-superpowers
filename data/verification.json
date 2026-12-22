@@ -13360,5 +13360,13 @@
   "final": "https://usk.de/en/the-usk/faqs/age-categories/",
   "blocked": false,
   "page_title": "What are the age categories? - Unterhaltungssoftware Selbstkontrolle"
+ },
+ "https://partner.steamgames.com/doc/store/reviews": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/reviews",
+  "blocked": false,
+  "page_title": "User Reviews (Steamworks Documentation)"
  }
 }
