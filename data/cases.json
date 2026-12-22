@@ -1349,5 +1349,125 @@
   "problem": "Adding more captured movements made the animation tree harder to manage. Actors could not record every possible way of joining those movements.",
   "takeaway": "Choreograph let the team search captured motion for reusable segments and stitch them together. A player could move from a walk to a jog without a separate rule for each possible starting pose.",
   "tradeoff": "Storing more motion increases memory use. Ubisoft discusses learned motion matching as a research direction in this interview and explicitly distinguishes it from the system shipped in Far Cry 6."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Procedural Grass in 'Ghost of Tsushima'",
+  "by": "Eric Wohllaib",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=Ibe1JBF5i5Y",
+  "concepts": [
+   "grass-rendering"
+  ],
+  "problem": "Grass cards tied the wind animation to a whole card and caused too much overdraw at the density Sucker Punch wanted.",
+  "takeaway": "A compute shader writes data for each blade, and each blade is a Bézier curve with 15 vertices near the camera and 7 farther away. A scene considers just over a million blades and draws about 83,000 in about 2.5 ms. Blades are grouped into Voronoi clumps, because random variation alone looked like a golf course.",
+  "tradeoff": "The blades write no velocity, so ambient occlusion is a value that varies along the blade instead of temporal SSAO. Most grass shadows come from raising the terrain in the shadow map and adding screen-space shadows, which can leave hard edges."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Blowing from the West: Simulating Wind in 'Ghost of Tsushima'",
+  "by": "Bill Rockenbeck",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://www.youtube.com/watch?v=d61_o4CGQd8",
+  "concepts": [
+   "foliage-wind"
+  ],
+  "problem": "The wind guides the player and gameplay can turn it at any time, so the motion of trees and plants could not be baked.",
+  "takeaway": "The wind is mostly one vector toward the goal, its strength varied by Perlin noise, with no fluid simulation. The vertex shader bends each tree on three levels of branches, using branch end points stored in the vertices and a phase taken from each branch's position so neighbours do not sway in step.",
+  "tradeoff": "The extra branch data makes vertices fairly large. In return a tree can have a very large number of branches, and the same sway runs on nearly all greenery, including most distant tree impostors."
+ },
+ {
+  "game": "Atlas",
+  "studio": "Grapeshot Games",
+  "title": "Wakes, Explosions and Lighting: Interactive Water Simulation in 'Atlas'",
+  "by": "Mark Mihelich and Tim Tcheblokov",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=Dqld965-Vv0",
+  "concepts": [
+   "ocean-waves"
+  ],
+  "problem": "In a pirate MMO, every client and a grid of servers had to agree on the same sea, and ships had to float on large waves.",
+  "takeaway": "An FFT ocean that depends only on time and the wave spectrum gives every machine the same surface. Four frequency bands use small FFTs, and the large waves distort the small tiles enough to hide their repeats.",
+  "tradeoff": "Pure physics buoyancy was noisy and unstable, so each ship follows a plane fitted to sampled wave heights through a spring. Water simply tapers off at the shore: prototype Gerstner shore waves were held back because they made docking rafts hard."
+ },
+ {
+  "game": "Far Cry 6",
+  "studio": "Ubisoft",
+  "title": "Simulating Tropical Weather in 'Far Cry 6'",
+  "by": "Emily Zhou and Colin Weick",
+  "venue": "GDC 2022",
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=mGHCOOnI5aE",
+  "concepts": [
+   "weather-effects"
+  ],
+  "problem": "An open island needed sun, fog and storms that change at any time of day, on nine platforms.",
+  "takeaway": "A weather manager reads an hourly forecast of presets for each region. Static props get wet in the deferred lighting pass, masked by a wetness shadow map so covered surfaces stay dry. Characters, weapons and vehicles check their exposure to rain with ray casts.",
+  "tradeoff": "The baked light probes know nothing about clouds, so indirect light fades out under heavy cloud cover. Overcast scenes could look flat, so the team faded fog with cloud cover and capped cumulus coverage at 0.8 even in storms."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft Toronto",
+  "title": "Water Rendering in 'Far Cry 5'",
+  "by": "Branislav Grujic and Cristian Cutocheras",
+  "venue": "GDC 2018",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=4oDtGnQNCx4",
+  "concepts": [
+   "water-shading"
+  ],
+  "problem": "Montana needed fast rivers, rapids and dozens of waterfalls, and flat water with a normal map could not show sloped water.",
+  "takeaway": "Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a colour. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it.",
+  "tradeoff": "Writing depth means keeping two depth buffers, with and without water, which the talk warns causes many bugs. The budget was 2 ms of GPU time, and reaching about 1.34 ms with async compute assumes the frame has gaps for that work."
+ },
+ {
+  "game": "Far Cry 4",
+  "studio": "Ubisoft Montreal",
+  "title": "Rendering the World of Far Cry 4",
+  "by": "Stephen McAuley",
+  "venue": "GDC 2015",
+  "year": 2015,
+  "url": "https://www.youtube.com/watch?v=rD6KcxcCl_8",
+  "concepts": [
+   "vegetation-impostors"
+  ],
+  "problem": "Trees needed more detail up close and good impostors far away.",
+  "takeaway": "Each tree is captured from eight sides and from above, storing albedo, normals, material and depth. The impostor is a 16×16 grid displaced by that depth, which helps side lighting and blends intersecting trees better.",
+  "tradeoff": "The captures take a lot of textures for each tree. The impostors looked flat and lifeless next to the simulated near trees, so sine waves move their vertices and per-pixel noise fakes leaf motion."
+ },
+ {
+  "game": "Red Dead Redemption 2",
+  "studio": "Rockstar Games",
+  "title": "Creating the Atmospheric World of Red Dead Redemption 2",
+  "by": "Fabian Bauer",
+  "venue": "SIGGRAPH 2019",
+  "year": 2019,
+  "url": "https://advances.realtimerendering.com/s2019/slides_public_release.pptx",
+  "concepts": [
+   "atmospheric-scattering"
+  ],
+  "problem": "The sky is the main source of natural light, and it had to follow time of day and weather inside a 30 fps frame budget.",
+  "takeaway": "Sky scattering uses precomputed lookup tables with support for the earth's shadow, updated over several frames. Along each ray it is applied once, at a depth weighted by transmittance, and a separate visibility term keeps the light shafts.",
+  "tradeoff": "Applying scattering at every sample would be correct but too expensive. The speaker calls the light shaft shortcut not physically correct, but plausible for very little added cost."
+ },
+ {
+  "game": "The Witcher 3: Wild Hunt",
+  "studio": "CD Projekt Red",
+  "title": "Landscape creation and rendering in REDengine 3",
+  "by": "Marcin Gollent",
+  "venue": "GDC 2014",
+  "year": 2014,
+  "url": "https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf",
+  "concepts": [
+   "terrain-clipmaps"
+  ],
+  "problem": "The engine had to stream height maps larger than 16,384 samples on a side, with less than 0.5 m between vertices.",
+  "takeaway": "Height, control and colour data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures.",
+  "tradeoff": "Cave entrances need holes, and a discard turns off early depth rejection. Only the tessellation blocks that contain a hole use it, in a separate draw call, and the rest of the terrain keeps the faster path."
  }
 ]
