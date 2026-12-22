@@ -142,10 +142,10 @@
       "items": [
         {
           "slug": "tabletop-roots-of-video-games",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "From tabletop and wargames to digital systems",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "intro",
           "summary": "How chess, Kriegsspiel, Dungeons & Dragons, and board-game economies created hit points, turns, fog of war, and stats before CPUs existed.",
           "sources": [
@@ -161,10 +161,10 @@
         },
         {
           "slug": "arcade-grammar-and-constraints",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "How arcade constraints invented the core loop",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "intro",
           "summary": "Three-minute sessions, one-screen readability, escalating risk, and coin-op pacing that shaped Space Invaders, Pac-Man, and Donkey Kong.",
           "sources": [
@@ -176,10 +176,10 @@
         },
         {
           "slug": "genre-inventions-and-design-grammar",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "How landmark games invented modern genres",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "core",
           "summary": "Trace concrete design breakthroughs—Super Mario Bros.'s World 1-1, Zelda's open world, Half-Life's seamless storytelling, Dark Souls's bonfire loop—and why they still work.",
           "sources": [
@@ -195,10 +195,10 @@
         },
         {
           "slug": "hardware-limits-as-creative-catalysts",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "When technical limits created iconic design",
-          "chapter": "history",
+          "chapter": "play-history",
           "level": "core",
           "summary": "How fog in Silent Hill, speed ramps in Space Invaders, and tile reuse in NES games turned hardware ceilings into defining artistic choices.",
           "sources": [
