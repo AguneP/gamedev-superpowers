@@ -13192,5 +13192,52 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://userpages.cs.umbc.edu/olano/papers/2dh-tri/2dh-tri.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://terathon.com/gdc07_lengyel.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://terathon.com/gdc07_lengyel.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=o1n02xKP138": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=o1n02xKP138",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://graphicsinterface.org/proceedings/gi2006/gi2006-8": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://graphicsinterface.org/proceedings/gi2006/gi2006-8",
+  "blocked": true
+ },
+ "https://diglib.eg.org/handle/10.2312/EGGH.HPG12.105-114": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://diglib.eg.org/items/faf24457-007c-472f-8bc2-0c0ab525bb15",
+  "blocked": false,
+  "page_title": "Adaptive Scalable Texture Compression"
+ },
+ "https://www.youtube.com/watch?v=4BuvKotqpWo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=4BuvKotqpWo",
+  "blocked": false,
+  "page_title": null
  }
 }
