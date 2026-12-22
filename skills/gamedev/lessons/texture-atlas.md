@@ -16,7 +16,19 @@ Use it for interface icons, 2D sprites, fonts, tiles and small props. Group by w
 
 ## Not when
 
-Do not build an atlas until the capture shows texture switches or batches are the cost; with a few dozen sprites, or where the engine already batches by texture (Godot 2D, Unity SRP Batcher), it adds a build step for nothing. Do not pack the whole game into one atlas: group by when things are on screen (one per biome or screen), or one icon keeps everything in memory. Do not atlas 3D tiling textures, which cannot repeat inside an atlas; use a texture array. Remember that a different shader or blend mode between two sprites still breaks the batch.
+Do not build an atlas until the capture shows texture switches or batches are the cost; with a few dozen sprites it adds a build step for nothing. Do not pack the whole game into one atlas: group by when things are on screen (one per biome or screen), or one icon keeps everything in memory. Do not atlas 3D tiling textures, which cannot repeat inside an atlas; use a texture array. Remember that a different shader or blend mode between two sprites still breaks the batch.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Sheet grouping: sprites drawn together must share a page to share a batch.
+- Draw order: a different sprite, shader or text between two icons splits the batch.
+- Material and blend mode: every variant is its own batch.
+- Gutter: too narrow for the smallest mip and neighbors bleed in.
+- Alpha: transparent black next to a straight-alpha edge gives a dark rim. Premultiplied alpha or repeated edge colors fix it.
+- UV precision: sampling exactly on the border reads half of the next sprite.
+- Texture arrays: keep separate mip chains and allow tiling.
 
 ## Targets and checks
 
@@ -26,7 +38,7 @@ Count batches at one fixed scene before and after (Unity Frame Debugger events o
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Pack sprites that appear together within the target texture limit. Save each rectangle and original size. Extrude edge texels into separate gutters and verify isolation at every sampled mip. Batch compatible draws without changing transparent order. Count overflows and extra pages.
+Pack sprites that appear together within the target texture limit. Save each rectangle and original size. Repeat the edge texels into a gutter around each sprite: 2 texels without mipmaps, and 2^n texels on each side if level n is the smallest you sample. Limit the sampled levels to match, and check every one for bleeding. Batch compatible draws without changing transparent order. Count overflows and extra pages.
 
 - **Unity:** Sprite Atlas asset (V2); check batches in the Frame Debugger. Texture2DArray for 3D tiling textures.
 - **Unreal:** Paper2D Sprite Sheets / atlas groups; for 3D, Texture2DArray or virtual textures.

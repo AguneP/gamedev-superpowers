@@ -15,7 +15,7 @@ Use fixed PCF when contact width barely changes or the search dominates GPU cost
 
 ## Targets and checks
 
-Check zero gap, no blockers and a twofold change in source width at fixed depths. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Check that a search with no blockers returns fully lit. At contact the estimated width should approach zero. Away from contact, doubling source width should double the estimated width before clamping. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
@@ -23,8 +23,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Search a bounded region in linear light distance, reject non-blockers, return lit when none remain and estimate penumbra width as sourceWidth × (receiver − blocker) / blocker. Convert to map texels using the projection. Filter comparisons.
 
-- **Unity:** Inspect HDRP area shadow filtering and PCSS settings where supported.
-- **Unreal:** Compare contact hardening under source radius changes and profile shadow filtering.
+- **Unity:** In HDRP inspect PCSS softness, Blocker Sample Count and Filter Sample Count on a supported light.
+- **Unreal:** With Virtual Shadow Maps compare SMRT contact hardening as you change Source Radius on a point light or Source Angle on a directional light.
 - **Godot:** Use light size and shadow filter controls on a supported renderer.
 
 ## Traps

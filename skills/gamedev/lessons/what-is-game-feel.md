@@ -20,7 +20,7 @@ Do not start with polish when the complaint is about control: measure latency an
 
 ## Targets and checks
 
-Measure input-to-motion latency with a high-speed camera or frame capture (press to first moved pixel) and keep it under 50 ms. Record a short A/B clip with each polish switch off and on. Have two or three players try both versions blind and say which feels better and why. Runnable recipes: [feel](../../game-verify/feel.md).
+Inject a press at a known frame, log the first frame in which the character's velocity and then its drawn position change, and assert the motion shows within 3 frames at 60 fps (50 ms). Log the time to top speed, the time to stop, the jump height and the time to apex, and compare them with the tuning record. Capture the same scripted input with each polish switch off and on. Ask the user to have two or three people play both versions without being told which is which: a log cannot say which one feels better. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 

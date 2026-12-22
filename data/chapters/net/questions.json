@@ -225,11 +225,11 @@
    {
     "question": "A link sends 30 packets a second with 40 robot updates per packet. 30 robots are in view (priority 10) and 90 are background (priority 1); ties are broken fairly. With a priority accumulator, roughly how often does the average background robot get an update?",
     "answers": [
-     "About every 0.33 s: background robots share 40 × 90/390 ≈ 9.2 slots per tick, so the average wait is 90/9.2 ≈ 9.8 ticks",
-     "Never: in-view robots at priority 10 have ten times the weight, so they keep all 40 slots",
-     "Every tick: 40 slots cover all 120 robots in three ticks, so each robot is sent once every 3 ticks"
+     "About every 0.3 s: the 30 in-view robots take one slot each per tick, and the other 10 slots rotate through 90 background robots, one turn every 9 ticks",
+     "Never: in-view robots have ten times the weight, so they keep all 40 slots",
+     "About every 0.1 s: 40 slots cover all 120 robots in three ticks, so each robot is sent once every 3 ticks"
     ],
-    "why": "Total weight is 30·10 + 90·1 = 390. In-view robots take 40·300/390 ≈ 30.8 slots per tick, leaving 40·90/390 ≈ 9.2 slots shared by 90 background robots: about 0.10 updates per robot per tick, one every 9.8 ticks, or roughly 0.33 s."
+    "why": "By weight alone the in-view robots would claim 40 × 300/390 ≈ 30.8 slots, but a robot is sent at most once per tick, so they stop at 30. The remaining 10 slots go to the background robots that have waited longest: 90 / 10 = 9 ticks, or 0.3 s at 30 packets a second. Their bank never passes 9 in that time, so they never push out an in-view robot."
    },
    {
     "question": "A developer raises every robot's priority from (10 in view, 1 background) to (100 in view, 10 background) hoping background robots will refresh faster. What happens?",

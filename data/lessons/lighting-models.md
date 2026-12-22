@@ -17,7 +17,7 @@ Split rendering into two passes:
 **The trade-off is memory bandwidth and material flexibility:**
 At 1920×1080, a 24-byte-per-pixel G-Buffer is `~50 MB` written in the geometry pass and read back in the lighting pass (at 4K, `~200 MB` per pass). On mobile tile-based GPUs this can be kept in on-chip tile memory, but on desktop GPUs it is real VRAM traffic. Worse:
 - **Transparency cannot use the G-Buffer** (a pixel only holds one surface depth/normal), forcing a separate forward pass anyway.
-- **Hardware MSAA explodes G-Buffer size** (4× MSAA = 4× G-Buffer memory and bandwidth), which is why deferred engines rely on TAA.
+- **Hardware MSAA explodes G-Buffer size** (four samples per pixel can quadruple raw sample storage, though compression and caching affect traffic), which is why deferred engines rely on TAA.
 
 ### 2. Tiled Shading (Forward+ / Tiled Deferred)
 Cut the screen into 2D tiles (typically `16×16` pixels → `120 × 68 = 8,160` tiles at 1080p):
@@ -31,8 +31,8 @@ Cut the screen into 2D tiles (typically `16×16` pixels → `120 × 68 = 8,160` 
 Extend 2D tiles into 3D **froxels** (frustum-aligned voxels) by slicing depth exponentially (logarithmic Z), so near clusters are thin and far clusters are deep:
 
 ```text
-Cluster Z slice formula (DOOM 2016 / Olsson et al. 2012):
-slice = floor(log(z / zNear) / log(zFar / zNear) * numSlices)
+Logarithmic slices for positive view depth z, with 0 < zNear < zFar:
+slice = clamp(floor(log(max(z, zNear) / zNear) / log(zFar / zNear) * numSlices), 0, numSlices - 1)
 
 Example (DOOM 2016): 16 × 8 × 24 = 3,072 clusters
   - No depth pre-pass required just to cull lights!
@@ -42,16 +42,16 @@ Example (DOOM 2016): 16 × 8 × 24 = 3,072 clusters
 
 | Method | Light checks/pixel | G-Buffer RAM | MSAA | Transparents | Main weakness |
 | --- | --- | --- | --- | --- | --- |
-| Naive Forward | $N$ (all lights) | None | Native | Native | Dies past ~8–16 lights |
+| Naive Forward | $N$ (all lights) | None | Native | Native | Work grows with every light |
 | Deferred | Overlapping lights | High (16–32 B/px) | Painful | Needs forward pass | Bandwidth, material count, MSAA |
-| Tiled Forward (Forward+) | Tile list (~3–15) | None (depth pre-pass) | Native | Needs depth-blind fallback | Depth discontinuities inflate tile lists |
-| Clustered | Froxel list (~2–10) | None (optional G-Buf) | Native | **Native** | Froxel list memory + compute pass |
+| Tiled Forward (Forward+) | Tile list | None (depth pre-pass) | Native | Needs depth-blind fallback | Depth discontinuities inflate tile lists |
+| Clustered | Froxel list | None (optional G-Buf) | Native | **Native** | Froxel list memory + compute pass |
 
 ---
 
-## Complete tiled shading shader (GLSL)
+## Tiled shading functions (GLSL)
 
-Here is the real difference between naive forward and tiled shading at the fragment level—the exact comparison running in the live GPU demo above:
+This fragment shader reads lists built earlier. Store the full hit count but only write indices that fit. The shader uses all lights on overflow.
 
 ```glsl
 struct Light {
@@ -71,7 +71,7 @@ vec3 evalPointLight(Light L, vec3 P, vec3 N, vec3 albedo) {
     vec3 toL = L.posRadius.xyz - P;
     float d2 = dot(toL, toL);
     float r  = L.posRadius.w;
-    if (d2 >= r * r) return vec3(0.0);
+    if (d2 == 0.0 || d2 >= r * r) return vec3(0.0);
 
     float d = sqrt(d2);
     float ndotl = max(dot(N, toL / d), 0.0);
@@ -86,11 +86,13 @@ vec3 shadeTiled(vec3 P, vec3 N, vec3 albedo) {
     uvec2 tile = uvec2(gl_FragCoord.xy) / 16u;
     uint tileId = tile.y * uTileCols + tile.x;
     uint count  = tileCount[tileId];
+    bool overflow = count > uMaxLightsPerTile;
+    if (overflow) count = uTotalLights;
     uint base   = tileId * uMaxLightsPerTile;
 
     vec3 sum = vec3(0.0);
     for (uint i = 0u; i < count; ++i) {
-        uint idx = tileLightIdx[base + i];
+        uint idx = overflow ? i : tileLightIdx[base + i];
         sum += evalPointLight(lights[idx], P, N, albedo);
     }
     return sum;
@@ -104,7 +106,7 @@ vec3 shadeTiled(vec3 P, vec3 N, vec3 albedo) {
 
 ## Common failure modes
 
-- **Fixed per-tile cap too small:** If `uMaxLightsPerTile = 32` and a bright particle explosion spawns 60 lights in one room, extra lights silently vanish and flicker as the camera pans. Use an offset+count indirection list or clamp gracefully with a debug warning.
-- **Scalarization / wave divergence in clustered loops:** If two pixels in the same 32-lane warp land in adjacent tiles with different light lists, the loop runs for the *union* of both lists unless you use `subgroupBroadcastFirst` (wave-invariant indexing) or align tiles to warp footprints (8×4 or 8×8).
+- **Fixed per-tile cap too small:** If `uMaxLightsPerTile = 32` and a bright particle explosion spawns 60 lights in one room, extra lights silently vanish and flicker as the camera pans. Use an offset+count indirection list or the fallback above and record overflow.
+- **Scalarization / wave divergence in clustered loops:** Lanes can read different indices at the same iteration. Shorter lists leave lanes idle while longer lists finish. Broadcasting a single index across lanes with different lists would shade some pixels with the wrong light.
 - **Forgetting transparents in Deferred:** Transparent water, glass, and particles cannot write into the G-Buffer; if you only build a deferred light pipeline, every transparent surface ends up unlit or missing dynamic lights.
 - **No heatmap debug view:** Never tune tile size or cluster counts blind. Always build a shader overlay that colors each tile by `count / maxLights` so you spot depth-discontinuity hot spots immediately.

@@ -45,7 +45,7 @@ When sound crackles or distorts during a big wave or explosion, inspect the game
 
 ## In VR
 
-Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so set a much lower real-voice cap on Quest (often 16–32 spatialized). Keep the player's own hands, weapon and voice chat at top priority, since those dropping out is the most noticeable.
+Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so set a much lower real-voice cap on Quest (start at 16 spatialized voices and measure). Keep the player's own hands, weapon and voice chat at top priority, since those dropping out is the most noticeable.
 
 ## Sources
 

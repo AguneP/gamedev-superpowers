@@ -4,7 +4,7 @@
    "title": "Actions",
    "by": "Unity",
    "why": "Trace action phases and enable or disable entire action maps.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Actions.html",
    "first": true
   },
@@ -12,14 +12,14 @@
    "title": "Enhanced Input in Unreal Engine",
    "by": "Epic Games",
    "why": "See how contexts, priorities, modifiers and triggers interact.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
   },
   {
    "title": "InputMap",
    "by": "Godot Engine",
    "why": "Inspect bindings, action deadzones and runtime rebinding.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
   }
  ],
@@ -66,25 +66,25 @@
  ],
  "camera-system": [
   {
-   "title": "Setting Cinemachine Brain properties",
+   "title": "Cinemachine Brain component",
    "by": "Unity",
-   "why": "Compare camera selection, update timing, cuts and blends.",
-   "kind": "doc",
-   "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.10/manual/CinemachineBrainProperties.html",
+   "why": "How the camera is chosen by priority, when it updates, and how cuts and blends are set per pair.",
+   "kind": "docs",
+   "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html",
    "first": true
   },
   {
    "title": "Cameras in Unreal Engine",
    "by": "Epic Games",
    "why": "Trace view targets and the camera manager’s final point of view.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine"
   },
   {
    "title": "Camera2D",
    "by": "Godot Engine",
    "why": "Check position smoothing, limits, processing callbacks and reset behavior.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.godotengine.org/en/stable/classes/class_camera2d.html"
   }
  ],
@@ -339,8 +339,26 @@
    "title": "FABRIK Animation Blueprint in Unreal Engine",
    "by": "Epic Games",
    "why": "Compare precision, chain roots and iteration caps.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fabrik-animation-blueprint-in-unreal-engine"
+  },
+  {
+   "kind": "talk",
+   "title": "Inertialization: High-Performance Animation Transitions in 'Gears of War'",
+   "by": "David Bollo (The Coalition)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025331/Inertialization-High-Performance-Animation-Transitions",
+   "why": "Why a transition does not need two sets of clips, and the curve that carries the old motion into the new pose. The method in the long read."
+  },
+  {
+   "kind": "paper",
+   "title": "Skinning with Dual Quaternions",
+   "by": "Ladislav Kavan, Steven Collins, Jiří Žára, Carol O'Sullivan",
+   "year": 2007,
+   "venue": "I3D 2007",
+   "url": "https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html",
+   "why": "The skinning method that keeps a twisted wrist from collapsing, with the paper and sample code."
   }
  ],
  "async-asset-loading": [
@@ -450,6 +468,15 @@
    "venue": "tomlooman.com",
    "url": "https://tomlooman.com/unreal-engine-optimization-talk/",
    "why": "The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering."
+  },
+  {
+   "kind": "docs",
+   "title": "LZ4: benchmarks",
+   "by": "Yann Collet and contributors",
+   "year": 2026,
+   "venue": "GitHub",
+   "url": "https://github.com/lz4/lz4",
+   "why": "One table with ratio and decompression speed for LZ4, Zstd and zlib on the same data: the trade-off to look at before choosing how to pack chunks."
   }
  ],
  "save-games": [
@@ -494,7 +521,7 @@
    "title": "Evolution",
    "by": "FlatBuffers",
    "why": "Compare appending, deprecating and assigning stable field IDs.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://flatbuffers.dev/evolution/"
   }
  ],
@@ -503,7 +530,7 @@
    "title": "Evolution",
    "by": "FlatBuffers",
    "why": "Compare appending, deprecating and assigning stable field IDs.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://flatbuffers.dev/evolution/",
    "first": true
   },
@@ -511,7 +538,7 @@
    "title": "Language Guide (proto 3)",
    "by": "Protocol Buffers",
    "why": "Review field number reuse and wire-compatible schema changes.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://protobuf.dev/programming-guides/proto3/"
   },
   {
@@ -529,7 +556,7 @@
    "title": "Lua 5.4.9 source code - lvm.c",
    "by": "Lua",
    "why": "Trace instruction fetch, dispatch and jumps in a production register machine.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://www.lua.org/source/5.4/lvm.c.html",
    "first": true
   },
@@ -537,18 +564,18 @@
    "title": "Bytecode",
    "by": "Robert Nystrom",
    "why": "Build a compact instruction set for game behavior.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://gameprogrammingpatterns.com/bytecode.html"
   },
   {
    "title": "Lua 5.4 Reference Manual",
    "by": "Lua",
    "why": "Check coroutine yields and instruction-count hooks for host supervision.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://www.lua.org/manual/5.4/manual.html"
   },
   {
-   "kind": "doc",
+   "kind": "docs",
    "title": "A Virtual Machine",
    "by": "Robert Nystrom",
    "url": "https://craftinginterpreters.com/a-virtual-machine.html",
@@ -606,7 +633,7 @@
    "title": "Determinism",
    "by": "Erin Catto",
    "why": "See why parallel creation order and floating-point contraction affect repeatability.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://box2d.org/posts/2024/08/determinism/"
   }
  ]

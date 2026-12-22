@@ -9,6 +9,7 @@ Let each swing hit each target once. Background for people (explanation and inte
 - attacks hit during wind-up or recovery
 - one swing hits the same enemy many times
 - hits register on sprite overlap that looks wrong
+- fast swings pass through an enemy without a hit
 
 ## Use it when
 
@@ -18,6 +19,16 @@ Use separate shapes in fighting games, melee combat and shooters with weak spots
 
 Don't build startup, active and recovery frame data for a game where damage comes from projectiles or touch only, such as a shoot 'em up or a puzzle game; one collider per object is enough there. Don't give every enemy in a crowd per-limb hurtboxes unless the game has weak spots; one capsule is cheaper and easier to tune. In physics-driven VR melee, gate damage on impact speed instead of animation frames.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Victim list: it decides how often one swing can hit the same target
+- Active window: too short feels like the hit does not register, too long feels unfair
+- Hitbox and hurtbox size: attacks slightly larger than the picture, the player slightly smaller
+- Sweep from the last position: the fix when fast swings pass through
+- Layers and teams: a hitbox that finds nothing is often on the wrong mask
+
 ## Targets and checks
 
 Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then write a test that swings at a dummy 100 times and asserts exactly one hit per target per swing, and that damage is only dealt on frames inside the active window (for example frames startup+1 to startup+active). Interrupt a swing on every frame of its animation and assert the hitbox is off by the next frame. Log the frame of each hit so you can compare the real active window with the design. Runnable recipes: [determinism](../../game-verify/determinism.md), [performance](../../game-verify/performance.md).
@@ -26,11 +37,11 @@ Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then writ
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Give each attack three phases counted in frames: startup, active and recovery. Enable the hitbox only while active. Test it against hurtboxes on the other team. Remember who was hit in this swing and skip them until the next one starts. Use a separate shape to keep bodies from overlapping.
+Give each attack three phases counted in fixed steps: startup, active and recovery, for example 6, 3 and 12 at 60 per second. Count them in code on the physics tick, not from animation events, so a slow frame cannot skip the window. While active, test the hitbox against hurtboxes on the other team, along the path from its last position to this one if the weapon moves fast. Remember who was hit in this swing and clear that list only when the next swing starts. Turn the hitbox off on every way out of the attack: a cancel, a stagger, a death. Use a separate shape to keep bodies from overlapping. Add a debug view of all the boxes.
 
-- **Unity:** Trigger colliders on a 'Hitbox' layer, enabled by animation events; keep a HashSet of victims per swing. Physics.OverlapCapsuleNonAlloc each active frame avoids missed triggers.
-- **Unreal:** AnimNotifyState for active frames; inside it sweep between weapon sockets from last to current frame (SweepMultiByChannel) and track hit actors per swing.
-- **Godot:** Area2D/Area3D hitbox with monitoring toggled from AnimationPlayer; Hurtbox Area with monitorable; check `area_entered`.
+- **Unity:** Count the phases in FixedUpdate and keep a HashSet of victims per swing. On each active step call Physics.OverlapCapsuleNonAlloc with a hurtbox layer mask, or CapsuleCast from the last position for a fast blade. A trigger collider you switch on also works, but its callback comes a step later. Keep animation events for sound and effects.
+- **Unreal:** Keep the phase timer in the attack or ability. An Anim Notify State can mark the active window on the montage. While active, sweep from the weapon sockets' last position to the current one with SweepMultiByChannel, and keep a set of actors hit in this swing. Clear it in the end callback of the montage too, because a montage can be interrupted.
+- **Godot:** Count the phases in _physics_process. Use an Area2D or Area3D as the hitbox and toggle monitoring. Its overlap list changes once per physics step, so a hit arrives one step later. For a hit on the same step, use a ShapeCast3D with force_shapecast_update. If an AnimationPlayer toggles the box, set its callback_mode_process to physics.
 
 ## Traps
 

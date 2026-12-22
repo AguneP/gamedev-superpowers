@@ -18,15 +18,27 @@ Use motors for characters that must keep reaching, carrying or bracing while col
 
 Skip motors for a body that stays limp. Use a short additive clip for a repeatable flinch without contact.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Motor frequency against the step rate: above half the step rate the joint shakes at any damping
+- Damping ratio: below 1 the limb swings around its pose
+- Mass and inertia ratio between linked bodies: past about 10:1 the solver shakes whatever the gains are
+- Collision between neighboring bodies: overlapping capsules push each other every step
+- Joint limits: a target pose outside a limit makes the motor fight the limit
+- Target velocity: without it the limb always trails a moving pose
+- Foot support and balance: strong joints do not keep a body upright
+
 ## Targets and checks
 
-Lock the base for the motor test. Hold a bent elbow, shove the wrist and log peak error, time back within 5 degrees and steps at the torque cap. Repeat at 60 and 120 physics steps per second. With strength zero, measure zero drive torque. Runnable recipes: [visual](../../game-verify/visual.md).
+Lock the base for the motor test. Hold a bent elbow, shove the wrist and log peak error, time back within 5 degrees (under 0.5 s at full strength) and steps at the torque cap (none while the arm is only holding the pose). Repeat at 60 and 120 physics steps per second. With strength zero, measure zero drive torque. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.
+Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Set the gains from a frequency and a damping ratio rather than by hand: kp = I * (2πf)² and kd = 2 * ζ * I * 2πf, with I the inertia the joint has to turn. Start at f = 8 Hz and ζ = 1 for a body that yields. At 60 steps per second 20 Hz is already stiff, and above half the step rate the motor is unstable. Lower the inertia ratio between linked bodies before you raise the gains. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.
 
 - **Unity:** Convert the target into the ConfigurableJoint drive frame using its rest rotation and axes. Set a finite maximum force on the rotation drive. Sample targets on the physics clock.
 - **Unreal:** Assign a Physical Animation Profile in the Physics Asset and apply it below the selected bone. Check simulated bodies and capsule collision filtering before increasing strength.

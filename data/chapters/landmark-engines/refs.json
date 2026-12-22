@@ -1,18 +1,17 @@
 {
  "raycast-rendering": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "WL_DR_A.ASM",
    "by": "id Software",
    "year": "",
    "venue": "raw.githubusercontent.com",
    "url": "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DR_A.ASM",
    "where": "AsmRefresh, vertentry and horizentry",
-   "why": "Follow alternating grid intercepts and tile lookups in the original assembly.",
-   "first": true
+   "why": "Follow alternating grid intercepts and tile lookups in the original assembly."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "WL_DRAW.C",
    "by": "id Software",
    "year": "",
@@ -39,7 +38,8 @@
    "venue": "lodev.org",
    "url": "https://lodev.org/cgtutor/raycasting.html",
    "where": "DDA and perpendicular wall distance",
-   "why": "Derives the camera-plane form used in the demo."
+   "why": "Derives the camera-plane form used in the demo.",
+   "first": true
   },
   {
    "kind": "article",
@@ -61,11 +61,10 @@
    "venue": "advsys.net",
    "url": "https://advsys.net/ken/buildsrc/default.htm",
    "where": "Ken-Build and source release notes",
-   "why": "The author dates the sector engine and provides the original source archive.",
-   "first": true
+   "why": "The author dates the sector engine and provides the original source archive."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "engine.c",
    "by": "Ken Silverman and Build port contributors",
    "year": "",
@@ -82,7 +81,8 @@
    "venue": "fabiensanglard.net",
    "url": "https://fabiensanglard.net/duke3d/build_engine_internals.php",
    "where": "The portal system",
-   "why": "Diagrams how the renderer groups projected wall chains and decides what to draw next."
+   "why": "Diagrams how the renderer groups projected wall chains and decides what to draw next.",
+   "first": true
   },
   {
    "kind": "article",
@@ -104,8 +104,7 @@
    "venue": "psx-spx.consoledev.net",
    "url": "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/",
    "where": "GPU Depth Ordering and GPU (MISC)",
-   "why": "Details the absent depth buffer, ordering table and linear interpolation.",
-   "first": true
+   "why": "Details the absent depth buffer, ordering table and linear interpolation."
   },
   {
    "kind": "docs",
@@ -126,22 +125,30 @@
    "url": "https://www.copetti.org/writings/consoles/playstation/",
    "where": "Model, memory and graphics",
    "why": "Explains the 1994 launch hardware, system RAM, vertex rounding and texture distortion."
+  },
+  {
+   "kind": "video",
+   "title": "Why PlayStation 1 Graphics Warped and Wobbled so much",
+   "by": "Modern Vintage Gamer",
+   "year": 2020,
+   "url": "https://www.youtube.com/watch?v=x8TO-nrUtSI",
+   "why": "The jumping corners and the bent textures in real games, with the cause of each and how it could have been avoided.",
+   "first": true
   }
  ],
  "doom-renderer": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "DOOM Open Source Release",
    "by": "id Software",
    "year": "",
    "venue": "github.com",
    "url": "https://github.com/id-Software/DOOM",
    "where": "John Carmack’s README and GPL license",
-   "why": "Carmack discusses the renderer in the 1997 release notes. The repository separates source code from game data.",
-   "first": true
+   "why": "Carmack discusses the renderer in the 1997 release notes. The repository separates source code from game data."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "r_bsp.c",
    "by": "id Software",
    "year": "",
@@ -151,7 +158,7 @@
    "why": "Follow the viewer-side child and the screen ranges already covered by solid walls."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "r_segs.c",
    "by": "id Software",
    "year": "",
@@ -161,7 +168,7 @@
    "why": "Trace upper and lower wall strips and updates to the ceiling and floor clips."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "r_plane.c",
    "by": "id Software",
    "year": "",
@@ -171,7 +178,7 @@
    "why": "Shows plane grouping, overlap handling and the conversion to horizontal spans."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "r_main.c",
    "by": "id Software",
    "year": "",
@@ -194,19 +201,27 @@
    "url": "https://www.gdcvault.com/play/1014627/ClassicGame-Postmortem",
    "where": "GDC 2011",
    "why": "The original developers recall designing the game around its evolving capabilities."
+  },
+  {
+   "kind": "article",
+   "title": "Doom Engine source code review",
+   "by": "Fabien Sanglard",
+   "url": "https://fabiensanglard.net/doomIphone/doomClassicRenderer.php",
+   "where": "From designer screen to player screen, and the big picture of runtime",
+   "why": "Follows the first level from the editor through the tree to the screen, with pictures and videos of every pass.",
+   "first": true
   }
  ],
  "quake-surface-cache": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "d_surf.c",
    "by": "id Software",
    "year": "",
    "venue": "raw.githubusercontent.com",
    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/d_surf.c",
    "where": "D_CacheSurface",
-   "why": "Inspect the mip slot, texture, light adjustments and dynamic-light flags that determine a hit.",
-   "first": true
+   "why": "Inspect the mip slot, texture, light adjustments and dynamic-light flags that determine a hit."
   },
   {
    "kind": "article",
@@ -216,7 +231,8 @@
    "venue": "valvedev.info",
    "url": "https://valvedev.info/archives/abrash/chap68.html",
    "where": "Building and reusing surfaces",
-   "why": "Explains light samples, texture-space shading and the cost of rebuilding."
+   "why": "Explains light samples, texture-space shading and the cost of rebuilding.",
+   "first": true
   },
   {
    "kind": "article",

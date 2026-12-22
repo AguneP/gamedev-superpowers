@@ -22,7 +22,7 @@
   ]
  },
  "silhouette-readability": {
-  "prompt": "Compare the same key pose as a solid shape at gameplay size and at thumbnail size. Keep a visible gap between the hand and the torso at the smallest size.",
+  "prompt": "Pick the key frame of each action, fill the character with one flat color and render it through every gameplay camera at the size players see, then at 64 px and 32 px tall. Keep at least 2 px of background between hand, weapon and torso at the smallest size. If the gap closes, change the pose first (lift the elbow, turn the body toward three-quarter view, hold the weapon away from the torso), and only then the outline of the costume. The shape must also show which way the character faces.",
   "symptoms": [
    "Character pose is hard to read",
    "Arms disappear against the body"
@@ -33,8 +33,8 @@
    "godot": "Use a CanvasItem shader that preserves alpha and replaces RGB."
   },
   "vr": "Check the pose from both eyes at typical encounter distance.",
-  "avoid": "Don't spend a silhouette pass on characters that are always seen small, from one angle, or that are told apart by colour (top-down crowds, background NPCs). Don't force it on a style that relies on interior detail or colour on purpose, such as 16 px pixel art or flat-colour icons. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.",
-  "verify": "Fill the sprite or model with one flat colour and render it at gameplay size, then at 64 px and 32 px tall, from every camera angle the game uses (side, three-quarter, overhead). Measure the narrowest gap between hand and torso at the smallest size: it should be at least 2 px, and you should repeat the measurement from overhead. Put all enemy types in one image and compute the overlap (intersection over union) between each pair of masks; below about 0.7 means they can be told apart. Ask someone to name each shape from the 32 px image.",
+  "avoid": "Don't spend a silhouette pass on characters the player never has to identify, such as background crowds. In very small pixel art (about 16 px) there may be no room for a gap between arm and body; separate the arm with a lighter or darker color instead. Treat the check as a gate for heroes, enemies and pickups the player must identify fast, not a reason to redraw every asset. If a shape fails at gameplay size, fix the pose or outline rather than adding rim lights or outlines to rescue it.",
+  "verify": "Fill the sprite or model with one flat colour and render it at gameplay size, then at 64 px and 32 px tall, from every camera angle the game uses (side, three-quarter, overhead). Measure the narrowest gap between hand and torso at the smallest size: it should be at least 2 px, and you should repeat the measurement from overhead. Put all enemy types in one image and compute the overlap (intersection over union) between each pair of masks; align the masks at the feet and scale them to the same height first, look closely at every pair above 0.7, and let the naming test below decide. Ask someone to name each shape from the 32 px image.",
   "terms": [
    "silhouette test",
    "character silhouette",
@@ -46,6 +46,14 @@
    "pose clarity",
    "visual readability",
    "negative space pose"
+  ],
+  "levers": [
+   "Pose: gaps between limbs, weapon and torso decide whether the action reads at all.",
+   "Camera: height and angle decide which gaps stay open; a pose that is clear from the side can close from above.",
+   "Outline of the costume: one large feature that no other character has tells them apart.",
+   "Lightness against the background: a clear outline still disappears in front of an equally dark wall (see value-grouping).",
+   "Animation: a longer hold on the key pose gives the player time to read it (see telegraphing).",
+   "Clutter: effects, fog and overlapping characters can hide a good outline."
   ]
  },
  "squash-and-stretch": {
@@ -75,10 +83,17 @@
    "impact deformation",
    "animation principles",
    "morph target squash"
+  ],
+  "levers": [
+   "Squash on the first frame of contact: shows weight and softness.",
+   "Landing pose and recovery frames: a body that absorbs the fall with its knees, needed for realistic characters.",
+   "Fall speed: a slow fall gives the landing nothing to react to.",
+   "Contact cues: dust, sound and a small camera dip on the same frame.",
+   "Trails or smear frames: make a fast object read as fast without changing its shape."
   ]
  },
  "value-grouping": {
-  "prompt": "Group scenery into dark, middle and light shapes. Give the exit the strongest local contrast and test the scene without color.",
+  "prompt": "Sort the scene into three groups of lightness: dark, middle and light. Start with the background inside a range of 20 to 30 L* and the landmark or exit at least 25 L* away from what surrounds it; no decoration may reach that contrast. Get there with light placement and material brightness first, and frame the target (a dark arch around a bright opening). Check a grayscale capture at gameplay exposure, after fog, bloom and grading.",
   "symptoms": [
    "Exit blends into scenery",
    "Players miss the objective"
@@ -103,6 +118,14 @@
    "notan",
    "luminance contrast",
    "desaturate to check contrast"
+  ],
+  "levers": [
+   "Lightness contrast at the target against its surroundings: what this lesson changes.",
+   "Competing bright spots: dimming windows and lamps often helps more than brightening the exit.",
+   "Layout: where the camera points when the player enters, and whether something blocks the view.",
+   "Lines and framing: paths, walls and arches that lead to the target.",
+   "Motion or a sound at the target: helps when the scene must stay bright and busy.",
+   "Vivid color kept for goals only (see color-harmony-and-saturation-budgets)."
   ]
  },
  "color-harmony-and-saturation-budgets": {
@@ -116,7 +139,7 @@
   ],
   "engines": {
    "unity": "Set hue and chroma limits in the materials or textures of each layer. The URP Color Adjustments override has Saturation and Hue Shift, but it changes the whole image a Volume affects, signals included. Use it for the mood of an area, after the per-layer palette works.",
-   "unreal": "Expose tint and saturation as Material Instance parameters driven by a Material Parameter Collection, so one asset holds the area palette. Post Process Volume color grading and Temperature shift the entire frame; blend them per area for mood, not to separate signals from background.",
+   "unreal": "Read tint and saturation in the master material from a Material Parameter Collection, so one asset holds the area palette; use Material Instance parameters for exceptions. Post Process Volume color grading and Temperature shift the entire frame; blend them per area for mood, not to separate signals from background.",
    "godot": "Keep the palette in a shared Resource and feed it to materials as shader uniforms. `Environment.adjustment_saturation` needs `adjustment_enabled = true` and affects the whole rendered image, so use it for mood only."
   },
   "vr": "Large vivid surfaces fill the whole view in a headset, so check the budget in the headset and not only on a monitor. Displays differ in color range, so repeat the check on every target device.",
@@ -153,7 +176,7 @@
    "godot": "Pick the transition and ease type on a Tween (`set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)`) or edit Bezier curves in the AnimationPlayer."
   },
   "vr": "Never ease the camera or the player's view; spacing tricks belong to objects and hands, while view motion must stay at constant speed for comfort.",
-  "avoid": "Do not ease motion that should read as mechanical or constant (conveyor belts, projectiles, a camera following a moving player). Do not lengthen anticipation on player-triggered actions to make them look heavier; lengthen recovery instead.",
+  "avoid": "Do not ease motion that should read as mechanical or constant (conveyor belts, projectiles). For a camera that follows a moving player use damping, not a tween that starts again every frame. Do not lengthen anticipation on player-triggered actions to make them look heavier; lengthen recovery instead.",
   "verify": "Export the per-frame positions of the animated object and plot the gaps between frames; an eased move shows small gaps at both ends and large ones in the middle. For player attacks, measure frames from input to the first active frame and keep it under the design target (for example 6 frames at 60 fps).",
   "terms": [
    "timing",
@@ -162,6 +185,14 @@
    "ease in ease out",
    "twelve principles of animation",
    "onion skin"
+  ],
+  "levers": [
+   "Spacing: where the frames sit along the path; even gaps look mechanical.",
+   "Timing: how many frames the action takes; more frames alone do not add weight.",
+   "Gravity and jump arc: a floaty jump is usually physics, not animation (see jump-arcs-from-height-and-time).",
+   "Acceleration of the character: slow starts and stops feel floaty even with good animation.",
+   "Startup, active and recovery frames: long startup makes attacks sluggish.",
+   "Contact: hit stop, sound and squash give weight at the moment of impact."
   ]
  },
  "color-value-hierarchy": {
@@ -173,8 +204,8 @@
    "color-blind players miss enemies"
   ],
   "engines": {
-   "unity": "Capture gameplay frames and inspect them with a grayscale and color-blindness post-process Volume; keep a Color Adjustments override at saturation -100 in a debug profile.",
-   "unreal": "Use the Buffer Visualization views and a post-process material that outputs luminance; simulate color blindness with the Set Color Vision Deficiency Type Blueprint node.",
+   "unity": "Keep a debug Volume profile with Color Adjustments saturation at -100 for grayscale. Unity's Volumes have no color-blindness effect: use a Channel Mixer override with a published simulation matrix, or a Full Screen Pass Renderer Feature with your own shader.",
+   "unreal": "Use the Buffer Visualization views and a post-process material that outputs luminance; simulate color blindness with the Set Color Vision Deficiency Type Blueprint node (Severity 1, Correct Deficiency off).",
    "godot": "Add a debug CanvasLayer with a ColorRect and a shader that outputs luminance, and toggle it with a key during playtests."
   },
   "vr": "In a headset the periphery is blurrier and lower contrast, so the most important cues need even more value contrast and should sit near the center of view.",
@@ -188,6 +219,14 @@
    "saturation",
    "readability",
    "color-blind accessibility"
+  ],
+  "levers": [
+   "Background: narrower range of lightness and lower chroma; usually the first thing to change.",
+   "Object: lightness against its usual backdrop, then chroma.",
+   "Edge: rim light or an outline separates an object from any backdrop.",
+   "Fine detail: busy textures behind an object hide it even when lightness differs.",
+   "Size and motion: a pickup that is too small or still gets missed at any contrast.",
+   "Effects, fog, bloom and grading: they come last and can undo all of the above."
   ]
  }
 }

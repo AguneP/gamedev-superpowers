@@ -7,8 +7,7 @@
    "year": 2012,
    "venue": "SIGGRAPH 2012 course notes",
    "url": "https://blog.selfshadow.com/publications/s2012-shading-course/burley/s2012_pbs_disney_brdf_notes_v3.pdf",
-   "why": "Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set.",
-   "first": true
+   "why": "Source of alpha = roughness squared (a more even slider and better interpolation), the specular parameter that maps 0 to 1 onto F0 0 to 0.08, and the artist-first parameter set."
   },
   {
    "kind": "paper",
@@ -17,7 +16,8 @@
    "year": 2013,
    "venue": "SIGGRAPH 2013 Physically Based Shading course notes",
    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/hoffman/s2013_pbs_physics_math_notes.pdf",
-   "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers."
+   "why": "The clearest explanation of what Fresnel, microfacets and the BRDF terms mean physically, written for people who will implement them. Read it before the papers.",
+   "first": true
   },
   {
    "kind": "talk",
@@ -45,8 +45,7 @@
    "year": 2016,
    "venue": "SIGGRAPH 2016, Advances in Real-Time Rendering",
    "url": "https://advances.realtimerendering.com/s2016/Siggraph2016_idTech6.pdf",
-   "why": "The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster.",
-   "first": true
+   "why": "The engine team's own slides. See the Detailing the World section (decals sampled from an atlas with explicit gradients) and the lighting pseudocode that loops over each decal and then each light in a cluster."
   },
   {
    "kind": "talk",
@@ -55,7 +54,8 @@
    "year": 2012,
    "venue": "SIGGRAPH 2012",
    "url": "https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854",
-   "why": "The shipped-game version of deferred box decals: the depth-rebuild steps, and the problems they hit (blending normals and specular power in the G-buffer, dynamic objects, side stretching, clipped decals, performance)."
+   "why": "The shipped-game version of deferred box decals: the depth-rebuild steps, and the problems they hit (blending normals and specular power in the G-buffer, dynamic objects, side stretching, clipped decals, performance).",
+   "first": true
   },
   {
    "kind": "article",
@@ -171,7 +171,7 @@
    "by": "Epic Games",
    "year": 2026,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine",
-   "why": "DistanceToNearestSurface and DistanceFieldGradient, which give a runtime contact and cavity signal for any mesh (they need Generate Mesh Distance Fields in the project settings)."
+   "why": "DistanceToNearestSurface and DistanceFieldGradient, which sample distance and direction in the global distance field (they need Generate Mesh Distance Fields in the project settings)."
   },
   {
    "kind": "docs",
@@ -430,7 +430,7 @@
    "by": "Epic Games",
    "title": "Digital Humans",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
-   "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+   "why": "The skin section: the Subsurface Profile, two specular lobes, and the Transmission setting on lights that makes ears glow, shown on a scanned head.",
    "kind": "docs"
   },
   {
@@ -645,7 +645,7 @@
    "by": "Khronos Group",
    "year": 2023,
    "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_anisotropy",
-   "why": "Strength and rotation parameters, a direction texture (red and green) with strength in blue, the rule alpha_t = mix(alpha, 1, strength squared), and the requirement that meshes carry real tangents."
+   "why": "Strength and rotation parameters, a direction texture (red and green) with strength in blue, the rule alpha_t = mix(alpha, 1, strength squared), and when tangents can be generated from a normal-mapped mesh."
   },
   {
    "kind": "docs",
@@ -719,7 +719,7 @@
    "by": "Epic Games",
    "title": "Digital Humans",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27",
-   "why": "Inspect eye geometry, corneal refraction and skin shading together.",
+   "why": "The hair section: what the two highlights are, what Scatter does, and how Epic groomed and lit real characters with Unreal’s Hair shading model.",
    "kind": "docs"
   }
  ],
@@ -753,7 +753,7 @@
    "by": "Romain Guy, Mathias Agopian (Google)",
    "year": 2018,
    "url": "https://google.github.io/filament/Filament.md.html",
-   "why": "Shows the same compensation in a shipping renderer, with copyable GLSL for the lookup.",
+   "why": "Shows the cheaper lobe rescaling approximation in a shipping renderer, with copyable GLSL for the lookup.",
    "facts": [
     "Filament applies the compensation as a per-channel scale of the specular lobe, energyCompensation = 1.0 + f0 * (1.0 / dfg.y - 1.0), where dfg.y is the lobe's integral with Fresnel = 1, read from the same DFG table used for image-based lighting."
    ]

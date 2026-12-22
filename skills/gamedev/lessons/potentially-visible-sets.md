@@ -2,7 +2,7 @@
 
 Also called: PVS, precomputed visibility, Precomputed Visibility Volumes, visibility cells, Quake vis, portal flooding, Teller and Sequin, baked visibility, visibility sets, Occlusion Areas, offline visibility.
 
-Work out offline which rooms can ever see which, then skip the rest for free. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/potentially-visible-sets/
+Work out offline which rooms can ever see which, then skip the rest with a lookup. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/potentially-visible-sets/
 
 ## Symptoms
 
@@ -28,10 +28,10 @@ Log draw calls and triangle counts at 20 fixed camera positions with the PVS on 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Add baked PVS: divide static geometry into convex cells (or reuse BSP leaves), find portals between neighboring cells, and for each cell flood outward through portals, keeping a portal only if a separating-plane or sampled ray test shows a line of sight through the whole chain. Store one bit per (cell, cell), compressed per row. At runtime: find the camera cell, fetch its row, and cull objects whose cell bit is 0 before frustum culling. Make doors toggle portals at runtime, rebake automatically on level save, and add a debug view that tints visible cells.
+Build a conservative PVS for convex cells. Include the source cell and assume doors open. Clip possible sightlines from the entire source cell through portal chains. Reject only proven impossibilities. A missed ray sample proves nothing. Track cycles per path and keep alternative paths. Store compressed bit rows. At runtime keep an object if any cell its bounds touch is visible. Fall back to frustum tests outside coverage or with stale data. Rebuild after geometry edits and tint candidate cells for debugging.
 
-- **Unity:** Window > Rendering > Occlusion Culling: mark static occluders and occludees, bake, and check the visualization. Use Occlusion Areas to limit where the camera can be. In Unity 6 URP, GPU occlusion culling handles dynamic content (enable the GPU Resident Drawer, which needs Forward+, then GPU Occlusion in the Universal Renderer); HDRP exposes a similar option.
-- **Unreal:** Place Precomputed Visibility Volumes over playable space and build lighting; mainly worth it on low-end targets. Desktop and console rely on runtime occlusion queries by default.
+- **Unity:** Unity's PVS is baked occlusion culling (Window > Rendering > Occlusion Culling): mark static occluders and occludees, limit the cells with Occlusion Areas, bake and check the visualization. It is deprecated since Unity 6.7 and hidden in new projects, so plan new work on GPU occlusion culling: enable the GPU Resident Drawer (Forward+ or Deferred+), then GPU Occlusion in the Universal Renderer; HDRP has a similar option.
+- **Unreal:** Enable Precomputed Visibility in World Settings. Place Precomputed Visibility Volumes over playable space and build lighting; mainly worth it on low-end targets. Desktop and console rely on runtime occlusion queries by default.
 - **Godot:** No baked PVS in Godot 4; it uses OccluderInstance3D occluders rasterised on the CPU with Embree at runtime. Godot 3.x had a Rooms and Portals system that filled a similar role.
 
 ## Traps
@@ -40,7 +40,7 @@ Letting the bake 'see' through tiny gaps and holes in level geometry, so whole a
 
 ## In VR
 
-A baked PVS is one of the cheapest culling tools on standalone headsets like Quest, where runtime GPU queries cost frame time you do not have. Bake with the head height range and room-scale walking area in mind, and query with the point between the eyes, not one eye, so both eyes cull the same objects. On PC VR and PSVR2 it still saves CPU draw-call time.
+A baked PVS is one of the cheapest culling tools on standalone headsets like Quest, where runtime GPU queries cost frame time you do not have. Bake with the head height range and room-scale walking area in mind, and take the union of the rows for both eye positions, so both eyes cull the same objects. On PC VR and PSVR2 it still saves CPU draw-call time.
 
 ## Sources
 
@@ -50,7 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Graphics Programming Black Book, Ch. 64: Quake's Visible-Surface Determination](https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-64.md) (Michael Abrash, 1997). Why Quake moved from runtime clipping to a precomputed potentially visible set per BSP leaf, and the dead ends on the way there.
 - [Quake Source Code Review: rendition](https://fabiensanglard.net/quakeSource/quakeSourceRendition.php) (Fabien Sanglard, 2009). Shows the PVS as a per-leaf bit vector, and why it is run-length compressed to fit 1996 PC memory.
 - [PVS](https://developer.valvesoftware.com/wiki/PVS) (Valve, 2026). Defines the PVS in Source as a pre-compiled, approximate list of visleaves that might be visible from a location, with the console commands to inspect it.
-- [Occlusion culling](https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html) (Unity Technologies, 2024). Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime; also points to GPU occlusion culling in URP and HDRP.
+- [Occlusion culling](https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html) (Unity Technologies, 2024). Unity's baked occlusion culling: the scene is divided into cells, visibility between cells is baked, and cameras query it at runtime. Also says that it is deprecated since 6.7 and points to GPU occlusion culling.
 - [Precomputed Visibility Volumes in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine) (Epic Games, 2025). Unreal's precomputed visibility: volumes that cull actors by camera position using data built with the lighting bake.
 
 Shipped games:

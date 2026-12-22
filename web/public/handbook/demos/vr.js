@@ -179,7 +179,7 @@
     init: () => ({ t: 0, gx: 320, gy: 65 }),
     update(S, dt, P, I) { S.t += dt; const m = I.mouse; if (m.inside && m.y > 170) { S.gx = U.clamp(m.x, 0, 640); S.gy = U.clamp(m.y - 170 - 28, 0, 130); } else if (I.auto) { S.gx = 320 + Math.sin(S.t * 0.5) * 210; S.gy = 65 + Math.sin(S.t * 1.3) * 35; } },
     draw(ctx, S, P, W, H) {
-      const source = (this._source ||= eyeImage()), out = (this._out ||= new ImageData(EYE_W, EYE_H));
+      const source = window.Demo.art.keep(this, '_source', eyeImage), out = (this._out ||= new ImageData(EYE_W, EYE_H));
       if (!this._view) { this._view = document.createElement('canvas'); this._view.width = EYE_W; this._view.height = EYE_H; }
       const view = this._view;
       const eye = P.mode.startsWith('eye'), gx = eye ? S.gx : W / 2, gy = eye ? S.gy : EYE_H, inner = P.r1, outer = Math.max(P.r1, P.r2);

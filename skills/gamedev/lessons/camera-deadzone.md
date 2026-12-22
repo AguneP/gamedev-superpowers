@@ -7,7 +7,7 @@ Let the player move before the camera does. Background for people (explanation a
 ## Symptoms
 
 - camera jitters with every small movement
-- player can't see ahead in the direction of travel
+- the background shakes when the player nudges left and right
 
 ## Use it when
 
@@ -19,7 +19,7 @@ Don't use a dead zone in fast runners or any game that needs to look ahead; push
 
 ## Targets and checks
 
-Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths. Runnable recipes: [feel](../../game-verify/feel.md).
+Turn smoothing and look-ahead off for the first two tests. Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
@@ -27,7 +27,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.
 
-- **Unity:** Cinemachine Position Composer (CM3) / Framing Transposer (CM2): Dead Zone and Soft Zone width/height.
+- **Unity:** Cinemachine 3: Position Composer, with Dead Zone and Hard Limits (the area between them is the soft zone). Cinemachine 2: Framing Transposer, with Dead Zone and Soft Zone width and height.
 - **Unreal:** No 2D deadzone built in; implement in the PlayerCameraManager or camera actor. SpringArm has CameraLagSpeed for smoothing.
 - **Godot:** Camera2D drag margins: drag_horizontal_enabled, drag_left_margin, drag_right_margin, etc.
 
@@ -45,4 +45,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) (Itay Keren, 2015). Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk.
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). Smoothing, framing and multi-target cameras that build on a deadzone.
-- [Real-Time Cameras](https://www.sciencedirect.com/book/9780123116345/real-time-cameras) (Mark Haigh-Hutchinson, 2009). The only full book on game cameras (3D and 2D): dead zones, damping, collision, look-at.
+- [Real-Time Cameras](https://www.sciencedirect.com/book/9780123116345/real-time-cameras) (Mark Haigh-Hutchinson, 2009). A whole book on game cameras (3D and 2D): dead zones, damping, collision, look-at.

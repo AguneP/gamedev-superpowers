@@ -19,17 +19,17 @@ Don't give enemies a shared invincibility timer from every hit, since a weak hit
 
 ## Targets and checks
 
-Stand the player in a spike for 3 seconds and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends. Runnable recipes: [feel](../../game-verify/feel.md).
+Hold the player in a spike for 3 seconds with knockback off and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.
+When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. When the window ends, check for overlaps again: an enter event does not fire a second time for something that never left. Pits and scripted deaths ignore the timer.
 
-- **Unity:** Store `invulnerableUntil = Time.time + duration` and early-out in your damage handler; blink by toggling Renderer.enabled on unscaled time.
+- **Unity:** Store `invulnerableUntil = Time.time + duration` and early-out in your damage handler; blink by toggling Renderer.enabled while that same time has not passed. For contact that lasts, use OnTriggerStay, because OnTriggerEnter fires once.
 - **Unreal:** AActor::SetCanBeDamaged(false) plus a timer, or a Gameplay Tag (State.Invulnerable) blocking GameplayEffects in GAS.
-- **Godot:** A Timer node; disable the Hurtbox Area's `monitorable` or ignore damage while it runs.
+- **Godot:** A Timer node; ignore damage while it runs, then check get_overlapping_areas() when it ends, because area_entered does not fire again. If you turn off the hurtbox's `monitorable` instead, use set_deferred inside a signal.
 
 ## Traps
 

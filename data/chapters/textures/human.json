@@ -201,11 +201,11 @@
    ],
    [
     "Implementation example",
-    "```\nbase  = sample(baseColorMap, uv)  // sRGB to linear\npacked = sample(packedMap, uv)  // occlusion, roughness, metal\nrough = packed.g\nmetal = packed.b\n\ndiffuse  = base * (1 - metal)\n// metal tints its reflection\nspecular = lerp(0.04, base, metal)\ncolor = direct(diffuse, specular, rough) + environment(specular, rough) * packed.r\n```"
+    "```\nbase  = sample(baseColorMap, uv)  // sRGB to linear\npacked = sample(packedMap, uv)  // occlusion, roughness, metal\nrough = packed.g\nmetal = packed.b\n\ndiffuse  = base * (1 - metal)\n// metal tints its reflection\nspecular = lerp(0.04, base, metal)\ncolor = direct(diffuse, specular, rough) + environment(diffuse, specular, rough) * packed.r\n```"
    ],
    [
     "Common mistakes",
-    "Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even coal reflects about 4%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic."
+    "Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even charcoal reflects about 2%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic."
    ]
   ],
   "related": [
@@ -281,7 +281,7 @@
    ],
    [
     "Implementation example",
-    "```\n// terrain: one vertex per height-map texel, LOD by stepping over texels\nfor z in 0..N step lodStep: for x in 0..N step lodStep:\n    h = heightMap16[x, z] / 65535 * maxHeight\n    vertex(x * cellSize, h, z * cellSize)\nnormal(x, z) = normalize(vec3(h(x-1,z) - h(x+1,z), 2 * cellSize, h(x,z-1) - h(x,z+1)))\n// surface detail: parallax occlusion mapping in the fragment shader\nsteps = mix(32, 8, abs(dot(N, V)))           // more steps at grazing angles\nuvStep = (V.xy / V.z) * depthScale / steps\nwhile layerDepth < sampleHeight(uv): uv -= uvStep; layerDepth += 1 / steps\n```"
+    "```\n// terrain: one vertex per height-map texel, LOD by stepping over texels\nfor z in 0..N step lodStep: for x in 0..N step lodStep:\n    h = heightMap16[x, z] / 65535 * maxHeight\n    vertex(x * cellSize, h, z * cellSize)\nnormal(x, z) = normalize(vec3(h(x-1,z) - h(x+1,z), 2 * cellSize, h(x,z-1) - h(x,z+1)))\n// surface detail: parallax occlusion mapping in the fragment shader\nsteps = mix(32, 8, abs(dot(N, V)))           // more steps at grazing angles\nuvStep = (V.xy / V.z) * depthScale / steps\n// height 1 is the surface, so the depth below it is 1 - height\nwhile layerDepth < 1 - sampleHeight(uv): uv -= uvStep; layerDepth += 1 / steps\n```"
    ],
    [
     "Common mistakes",
@@ -356,7 +356,7 @@
     },
     {
      "name": "Cone step mapping",
-     "when": "2007",
+     "when": "2006, relaxed cones in 2007",
      "idea": "Precompute, per texel, the widest empty cone above it; the ray can jump that far safely in one step.",
      "cost": "low–medium per pixel, plus an offline bake",
      "good": "far fewer steps for the same quality",
@@ -446,7 +446,7 @@
    ],
    [
     "Common mistakes",
-    "One 2048² BC1 top level needs 2 MiB. Two such requests cannot fit in 3 MiB even if reads are instantaneous. Repeatedly loading and evicting the same mip points to pressure, while idle room and a long queue point to latency."
+    "Raising the memory pool when the requests arrive late, or loading early when the pool is already full. Repeatedly loading and evicting the same mip points to pressure, while idle room and a long queue point to latency. Work it out first: one 2048² BC1 top level needs 2 MiB, so two of them never fit in 3 MiB, however fast the disk is."
    ]
   ],
   "related": [
@@ -514,7 +514,7 @@
   "name": "Virtual texturing",
   "level": "deep",
   "tagline": "Bring in just the tiles under the camera",
-  "text": "A cliff fills the horizon, but your player can read one tiny patch of graffiti. Whole-mip streaming brings in detail for the entire cliff. A ==virtual texture== divides each level into pages. A ==page table== points into a smaller physical cache, and feedback tells the streamer which tiles are missing. The extra lookup, page borders and delayed requests are the price of a smaller working set.\n\nid Software shipped this idea in id Tech 5 for Rage: every surface of a level drew from one huge unique texture, streamed in small ==pages== with a few border texels so filtering never reads a neighbour's data. A low-resolution ==feedback pass== writes which page and mip each pixel wants; the CPU reads it back, loads the missing pages into the physical cache, and updates the page table.\n\nThe cost shows when the camera turns quickly: requests arrive a frame or more late, so the shader falls back to a coarser mip and detail pops in. Every texture read also becomes two dependent reads, and anisotropic filtering needs wider borders. Engines today use it for terrain and large unique surfaces rather than for every material.",
+  "text": "A cliff fills the horizon, but your player can read one tiny patch of graffiti. Whole-mip streaming brings in detail for the entire cliff. A ==virtual texture== divides each level into pages. A ==page table== points into a smaller physical cache, and feedback tells the streamer which tiles are missing. The extra lookup, page borders and delayed requests are the price of a smaller working set.\n\nid Software shipped this idea in id Tech 5 for Rage: every surface of a level drew from one huge unique texture, streamed in small ==pages== with a few border texels so filtering never reads a neighbor's data. A low-resolution ==feedback pass== writes which page and mip each pixel wants; the CPU reads it back, loads the missing pages into the physical cache, and updates the page table.\n\nThe cost shows when the camera turns quickly: requests arrive a frame or more late, so the shader falls back to a coarser mip and detail pops in. Every texture read also becomes two dependent reads, and anisotropic filtering needs wider borders. Engines today use it for terrain and large unique surfaces rather than for every material.",
   "sections": [
    [
     "Implementation example",

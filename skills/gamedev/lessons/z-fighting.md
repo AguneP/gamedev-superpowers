@@ -19,6 +19,18 @@ Check for it whenever two surfaces nearly touch: decals, posters, road paint, wa
 
 Don't reach for reversed-Z, logarithmic depth or a custom depth buffer before you know the flicker only starts far from the camera and the near plane is already as far out as gameplay allows. Pushing the near plane out is the cheap fix, and it is usually enough. Unity URP/HDRP, Unreal 5 and Godot 4.3+ already use reversed-Z, so flicker that shows up at short range in those engines means two coplanar surfaces, not a precision problem: delete or merge the duplicate faces. Don't bias or offset a decal to hide flicker between two meshes you could simply remove one of.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Duplicate faces: identical surfaces tie at any precision. Delete one.
+- Near plane: moving it out ten times makes every step ten times finer on fixed-point depth.
+- Depth format: float with reversed-Z, not a wider integer.
+- Gap between surfaces: it must be larger than the step at the farthest view distance.
+- Depth bias: separates a decal and shows it through thin walls when too large.
+- Level of detail: two parts can merge into one plane in a distant mesh.
+- Render order: transparent layers that swap look like z-fighting and need sorting.
+
 ## Targets and checks
 
 Put the camera at 1, 50, 200 and 500 m from the suspect surfaces, take a screenshot at each, and note the distance where the flicker starts. For a standard 24-bit buffer the smallest resolvable gap is about distance² / (near × 16,777,216), so log near, far and your farthest play distance and check the gap you need is larger than that. After the fix, hold the camera still, capture two consecutive frames at each distance and diff them: any changed pixels in the overlap area mean it still fights. Also check that the raised near plane does not clip the player's weapon, hands or a wall they stand against. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -46,7 +58,7 @@ Each eye can flicker differently, so z-fighting reads as shimmer and eye strain,
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Depth Precision Visualized](https://developer.nvidia.com/content/depth-precision-visualized) (Nathan Reed (NVIDIA), 2015). Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes.
-- [Visualizing Depth Precision](https://developer.nvidia.com/blog/visualizing-depth-precision/) (Nathan Reed). Compare the float distributions before and after reversing depth.
+- [Depth Bias](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage-depth-bias) (Microsoft). The exact formula for constant and slope-scaled bias, and how it differs for float depth.
 - [Tightening the Precision of Perspective Rendering](https://doi.org/10.1080/2151237X.2012.649987) (Paul Upchurch, Mathieu Desbrun, 2012). The formal analysis behind reversed-Z and infinite far planes; shows which matrix forms lose bits.
 - [Optimal Depth Buffer for Low-Cost Graphics Hardware](https://doi.org/10.1145/311534.311579) (Eugene Lapidous, Guofang Jiao, 1999). Origin of the complementary (reversed) depth idea for floating-point buffers.
 - [Maximizing Depth Buffer Range and Precision](https://outerra.blogspot.com/2012/11/maximizing-depth-buffer-range-and.html) (Brano Kemen (Outerra), 2012). Logarithmic depth versus reversed float depth for planet-scale scenes, with shader code.

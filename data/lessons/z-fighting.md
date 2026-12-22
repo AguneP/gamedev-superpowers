@@ -1,6 +1,6 @@
 ## Why distant walls shimmer and flicker
 
-Place a poster decal 2 cm in front of a concrete wall 400 meters away in a scene with `near = 0.1 m` and `far = 1,000 m`. Up close it looks crisp. Walk back 200 meters and the decal tears into jagged, crawling bands—**Z-fighting**.
+Place a poster decal 2 cm in front of a concrete wall in a scene with `near = 0.1 m` and `far = 1,000 m`. Up close it looks crisp. Walk back 200 meters, where one depth step spans 2.4 cm, and the decal tears into jagged, crawling bands—**Z-fighting**.
 
 The root cause is the hyperbolic mapping of perspective projection combined with finite depth-buffer bits. In a standard `[0, 1]` depth buffer (Direct3D / Vulkan), view-space distance `z` maps to normalized device depth `z_ndc` as:
 
@@ -16,7 +16,7 @@ Plug in `near = 0.1 m`, `far = 1,000 m`:
 - At `z = 100 m` -> `z_ndc = 0.9991`
 - At `z = 1,000 m` -> `z_ndc = 1.0000`
 
-Everything between `100 m` and `1,000 m` is crammed into the last `0.09%` of the `[0, 1]` interval. On a 24-bit integer depth buffer (`D24_UNORM`), that entire 900-meter stretch gets only `~15,000` discrete depth steps—leaving steps wider than **6 cm** at `400 m` and **37 cm** at `1,000 m`. Any two surfaces closer than one step quantize to the exact same bit pattern and randomly win or lose per pixel.
+Everything between `100 m` and `1,000 m` is crammed into the last `0.09%` of the `[0, 1]` interval. On a 24-bit integer depth buffer (`D24_UNORM`), that entire 900-meter stretch gets only `~15,000` discrete depth steps—leaving steps of **9.5 cm** at `400 m` and **60 cm** at `1,000 m`. Any two surfaces closer than one step quantize to the exact same bit pattern and randomly win or lose per pixel.
 
 ---
 
@@ -82,11 +82,11 @@ The hyperbolic `1 / z` compression of perspective projection **cancels** the exp
 | Distance `z` (`near = 0.1 m`, `far = 10 km`) | `D24_UNORM` Standard | `D32_SFLOAT` Standard | `D32_SFLOAT` Reverse-Z (inf far) |
 | --- | --- | --- | --- |
 | `1 m` | `0.0006 mm` | `0.0006 mm` | `0.00007 mm` |
-| `10 m` | `0.06 mm` | `0.06 mm` | `0.0008 mm` |
-| `100 m` | `5.96 mm` | `5.96 mm` | `0.008 mm` |
-| `1,000 m` (1 km) | `59.6 cm` | `59.6 cm` | `0.075 mm` (**7,900× better**) |
-| `10,000 m` (10 km) | `59.6 m` (unusable) | `59.6 m` (unusable) | `0.75 mm` (**79,000× better**) |
-| `100,000 m` (100 km) | clipped | clipped | `7.5 mm` |
+| `10 m` | `0.06 mm` | `0.06 mm` | `0.0009 mm` |
+| `100 m` | `5.96 mm` | `5.96 mm` | `0.012 mm` |
+| `1,000 m` (1 km) | `59.6 cm` | `59.6 cm` | `0.073 mm` (**8,200× better**) |
+| `10,000 m` (10 km) | `59.6 m` (unusable) | `59.6 m` (unusable) | `0.91 mm` (**65,000× better**) |
+| `100,000 m` (100 km) | clipped | clipped | `11 mm` |
 
 > [!IMPORTANT] Reverse-Z requires `D32_SFLOAT` and `[0, 1]` clip space
 > Reversing a `D24_UNORM` integer buffer buys **zero** extra precision because integer spacing is uniform across `[0, 1]`. Likewise, default OpenGL clip space `[-1, 1]` puts `0` in the middle of the frustum instead of at the far plane—you MUST call `glClipControl(GL_LOWER_LEFT, GL_ZERO_TO_ONE)` in OpenGL 4.5+ (Direct3D 12, Vulkan, Metal, and WebGPU already use `[0, 1]`).
@@ -184,7 +184,7 @@ double resolvableDeltaZ(double z, double nearZ, double farZ, bool reverseZ, bool
 
 ### Pipeline state changes required for Reverse-Z
 
-Flipping the projection matrix alone renders everything inside-out unless you update three GPU pipeline states:
+Flipping the projection matrix alone renders everything inside-out unless you update four things:
 
 1. **Clear depth to `0.0f`** (far), not `1.0f`.
 2. **Depth compare op:** `GREATER_OR_EQUAL` (or `GREATER`) instead of `LESS_OR_EQUAL` / `LESS`.
@@ -206,8 +206,8 @@ z_biased = z_ndc + factor * max(|dz/dx|, |dz/dy|) + units * r
 where `r` is the smallest resolvable depth-buffer increment. In practice, polygon offset is a notorious source of bugs:
 
 1. **Sign flips under Reverse-Z.** Pushing a decal *closer* to the camera means **increasing** `z_ndc` in Reverse-Z (positive bias), whereas standard `[0, 1]` needs a negative bias. Getting the sign wrong buries every decal underground.
-2. **`r` is not uniform on `D32_SFLOAT`.** Hardware drivers interpret constant `units` differently on floating-point depth buffers (some scale by the local exponent of the triangle's depth; others use a fixed minimum bit). A `units` value tuned for NVIDIA can detach decals on AMD or Apple Silicon.
-3. **Grazing-angle detachment.** `SlopeScaledDepthBias` multiplies by `max(|dz/dx|, |dz/dy|)`. When a road decal is viewed at a shallow `5°` angle, `|dz/dy|` spikes 10×–20×, shoving the decal **through** the car tires or curbs above it.
+2. **`r` is not uniform on `D32_SFLOAT`.** Direct3D scales the constant bias by the exponent of the largest depth in the primitive. The same `units` value therefore moves a near triangle and a far one by different amounts, and a value tuned on `D24_UNORM` does not carry over.
+3. **Grazing-angle detachment.** `SlopeScaledDepthBias` multiplies by `max(|dz/dx|, |dz/dy|)`. When a road decal is viewed at a shallow `5°` angle, `|dz/dy|` grows sharply, shoving the decal **through** the car tires or curbs above it.
 4. **Vertex-vs-raster mismatch for decals.** Rather than biasing coplanar geometry, modern engines render decals as **deferred projection boxes** (reconstructing world position from the depth buffer and writing directly into the G-buffer albedo/roughness—zero Z-fighting at any distance!) or apply a tiny **projection-matrix depth scale** (`P[2][3] = nearZ * (1.0f + 1e-4f)`) for editor wireframes.
 
 ---
@@ -216,5 +216,5 @@ where `r` is the smallest resolvable depth-buffer increment. In practice, polygo
 
 - **Enabling Reverse-Z without `glClipControl` in OpenGL:** Default OpenGL maps NDC `z` to `[-1, 1]`, placing `0.0` at `z = 2 * near` instead of at the far plane. The `1 / z` vs `2^e` cancellation fails completely.
 - **Using `D24_UNORM_S8_UINT` for Reverse-Z:** If you need stencil, switch to `D32_SFLOAT_S8_UINT` (64 bits/pixel, 5 bytes used + 3 padding) rather than keeping 24-bit integer depth. On 1080p that costs ~8 MB extra VRAM—a tiny price for 10,000× better depth precision.
-- **Setting `near = 0.001 m` "just in case":** Even with Reverse-Z, `z_ndc = near / z` can underflow float32 denormals or lose shadow/SSAO precision if `near` is absurdly small; keep `near` between `0.05 m` and `0.2 m` for human-scale games, or render first-person viewmodels in a separate depth range (`[0.9, 1.0]`).
+- **Setting `near = 0.001 m` "just in case":** On fixed-point depth this makes every step 100 times wider than `near = 0.1 m`. Reverse-Z with float depth hides the loss until some effect copies depth into a smaller format. Keep `near` between `0.05 m` and `0.2 m` for human-scale games, or render first-person viewmodels in a separate depth range (`[0.9, 1.0]`).
 - **Linearizing Reverse-Z depth without guarding `d == 0.0`:** Background sky pixels hold `0.0`, so `nearZ / d` produces `+inf` and poisons screen-space AO, fog, or depth-of-field blurs with `NaN`s when multiplied by `0`.

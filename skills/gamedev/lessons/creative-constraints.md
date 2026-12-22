@@ -20,7 +20,7 @@ Don't impose tight constraints on a project that already has a defined scope, a 
 
 ## Targets and checks
 
-Write the constraints as a numbered list at the top of the brief, each one countable (for example at most 2 input actions, 4 palette colors, 1 screen). Add a check that counts them: the number of actions in the input map, and the number of unique colors in a screenshot. Prototype at least 3 different mechanics inside the box. In a playtest, ask 3 new players to describe the core verb in one sentence after 2 minutes of play; at least 2 should get it right.
+Write the constraints as a numbered list at the top of the brief, each one countable (for example at most 2 input actions, 4 palette colors, 1 screen). Add a check that counts them: the number of actions in the input map, and the number of unique colors in a screenshot. Prototype at least 3 different mechanics inside the box. In a playtest, ask 3 new players to describe the core verb in one sentence after 2 minutes of play; at least 2 should get it right. You cannot play the part of a new player. Prepare the build and the questions, and ask the person you work for to run the test.
 
 ## Reference design
 
@@ -44,10 +44,11 @@ VR constraints are especially productive: restricting locomotion to a single roo
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 2, Atomization & Chapter 3, Constraints). Concrete constraint exercises used to train game designers out of blank-page paralysis.
 - [Creativity and Innovation Under Constraints: A Cross-Disciplinary Integrative Review](https://doi.org/10.1177/0149206318805832) (Oguz A. Acar, Murat Tarakci, Daan van Knippenberg, 2019, Synthesis & inverted-U framework). Empirical evidence across 145 studies explaining why bounded constraints boost originality.
+- [Exploring PICO-8 and what makes a design space 'cozy'](https://www.gamedeveloper.com/design/exploring-pico-8-and-what-makes-a-design-space-cozy-) (Alissa McAloon, 2018). A short read with the full talk by PICO-8's maker: how few colors and little space take the fear and the endless choices out of starting.
 - [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapters 2–4). Shows how extreme Atari 2600 hardware limits gave birth to foundational game genres.
-- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 6, The Designer Creates an Experience (Brainstorming & Constraints)). Practical lenses for using tight boundaries to sharpen a game's core experience.
+- [Challenges for Game Designers](https://books.google.com/books?isbn=9781584505808) (Brenda Brathwaite, Ian Schreiber, 2008, Chapter 1, The Basics (constraints on game design), and Chapter 14, Adding and Subtracting Mechanics). Paper exercises under tight rules, such as making a bad board game good by removing one mechanic.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Chapter 7, The Game Begins with an Idea). Where ideas come from, and how to state the problem and its limits before you brainstorm.
 
 Shipped games:
 

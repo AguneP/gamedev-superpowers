@@ -5,15 +5,15 @@
    "title": "Rasterization Rules",
    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
    "why": "Check sample coverage and the top-left tie rule.",
-   "kind": "docs",
-   "first": true
+   "kind": "docs"
   },
   {
    "by": "MDN contributors",
    "title": "WebGL model view projection",
    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
    "why": "Follow one vertex through a working WebGL example.",
-   "kind": "docs"
+   "kind": "docs",
+   "first": true
   },
   {
    "by": "Microsoft",
@@ -86,14 +86,13 @@
    "year": 1975,
    "venue": "Communications of the ACM 18(6)",
    "doi": "10.1145/360825.360839",
-   "why": "Interpolating normals across a face, the basis of smooth shading.",
-   "first": true
+   "why": "Interpolating normals across a face, the basis of smooth shading."
   },
   {
    "by": "Pharr, Jakob and Humphreys",
-   "title": "Transformations",
-   "url": "https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations",
-   "why": "Check inverse transforms and the distinction between points and vectors.",
+   "title": "Applying Transformations",
+   "url": "https://pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations",
+   "why": "Section 3.10.3 shows with a picture why a scaled surface needs the inverse transpose for its normals.",
    "kind": "book"
   },
   {
@@ -119,6 +118,14 @@
    "book": "fged1",
    "where": "§3.2 Normal Vectors",
    "why": "Why normals must be transformed by the inverse transpose, shown properly."
+  },
+  {
+   "by": "Godot contributors",
+   "title": "Vector math",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+   "why": "Unit vectors, normals, bouncing and the dot product, each with a drawing and a few lines of code.",
+   "kind": "docs",
+   "first": true
   }
  ],
  "billboarding": [
@@ -129,8 +136,7 @@
    "year": 1997,
    "venue": "GitHub (id-Software/DOOM)",
    "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_things.c",
-   "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images.",
-   "first": true
+   "why": "Picks one of 8 sprite rotations from the angle between viewer and monster, faking 3D characters with 2D images."
   },
   {
    "kind": "article",
@@ -147,6 +153,14 @@
    "year": 2024,
    "url": "https://docs.unity3d.com/Manual/class-BillboardRenderer.html",
    "why": "Engine-side billboarding used for SpeedTree-style distant trees."
+  },
+  {
+   "kind": "article",
+   "title": "Billboards",
+   "by": "opengl-tutorial.org",
+   "url": "http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/",
+   "why": "Four ways to do it with code, including one that turns only around the vertical axis for trees and lamps.",
+   "first": true
   }
  ],
  "fragment-shader": [
@@ -157,8 +171,7 @@
    "year": 1984,
    "venue": "SIGGRAPH 1984",
    "doi": "10.1145/964965.808602",
-   "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs.",
-   "first": true
+   "why": "The paper that turned shading into a programmable expression tree, the ancestor of both shader languages and node graphs."
   },
   {
    "by": "Microsoft",
@@ -170,7 +183,8 @@
   {
    "book": "bos",
    "where": "Chapters 1–11 (Getting started → Noise)",
-   "why": "Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise."
+   "why": "Best interactive way to learn to think per pixel: shaping functions, color, shapes, patterns, noise.",
+   "first": true
   },
   {
    "kind": "paper",
@@ -190,8 +204,7 @@
    "year": 1978,
    "venue": "SIGGRAPH 1978",
    "doi": "10.1145/965139.807402",
-   "why": "The original shadow-map paper: render depth from the light and compare.",
-   "first": true
+   "why": "The original shadow-map paper: render depth from the light and compare."
   },
   {
    "by": "Kevin Myers, Randima Fernando and Louis Bavoil",
@@ -215,7 +228,8 @@
    "year": 2020,
    "venue": "Windows DirectX technical articles",
    "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps",
-   "why": "Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams."
+   "why": "Acne, peter-panning, slope-scaled bias, fitting the light frustum and filtering, with diagrams.",
+   "first": true
   },
   {
    "kind": "article",
@@ -273,8 +287,7 @@
    "year": 1985,
    "venue": "SIGGRAPH 1985",
    "doi": "10.1145/325165.325242",
-   "why": "Introduced quaternions to computer graphics and defined slerp.",
-   "first": true
+   "why": "Introduced quaternions to computer graphics and defined slerp."
   },
   {
    "kind": "interactive",
@@ -282,7 +295,8 @@
    "by": "Ben Eater, Grant Sanderson (3Blue1Brown)",
    "year": 2018,
    "url": "https://eater.net/quaternions",
-   "why": "The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations."
+   "why": "The quickest way to get an intuition for what a unit quaternion is and why multiplication composes rotations.",
+   "first": true
   },
   {
    "kind": "report",
@@ -422,11 +436,11 @@
    "why": "Graphs showing where float/int depth precision goes, and why reversed-Z with a float depth buffer nearly removes the problem. Read this before touching near/far planes."
   },
   {
-   "by": "Nathan Reed",
-   "title": "Visualizing Depth Precision",
-   "url": "https://developer.nvidia.com/blog/visualizing-depth-precision/",
-   "why": "Compare the float distributions before and after reversing depth.",
-   "kind": "article"
+   "by": "Microsoft",
+   "title": "Depth Bias",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage-depth-bias",
+   "why": "The exact formula for constant and slope-scaled bias, and how it differs for float depth.",
+   "kind": "docs"
   },
   {
    "kind": "paper",
@@ -490,6 +504,15 @@
    "url": "https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage",
    "why": "Check interpolated inputs and the outputs of one pixel shader invocation.",
    "kind": "docs"
+  },
+  {
+   "kind": "slides",
+   "by": "Brian Karis, Rune Stubbe, Graham Wihlidal (Epic Games)",
+   "title": "A Deep Dive into Nanite Virtualized Geometry",
+   "year": 2021,
+   "venue": "SIGGRAPH 2021 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf",
+   "why": "The 64-bit buffer, the atomic write and the material pass of a shipped engine."
   }
  ],
  "bsp-trees": [
@@ -501,8 +524,7 @@
    "venue": "ACM SIGGRAPH Computer Graphics 14(3) (SIGGRAPH '80)",
    "url": "https://doi.org/10.1145/965105.807481",
    "doi": "10.1145/965105.807481",
-   "why": "The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply.",
-   "first": true
+   "why": "The original BSP-tree paper: split space by planes once, offline, so any viewpoint gets a correct back-to-front (or front-to-back) order cheaply."
   },
   {
    "kind": "book",
@@ -511,7 +533,8 @@
    "year": 1997,
    "venue": "Coriolis (free Markdown edition on GitHub)",
    "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-59.md",
-   "why": "Plain-language explanation of BSP trees and how walking them gives a visibility order, by the Quake renderer's co-author."
+   "why": "Plain-language explanation of BSP trees and how walking them gives a visibility order, by the Quake renderer's co-author.",
+   "first": true
   },
   {
    "kind": "book",

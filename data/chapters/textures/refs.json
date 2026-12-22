@@ -1,7 +1,6 @@
 {
  "texture-filtering": [
   {
-   "first": true,
    "kind": "report",
    "title": "Fundamentals of Texture Mapping and Image Warping",
    "by": "Paul S. Heckbert",
@@ -33,6 +32,15 @@
    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf",
    "doi": "10.1145/1281500.1281665",
    "why": "Store a distance field in a low-res texture's alpha, then alpha-test it: sharp text and decals from tiny textures, plus cheap outlines and glows."
+  },
+  {
+   "kind": "article",
+   "title": "Textures",
+   "by": "Joey de Vries",
+   "venue": "LearnOpenGL",
+   "url": "https://learnopengl.com/Getting-started/Textures",
+   "why": "Nearest, linear and mipmapped sampling side by side, with pictures and the code that switches between them.",
+   "first": true
   }
  ],
  "texture-atlas": [
@@ -63,7 +71,6 @@
  ],
  "mipmaps": [
   {
-   "first": true,
    "kind": "paper",
    "title": "Pyramidal Parametrics",
    "by": "Lance Williams",
@@ -75,7 +82,7 @@
   {
    "by": "Unity",
    "title": "The Mipmap Streaming system",
-   "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html",
    "why": "Set priorities, a memory budget and cameras for preloading.",
    "kind": "docs"
   },
@@ -101,6 +108,14 @@
    "book": "gpugems2",
    "where": "Ch. 28 Mipmap-Level Measurement",
    "why": "A way to measure which mip levels are actually sampled, so you can size textures to what is seen."
+  },
+  {
+   "by": "Unity",
+   "title": "Introduction to mipmaps",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-mipmaps-introduction.html",
+   "why": "What the levels are, when they help, when they do not and what they cost in memory.",
+   "kind": "docs",
+   "first": true
   }
  ],
  "gamma-linear": [
@@ -201,8 +216,7 @@
    "title": "MikkTSpace",
    "by": "Morten S. Mikkelsen",
    "url": "https://github.com/mmikk/MikkTSpace",
-   "why": "Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker.",
-   "first": true
+   "why": "Compare the tangent and orientation sign produced by the reference implementation with the basis used by the baker."
   },
   {
    "kind": "paper",
@@ -245,6 +259,15 @@
    "book": "fged2",
    "where": "§7.5 Tangent Space; §7.6 Bump Mapping",
    "why": "Building the tangent frame and using it to apply normal maps."
+  },
+  {
+   "kind": "article",
+   "title": "Normal Mapping",
+   "by": "Joey de Vries",
+   "venue": "LearnOpenGL",
+   "url": "https://learnopengl.com/Advanced-Lighting/Normal-Mapping",
+   "why": "Builds tangent space step by step, with pictures of a brick wall before and after and the shader that does it.",
+   "first": true
   }
  ],
  "height-maps": [
@@ -341,7 +364,7 @@
   {
    "by": "Unity",
    "title": "The Mipmap Streaming system",
-   "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html",
    "why": "Set priorities, a memory budget and cameras for preloading.",
    "kind": "docs"
   },
@@ -350,6 +373,13 @@
    "title": "Streaming Virtual Texturing",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-virtual-texturing-in-unreal-engine",
    "why": "Inspect feedback latency, tile borders and the page table.",
+   "kind": "docs"
+  },
+  {
+   "by": "Godot contributors",
+   "title": "Texture streaming",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/texture_streaming.html",
+   "why": "The settings, the memory budget and the limits of the engine's own streamer.",
    "kind": "docs"
   }
  ],
@@ -420,6 +450,14 @@
    "venue": "Unreal Engine documentation",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine",
    "why": "Baked per-mesh distance fields used for dynamic soft shadows and ambient occlusion by tracing against distance instead of triangles."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Signed Distance Field Text Rendering",
+   "by": "Epic Games",
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-signed-distance-field-text-rendering-in-unreal-engine",
+   "why": "Where the setting is, what it costs and when plain font rendering is the better choice."
   }
  ],
  "virtual-texturing": [

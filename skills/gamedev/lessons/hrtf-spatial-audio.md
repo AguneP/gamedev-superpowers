@@ -27,11 +27,11 @@ Blind test with headphones: play a click from 12 random azimuths (including mirr
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Resonance-style plugins, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.
+Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Meta XR Audio, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.
 
 - **Unity:** Install a spatializer plugin (Steam Audio, Meta XR Audio) and select it in Project Settings > Audio > Spatializer Plugin; enable Spatialize on 3D AudioSources.
-- **Unreal:** Enable a binaural spatialization plugin (Steam Audio, Resonance or the platform's) in Project Settings > Platforms > Audio, and set attenuation settings to use binaural spatialization.
-- **Godot:** Godot's built-in 3D audio pans across speakers; for binaural HRTF use an extension such as Steam Audio's Godot integration where available.
+- **Unreal:** Enable a binaural spatialization plugin (Steam Audio or the headset maker's), pick it as Spatialization Plugin in Project Settings > Platforms > (platform) > Audio, and set Spatialization Method to Binaural in the Sound Attenuation asset.
+- **Godot:** Godot's built-in 3D audio pans across speakers and has no HRTF. For binaural sound use the community extension godot-steam-audio (made for Godot 4.4, Windows and Linux) and test it on your target.
 
 ## Traps
 
@@ -46,6 +46,7 @@ Required: the listener must follow the tracked head every frame, and sources mus
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [The CIPIC HRTF Database](https://doi.org/10.1109/ASPAA.2001.969552) (Algazi, Duda, Thompson, Avendano, 2001). Measured HRTFs of 45 subjects, showing how much ears differ.
+- [Spatialization Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine) (Epic Games, 2026). Explains in plain words how two ears find a sound (level, delay and the shape of the ear) and how panning, soundfields and binaural audio use that.
 - [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html) (Gardner, Martin (MIT Media Lab), 1994). A widely used public HRTF set measured on a dummy head.
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, SDK). HRTF binaural rendering, occlusion and propagation for games.
 - [Overwatch: The Elusive Goal: Play by Sound](https://www.gdcvault.com/play/1023010/) (Blizzard Entertainment, GDC 2016). Mixing and spatial cues designed so players can locate threats by ear.

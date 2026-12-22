@@ -6,8 +6,9 @@ Approach first contact without stepping past it. Background for people (explanat
 
 ## Symptoms
 
-- A rotating blade has a stationary center
+- a spinning blade passes through a post without a hit
 - A fast puck passes through a post between two samples
+- my time of impact search says clear and the object still goes through
 
 ## Not when
 
@@ -15,17 +16,17 @@ Prefer a closed-form sweep for simple known shapes.
 
 ## Targets and checks
 
-Compare disk casts against the quadratic solution for head-on, grazing and missing paths. Never classify an exhausted search as clear. Runnable recipes: [determinism](../../game-verify/determinism.md), [performance](../../game-verify/performance.md).
+Compare with the exact answer: a disk that moves 10 m in one step past a post, with 1 m between centers at contact and a side offset of 0.8 m, must hit at 0.44 of the step. Offset 1.2 m must be clear. Offset 1.0 m may come back unresolved but never clear. Then spin a rod past a post 1,000 times, check each case against 400 small steps, and assert that no hit is reported as clear. Runnable recipes: [determinism](../../game-verify/determinism.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Advance by separation over a conservative relative speed bound. Recompute distance each iteration. Handle overlap, zero speed, remaining time and iteration exhaustion separately.
+Set t = 0. Repeat at most 24 times: place both shapes at time t, find the gap d and the unit direction n from A to B. If d is at most the tolerance (2 mm for objects around a meter), return a hit at t. The closing speed bound is dot(vA - vB, n) + |spinA| * radiusA + |spinB| * radiusB, where each radius reaches the farthest point from the center. If the bound is 0 or less, or if it cannot close the gap in the time left, return clear. Otherwise add (d - half the tolerance) / bound to t. If the loop runs out, return unresolved with the last safe t, and let the caller stop the body there. Check for an overlap at t = 0 before the loop, and treat it as its own case.
 
-- **Unity:** Compare against a SphereCast on stationary geometry.
-- **Unreal:** Trace sweep hit fractions against the frame interval.
-- **Godot:** Compare against PhysicsDirectSpaceState2D.cast_motion.
+- **Unity:** There is no public call for this. For motion without spin, use Rigidbody.SweepTest or Physics.SphereCast. For spinning bodies, Continuous Speculative considers the rotation. Write this search only for shapes you simulate yourself.
+- **Unreal:** A sweep such as SweepSingleByChannel returns Time, the fraction of the path, in FHitResult. It keeps the rotation fixed. For a spinning blade, sweep between the old and new position of several points along it.
+- **Godot:** cast_motion on PhysicsDirectSpaceState2D or 3D returns the safe and unsafe fraction of a straight motion. It ignores rotation and shapes that already overlap. Split a fast spin into several short casts.
 
 ## Traps
 

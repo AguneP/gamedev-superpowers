@@ -3,45 +3,6 @@
   const { define, U } = window.Demo; const { C } = U;
   const gauss = (a, b) => { const u = Math.max(1e-9, U.hash(a, b, 1)), v = U.hash(a, b, 2); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 
-  // ---------- Flow and difficulty ----------
-  define('flow-and-difficulty', {
-    h: 400, fidelity: 'model',
-    modelNote: 'Models player skill growth as an exponential learning curve against linear and sawtooth/DDA challenge ramps rather than measuring real players.',
-    hint: 'Two minutes of play, ten times faster. The white line is the skill of the player and the colored area is the challenge.',
-    params: [{ k: 'learn', label: 'Player learns', min: 15, max: 90, step: 5, v: 40, unit: ' s to plateau' }, { k: 'ramp', label: 'Top: ramp steepness', min: 0.5, max: 2, step: 0.1, v: 1 },
-      { k: 'dda', label: 'Bottom: checkpoint DDA', type: 'bool', v: true }, { k: 'adj', label: 'DDA max change', min: 5, max: 40, step: 5, v: 15, unit: ' %' }],
-    init: () => ({ t: 0, k: 0, pts: [], knob: 1 }),
-    skill(t, P, run) { return 0.15 + 0.6 * (1 - Math.exp(-t / P.learn)) + 0.04 * Math.sin(t * 0.5 + run) + 0.012 * gauss(Math.floor(t), run); },
-    update(S, dt, P) {
-      S.t += dt * 10; if (S.t > 120) Object.assign(S, this.init(), { k: S.k + 1 });
-      const t = S.t, sk = this.skill(t, P, S.k), top = U.clamp(0.08 + (t / 120) * 0.9 * P.ramp, 0, 1.2);
-      const saw = 0.1 * ((t % 30) / 30) - (t % 30 > 26 ? 0.12 : 0), design = 0.16 + 0.55 * (1 - Math.exp(-t / 45)) + saw;
-      const last = S.pts[S.pts.length - 1]; if (P.dda && (!last || Math.floor(t / 15) !== Math.floor(last.t / 15))) { const want = (sk + 0.07) / Math.max(0.05, design); S.knob = U.clamp(want, 1 - P.adj / 100, 1 + P.adj / 100); }
-      const bot = design * (P.dda ? S.knob : 1); S.pts.push({ t, sk, c: [top, bot] });
-    },
-    zone(c, sk) { const d = c - sk; return d > 0.17 ? 'anxious' : d < -0.03 ? 'bored' : 'in flow'; },
-    draw(ctx, S, P, W, H) {
-      const tones = { 'in flow': C.good, anxious: C.bad, bored: C.blue };
-      const share = [0, 1].map((i) => (S.pts.length ? Math.round((S.pts.filter((p) => this.zone(p.c[i], p.sk) === 'in flow').length / S.pts.length) * 100) : 0));
-      U.lanes(ctx, H, [
-        { label: 'difficulty only goes up', good: false, verdict: `${share[0]}% of the time in flow`, caption: 'boring at first (blue), then too hard (red)' },
-        { label: 'difficulty rises, then lets you breathe', good: true, verdict: `${share[1]}% of the time in flow`, verdictGood: share[1] > share[0] + 10, caption: P.dda ? 'small adjustments at every flag keep the challenge near the skill' : 'a short rest after every peak' },
-      ], (ctx, w, h, i) => {
-        const base = h - 19, left = 24, right = w - 70, X = (t) => left + (t / 120) * (right - left), Y = (v) => base - 10 - (U.clamp(v, 0, 1.1) / 1.1) * (base - 62);
-        U.world(ctx, 0, 0, w, h, { theme: 'night', line: base, seed: 4 + i });
-        if (S.pts.length < 2) return;
-        const at = (value) => S.pts.map((p) => [X(p.t), Y(value(p))]), zones = S.pts.map((p) => this.zone(p.c[i], p.sk));
-        U.area(ctx, at((p) => p.c[i]), base, (k) => tones[zones[k]], { alpha: 0.5, edge: 4 });
-        U.curve(ctx, at((p) => p.sk), C.ink, 2);
-        if (i && P.dda) for (let t = 15; t < S.t; t += 15) U.prop(ctx, 'flag', X(t) + 5, Y(S.pts.find((p) => p.t >= t)?.c[i] ?? 0), 14);
-        const last = S.pts[S.pts.length - 1], mood = zones[zones.length - 1], x = X(last.t), y = Y(last.c[i]);
-        const shake = mood === 'anxious' ? Math.sin(S.t * 6) * 1.5 : 0;
-        U.hero(ctx, x + shake, y, { h: 28, color: tones[mood], run: mood === 'bored' ? null : S.t * 3, hurt: mood === 'anxious' });
-        U.tag(ctx, x, Math.max(44, y - 40), mood, tones[mood]);
-      });
-    },
-  });
-
   // ---------- Reward schedules ----------
   define('reward-schedules', {
     h: 400, fidelity: 'model',

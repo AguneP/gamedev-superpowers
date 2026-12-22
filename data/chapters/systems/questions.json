@@ -231,7 +231,7 @@
      "Fixed-point integrators ignore sub-unit velocity steps unless speed exceeds 1.0 meter per second",
      "Q16.16 coordinates require converting delta time to fixed-point before multiplying position deltas"
     ],
-    "why": "Fixed-point precision is uniform with a hard floor at 2^(-F). Any single-tick delta smaller than half an LSB truncates to zero permanently unless you carry an accumulator or choose a finer scale."
+    "why": "Fixed-point precision is uniform with a hard floor at 2^(-F). A step of 0.00001 is only about two thirds of a unit, so cutting it to a whole number gives zero, every tick. (Rounding would not help much: it would move one whole unit, half again too fast.) Carry the remainder in an accumulator or choose a finer scale."
    }
   ]
  }

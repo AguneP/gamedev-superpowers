@@ -8,7 +8,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Origins
 
-- A texture pack fits on disk but exceeds the device memory budget: [What fits in a console?](../lessons/hardware-generations.md)
+- Game runs out of memory when loading the next level; A texture pack fits on disk but exceeds the device memory budget; How many textures fit in memory?: [What fits in a console?](../lessons/hardware-generations.md)
 
 ## Retro hardware tricks
 
@@ -21,8 +21,9 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Animation
 
-- animation files are too big or eat too much memory: [Skeletal animation and skinning](../lessons/skeletal-skinning.md)
 - facial animation uses too much memory: [Blend shapes and facial animation](../lessons/facial-animation.md)
+- animation files are too big or eat too much memory: [Animation compression](../lessons/animation-compression.md)
+- motion matching database takes too much memory: [Learned motion matching](../lessons/learned-motion-matching.md)
 
 ## Gameplay systems
 
@@ -43,6 +44,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Textures & materials
 
 - terrain uses too much memory or too many triangles in the distance: [Height maps](../lessons/height-maps.md)
+- textures use too much memory: [Texture block compression](../lessons/texture-compression.md)
+- one huge unique texture does not fit in memory: [Virtual texturing](../lessons/virtual-texturing.md)
 
 ## Performance
 

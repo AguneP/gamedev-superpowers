@@ -84,7 +84,7 @@
    "Crossfade the stealth and combat tracks over 50 ms on the exact frame the guard enters alert state",
    "Duck the stealth track to silence over one beat and trigger the combat track from bar 1 after a swell"
   ],
-  "why": "Human ears notice even a 20 ms rhythmic phase break immediately. Scheduling transitions on bar/beat grid markers (horizontal re-sequencing) or fading synced BPM-locked stems (vertical layering) keeps the groove unbroken.",
+  "why": "People hear a break in the rhythm at once, however short the fade. Scheduling transitions on bar/beat grid markers (horizontal re-sequencing) or fading synced BPM-locked stems (vertical layering) keeps the groove unbroken.",
   "practice": [
    {
     "question": "Streaming 8 stereo uncompressed vertical music stems simultaneously eats 6x your disk I/O budget on handheld hardware even when only 2 layers are audible. How do engines trim the cost?",

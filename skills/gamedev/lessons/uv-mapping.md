@@ -28,9 +28,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Cut seams where people will not look: under arms, along hard edges, on the underside. Keep the same number of texture pixels per meter across the model, so one part is not sharp and another blurry. Leave at least 4 pixels between islands in a 1024 texture. Use a second, non-overlapping set for lightmaps.
 
-- **Unity:** Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check with the UV Charts scene view mode.
+- **Unity:** Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check a baked lightmap with the UV Overlap scene view mode, which marks islands that are too close in red.
 - **Unreal:** UV channel 0 for textures, separate channel for lightmaps; Static Mesh Editor > Generate Lightmap UVs.
-- **Godot:** Mesh import 'Lightmap UV' (uses xatlas) for UV2; UV in shaders via UV / UV2.
+- **Godot:** Import dock: Meshes > Light Baking = Static Lightmaps makes UV2 on import (Godot uses xatlas). For meshes in the scene, use the Mesh menu in the 3D editor to unwrap UV2 and to view both sets. In shaders: UV and UV2.
 
 ## Traps
 
@@ -44,8 +44,8 @@ Players inspect props at 20 cm in VR. Give hand-held items much higher texel den
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Mesh Parameterization Methods and Their Applications](https://doi.org/10.1561/0600000011) (Alla Sheffer, Emil Praun, Kenneth Rose, 2006). Survey of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams.
-- [Least Squares Conformal Maps for Automatic Texture Atlas Generation](https://doi.org/10.1145/566654.566590) (Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot, 2002). LSCM, the algorithm behind Blender's 'Unwrap' and many auto-unwrappers.
+- [UVs (Blender Manual)](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation, manual). Practical unwrapping workflow: seams, islands, packing, texel density.
+- [Mesh Parameterization Methods and Their Applications](https://doi.org/10.1561/0600000011) (Alla Sheffer, Emil Praun, Kenneth Rose, 2006). A survey for programmers of how unwrapping works: distortion metrics, conformal vs area-preserving maps, cutting seams.
+- [Least Squares Conformal Maps for Automatic Texture Atlas Generation](https://doi.org/10.1145/566654.566590) (Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot, 2002). LSCM, which Blender offers as the Conformal method of its Unwrap command.
 - [xatlas](https://github.com/jpcy/xatlas) (Jonathan Young, 2024). Open-source auto-unwrap and chart packing library used by Godot and many tools for lightmap UVs.
-- [UV Editing (Blender Manual)](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender Foundation, 2024). Practical unwrapping workflow: seams, islands, packing, texel density.
 - [Game Engine Black Book: DOOM](https://fabiensanglard.net/gebbdoom/) (Fabien Sanglard, 2018, Software chapter, §3D Renderer: Perspective-Correct Texture Mapping). Why walls and floors could be textured cheaply: each has a constant depth along one screen axis.

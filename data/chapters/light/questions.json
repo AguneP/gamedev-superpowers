@@ -29,13 +29,13 @@
   "why": "The reflection can integrate an entire shape while a single shadow ray still returns only blocked or visible.",
   "practice": [
    {
-    "question": "When approximating a sphere area light of radius r at distance d by widening roughness to a' = saturate(a + r / (2 * d)), why must you also multiply specular by (a / a')^2?",
+    "question": "When approximating a sphere area light of radius r at distance d with the representative point method, you evaluate GGX at the original width a. Why scale the result by (a / a')^2, where a' = saturate(a + r / (2 * d))?",
     "answers": [
      "Widening the specular lobe without normalizing energy makes highlights look unnaturally bright and glowing",
      "Dividing by a'^2 cancels out inverse-square distance attenuation so the highlight stays constant size",
      "Raising the ratio to the second power converts perceptual roughness back into sRGB gamma space"
     ],
-    "why": "A broader GGX lobe covers more solid angle. Scaling peak intensity by (a / a')^2 preserves total reflected energy as the highlight spreads across the surface."
+    "why": "Moving the sample toward the reflection ray puts more pixels near the peak. The ratio estimates how much to lower that peak. The wider value a' is used only for this correction."
    }
   ]
  },
@@ -51,11 +51,11 @@
    {
     "question": "A player walks from a 100,000-lux noon courtyard into a 100-lux indoor hallway using physical light units and a fixed outdoor camera exposure (EV100 ~14.6). What happens to the indoor view?",
     "answers": [
-     "The hallway looks nearly pitch black (~10 stops underexposed) until auto-exposure lowers EV100",
+     "The hallway stays nearly black, about ten stops below the courtyard",
      "The hallway renders at normal brightness because tone mapping stretches 100 lux to middle gray",
      "The indoor lamps overflow 16-bit half-float buffers because 100 lux exceeds 65,504"
     ],
-    "why": "100,000 lux vs 100 lux is a 1,000x ratio—about log2(1000) ≈ 10 EV stops. With real physical units, you need camera exposure or eye adaptation (and pre-exposure so 100,000 lux stays safely below float16's 65,504 max)."
+    "why": "The courtyard gets a thousand times as much light. A fixed exposure keeps that difference. To recover detail in the hallway you can lower EV100 manually or enable adaptation."
    }
   ]
  },
@@ -178,7 +178,7 @@
   "why": "A rigid transform moves the entire mesh. Its internal triangles and bounds must follow the deformed vertices as well.",
   "practice": [
    {
-    "question": "Why does a Surface Area Heuristic (SAH) BVH builder outperform equal-count midpoint splitting on scenes with huge floors and tiny dense props?",
+    "question": "Why can a Surface Area Heuristic (SAH) BVH builder outperform an equal-count split on scenes with huge floors and tiny dense props?",
     "answers": [
      "Ray hit probability scales with box surface area, so SAH avoids giant overlapping bounds",
      "SAH guarantees balanced leaf sizes so every GPU warp traverses the same triangle count",
@@ -276,11 +276,11 @@
  "clustered-shading": {
   "question": "After switching a clustered shader to a right-handed camera (near = 0.1, far = 1000, 24 slices), every fragment collapses into slice 0. Which bug caused it?",
   "answers": [
-   "Passing negative view-space Z into log(), producing NaN that clamps to slice 0",
+   "Passing negative view Z to max(viewZ, near) before taking the logarithm",
    "Using logarithmic slices instead of linear slices on a wide FOV projection",
    "Forgetting to rebuild cluster AABBs when local lights move each frame"
   ],
-  "why": "In right-handed view space, visible objects have negative Z. Taking log(viewZ) without negating it yields NaN, which commonly clamps or casts to slice 0.",
+  "why": "This camera looks down negative Z. Negate view-space Z to get positive depth. Otherwise the clamp replaces every visible depth with the near distance and the logarithmic index becomes zero.",
   "practice": [
    {
     "question": "With near = 0.1 m, far = 1000 m, and 24 linear depth slices, why does a foreground hallway (1 m to 30 m) lose depth culling?",

@@ -20,7 +20,7 @@ Don't buffer actions that cannot be undone, such as spending a rare item or conf
 
 ## Targets and checks
 
-Test with presses at 0, 50, 100 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action. Runnable recipes: [feel](../../game-verify/feel.md).
+Test with presses at 0, 50 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
@@ -29,7 +29,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 On a press, store the action and the time. Each frame, if the action is allowed and the press is less than 0.1 s old, perform it and clear the buffer. Keep one slot per action, or only the latest press for combat. Clear everything when the player is hurt, dies or opens a menu.
 
 - **Unity:** Input System: record `Time.time` in the action's performed callback; consume in Update/FixedUpdate if `Time.time - pressedAt < buffer`.
-- **Unreal:** Enhanced Input has no buffer; store the timestamp in the Triggered handler. For attacks, open a 'buffer window' with an AnimNotifyState and queue the next action.
+- **Unreal:** Enhanced Input has no buffer; store the timestamp in the Started handler. Triggered fires every tick while the button is held by default, which would refresh the buffer forever. For attacks, open a 'buffer window' with an AnimNotifyState and queue the next action.
 - **Godot:** In _unhandled_input or Input.is_action_just_pressed, store Time.get_ticks_msec() and consume on landing.
 
 ## Traps

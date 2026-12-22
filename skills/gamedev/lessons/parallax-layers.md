@@ -25,11 +25,11 @@ Move the camera a known distance (for example 1,000 px) in a test and assert eac
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.
+Give each depth plane a factor and place its repeating strip at -cameraX * factor in screen space, using this frame's final camera position. Starting values: sky 0.1, clouds 0.2 to 0.3, hills 0.5, forest 0.7, ground and everything the player touches 1.0, foreground 1.2 or more. Use a smaller factor or none for vertical movement, so the horizon stays put. Wrap by the drawn width and draw enough copies to cover the widest window.
 
 - **Unity:** Update background offsets in LateUpdate after the camera moves.
 - **Unreal:** Move background planes from the camera displacement or offset UVs in a material.
-- **Godot:** Assign one Parallax2D per depth plane and set scroll_scale and repeat_size.
+- **Godot:** Assign one Parallax2D per depth plane and set scroll_scale and repeat_size, plus repeat_times when the camera zooms out or the window is wide.
 
 ## Traps
 

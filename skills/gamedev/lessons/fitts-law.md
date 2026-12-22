@@ -22,13 +22,13 @@ Don't tune for Fitts's law where there is no pointer: pure keyboard or gamepad f
 
 ## Targets and checks
 
-Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch) or 2 degrees of visual angle (TV and VR); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: expect a modest gain (about 10-25% more hits, not near 100%) and no change for mouse. Runnable recipes: [feel](../../game-verify/feel.md).
+Write a test that walks the UI tree and prints every interactive control whose hit rectangle is under 44 pt (touch), 2 degrees of visual angle (VR direct touch) or 1 degree (VR hand ray); the list should be empty. Add a debug overlay that draws the real hit rectangles. For aim assist, run a scripted gamepad aimer with noise at the same targets with assist on and off: the hit rate should rise, stay well short of 100%, and not change for mouse. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Size interactive UI targets to at least 9 mm physical / 44 pt on touch and 2° of visual angle on TV/VR, place the most-used actions nearest the default cursor or thumb position, and for controller aiming apply aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) plus mild magnetism only on the current target, tuned per input device and scaled down for mouse.
+Size interactive UI targets to at least 9 mm physical / 44 pt on touch. In VR use at least 2° of visual angle for direct touch at arm's length (1.6 cm at 45 cm) and 1° for a hand ray (3.5 cm at 2 m). On a TV prefer focus navigation to a pointer, place the most-used actions nearest the default cursor or thumb position, and for controller aiming start with bullet magnetism on the current target (shots bend slightly toward it), then add mild aim friction (reduce look sensitivity to ~40-60% inside a cone of 1.5× target angular radius) if players still overshoot. Tune both per input device and leave them off for mouse.
 
 - **Unity:** UI Toolkit/uGUI: enlarge hit areas with padding or a transparent Image raycast target; for aim assist, adjust the Input System processor or Cinemachine input gain near targets.
 - **Unreal:** UMG buttons with padding and minimum desired size; aim assist by scaling look input in the PlayerController's input processing when a target is inside a cone.
@@ -49,7 +49,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Fitts' Law as a Research and Design Tool in Human-Computer Interaction](https://doi.org/10.1207/s15327051hci0701_3) (I. Scott MacKenzie, 1992). The Shannon formulation MT = a + b·log2(D/W + 1) used in HCI today, with worked examples for pointing devices.
 - [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392) (Paul M. Fitts, 1954). The original experiments: movement time grows with the log of distance over target width.
 - [Towards a standard for pointing device evaluation, perspectives on 27 years of Fitts' law research in HCI](https://doi.org/10.1016/j.ijhcs.2004.09.001) (R. William Soukoreff, I. Scott MacKenzie, 2004). How to measure throughput properly (effective width, ISO 9241-9) if you want to compare input devices or aim settings.
-- [The effectiveness (or lack thereof) of aim-assist techniques in first-person shooter games](https://doi.org/10.1145/2556288.2557308) (Rodrigo Vicencio-Moreira, Regan L. Mandryk, Carl Gutwin, Scott Bateman, 2014). Compares target gravity, sticky targets, bullet magnetism and others: which ones help weak players without being obvious.
+- [The effectiveness (or lack thereof) of aim-assist techniques in first-person shooter games](https://doi.org/10.1145/2556288.2557308) (Rodrigo Vicencio-Moreira, Regan L. Mandryk, Carl Gutwin, Scott Bateman, 2014). Three studies of five aim assists in a 3D shooter. Most lost their effect once the scene looked like a game; bullet magnetism and a wider aiming area kept working.
 - [Signal-dependent noise determines motor planning](https://doi.org/10.1038/29528) (Christopher M. Harris, Daniel M. Wolpert, 1998). Motor noise grows with the size of the command, which predicts smooth velocity profiles and Fitts' speed-accuracy trade-off.
 
 Shipped games:

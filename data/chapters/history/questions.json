@@ -165,7 +165,7 @@
   "why": "A line has 76 CPU cycles. A deliberate pair gives 152. Synchronization waits for the next line and cannot stretch the current one.",
   "practice": [
    {
-    "question": "A background color write at the end of CPU cycle 24 sometimes leaves a sliver of the previous color. Why?",
+    "question": "A background color write at the end of CPU cycle 24 leaves a sliver of the previous color at the left edge. Why?",
     "answers": [
      "The write completes after the 68 blank color clocks",
      "The write is too early for a line with 160 visible clocks",

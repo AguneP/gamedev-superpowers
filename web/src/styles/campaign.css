@@ -1235,7 +1235,7 @@
 .ready-path-actions small { margin-left: auto; }
 .syllabus { max-height: 60svh; overflow: auto; scrollbar-width: thin; mask-image: linear-gradient(to bottom, var(--color-text) calc(100% - var(--space-7)), transparent); padding-bottom: var(--space-6); }
 .syllabus a { padding: var(--space-3) var(--space-2); gap: var(--space-3); font-size: var(--text-small); }
-.syllabus a[aria-current] { background: var(--color-surface-raised); color: var(--cream); box-shadow: inset var(--size-indicator) 0 0 var(--signal); }
+.syllabus a[aria-current] { background: var(--color-surface-raised); color: var(--cream); }
 .syllabus a:focus-visible { outline-offset: calc(-1 * var(--size-focus)); }
 .builder-head h2 { font-size: var(--text-heading); }
 

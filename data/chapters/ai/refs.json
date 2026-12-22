@@ -293,6 +293,15 @@
    "year": 2005,
    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
    "why": "Halo 2's behavior DAG, its perception and memory layers and why the AI's knowledge is kept apart from its decisions."
+  },
+  {
+   "kind": "article",
+   "title": "Building an AI Sensory System: Examining the Design of Thief: The Dark Project",
+   "by": "Tom Leonard",
+   "year": 2003,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/programming/building-an-ai-sensory-system-examining-the-design-of-i-thief-the-dark-project-i-",
+   "why": "How Thief turns light, movement and exposure into one visibility value and stores what a guard is sure of in steps, with Half-Life's simpler version for comparison."
   }
  ],
  "flow-fields": [
@@ -376,7 +385,7 @@
  ],
  "navmesh-generation": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Recast & Detour",
    "by": "Mikko Mononen and contributors",
    "year": 2009,
@@ -398,7 +407,7 @@
    "by": "Paul Tozour",
    "year": 2008,
    "url": "http://www.ai-blog.net/archives/000152.html",
-   "why": "Why waypoint graphs fail and navmeshes do not, illustrated with shipped-game bugs."
+   "why": "Why waypoint graphs give bad paths and a navmesh does not, worked through on towns from World of Warcraft."
   }
  ],
  "goap-planning": [
@@ -431,11 +440,11 @@
    "why": "The hierarchical alternative: compound tasks broken down by methods, with a full troll example and how replanning works."
   },
   {
-   "kind": "book-chapter",
+   "kind": "paper",
    "title": "Goal Planning for Automated Agents",
    "by": "Michael Dawe",
    "year": 2007,
-   "venue": "DigiPen",
+   "venue": "Master's thesis, DigiPen Institute of Technology",
    "url": "https://www.digipen.edu/sites/default/files/public/docs/theses/michael-dawe-digipen-master-of-science-in-computer-science-thesis-goal-planning-for-automated-agents.pdf",
    "why": "A master's thesis comparing goal planning approaches for game agents, with implementation details and performance."
   }
@@ -470,7 +479,7 @@
    "why": "The original velocity obstacle for robots moving among moving obstacles."
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "RVO2 Library",
    "by": "Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha",
    "url": "https://github.com/snape/RVO2",

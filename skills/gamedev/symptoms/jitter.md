@@ -6,15 +6,25 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- My Atari 2600 kernel jitters or rolls the screen: [Racing the Atari 2600 beam](../lessons/racing-the-beam.md)
+
+## Engines that changed games
+
+- Vertices jitter when the camera moves: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+
 ## Game feel
 
 - camera jitters with every small movement: [Camera deadzone](../lessons/camera-deadzone.md)
 
 ## Game loop & time
 
+- the camera lags one frame behind the player: [What happens in a frame?](../lessons/anatomy-of-a-frame.md)
 - objects teleport after a hitch: [Delta time](../lessons/delta-time.md)
 - objects jitter relative to the camera: [Fixed timestep](../lessons/fixed-timestep.md)
-- The camera judders at physics frequency even at 144 fps: [Rendering between physics ticks](../lessons/physics-interpolation.md)
+- my character jitters but only when the camera moves; movement stutters on a 144 Hz monitor although the frame rate is fine; The camera judders at physics frequency even at 144 fps: [Rendering between physics ticks](../lessons/physics-interpolation.md)
+- the game stutters even though it says 60 fps: [Frame pacing and present modes](../lessons/frame-pacing.md)
 
 ## Physics engines
 
@@ -22,9 +32,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Animation
 
+- feet jitter or twitch while standing on rough ground: [Procedural animation and foot placement](../lessons/procedural-animation.md)
 - ponytail whips around after a teleport or camera cut: [Secondary motion: spring bones, cloth and hair](../lessons/secondary-motion.md)
 - ragdoll jitters or stretches at the joints: [Ragdolls and physical animation](../lessons/ragdolls.md)
-- A wrist track meets its local angle tolerance but a long tool visibly jitters: [Animation compression](../lessons/animation-compression.md)
+- ik chain jitters or flips when the target moves: [Reaching with FABRIK and CCD](../lessons/chain-ik.md)
 
 ## Gameplay systems
 
@@ -42,6 +53,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Textures & materials
 
+- blurry textures for a moment after a camera cut or teleport: [Texture streaming](../lessons/texture-streaming.md)
 - virtual texture cache thrashes after a teleport: [Virtual texturing](../lessons/virtual-texturing.md)
 
 ## Performance

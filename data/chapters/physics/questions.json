@@ -62,7 +62,7 @@
      "Zero cached contact impulses each frame so stale forces cannot bounce the crates",
      "Raise gravity on the lighter crates so their downward force balances the anvil"
     ],
-    "why": "A 100:1 mass ratio makes iterative solvers converge painfully slowly. Warm-starting carries converged support forces across frames, and capping effective mass ratios keeps stacks rock solid."
+    "why": "A 100:1 mass ratio makes iterative solvers converge painfully slowly. Warm starting carries the support forces over from the last step, and closer masses let the few passes you have reach an answer."
    }
   ]
  },

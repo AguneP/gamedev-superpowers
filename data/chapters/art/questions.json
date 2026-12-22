@@ -104,6 +104,6 @@
    "Shift the robot's hue to bright blue so it sits opposite the jungle greens on the wheel",
    "Add an HDR bloom pass so the robot's bright panels stand out clearly over the foliage"
   ],
-  "why": "Attention follows value contrast first and saturation second; hue comes last and fails for color-blind players. A muted, narrow-value background leaves the extremes for the robot, while bloom brightens everything bright, including the foliage."
+  "why": "Contrast between light and dark works for every player and also in grayscale; hue alone fails for color-blind players. A muted, narrow-value background leaves the extremes for the robot, while bloom brightens everything bright, including the foliage."
  }
 }

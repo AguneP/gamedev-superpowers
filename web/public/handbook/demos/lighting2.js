@@ -20,7 +20,7 @@
   function probe() {
     if (probe.cache) return probe.cache;
     const c = surface(256, 128);
-    U.world(c, 0, 0, 256, 64, { theme: 'snow', sun: false, line: 64, tile: 128 });
+    U.world(c, 0, 0, 256, 64, { theme: 'snow', sun: false, line: 64, layers: false });
     box(c, 0, 0, 256, 64, C.blue + '35');
     for (let y = 64; y < 128; y += 4) box(c, 0, y, 256, 4, mix(C.accent, C.bg, .18 + .009 * (y - 64)));
     for (let x = 0; x < 256; x += 32) {
@@ -302,7 +302,7 @@
       { k: 'temp', label: 'Lamp (K)', type: 'select', options: ['1850', '2700', '5600', '6500', '10000'], v: '6500' },
     ],
     visible: (p, P) => (p.k !== 'ev' || P.camera === 'Manual') && (p.k !== 'dist' || P.lamp !== 'Office'),
-    init: () => ({ t: 0, views: [meterScene(false, false), meterScene(true), meterScene(false, true)] }),
+    init: () => ({ t: 0, views: {} }),
     update: tick,
     draw(ctx, S, P, W, H) {
       const phase = U.beat(S.t, [['sun', 2.1], ['open', 1], ['office', 2.1], ['close', 1]]);
@@ -323,7 +323,7 @@
         };
       });
       U.pair(ctx, H, views, (c, w, top, base, i) => {
-        const cv = expose(S.views[!i && moon ? 2 : i], gain[i], i ? tint : [1,1,1]);
+        const cv = expose(Demo.art.keep(S.views, i ? 'office' : moon ? 'moon' : 'sun', () => meterScene(!!i, !!moon)), gain[i], i ? tint : [1,1,1]);
         U.blit(c, cv, 0, top, w, base-top);
       });
     },

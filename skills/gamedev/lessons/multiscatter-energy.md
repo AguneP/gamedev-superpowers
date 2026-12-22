@@ -13,7 +13,7 @@ Give a rough metal back the light it loses, with one extra lobe built from a sma
 
 ## Use it when
 
-Use it when rough metals, or any rough specular lobe, render darker than polished ones in a white furnace test, and you can spare two small table reads per light or per probe. It gets the angle dependence and the colour of tinted metals right, which a single scale factor does not. If you cannot afford the lookups, the cheaper rescale in the microfacet lesson multiplies the existing lobe using a single lookup. Skip it for cloth, hair and skin, which use other lobes, and for stylised looks where a ramp is easier to direct. On a dielectric the effect is small because F0 is small, so it matters mostly for metals and rough, strong specular.
+Use it when rough metals, or any rough specular lobe, render darker than polished ones in a white furnace test, and you can spare two lookups shared across lights at a shading point and a third for each incident direction. It gets the angle dependence and the colour of tinted metals right, which a single scale factor does not. If you cannot afford the lookups, the cheaper rescale in the microfacet lesson multiplies the existing lobe using a single lookup. Skip it for cloth, hair and skin, which use other lobes, and for stylised looks where a ramp is easier to direct. On a dielectric the effect is small because F0 is small, so it matters mostly for metals and rough, strong specular.
 
 ## Not when
 
@@ -25,7 +25,7 @@ Everything that moves this result. A complaint usually involves more than one, s
 
 - The tables E(mu, roughness) and Eavg(roughness): baked with the same D and visibility terms as the shader, or the lobe returns the wrong amount.
 - The Fresnel factor on the added lobe: it decides the colour and brightness of tinted metals.
-- Full added lobe (two lookups, correct angle dependence) or a per-channel scale of the existing lobe (one lookup, shared with image-based lighting).
+- Full added lobe (two directional lookups plus the average) or a per-channel scale of the existing lobe (one lookup, shared with image-based lighting).
 - Where it applies: analytic lights, image-based lighting or both. Applied to one only, the two disagree on rough metals.
 
 ## Shipping bar
@@ -48,11 +48,11 @@ Run three checks. White furnace: base color 1, metallic 1, spheres at roughness 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Add Kulla-Conty multiple-scattering compensation to a GGX specular lobe. Offline, integrate the single-scatter lobe with Fresnel = 1 using the same D and Smith visibility as the shader: E[roughness][mu] on a 32 x 32 grid (4 KB as floats) and Eavg[roughness] = 2 * integral of E * mu dmu on 32 entries. At runtime, per light or per probe sample: Eo = E(NoV), Ei = E(NoL), Ea = Eavg. Favg = f0 + (1 - f0) / 21 for Schlick Fresnel. Fms = Favg^2 * Ea / (1 - Favg * (1 - Ea)). Add fms = Fms * (1 - Eo) * (1 - Ei) / (pi * max(1 - Ea, 1e-4)) to D * V * F, then multiply by NoL. Index the tables by roughness alone, including anisotropic materials. Add a debug view of the white furnace and a view of 1 - E.
+First render the furnace spheres with the material you have. If the rough white metal already matches the room, stop: the engine compensates. Otherwise add Kulla-Conty multiple-scattering compensation to your GGX specular lobe. Offline, integrate the single-scatter lobe with Fresnel = 1 using the same D and Smith visibility as the shader: E[roughness][mu] on a 32 x 32 grid (4 KB as floats) and Eavg[roughness] = 2 * integral of E * mu dmu on 32 entries. At runtime, per light or per probe sample: Eo = E(NoV), Ei = E(NoL), Ea = Eavg. Favg = f0 + (1 - f0) / 21 for Schlick Fresnel. Fms = Favg^2 * Ea / (1 - Favg * (1 - Ea)). Add fms = Fms * (1 - Eo) * (1 - Ei) / (pi * max(1 - Ea, 1e-4)) to D * V * F, then multiply by NoL. Index E by cosine and roughness and Eavg by roughness alone. Reuse those tables as an approximation for anisotropic surfaces. Add a debug view of the white furnace and a view of 1 - E.
 
-- **Unity:** Do not assume the built-in Lit shader compensates: render the white furnace spheres to see. A custom Shader Graph function or HDRP custom lighting needs the two tables as a 2D texture and a 1D texture, baked offline with the same BRDF.
-- **Unreal:** Do not assume the default Lit material compensates: render the furnace spheres to see. A custom shading path needs the two tables as texture assets.
-- **Godot:** Do not assume StandardMaterial3D compensates: render the furnace spheres to see. In a custom spatial shader, sample the two tables as textures in light().
+- **Unity:** HDRP Lit already compensates by rescaling its specular lobe (LIT_USE_GGX_ENERGY_COMPENSATION in Lit.hlsl), so never add this lobe on top of it. For URP Lit, render the furnace spheres to see. A custom Shader Graph function or HDRP custom lighting needs the two tables as a 2D texture and a 1D texture, baked offline with the same BRDF.
+- **Unreal:** Project Settings > Rendering has Enable Energy Conservation on Material, which its description limits to the Path Tracer. Render the furnace spheres in the renderer you ship to see what you have. A custom shading path needs the two tables as texture assets.
+- **Godot:** Forward+ rescales specular for multiple scattering since 4.5, so never add this lobe to a StandardMaterial3D there. Mobile and Compatibility do not. In a custom spatial shader, sample the two tables as textures in light().
 
 ## Traps
 
@@ -60,7 +60,7 @@ Baking E with a different distribution or visibility term from the one in the sh
 
 ## In VR
 
-The change is the same in both eyes. The cost is two small texture reads per light or probe sample, so measure it against the mobile VR budget before adding it to every material.
+Share the tables between eyes. Evaluate Eo and Ea once per shading point, then Ei per incident direction. Measure the extra work in stereo.
 
 ## Sources
 
@@ -71,5 +71,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
   - Verified fact: Uncolored compensation lobe: f_ms(wo, wi) = (1 - E(mu_o)) * (1 - E(mu_i)) / (pi * max(1 - Eavg, 1e-4)), whose directional albedo is identically 1 - E(mu).
   - Verified fact: Average Fresnel for Schlick: F_avg = F0 + (1 - F0) / 21; multi-scatter color term F_ms = (F_avg^2 * Eavg) / (1 - F_avg * (1 - Eavg)).
 - [Practical multiple scattering compensation for microfacet models](https://blog.selfshadow.com/publications/turquin/ms_comp_final.pdf) (Emmanuel Turquin (Industrial Light & Magic), 2019). A cheaper compensation to compare against, with furnace tests and a comparison with Kulla-Conty and a stochastic reference.
-- [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). Shows the same compensation in a shipping renderer, with copyable GLSL for the lookup.
+- [Physically Based Rendering in Filament](https://google.github.io/filament/Filament.md.html) (Romain Guy, Mathias Agopian (Google), 2018). Shows the cheaper lobe rescaling approximation in a shipping renderer, with copyable GLSL for the lookup.
   - Verified fact: Filament applies the compensation as a per-channel scale of the specular lobe, energyCompensation = 1.0 + f0 * (1.0 / dfg.y - 1.0), where dfg.y is the lobe's integral with Fresnel = 1, read from the same DFG table used for image-based lighting.

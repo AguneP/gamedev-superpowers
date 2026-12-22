@@ -18,15 +18,26 @@ Use it for crowds, flocks, fish, homing missiles and cars that should move smoot
 
 Do not use steering alone for movement in mazes, corridors or tile maps with walls: it only sees what is nearby and gets stuck in dead ends. Use a path (A* or navmesh) and add steering only for local avoidance. If the engine's own agents (NavMeshAgent, Detour crowd, NavigationAgent avoidance) already look right, do not write your own. Hand-written steering fits flocks, fish, missiles and units on open ground. With only a few units and turn-based movement it adds nothing.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Slowing radius and response rate: whether a unit stops on its goal, overshoots or orbits it.
+- Maximum push: how tightly a unit can turn. Too low for its speed, and a missile circles its target.
+- Separation distance and strength: whether a group spreads out or stacks.
+- Goals: twenty units sent to one exact point will always fight over it. Give each its own slot around the target.
+- The path: zigzags and robotic turns usually come from following tile centers. Smooth the path and steer toward the next corner.
+- Model rotation and animation: a character that slides or snaps to face its velocity looks wrong even when its path is good.
+
 ## Targets and checks
 
-Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. With 100 units run 10 s and assert the smallest pairwise distance stays near one body width or more. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot. Runnable recipes: [performance](../../game-verify/performance.md).
+Assert no unit exceeds its speed limit and no velocity is NaN, including a test with two units on exactly the same spot. Arrival test: the unit reaches the goal radius, ends below 0.05 speed and flips direction fewer than three times near the target. Send 20 units to one goal for 10 s and assert the smallest pairwise distance stays near one body width (0.5 m with the values above); a larger crowd on one point is squeezed closer than that, so give each unit its own slot or use reciprocal avoidance. Put a unit between a wall and its goal and assert it still moves. At 500 units check the neighbour search uses a grid and the step stays within budget. Draw the desired and steering vectors for a screenshot. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Each step, compute the desired velocity for each behavior, subtract the current velocity, weight and add the results, and limit the total. Scale the desired speed down inside the arrival radius. Push away from neighbors closer than about two body widths. Limit the final speed, and turn the model toward its velocity slowly.
+Each step, compute the desired velocity for each behavior, subtract the current velocity, multiply by a response rate and add the results by weight; limit the total push, then limit the final speed. Scale the desired speed down linearly inside the slowing radius. Push away from neighbors closer than about two body widths. Values that work together: top speed 5 m/s, slowing radius 2.5 m, response 8 per second, maximum push 20 m/s², separation push 40 inside 1 m. To stop without overshoot keep response at 4 x top speed / slowing radius or more, and maximum push above top speed² / slowing radius. Two units on the same spot have no direction between them: pick one from the unit's id. Turn the model toward its velocity slowly, and keep its last heading when it is nearly still.
 
 - **Unity:** NavMeshAgent handles path following and obstacle avoidance; add your own steering on top for flocking, or drive agents manually with agent.velocity.
 - **Unreal:** UCrowdFollowingComponent (Detour Crowd) or RVO Avoidance on CharacterMovementComponent; Mass AI for large crowds.

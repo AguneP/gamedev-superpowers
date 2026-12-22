@@ -87,13 +87,13 @@
   "why": "Close scores that both drift a little will keep crossing. A momentum bonus (about 10%) for the current action, plus a minimum commitment time, adds hysteresis so the NPC switches only when another action is clearly better."
  },
  "perception-and-stealth": {
-  "question": "Players hiding behind waist-high cover while crouched are spotted, but standing in a dark doorway with only their legs hidden they are never seen. Your line-of-sight check casts one ray. What is wrong?",
+  "question": "Testers report two things. A player standing behind a knee-high crate, visible from the knees up, is never spotted. A player whose feet show under a hanging banner, with the rest hidden, is spotted at once. The guard casts one line-of-sight ray per check. What is wrong?",
   "answers": [
-   "One ray checks a single point (pivot or chest), ignoring which body parts show",
-   "A wide view cone collapses the cover and doorway into the same angular sector",
-   "Line-of-sight rays miss crouched capsules and require sphere overlaps instead"
+   "The ray goes to one point, the feet, so nothing else counts. Cast to head, chest and feet and use the share that is clear",
+   "The view cone is too narrow, so crates and banners at its edge are treated as the same place",
+   "The rays come too rarely; ten checks a second miss a player who is behind something low"
   ],
-  "why": "One ray answers 'is this one point visible'. Which point it targets decides both bugs. Cast to head, chest and feet and use the fraction clear as partial visibility, as Splinter Cell Blacklist does."
+  "why": "One ray answers 'is this one point visible'. Aimed at the feet it misses a player who is nearly all in view and catches one who is nearly all hidden. Several points give a share, and the share can drive the meter, as Splinter Cell Blacklist does with eight bones. A cone or a faster timer would not explain why only the feet matter."
  },
  "flow-fields": {
   "question": "When an RTS player orders 600 units to attack one enemy base, launching 600 separate A* searches freezes the frame for 45 ms. Why do flow fields scale effortlessly here?",

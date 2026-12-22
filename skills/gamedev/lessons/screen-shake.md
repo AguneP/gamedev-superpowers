@@ -30,7 +30,7 @@ Store trauma between 0 and 1. Add 0.2 to 0.3 for light hits and 0.6 or more for 
 
 - **Unity:** Cinemachine Impulse (CinemachineImpulseSource + Impulse Listener on the camera) or a noise profile you scale by trauma².
 - **Unreal:** UCameraShakeBase with a Perlin Noise pattern; trigger with APlayerCameraManager::StartCameraShake or ClientStartCameraShake, Scale = trauma².
-- **Godot:** No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma².
+- **Godot:** No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma². For roll on a Camera2D, set ignore_rotation to false first, or the rotation has no effect.
 
 ## Traps
 

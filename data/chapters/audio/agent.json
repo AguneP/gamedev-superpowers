@@ -1,6 +1,6 @@
 {
  "audio-attenuation": {
-  "prompt": "Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility.",
+  "prompt": "Use inverse-distance (logarithmic) rolloff with a per-sound minimum distance matching its size (1 m footsteps, 5–10 m explosions) and a max distance where it is culled after a fade to zero over the last 20%, add a distance-driven low-pass (from ~20 kHz near to ~2–5 kHz at max distance) and an occlusion low-pass when geometry blocks the line to the listener, use HRTF spatialisation in VR, and limit voices with priority by audibility. In third person take panning from the camera but distance from the character (Wwise: a distance probe; elsewhere: place the listener at the character with the camera's rotation).",
   "symptoms": [
    "far sounds are too loud then cut off suddenly",
    "cannot tell how far away an enemy is by sound",
@@ -14,7 +14,7 @@
   },
   "vr": "Use HRTF spatialisation (Meta XR Audio, Steam Audio, PS5 Tempest 3D audio); put the listener on the head, and make close sounds near-field so a whisper at the ear sounds close.",
   "avoid": "Keep UI, music, narration and the player's own voice 2D; do not give them distance curves. Do not build custom curves and raycast occlusion for a small 2D game, where a pan and a distance volume are enough, or when the engine default already sounds right. Occlusion raycasts cost per sound: do them only for audible sounds and at 5 to 10 Hz, not every frame for every voice.",
-  "verify": "Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, rotate the camera only and assert the panning does not change.",
+  "verify": "Play a constant tone from a source, record the listener bus level at 1, 2, 4 and 8 m, and assert roughly -6 dB per doubling beyond the minimum distance (within 1.5 dB), full volume inside it and silence at the maximum distance. Check that high-frequency content falls with distance. Put a wall in the way and assert the level falls (for example 6 dB or more) with high frequencies reduced but not muted. Spawn 100 sounds and assert active voices stay at or below your limit with the loudest kept. In third person, orbit the camera around a standing character: the volume of a fixed sound must stay the same, and a sound on the right of the screen must stay in the right channel.",
   "terms": [
    "distance falloff",
    "rolloff",
@@ -82,7 +82,7 @@
   ]
  },
  "sound-occlusion": {
-  "prompt": "For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff (for example 20 kHz open to about 1 kHz fully occluded). Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.",
+  "prompt": "For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff on a logarithmic scale (for example 20000 * (1000 / 20000)^occlusion Hz). Cast at 5 to 10 Hz but smooth every frame. Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.",
   "symptoms": [
    "you hear enemies clearly through solid walls",
    "a sound behind a pillar is as loud as one in plain view",
@@ -128,7 +128,7 @@
    "unreal": "Sound Concurrency assets (Max Count, Resolution Rule, Volume Scale) on sounds/attenuation; Max Channels in Audio project settings; Virtualization Mode on Sound Wave/Cue; Submix and Sound Class Mix for ducking.",
    "godot": "AudioStreamPlayer/3D max_polyphony per player; Compressor bus effect with sidechain for ducking; no built-in global virtual voice system, so pool and cull players yourself."
   },
-  "vr": "Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so set a much lower real-voice cap on Quest (often 16–32 spatialized). Keep the player's own hands, weapon and voice chat at top priority, since those dropping out is the most noticeable.",
+  "vr": "Each spatialized (HRTF) voice costs much more CPU than a plain stereo one, so set a much lower real-voice cap on Quest (start at 16 spatialized voices and measure). Keep the player's own hands, weapon and voice chat at top priority, since those dropping out is the most noticeable.",
   "avoid": "Don't build a voice manager for a small game that never plays more than a dozen sounds at once; the engine's default limits are enough. Per-event instance limits on a few repeated sounds (footsteps, impacts, UI clicks) fix most problems, so add those first. In Godot there is no global virtual voice system, so keep it to max_polyphony and a small pool of players rather than a new system. Never let the limiter steal dialogue or the player's own feedback sounds.",
   "verify": "Log real and virtual voice counts every frame in the worst scene (a big fight, an explosion, a physics pile-up) and check the peak stays under your cap (for example 32 to 64 real voices). Spawn 100 copies of one sound and confirm no more than its instance limit play, using the steal mode you chose. Check a looping ambience that went virtual resumes at the right position, not from the start. In a stress test with 200 simultaneous sounds, confirm dialogue and the player's weapon sound are never stolen.",
   "terms": [
@@ -179,7 +179,7 @@
   ]
  },
  "hrtf-spatial-audio": {
-  "prompt": "Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Resonance-style plugins, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.",
+  "prompt": "Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Meta XR Audio, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.",
   "symptoms": [
    "cannot tell if a sound is in front or behind",
    "footsteps hard to locate",
@@ -188,8 +188,8 @@
   ],
   "engines": {
    "unity": "Install a spatializer plugin (Steam Audio, Meta XR Audio) and select it in Project Settings > Audio > Spatializer Plugin; enable Spatialize on 3D AudioSources.",
-   "unreal": "Enable a binaural spatialization plugin (Steam Audio, Resonance or the platform's) in Project Settings > Platforms > Audio, and set attenuation settings to use binaural spatialization.",
-   "godot": "Godot's built-in 3D audio pans across speakers; for binaural HRTF use an extension such as Steam Audio's Godot integration where available."
+   "unreal": "Enable a binaural spatialization plugin (Steam Audio or the headset maker's), pick it as Spatialization Plugin in Project Settings > Platforms > (platform) > Audio, and set Spatialization Method to Binaural in the Sound Attenuation asset.",
+   "godot": "Godot's built-in 3D audio pans across speakers and has no HRTF. For binaural sound use the community extension godot-steam-audio (made for Godot 4.4, Windows and Linux) and test it on your target."
   },
   "vr": "Required: the listener must follow the tracked head every frame, and sources must stay world-locked. Even small listener lag breaks the illusion that sounds come from the world.",
   "avoid": "Do not use HRTF for speaker output, music, UI or 2D sounds. Avoid it on low-end platforms where the convolution budget is better spent on voices.",

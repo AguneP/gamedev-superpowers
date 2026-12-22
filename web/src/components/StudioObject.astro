@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import learn from '../assets/studio-learn.png';
-import cases from '../assets/studio-cases.png';
 import people from '../assets/studio-people.png';
 import sources from '../assets/studio-sources.png';
 import daily from '../assets/studio-daily.png';
 import { url } from '../lib/site';
 
-const posters = {learn, cases, people, sources, daily};
-const names = {learn:'controller', cases:'floppy disks', people:'microphone', sources:'manuals', daily:'counter'};
+const posters = {learn, people, sources, daily};
+const names = {learn:'controller', people:'microphone', sources:'manuals', daily:'counter'};
 interface Props { art: keyof typeof posters; eager?: boolean }
 const { art, eager } = Astro.props;
 ---

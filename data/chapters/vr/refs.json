@@ -43,7 +43,8 @@
    "venue": "ACM SIGCHI Bulletin",
    "doi": "10.1145/333329.333344",
    "why": "The sensory-conflict explanation of simulator sickness and the factors that make it worse.",
-   "first": true
+   "first": true,
+   "url": "https://www.cs.ucf.edu/~jjl/pubs/cybersick.pdf"
   },
   {
    "kind": "paper",
@@ -164,12 +165,12 @@
   },
   {
    "kind": "docs",
-   "title": "Rigidbody.velocity and continuous collision detection",
+   "title": "Rigidbody.collisionDetectionMode",
    "by": "Unity",
    "year": 2024,
    "venue": "Unity Scripting Reference",
    "url": "https://docs.unity3d.com/ScriptReference/Rigidbody-collisionDetectionMode.html",
-   "why": "Setting velocity in FixedUpdate and using continuous detection for fast-moving hands."
+   "why": "The four collision modes of a Rigidbody, and which one keeps a fast hand from passing through thin things."
   }
  ],
  "vr-ui": [
@@ -200,11 +201,11 @@
   },
   {
    "kind": "slides",
-   "title": "Advanced VR Rendering",
+   "title": "Advanced VR Rendering Performance",
    "by": "Alex Vlachos (Valve)",
-   "year": "GDC 2015",
-   "why": "Resolution and filtering limits that decide how small text can be.",
-   "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf"
+   "year": "GDC 2016",
+   "why": "Page 45 is about text: at 0.65 of the normal resolution it becomes very hard to read, so Valve stops at about 0.8 when a game has text.",
+   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
   }
  ],
  "single-pass-stereo": [
@@ -234,7 +235,7 @@
    "year": 2015,
    "venue": "GDC 2015",
    "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
-   "why": "Instanced stereo rendering and other VR-specific rendering costs, as shipped in Valve's renderer."
+   "why": "Page 12 ranks four ways to draw two eyes. Valve shipped the third, sending the commands twice, and names instancing as better: half the API calls."
   },
   {
    "kind": "article",
@@ -329,7 +330,7 @@
    "by": "Meta",
    "year": 2024,
    "venue": "Meta Horizon OS developer docs",
-   "url": "https://developers.meta.com/horizon/documentation/unity/unity-asw/",
+   "url": "https://developers.meta.com/horizon/documentation/unity/os-app-spacewarp/",
    "why": "Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts."
   }
  ],
@@ -339,7 +340,7 @@
    "title": "Advanced VR Rendering",
    "by": "Alex Vlachos (Valve)",
    "year": "GDC 2015",
-   "why": "Stereo rendering, MSAA, radial density masking and fixed foveation for VR budgets.",
+   "why": "Stereo rendering, MSAA, the hidden-area mesh (17% fewer pixels) and choosing the render target size for a 90 Hz budget.",
    "url": "https://media.steampowered.com/apps/valve/2015/Alex_Vlachos_Advanced_VR_Rendering_GDC2015.pdf",
    "first": true
   },
@@ -356,7 +357,7 @@
    "title": "Advanced VR Rendering Performance",
    "by": "Alex Vlachos (Valve)",
    "year": "GDC 2016",
-   "why": "Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame.",
+   "why": "Adaptive quality: scaling resolution and MSAA from GPU timing to never miss a frame, with the exact rules on page 42. Also fixed foveation and radial density masking.",
    "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf"
   },
   {

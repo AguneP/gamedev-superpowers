@@ -7,7 +7,9 @@ A bouncing dot became a game when visitors could change its flight. Background f
 ## Symptoms
 
 - Ball lands short at low update rates
-- Changing the render rate changes a throw
+- Throw distance changes with the frame rate
+- Grenade lands somewhere else on a slow machine
+- The aiming line does not match where the shot lands
 
 ## Use it when
 
@@ -17,15 +19,25 @@ Compare step sizes when a throw misses its intended target or its landing change
 
 Don't write your own ball integrator in a project that already uses the engine's rigidbody physics, unless the arc must be exactly the same on every run or machine (artillery, golf, replays). For a teaching demo or a retro look it is fine; for ordinary props let the engine do it. Never apply drag as velocity *= 0.99 per frame, because it depends on frame rate.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Where the force is applied: per fixed step, not per drawn frame
+- How the position is updated: with the half term the step size hardly matters
+- Drag written as a factor per frame: changes the arc with the frame rate
+- The predicted arc: a formula on paper and a stepped body disagree, so step both the same way
+- Smoothing between steps: changes only what you see, not where the ball lands
+
 ## Targets and checks
 
-Replay one launch at fixed physics frequency across several display rates. Compare the first landing against a much finer integration of the same launch. Record the drift separately from display smoothness.
+Replay one launch at fixed physics frequency across several display rates. The landings must be identical. Compare the first landing against a 1 ms run of the same launch and allow 1%, which a plain velocity-first step at 15 Hz fails. Record the drift separately from display smoothness.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Integrate the same launch with semi-implicit Euler at 1 ms, 60 Hz and 15 Hz. Apply gravity and optional speed-dependent drag. Detect the first ground crossing, damp rebounds and compare landing positions against the 1 ms run. Keep display persistence independent of physics.
+Step the ball at a fixed rate and draw it separately. In each step take a = gravity - drag * v, then x += v * dt + 0.5 * a * dt * dt, then v += a * dt. The half term removes almost all of the drift. A throw of 6 across and 8 up from height 1 lands at 10.49. With velocity first and no half term it lands at 10.39 at 60 Hz and at 10.11 at 15 Hz; with the half term 15 Hz gives 10.48. When a step crosses the ground, find the crossing with t = y0 / (y0 - y1), place the ball there, reverse the vertical speed times 0.7 and spend the rest of the step after the bounce. Write drag as an acceleration, never as a factor per frame. Draw the ball between the last two steps so a slow step rate still looks smooth. If the game shows a predicted arc, run the same step function for it. Compare the landing with a 1 ms run of the same throw.
 
 - **Unity:** Rigidbody2D applies gravity (Gravity Scale) and Linear Damping in FixedUpdate at Time.fixedDeltaTime.
 - **Unreal:** Projectile Movement Component: Projectile Gravity Scale, Bounciness and Friction.

@@ -250,7 +250,7 @@
   "name": "Flow and difficulty curves",
   "level": "core",
   "tagline": "hard enough to need you, easy enough to win",
-  "text": "Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Psychologist Mihaly Csikszentmihalyi called the state in between ==flow==, and Jenova Chen brought it to game design.\n\nBecause skill grows as people play, difficulty has to rise with it, usually in a ==sawtooth==: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. In the demo the top lane only gets harder and the bottom one rises, then lets you breathe; the header shows how much of the time each player spends in flow.\n\nThe cost is that players differ. One curve cannot fit everyone, so games add difficulty modes, optional challenges, and sometimes dynamic difficulty adjustment, each with its own trade-offs.",
+  "text": "Players stay absorbed when the challenge sits just above their current skill. Too easy and they get bored; too hard and they get anxious and quit. Psychologist Mihaly Csikszentmihalyi called the state in between ==flow==, and Jenova Chen brought it to game design.\n\nBecause skill grows as people play, difficulty has to rise with it, usually in a ==sawtooth==: a ramp of rising pressure, then a short easy stretch after each peak so the player can enjoy feeling strong. In the demo the size of each monster is the difficulty. On top every monster is bigger than the last, so the player is bored first and overwhelmed later. Below, each one is just above the player's skill, with a campfire after every peak. The number shows how many of the fights are in flow.\n\nThe cost is that players differ. One curve cannot fit everyone, so games add difficulty modes, optional challenges, and sometimes dynamic difficulty adjustment, each with its own trade-offs.",
   "sections": [
    [
     "When to use it",
@@ -258,7 +258,7 @@
    ],
    [
     "Implementation example",
-    "```\nskill = lerp(skill, encounterScore(deaths, damageTaken, timeTaken), 0.2)   // rolling estimate\ntarget = designCurve(levelProgress)                                        // sawtooth, 0..1\nerror = target - skill\nif atCheckpoint():\n    knobs.pickupRate  = clamp(base.pickupRate  * (1 + 0.5 * -error), base*0.85, base*1.15)\n    knobs.enemyAccuracy = clamp(base.enemyAccuracy * (1 + 0.5 * error), base*0.85, base*1.15)\n    log(\"dda\", skill, target, knobs)\n```"
+    "```\nskill = lerp(skill, encounterScore(deaths, damageTaken, timeTaken), 0.2)   // rolling estimate, 0 = struggling, 1 = flawless\ntarget = designCurve(levelProgress)                                        // sawtooth, 0..1\nerror = skill - target                                                     // above 0: too easy for this player\nif atCheckpoint():\n    knobs.pickupRate    = base.pickupRate    * clamp(1 - 0.5 * error, 0.85, 1.15)\n    knobs.enemyAccuracy = base.enemyAccuracy * clamp(1 + 0.5 * error, 0.85, 1.15)\n    log(\"dda\", skill, target, knobs)\n```"
    ],
    [
     "Common mistakes",
@@ -303,7 +303,7 @@
   "name": "Risk and reward",
   "level": "core",
   "tagline": "the bigger the gamble, the better it should pay",
-  "text": "Every good choice in a game trades safety for payoff: stay back and play safe, or push in for more. For that choice to matter, the risky option has to pay noticeably more, because people weigh a loss about ==twice as heavily== as an equal gain. Kahneman and Tversky called this ==loss aversion==. A risk that is only fairly paid looks like a bad deal, and players never take it.\n\nIn the demo the top lane's risky chest pays a little more than the safe coins, and nobody takes it. The bottom lane pays 1.8 times as much and keeps a checkpoint, and half the players go for it. ==Push-your-luck== mechanics (bank now or keep going) and near misses work on the same instincts.\n\nThe cost is ethical. The same effects drive gambling. A fair design shows the odds, lets players bank progress and never fakes a near miss.",
+  "text": "Every good choice in a game trades safety for payoff: stay back and play safe, or push in for more. For that choice to matter, the risky option has to pay noticeably more, because people weigh a loss about ==twice as heavily== as an equal gain. Kahneman and Tversky called this ==loss aversion==. A risk that is only fairly paid looks like a bad deal, and few players take it.\n\nIn the demo the top lane's risky chest pays a little more than the safe coins, and nobody takes it. The bottom lane pays 1.8 times as much and keeps a checkpoint, and half the players go for it. ==Push-your-luck== mechanics (bank now or keep going) and near misses work on the same instincts.\n\nThe cost is ethical. The same effects drive gambling. A fair design shows the odds, lets players bank progress and never fakes a near miss.",
   "sections": [
    [
     "When to use it",
@@ -333,7 +333,7 @@
    ]
   ],
   "brain": {
-   "fact": "In a slot-machine task, near-misses were rated less pleasant than full misses yet increased the wish to keep playing. They activated the striatum and insula, the same regions that responded to real wins, but only when players controlled the gamble.",
+   "fact": "In a slot-machine task, near-misses were rated less pleasant than full misses yet increased the wish to keep playing, though only when players set up the gamble themselves. They also activated the striatum and insula, regions that responded to real wins.",
    "source": {
     "kind": "paper",
     "title": "Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry",
@@ -360,11 +360,11 @@
    ],
    [
     "Implementation example",
-    "```\nmissCount = save.get(tableId, 0)\nchance = min(1, p + missCount * p * 0.5)\nif missCount >= ceil(2.5 / p) or rng(playerId, tableId).next() < chance:\n    grantDrop(); save.set(tableId, 0)\nelse:\n    save.set(tableId, missCount + 1)\nui.showPity(missCount, ceil(2.5 / p))\n```"
+    "```\nrate = 0.05                        // the average the game promises\nbase = 0.0291                      // solved so that the average, pity included, is 5%\nrampAt = 1 / rate                  // 20 misses\nhardPity = ceil(2.5 / rate)        // 50 misses\n\nmissCount = save.get(tableId, 0)\nchance = base\nif missCount >= rampAt: chance += base * 0.5 * (missCount - rampAt + 1)\nif missCount >= hardPity or rng(playerId, tableId).next() < chance:\n    grantDrop(); save.set(tableId, 0)\nelse:\n    save.set(tableId, missCount + 1)\nui.showPity(missCount, hardPity)\n```"
    ],
    [
     "Common mistakes",
-    "Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work."
+    "Adding pity on top of the planned drop rate, which quietly raises it. Pure random drops for a required item, so some players grind ten times longer than others. Rerollable RNG (save-scum) that makes the system a reload loop. Hidden odds. Stacking many low-probability gates in a row. Making the reward itself tiny so the schedule does all the work."
    ]
   ],
   "related": [
@@ -453,7 +453,7 @@
    ],
    [
     "Implementation example",
-    "```\nevery 1 s:\n    hitRate = hitsInLast(30 s) / 30\n    error   = targetHitRate - hitRate\n    spawnRate *= 1 + clamp(error * 0.5, -0.05, 0.05)   // small, bounded step\n    spawnRate  = clamp(spawnRate, designMin, designMax)\non playerHit:\n    spawnRate *= 0.85                                   // ease off at once\n```"
+    "```\nevery 1 s:\n    hitRate = hitsInLast(30 s) / 30\n    error   = targetHitRate - hitRate\n    spawnRate *= 1 + clamp(error * 0.5, -0.05, 0.05)   // small, bounded step\n    spawnRate  = clamp(spawnRate, designMin, designMax)\non playerHit:\n    spawnRate *= 0.85                                   // ease off at once; this also pulls the average a little\n                                                        // under the target, so set the target from a test run\n```"
    ],
    [
     "Common mistakes",
@@ -493,7 +493,7 @@
    ],
    [
     "Implementation example",
-    "```\n// Hick-Hyman: T = a + b * H, with H the information in bits\nH = -sum(p_i * log2(p_i) for each option i)        // equal p: H = log2(n)\nsortedOptions = sortByUsageFrequency(options)\nvisible = sortedOptions.take(6); more = sortedOptions.skip(6)\nshowMenu(visible, defaultFocus = visible[0], submenu(\"More\", more))\n```"
+    "```\n// Hick-Hyman: T = a + b * H, with H the information in bits\nH = -sum(p_i * log2(p_i) for each option i)        // equal p: H = log2(n)\nsortedOptions = sortByUsageFrequency(options)      // from playtest data, then fixed: never re-sort while people play\nvisible = sortedOptions.take(6); more = sortedOptions.skip(6)\nshowMenu(visible, defaultFocus = visible[0], submenu(\"More\", more))\n```"
    ],
    [
     "Common mistakes",

@@ -7,7 +7,6 @@
    "year": 2014,
    "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
    "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
-   "first": true,
    "why": "A complete shipped post pipeline from one AAA game: bloom, depth of field, motion blur and their order, with timings on console."
   },
   {
@@ -40,7 +39,8 @@
    "by": "Adrian Courrèges",
    "year": 2016,
    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
-   "why": "A frame of a shipped game taken apart pass by pass, ending with TAA, motion blur, bloom, tone mapping and the UI, so you can see what each pass adds."
+   "why": "A frame of a shipped game taken apart pass by pass, ending with TAA, motion blur, bloom, tone mapping and the UI, so you can see what each pass adds.",
+   "first": true
   },
   {
    "book": "rtr4",
@@ -50,14 +50,13 @@
  ],
  "hdr-bloom": [
   {
-   "first": true,
    "kind": "talk",
    "title": "Next Generation Post Processing in Call of Duty: Advanced Warfare",
    "by": "Jorge Jimenez (Activision)",
    "year": 2014,
    "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
    "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
-   "why": "The mip-chain bloom used by most engines today: progressive downsample with a firefly-safe weighting, tent upsample, low blend strength and no threshold. The page links the slides (a large PPTX)."
+   "why": "The mip-chain bloom of this lesson: progressive downsample with a firefly-safe weighting, tent upsample and no threshold. The page links the slides (a large PPTX)."
   },
   {
    "kind": "article",
@@ -65,7 +64,8 @@
    "by": "LearnOpenGL guest article",
    "year": 2022,
    "url": "https://learnopengl.com/Guest-Articles/2022/Phys.-Based-Bloom",
-   "why": "Code and the exact filter weights for the Jimenez method: the 13-tap downsample (0.125, 0.0625, 0.03125 groups), Karis average on the first mip, and the 3x3 tent upsample."
+   "why": "Code and the exact filter weights for the Jimenez method: the 13-tap downsample (0.125, 0.0625, 0.03125 groups), Karis average on the first mip, and the 3x3 tent upsample.",
+   "first": true
   },
   {
    "kind": "article",
@@ -195,7 +195,7 @@
    "by": "Epic Games",
    "year": 2025,
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine",
-   "why": "Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because bright blues drift to purple with ACES-style curves."
+   "why": "Unreal's Slope, Toe, Shoulder, Black Clip and White Clip, plus Blue Correction and Expand Gamut, which exist because the ACES color space turns electric blues violet."
   },
   {
    "kind": "docs",
@@ -216,7 +216,6 @@
  ],
  "color-grading": [
   {
-   "first": true,
    "kind": "book-chapter",
    "title": "Using Lookup Tables to Accelerate Color Transformations (GPU Gems 2, ch. 24)",
    "by": "Jeremy Selan",
@@ -288,14 +287,22 @@
    "year": 2025,
    "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
    "why": "Godot's Adjustments (brightness, contrast, saturation) and Color Correction with a 1D or 3D LUT applied after tonemapping, and how to import a 3D LUT texture."
+  },
+  {
+   "kind": "article",
+   "title": "Lookup Table (LUT), 3D Game Shaders For Beginners",
+   "by": "David Lettier",
+   "year": 2019,
+   "url": "https://lettier.github.io/3d-game-shaders-for-beginners/lookup-table.html",
+   "why": "The whole workflow with pictures: a neutral strip, a graded screenshot and the shader that reads the result. Its shader uses 16 points per side.",
+   "first": true
   }
  ],
  "lens-effects": [
   {
-   "first": true,
    "kind": "paper",
    "title": "Realistic Film Grain Rendering",
-   "by": "Alasdair Newson, Julie Delon, Bruno Galerne",
+   "by": "Alasdair Newson, Noura Faraj, Bruno Galerne, Julie Delon",
    "year": 2017,
    "venue": "Image Processing On Line (IPOL)",
    "url": "https://www.ipol.im/pub/art/2017/192/",
@@ -331,7 +338,24 @@
    "by": "Ellis, Ford-Williams, Hamilton and others",
    "year": 2012,
    "url": "https://gameaccessibilityguidelines.com/full-list/",
-   "why": "The checklist studios use for player options; visual effects that some players cannot tolerate should be adjustable or removable."
+   "why": "A checklist for player options. It asks for a way to turn off moving backgrounds and to avoid flicker; treat strong lens effects the same way."
+  },
+  {
+   "kind": "docs",
+   "title": "Post Process Effects in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2025,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine",
+   "why": "What the chromatic aberration, vignette and film grain settings of a Post Process Volume do, one line each."
+  },
+  {
+   "kind": "article",
+   "title": "Film Grain, 3D Game Shaders For Beginners",
+   "by": "David Lettier",
+   "year": 2019,
+   "url": "https://lettier.github.io/3d-game-shaders-for-beginners/film-grain.html",
+   "why": "A few lines of shader with before and after pictures. The same guide has a page on chromatic aberration.",
+   "first": true
   }
  ],
  "toon-shading": [
@@ -411,7 +435,6 @@
  ],
  "outline-rendering": [
   {
-   "first": true,
    "kind": "talk",
    "title": "Guilty Gear Toon Line Control Techniques [ENG ver.]",
    "by": "Arc System Works",
@@ -493,6 +516,14 @@
    "year": 2025,
    "url": "https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html",
    "why": "Grow and Grow Amount for the inverted-hull outline, and the 4.5 stencil properties (stencil_mode Outline, stencil_outline_thickness, stencil_color) with their limits."
+  },
+  {
+   "kind": "article",
+   "title": "5 ways to draw an outline",
+   "by": "Alexander Ameye",
+   "url": "https://ameye.dev/notes/rendering-outlines/",
+   "why": "Rim, hull, blurred buffer, jump flood and edge detection side by side, with a picture and the main trade-off of each.",
+   "first": true
   }
  ],
  "depth-of-field": [
@@ -503,8 +534,7 @@
    "year": 2014,
    "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
    "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
-   "first": true,
-   "why": "Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, half-resolution gather with a fixed tap pattern, and why it beats sprite-based bokeh on console."
+   "why": "Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, a 49-tap gather at half resolution, and how a prefilter and a median remove the noise."
   },
   {
    "kind": "book-chapter",
@@ -545,11 +575,19 @@
    "year": 2025,
    "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-depth-of-field.html",
    "why": "Gaussian and Bokeh modes, and how URP's Bokeh mode takes focal length and aperture."
+  },
+  {
+   "kind": "article",
+   "title": "Depth of Field: Bending Light",
+   "by": "Jasper Flick (Catlike Coding)",
+   "year": 2018,
+   "url": "https://catlikecoding.com/unity/tutorials/advanced-rendering/depth-of-field/",
+   "why": "Builds the effect step by step with pictures: circle of confusion, bokeh kernel, half resolution, and separate foreground and background.",
+   "first": true
   }
  ],
  "motion-blur": [
   {
-   "first": true,
    "kind": "paper",
    "title": "A Reconstruction Filter for Plausible Motion Blur",
    "by": "Morgan McGuire, Padraic Hennessy, Michael Bukowski, Brian Osman",
@@ -565,7 +603,7 @@
    "year": 2014,
    "venue": "SIGGRAPH 2014, Advances in Real-Time Rendering",
    "url": "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare",
-   "why": "The Call of Duty refinement of McGuire's filter: better tile dilation, mirrored sampling and how to keep it under a millisecond on console."
+   "why": "The Call of Duty refinement of McGuire's filter: exact sample weights, a background mirrored across the outline, better sampling patterns, and 0.52 ms on Xbox One."
   },
   {
    "kind": "book-chapter",
@@ -577,11 +615,11 @@
   },
   {
    "kind": "docs",
-   "title": "Motion Blur in Unreal Engine",
+   "title": "Post Process Effects in Unreal Engine",
    "by": "Epic Games",
    "year": 2025,
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-blur-in-unreal-engine",
-   "why": "Amount (shutter fraction), Max and Per Object Scale, and the velocity pass that skinned meshes must write."
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine",
+   "why": "The Motion Blur section: Amount, Max, Target FPS and Per Object Size, and the view that shows the velocity."
   },
   {
    "kind": "docs",
@@ -590,11 +628,19 @@
    "year": 2025,
    "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Post-Processing-Motion-Blur.html",
    "why": "Camera-only and camera-and-objects modes, quality, intensity and clamp in URP."
+  },
+  {
+   "kind": "article",
+   "title": "Per-Object Motion Blur",
+   "by": "John Chapman",
+   "year": 2013,
+   "url": "http://john-chapman-graphics.blogspot.com/2013/01/per-object-motion-blur.html",
+   "why": "The velocity buffer and the simple blur along it, with code and pictures. It stops at the silhouette, which is where the reconstruction filter starts.",
+   "first": true
   }
  ],
  "screen-space-reflections": [
   {
-   "first": true,
    "kind": "paper",
    "title": "Efficient GPU Screen-Space Ray Tracing",
    "by": "Morgan McGuire, Michael Mara",
@@ -644,11 +690,19 @@
    "year": 2025,
    "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html",
    "why": "HDRP's PBR Accumulation and Approximation algorithms, object thickness, edge fade and the fallback hierarchy."
+  },
+  {
+   "kind": "article",
+   "title": "Screen Space Reflection, 3D Game Shaders For Beginners",
+   "by": "David Lettier",
+   "year": 2019,
+   "url": "https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html",
+   "why": "The ray march explained in small steps with pictures, from the reflected ray to the refinement and the fade at the edges.",
+   "first": true
   }
  ],
  "raymarching-sdf": [
   {
-   "first": true,
    "kind": "article",
    "title": "Distance functions",
    "by": "Inigo Quilez",
@@ -721,7 +775,8 @@
    "by": "Sebastian Lague",
    "year": 2019,
    "url": "https://www.youtube.com/watch?v=Cp5WWtMoeKg",
-   "why": "A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading."
+   "why": "A visual, step-by-step build of the loop above in a shader, including blending and repetition, for readers who prefer watching to reading.",
+   "first": true
   }
  ],
  "contrast-adaptive-sharpening": [
@@ -747,7 +802,7 @@
    "kind": "docs",
    "title": "CompositorEffect",
    "by": "Godot Engine contributors",
-   "year": "Godot 4",
+   "year": 2025,
    "venue": "Godot Engine documentation",
    "url": "https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html",
    "why": "The hook for custom full-screen passes in Godot, with the stages at which the callback can run."

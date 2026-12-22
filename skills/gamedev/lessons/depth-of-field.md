@@ -20,19 +20,31 @@ Use it in cutscenes, photo modes, dialogue close-ups, aiming down sights and men
 
 Skip it in fast gameplay where the player must read every enemy, and in competitive modes. Do not use it to hide low-detail backgrounds; players turn it off and see them anyway. Always give players an off switch.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Focus distance: a wrong or jumping one looks like a broken blur.
+- Focal length and f-stop: how strong the blur is and how fast it grows.
+- Edge handling: halos and cut-out shapes come from the gather, not from its strength.
+- Order: before bloom and the curve, or bright discs turn gray.
+- Tap count and resolution: noise and visible dots against cost.
+- Transparent objects: they write no depth and take the blur of what is behind them.
+- Composition: more distance between subject and background blurs it without any setting.
+
 ## Targets and checks
 
-Place a sharp object in front of a blurred wall and check that no halo appears around its silhouette; place a blurred object in front of a sharp one and check its edge is soft, not cut out. Print the CoC at the focus distance (must be 0) and at infinity (A * f / (zf - f) in pixels). Pan the focus probe across an edge and check the focus distance eases over 0.1-0.3 s. Time the pass at 1080p; a half-resolution gather with 48 taps should be under 1 ms on console-class hardware. Runnable recipes: [visual](../../game-verify/visual.md).
+Place a sharp object in front of a blurred wall and check that no halo appears around its silhouette; place a blurred object in front of a sharp one and check its edge is soft, not cut out. Print the CoC radius at the focus distance (must be 0) and at infinity (half of A * f / (zf - f), which is 12 px for the starting lens at 1080p). Pan the focus probe across an edge and check the focus distance eases over 0.1-0.3 s. Render a flat color with the pass on: it must not change. Time the pass at the target resolution and compare it with your budget. For scale: 1.27 ms on Xbox One for a portrait shot in Call of Duty: Advanced Warfare (2014), with the gather at half resolution. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement depth of field as a post pass on linear HDR color plus linear view depth. Compute a signed circle of confusion per pixel with the thin lens: CoC = A * f * (z - zf) / (z * (zf - f)), A = f / N, converted to pixels with sensor width (36 mm) and render width; clamp to a max radius (for example 16 px at 1080p). Downsample color and CoC to half resolution. Gather with a golden-angle disc of 32-64 taps; for each tap weight by smoothstep(r - 0.5, r + 0.5, tapCoC) so only taps whose own circle reaches this pixel contribute, and clamp a background tap's CoC to the center pixel's CoC so background cannot bleed over a sharper foreground. Blend near and far fields separately, upsample, and composite with the full-resolution sharp image by CoC. Drive focus from a depth probe at a screen point, smoothed over 0.1-0.3 s. Expose f-stop, focal length, focus distance and max radius. Run it before bloom and tone mapping.
+Implement depth of field as a post pass on linear HDR color plus linear view depth. Compute a signed circle of confusion per pixel with the thin lens: CoC = A * f * (z - zf) / (z * (zf - f)), A = f / N, converted to pixels with sensor width (36 mm) and render width. That is a diameter: halve it, then clamp to a max radius (16 px at 1080p). Start with 50 mm, f/2.8 and focus at 2 m, which gives a 12 px radius far away. Downsample color and CoC to half resolution. Gather with a golden-angle disc of 32-64 taps; for each tap weight by smoothstep(r - 0.5, r + 0.5, tapCoC) so only taps whose own circle reaches this pixel contribute, and clamp a background tap's CoC to the center pixel's CoC so background cannot bleed over a sharper foreground. Always include the center pixel. Gather near and far fields separately: weight near taps by max radius squared over CoC squared, use their sum divided by the tap count as the opacity of the near layer, and lay it over the far one. In half-resolution pixels every radius halves. Upsample, blend the far layer over the full-resolution sharp image by the CoC of the pixel, then the near layer by its opacity. Drive focus from a depth probe at a screen point, smoothed over 0.1-0.3 s. Expose f-stop, focal length, focus distance and max radius. Run it before bloom and tone mapping.
 
 - **Unity:** URP: Depth of Field override, Mode Gaussian (cheap, start and end distances) or Bokeh (Focus Distance, Focal Length, Aperture, Blade Count). HDRP: Depth of Field with Physical Camera focus mode, which reads aperture and focal length from the Camera, and a quality setting for near and far sample counts. Drive Focus Distance from a raycast in script for autofocus.
-- **Unreal:** Post Process Volume > Lens > Depth of Field: Cinematic method uses the CineCamera's Focal Length, Aperture (f-stop) and Focus Distance. `r.DOF.Kernel.MaxForegroundRadius` and `MaxBackgroundRadius` cap the blur; Show > Visualize > Depth of Field shows near (green) and far (blue) layers.
-- **Godot:** CameraAttributesPractical: DOF Blur Far/Near with distances and transitions, or CameraAttributesPhysical, which derives it from focal length, aperture and focus distance. Project Settings > Rendering > Camera > Depth Of Field sets bokeh shape (box, hexagon, circle) and quality.
+- **Unreal:** Post Process Volume > Lens > Depth of Field: Cinematic method uses the CineCamera's Focal Length, Aperture (f-stop) and Focus Distance. `r.DOF.Kernel.MaxForegroundRadius` and `MaxBackgroundRadius` cap the blur; Show > Visualize > Depth of Field Layers shows near (green), in focus (black) and far (blue).
+- **Godot:** CameraAttributesPractical: DOF Blur Far/Near with distances and transitions, or CameraAttributesPhysical, which derives it from focal length, aperture and focus distance. Project Settings > Rendering > Camera > Depth Of Field sets bokeh shape (box, hexagon, circle) and quality. Not available in the Compatibility renderer.
 
 ## Traps
 
@@ -46,7 +58,8 @@ Do not use depth of field in VR: the eyes focus on their own and a blur that dis
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, half-resolution gather with a fixed tap pattern, and why it beats sprite-based bokeh on console.
+- [Next Generation Post Processing in Call of Duty: Advanced Warfare](https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare) (Jorge Jimenez (Activision), 2014). Scatter-as-gather depth of field: per-tap CoC comparison, separate near and far fields, a 49-tap gather at half resolution, and how a prefilter and a median remove the noise.
+- [Depth of Field: Bending Light](https://catlikecoding.com/unity/tutorials/advanced-rendering/depth-of-field/) (Jasper Flick (Catlike Coding), 2018). Builds the effect step by step with pictures: circle of confusion, bokeh kernel, half resolution, and separate foreground and background.
 - [Practical Post-Process Depth of Field, GPU Gems 3 chapter 28](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field) (Earl Hammon Jr. (Infinity Ward), 2007). The Call of Duty 4 technique: CoC from depth, downsampled blur, and the trick of blurring the near-field CoC so foreground blur spreads over sharp pixels behind it.
 - [Depth of Field: A Survey of Techniques, GPU Gems chapter 23](https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques) (Joe Demers (NVIDIA), 2004). The thin-lens circle of confusion formula and a survey of ray-traced, accumulation, layered and post-process methods with their artifacts.
 - [How To Fake Bokeh (And Make It Look Pretty Good)](https://therealmjp.github.io/posts/bokeh/) (Matt Pettineo, 2011). Sprite-scattered bokeh with code: how bright pixels become aperture-shaped discs and what it costs.

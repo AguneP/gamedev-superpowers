@@ -1,26 +1,34 @@
 {
  "anatomy-of-a-frame": {
-  "prompt": "Separate sampling, simulation and rendering. Timestamp each stage and pass a read-only snapshot to every view.",
+  "prompt": "Run every frame in one order: read the input once, run the fixed simulation steps that are due (sometimes none), move animation and camera, then draw. Drawing only reads: keep gameplay out of render callbacks, so a second camera, a shadow pass or a skipped picture changes nothing. Keep a button press until a simulation step has used it, then clear it. Place the camera after everything it follows has moved. When you hunt for a delay, log the frame number at each stage.",
   "symptoms": [
+   "the camera lags one frame behind the player",
+   "my input arrives a frame late",
    "Adding a spectator view doubles movement",
    "A second viewport spends jump twice"
   ],
   "engines": {
-   "unity": "Sample actions in Update.",
-   "unreal": "Capture actions before the pawn tick.",
-   "godot": "Read actions before moving in _physics_process."
+   "unity": "The order is FixedUpdate (zero or more times), Update, LateUpdate, rendering. Read buttons in Update and move a follow camera in LateUpdate. Keep gameplay out of OnWillRenderObject and the camera render callbacks, which run once per camera.",
+   "unreal": "Tick groups run in the order TG_PrePhysics, TG_DuringPhysics, TG_PostPhysics, then the cameras update, then TG_PostUpdateWork. Move characters before physics and trace a laser sight after it. When one actor needs another's result, call AddTickPrerequisiteActor.",
+   "godot": "In a frame the _physics_process steps run first, then _process. Move bodies in the first. Let a camera follow in _process with a higher process_priority than its target, because lower values run first."
   },
   "vr": "Render both eyes from one game snapshot.",
   "avoid": "Skip a custom loop when the engine already owns presentation.",
-  "verify": "Draw two views from one update and assert one movement increment and identical poses.",
+  "verify": "Draw two views from one update and assert one movement increment and identical poses. Then log the frame number of a press, of the first changed pose and of the camera that shows it. The camera must use the pose of the same frame, and the pose must change within one simulation step of the press.",
   "terms": [
    "input sampling",
    "game loop",
    "refresh interval"
+  ],
+  "levers": [
+   "Where the input is read: decides whether a press waits for the next turn",
+   "Order of the systems: a camera or a weapon that updates too early shows last frame's pose",
+   "Physics steps per frame: with none due, a press has to wait",
+   "Frames queued for the graphics card and the display: delay that no change in the loop removes"
   ]
  },
  "delta-time": {
-  "prompt": "Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.",
+  "prompt": "Write speeds in units per second and multiply by the frame's duration once, when adding them to a position. An acceleration is also multiplied by it once, when you add it to the velocity. Apply one-time changes such as a jump as they are, without dt. For smoothing, use the blend factor 1 - exp(-rate * dt). Cap a very long frame at about 0.1 s, and accept that the game slows down for that moment.",
   "symptoms": [
    "the game feels different on another computer or refresh rate",
    "game runs faster on faster machines",
@@ -34,7 +42,7 @@
   },
   "vr": "Headsets refresh at 72 to 144 Hz depending on the device and mode (Quest 72/90/120, Valve Index up to 144, PSVR2 90/120), and runtimes can drop to half rate with reprojection when frames are missed. Code that assumed 60 fps breaks in a VR port: tie every per-frame constant to delta time and test at the lowest and highest rate you ship.",
   "avoid": "Do not multiply by dt for one-time changes (a jump impulse, a shot, a spawn), for mouse or touch movement (it already reports distance), or in a turn-based or tick-based game. Do not rely on a variable dt for physics, replays or anything that must give the same result every run: use a fixed timestep there. Smoothing written as lerp(a, b, 0.1) or lerp(a, b, k * dt) is still frame-rate dependent; use 1 - exp(-rate * dt). A game that is locked to one fixed update rate and has no frame-rate variation can skip it, but the habit costs nothing.",
-  "verify": "Write a test that runs the movement for 2 s of game time with fake dt values of 1/30, 1/60, 1/144 and 1/240 and assert the final positions agree within 1%. Do the same for smoothing, a fade and a timer, and assert the elapsed time is the same. Inject one 0.5 s frame and assert dt is capped near 0.1 and nothing tunnels through a wall. Cap the real game at 30 fps for a minute and check that speeds look unchanged.",
+  "verify": "Write a test that runs movement at a steady speed for 2 s of game time with fake dt values of 1/30, 1/60, 1/144 and 1/240 and assert the final positions agree within 1%. Do the same for smoothing. Run a fade and a timer too, and assert they end within one frame of each other. Leave jumps out: their height changes with a variable step, which is what a fixed timestep is for. Inject one 0.5 s frame and assert dt is capped near 0.1 and nothing tunnels through a wall. Cap the real game at 30 fps for a minute and check that speeds look unchanged.",
   "terms": [
    "dt",
    "deltaTime",
@@ -51,20 +59,20 @@
   ]
  },
  "frame-budget": {
-  "prompt": "Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.",
+  "prompt": "Pick a target frame time and split it between systems, leaving about 10% free, and about 35% on phones so that they stay cool. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.",
   "symptoms": [
    "frame rate drops but you don't know why",
    "optimizing something didn't help",
    "CPU and GPU both look busy"
   ],
   "engines": {
-   "unity": "Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times in builds.",
+   "unity": "Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times, with Frame Timing Stats switched on in the Player settings for release builds. Its results arrive four frames late.",
    "unreal": "`stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.",
    "godot": "Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays."
   },
   "vr": "Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing one triggers reprojection or judder that players feel. Budget with headroom (target ~80% of the frame) and profile on the device.",
   "avoid": "The budget is a planning tool, not a technique, so do not use it to justify shaving a system that is already under its share while the other side (CPU or GPU) is the one finishing last. Do not use a single 16.7 ms for every platform; set one per target, and give phones less than their peak for heat. An average under budget does not rule out hitches: periodic spikes need their own diagnosis (garbage collection, loading, shader compilation). Do not chase 120 fps in a turn-based or puzzle game where 30 or 60 is plenty.",
-  "verify": "On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change.",
+  "verify": "On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms for each side and check that it adds up to the measured CPU or GPU time, so that nothing is missing; report which side is slower and re-measure the same scene after each change.",
   "terms": [
    "frame time",
    "ms per frame",
@@ -93,7 +101,7 @@
   "engines": {
    "unity": "Read button-down events in Update (or an Input System callback) and set a flag that FixedUpdate consumes and clears: the down state is reset every frame, so FixedUpdate can miss it or see it twice. Moving a dynamic Rigidbody through its Transform bypasses normal contact motion. Use forces or a velocity controller (linearVelocity in Unity 6), preserving vertical motion. Use MovePosition for a kinematic body. Set Rigidbody interpolation on that moved body for smooth rendering; leave unrelated scripts and other bodies untouched unless they also move through Transform.",
    "unreal": "Project Settings > Physics: Substepping (Max Substep Delta Time, Max Substeps), or Tick Async Physics for a true fixed step.",
-   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (4.3+). Input.is_action_just_pressed is defined per frame or per physics tick, so it is safe to call inside _physics_process."
+   "godot": "_physics_process at physics/common/physics_ticks_per_second; enable physics_interpolation (2D from 4.3, 3D from 4.4). Input.is_action_just_pressed is defined per frame or per physics tick, so it is safe to call inside _physics_process."
   },
   "vr": "Hand-held objects driven at a 50 Hz physics rate on a 90/120 Hz display look jittery. Either run physics at the display rate (e.g. fixedDeltaTime = 1/90 or 1/120) or interpolate, and test with fast swings.",
   "avoid": "Do not add your own accumulator loop in an engine that already has one (FixedUpdate in Unity, _physics_process in Godot, physics substepping in Unreal); use it and add interpolation for rendering. Skip it for menus, simple puzzle games, particle effects and anything with no physics, replays or netcode. The signal that you need it: jump height or collision behaviour changes with frame rate, or things tunnel through walls on slow frames. A fixed step alone does not guarantee two machines agree, because floating-point and update order can differ.",
@@ -129,23 +137,32 @@
   }
  },
  "physics-interpolation": {
-  "prompt": "Store previous and current poses per fixed tick. Render their blend using accumulator divided by step. Reset both on spawn and teleport.",
+  "prompt": "For every body that moves in the physics step, keep the pose from before the last step and the pose after it. When you draw, blend the two by accumulator / step: a straight blend for the position, the short way round for the rotation. Apply the result to the picture only, never to the collider. Everything that follows the body, such as a camera or a weapon, reads the blended pose in the same frame. On spawn and on teleport, set both poses to the destination.",
   "symptoms": [
+   "my character jitters but only when the camera moves",
+   "movement stutters on a 144 Hz monitor although the frame rate is fine",
    "A portal leaves a one-frame streak across the level",
    "The camera judders at physics frequency even at 144 fps"
   ],
   "engines": {
-   "unity": "Enable Rigidbody interpolation and follow the resulting transform.",
-   "unreal": "Blend a visual child after the movement tick.",
-   "godot": "Reset history with reset_physics_interpolation after teleports."
+   "unity": "Set Rigidbody.interpolation to Interpolate on the moving body (it is None by default) and follow its transform in LateUpdate. Physics then owns that transform, so do not write to it every frame, and call Physics.SyncTransforms after a teleport.",
+   "unreal": "Characters move once per frame, so they rarely need this. For a pawn that you step at a fixed rate yourself, keep the root at the simulated pose and move only the mesh to the blend, in a tick after the movement.",
+   "godot": "Turn on physics/common/physics_interpolation (off by default; 2D from 4.3, 3D from 4.4) and move bodies only in _physics_process. A follow camera reads get_global_transform_interpolated() in _process. Call reset_physics_interpolation after a teleport."
   },
   "vr": "Keep tracked head poses out of delayed physics interpolation.",
-  "avoid": "Skip added interpolation on an already interpolated transform.",
-  "verify": "At 25% remainder assert the displayed point is 45 for samples 40 and 60, while the simulation stays at 60.",
+  "avoid": "Do not add it to a transform the engine already interpolates. It shows the world one physics step late, so in a fighting or rhythm game raise the tick rate instead, or run physics at the display rate.",
+  "verify": "At 25% remainder assert the displayed point is 45 for samples 40 and 60, while the simulation stays at 60. Render constant speed at 144 fps over 60 Hz and assert that the drawn position moves by the same amount in every frame. Teleport the body and assert that no drawn frame lies between the two places.",
   "terms": [
    "render interpolation",
    "accumulator alpha",
    "teleport reset"
+  ],
+  "levers": [
+   "Blend between the last two steps: smooth, one step late",
+   "Tick rate: a higher one shortens the delay and costs CPU",
+   "What the camera follows: the raw body makes a smooth object look jittery",
+   "Where the body is moved: a transform written every frame fights the interpolation",
+   "Uneven frame times: if everything stutters, not only physics bodies, look at frame pacing"
   ]
  },
  "time-slicing": {
@@ -158,10 +175,10 @@
   "engines": {
    "unity": "Bucket by `index % N == frame % N`; or async jobs (IJobParallelFor + Burst) for the heavy part. NavMeshAgent pathfinding is already spread by NavMesh.pathfindingIterationsPerFrame.",
    "unreal": "PrimaryActorTick.TickInterval per tier, chosen by the Significance Manager (`stat significancemanager`, `ShowDebug SignificanceManager`). Animation Budget Allocator plugin caps skeletal animation cost with `a.Budget.BudgetMs`. AsyncLineTraceByChannel / AsyncSweepByChannel return results next frame. `DumpTicks` to find what is ticking.",
-   "godot": "Distribute work with `Engine.get_physics_frames() % N`; NavigationServer queries can run on threads."
+   "godot": "Distribute work with `Engine.get_physics_frames() % N`; NavigationServer is safe to call from threads and applies changes once per physics frame, so a new path target takes effect a step later."
   },
   "vr": "Spikes cost more in VR (dropped frame = reprojection artifacts). Time-slice everything that isn't tied to the player's hands or head; keep held-object physics every frame.",
-  "avoid": "Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. Do not slice when reaction time matters more than cost, such as a guard that must notice the player within 200 ms.",
+  "avoid": "Do not slice work that must run every frame (movement, animation, collision, input, anything the player watches closely), and do not slice work that is already cheap: with about 20 agents, or when the system takes under roughly 10% of the budget with no spike, it adds latency for nothing. It fixes only periodic spikes from many agents thinking together; a one-time stall from loading, garbage collection or shader compilation will not change. When a guard must notice the player within a fixed time, such as 200 ms, keep the longest wait well below it: six groups at 60 fps wait up to 100 ms. If that does not fit, let the event skip the queue.",
   "verify": "With 200 agents, log per-frame ms spent in the sliced system for 10 s. Before: a spike every Nth frame. After: the worst frame is no more than about 1.5x the mean. Assert the number of decisions per second is unchanged within 5%, and the longest wait between two turns of any agent is below your reaction limit. Trigger an urgent event (agent shot) and assert it reacts on the next frame. Check that start offsets are spread, with a histogram of the frame each agent next thinks.",
   "terms": [
    "amortize",
@@ -179,64 +196,95 @@
   ]
  },
  "frame-pacing": {
-  "prompt": "Replay timestamped image completions against refresh events. Track queued, replaced and displayed IDs separately and query supported present modes.",
+  "prompt": "Pick a frame rate that the slowest machine you support can hold, and make it the refresh rate divided by a whole number: 60 or 30 on a 60 Hz screen, 40 on a 120 Hz screen. Turn VSync on and show every nth refresh, instead of capping with a timer. On a variable refresh display, keep VSync on and cap a little below the maximum, for example 115 at 120 Hz. While the rate holds, move the world by the refresh interval or by a smoothed frame time, because the raw time between two frame starts wobbles even when the pictures do not. Judge by the time between displayed pictures, not by the frame counter. Let players turn VSync off, since it adds delay.",
   "symptoms": [
+   "the game stutters even though it says 60 fps",
+   "slow camera pans look jerky",
+   "capping at 30 fps feels worse than it should",
    "Three frames finish before the next refresh",
    "The camera tears during fast pans with VSync disabled"
   ],
   "engines": {
-   "unity": "Record presentation intervals alongside vSyncCount.",
-   "unreal": "Trace present waits alongside frame time in Insights.",
-   "godot": "Compare supported VSync modes on the target display."
+   "unity": "QualitySettings.vSyncCount = 1 shows every refresh, 2 every second one. While it is above 0, Application.targetFrameRate is ignored; without VSync that cap alone still stutters a little. On Android and iOS it is the other way round: vSyncCount is ignored, so set targetFrameRate (30 by default).",
+   "unreal": "r.VSync 1 with rhi.SyncInterval, where 1 shows every refresh and 2 every second one. t.MaxFPS only caps and does not sync. Look at the frame times with stat unitgraph and stat raw, which removes the smoothing from the graph.",
+   "godot": "DisplayServer.window_set_vsync_mode with VSYNC_ENABLED, ADAPTIVE or MAILBOX; the last two need Forward+ or Mobile. Engine.max_fps sets the cap. application/run/delta_smoothing is on by default and works only with VSYNC_ENABLED."
   },
   "vr": "Leave headset presentation scheduling to the XR compositor.",
-  "avoid": "Avoid mailbox for sequences where every frame must be shown.",
-  "verify": "Submit three images before one refresh with room for all three. Assert FIFO selects the oldest and mailbox the latest.",
+  "avoid": "Do not use mailbox on phones or laptops on battery, because it renders pictures nobody sees, nor where every picture has to be shown. Do not smooth over a real overrun: when frames take longer than the refresh, cut the work or choose the next lower rate.",
+  "verify": "Record 60 s of a steady camera pan with PresentMon, or the platform's own tool, on a machine that holds the rate. Every picture must stay up for the same number of refreshes: count the ones that do not, and aim for zero. Then make one frame per second 25 ms long on purpose and check that the count finds them. If you write a present queue yourself, submit three images before one refresh: FIFO must show the oldest, mailbox the latest.",
   "terms": [
    "VSync",
    "FIFO",
    "mailbox",
    "swapchain"
+  ],
+  "levers": [
+   "Frame cost: one frame over budget repeats a picture in every mode",
+   "Target rate: it has to divide the refresh rate",
+   "Frame time used for movement: a noisy value stutters although every picture is on time",
+   "Present mode and queue length: tearing, delay or wasted pictures",
+   "Shader compilation and loading: single hitches that no mode hides",
+   "Physics rate: if only moving bodies jitter, blend them between ticks"
   ]
  },
  "input-latency": {
-  "prompt": "Attach a frame ID to input, simulation, submission and completion markers. Compare queue depths at fixed GPU cost and measure the same flash externally.",
+  "prompt": "Cut the delay in this order and measure after each step. 1. Read input at the start of the simulation, and add the newest mouse movement to the camera right before you submit the frame. 2. Keep the queue in front of the graphics card short: one waiting frame, or a low-latency mode such as NVIDIA Reflex. 3. Cap the frame rate a few percent below what the graphics card can hold, because the queue fills only when the card is the slower side. 4. Offer VSync off, and support variable refresh. 5. Show a first reaction on the frame that reads the press, such as a flash or a changed pose. Remove mouse smoothing before you blame the engine. Measure from the click to the light on the screen, always at the same spot, and note which stages each number covers.",
   "symptoms": [
-   "A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS",
+   "aiming feels heavy even at a high frame rate",
+   "the mouse feels laggy with VSync on",
+   "controls feel delayed on some computers",
    "Aim lags behind the mouse when the GPU queue fills"
   ],
   "engines": {
-   "unity": "Associate input events with profiler frame IDs.",
-   "unreal": "Correlate input and render markers in Unreal Insights.",
-   "godot": "Log event receipt and frame submission separately."
+   "unity": "QualitySettings.maxQueuedFrames is 2 by default on PC. Set it to 1 and check that the frame rate holds. It works in Direct3D 11, Direct3D 12 and Vulkan only.",
+   "unreal": "r.GTSyncType 1 syncs the game thread with the RHI thread, and 2 with the swap chain flip where the platform supports it. r.OneFrameThreadLag 0 removes one frame of lag and can cost frame rate. The NVIDIA Reflex plugin adds a low-latency mode and its markers.",
+   "godot": "Set rendering/rendering_device/vsync/swapchain_image_count to 2 if the game always holds the refresh rate; otherwise it falls to half. Input.use_accumulated_input = false delivers every mouse event instead of one per frame. A higher physics tick rate shortens the delay of physics-driven movement."
   },
   "vr": "Measure controller response separately from head motion reprojection.",
-  "avoid": "Avoid using reciprocal FPS as click-to-photon latency.",
-  "verify": "Report median and 95th percentile over 100 trials with and without queue limiting. Record display position and refresh rate.",
+  "avoid": "Do not give 1000 / fps as the delay from click to picture: it leaves out the queue and the display. Do not shorten the queue in a game that is already short of frame rate, since the two sides then wait for each other.",
+  "verify": "Over 100 clicks, log the time from the input event to the present call of the first frame that used it, with the same scene and graphics load before and after. Report the median and the 95th percentile. The shorter queue must lower both while the frame rate stays within 5%; if it does not, the queue was not the cause. Confirm the final number with a high-speed camera, and record the display, its refresh rate and the position on the screen.",
   "terms": [
    "NVIDIA Reflex",
    "click to photon",
    "render queue"
+  ],
+  "levers": [
+   "When input is read: late reading makes the picture fresher and leaves less room for slow frames",
+   "Frames in the queue: each one adds a whole frame time when the graphics card is the slower side",
+   "VSync and frame cap: waiting for the refresh adds delay, a cap below the limit keeps the queue empty",
+   "Physics ticks and interpolation: up to one step of extra delay each",
+   "Smoothing of the mouse or the camera, and wind-up animations: delay that the game adds by design",
+   "The display and the mouse themselves: outside the game, so measure them once"
   ]
  },
  "simulation-determinism": {
-  "prompt": "State the supported builds and platforms. Record initial state and tick-indexed inputs. Resolve simultaneous claims in a defined order using persistent IDs. Compare post-tick gameplay state in canonical order against the original run. On mismatch, report the sampled tick and compare per-tick field traces to locate the first differing value.",
+  "prompt": "State the supported builds and platforms. Step with a fixed dt, never the frame's own time. Record the initial state and the inputs by tick number. Draw all random numbers that affect play from one seeded stream that effects and sounds never touch. Resolve simultaneous claims in a defined order using persistent IDs, and never let a pointer, a hash map or the order in which jobs finish decide. Compare post-tick gameplay state in canonical order against the original run. On mismatch, report the sampled tick and compare per-tick field traces to locate the first differing value.",
   "symptoms": [
+   "my replay goes out of sync after a while",
+   "the same seed gives different results",
+   "players drift apart in lockstep multiplayer",
    "A replay diverges only when jobs complete in reverse order",
    "A replay awards a pickup to the wrong player on another CPU"
   ],
   "engines": {
-   "unity": "Sort gameplay events before applying them in FixedUpdate.",
-   "unreal": "Stabilize event order across tick tasks.",
-   "godot": "Use explicit IDs for ties in _physics_process."
+   "unity": "Run gameplay in FixedUpdate and sort claims by an ID you assign, not by GetInstanceID or by the order of callbacks. Give gameplay its own Unity.Mathematics.Random, because every script shares UnityEngine.Random. Enable Enhanced Determinism (Physics settings) keeps results the same when unrelated bodies are added, as long as bodies are created in the same order.",
+   "unreal": "Collect claims during the tick and let one manager resolve them in TG_PostPhysics, sorted by an ID you assign. Use an FRandomStream with a saved seed. Do not loop over a TMap or TSet keyed by pointers to decide anything. Physics needs Tick Physics Async for a fixed step.",
+   "godot": "Collect claims in _physics_process and resolve them at the end of the tick, sorted by an ID you assign. Use a RandomNumberGenerator with its own seed and save its state; randi() is shared by the whole project."
   },
   "vr": "Record sampled controller input per tick for repeatable tests.",
-  "avoid": "Avoid promising cross-platform equality after testing only one build.",
+  "avoid": "Do not promise equality across platforms after testing one build. If only the picture has to match, as in a kill camera, record the poses instead: a replay made from inputs breaks with every change to the game code.",
   "verify": "Compare the original run with playbacks at different display rates, worker counts and entity storage orders. Assert identical winners and per-tick state in stable ID order. Log the first differing field, including random stream positions.",
   "terms": [
    "state hash",
    "replay divergence",
    "stable ordering"
+  ],
+  "levers": [
+   "Random numbers: who draws from the stream, and how often",
+   "Order: of jobs, callbacks, containers and object creation",
+   "Time: a frame's own dt or a wall clock inside the simulation",
+   "Inputs: recorded at the tick that used them, not when they arrived",
+   "Floating point: compiler, CPU and math functions, once more than one build has to agree"
   ]
  }
 }

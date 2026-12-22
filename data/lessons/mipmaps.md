@@ -32,7 +32,7 @@ Not only does that stop shimmering, **mipmaps usually make rendering FASTER!** W
 
 ## How the GPU picks the mip level (`ddx` / `ddy`)
 
-GPUs always execute fragment shaders in **2×2 pixel quads**. That lets the hardware compute exact screen-space UV derivatives (`dFdx(uv)` and `dFdy(uv)`) by simply subtracting neighboring lanes inside the quad:
+GPUs always execute fragment shaders in **2×2 pixel quads**. That lets the hardware estimate screen-space UV derivatives (`dFdx(uv)` and `dFdy(uv)`) by simply subtracting neighboring lanes inside the quad:
 
 ```glsl
 // How hardware computes the mip LOD (simplified isotropic formula)
@@ -68,7 +68,7 @@ Anisotropic 8× uses min(dx, dy) = 2 -> picks Mip 1 (2×2), then takes 8 taps al
 | Trilinear | 8 | None | Blurry at shallow angles |
 | Anisotropic 4×–16× | 4–16 (adaptive, only on oblique pixels!) | None | Crisp all the way to the horizon |
 
-Because hardware anisotropic filtering only takes extra taps when `max(dx, dy) / min(dx, dy) > 1`, flat walls facing the camera cost **nothing extra**. On desktop GPUs, 8×–16× anisotropic filtering is almost free and is one of the highest visual-quality-per-millisecond wins in 3D graphics.
+Because hardware anisotropic filtering only takes extra taps when `max(dx, dy) / min(dx, dy) > 1`, flat walls facing the camera cost **nothing extra**. Slanted pixels pay for their extra taps, so measure `8×` against `16×` in a view that is mostly floor.
 
 ---
 

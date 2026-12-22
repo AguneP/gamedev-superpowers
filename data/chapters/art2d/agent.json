@@ -1,13 +1,13 @@
 {
  "sprite-sheet-animation": {
-  "prompt": "Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code.",
+  "prompt": "Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code. Fire an event when its time lies between the previous and the current time, also across the loop point, so a slow frame cannot skip it. Set the time to 0 when the animation changes, and report the end of a one-shot once.",
   "symptoms": [
    "animation speed changes with frame rate",
    "wrong frame shown at sheet edges",
    "frames bleed into each other"
   ],
   "engines": {
-   "unity": "Slice in the Sprite Editor, build an AnimationClip (or a 2D Animation flipbook); in VFX/particles use Texture Sheet Animation.",
+   "unity": "Slice in the Sprite Editor, drag the sprites into the scene to make an AnimationClip; in VFX/particles use Texture Sheet Animation.",
    "unreal": "Paper2D Flipbooks; for particles, Niagara SubUV with SubImage Index.",
    "godot": "AnimatedSprite2D + SpriteFrames, or Sprite2D hframes/vframes with frame driven by AnimationPlayer."
   },
@@ -30,7 +30,7 @@
   ]
  },
  "parallax-layers": {
-  "prompt": "Position each repeating strip at −cameraX × factor in screen space. Wrap by its drawn width and draw enough neighboring copies to cover the viewport.",
+  "prompt": "Give each depth plane a factor and place its repeating strip at -cameraX * factor in screen space, using this frame's final camera position. Starting values: sky 0.1, clouds 0.2 to 0.3, hills 0.5, forest 0.7, ground and everything the player touches 1.0, foreground 1.2 or more. Use a smaller factor or none for vertical movement, so the horizon stays put. Wrap by the drawn width and draw enough copies to cover the widest window.",
   "symptoms": [
    "Background looks flat",
    "Scrolling backdrop jumps at the seam"
@@ -38,7 +38,7 @@
   "engines": {
    "unity": "Update background offsets in LateUpdate after the camera moves.",
    "unreal": "Move background planes from the camera displacement or offset UVs in a material.",
-   "godot": "Assign one Parallax2D per depth plane and set scroll_scale and repeat_size."
+   "godot": "Assign one Parallax2D per depth plane and set scroll_scale and repeat_size, plus repeat_times when the camera zooms out or the window is wide."
   },
   "vr": "For nearby scenery use real depth so both eyes and head movement agree.",
   "avoid": "Don't add parallax to a game with a fixed single screen, or to a 3D game with a perspective camera, where real depth already makes distant things move less. Keep it to about three to five layers: each full-screen layer adds overdraw, which matters on mobile and the web. Skip it where the background has to line up with gameplay, such as platforms or collision drawn in the art.",
@@ -63,9 +63,9 @@
    "Sprite outlines have uneven widths"
   ],
   "engines": {
-   "unity": "Use a Pixel Perfect Camera and match the sprite pixels per unit.",
+   "unity": "URP: add the Pixel Perfect Camera component, set Reference Resolution and Assets Pixels Per Unit to the art, Grid Snapping to Upscale Render Texture and Crop Frame to add the border. Sprites need Filter Mode Point and Compression None.",
    "unreal": "Render to a fixed-size target and present with nearest sampling at whole multiples.",
-   "godot": "Use viewport stretch mode and integer stretch scale mode."
+   "godot": "Project Settings > Display > Window > Stretch: Mode = viewport, Scale Mode = integer. Set Rendering > Textures > Default Texture Filter to Nearest."
   },
   "vr": "Check the final projected size. A tilted world-space panel cannot guarantee integer screen pixels.",
   "avoid": "Don't force integer scaling for games that are not pixel art (filtered 3D, high-resolution or vector art). Don't force it when window sizes are unknown and the black bars would be large, as on many phones and ultrawide monitors. Rotated or smoothly scaled sprites and sub-pixel camera moves are part of some looks and conflict with it. In those cases scale to fit with filtering, or render at a larger internal resolution.",
@@ -83,10 +83,17 @@
    "crisp pixels",
    "viewport stretch mode",
    "pixel snapping"
+  ],
+  "levers": [
+   "Scale factor: whole numbers give even pixels; anything else gives uneven columns.",
+   "Sampling: point filtering, no compression and no mipmaps on the art.",
+   "Camera and sprite positions: fractions of an art pixel make edges crawl even at a whole scale.",
+   "Rotation and scaling of single sprites: breaks the grid unless the game draws at the low resolution first.",
+   "Window and system scaling: a display set to 125% or 150%, or a browser canvas in CSS pixels, scales the finished picture again."
   ]
  },
  "palette-ramps": {
-  "prompt": "Build each material ramp with 4–6 steps at least 10 L* apart. Rotate hue 10–20° per step: darker steps toward blue or violet, lighter steps toward yellow or orange; keep chroma higher in the midtones than at the ends. Share dark and light steps between ramps where possible to keep the palette small. Store the palette as data (an image strip or JSON) and validate every sprite against it in the import step.",
+  "prompt": "Build each material ramp with 4–6 steps at least 10 L* apart. Rotate hue 10–20° per step along the shorter way around the wheel: darker steps toward blue or violet, lighter steps toward yellow or orange. The direction therefore depends on the base hue (a green goes up for shadows, a red goes down). Work in OKLCh or CIELAB, because equal steps of HSL lightness are not equal to the eye; keep chroma higher in the midtones than at the ends. Share dark and light steps between ramps where possible to keep the palette small. Store the palette as data (an image strip or JSON) and validate every sprite against it in the import step.",
   "symptoms": [
    "shadows look gray and muddy",
    "sprites look flat",
@@ -96,11 +103,11 @@
   "engines": {
    "unity": "Import sprites with Filter Mode Point and Compression None so ramp colors stay exact; keep the master palette as a small texture and check it with a validation script in an AssetPostprocessor.",
    "unreal": "Use Paper2D with texture filter Nearest and compression set to UserInterface2D (RGBA) so colors are not shifted by compression.",
-   "godot": "Import pixel art with Filter off and lossless compression; store palettes as small images and recolor with a shader that reads them by index."
+   "godot": "Set Project Settings > Rendering > Textures > Default Texture Filter to Nearest and import with Compress Mode Lossless; store palettes as small images and recolor with a shader that reads them by index."
   },
   "vr": "Pixel art in VR is usually shown on large in-world panels; hue-shifted ramps help it read at a distance where single pixels blur together.",
   "avoid": "Do not hue-shift a deliberately monochrome style (Game Boy greens, 1-bit) or a photographic look. Avoid big shifts on skin tones, which turn ill quickly.",
-  "verify": "For each ramp, convert to CIELAB and assert neighboring steps differ by at least 10 L*, the darkest step keeps chroma above about 15, and hue rotates monotonically. Run a script over every sprite and fail the import on any pixel not in the palette.",
+  "verify": "For each ramp, convert to CIELAB and assert neighboring steps differ by at least 10 L*, the darkest step keeps chroma above about 15, and the hue never turns back along the ramp. Check a red and a green ramp: the darkest step of both must be closer to blue than the base color. Run a script over every sprite and fail the import on any pixel not in the palette.",
   "terms": [
    "color ramp",
    "hue shifting",
@@ -117,12 +124,12 @@
    "idle animation looks jerky"
   ],
   "engines": {
-   "unity": "Use the 2D Pixel Perfect Camera (or URP's Pixel Perfect Camera) with Upscale Render Texture so positions snap to the art grid; author sub-pixel motion inside the sprite frames.",
+   "unity": "Use URP's Pixel Perfect Camera with Grid Snapping = Upscale Render Texture so positions snap to the art grid; author sub-pixel motion inside the sprite frames.",
    "unreal": "Snap Paper2D sprite and camera positions to the art pixel size in code each tick before rendering; keep texture filtering Nearest.",
-   "godot": "Enable Snap 2D Transforms to Pixel and Snap 2D Vertices to Pixel in the project's rendering settings, and use a viewport at the art's native resolution."
+   "godot": "Enable Snap 2D Transforms to Pixel in the project's rendering settings (not together with Snap 2D Vertices to Pixel, which makes motion less smooth), and use a viewport at the art's native resolution."
   },
   "vr": "Pixel art shown on panels in VR is resampled by the lens distortion anyway; author sub-pixel motion in the art and let the panel filter it.",
-  "avoid": "Do not use sub-pixel tricks on fast motion or high-resolution art, where they cost colors and time for no visible gain. Do not use them where the background behind the edge changes.",
+  "avoid": "Do not use sub-pixel tricks on fast motion or high-resolution art, where they cost colors and time for no visible gain. Do not use them where the background behind the edge changes; keep the motion inside the sprite there (a chest, a wheel, a wave against its own colors).",
   "verify": "Record the sprite at native resolution over one second and count how many frames the edge pixels change; it should be several times the whole-pixel moves. Scan each frame and assert every blend color appears only on pixels adjacent to the shape's edge.",
   "terms": [
    "sub-pixel animation",

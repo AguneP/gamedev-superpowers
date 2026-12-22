@@ -20,13 +20,13 @@ Don't build a systemic interaction matrix for a linear, authored or short game, 
 
 ## Targets and checks
 
-Write a test that loops over every pair of tags (N tags give N x N pairs) and asserts each has a defined result, even if the result is 'nothing', and that none throws. Stress the chain reactions: ignite a field of 500 flammable objects and assert the reaction ends within a bounded number of ticks and frame time stays under 16.6 ms. In a playtest, ask players to predict the result before trying it (aim for 80% correct) and count how many different solutions they find for one puzzle (at least 3).
+Write a test that loops over every pair of tags (N tags give N x N pairs) and asserts each has a defined result, even if the result is 'nothing', and that none throws. Stress the chain reactions: ignite a field of 500 flammable objects and assert the reaction ends within a bounded number of ticks and frame time stays under 16.6 ms. In a playtest, ask players to predict the result before trying it (aim for 80% correct) and count how many different solutions they find for one puzzle (at least 3). You cannot play the part of a new player. Prepare the build and the questions, and ask the person you work for to run the test.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution.
+Define 4–6 reusable world tags/materials (for example Wood, Water, Metal, Fire, Electricity, Wind), write a compact interaction matrix where every pair has a visible, consistent rule, apply those rules uniformly to player tools, enemies and environment props alike, and build puzzles with a goal rather than a single hardcoded solution. Let reactions spread through a queue with a limit per step, and give each object a state it can enter only once, such as burnt out, so a chain always ends.
 
 - **Unity:** Tag materials with ScriptableObject descriptors and resolve stimuli through a small central interaction matrix or interface.
 - **Unreal:** Use Gameplay Tags (Material.Wood, Stimulus.Fire) with a Data Table or Gameplay Ability System to drive uniform reactions.
@@ -44,10 +44,10 @@ Players in VR instinctively try touching, burning, throwing and stacking every o
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.gdcvault.com/play/1024562/Breaking-Conventions-with-The-Legend) (Hidemaro Fujibayashi, Satoru Takizawa, Takuhiro Dohta, 2017, Multiplicative gameplay & the Chemistry Engine). Nintendo's walkthrough of 2D prototyping and how a small table of material/element rules powered emergent play.
-- [Rules of Play: Game Design Fundamentals](https://mitpress.mit.edu/9780262240451/rules-of-play/) (Katie Salen, Eric Zimmerman, 2003, Chapter 14, Games as Systems of Emergence). Foundational analysis of how simple coupled rules generate rich complexity without scripted bloat.
-- [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, Chapter 4, Systems and Emergence). How interlocking traps, shopkeepers and destructible terrain produce unscripted stories every run.
 - [Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being](https://doi.org/10.1037/0003-066x.55.1.68) (Richard M. Ryan, Edward L. Deci, 2000, Autonomy and competence). Psychological grounding for why player-invented solutions create deeper motivation than linear triggers.
+- [Breaking Conventions with The Legend of Zelda: Breath of the Wild](https://www.youtube.com/watch?v=QyMsF31NdNc) (Hidemaro Fujibayashi, Satoru Takizawa, Takuhiro Dohta, 2017, Multiplicative gameplay & the Chemistry Engine). Nintendo's walkthrough of 2D prototyping and how a small table of material/element rules powered emergent play.
+- [Rules of Play: Game Design Fundamentals](https://mitpress.mit.edu/9780262240451/rules-of-play/) (Katie Salen, Eric Zimmerman, 2003, Chapter 14, Games as Emergent Systems). Foundational analysis of how simple coupled rules generate rich complexity without scripted bloat.
+- [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, The pages on random levels and how their parts meet). How traps, shopkeepers and breakable ground make a different story in every run.
 
 Shipped games:
 

@@ -50,9 +50,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Virtual Worlds: A First-Hand Account of Market and Society on the Cyberian Frontier](https://doi.org/10.2139/ssrn.294828) (Edward Castronova, 2001). Early economic study of EverQuest showing virtual economies follow real economic behavior. Crossref lists 2002 for the SSRN record.
 - [Virtual Economies: Design and Analysis](https://doi.org/10.7551/mitpress/9525.001.0001) (Vili Lehdonvirta, Edward Castronova, 2014). Textbook on designing virtual economies: money supply, sinks, inflation and market design.
 - [Simulating Mechanics to Study Emergence in Games](https://doi.org/10.1609/aiide.v7i3.12477) (Joris Dormans, 2011). Machinations diagrams: sources, drains, pools and converters, simulated before the game is built.
-- [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). Chapters on economic systems, resource flows and cost curves in a full balance textbook.
 - [Machinations documentation](https://docs.machinations.io/) (Machinations, 2024). Tool for modeling and simulating faucet, pool and drain economies visually.
-- [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 16, Economies, Faucets & Sinks). Detailed models of currency inflation, proportional sinks and late-game gold absorption.
+- [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) (Ian Schreiber, Brenda Romero, 2021, Chapter 6, Economic Systems, and Chapter 7, Trading Systems). How resources move through a game, and what changes once players can trade.
 
 Shipped games:
 

@@ -6,12 +6,26 @@ Bring in just the tiles under the camera. Background for people (explanation and
 
 ## Symptoms
 
+- one huge unique texture does not fit in memory
 - terrain pages flash old data
 - virtual texture cache thrashes after a teleport
+- blurry squares sharpen one by one
 
 ## Not when
 
-Use whole mips when most of each texture is visible together.
+Use ordinary mip streaming when most of each texture is visible at once, when textures repeat, or on hardware where a second dependent read is too expensive. For blended terrain, try fewer layers or an array first.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Cache size: too small and pages swap in and out while nothing moves.
+- Feedback delay: how many frames a missing page stays coarse.
+- Mip bias of the feedback: raise it when the working set does not fit.
+- Page size and border: large pages waste memory, thin borders show seams.
+- Upload limit per frame: detail against hitches.
+- Texel density: more detail than the screen can show fills the cache for nothing.
+- Repeating textures: detail maps on a plain texture often replace unique texels.
 
 ## Targets and checks
 
@@ -21,11 +35,11 @@ Teleport across the map. Verify zero invalid reads, bounded cache size and fallb
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Build a tiled mip pyramid with filter borders and a pinned root. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.
+Build a tiled mip pyramid with pages of 128 x 128 texels, a border of 4 texels (enough for 4x anisotropic filtering) and a root page that never leaves memory. Deduplicate feedback, prioritize visible parents, upload within budget and publish mappings only after their data is ready. Invalidate old mappings before reusing slots.
 
-- **Unity:** Compare Streaming Virtual Texturing with ordinary mip streaming in a supported HDRP project.
-- **Unreal:** Inspect tile borders and page requests with the virtual texture stats.
-- **Godot:** Prototype an indirection texture and physical atlas in a spatial shader.
+- **Unity:** Streaming Virtual Texturing works in HDRP Shader Graphs and is marked experimental, so compare it with ordinary mipmap streaming and prefer that for a release.
+- **Unreal:** Turn on Virtual Texture Support in the project, then convert the large textures. Runtime Virtual Textures cache blended landscape materials. `r.VT.Borders 1` draws the tile grid and `stat virtualtexturing` shows the cache.
+- **Godot:** No built-in virtual texturing. Use mip streaming or split the surface into several textures first. A prototype needs an indirection texture and a physical atlas in a spatial shader.
 
 ## In VR
 

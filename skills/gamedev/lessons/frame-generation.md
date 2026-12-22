@@ -22,17 +22,17 @@ Do not use it in competitive multiplayer, rhythm or fighting games where latency
 
 ## Targets and checks
 
-Measure input-to-photon latency (Reflex latency analyzer, a high-speed camera or the SDK's markers) with generation off, on, and on with the latency mode; report all three. Record frame pacing: presented frames should arrive at even intervals. Check HUD elements in a screen recording at 1/4 speed for smearing. Cut the camera and confirm no blended frame appears. Runnable recipes: [performance](../../game-verify/performance.md).
+Compare input-to-photon latency using a high-speed camera or compatible hardware with generation off and on at matched settings. Test latency modes only in supported combinations. Label software marker intervals separately. Record frame pacing: presented frames should arrive at even intervals. Check HUD elements in a screen recording at 1/4 speed for smearing. Cut the camera and confirm no blended frame appears. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Integrate frame generation through the vendor SDK (FSR 3 frame generation via the FidelityFX SDK, DLSS Frame Generation via Streamline, XeSS Frame Generation) after upscaling. Provide per frame: color before UI, depth, motion vectors (with jitter removed, dilated), the camera matrices and a flag on camera cuts to reset. Render UI to a separate texture or use the SDK's UI callback so HUD elements are not interpolated. Enable the paired latency mode (Reflex or Anti-Lag 2) whenever generation is on. Pace presentation so generated and rendered frames alternate at even intervals. Expose it as a player option, off by default when the base frame rate is under about 60 fps, and show base and output frame rates separately in the performance overlay. Measure input-to-photon latency with and without it.
+Integrate frame generation through the vendor SDK (FSR 3 frame generation via the FidelityFX SDK, DLSS Frame Generation via Streamline, XeSS Frame Generation) after upscaling. Provide per frame: color before UI, depth, motion vectors in the SDK's required convention and resolution, the camera matrices and a flag on camera cuts to reset. Render UI to a separate texture or use the SDK's UI callback so HUD elements are not interpolated. Follow the SDK latency requirements and use supported latency controls. Pace presentation so generated and rendered frames alternate at even intervals. Expose it as a player option, off by default when the base frame rate is under about 60 fps, and show base and output frame rates separately in the performance overlay. Measure input-to-photon latency with and without it.
 
-- **Unity:** HDRP supports DLSS (and FSR through the upscaler settings); frame generation requires a vendor plugin or a native integration. Keep UI on a separate camera or overlay so it can be excluded.
+- **Unity:** The upscaler settings of URP and HDRP (DLSS, FSR, STP) only upscale. Frame generation needs a vendor plugin or a native integration that owns presentation. Keep UI on a separate camera or overlay so it can be excluded.
 - **Unreal:** Install the NVIDIA DLSS (Streamline) or AMD FSR plugins; enable Frame Generation and Reflex or Anti-Lag in the plugin settings. UI drawn by Slate/UMG is composited after generation when the plugin's UI hint is set up.
-- **Godot:** Godot 4.4 has FSR 2 upscaling but no built-in frame generation; it requires a GDExtension integration of the vendor SDK.
+- **Godot:** Godot's FSR 2 option is for upscaling. Check native integration support for frame presentation before offering frame generation.
 
 ## Traps
 

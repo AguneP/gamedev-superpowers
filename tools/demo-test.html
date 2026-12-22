@@ -6,7 +6,7 @@
 <script src="../web/public/handbook/demos/history2.js"></script>
 <script src="../web/public/handbook/demos/jobs.js"></script><script src="../web/public/handbook/demos/gpu.js"></script><script src="../web/public/handbook/demos/vr.js"></script><script src="../web/public/handbook/demos/extra.js"></script>
 <script src="../web/public/handbook/demos/batch2.js"></script><script src="../web/public/handbook/demos/design2.js"></script>
-<script src="../web/public/handbook/demos/design.js"></script>
+<script src="../web/public/handbook/demos/design.js"></script><script src="../web/public/handbook/demos/flow.js"></script><script src="../web/public/handbook/demos/weather-effects.js"></script>
 <script src="../web/public/handbook/demos/prod.js"></script><script src="../web/public/handbook/demos/light.js"></script>
 <script src="../web/public/handbook/demos/lighting-scenes.js"></script>
 <script src="../web/public/handbook/demos/arch.js"></script><script src="../web/public/handbook/demos/classic.js"></script>
@@ -19,7 +19,7 @@
 <script src="../web/public/handbook/demos/influence.js"></script>
 <script src="../web/public/handbook/demos/art.js"></script><script src="../web/public/handbook/demos/history.js"></script><script src="../web/public/handbook/demos/creativity.js"></script><script src="../web/public/handbook/demos/post.js"></script>
 <script src="../web/public/handbook/demos/sharpen.js"></script><script src="../web/public/handbook/demos/gpucompute.js"></script><script src="../web/public/handbook/demos/procgen.js"></script><script src="../web/public/handbook/demos/physics.js"></script><script src="../web/public/handbook/demos/retro.js"></script><script src="../web/public/handbook/demos/tools.js"></script><script src="../web/public/handbook/demos/animation.js"></script><script src="../web/public/handbook/demos/lighting2.js"></script>
-<script src="../web/public/handbook/demos/clustered-shading.js"></script><script src="../web/public/handbook/demos/materials.js"></script><script src="../web/public/handbook/demos/environment.js"></script><script src="../web/public/handbook/demos/worldgen.js"></script><script src="../web/public/handbook/demos/animation2.js"></script><script src="../web/public/handbook/demos/materials2.js"></script><script src="../web/public/handbook/demos/worldgen2.js"></script><script src="../web/public/handbook/demos/artnet2.js"></script>
+<script src="../web/public/handbook/demos/clustered-shading.js"></script><script src="../web/public/handbook/demos/materials.js"></script><script src="../web/public/handbook/demos/environment.js"></script><script src="../web/public/handbook/demos/worldgen.js"></script><script src="../web/public/handbook/demos/ragdoll.js"></script><script src="../web/public/handbook/demos/materials2.js"></script><script src="../web/public/handbook/demos/worldgen2.js"></script><script src="../web/public/handbook/demos/artnet2.js"></script>
 <script src="../web/public/handbook/demos/render2b.js"></script>
 <script src="../web/public/handbook/demos/render2a.js"></script>
 <script src="../web/public/handbook/demos/cloth.js"></script>
@@ -27,6 +27,16 @@
 <script src="../web/public/handbook/demos/prog2b.js"></script>
 <script>
 const [hashList, filmArg] = location.hash.slice(1).split('@'); const only = (hashList || '').split(',').filter(Boolean);
+// On the site the first picture is drawn before the art has arrived. No demo may fail there.
+const early = {};
+for (const [slug, def] of Object.entries(Demo.defs)) {
+  if (only.length && !only.includes(slug)) continue;
+  const canvas = document.createElement('canvas'), P = Object.fromEntries(def.params.map(p => [p.k, p.v])); canvas.width = 640; canvas.height = def.h || 300;
+  const I = { keys: new Set(), pressed: new Set(), mouse: { x: -1, y: -1, down: false, clicked: false, inside: false }, auto: true };
+  try { const S = def.init(P); Demo._mouse = I.mouse; def.update(S, 1 / 60, P, I); def.draw(canvas.getContext('2d'), S, P, 640, canvas.height, I); def.dispose?.(S); } catch (error) { early[slug] = error; }
+}
+// The other pictures are drawn at once, so the art has to be there first.
+Demo.art.everything().then(() => {
 const film = filmArg ? filmArg.split(',').map(Number) : null; // e.g. #coyote-time@0.6,1.2,1.8 = snapshots at those seconds
 if (film) document.getElementById('g').style.gridTemplateColumns = `repeat(${film.length}, 320px)`;
 // What must happen when a demo plays itself for a minute. A character stuck on a wall throws no error.
@@ -42,6 +52,7 @@ for (const [slug, def] of Object.entries(defs)) {
   const I = { keys: new Set(), pressed: new Set(), mouse: { x: -1, y: -1, down: false, clicked: false, inside: false }, auto: true };
   let err = null; const t0 = performance.now(); let frames = 0;
   try {
+    if (early[slug]) throw early[slug];
     const S = def.init(P);
     for (let k = 0; k < 150; k++) { def.update(S, 1 / 60, P, I); if (k % 10 === 0) { Demo._mouse = I.mouse; def.draw(ctx, S, P, 640, H, I); frames++; } }
     // interactive pass: mouse inside + click + keys
@@ -157,4 +168,6 @@ for (const [slug, def] of Object.entries(defs)) {
   const f = document.createElement('figure'); f.innerHTML = `<figcaption>${slug}${err ? ' — ERROR' : ''}</figcaption>`; f.appendChild(cv); g.appendChild(f);
 }
 document.getElementById('log').textContent = log.join('\n') + `\n${Object.keys(defs).length} demos defined`;
+window.DONE = true;
+});
 </script></body></html>

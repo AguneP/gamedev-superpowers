@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- A moving light leaves a bright patch behind: [Quake and the cost of lighting a wall](../lessons/quake-surface-cache.md)
+
 ## Retro hardware tricks
 
 - gradients show visible bands in fog, sky or dark scenes: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)
@@ -17,6 +21,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## 3D graphics
 
 - lighting looks faceted or inverted: [Normals](../lessons/normals.md)
+- bright or dark diagonal line across a transparent quad: [Rasterization and barycentric coordinates](../lessons/rasterization.md)
 
 ## Textures & materials
 
@@ -27,6 +32,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Materials & surfaces
 
+- a matte prop has a bright glare spot: [A moving highlight](../lessons/surface-finish.md)
 - wet surfaces look like plastic or are too dark everywhere, even on metal: [Weathering: wear, dirt, wetness and snow](../lessons/weathering-masks.md)
 - the terrain shows a grid of bright and dark blobs: [Hiding texture tiling](../lessons/anti-tiling.md)
 - ears and fingers do not glow when lit from behind; bright halo around a character's silhouette or ears after the skin blur: [Subsurface scattering and translucency](../lessons/subsurface-scattering.md)

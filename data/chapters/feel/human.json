@@ -45,7 +45,7 @@
   "name": "Juice and feedback layers",
   "level": "intro",
   "tagline": "Same rules, eight layers of answer",
-  "text": "Shoot an enemy in a bare prototype and a number goes down. Shoot it in a finished game and the gun kicks, the enemy flashes white and staggers, sparks fly, the screen nudges, a sound cracks and a dent stays on the wall. The rules are identical. What changed is how loudly the game ==answers== the player. Designers call this ==juice==: extra feedback layered on top of an action until it feels satisfying.\n\nThe demo is one tiny shooter with a slider from zero to eight layers: muzzle flash, hit flash, knockback, particles, screen shake, recoil, sound and marks that stay behind. Add them one at a time and notice which ones you would miss most. Jan Willem Nijman's \"The Art of Screenshake\" and Jonasson and Purho's \"Juice It or Lose It\" both build a game this way, live on stage.\n\nJuice has a price. Every layer competes for attention, so too much of it hides the information a player needs, such as where the bullets are. Hicks and colleagues measured this in a 2019 study of juicy feedback, and the practical rule is the same: layer it on, then take away what you would not miss.",
+  "text": "Shoot an enemy in a bare prototype and a number goes down. Shoot it in a finished game and the gun kicks, the enemy flashes white and staggers, sparks fly, the screen nudges, a sound cracks and a dent stays on the wall. The rules are identical. What changed is how loudly the game ==answers== the player. Designers call this ==juice==: extra feedback layered on top of an action until it feels satisfying.\n\nThe demo is one tiny shooter with a slider from zero to eight layers: muzzle flash, hit flash, knockback, particles, screen shake, recoil, sound and marks that stay behind. Add them one at a time and notice which ones you would miss most. Jan Willem Nijman's \"The Art of Screenshake\" and Jonasson and Purho's \"Juice It or Lose It\" both build a game this way, live on stage.\n\nJuice has a price. Every layer competes for attention, so too much of it hides the information a player needs, such as where the bullets are. It also buys less than it seems. When Hicks and colleagues added visual effects to three games in 2019, all three looked better, but players felt more competent only in some conditions. So layer it on, then take away what you would not miss.",
   "sections": [
    [
     "When to use it",
@@ -93,7 +93,7 @@
    ],
    [
     "Implementation example",
-    "```\nif onFloor: sinceFloor = 0\nelse:       sinceFloor += dt\n\nif pressed(JUMP) and sinceFloor < 0.12:\n    velocity.y = JUMP_SPEED\n    sinceFloor = INFINITY  // this ledge is used up\n```"
+    "```\nif onFloor and not rising: sinceFloor = 0   // the takeoff frame does not count\nelse:                      sinceFloor += dt\n\nif pressed(JUMP) and sinceFloor < 0.12:\n    velocity.y = JUMP_SPEED\n    sinceFloor = INFINITY  // this ledge is used up\n```"
    ],
    [
     "Common mistakes",
@@ -115,7 +115,7 @@
    ]
   ],
   "brain": {
-   "fact": "Simple visual reaction time averages about 213 ms in healthy adults once hardware delay is removed. A jump press can therefore arrive several frames after the feet have left the ledge, and a 100-150 ms grace window covers that lag.",
+   "fact": "Simple visual reaction time averages about 213 ms in healthy adults once hardware delay is removed. Nobody can wait to see the edge and then press, so players aim the press ahead of time, and an aimed press lands a little early or a little late. The grace window accepts the late ones.",
    "source": {
     "kind": "paper",
     "title": "Factors influencing the latency of simple reaction time",
@@ -167,7 +167,7 @@
    ]
   ],
   "brain": {
-   "fact": "In a study of oscillating optical flow, visually induced motion sickness peaked at 0.2-0.4 Hz and was lower at higher frequencies. Slow, sustained camera sway is far more sickening than a short, fast, decaying shake.",
+   "fact": "In a study of oscillating optical flow, visually induced motion sickness peaked at 0.2-0.4 Hz and was lower at higher frequencies. That points to slow, sustained sway as the bigger risk, rather than a short, fast shake that dies away.",
    "source": {
     "kind": "paper",
     "title": "Frequency Characteristics of Visually Induced Motion Sickness",
@@ -185,7 +185,7 @@
   "name": "Acceleration and friction",
   "level": "core",
   "tagline": "Speed that builds up and fades out",
-  "text": "Set a character's speed straight from the stick and every turn happens in a single frame. It is precise, but it has no weight, like moving a cursor. ==Acceleration== moves the current speed toward the speed the player asked for, a little each frame; ==friction== or deceleration brings it back to zero when they let go.\n\nThe time it takes is the feel. About ==0.1 s== to full speed is snappy, half a second is ice. Most platformers stop faster than they start and turn around fastest of all, so the character never seems to slide away from the player's intent. The graphs in the demo show both versions answering the same input.\n\nThe cost is precision. Every frame of ramp is a frame where the character is not where the player wants it, so precision games use very short ramps and save slow ones for ice, vehicles and heavy characters.",
+  "text": "Set a character's speed straight from the stick and every turn happens in a single frame. It is precise, but it has no weight, like moving a cursor. ==Acceleration== moves the current speed toward the speed the player asked for, a little each frame; ==friction== or deceleration brings it back to zero when they let go.\n\nThe time it takes is the feel. About ==0.1 s== to full speed is snappy, half a second is ice. Many platformers stop faster than they start and turn around fastest of all, so the character never seems to slide away from the player's intent. The graphs in the demo show both versions answering the same input.\n\nThe cost is precision. Every frame of ramp is a frame where the character is not where the player wants it, so precision games use very short ramps and save slow ones for ice, vehicles and heavy characters.",
   "sections": [
    [
     "When to use it",
@@ -225,7 +225,7 @@
   "name": "Easing",
   "level": "core",
   "tagline": "Movement that speeds up and slows down",
-  "text": "Slide a menu in at constant speed and it looks mechanical, because real objects take time to start and stop. An ==easing curve== changes how far along a move is at each moment, without changing how long it lasts. ==Ease-out== starts fast and settles, which suits things that respond to the player; ==ease-in== starts slow, which suits things leaving.\n\nEvery row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow. Robert Penner's easing equations, written for Flash in 2002, are still the standard set.\n\nThe cost is latency. An ease-in delays the visible response, so a button that eases in feels sluggish. Use ease-out for anything the player triggers, and keep UI moves under about 300 ms.",
+  "text": "Slide a menu in at constant speed and it looks mechanical, because real objects take time to start and stop. An ==easing curve== changes how far along a move is at each moment, without changing how long it lasts. ==Ease-out== starts fast and settles, which suits things that respond to the player; ==ease-in== starts slow, which suits things leaving.\n\nEvery row in the demo covers the same distance in the same time. The dots are equal slices of time, so wide gaps mean fast and tight gaps mean slow. Robert Penner's easing equations, published in his 2002 book on Flash, are still the standard set.\n\nThe cost is latency. An ease-in delays the visible response, so a button that eases in feels sluggish. Use ease-out for anything the player triggers, and keep UI moves under about 300 ms.",
   "sections": [
    [
     "When to use it",
@@ -416,7 +416,7 @@
    "source": {
     "kind": "paper",
     "title": "Differential effects of central versus peripheral vision on egocentric and exocentric motion perception",
-    "by": "Thomas Brandt, Johannes Dichgans, Ellen Koenig",
+    "by": "Thomas Brandt, Johannes Dichgans, E. Koenig",
     "year": 1973,
     "venue": "Experimental Brain Research 16(5)",
     "doi": "10.1007/BF00234474",
@@ -438,7 +438,7 @@
    ],
    [
     "Implementation example",
-    "```\nif sign(player.vx) != side and dist(player.x, turnStartX) > 70:\n    side = sign(player.vx)          // commit to the new direction\ntargetX = player.x + side * 0.3 * screenWidth\nif player.grounded: targetY = player.y - 0.6 * screenHeight\n\nk = 1 - exp(-dt / 0.25)\ncam.x += (targetX - cam.x) * k\ncam.y += (targetY - cam.y) * k\n```"
+    "```\nif player.vx * side >= 0:                 turnStartX = player.x  // same way, or standing still\nelse if abs(player.x - turnStartX) > 70:  side = -side           // 70 px the other way: commit\n\n// cam is the center of the view, y points down\ntargetX = player.x + side * 0.3 * screenWidth\nif player.grounded: targetY = player.y - 0.1 * screenHeight\n\nk = 1 - exp(-dt / 0.25)\ncam.x += (targetX - cam.x) * k\ncam.y += (targetY - cam.y) * k\n```"
    ],
    [
     "Common mistakes",
@@ -478,7 +478,7 @@
    ],
    [
     "Implementation example",
-    "```\nSlash = { startup: 0.13, active: 0.06, recovery: 0.42,\n          cancels: [ { from: 0.25, into: [\"dodge\"] },        // seconds into the attack\n                     { from: 0.20, to: 0.40, into: [\"slash2\"] } ] }\n\nfunction update(f, dt):\n    f.t += dt\n    f.hitbox.on = f.t >= a.startup and f.t < a.startup + a.active\n    want = f.buffer.peek()\n    if want and canCancel(a, f.t, want): start(f, want)\n    elif f.t >= a.startup + a.active + a.recovery: f.state = idle\n```"
+    "```\nSlash = { startup: 0.13, active: 0.06, recovery: 0.42,\n          cancels: [ { from: 0.25, into: [\"dodge\"] },        // seconds into the attack\n                     { from: 0.20, to: 0.40, into: [\"slash2\"] } ] }\n\nfunction update(f, dt):\n    a = f.attack\n    f.t += dt\n    f.hitbox.on = f.t >= a.startup and f.t < a.startup + a.active\n    want = f.buffer.peek()\n    if want and canCancel(a, f.t, want): start(f, want)\n    elif f.t >= a.startup + a.active + a.recovery: f.state = idle\n```"
    ],
    [
     "Common mistakes",
@@ -518,7 +518,7 @@
    ],
    [
     "Implementation example",
-    "```\nfunction setJump(height, timeToApex):\n    gravity     = 2 * height / (timeToApex * timeToApex)\n    launchSpeed = 2 * height / timeToApex\n\nfunction step(dt):  // fixed dt\n    g = gravity * (vel.y > 0 ? 1 : fallMultiplier)   // y up\n    if jumpReleased and vel.y > 0: vel.y *= 0.45\n    pos.y += vel.y * dt - 0.5 * g * dt * dt\n    vel.y -= g * dt\n```"
+    "```\nfunction setJump(height, timeToApex):\n    gravity     = 2 * height / (timeToApex * timeToApex)\n    launchSpeed = 2 * height / timeToApex\n\nfunction step(dt):  // fixed dt\n    g = gravity * (vel.y > 0 ? 1 : fallMultiplier)   // y up\n    if releasedThisStep and vel.y > 0: vel.y *= 0.45  // once, not while it is up\n    pos.y += vel.y * dt - 0.5 * g * dt * dt\n    vel.y -= g * dt\n```"
    ],
    [
     "Common mistakes",
@@ -592,7 +592,7 @@
    ]
   ],
   "brain": {
-   "fact": "The visual system sums light over about 120 ms in daylight, so very brief events are blurred together. Holding the poses for 50-100 ms on contact gives the impact time to register as a distinct moment instead of a smear.",
+   "fact": "The visual system sums light over about 120 ms in daylight, so a contact that lasts a single frame is mixed with the frames around it. Holding the poses for 50-100 ms fills much of that time with the moment of impact.",
    "source": {
     "kind": "paper",
     "title": "Motion smear",
@@ -602,7 +602,7 @@
     "doi": "10.1038/284164a0",
     "why": "The visual system sums signals over about 120 ms in daylight."
    },
-   "caveat": "Burr measured motion smear, not game feel; applying it to hit-stop is an inference from timing, not a direct test."
+   "caveat": "Burr measured motion smear, not game feel, and found that moving targets look far sharper than 120 ms of summing predicts. Applying the timing to hit stop is an inference, not a direct test."
   }
  }
 ]

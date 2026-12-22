@@ -18,9 +18,22 @@ Use it when materials must look right under changing light, and when several art
 
 Do not build a full set of maps for flat, cartoon, pixel or unlit styles, or for small and distant props where one roughness value and a base color are enough. On mobile and web, pack grayscale maps into channels to save memory. Do not paint partial metalness except at transitions. If a metal looks black, the scene has nothing to reflect (add a probe or environment map); changing the maps will not fix it.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Environment: a metal with nothing to reflect is black whatever its maps say.
+- Color flags: a roughness map read as color turns shiny.
+- Roughness: the width of the highlight, which people read as the material.
+- Metalness: paint, rust and dirt are 0 and bare metal is 1.
+- Base color: shadows and highlights painted in stay put when the light moves.
+- Normal map convention: a flipped green channel turns bumps into dents.
+- Exposure and tone mapping: make correct materials look flat or burnt.
+- Smoothness or roughness: an inverted map swaps shiny and dull.
+
 ## Targets and checks
 
-Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check base color has no pixel below about 30 or above about 240 in sRGB. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses. Runnable recipes: [visual](../../game-verify/visual.md).
+Assert import flags: base color sRGB on, roughness, metalness and AO sRGB off. Check the metalness histogram: over 95% of pixels at 0.05 or below, or 0.95 or above. Check that base color has no pixel below about 40 or above about 240 in sRGB (2% to 87% of light), apart from metals. Render the material on a sphere under three lights (noon, indoor, night probe) and take screenshots; none should look broken. Invert the roughness map once and confirm shiny and dull swap, to prove which convention the engine uses. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
@@ -30,11 +43,11 @@ Make a base color map with no shadows or highlights, a roughness map, a metalnes
 
 - **Unity:** URP/HDRP Lit use SMOOTHNESS (1 − roughness), usually in the metallic map's alpha (URP) or the Mask Map's alpha (HDRP: R metallic, G AO, B detail mask, A smoothness).
 - **Unreal:** Roughness directly; pack ORM (R AO, G roughness, B metallic) with sRGB off.
-- **Godot:** StandardMaterial3D with ORM texture (R occlusion, G roughness, B metallic).
+- **Godot:** ORMMaterial3D takes one packed texture (R occlusion, G roughness, B metallic). StandardMaterial3D takes separate maps and lets you pick the channel of each.
 
 ## Traps
 
-Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even coal reflects about 4%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic.
+Painting rust at half metal; rust is not metal, so it is 0 next to bare steel at 1. Using very dark base colors, when even charcoal reflects about 2%. Judging metal in a scene with nothing around it, where it looks black. Feeding a smoothness map into a roughness slot, which swaps shiny and dull. Giving a surface one roughness value everywhere, so it looks like plastic.
 
 ## In VR
 

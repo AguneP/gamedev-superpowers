@@ -52,6 +52,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - i do not know where players die or quit: [Telemetry and heatmaps](../lessons/telemetry-heatmaps.md)
 
+## Materials & surfaces
+
+- blond hair looks gray and dull: [Hair and fiber scattering](../lessons/hair-shading.md)
+
 ## Lighting & ray tracing
 
 - indoor lighting looks flat and dull even with several lights: [Image-based lighting](../lessons/image-based-lighting.md)

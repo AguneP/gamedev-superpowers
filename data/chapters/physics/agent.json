@@ -1,42 +1,62 @@
 {
  "rigid-bodies": {
-  "prompt": "Apply a single impulse at a chosen world point. Integrate center velocity and angular velocity using mass and inertia. Visualize the center and impulse line.",
+  "prompt": "On the hit, once, compute r = contact point minus the world center of mass. Add J / mass to the velocity and cross(r, J) / inertia to the angular velocity. In 3D, multiply cross(r, J) by the world inverse inertia, R * inverse(localInertia) * transpose(R). A solid box has inertia mass * (a*a + b*b) / 12 about an axis, where a and b are the two sides across that axis. In an engine, call its impulse-at-a-point function on the physics tick instead of writing this, and let the collider set the center of mass and the inertia. Choose the impulse from the speed you want: J = mass * speed, so 4 N·s moves a 2 kg crate at 2 m/s. For a push that lasts, apply a force on every physics step. Add a debug view with the center of mass and the impulse line.",
   "symptoms": [
-   "A puck spins when struck above center",
-   "A hard kick at the corner moves a crate without spinning it"
+   "an object I hit slides away but never tips or spins",
+   "A hard kick at the corner moves a crate without spinning it",
+   "heavy and light objects fly off at the same speed",
+   "a physics push gets stronger at a higher frame rate"
   ],
   "engines": {
-   "unity": "Use AddForceAtPosition with ForceMode.Impulse.",
-   "unreal": "Use Add Impulse at Location on a simulating component.",
-   "godot": "Pass an offset relative to the origin to apply_impulse."
+   "unity": "Rigidbody.AddForceAtPosition(impulse, worldPoint, ForceMode.Impulse), once per hit. The point is in world space. When nothing spins, check Constraints > Freeze Rotation and Rigidbody.worldCenterOfMass. ForceMode.VelocityChange ignores mass.",
+   "unreal": "Add Impulse at Location on a component with Simulate Physics on. The location is in world space. Lengths are in centimeters, so 4 N·s is an impulse of 400. Add Impulse has a Vel Change option that ignores mass.",
+   "godot": "apply_impulse(impulse, offset) on RigidBody3D or RigidBody2D, once per hit. The offset is measured from the body's origin along the global axes, so pass contact_point - global_position. For a push that lasts, call apply_force from _physics_process."
   },
   "vr": "Cap thrown-object impulses from noisy tracking samples.",
-  "avoid": "Skip dynamic simulation for a prop that follows a prescribed rail.",
-  "verify": "Double mass at fixed geometry and verify half the center velocity. Check zero spin on a central push and opposite spins at mirrored offsets.",
+  "avoid": "For a door, a lift or a prop on a set path, move a kinematic body instead of a simulated one. For a hit that only has to look right, a short animation is cheaper.",
+  "verify": "Turn gravity, friction and damping off. Hit a 2 kg box, 2 m wide and 1.2 m high, sideways with 4 N·s half a meter above its center: it must leave at 2 m/s and 2.2 rad/s. Double the mass and check for half of both. A push through the center must give no spin, and mirrored offsets must give opposite spins. Run the same hit at 30 and 120 frames per second: the speeds must match.",
   "terms": [
    "center of mass",
    "moment of inertia",
    "angular impulse"
+  ],
+  "levers": [
+   "Where the push lands: through the center of mass it never spins the body, off the center it does",
+   "Mass: the same impulse gives half the speed at twice the mass, unless the call ignores mass",
+   "Center of mass and inertia: a center set low, or a collider much larger than the model, makes a body hard to tip",
+   "Friction with the ground: it catches the lower edge, and this is what tips a tall crate",
+   "Angular damping and locked rotation axes: either one can hide the spin",
+   "How often the push runs: an impulse on every frame grows with the frame rate"
   ]
  },
  "friction-restitution": {
-  "prompt": "Resolve closing normal speed with restitution above a threshold. Limit tangent impulse to friction times normal impulse without reversing slip. Log both components.",
+  "prompt": "Give each material a friction and a restitution, and write down how a pair combines: Box2D takes the square root of the product for friction and the larger value for restitution. For each contact, read the closing speed vn before solving. Aim for a normal speed of restitution * |vn| when |vn| is above a threshold (start at 1 m/s), and 0 below it, so resting objects stop bouncing. Accumulate the normal impulse and keep it at 0 or above. Then find the impulse that would stop the sliding, add it to the accumulated friction impulse and clamp that total to plus or minus friction * normal impulse. Start everything at friction 0.6 and restitution 0, then change only what should feel different, such as ice and rubber. Log both impulses.",
   "symptoms": [
+   "everything slides around as if on ice",
+   "my ball does not bounce even with bounciness at 1",
    "A block with restitution 0.5 rebounds a quarter of its drop height",
-   "A resting ball keeps bouncing a few millimeters off the floor"
+   "A resting ball keeps bouncing a few millimeters off the floor",
+   "changing the floor's friction does nothing"
   ],
   "engines": {
-   "unity": "Inspect both Physics Materials and their combine modes.",
-   "unreal": "Check Physical Material combine settings on both shapes.",
-   "godot": "Adjust PhysicsMaterial bounce and friction together."
+   "unity": "A Physics Material asset (PhysicsMaterial in code) has Dynamic and Static Friction (0.6 by default), Bounciness (0) and the modes Friction Combine and Bounce Combine (Average). Set the same mode on both materials, because when they differ Unity picks one of the two. Below Project Settings > Physics > Bounce Threshold (2 m/s by default) nothing bounces.",
+   "unreal": "A Physical Material has Friction, Restitution and an override for each combine mode (Average by default). The project-wide values are in Project Settings > Engine > Physics: Friction Combine Mode, Restitution Combine Mode and Bounce Threshold Velocity, which is in cm/s.",
+   "godot": "Put a PhysicsMaterial in physics_material_override on both bodies and set friction (1 by default) and bounce (0). The lower friction wins, unless a body is marked rough. Bounces add up, unless one is marked absorbent. With Jolt, nothing bounces below physics/jolt_physics_3d/simulation/bounce_velocity_threshold (1 m/s)."
   },
   "vr": "Test thrown props against grab release speeds.",
-  "avoid": "Use rolling resistance or drag for motion that loses speed without slip.",
-  "verify": "Drop a nonrotating test block from 1 m at restitution 0.5 and measure roughly 0.25 m rebound. Sweep friction and compare sliding distance.",
+  "avoid": "Friction cannot stop a ball that rolls without slipping. Use rolling resistance or angular damping for that. For a character's own acceleration and stopping, move it with code and leave friction at 0.",
+  "verify": "Turn damping off. Drop a nonrotating block from 1 m at restitution 0.5 and measure a rebound of roughly 0.25 m (0.23 to 0.27 is normal, because the step rarely lands on the exact contact). Slide a block at 5 m/s on friction 0.4: it must stop after about 3.2 m, which is v * v / (2 * friction * g), and twice the friction must halve that. Leave a ball alone for 10 s: it must end at rest. Repeat with a different material on the floor to check the combine rule.",
   "terms": [
    "Coulomb friction",
    "coefficient of restitution",
    "contact impulse"
+  ],
+  "levers": [
+   "Combine mode: it decides whether the floor, the object or both set the result",
+   "Bounce threshold: raise it to stop chatter, lower it when small drops should bounce",
+   "Damping: it steals speed in the air too, so check it before blaming friction",
+   "Contact shape: a box on many small colliders catches on their edges and looks like high friction",
+   "Mass: it does not change how far a sliding object goes, because friction grows with it"
   ]
  },
  "integrators": {
@@ -50,11 +70,11 @@
   ],
   "engines": {
    "unity": "PhysX steps at Time.fixedDeltaTime (Project Settings > Time > Fixed Timestep, default 0.02 s = 50 Hz), and you cannot swap its integrator. To run your own, make the body kinematic and move it with Rigidbody.MovePosition from FixedUpdate, or set Physics.simulationMode to Script and call Physics.Simulate(dt) yourself. Set Rigidbody.interpolation = Interpolate on anything the camera follows.",
-   "unreal": "Chaos steps with the game tick, or with fixed sub-steps when Project Settings > Physics > Simulation > Substepping is on (Max Substep Delta Time, Max Substeps), or at a true fixed rate with Tick Physics Async and its Async Fixed Time Step Size. The integrator is not replaceable. For your own integration, move a kinematic body from the physics-thread custom-physics callback (FBodyInstance::AddCustomPhysics) so it runs once per sub-step.",
-   "godot": "Physics runs in _physics_process at physics/common/physics_ticks_per_second (default 60). A RigidBody2D or RigidBody3D with custom_integrator = true skips the built-in integration, and _integrate_forces(state) lets you write velocity and transform yourself. Jolt has been available as a built-in 3D engine since 4.4; GodotPhysics3D and Jolt both step at the project rate."
+   "unreal": "Chaos steps with the game tick by default, so the step changes with the frame rate. In Project Settings > Engine > Physics > Framerate, Substepping splits long frames (Max Substep Delta Time, Max Substeps), and Tick Physics Async runs at a true fixed rate (Async Fixed Time Step Size). Epic still marks both as experimental. The integrator is not replaceable. For your own integration, turn on Tick Physics Async, call SetAsyncPhysicsTickEnabled(true) on the component and do the work in AsyncPhysicsTickComponent. Do not use FBodyInstance::AddCustomPhysics for it: in Unreal 5 its callback runs once per call, not once per substep.",
+   "godot": "Physics runs in _physics_process at physics/common/physics_ticks_per_second (default 60). A RigidBody2D or RigidBody3D with custom_integrator = true skips the built-in integration, and _integrate_forces(state) lets you write velocity and transform yourself. Jolt is the default 3D engine for projects created in Godot 4.6 or later. GodotPhysics3D and Jolt both step at the project rate."
   },
   "vr": "A physics hand pulled toward a tracked controller by a stiff spring is the stress test from this lesson: it explodes when the step is long relative to the spring. Step physics at the headset rate (90 or 120 Hz) or soften the spring, and keep interpolation on for rendering.",
-  "avoid": "Do not write your own integrator, or try to swap the engine's, for ordinary rigid bodies. Unity, Unreal, Godot, Box2D and Jolt already use a semi-implicit scheme at a fixed step, and the bugs players see (tunneling, jitter, stacking) come from contacts and the step, not from the integrator. Write your own for ropes, cloth, hair and other Verlet effects, for deterministic or rollback simulation where you must control every operation, and for projectiles that have an exact formula. If a stiff spring explodes, lower the stiffness or the step before changing the method, and never use explicit Euler for springs.",
+  "avoid": "Do not write your own integrator, or try to swap the engine's, for ordinary rigid bodies. Unity, Unreal, Godot, Box2D and Jolt already use a semi-implicit scheme, all but Unreal at a fixed step by default, and the bugs players see (tunneling, jitter, stacking) come from contacts and the step, not from the integrator. Write your own for ropes, cloth, hair and other Verlet effects, for deterministic or rollback simulation where you must control every operation, and for projectiles that have an exact formula. If a stiff spring explodes, lower the stiffness or the step before changing the method, and never use explicit Euler for springs.",
   "verify": "Simulate an undamped spring (period 1 s, x0 = 1) for 10 s at 60 Hz and log E = 0.5*v^2 + 0.5*k*x^2. Semi-implicit Euler should end within 1% of the starting energy and never wobble more than about 6%; velocity Verlet and RK4 should stay within 0.3%; explicit Euler ends near 700 times the start, which is the failing case to keep as a regression test. Then rerun at 120, 60, 30 and 15 Hz and plot the final drift against the step, and compare the position after 10 s at two physics rates against the exact cosine.",
   "terms": [
    "Euler integration",
@@ -72,27 +92,36 @@
   ]
  },
  "physics-joints": {
-  "prompt": "Build a planar pendulum with a revolute joint. Transform the shared pivot into both local frames. Apply angle limits and remove outward velocity at a stop.",
+  "prompt": "Choose the pivot in world space and store it twice, once in each body's local frame. Store the starting angle between the bodies too, so the joint reads 0 at rest. In each substep of length h, solve for the impulse that makes both anchor points move together, and add a correction of 0.2 * gap / h for any drift. For a limit, measure the room left, C = limit - angle. While there is room, allow an outward speed of at most C / h. Past the limit, push back at 0.2 * |C| / h. Accumulate the limit impulse and let it push only inward. Start at 60 Hz with 4 substeps. In an engine, use its hinge, set the anchor, the axis and the limits, and turn off collision between the two joined bodies.",
   "symptoms": [
    "A door jumps when physics starts despite zero gravity",
-   "A hanging sign swings through its angular stop"
+   "A hanging sign swings through its angular stop",
+   "my hinge turns around the wrong axis",
+   "jointed objects shake or fly apart when the scene starts"
   ],
   "engines": {
-   "unity": "Check HingeJoint anchor and connectedAnchor.",
-   "unreal": "Align both frames of a Physics Constraint Component.",
-   "godot": "Place a PinJoint2D at the world pivot."
+   "unity": "HingeJoint: set Anchor and Axis in local space, leave Auto Configure Connected Anchor on, tick Use Limits and set Min, Max and Contact Distance. Leave Enable Collision off for overlapping bodies. Use ConfigurableJoint when more than one axis moves.",
+   "unreal": "Physics Constraint Component between two components, placed at the pivot. For a hinge, lock two of the angular motions and set the third to Free or Limited with its angle. Turn on Disable Collision. If a chain still stretches, turn on Enable Linear Projection.",
+   "godot": "3D: HingeJoint3D with node_a and node_b, angular_limit/enable, angular_limit/lower and angular_limit/upper in radians. With Jolt, its bias, softness and relaxation do nothing. 2D: PinJoint2D at the pivot, with angular_limit_enabled, angular_limit_lower and angular_limit_upper."
   },
   "vr": "Use limited drive torque for grabbed mechanisms.",
-  "avoid": "Use a spring for a connection allowed to stretch.",
-  "verify": "Drag beyond each limit and release. Record peak anchor drift and count frames where outward speed survives a stop.",
+  "avoid": "Use a spring for a connection that should stretch. For a door that only opens and closes, animate a kinematic body: a joint earns its cost when something has to push it.",
+  "verify": "With gravity off, start the scene and check that nothing moves in the first second. Release a 1 m rod from horizontal at 60 Hz for 5 s and log the gap between the two anchor points: under 2 mm with 4 substeps (a run gave 0.6 mm, against 9 mm with one step per frame). Throw the rod at a 30 degree stop: the angle must not pass it by more than 1 degree, and no outward speed may remain after it.",
   "terms": [
    "hinge",
    "revolute joint",
    "joint anchor"
+  ],
+  "levers": [
+   "Anchors and axis: a joint that jumps on the first frame was built stretched or turned",
+   "Collision between the joined bodies: it shakes a joint that is set up correctly",
+   "Mass ratio: a heavy body on a light link stretches any chain",
+   "Substeps: four short steps hold a pivot far better than one long one",
+   "Limits and motor torque: a motor with no cap can push through a stop"
   ]
  },
  "constraint-solvers": {
-  "prompt": "Build a 2D rope solver test. Rope: 14 particles joined by distance constraints, pinned at one end, a ball 15 times heavier at the other, gravity 900 px/s^2, 60 Hz frames. Per substep of length h: add gravity to the velocity, move the particles, run N Gauss-Seidel passes of the distance constraint weighted by inverse mass, then set velocity = (new - old) / h. Expose substeps S and passes N, keep S*N fixed, and log the peak stretch for S = 1, 2, 4, 8. Debug view: color links by strain. Then add XPBD compliance (alpha / h^2) so the stiffness no longer changes with S or N, and for box stacks add warm starting with accumulated impulses.",
+  "prompt": "Build a 2D rope solver test. Rope: 14 links of 0.1 m, pinned at one end, a ball 15 times heavier than a rope particle at the other, gravity 9.81 m/s^2, 60 Hz frames, released from horizontal. Per substep of length h: add gravity to the velocity, move the particles, run N Gauss-Seidel passes of the distance constraint weighted by inverse mass, then set velocity = (new - old) / h. Expose substeps S and passes N, keep S*N fixed, and log the peak stretch for S = 1, 2, 4, 8. Debug view: color links by strain. Then add XPBD compliance (alpha / h^2) and one multiplier per link, cleared once per substep, so the stiffness stops changing with S and N once the solve has converged. For box stacks, keep the impulse of each contact between steps: compute the closing speed and bounce target of every contact first, and only then apply the cached impulses, in a second loop.",
   "symptoms": [
    "ropes or chains stretch like rubber",
    "stacked boxes jitter or slowly sink",
@@ -103,12 +132,12 @@
   ],
   "engines": {
    "unity": "Project Settings > Physics: Default Solver Iterations (6) and Default Solver Velocity Iterations (1), and Solver Type, Projected Gauss Seidel (default) or Temporal Gauss Seidel, which handles high mass ratios better. Rigidbody.solverIterations and solverVelocityIterations override them for one body. Lowering Fixed Timestep acts as substepping. For long chains or robot arms use ArticulationBody. There is no built-in rope, and the Obi asset is an XPBD solver for ropes and cloth.",
-   "unreal": "Chaos exposes solver iteration counts (Project Settings > Physics > Simulation, plus Position Solver Iteration Count and Velocity Solver Iteration Count per body under Physics > Advanced) and Physics Substepping. CableComponent has Solver Iterations and Substep Time for ropes. Chaos Cloth has Iteration Count and Subdivision Count, which is substeps. Constraint components have a Projection option that snaps joints back when they drift.",
-   "godot": "GodotPhysics3D: physics/3d/solver/solver_iterations (default 16), with a 2D counterpart. Jolt: physics/jolt_physics_3d/simulation/velocity_steps (default 10) and position_steps (default 2). Raising physics_ticks_per_second also substeps. SoftBody3D has simulation_precision (default 5) for cloth and rope. A chain of RigidBody3D and PinJoint3D stretches under load, so for ropes use a Verlet script."
+   "unreal": "Each body has Position, Velocity and Projection Solver Iteration Count under Physics > Advanced. Substepping is in Project Settings > Engine > Physics > Framerate (Max Substep Delta Time, Max Substeps) and is still marked experimental. CableComponent has Solver Iterations and Substep Time for ropes. Chaos Cloth has Iteration Count and Subdivision Count, which is substeps. Constraint components have Enable Linear Projection and Enable Angular Projection, which pull a joint back together after the solve.",
+   "godot": "GodotPhysics3D: physics/3d/solver/solver_iterations (default 16), with a 2D counterpart. Jolt, the default in projects created with 4.6 or later: physics/jolt_physics_3d/simulation/velocity_steps (default 10) and position_steps (default 2). Raising physics_ticks_per_second also substeps. SoftBody3D has simulation_precision (default 5) for cloth and rope. A chain of RigidBody3D and PinJoint3D stretches under load, so for ropes use a Verlet script."
   },
   "vr": "A physics hand pulled to a tracked controller is a light body on a heavy driver, and a held object pressed into a wall is a huge impulse. Cap the force the hand joint can apply, keep mass ratios between held objects and hands low, and prefer more substeps over more iterations at 90 or 120 Hz.",
   "avoid": "Do not write your own solver for ordinary rigid bodies, stacks, ragdolls or vehicles. Use the engine's, and raise its solver iterations or substeps and lower the mass ratios first; that fixes most stretching and jitter. Write your own position-based solver only for ropes, chains, cloth, hair or stylized effects, or when you need determinism or rollback and the engine cannot give it. If you do, start with substeps and one iteration, not many iterations in one big step, and add XPBD compliance if the feel must not change with the frame rate.",
-  "verify": "Hang a rope of 14 links with a ball 15 times heavier at 60 Hz and log the peak strain, (total length / rest length) - 1. With a budget of 4 passes, 4 substeps of 1 pass should peak under about 5%, and 1 step of 4 passes should be several times worse. Stack 10 boxes of 1 m at 60 Hz, let them settle and log the top box for 10 s: it should sleep or move under 1 mm per second with no sideways drift, and a 1 cm jitter means the stack lacks warm starting or substeps. Rerun at 30 and 120 Hz and check the stretch stays in the same range.",
+  "verify": "Rope, 14 links of 0.1 m with a ball 15 times heavier, released from horizontal at 60 Hz: log the peak of (total length / rest length) - 1. In a reference run, 1 step of 4 passes peaked at 40%, 4 substeps of 1 pass at 14% and 8 substeps of 1 pass at 5%. Yours should land close, and in that order. Then run at 30 and 120 Hz with the same substep length, for example 8 substeps at 30 Hz and 2 at 120: the peaks should match. With a fixed substep count they will not. Stack 10 boxes of 1 m at 60 Hz and let them settle: no overlap above 5 mm, the top box moves less than 1 mm per second for 10 s, and it does not drift sideways. Give the boxes a restitution of 0.5 and repeat: the stack must stay at rest.",
   "terms": [
    "PBD",
    "XPBD",
@@ -125,59 +154,77 @@
   ]
  },
  "simulation-islands": {
-  "prompt": "Build connected components over active dynamic contact and joint edges. Track quiet time per component and propagate wake events. Exclude static bridges.",
+  "prompt": "On each step, group the awake dynamic bodies with union-find over the contacts and joints that connect two of them. Static bodies never join groups. Give each body a quiet timer: add the step while its speed is under a threshold, reset it to 0 when it is not. Start with 0.03 m/s and 0.5 s, the defaults of Jolt in Godot. When the smallest timer in a group passes the limit, put the whole group to sleep: zero its velocities and leave it out of the solver, but keep its contacts. Wake the whole group when an awake body touches it, when a force, an impulse or a teleport reaches one of its bodies, when a joint is added or removed, when a support disappears, or when gravity changes. In an engine, tune its thresholds and look for what keeps waking the pile instead of writing this.",
   "symptoms": [
    "Every pile wakes when one crate lands anywhere on a static floor",
-   "A pendulum freezes at the top of its arc"
+   "A pendulum freezes at the top of its arc",
+   "crates stay floating after I remove the floor under them",
+   "physics costs the same when nothing is moving"
   ],
   "engines": {
-   "unity": "Monitor Rigidbody.IsSleeping after contacts.",
-   "unreal": "Track Chaos sleep and wake events.",
-   "godot": "Watch sleeping_state_changed on RigidBody2D."
+   "unity": "Rigidbody.IsSleeping, WakeUp and Sleep. The limit is an energy divided by mass: Project Settings > Physics > Sleep Threshold, or Rigidbody.sleepThreshold for one body. Call WakeUp after you remove a support by script. Moving a Rigidbody through its Transform or setting its velocity on every frame keeps it awake.",
+   "unreal": "Is Any Rigid Body Awake, Wake All Rigid Bodies and Put All Rigid Bodies to Sleep on the component. On Component Wake and On Component Sleep fire when Generate Wake Events is on. Sleep Family on the body sets how early it sleeps.",
+   "godot": "can_sleep, sleeping and the signal sleeping_state_changed on RigidBody2D and RigidBody3D. The signal does not fire when a script sets sleeping. Jolt reads physics/jolt_physics_3d/simulation/sleep_velocity_threshold (0.03) and sleep_time_threshold (0.5). GodotPhysics3D reads physics/3d/sleep_threshold_linear (0.1) and time_before_sleep (0.5)."
   },
   "vr": "Wake props when a tracked hand starts manipulating them.",
-  "avoid": "Avoid sleeping explicitly driven bodies without a reliable wake signal.",
-  "verify": "Settle two groups on one floor, kick one and assert the other remains asleep. Join them dynamically and repeat.",
+  "avoid": "Do not write your own sleeping in an engine that has it, and Unity, Unreal and Godot all do. Do not let a body sleep if a script drives it and nothing will wake it: turn sleeping off for that one.",
+  "verify": "Settle two piles on one floor, kick one and assert the other stays asleep. Join them with a moving link and repeat: now both must wake. Remove a support and check that the pile starts to fall on the next step. Hang a pendulum and check that it never sleeps at the top of a swing. Settle 200 crates and compare the physics time before and after they sleep.",
   "terms": [
    "sleep threshold",
    "wake propagation",
    "island graph"
+  ],
+  "levers": [
+   "What keeps a pile awake: a script that writes its position or velocity, a moving platform under it, or jitter in the stack",
+   "Threshold and quiet time: a higher speed limit saves more but stops slow motion early",
+   "Wake radius: an explosion or a removed floor must wake what it affects",
+   "Static colliders: merging the floor into a moving body joins every pile on it"
   ]
  },
  "stacking-stability": {
-  "prompt": "Solve vertical contacts bottom-up with accumulated nonnegative impulses. Cache only persistent contacts. Compare cold and warm passes at equal iteration counts.",
+  "prompt": "Give every contact point an ID made from the two shapes and the features that touch, and keep its normal and friction impulses while the same ID stays in contact. In each step, first compute the closing speed and bounce target of every contact. Then, in a second loop, apply the cached impulses. Doing both in one loop reads speeds that the cache has already changed, and a stack with some bounce flies apart. Then run 8 passes from the bottom up: change = (target - vn) * effectiveMass, total = max(total + change, 0), and apply only total minus the old total. Push out overlap beyond 5 mm at 0.2 * (overlap - slop) / h. Drop a cached impulse when its point disappears or a body is teleported. Add a switch that clears the cache, to compare cold and warm at the same pass count.",
   "symptoms": [
    "A cached floor impulse launches a stack after the top crate is removed",
-   "The lowest box sinks further as the pile grows"
+   "The lowest box sinks further as the pile grows",
+   "my stack of boxes wobbles and falls over by itself"
   ],
   "engines": {
-   "unity": "Compare solver velocity iterations on the stack.",
-   "unreal": "Inspect Chaos collision iterations and contact persistence.",
-   "godot": "Measure resting drift at fixed physics tick rates."
+   "unity": "PhysX already warm starts. Project Settings > Physics: raise Default Solver Iterations (6) or set Solver Type to Temporal Gauss Seidel. Rigidbody.solverIterations raises it for one stack. Lower Fixed Timestep (0.02 s) if it still leans.",
+   "unreal": "Raise Position Solver Iteration Count on the bodies, under Physics > Advanced. Check that the collision shapes are plain boxes with flat faces, and that Max Physics Delta Time is not stretching the step on slow frames.",
+   "godot": "With Jolt: physics/jolt_physics_3d/simulation/velocity_steps (10), position_steps (2) and penetration_slop (0.02 m), and leave body_pair_contact_cache_enabled on. With GodotPhysics3D: physics/3d/solver/solver_iterations (16). Raise physics_ticks_per_second if the stack still moves."
   },
   "vr": "Invalidate old contact data on teleporting a held prop.",
-  "avoid": "Skip caching transient one-shot impacts with no persistent contact identity.",
-  "verify": "Measure base impulse, peak overlap and residual downward velocity for 1, 5 and 10 boxes. Clear the cache on separation.",
+  "avoid": "Do not cache a hit that lasts one step, because there is nothing to carry over. In an engine, change its settings and the masses before you write a solver. If a tall stack is only scenery, keep it asleep or static until something touches it.",
+  "verify": "Stack 1, 5 and 10 boxes of 1 m at 60 Hz with 8 passes. At rest, the impulse at the floor must equal total mass * g * h within 1%. The worst overlap should stay under the 5 mm slop with the cache on, and grow several times with it off (a run with 10 boxes gave 2.6 mm and 18 mm). Take the top box away: the rest must not hop. Give the boxes a restitution of 0.5 and repeat: the stack must stay at rest.",
   "terms": [
    "warm start",
    "sequential impulses",
    "contact cache"
+  ],
+  "levers": [
+   "Passes and substeps: more of either carries the load further down the stack",
+   "Mass order: heavy boxes at the bottom are easy, a heavy box on light ones is the hard case",
+   "Contact points: a box needs its four corners in contact, and one point per face lets it rock",
+   "Collision shape: rounded or slightly tilted colliders make a tower lean whatever the solver does",
+   "Friction: low friction lets a stack slide apart sideways",
+   "Sleeping: a stack that goes to sleep cannot creep"
   ]
  },
  "position-based-dynamics": {
-  "prompt": "Predict positions and solve distance constraints with scaled compliance and one accumulated multiplier per edge per substep. Reconstruct velocities from corrected positions.",
+  "prompt": "Split each 60 Hz frame into 8 substeps of length h. In each substep: add g * h to the velocity, store the old position, move by v * h, and set the multiplier of every edge to 0. For each edge with ends a and b, let n point from a to b, C = distance - rest length and alpha = compliance / (h * h). Then change = (-C - alpha * multiplier) / (wa + wb + alpha), multiplier += change, a -= wa * change * n, b += wb * change * n. w is the inverse mass, and a pinned point has 0. Skip an edge whose ends touch. After one pass over the edges, handle collisions, then set v = (new - old) / h. Compliance is in meters per newton: 0 is rigid, and at rest the stretch is load * compliance. If you need more passes, keep the multiplier between them.",
   "symptoms": [
+   "my rope gets stiffer when I raise the solver iterations",
    "An isolated XPBD spring still stiffens on every extra pass",
    "A rope gets stiffer when physics frequency doubles"
   ],
   "engines": {
-   "unity": "Run a custom particle buffer in fixed substeps.",
-   "unreal": "Solve an isolated particle chain before updating visual components.",
-   "godot": "Advance particles in _physics_process and redraw afterward."
+   "unity": "There is no built-in particle solver for this. Run the loop in FixedUpdate over plain arrays, or in a Burst job, and draw a rope with a LineRenderer. For fabric on a character, the Cloth component is already there.",
+   "unreal": "For a rope, start with the Cable Component (Num Segments, Solver Iterations, Substep Time). For fabric, Chaos Cloth offers XPBD constraint types in the Panel Cloth Editor. Write your own loop only when neither fits, and update the mesh after the solve.",
+   "godot": "Advance the particles in _physics_process and draw them with a Line2D or an ArrayMesh. SoftBody3D covers simple cloth, and Godot recommends Jolt for it."
   },
   "vr": "Substep fast hand motion before projecting attached particles.",
   "avoid": "Use a simple rigid link if no compliance is wanted and one joint already handles it.",
-  "verify": "Compare equilibrium stretch against load times compliance at 30, 60 and 120 Hz. Verify pinned particles never move.",
+  "verify": "Hang 1 kg from a fixed point on compliance 0.002 m/N, with gravity 10 m/s². It must settle at a stretch of 20.0 mm at 30, 60 and 120 Hz, with 1, 4 and 8 passes. If it settles near 4 mm with 4 passes at 60 Hz, the multiplier is being cleared on every pass. Pinned particles must not move at all.",
   "terms": [
    "PBD",
    "XPBD",
@@ -186,43 +233,62 @@
   ]
  },
  "cloth-simulation": {
-  "prompt": "Simulate a pinned 3D particle grid at fixed substeps. Project horizontal and vertical rest lengths, add switchable diagonal braces, and control bending separately with two-edge spans or dihedral angles. Keep inverse mass zero at pins. Render depth and face orientation, allow dragging and camera rotation, and report maximum relative edge and diagonal errors in world space. Document any omitted collision handling.",
+  "prompt": "Simulate a pinned 3D particle grid at 60 Hz with 15 substeps of one pass each. Project horizontal and vertical rest lengths, add switchable diagonal braces, and control bending separately with two-edge spans or dihedral angles. With XPBD, start with compliance 0 for the edges and tune only the bending compliance. Keep inverse mass zero at pins. Render depth and face orientation, allow dragging and camera rotation, and report maximum relative edge and diagonal errors in world space. Collide the particles with a few capsules or spheres after the constraints. Document any omitted collision handling, such as cloth against itself.",
   "symptoms": [
+   "my cape or flag stretches like rubber",
    "A flag collapses sideways although every horizontal and vertical thread is the right length",
-   "A diagonal pull turns a square patch of cloth into a diamond"
+   "A diagonal pull turns a square patch of cloth into a diamond",
+   "cloth goes through the character's legs"
   ],
   "engines": {
-   "unity": "Compare Cloth constraints with a debug particle grid.",
-   "unreal": "Inspect Chaos Cloth stretch and bend settings separately.",
-   "godot": "Stream simulated vertices to an ArrayMesh."
+   "unity": "The Cloth component works with a Skinned Mesh Renderer: Stretching Stiffness, Bending Stiffness, Use Tethers against extra stretch, and Solver Frequency. Paint Max Distance in the Edit cloth constraints tool. It only touches the capsules and spheres you list on it.",
+   "unreal": "Chaos Cloth, painted on the Skeletal Mesh or built in the Panel Cloth Editor. Edge Stiffness limits stretch and Bending Stiffness limits folds. If it looks like rubber, raise Iteration Count, then Subdivision Count, which adds substeps. The Max Distance mask pins the cloth where it is 0.",
+   "godot": "SoftBody3D on a mesh with enough vertices: linear_stiffness, simulation_precision (5) and pinned points, set in Attachments or with set_point_pinned. Use Jolt, which Godot recommends for it. For your own solver, update an ArrayMesh from the particles."
   },
   "vr": "Limit cloth near hands to reduce collision work.",
   "avoid": "Use a bone chain for a narrow ribbon that needs no across-width behavior.",
-  "verify": "Replay the same pull with and without diagonals. Measure relative errors in 3D, separately for edges and diagonals. Check that the pins stay fixed. With the same forcing and pass count, compare the bend across neighboring cells with bending resistance on and off.",
+  "verify": "Replay the same pull with and without diagonals. Measure relative errors in 3D, separately for edges and diagonals. Under its own weight, the longest edge should stay within 5% of its rest length. Check that the pins stay fixed. With the same forcing and pass count, compare the bend across neighboring cells with bending resistance on and off.",
   "terms": [
    "stretch constraints",
    "shear constraints",
    "bending"
+  ],
+  "levers": [
+   "Substeps: the first thing to raise when cloth looks like rubber",
+   "Diagonals: they stop a square from leaning, and do nothing for folds",
+   "Bending: it sets how large the folds are",
+   "Mesh density: more points fold finer but stretch more with the same passes",
+   "Tethers or a maximum distance from the pins: a cheap cap on stretch",
+   "Colliders: cloth usually goes through legs because the capsules are missing or too thin"
   ]
  },
  "soft-bodies": {
-  "prompt": "Triangulate a deformable patch. Combine edge distances with signed area constraints using inverse-mass-weighted gradients. Flag inverted cells and bound substeps.",
+  "prompt": "2D: triangulate the shape, with one distance constraint per edge and one area constraint per triangle. For corners a, b, c in counterclockwise order, C = signedArea - restArea. The gradients are (b.y - c.y, c.x - b.x) / 2 for a, (c.y - a.y, a.x - c.x) / 2 for b and (a.y - b.y, b.x - a.x) / 2 for c. Then s = C / (sum of w * |gradient|^2 + compliance / h^2), and each corner moves by -s * w * gradient. In 3D use tetrahedra and signed volume. Start at 60 Hz with 10 substeps of one pass, compliance 0 for area and a small positive value for the edges. Limit how far the pointer or a hit can move a particle in one substep. Mark every cell whose signed area is 0 or less. Draw a finer mesh that follows the simulated one.",
   "symptoms": [
+   "my jelly collapses flat and does not come back",
    "A blob’s total area is correct but a few triangles flip under the pointer",
-   "A jelly character loses volume under compression"
+   "A jelly character loses volume under compression",
+   "the soft body turns inside out after a hard hit"
   ],
   "engines": {
-   "unity": "Update a dynamic Mesh from the particle positions.",
-   "unreal": "Drive display vertices from a lower-resolution simulation mesh.",
-   "godot": "Compare a SoftBody3D surface with a custom volumetric solver."
+   "unity": "There is no built-in soft body. Run the solver in FixedUpdate and write the vertices to a Mesh marked with MarkDynamic. For a character's belly or a slime, bones on springs are often enough.",
+   "unreal": "Chaos Flesh simulates a tetrahedral mesh at low resolution and moves the render mesh with it. It was built mainly for muscles, and heavy results can be cached. For one squishy prop, bones on springs or a material that offsets the vertices cost far less.",
+   "godot": "SoftBody3D with pressure_coefficient above 0 on a closed mesh keeps its volume like a balloon. Raise simulation_precision (5) if it sags, and use Jolt, which Godot recommends for soft bodies. For cells that must not invert, write a solver."
   },
   "vr": "Use a low-resolution proxy for handheld deformables.",
-  "avoid": "Avoid a full volumetric mesh for a purely cosmetic single squash pose.",
-  "verify": "Compress the mesh by a fixed amount. Compare area loss with constraints enabled and disabled and count inverted triangles.",
+  "avoid": "For a squash that only has to look good, scale the model or use a shape key: wider when it gets shorter. A soft body earns its cost when the player pushes it from any side.",
+  "verify": "Press the body down to 70% of its height and hold it. Log the total area divided by the rest area, with the area constraints on and off: on must stay close to 1, off must fall clearly below it. Release it: the area must return to 1 and no cell may have a signed area of 0 or less. Repeat with a sudden pull on one corner and count inverted cells on every frame, not only at the end.",
   "terms": [
    "volume preservation",
    "signed area",
    "tetrahedral mesh"
+  ],
+  "levers": [
+   "Area or volume constraint: it keeps the insides, and nothing else in the solver does",
+   "Substeps: the way to survive a hard hit without flipping cells",
+   "Edge compliance: it sets how wobbly the body feels",
+   "Mesh: long thin cells flip first, so keep them even",
+   "Speed limit on the drag or the hit: one huge move flips cells whatever the constraints say"
   ]
  }
 }

@@ -77,8 +77,8 @@ void main(){ vec2 v=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); uv=v; 
       return (targets[key] = { tex, fb, w, h });
     }
     // A cached pixel-world layer sampled one texel at a time by the fragment shader.
-    function paint(key, w, h, draw) {
-      if (targets[key]) return targets[key];
+    const paint = (key, w, h, draw) => window.Demo.art.keep(targets, key, () => {
+      if (targets[key]) gl.deleteTexture(targets[key].tex);
       const cv = document.createElement('canvas');
       cv.width = w; cv.height = h;
       draw(cv.getContext('2d'), w, h);
@@ -87,8 +87,8 @@ void main(){ vec2 v=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); uv=v; 
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
       for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
       for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
-      return (targets[key] = { tex, w, h });
-    }
+      return { tex, w, h };
+    });
     // run one full-screen pass. uniforms: number -> float, [a,b(,c,d)] -> vec, {tex} -> sampler
     function pass(prog, uniforms, out, w, h) {
       w = Math.round(w); h = Math.round(h);
@@ -523,9 +523,7 @@ void main(){
     return out;
   }
   const GRADE_SCENE = { w: 640, h: 230 };
-  function gradeScene() {
-    const key = 'grade-scene';
-    if (gradeScene[key]) return gradeScene[key];
+  const gradeScene = () => window.Demo.art.keep(graded, 'scene', () => {
     const { w, h } = GRADE_SCENE, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const c = cv.getContext('2d'), ground = Math.round(h * 0.74);
     U.world(c, 0, 0, w, h, { theme: 'dusk', line: ground, ground: true, seed: 2 });
@@ -538,11 +536,13 @@ void main(){
     U.hero(c, 300, ground, { h: 30, color: C.info });
     U.hero(c, 520, ground, { kind: 'brute', h: 34, color: C.bad, face: -1 });
     const pixels = c.getImageData(0, 0, w, h);
-    return (gradeScene[key] = { cv, pixels, ground });
-  }
+    return { cv, pixels, ground };
+  });
   function graded(lut, key) {
-    if (graded.key === key) return graded.cv;
-    const { pixels } = gradeScene(), { w, h } = GRADE_SCENE, out = (graded.out ||= new ImageData(w, h)), src = pixels.data, dst = out.data, rgb = [0, 0, 0];
+    const { pixels } = gradeScene();
+    if (graded.key === key && graded.from === pixels) return graded.cv;
+    graded.from = pixels;
+    const { w, h } = GRADE_SCENE, out = (graded.out ||= new ImageData(w, h)), src = pixels.data, dst = out.data, rgb = [0, 0, 0];
     // Flat artwork repeats a few dozen colors. Interpolate each distinct input once.
     const colors = new Map(), words = new Uint32Array(src.buffer), output = new Uint32Array(dst.buffer);
     for (let i = 0; i < words.length; i++) {

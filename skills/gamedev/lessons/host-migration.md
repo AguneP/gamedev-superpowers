@@ -28,8 +28,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.
 
-- **Unity:** Photon Fusion’s Unity sample uses HostMigrationToken and HostMigrationResume to restore network objects.
-- **Unreal:** Keep stable player IDs outside transient connections and rebuild replicated actors on the successor.
+- **Unity:** Netcode for Entities has host migration built on Unity's sessions: the host uploads snapshots at intervals and the new host restores the last one, so progress since then is lost. Netcode for GameObjects has none in client-server mode; its distributed authority topology promotes a new session owner instead. Photon Fusion passes a HostMigrationToken to HostMigrationResume to restore network objects.
+- **Unreal:** Nothing built in for a listen server: when the host leaves, clients are disconnected. Keep stable player IDs outside transient connections, have the successor open the map as a listen server, restore the state and let the others travel to it.
 - **Godot:** Recreate the multiplayer peer, remap peer IDs and reapply authority consistently on all peers.
 
 ## Traps
@@ -46,7 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Disconnect & Reconnect Sample](https://doc.photonengine.com/fusion/v2/technical-samples/fusion-disconnect-reconnect) (Photon, Fusion 2, Host migration). Walk through restoring objects from a previously uploaded snapshot.
 - [Shared World Shooter: Destiny’s Networked Mission Architecture — slides](https://media.gdcvault.com/gdc2015/presentations/Truman_Justin_Shared_World_Shooter.pdf) (Justin Truman, 2015, Slides 48–53 and speaker notes). Follow what happens when a player hosting physics leaves a public area.
-- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 6, Peer-to-Peer & Host Migration). Explains host election, state snapshots and resuming cleanly after a host disconnects.
+- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 6, Network Topologies and Sample Games). Client-server and peer-to-peer topologies, and what it means when one player's machine is the server.
 - [Shared World Shooter: Destiny's Networked Mission Architecture](https://www.gdcvault.com/play/1022247/Shared-World-Shooter-Destiny-s) (Justin Truman (Bungie), GDC 2015). Host migration of mission hosts in a shipped console game.
 
 Shipped games:

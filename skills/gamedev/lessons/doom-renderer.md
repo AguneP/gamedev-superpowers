@@ -6,9 +6,11 @@ Walk upstairs, freeze the view and rebuild it one wall segment at a time. Backgr
 
 ## Symptoms
 
-- A step seals the view behind it
+- Build a Doom-style 2.5D renderer
+- The room behind the stairs goes black
+- The picture smears where a wall is missing
 - Ceiling leaks through a doorway
-- Hidden walls still consume fill time
+- Hidden walls still cost fill time
 
 ## Use it when
 
@@ -26,7 +28,7 @@ Cross every stair in both directions. Compare fully stepped and uninterrupted fr
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.
+Build the tree once, offline: pick a wall line, split the segs it crosses and repeat on both sides until every leaf is convex. Prefer lines that split few segs and leave the two sides about equal. Each frame, walk the tree from the root. Visit the child on the eye's side first, then the other one, and skip that one when its bounding box projects only onto solid columns. Project the two ends of every seg that faces the eye to a half-open column range [x1, x2), rounding shared ends the same way, and subtract the sorted list of solid ranges. What is left falls into one of three cases. A wall with nothing behind it draws its full height and joins the solid list. An opening draws the strip above and the strip below, sets top = max(top, ceiling row) and bottom = min(bottom, floor row) in those columns, and stays out of the solid list. An opening whose floor meets its ceiling, such as a shut door, counts as a wall. Stop when one range covers the screen. Then draw floors and ceilings. Group their pixels by height, texture and light, end a span at every gap, and use one depth per row: focal * (eye height - plane height) / (row - horizon). Draw sprites last, from far to near, clipped by the segs in front of them. Darken by distance with a lookup table. Show the current leaf, the current seg and the solid ranges in a debug overlay.
 
 - **Unity:** Write columns and floor runs to a CPU pixel array and upload once per frame to a point-filtered Texture2D.
 - **Unreal:** Use a transient texture for the color buffer. Draw the BSP and exposed column intervals in a separate debug overlay.
@@ -40,6 +42,7 @@ Present this fixed-horizon renderer on a virtual screen. It cannot track arbitra
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
+- [Doom Engine source code review](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php) (Fabien Sanglard, From designer screen to player screen, and the big picture of runtime). Follows the first level from the editor through the tree to the screen, with pictures and videos of every pass.
 - [DOOM Open Source Release](https://github.com/id-Software/DOOM) (id Software, John Carmack’s README and GPL license). Carmack discusses the renderer in the 1997 release notes. The repository separates source code from game data.
 - [r_bsp.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_bsp.c) (id Software, R_RenderBSPNode and R_ClipSolidWallSegment). Follow the viewer-side child and the screen ranges already covered by solid walls.
 - [r_segs.c](https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/r_segs.c) (id Software, R_RenderSegLoop). Trace upper and lower wall strips and updates to the ceiling and floor clips.

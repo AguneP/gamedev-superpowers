@@ -43,7 +43,7 @@ At a `180°` twist with `0.5 / 0.5` weights, `q_blend` resolves to an exact **`9
 | --- | --- | --- |
 | Bone palette memory (100 bones) | `4,800 B` (`48 B` / bone) | `3,200 B` (`32 B` / bone — **33% less bandwidth**) |
 | 180° twist volume | Collapses to `0` (candy wrapper) | Exact rigid `90°` twist (volume preserved) |
-| Vertex shader ALU cost | ~24 FMAs (4 influences) | ~38–42 FMAs (+1 `inversesqrt`) |
+| Vertex shader cost | Lower | Higher: sign checks, one `inversesqrt` and the rebuilt translation |
 | Main drawback | Volume loss at twists and bends | Slight "bulge" at sharp 120° elbow/knee bends; no native non-uniform scale |
 
 ```glsl
@@ -108,7 +108,7 @@ Traditional cross-fade blending computes `pose = lerp(eval(ClipA, tA), eval(Clip
 Using a closed-form quintic polynomial (exact zero-overshoot `C^2` rest landing, ~12 scalar ops per channel):
 
 ```text
-a0 = clamp( (-8 * v0 * t1 - 20 * x0) / (t1^2),  -inf,  0 )   (for x0 > 0)
+a0 = max( 0, (-8 * v0 * t1 - 20 * x0) / (t1^2) )              (for x0 > 0, v0 <= 0)
 A  = -(a0 * t1^2 + 6 * v0 * t1 + 12 * x0) / (2 * t1^5)
 B  =  (3 * a0 * t1^2 + 16 * v0 * t1 + 30 * x0) / (2 * t1^4)
 C  = -(3 * a0 * t1^2 + 12 * v0 * t1 + 20 * x0) / (2 * t1^3)
@@ -150,7 +150,7 @@ struct InertialChannel {
         float t5 = t4 * t1;
 
         a0 = (-8.0f * v0 * t1 - 20.0f * x0) / t2;
-        if (a0 > 0.0f) a0 = 0.0f;
+        if (a0 < 0.0f) a0 = 0.0f; // never push harder toward zero, only brake
 
         A = -(a0 * t2 + 6.0f * v0 * t1 + 12.0f * x0) / (2.0f * t5);
         B =  (3.0f * a0 * t2 + 16.0f * v0 * t1 + 30.0f * x0) / (2.0f * t4);
@@ -167,13 +167,13 @@ struct InertialChannel {
 };
 ```
 
-For bone rotations, convert the quaternion delta `q_diff = q_old * conjugate(q_new)` into an axis-angle `(axis, angle)`, inertialize the scalar `angle` with `InertialChannel`, and compose `angleAxis(axis, remainingAngle) * q_new` each frame. On a 60-bone character, inertialization cuts transition CPU time by **50%–70%** and handles rapid interruption chains with zero blend-stack explosion.
+For bone rotations, convert the quaternion delta `q_diff = q_old * conjugate(q_new)` into an axis-angle `(axis, angle)`, inertialize the scalar `angle` with `InertialChannel`, and compose `angleAxis(axis, remainingAngle) * q_new` each frame. During a transition only one set of clips is evaluated instead of two, and a new interruption starts from the pose on screen, so blends never pile up.
 
 ---
 
 ## Analytical two-bone IK (Law of Cosines + Pole Vector)
 
-For humanoid arms and legs (`Hip A -> Knee B -> Ankle C` with fixed bone lengths `L1 = |B - A|` and `L2 = |C - B|`), iterative solvers are overkill. The triangle `(A, B, Target T)` has a **closed-form analytical solution** running in ~30 nanoseconds:
+For humanoid arms and legs (`Hip A -> Knee B -> Ankle C` with fixed bone lengths `L1 = |B - A|` and `L2 = |C - B|`), iterative solvers are overkill. The triangle `(A, B, Target T)` has a **closed-form analytical solution** (the code below took about 20 nanoseconds per limb on a desktop CPU):
 
 1. Clamp distance `d = |T - A|` into `[|L1 - L2| + eps, L1 + L2 - eps]` so `acos` never hits `NaN` or hyperextends.
 2. Solve the interior hip angle `alpha` (between `A -> T` and `A -> B`) using the **Law of Cosines**:
@@ -233,16 +233,16 @@ void solveTwoBoneIK(Vec3 rootA, float L1, float L2, Vec3 targetT, Vec3 poleWorld
 
 When a spine, tail, dragon neck, or robotic arm has 4–20 joints, analytical geometry no longer exists, and Jacobian pseudoinverse IK requires expensive SVD/matrix solves per iteration.
 
-**FABRIK** (Forward And Backward Reaching Inverse Kinematics, Aristidou & Lasenby 2011) operates directly on joint positions in **`O(N)` per iteration** and typically converges to `< 1 mm` error in **3–6 iterations**:
+**FABRIK** (Forward And Backward Reaching Inverse Kinematics, Aristidou & Lasenby 2011) operates directly on joint positions in **`O(N)` per iteration**. For random targets within reach, the code below came within a thousandth of the chain's length after about 3 iterations with 5 joints, 5 with 10 joints and 9 with 20 joints:
 
 1. **Backward pass (end-to-root):** Snap `p[N-1] = target`. For `i = N-2` down to `0`, pull `p[i]` along the ray from `p[i+1]` to `p[i]` at exact bone length `L[i]`.
-2. **Forward pass (root-to-end):** Snap `p[0] = rootAnchor`. For `i = 1` to `N-1`, project `p[i]` from `p[i-1]` at length `L[i-1]`, **clamping the new bone direction into a cone of half-angle `maxConeAngle` around the parent bone's direction** so tails and spines never fold backward through themselves.
+2. **Forward pass (root-to-end):** Snap `p[0] = rootAnchor`. For `i = 1` to `N-1`, project `p[i]` from `p[i-1]` at length `L[i-1]`, **clamping the new bone direction into a cone of half-angle `maxConeAngle` around the parent bone's direction** so tails and spines never fold backward through themselves. A tight cone also puts targets close to the root out of reach, and then the chain stops short.
 
 ```cpp
 #include <vector>
 
 void solveFABRIK(std::vector<Vec3>& joints, const std::vector<float>& lengths,
-                 Vec3 target, float maxConeCos, int maxIters = 6, float tol = 1e-3f) {
+                 Vec3 target, float maxConeCos, int maxIters = 12, float tol = 1e-3f) {
     const int n = static_cast<int>(joints.size());
     if (n < 2) return;
 

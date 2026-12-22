@@ -29,8 +29,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Design the trim sheet first: fixed strip heights in a power-of-two layout, each strip tileable horizontally, with matching albedo, normal and roughness. Model pieces so their UVs run along one strip with U unbounded (tile) and V inside the strip, at the project texel density. Keep one or two shared materials per kit. Add variation with vertex color, decals and a small set of unique hero textures.
 
-- **Unity:** Share one material per trim sheet so the SRP Batcher can batch all pieces; set texture Wrap Mode U to Repeat and keep padding between strips for mips.
-- **Unreal:** Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check mip bleeding with the Mip Level view.
+- **Unity:** Share one material per trim sheet, so copies of the same piece can be drawn together (GPU Resident Drawer) and textures are switched less often; set texture Wrap Mode U to Repeat and keep padding between strips for mips.
+- **Unreal:** Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check for strips that bleed with the Mip Level selector in the Texture Editor.
 - **Godot:** Share one StandardMaterial3D, enable texture repeat, and leave padding rows between strips so lower mips do not mix them.
 
 ## Traps
@@ -48,4 +48,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Ultimate Trim: Texturing Techniques of Sunset Overdrive](https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques) (Morten Olsen (Insomniac Games), GDC 2015). A standard trim layout, a UV script and beveled normals used across an open-world city.
 - [Trimsheets](https://www.beyondextent.com/deep-dives/trimsheets) (Beyond Extent, deep dive). How trim sheets are laid out, modeled against and combined with decals.
 - [Texels Per Meter](https://cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/52199429) (Crytek, CRYENGINE 5 docs). The density target trims must match so pieces line up.
-- [UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). Tools for snapping UV strips onto a sheet.
+- [UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html) (Blender, manual). Tools for snapping UV strips onto a sheet.

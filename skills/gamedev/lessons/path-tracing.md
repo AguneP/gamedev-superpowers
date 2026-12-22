@@ -22,13 +22,13 @@ Don't ship a path tracer as the main real-time mode, and don't write one in-hous
 
 ## Targets and checks
 
-Run a convergence test: render at 16, 64, 256 and 1024 samples and measure error against a 4096-sample reference; each 4x in samples should halve the error. Run a white-furnace test: a white diffuse sphere in a uniform white environment must render as 1.0 within 0.01. Assert that accumulation resets when the camera or a light moves, and count fireflies (pixels over 10x the median). Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Run a convergence test: render at 16, 64, 256 and 1024 samples and measure error against a 4096-sample reference; use independent seeds and compare RMS errors over many trials. Expect about half the standard error per quadrupling with finite variance, until reference noise matters. Compare mean brightness with and without explicit light sampling. Run a white-furnace test: a white diffuse sphere in a uniform white environment must render as 1.0 within 0.01. Assert that accumulation resets when the camera or a light moves, and count fireflies (pixels over 10x the median). Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (with MIS against BRDF sampling), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.
+Write a path tracer for the reference/photo mode: per pixel, trace a camera ray, at each hit do next-event estimation to one light chosen by power (including selection probability in the solid-angle PDF, the surface cosine in the numerator and complementary MIS weights for light samples and BRDF hits on emitters), sample the next direction from the BRDF, apply Russian roulette after 3 bounces, accumulate progressively while the camera is still, and reset on any change. For real-time, use ReSTIR DI for direct lighting with temporal and spatial reuse at 1 spp, and feed the result plus albedo, normal, depth and motion vectors to a denoiser.
 
 - **Unity:** HDRP Path Tracing override: progressive, accumulates while the camera is still; intended for reference and cinematics, with the OptiX/OIDN denoisers available.
 - **Unreal:** The Path Tracer viewport/MRQ mode is an offline-quality reference that accumulates samples; real-time games instead use Lumen or RTXDI/ReSTIR via the NVIDIA plugins.

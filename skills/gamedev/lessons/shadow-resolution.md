@@ -15,15 +15,15 @@ Use one map for a small fixed arena if the smallest required shadow already reso
 
 ## Targets and checks
 
-Measure near texel size, seam movement under a slow pan and caster work with wind on and off. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Track a stationary fence shadow in world space during a slow pan. Check for crawl between texel steps, jumps across split boundaries and missing shadows from off-camera posts. Log near texel pitch and caster draws. With virtual maps compare Cached Page visualization and GPU time with wind on and off. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Fit stable light-space bounds to each split, snap the origin to a texel and blend across split boundaries. Compare caster draws with virtual page requests and invalidations on an equivalent camera route.
+Split positive camera depth between the near plane and shadow distance. Blend uniform and logarithmic split positions. Fit each slice in light space with stable extent, include off-camera casters that can reach it and snap the center to the texel pitch. Overlap neighboring slices and blend their shadow results across the overlap. For virtual maps compare requested, cached and invalidated pages along the same route.
 
-- **Unity:** Compare URP cascade splits and shadow distance.
+- **Unity:** In the URP Asset under Shadows compare Max Distance, Cascade Count and the split controls.
 - **Unreal:** Use Virtual Shadow Map cache visualization and inspect moving casters.
 - **Godot:** Tune DirectionalLight3D split distances and blend splits.
 

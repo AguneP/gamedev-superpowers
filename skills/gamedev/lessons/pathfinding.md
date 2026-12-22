@@ -18,15 +18,26 @@ Use it for units that go to different places on a grid, a set of waypoints or a 
 
 Do not write A* when the engine has navigation (navmesh, AStarGrid2D, Detour): use that first. Do not search on open ground with no walls (walk straight), and do not run one search per unit when hundreds of units share a goal (use a flow field). Do not search every frame for unreachable goals or for every unit at once; cap searches per frame. Signs that you need your own: units on a tile map or waypoint graph with different goals and no engine navmesh.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Data structures: hash maps and allocation per search cost more than the search. Flat arrays made the same searches about three times faster in our test.
+- The estimate and its tie-break: how many tiles are opened on open ground.
+- Map representation: a navmesh or a coarser level on top has far fewer nodes than a fine grid.
+- How many searches run: cap them per frame, share one flow field when many units have the same goal, and never repeat a failed search.
+- Unreachable goals: each one floods everything the unit can reach. Check connected areas first.
+- Smoothing: zigzags come from following tile centers, not from the search.
+
 ## Targets and checks
 
-On 100 random grids compare your path length to a plain Dijkstra and assert they are equal, never longer. For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath. Runnable recipes: [performance](../../game-verify/performance.md).
+On 100 random grids compare your path length to a plain Dijkstra and assert they are equal (within 0.01 % if the estimate has a 1.0001 tie-breaker). For an unreachable goal assert it returns 'no path' quickly, within a node cap and about 1 ms. On a 256 by 256 worst-case map print nodes expanded and ms per search, and assert it fits the budget or is sliced across frames. With 200 units assert searches per frame stay under the cap. Check a path does not cut between two diagonal walls and that closing a door triggers a repath. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep the tiles to visit in a priority queue ordered by cost so far plus estimate. Use Manhattan distance for four directions and octile distance for eight. Store where each tile was reached from, stop when the goal comes out of the queue, and walk back through those links. Limit the number of searches per frame.
+Use the engine's navigation if it covers the case. Otherwise: keep the tiles to visit in a priority queue ordered by cost so far plus estimate. Use Manhattan distance for four directions and octile distance for eight. Refuse a diagonal step when either tile beside it is blocked. Store where each tile was reached from, stop when the goal comes out of the queue, and walk back through those links. Return an explicit 'no path' and do not search again for that goal until the map changes; label connected areas so an unreachable goal is refused without a search. Smooth the result (skip corners that have a clear line between their neighbors, or string pulling on a navmesh) before a unit follows it. Limit searches per frame, for example to 1 ms in total, and queue the rest. Reuse flat arrays between searches instead of allocating maps.
 
 - **Unity:** AI Navigation package (NavMeshSurface, NavMeshAgent, NavMesh.CalculatePath). Grid games: your own A* with a binary heap.
 - **Unreal:** Recast/Detour NavMesh (UNavigationSystemV1::FindPathToLocationSynchronously or async); Mass for crowds.
@@ -42,9 +53,9 @@ Graph search trades upfront precomputation and memory for faster routes across l
 
 - **Dijkstra's algorithm** (1959): Expand the lowest-cost frontier node first until the goal is reached; no directional guess. Cost: O(E log V). Good: guaranteed shortest path; finds distances to every reachable tile at once. Watch out: explores equally away from the goal, wasting work on single-target queries.
 - **A* (A-star)** (1968, SRI): Order frontier by cost-so-far g(n) plus an admissible heuristic h(n) toward the goal. Cost: far fewer nodes than Dijkstra. Good: optimal shortest path with a fraction of explored cells; standard game default. Watch out: grid A* still creates jagged paths and slows down on huge open maps.
-- **Jump Point Search (JPS)** (2011): Skip symmetric empty-space grid steps by jumping straight along corridors until a forced neighbor appears. Cost: 10–30× faster than grid A*. Good: exact same shortest path as A* on uniform-cost grids with tiny open lists. Watch out: uniform-cost grids only; breaks with weighted terrain like mud or roads.
+- **Jump Point Search (JPS)** (2011): Skip symmetric empty-space grid steps by jumping straight along corridors until a forced neighbor appears. Cost: 25–30× faster than plain A* on the paper's game maps. Good: exact same shortest path as A* on uniform-cost grids with tiny open lists. Watch out: uniform-cost grids only; breaks with weighted terrain like mud or roads.
 - **NavMesh + Funnel smoothing** (2000s → (Recast/Detour)): Run A* on a coarse mesh of walkable convex polygons, then pull the path taut through portal edges. Cost: very low (hundreds vs millions of nodes). Good: smooth natural 3D routes across bridges, ramps and open rooms; modern 3D standard. Watch out: dynamic obstacles need local carving or tile rebuilds.
-- **Flow fields (vector fields)** (2006 → (Supreme Commander 2)): Run one reverse Dijkstra from the goal and store a unit direction arrow in every cell for all agents to read. Cost: O(map) once, O(1) per agent. Good: scales to thousands of RTS or horde units sharing one destination. Watch out: memory grows with distinct goals; coarse around narrow doorways.
+- **Flow fields (vector fields)** (2006 → (Supreme Commander 2, 2010)): Run one reverse Dijkstra from the goal and store a unit direction arrow in every cell for all agents to read. Cost: O(map) once, O(1) per agent. Good: scales to thousands of RTS or horde units sharing one destination. Watch out: memory grows with distinct goals; coarse around narrow doorways.
 
 ## In VR
 

@@ -4,9 +4,8 @@
    "title": "Rigid Body Dynamics",
    "by": "NVIDIA PhysX",
    "why": "Inspect inertia, forces at positions and wake conditions.",
-   "kind": "doc",
-   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html",
-   "first": true
+   "kind": "docs",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
   },
   {
    "kind": "docs",
@@ -14,14 +13,23 @@
    "by": "Erin Catto",
    "year": 2024,
    "url": "https://box2d.org/documentation/md_simulation.html",
-   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+   "why": "States the engine's contract: a fixed time step (1/60 s is usual, with 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
   },
   {
    "title": "Architecture of Jolt Physics",
    "by": "Jolt Physics",
    "why": "Find the solver jobs, island building and sleeping rules.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://jrouwe.github.io/JoltPhysics/"
+  },
+  {
+   "kind": "article",
+   "title": "Physics in 3D",
+   "by": "Glenn Fiedler (Gaffer On Games)",
+   "year": 2004,
+   "url": "https://gafferongames.com/post/physics_in_3d/",
+   "why": "Goes from a moving point to a spinning cube in small steps: torque, angular momentum, inertia and orientation, each with a few lines of code.",
+   "first": true
   }
  ],
  "friction-restitution": [
@@ -32,14 +40,13 @@
    "year": 2006,
    "venue": "GDC 2006",
    "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf",
-   "why": "The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides.",
-   "first": true
+   "why": "The talk that defined the Box2D solver: apply one impulse per constraint, repeat, clamp the accumulated impulse, warm start. Short, and the reasoning for each choice is on the slides."
   },
   {
    "title": "Rigid Body Collision",
    "by": "NVIDIA PhysX",
    "why": "Compare broad phases and inspect the material rules for friction and bounce.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
   },
   {
@@ -48,7 +55,8 @@
    "by": "Erin Catto",
    "year": 2024,
    "url": "https://box2d.org/documentation/md_simulation.html",
-   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+   "why": "The sections on friction and restitution are a few paragraphs each: what each number means, how two materials combine and why slow hits do not bounce.",
+   "first": true
   }
  ],
  "integrators": [
@@ -112,7 +120,7 @@
    "by": "Erin Catto",
    "year": 2024,
    "url": "https://box2d.org/documentation/md_simulation.html",
-   "why": "States the engine's contract: a fixed time step (1/60 s or smaller, 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
+   "why": "States the engine's contract: a fixed time step (1/60 s is usual, with 4 sub-steps), why damping depends on the step at large values, and what sub-stepping buys."
   },
   {
    "kind": "code",
@@ -131,7 +139,7 @@
    "title": "Rigid Body Dynamics",
    "by": "NVIDIA PhysX",
    "why": "Inspect inertia, forces at positions and wake conditions.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
   }
  ],
@@ -140,16 +148,16 @@
    "title": "Box2D revolute_joint.c",
    "by": "Box2D",
    "why": "Inspect anchor, motor and angular limit impulses separately.",
-   "kind": "source",
-   "url": "https://github.com/erincatto/box2d/blob/main/src/revolute_joint.c",
-   "first": true
+   "kind": "code",
+   "url": "https://github.com/erincatto/box2d/blob/main/src/revolute_joint.c"
   },
   {
    "title": "Joints",
    "by": "NVIDIA PhysX",
    "why": "Compare joint frames, allowed degrees of freedom, drives and limits.",
-   "kind": "doc",
-   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/Joints.html"
+   "kind": "docs",
+   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/Joints.html",
+   "first": true
   },
   {
    "kind": "talk",
@@ -248,15 +256,6 @@
    "book": "gea3",
    "where": "Ch. 13 Collision and Rigid Body Dynamics",
    "why": "Where constraints and the solver sit in the whole engine, from contact points to joints."
-  },
-  {
-   "title": "Position Based Dynamics",
-   "by": "Matthias Müller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
-   "why": "Derive position projections and velocity reconstruction from the original workshop paper.",
-   "kind": "paper",
-   "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf",
-   "year": 2006,
-   "venue": "VRIPHYS 2006"
   }
  ],
  "simulation-islands": [
@@ -264,7 +263,7 @@
    "title": "Simulation Islands",
    "by": "Erin Catto",
    "why": "See why static ground must not join independent piles and how islands split.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://box2d.org/posts/2023/10/simulation-islands/",
    "first": true
   },
@@ -280,21 +279,21 @@
    "title": "Architecture of Jolt Physics",
    "by": "Jolt Physics",
    "why": "Find the solver jobs, island building and sleeping rules.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://jrouwe.github.io/JoltPhysics/"
   },
   {
    "title": "Rigid Body Dynamics",
    "by": "NVIDIA PhysX",
    "why": "Inspect inertia, forces at positions and wake conditions.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyDynamics.html"
   },
   {
    "title": "About Havok Physics for Unity",
    "by": "Unity",
    "why": "Compare the Havok backend with Unity Physics before assuming the same behavior.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://docs.unity3d.com/Packages/com.havok.physics@1.3/manual/index.html"
   }
  ],
@@ -376,11 +375,11 @@
  ],
  "cloth-simulation": [
   {
-   "title": "Cloth Simulation",
+   "title": "Cloth Simulation (live demo)",
    "by": "Matthias Müller",
-   "why": "Read the actual cloth topology, substep and constraint loops in the browser demo.",
-   "kind": "source",
-   "url": "https://raw.githubusercontent.com/matthias-research/pages/master/tenMinutePhysics/14-cloth.html",
+   "why": "Drag a sheet around in the browser, then view the page source: the mesh, the substeps and both constraints are in one short file.",
+   "kind": "interactive",
+   "url": "https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.html",
    "first": true
   },
   {
@@ -416,7 +415,7 @@
    "title": "Unbreakable Soft Body Simulation with XPBD",
    "by": "Matthias Müller",
    "why": "Follow a tetrahedron’s volume constraint and the relation between simulation and display meshes.",
-   "kind": "doc",
+   "kind": "docs",
    "url": "https://matthias-research.github.io/pages/tenMinutePhysics/10-softBodies.pdf",
    "first": true
   },
@@ -424,7 +423,7 @@
    "title": "Jolt SoftBodyMotionProperties.cpp",
    "by": "Jolt Physics",
    "why": "Inspect the order of soft-body integration, constraints and collisions.",
-   "kind": "source",
+   "kind": "code",
    "url": "https://raw.githubusercontent.com/jrouwe/JoltPhysics/master/Jolt/Physics/SoftBody/SoftBodyMotionProperties.cpp"
   },
   {

@@ -20,15 +20,15 @@ The budget is a planning tool, not a technique, so do not use it to justify shav
 
 ## Targets and checks
 
-On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms and check it sums to the budget; report which side is slower and re-measure the same scene after each change. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
+On the slowest device you support, in a packaged build with vsync off, log CPU ms and GPU ms per frame for 60 s over a repeatable path (Unity FrameTimingManager, Unreal `stat unit`, Godot Visual Profiler). Print median, p99 and worst frame. Assert p99 is below the target minus about 10% headroom (about 15 ms for 60 Hz) and that no frame exceeds 2x the median. Print a per-system table in ms for each side and check that it adds up to the measured CPU or GPU time, so that nothing is missing; report which side is slower and re-measure the same scene after each change. Runnable recipes: [feel](../../game-verify/feel.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Pick a target frame time and split it between systems, leaving about 10% free. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.
+Pick a target frame time and split it between systems, leaving about 10% free, and about 35% on phones so that they stay cool. Measure the CPU and the GPU separately on the slowest machine you support. Record the 99th percentile as well as the average. Fix the side that finishes last, change one thing, and measure the same scene again.
 
-- **Unity:** Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times in builds.
+- **Unity:** Profiler + Frame Debugger; ProfilerMarker / ProfilerRecorder in code; FrameTimingManager for CPU/GPU frame times, with Frame Timing Stats switched on in the Player settings for release builds. Its results arrive four frames late.
 - **Unreal:** `stat unit` / `stat unitgraph` (Game, Draw, GPU, RHIT), `stat gpu`, Unreal Insights with -trace=default,counters. `DumpTicks` lists every ticking actor and component. Add your own scopes with SCOPE_CYCLE_COUNTER or SCOPED_NAMED_EVENT. Profile a packaged build, not the editor.
 - **Godot:** Debugger > Profiler and Visual Profiler; Performance.get_monitor() for in-game overlays.
 
@@ -45,6 +45,7 @@ Budgets are 11.1 ms at 90 Hz and 8.3 ms at 120 Hz, for two views, and missing on
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Myths and Misconceptions of Frame Pacing](https://www.youtube.com/watch?v=n0zT8YSSFzw) (Alen Ladavac (Croteam), 2019). Why a steady average frame time can still stutter: present timing, frame pacing and what to measure. From Croteam, who studied it in depth.
+- [Best practices for profiling game performance](https://unity.com/how-to/best-practices-for-profiling-game-performance) (Unity). Starts with the frame budget: why milliseconds beat frames per second, how to tell which side is late, and how much room a phone needs to stay cool.
 - [Game Engine Architecture, 3rd ed.](https://www.gameenginebook.com/) (Jason Gregory (Naughty Dog), 2018, Ch. 10 Tools for Debugging and Development and Ch. 8 The Game Loop). How a real engine splits a frame, measures it and budgets each subsystem.
 - [Tracy Profiler](https://github.com/wolfpld/tracy) (Bartosz Taudul, 2025). Free frame profiler with CPU/GPU zones, used in many shipped engines; its manual is a good primer on instrumenting a frame.
 - [Unity Manual — Profiler overview](https://docs.unity3d.com/Manual/Profiler.html) (Unity, 2024). Where to look first in Unity: CPU main/render thread, GPU module, ProfilerMarker for your own code.

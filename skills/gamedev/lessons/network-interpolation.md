@@ -42,13 +42,13 @@ From [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolat
 
 ## Targets and checks
 
-Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Record a remote entity's position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
+Run with simulated 150 ms latency, 30 ms jitter and 2% loss at a 20 Hz send rate. Move a remote entity at constant speed, record its position every rendered frame for 10 s and assert the largest frame-to-frame step is under 2x the median step (no snapping). Count frames with an empty buffer (extrapolating) and assert they are under 1%, and that extrapolation never exceeds the cap (250 ms). Assert the render delay equals your configured value within one frame. Teleport an entity and assert nothing is blended across the jump. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Buffer snapshots by server timestamp. Subtract transit and a jitter allowance from estimated server time once. Blend the two positions around that target and use spherical interpolation for rotations. If the newer sample is missing, hold or extrapolate briefly. This demo caps prediction at 250 ms.
+Buffer snapshots by server timestamp and draw remote objects at estimated server time minus transit minus an interpolation delay. Start the delay at three send intervals plus 20 to 30 ms for jitter (about 130 ms at 30 Hz, 180 ms at 20 Hz) and shorten it only when measured loss allows it. Each frame find the two snapshots around that render time, blend positions linearly (or with a Hermite spline when velocity is sent) and rotations with a spherical interpolation. If the newer snapshot is missing, extrapolate for at most 250 ms and then hold. Keep the render clock smooth: correct drift by running it slightly faster or slower, never by jumping. Flag teleports and clear the buffer when one arrives.
 
 - **Unity:** Netcode for GameObjects: NetworkTransform interpolation (and its buffer settings); Netcode for Entities: GhostAuthoring interpolated vs predicted ghosts.
 - **Unreal:** Character movement smooths simulated proxies (NetworkSmoothingMode = Exponential/Linear); Network Prediction plugin for custom pawns.
@@ -64,8 +64,8 @@ Multiplayer synchronization architectures trade input responsiveness, bandwidth,
 
 - **Deterministic lockstep** (1990s → (RTS)): Send only player inputs; every peer runs an identical fixed-point simulation at the same tick. Cost: tiny bandwidth, input delay = RTT. Good: scales to thousands of RTS units with kilobytes per second. Watch out: one slow peer stalls everyone; floating-point desync bugs are ruthless.
 - **Rollback netcode (GGPO)** (2006 → (fighting games)): Predict remote inputs locally with zero delay; if a real input disagrees, rewind state and fast-forward. Cost: extra CPU resimulation. Good: crisp local feel in frame-tight 1v1 fighting and action games. Watch out: requires fast, deterministic snapshot save/restore; heavy for large player counts.
-- **Server-authoritative snapshots + interpolation** (1999 → (Quake III, Source)): Server simulates truth and broadcasts world snapshots; clients render remote entities ~100 ms in the past. Cost: moderate bandwidth, smooth remote motion. Good: cheat-resistant, immune to packet jitter for remote actors. Watch out: local player feels sluggish unless paired with client-side prediction.
-- **Client-side prediction + lag compensation** (2000 → (Counter-Strike, Overwatch)): Predict own movement immediately, reconcile against server snapshots, and rewind server hitboxes on shots. Cost: server history buffers + shared move code. Good: responsive FPS/action controls even at 80–120 ms ping. Watch out: high-ping shooters can hit targets who already ducked behind cover locally.
+- **Server-authoritative snapshots + interpolation** (1999 → (Quake III, Source)): Server simulates truth and broadcasts world snapshots; clients render remote entities ~100 ms in the past. Cost: moderate bandwidth, smooth remote motion. Good: cheat-resistant, hides ordinary packet jitter for remote actors. Watch out: local player feels sluggish unless paired with client-side prediction.
+- **Client-side prediction + lag compensation** (1996 → (QuakeWorld), with hit rewind since Half-Life): Predict own movement immediately, reconcile against server snapshots, and rewind server hitboxes on shots. Cost: server history buffers + shared move code. Good: responsive FPS/action controls even at 80–120 ms ping. Watch out: high-ping shooters can hit targets who already ducked behind cover locally.
 
 ## In VR
 

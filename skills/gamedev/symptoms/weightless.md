@@ -32,14 +32,15 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - the simulation explodes when i make a spring stiffer: [Numerical integration](../lessons/integrators.md)
 - stiffness changes when i change the frame rate: [Constraints and solvers](../lessons/constraint-solvers.md)
-- An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles: [Position-based dynamics and XPBD](../lessons/position-based-dynamics.md)
+- my rope gets stiffer when I raise the solver iterations; An isolated XPBD spring still stiffens on every extra pass; A rope gets stiffer when physics frequency doubles: [Position-based dynamics and XPBD](../lessons/position-based-dynamics.md)
 
 ## Animation
 
 - feet slide on the ground when the character walks: [Root motion and motion warping](../lessons/root-motion.md)
 - feet slide or skate after retargeting: [Animation retargeting](../lessons/retargeting.md)
-- feet float or sink on stairs and slopes; tail, ears or head follow too stiffly or with no overshoot: [Procedural animation and foot placement](../lessons/procedural-animation.md)
-- cloth looks stiff at low frame rate and floppy at high frame rate: [Secondary motion: spring bones, cloth and hair](../lessons/secondary-motion.md)
+- feet float or sink on stairs and slopes: [Procedural animation and foot placement](../lessons/procedural-animation.md)
+- hair, tail or ears are stiff or have no bounce when the character moves; cloth looks stiff at low frame rate and floppy at high frame rate: [Secondary motion: spring bones, cloth and hair](../lessons/secondary-motion.md)
+- feet slide or tremble only in the build, not in the DCC tool: [Animation compression](../lessons/animation-compression.md)
 - mocap locomotion looks great in the clip but stiff in game: [Motion matching](../lessons/motion-matching.md)
 
 ## Gameplay systems

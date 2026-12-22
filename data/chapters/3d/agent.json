@@ -1,65 +1,92 @@
 {
  "triangle-to-pixel": {
-  "prompt": "Expose vertex, clip, coverage and depth views of one opaque draw. Clip before dividing by w. Clear depth once per view and compare both draw orders.",
+  "prompt": "Draw opaque meshes with depth write on and a nearer-wins depth test (LESS, or GREATER under reversed-Z), and clear depth to the far value once per view. Let the GPU clip in clip space, before the divide by w. Never drop a triangle because one corner is outside. Add wireframe and depth debug views, so a missing or hidden surface can be traced to one stage: vertex transform, culling, coverage or depth test.",
   "symptoms": [
-   "triangles pop at the edge of the viewport",
-   "hidden surfaces draw through opaque meshes"
+   "mesh disappears at the edge of the screen while part of it should still show",
+   "objects behind a wall draw in front of it",
+   "model looks inside out"
   ],
   "engines": {
-   "unity": "Inspect the mesh and depth state in Frame Debugger.",
-   "unreal": "Compare wireframe and SceneDepth in the same view.",
-   "godot": "Compare wireframe and depth output on the same Camera3D."
+   "unity": "Frame Debugger shows each draw with its ZWrite and ZTest state. If the draw is missing, the mesh was culled: fix Renderer.bounds, or turn on SkinnedMeshRenderer.updateWhenOffscreen.",
+   "unreal": "Compare the Wireframe view with Buffer Visualization > Scene Depth. The console command FreezeRendering keeps the culled set so you can fly around it. Raise Bounds Scale on a mesh that moves its vertices in the material.",
+   "godot": "Set the viewport debug draw to wireframe or overdraw. Raise GeometryInstance3D.extra_cull_margin for a mesh displaced in the vertex shader. A transparent material does not write depth unless depth_draw_mode says so."
   },
   "vr": "Clip against each eye’s own projection.",
-  "avoid": "Use sprite order for a purely ordered 2D interface.",
-  "verify": "Reverse two opaque draws and diff the overlap away from equal depths.",
+  "avoid": "Do not write clipping or rasterization yourself in an engine: the GPU does both. Skip the depth buffer only for a 2D interface with a fixed draw order, and use sprite order there.",
+  "verify": "Draw two overlapping opaque meshes in both orders and diff the frames: only pixels with equal depth may change. Move a large triangle until one corner leaves the screen and confirm that the part inside still fills.",
   "terms": [
    "graphics pipeline",
    "clip space",
    "depth test",
    "rasterizer"
+  ],
+  "levers": [
+   "Mesh bounds: a skinned or displaced mesh with bounds that are too small is culled while part of it is on screen.",
+   "Depth write and test: a transparent or custom material that skips either one shows through other surfaces.",
+   "Render queue: transparent objects sort by their center, so two large ones can draw in the wrong order.",
+   "Face culling: reversed winding or a negative scale shows the inside of the model.",
+   "Near plane: it cuts away anything closer to the camera than its distance."
   ]
  },
  "camera-projection": {
-  "prompt": "Render the same transforms with perspective and orthographic cameras. Expose vertical FOV and orthographic span independently. Preserve aspect ratio on resize.",
+  "prompt": "Use a perspective camera for a view with depth and an orthographic one where size must not change with distance. Start from a vertical field of view of about 60 degrees. Convert a horizontal value with vertical = 2 * atan(tan(horizontal / 2) / aspect), so 90 degrees at 16:9 is about 59 degrees vertical. For a map, set the orthographic span to tiles shown times tile size. On resize keep the vertical value in landscape and the horizontal one in portrait. Expose both controls separately.",
   "symptoms": [
    "map tiles shrink in the distance",
-   "matching vertical field of view across cameras"
+   "objects near the edge of the screen look stretched",
+   "the same FOV number looks different in another engine",
+   "view looks zoomed in on ultrawide or portrait screens"
   ],
   "engines": {
-   "unity": "Set Camera.fieldOfView or twice orthographicSize for the vertical span.",
-   "unreal": "Check CameraComponent projection mode and the FOV axis before matching shots.",
-   "godot": "Check Camera3D.keep_aspect when matching fov and size."
+   "unity": "Camera.fieldOfView is the vertical angle. An orthographic camera shows 2 * orthographicSize world units from top to bottom.",
+   "unreal": "CameraComponent FieldOfView is the horizontal angle and OrthoWidth the horizontal span. The Aspect Ratio Axis Constraint decides which axis keeps its value when the window changes shape.",
+   "godot": "Camera3D.fov is vertical while keep_aspect is KEEP_HEIGHT, the default. In orthogonal mode size is the full span on that axis, not half of it as in Unity."
   },
   "vr": "Keep headset projections supplied by the runtime. Test lens changes on a monitor.",
-  "avoid": "Use the existing projection for HUD elements anchored to a visible actor.",
+  "avoid": "Do not fake a map with a narrow lens far away: distant tiles still come out smaller. Do not add a second camera for markers over visible actors. Project the point with the existing one (Unity WorldToScreenPoint, Unreal ProjectWorldToScreen, Godot unproject_position).",
   "verify": "Measure two equal upright targets at twice the view depth. Expect half the perspective height and equal orthographic heights.",
   "terms": [
    "FOV",
    "orthographic camera",
    "perspective projection",
    "frustum"
+  ],
+  "levers": [
+   "Field of view: how much fits, how small distant targets get and how far the edges stretch.",
+   "Camera distance: the size of near objects relative to far ones.",
+   "Locked axis: which side gains or loses view when the window changes shape.",
+   "Orthographic span: the scale of a map, with no effect on relative size.",
+   "Camera pitch: how much of the ground and horizon shows, often mistaken for a field of view problem.",
+   "Near and far planes: clipping and depth precision, not framing."
   ]
  },
  "coordinate-spaces": {
-  "prompt": "Transform the local socket point once through its parent. Apply the inverse camera transform before projection. Keep direction vectors free of translation. Test after animation updates.",
+  "prompt": "Store the attach point in the bone's local space. After animation has updated this frame, multiply it by the bone's world transform once. Apply translation to positions and leave it out for directions. Take world to view with the inverse of the camera transform, then project. Either parent the effect to the bone or copy its world position every frame, never both.",
   "symptoms": [
    "attached effects drift on turns",
-   "a socket moves twice with its parent"
+   "a socket moves twice with its parent",
+   "effect trails one frame behind the hand",
+   "effect spawns at the world origin"
   ],
   "engines": {
-   "unity": "Compare TransformPoint with TransformDirection on the hand transform.",
-   "unreal": "Read the socket transform in the requested space before attaching effects.",
-   "godot": "Use Node3D.to_global for a point and Basis for a direction."
+   "unity": "Parent to the bone (Animator.GetBoneTransform on a humanoid). TransformPoint for a position, TransformDirection for a direction. Read bones in LateUpdate, after animation.",
+   "unreal": "AttachToComponent with a socket name, or GetSocketTransform(Name, RTS_World). Read it after the mesh has ticked (AddTickPrerequisiteComponent), or the value is one frame old.",
+   "godot": "A BoneAttachment3D with bone_name set follows an animated bone. Use Node3D.to_global for a point and global_basis * v for a direction."
   },
   "vr": "Share one world anchor and project it per eye.",
   "avoid": "Keep an effect parented locally if no world query needs the position.",
-  "verify": "Rotate the parent 90°, move it 2 m, then move only the camera. Log socket error in world units.",
+  "verify": "Rotate the parent 90°, move it 2 m, then move only the camera. The distance between the effect and the socket must stay under 0.001 m in all three steps, and the camera move must not change either world position.",
   "terms": [
    "model matrix",
    "local to world",
    "view matrix",
    "socket transform"
+  ],
+  "levers": [
+   "Space of the stored offset: a world-space offset ignores every turn of the parent.",
+   "Update order: reading the bone before animation gives last frame's position.",
+   "Number of parents: a parented effect that also copies the position moves twice.",
+   "Non-uniform scale on a parent: it skews and stretches everything below it.",
+   "Particle simulation space: local particles follow the hand, world ones stay behind it."
   ]
  },
  "normals": {
@@ -67,12 +94,13 @@
   "symptoms": [
    "bounces go the wrong way",
    "character can walk up walls or slides off gentle slopes",
-   "lighting looks faceted or inverted"
+   "lighting looks faceted or inverted",
+   "part of the mesh is black or see-through"
   ],
   "engines": {
    "unity": "RaycastHit.normal / ContactPoint.normal; Vector3.Reflect. CharacterController.slopeLimit (degrees) and Rigidbody ground checks: `Vector3.Dot(n, Vector3.up) > 0.7f`.",
    "unreal": "FHitResult::ImpactNormal (surface) vs Normal (of the swept shape). CharacterMovementComponent::SetWalkableFloorAngle (default ≈44.77°). FMath::GetReflectionVector.",
-   "godot": "CharacterBody3D.floor_max_angle, is_on_floor(), get_floor_normal(). Vector3.bounce()/reflect()."
+   "godot": "CharacterBody3D.floor_max_angle (radians, 45 degrees by default), is_on_floor(), get_floor_normal(). Use Vector3.bounce(normal) for a bounce and slide(normal) for a wall slide. Vector3.reflect() is a different operation from reflect in other engines."
   },
   "vr": "Walkable-slope rules matter for artificial locomotion and teleport targets: validate the teleport hit normal so players can't land on walls.",
   "avoid": "Don't write normal-recalculation or shader code before checking the import settings: most normal problems are fixed in the mesh or the import (recalculate or smooth by angle, flip faces, apply scale). Don't hand-roll slope checks with a dot product when the character controller already exposes a floor angle and floor normal (Godot `floor_max_angle`, Unreal walkable floor angle, Unity `slopeLimit`); set that and test it. On stairs and noisy mesh colliders a single ray's normal flickers, so use a capsule or sphere cast, or several rays, before trusting it.",
@@ -90,19 +118,28 @@
    "walkable slope",
    "wall or floor",
    "flipped normals"
+  ],
+  "levers": [
+   "Import settings: smoothing angle and recalculated normals decide whether the light looks faceted.",
+   "Face winding: a flipped face or a negative scale turns the normal inward.",
+   "Normal matrix: non-uniform scale tilts normals unless you use the inverse transpose.",
+   "Collision mesh: movement reads its normals, not those of the visible mesh.",
+   "Slope limit: the angle at which ground turns into wall.",
+   "Probe shape: a single ray hits edges and seams that a capsule or sphere cast glides over."
   ]
  },
  "billboarding": {
-  "prompt": "For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. In VR, turn toward the head position and ignore head roll.",
+  "prompt": "For labels, copy the camera's world rotation to the quad after the camera has moved this frame. For trees and character sprites, take the direction to the camera, remove its vertical part and turn around the up axis only. Check which side of your card is visible, +Z or -Z, before you compute the yaw. When the camera is almost straight above, keep the last yaw. In VR, turn toward the head position and ignore head roll.",
   "symptoms": [
    "health bars or name tags unreadable from some angles",
    "trees made of quads look flat or turn edge-on",
-   "sprites roll strangely"
+   "sprites roll strangely",
+   "labels lag or wobble when the camera turns"
   ],
   "engines": {
    "unity": "Simplest: `transform.rotation = cam.transform.rotation` in LateUpdate. Axial: rotate only around Y. Particles: Renderer > Render Mode = Billboard / Vertical Billboard.",
    "unreal": "MaterialBillboardComponent, or camera-facing via World Position Offset in the material. Niagara sprites have Facing Mode and Alignment options.",
-   "godot": "BaseMaterial3D `billboard_mode` (Enabled / Y-Billboard / Particle). Label3D and Sprite3D have a `billboard` property."
+   "godot": "BaseMaterial3D `billboard_mode` (Enabled / Y-Billboard / Particle). Turn on `billboard_keep_scale`, or the scale of the node is lost. Label3D and Sprite3D have a `billboard` property."
   },
   "vr": "Face the camera POSITION (look-at), not the camera rotation, or labels roll when the player tilts their head. Stereo shows that billboards are flat within a few meters, so use real meshes or impostors for anything near.",
   "avoid": "Don't billboard anything the player can walk around, look straight down on or inspect up close: props, characters in a 3D game, thick foliage. A real mesh, or a sprite with several viewing angles, reads better. Don't build a billboard system for a handful of labels, because the engine already has one (Godot `billboard_mode`, Unity particle render mode, Unreal's widget component in screen space). For hundreds of health bars, use one batched or instanced draw or a screen-space UI layer instead of a script on every label.",
@@ -120,10 +157,19 @@
    "MaterialBillboardComponent",
    "health bar above head",
    "cylindrical billboard"
+  ],
+  "levers": [
+   "Update order: turning before the camera moves leaves every card one frame behind.",
+   "Axes allowed to turn: all of them for a label, only the vertical one for a tree.",
+   "Position or rotation: aiming at the camera position fans cards out, copying its rotation keeps them parallel.",
+   "Screen size: a minimum size in pixels keeps distant names readable.",
+   "Shading: a card lit by its own flat normal changes brightness as it turns.",
+   "Shadows: a card facing the camera can be edge-on to the sun and lose its shadow.",
+   "Sorting: transparent cards sort by center and pop where they overlap."
   ]
  },
  "fragment-shader": {
-  "prompt": "Write the effect as a function of the UV coordinate and a time value. Pass speed, scale and colors in as uniforms so an artist can change them without a recompile. Keep UVs in 0 to 1, animate by offsetting them, and use smoothstep where a hard edge would show jagged pixels.",
+  "prompt": "Write the effect as a function of the UV coordinate and a time value. Pass speed, scale and colors in as uniforms so an artist can change them without a recompile. Animate by offsetting the UVs and wrap them with fract or a repeating sampler. Wrap time at a whole cycle. Soften a computed edge with smoothstep(edge - w, edge + w, x) where w = fwidth(x), so it stays one pixel wide at any distance.",
   "symptoms": [
    "effect needs per-pixel animation (dissolve, scrolling, tint)",
    "GPU time dominated by pixel cost",
@@ -150,10 +196,19 @@
    "Custom node",
    "uniform",
    "Godot shading language"
+  ],
+  "levers": [
+   "Pixels covered: cost grows with the area on screen and the render resolution.",
+   "Overdraw: each transparent layer pays for the same pixel again.",
+   "Texture reads: count and size often matter more than arithmetic.",
+   "Edge width: a fixed step or smoothstep shimmers when the pattern shrinks.",
+   "Where it runs: a slowly changing value is cheaper in the vertex shader or in a texture.",
+   "Pixel or UV units: an effect measured in pixels changes size with resolution.",
+   "Time precision: a clock that grows for hours makes the motion stutter."
   ]
  },
  "shadow-maps": {
-  "prompt": "Start with one depth map and a fixed light. Sweep constant and slope-scaled bias on a ramp with a touching crate. Measure false shadow coverage and contact gap in pixels. Compare a small PCF kernel at the same resolution. For long sun views, test stable cascades under a slow pan.",
+  "prompt": "Use the engine's cascaded shadow maps for the sun. Start with one 2048 map per cascade, 4 cascades on desktop and 1 or 2 on mobile and VR, a shadow distance of 50 to 100 m and a filter radius of 1 to 2 texels. Keep each cascade the same size while the camera turns and snap it to whole texels. Offset the lookup along the geometric normal by texelSize * (0.5 + (filterRadius + 0.5) * sin(angle between normal and light)), with filterRadius in texels, and add a constant bias of two depth steps. Tune on a ramp with a crate touching it: stop at the smallest offset that clears the stripes. Give shadows only to the lights that need them.",
   "symptoms": [
    "stripes or moiré on lit surfaces (shadow acne)",
    "shadows float away from objects (peter-panning)",
@@ -161,9 +216,9 @@
    "shadow edges shimmer when the camera turns"
   ],
   "engines": {
-   "unity": "Light → Shadows: Depth Bias, Normal Bias; URP asset: Cascade Count, Shadow Resolution, Soft Shadows.",
+   "unity": "URP asset: Max Distance, Cascade Count, Main Light Shadow Resolution (2048 by default), Soft Shadows, and Depth Bias and Normal Bias (1 and 1 by default). Set Bias to Custom on a light to override them.",
    "unreal": "Virtual Shadow Maps (default with Nanite) or cascaded shadow maps; Shadow Bias / Shadow Slope Bias per light. For VSM cost, find invalidations with the Shadow Casters view mode and cut moving casters and WPO (World Position Offset Disable Distance).",
-   "godot": "DirectionalLight3D: shadow_bias, shadow_normal_bias, directional_shadow_mode (PSSM 2/4 splits)."
+   "godot": "DirectionalLight3D: shadow_bias (0.1), shadow_normal_bias (2.0), directional_shadow_max_distance (100 m) and directional_shadow_mode (4 splits), with the defaults in brackets. Lower the distance before raising the shadow atlas size."
   },
   "vr": "Shadow passes render once for both eyes (they depend on the light, not the eye), but on Quest each cascade is expensive: use one or two cascades, short shadow distance and baked shadows for static geometry.",
   "avoid": "Do not make every light cast shadows: a point light can render six faces every update. Count shadow views and compare draw calls from the same camera before and after limiting dynamic casters. Skip real-time shadows for small fill lights, on low-end mobile (use a blob shadow or a decal), in unlit or 2D styles, and for static geometry that a lightmap can hold. Do not fix acne with one large constant bias; it causes peter-panning. Use the engine's cascades rather than writing your own. Check the capture for the shadow pass cost and the number of casters before tuning anything.",
@@ -181,10 +236,21 @@
    "soft shadows",
    "ray-traced shadows",
    "shadow cascades"
+  ],
+  "levers": [
+   "Shadow distance: halving it roughly doubles the texels per meter for free.",
+   "Resolution and cascade splits: the size of one texel near the camera.",
+   "Constant bias: removes stripes everywhere and lifts shadows off their casters.",
+   "Normal offset: removes stripes on slopes; it must grow with the filter radius.",
+   "Filter radius: softens blocky edges and needs more bias.",
+   "Texel snapping and a constant cascade size: stop edges from crawling.",
+   "Contact shadows: fill the small gap at the base of an object.",
+   "Casters: every light, cascade and cube face draws its casters again.",
+   "Culling: a caster outside the shadow volume loses its shadow."
   ]
  },
  "quaternions": {
-  "prompt": "Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. Normalize after many small updates. Show angles to people and convert on the way in and out.",
+  "prompt": "Store orientation as a unit quaternion. Combine turns by multiplying, in the order your engine documents. Blend with slerp, and flip the sign of one side when the dot product is negative, or the object turns the long way round. To turn smoothly toward a target, slerp by 1 - exp(-6 * dt) per frame and tune the 6. Normalize after every update that multiplies onto the last result. Show angles to people and convert on the way in and out.",
   "symptoms": [
    "rotation flips or spins the long way when interpolating",
    "gimbal lock at ±90° pitch",
@@ -193,7 +259,7 @@
   "engines": {
    "unity": "Quaternion.Slerp/Lerp already take the short path. Quaternion.Angle, Quaternion.LookRotation. Avoid feeding back transform.eulerAngles each frame.",
    "unreal": "FQuat (math) vs FRotator (Euler, editor-facing). FQuat::Slerp, FQuat::FindBetweenNormals. Combine with `A * B` (applies B first).",
-   "godot": "Quaternion.slerp(); Basis.get_rotation_quaternion(). Node3D.quaternion property."
+   "godot": "Quaternion.slerp() takes the short way, slerpni() does not. Normalize both inputs. Basis.get_rotation_quaternion(). Node3D.quaternion property."
   },
   "vr": "Every tracked pose (HMD, controllers) is a quaternion. Smooth or predict poses in quaternion space and never round-trip through Euler angles: the head goes past ±90° pitch more often than you would expect.",
   "avoid": "Don't convert a project to quaternions just because they are the textbook answer. A top-down or side-scrolling character, a door or a turret that turns around one axis is simpler and easier to tune as a single angle. A first-person camera should keep yaw and pitch as two clamped numbers and build the rotation from them each frame. Unity, Unreal and Godot already store orientation as quaternions, so only code that reads and rewrites Euler angles every frame needs to change. Don't write your own quaternion class.",
@@ -211,10 +277,19 @@
    "axis-angle",
    "nlerp",
    "shortest rotation path"
+  ],
+  "levers": [
+   "Sign of the pair: a negative dot product sends the blend the long way round.",
+   "Euler round trip: reading angles, adding and writing them back flips near straight up.",
+   "Multiplication order: the same turn around the world axis or around the object's own.",
+   "Normalization: a length that drifts from 1 scales and skews the result.",
+   "Parent scale: a non-uniform scale above a rotated child skews it with a perfect quaternion.",
+   "Keys: a turn of more than 180 degrees needs keys in between.",
+   "Smoothing per frame: a fixed blend factor turns faster at a higher frame rate."
   ]
  },
  "anti-aliasing": {
-  "prompt": "Compare single-sample rendering against MSAA in a forward pass and temporal filtering where motion vectors are available. Record edge stability on wire fences, specular shimmer on a stationary roof and trails after disocclusion. Measure GPU time and attachment bytes at the target eye or screen resolution.",
+  "prompt": "Pick one method from the renderer. Forward or VR: 4x MSAA, with alpha to coverage on foliage. Deferred: temporal AA or a temporal upscaler, with a Halton(2, 3) jitter of 8 or 16 samples, motion vectors on everything that moves, history clipped to the current 3x3 neighborhood and about 10% of the current frame blended in. No motion vectors or a tiny budget: SMAA or FXAA after tone mapping and before the UI. Reset history on a camera cut. Then test wire fences, a glossy roof and an object that uncovers the background, in motion.",
   "symptoms": [
    "jagged, crawling edges when the camera moves",
    "thin wires and fences flicker",
@@ -224,9 +299,9 @@
   "engines": {
    "unity": "URP: MSAA on the pipeline asset (forward), FXAA/SMAA/TAA on the camera; Unity 6 STP for temporal upscaling + AA.",
    "unreal": "r.AntiAliasingMethod: 4 TSR (default), 2 TAA, 1 FXAA, 3 MSAA (forward renderer only, typical for VR), 5 SMAA (experimental since UE 5.7; r.Mobile.AntiAliasing=5 on mobile).",
-   "godot": "Project Settings → Rendering → Anti Aliasing: MSAA 2D/3D, Screen Space AA (FXAA/SMAA), TAA."
+   "godot": "Project Settings → Rendering → Anti Aliasing: MSAA 2D/3D, Screen Space AA (FXAA/SMAA), TAA. TAA needs Forward+. FXAA and SMAA need Forward+ or Mobile. In Compatibility use MSAA, or a 3D render scale above 1."
   },
-  "vr": "VR uses forward rendering with 4× MSAA (Quest, PSVR2) because temporal AA blurs and ghosts with head motion; tile-based mobile GPUs resolve MSAA almost for free.",
+  "vr": "VR usually pairs forward rendering with 4× MSAA, because temporal AA blurs and ghosts with head motion. On a tile-based mobile GPU the samples stay in tile memory until the resolve, so MSAA costs far less there than on a desktop GPU.",
   "avoid": "Do not stack AA methods (for example TAA plus FXAA plus an upscaler). Do not use MSAA on a deferred renderer expecting it to fix shader, specular or alpha-tested foliage aliasing; it does not. Do not use TAA where motion vectors are missing for animated objects, or in pixel-art and 2D games with integer scaling, which need no AA. Do not apply post-process AA to text and UI. If textures shimmer, check mipmaps and anisotropic filtering before changing AA; if highlights shimmer, filter the normal and roughness maps.",
   "verify": "Judge it in motion. Capture a 3 s camera pan across thin geometry (a fence, wires, foliage) and compute the mean frame-to-frame difference on edge pixels for each method; lower means less crawl. Ghosting test: move a high-contrast object across a dark background and measure the trail behind it, which should be only a few pixels. Zoom into UI text in a screenshot to confirm it is sharp. Print the active AA settings and assert exactly one method is on (in VR, 4x MSAA). Log the GPU ms of the AA pass.",
   "terms": [
@@ -242,27 +317,47 @@
    "supersampling",
    "DLAA",
    "shimmering edges"
+  ],
+  "levers": [
+   "AA method: edges, shading or both.",
+   "Mipmaps and anisotropic filtering: stop textures from shimmering.",
+   "Normal and roughness filtering: stops highlights from sparkling.",
+   "Level of detail: a wire thinner than a pixel flickers with any single-frame method.",
+   "Alpha to coverage: smooths cut-out foliage under MSAA.",
+   "Motion vectors: missing or wrong ones cause ghosts and blur in temporal AA.",
+   "History weight and clipping: trade trails for shimmer.",
+   "Render resolution: a low upscaler input looks blurry whatever the AA.",
+   "Dynamic lights and shadows: their own shimmer is not an edge problem."
   ]
  },
  "rasterization": {
-  "prompt": "Normalize winding. Evaluate oriented edges at pixel centers with a consistent half-open rule. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.",
+  "prompt": "Normalize winding. Evaluate oriented edges at pixel centers in fixed-point integers. Accept a tie only on a top edge or a left edge. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.",
   "symptoms": [
-   "double coverage on shared edges",
-   "textures warp across a slanted triangle"
+   "bright or dark diagonal line across a transparent quad",
+   "textures warp across a slanted triangle",
+   "thin gaps between neighboring triangles"
   ],
   "engines": {
-   "unity": "Compare hardware coverage against a small CPU reference texture.",
-   "unreal": "Check the RHI viewport origin before reproducing edge tests.",
-   "godot": "Match the viewport Y convention in a RenderingDevice test."
+   "unity": "The GPU already follows the top-left rule. To read weights in a pixel shader, use SV_Barycentrics with `#pragma use_dxc` and Shader Model 6.1 hardware. Compare a compute rasterizer with a hardware draw of the same mesh.",
+   "unreal": "Hardware draws already follow the top-left rule. For a custom compute rasterizer, put the origin at the top left of the viewport and compare its coverage with a hardware draw.",
+   "godot": "Hardware draws already follow the API rule. In a RenderingDevice compute shader, match the Y direction of the viewport before you choose the sign of an edge, and compare coverage with a normal draw."
   },
   "vr": "Use the matching eye’s clip w for interpolation.",
-  "avoid": "Keep fixed-function coverage for ordinary meshes.",
+  "avoid": "Keep fixed-function coverage for ordinary meshes. Write your own only for a software renderer, for triangles of about a pixel in a visibility buffer, or for a baking tool.",
   "verify": "Rasterize a rectangle with both diagonals. Count exactly one hit per interior sample, including ties.",
   "terms": [
    "barycentrics",
    "edge functions",
    "top-left rule",
    "perspective-correct interpolation"
+  ],
+  "levers": [
+   "Tie rule: who owns a sample exactly on a shared edge.",
+   "Shared vertices: positions that differ by one bit leave a gap no tie rule can close.",
+   "Perspective correction: weights divided by w keep a texture on its surface.",
+   "Quad shape: a texture on a trapezoid bends at the diagonal even with correct weights. Split the quad further or use projective UVs.",
+   "Interpolation mode: noperspective or affine UVs warp on purpose.",
+   "Sample count: with MSAA one pixel can hold samples of both triangles."
   ]
  },
  "z-fighting": {
@@ -294,27 +389,45 @@
    "depth buffer precision",
    "polygon offset",
    "Z-buffer fighting"
+  ],
+  "levers": [
+   "Duplicate faces: identical surfaces tie at any precision. Delete one.",
+   "Near plane: moving it out ten times makes every step ten times finer on fixed-point depth.",
+   "Depth format: float with reversed-Z, not a wider integer.",
+   "Gap between surfaces: it must be larger than the step at the farthest view distance.",
+   "Depth bias: separates a decal and shows it through thin walls when too large.",
+   "Level of detail: two parts can merge into one plane in a distant mesh.",
+   "Render order: transparent layers that swap look like z-fighting and need sorting."
   ]
  },
  "visibility-buffer": {
-  "prompt": "Reserve an empty ID. Pack stable draw and primitive identifiers with overflow checks. After depth testing, fetch the matching deformed vertices and reconstruct perspective-correct UVs and analytic gradients for explicit texture LOD.",
+  "prompt": "Write one ID per sample in an opaque pass with a depth test: a 32-bit target for a small scene (for example 12 bits of draw and 20 of triangle), 64 bits when either count can overflow. Reserve one value for empty and assert on overflow. In the second pass, group pixels by material, fetch the three vertices after skinning, compute perspective-correct weights and their screen derivatives, and sample textures with explicit gradients. Keep blended layers in a forward pass.",
   "symptoms": [
-   "G-buffer bandwidth dominates",
-   "material resolve shows blurry seams"
+   "G-buffer bandwidth dominates the frame",
+   "many tiny triangles make material shading expensive",
+   "blurry or noisy seams at triangle borders after moving shading to a compute pass"
   ],
   "engines": {
-   "unity": "Prototype a uint render target in a custom SRP pass.",
-   "unreal": "Inspect Nanite visibility output separately from the material resolve.",
+   "unity": "No built-in one. Prototype a uint render target in a ScriptableRenderPass with SV_PrimitiveID, then resolve in a compute shader.",
+   "unreal": "Nanite already uses one. Inspect it with the Nanite Visualization view modes (Triangles, Overdraw, Raster Bins, Shading Bins) and enable Nanite on a mesh before writing your own.",
    "godot": "Use RenderingDevice storage buffers and an integer attachment for a prototype."
   },
   "vr": "Budget ID storage per eye and per covered MSAA sample.",
-  "avoid": "Prefer a conventional forward pass for blended layers and a simple material set.",
+  "avoid": "Do not build one for a scene with few, large triangles and cheap materials: a depth pre-pass with forward or deferred shading costs less there. Blended layers need a forward pass in any case. In Unreal, use Nanite.",
   "verify": "Compare a reference G-buffer at silhouettes, alpha cutouts and skinned poses. Time visibility and resolve together.",
   "terms": [
    "primitive ID",
    "deferred texturing",
    "visibility pass",
    "material resolve"
+  ],
+  "levers": [
+   "G-buffer size: fewer or smaller targets cut the same bandwidth with less work.",
+   "Depth pre-pass: removes hidden material writes in an ordinary renderer.",
+   "Triangle size: triangles near one pixel waste most of the shading on ordinary hardware quads.",
+   "Material grouping: unsorted pixels run many shaders per tile.",
+   "Vertex fetch: scattered reads in the resolve can cost more than the G-buffer saved.",
+   "Gradients: a wrong derivative shows up as blur or noise at triangle borders."
   ]
  },
  "bsp-trees": {
@@ -333,7 +446,7 @@
   },
   "vr": "A BSP itself is cheap, but its main gift, exact back-to-front order, matters less with a depth buffer. In VR the useful parts are leaf queries (which room is each hand or head in) and the visibility data built from the tree. Keep any runtime traversal stable between the two eyes, or objects can pop in one eye only. This holds on Quest, PC VR and PSVR2.",
   "avoid": "Don't write a BSP for a game on a modern engine. Unity, Unreal and Godot already cull and collide with BVHs and occlusion systems, and moving objects cannot live in a BSP. Consider it only for a software renderer, a retro-style engine, a CSG level tool, or as a step toward a PVS. It doesn't suit open worlds, dense meshes or procedural, destructible geometry. If you only need to know which room a point is in, a grid or a list of convex rooms is simpler.",
-  "verify": "Build the tree on a test level and print node count, leaf count, depth and the segment count before and after splitting. A ratio above about 1.5 to 2 means the splitter choice is poor. Assert every leaf is convex, and that point-in-leaf results match a brute-force test for 10,000 random points. From 100 random camera positions, compare the tree's front-to-back order with a sort by distance on non-overlapping walls. Look at the debug view of leaf IDs and traversal order for cracks along split lines.",
+  "verify": "Build the tree on a test level and print node count, leaf count, depth and the segment count before and after splitting. A ratio above about 1.5 to 2 means the splitter choice is poor. Assert every leaf is convex, and that point-in-leaf results match a brute-force test for 10,000 random points. From 100 random camera positions, cast 100 rays each: along every ray, the walls it hits must appear in the tree's order from nearest to farthest. Look at the debug view of leaf IDs and traversal order for cracks along split lines.",
   "terms": [
    "BSP",
    "binary space partitioning",
@@ -346,6 +459,14 @@
    "CSG brushes",
    "geometry brushes",
    "visibility sorting without depth buffer"
+  ],
+  "levers": [
+   "Splitter score: weight on splits against balance decides how many extra walls you get.",
+   "Classification tolerance: one shared thickness for every test stops cracks and leaks.",
+   "Level geometry: sealed, simple brushes. A gap to the outside leaks whatever the tree does.",
+   "Detail objects: keep small props out of the tree so they do not cut it.",
+   "Moving parts: doors and lifts belong in a separate structure.",
+   "Visibility bake: long compiles usually come from the PVS and lighting steps, not from the tree."
   ]
  }
 }

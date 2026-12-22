@@ -7,8 +7,7 @@
    "year": 2024,
    "venue": "Steam Audio documentation",
    "url": "https://valvesoftware.github.io/steam-audio/doc/unity/index.html",
-   "why": "Physically based distance attenuation, air absorption and occlusion in a cross-engine spatialiser.",
-   "first": true
+   "why": "Physically based distance attenuation, air absorption and occlusion in a cross-engine spatialiser."
   },
   {
    "kind": "docs",
@@ -17,7 +16,8 @@
    "year": 2024,
    "venue": "Unreal Engine documentation",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine",
-   "why": "Attenuation shapes, falloff functions, low-pass by distance and occlusion settings."
+   "why": "Attenuation shapes, falloff functions, low-pass by distance and occlusion settings.",
+   "first": true
   },
   {
    "kind": "docs",
@@ -322,13 +322,22 @@
  ],
  "hrtf-spatial-audio": [
   {
+   "first": true,
+   "kind": "docs",
+   "title": "Spatialization Overview",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine",
+   "why": "Explains in plain words how two ears find a sound (level, delay and the shape of the ear) and how panning, soundfields and binaural audio use that."
+  },
+  {
    "kind": "paper",
    "title": "The CIPIC HRTF Database",
    "by": "Algazi, Duda, Thompson, Avendano",
    "year": "2001",
    "why": "Measured HRTFs of 45 subjects, showing how much ears differ.",
-   "doi": "10.1109/ASPAA.2001.969552",
-   "first": true
+   "doi": "10.1109/ASPAA.2001.969552"
   },
   {
    "kind": "docs",

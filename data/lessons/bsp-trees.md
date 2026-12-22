@@ -50,7 +50,8 @@ static constexpr float EPS = 1e-4f;
 float sideOf(const Seg& plane, Vec2 p) {
     float dx = plane.b.x - plane.a.x;
     float dy = plane.b.y - plane.a.y;
-    return dx * (p.y - plane.a.y) - dy * (p.x - plane.a.x);
+    float cross = dx * (p.y - plane.a.y) - dy * (p.x - plane.a.x);
+    return cross / std::sqrt(dx * dx + dy * dy); // without this, EPS would depend on wall length
 }
 
 int chooseSplitter(const std::vector<Seg>& segs) {
@@ -133,7 +134,7 @@ Then two hardware shifts changed the math:
 | Depth test | None (CPU pixel writes) | Hardware Z-buffer + Hi-Z early reject |
 | World geometry | 500–5,000 planar walls/brushes | Millions of sculpted triangles (meshes) |
 | Dynamic world | Doors/lifts special-cased outside BSP | Moving meshes, destruction, streaming |
-| Acceleration structure | Static BSP tree (minutes to compile) | BVH (rebuilt in <1 ms on GPU) |
+| Acceleration structure | Static BSP tree (minutes to compile) | BVH (built in about 0.3 ms for 12,486 objects on a GTX 690) |
 
 Splitting a 50,000-triangle sculpted rock mesh by arbitrary planes explodes triangle counts and destroys vertex cache coherence. Modern engines use **BVHs** for ray/collision queries and **depth pre-pass + Hi-Z occlusion culling** to eliminate shading overdraw.
 

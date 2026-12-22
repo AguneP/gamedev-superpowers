@@ -8,6 +8,8 @@ Hit the same ball with the edge of the paddle and send it somewhere new. Backgro
 
 - Rallies repeat the same bounce
 - Player can't aim the ball
+- Ball gets stuck bouncing side to side
+- Ball sticks to the paddle or hits it several times
 
 ## Use it when
 
@@ -25,11 +27,11 @@ Sweep the hit point from top to bottom with one incoming vector. Check monotone 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Compare a mirror return with a constant-speed model that bins normalized contact height. Clamp the bin, map it to a signed angle, handle one bin as horizontal and reflect only on approach. Show the predicted return and record signed angles.
+Let the point of contact choose the angle. offset = clamp((ball y - paddle y) / half paddle height, -1, 1), measured where the ball touches. angle = offset * 60 degrees. New velocity = (cos(angle) * direction away from the paddle, sin(angle)) * speed. Build it from the angle and drop the incoming direction. Raise the speed by about 5% per hit and stop at twice the serve speed, so long rallies tighten. Accept a hit only while the ball moves toward the paddle, and move the ball out of the paddle in the same step, so one contact counts once. For the arcade feel, round the offset to zones: Pong had straight in the middle and three steeper steps each way. With a single zone the return is horizontal. For smooth aim, keep it continuous. In Breakout the paddle lies flat, so measure the angle from straight up. The 60 degree limit then also keeps the ball from bouncing between the side walls forever. Show the predicted return while tuning.
 
 - **Unity:** In OnCollisionEnter2D, take (contact.point.y − paddle.position.y) / halfHeight and set Rigidbody2D.linearVelocity from the mapped angle.
-- **Unreal:** In OnComponentHit, compare Hit.ImpactPoint with the paddle's location and set the projectile velocity.
-- **Godot:** KinematicCollision2D.get_position() relative to the paddle gives the offset; rotate the velocity by the mapped angle.
+- **Unreal:** Bind OnProjectileBounce of the Projectile Movement Component and set its Velocity there from the mapped angle, using the impact point and the paddle's location.
+- **Godot:** KinematicCollision2D.get_position() minus the paddle's position gives the offset. Set velocity = Vector2(cos(angle) * away, sin(angle)) * speed.
 
 ## In VR
 

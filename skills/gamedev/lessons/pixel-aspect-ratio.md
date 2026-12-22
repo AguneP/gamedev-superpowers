@@ -20,13 +20,13 @@ Do not apply non-square pixels to a new game drawn on square pixels just to look
 
 ## Targets and checks
 
-Draw a circle sprite and display it at both ratios; measure its width-to-height ratio on screen. With nearest filtering, check every source column renders the same width; after the sharp-bilinear pass the widths differ by at most a blended edge pixel. Runnable recipes: [visual](../../game-verify/visual.md).
+Draw a circle sprite and display it at both ratios; measure its width-to-height ratio on screen: 1.00 with square pixels, 1.14 at 8:7. With nearest filtering, check every source column renders the same width; after the sharp-bilinear pass the widths differ by at most a blended edge pixel. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Decide the target pixel aspect ratio before drawing. For new games use square pixels and integer scaling. When emulating or remastering, offer both 1:1 and the console's documented ratio (for example 8:7 for NTSC NES and SNES), apply the horizontal stretch at a high internal resolution or with a sharp-bilinear filter to avoid uneven columns, and keep UI and collision in source pixels.
+Decide the target pixel aspect ratio before drawing. For new games use square pixels and integer scaling. When emulating or remastering, offer both 1:1 and the console's documented ratio (for example 8:7 for NTSC NES and SNES), draw each source pixel 8 wide and 7 high when the window is at least 2048 x 1568, and otherwise apply the horizontal stretch with a sharp-bilinear filter to avoid uneven columns, and keep UI and collision in source pixels.
 
 - **Unity:** Render to a RenderTexture at the source resolution, then draw it into a viewport whose width is multiplied by the pixel aspect ratio, using point filtering to an integer multiple followed by one bilinear pass.
 - **Unreal:** Render at native resolution into a render target and stretch it in a UMG image with the aspect applied; keep input mapping in source pixels.

@@ -24,7 +24,7 @@
      "Drop timeScale to 0.05 automatically whenever a dash raycast misses so testers can inspect it",
      "Dump all 120 raycast origin/direction tuples per second to a CSV file for offline plotting"
     ],
-    "why": "Single-frame queries vanish faster than human visual persistence. Giving debug shapes configurable duration, contact-normal ticks, and a pause/step free camera turns elusive 1-frame bugs into obvious visual proofs."
+    "why": "At 120 FPS one frame lasts 8 ms: you may catch a flash, but not what the ray hit. Giving debug shapes configurable duration, contact-normal ticks, and a pause/step free camera turns elusive 1-frame bugs into obvious visual proofs."
    }
   ]
  },
@@ -60,11 +60,11 @@
    {
     "question": "A 4K PNG UI background is 2 MB on disk, yet expands to 64 MB of uncompressed RGBA8 VRAM in the shipped mobile build and causes an out-of-memory crash. What stage of the asset pipeline was bypassed?",
     "answers": [
-     "Offline cooking into GPU block-compressed textures (ASTC/BC7) with mipmaps instead of raw PNGs",
+     "Offline cooking into a GPU block-compressed format (ASTC on mobile) instead of shipping the raw PNG",
      "Re-encoding the PNG with aggressive lossless zlib compression before packing the mobile bundle",
      "Converting the 4K UI asset to 16-bit half-float format so the mobile GPU decodes it faster"
     ],
-    "why": "GPUs cannot sample PNG/JPG directly—engines decompress them into full uncompressed RGBA8 in VRAM (4096*4096*4 = 64 MB). Offline baking encodes textures into hardware-native compressed blocks (e.g. BC7/ASTC) that stay 4x-8x smaller in GPU memory."
+    "why": "GPUs cannot sample PNG/JPG directly—engines decompress them into full uncompressed RGBA8 in VRAM (4096*4096*4 = 64 MB). Offline baking encodes textures into blocks the GPU reads directly: ASTC with 4x4 blocks takes 1 byte per pixel, so this image falls from 64 MB to 16 MB, and larger blocks go lower."
    }
   ]
  },

@@ -100,11 +100,11 @@
  "stat-modifiers": {
   "question": "A character's move speed starts at 6.0 m/s, receives dozens of +25% and -20% buffs applied and removed over a match, and ends up stuck at 5.78 m/s with zero active buffs. What caused the permanent drift?",
   "answers": [
-   "Mutating live floats on apply/remove accumulates rounding error; recompute from base + active list",
+   "Editing the stored speed on apply and remove lets rounded and mismatched undo steps pile up; recompute from base + active list",
    "IEEE-754 binary floats cannot represent 1.25 exactly, introducing drift on every percentage cast",
    "Storing buffs as additive deltas instead of fixed-point ratios breaks inverse division on expiry"
   ],
-  "why": "Applying stat *= 1.2 and later undoing it with stat /= 1.2 (or interleaved with flat additions) silently drifts and corrupts state. Keep baseValue immutable, track active modifier objects, and recalculate the dirty final value cleanly.",
+  "why": "Undoing a buff works only if it reverses exactly what was applied. A stored value that is rounded, clamped, or mixed with flat bonuses in another order never gets back. Keep baseValue immutable, track active modifier objects, and recalculate the dirty final value cleanly.",
   "practice": [
    {
     "question": "Equipping a +10 damage ring before a +50% damage aura yields (20 + 10) * 1.5 = 45, whereas equipping the aura first yields 20 * 1.5 + 10 = 40. How do you eliminate equip-order exploits?",

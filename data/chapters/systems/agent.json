@@ -1,22 +1,32 @@
 {
  "input-actions": {
-  "prompt": "Map two physical bindings to one action. Combine held states per event and buffer rising edges. Clear or reconcile bindings on focus and context changes.",
+  "prompt": "Use the engine's action system. Map every physical control to a named action (Jump, Fire) and let gameplay read only actions. An action is down while any of its controls is down: a press is the change from none to one, a release from one to none. Queue presses as events arrive and consume them on the simulation tick, so a tap shorter than a tick still counts. Group actions into contexts (gameplay, menu, vehicle) and switch whole contexts. On a switch or loss of focus, release everything held, and ignore a control that is still down until it has gone up once. Starting values: stick dead zone 0.125 to 0.2, trigger pressed at 0.5 and released below about 0.375, so a resting finger does not flicker. Save changed bindings per device, and warn when one control is used twice in the same context.",
   "symptoms": [
-   "Jump fires twice when two bound buttons overlap",
-   "Releasing a gamepad button cancels a held keyboard action"
+   "jump fires twice when two bound buttons overlap",
+   "releasing a gamepad button cancels a key that is still held",
+   "quick taps are sometimes ignored",
+   "a button held while a menu opens keeps firing afterwards",
+   "the character keeps running after alt-tab"
   ],
   "engines": {
-   "unity": "Enable the relevant Input Action Map.",
-   "unreal": "Set Enhanced Input mapping context priorities.",
-   "godot": "Bind multiple events through InputMap."
+   "unity": "Input System package: action type Button for presses, Value for sticks. A Button action bound to several controls follows the most pressed one and performs once; a Pass Through action reports every control, which is a common cause of double presses. Enable and disable whole action maps. WasPressedThisFrame belongs in Update: when the jump is applied in FixedUpdate, store the press in Update and use it there.",
+   "unreal": "Enhanced Input: one Input Action per verb, keys added in Input Mapping Contexts with priorities. Bind jump to ETriggerEvent::Started; with the default trigger, Triggered fires on every tick while the key is held. Add and remove contexts on UEnhancedInputLocalPlayerSubsystem when the mode changes.",
+   "godot": "Give one InputMap action several events. Input.is_action_just_pressed treats them as one and still reports a tap that is already released. In _input, event.is_action_pressed answers for each event, so two buttons give two presses. The default dead zone is 0.2 per action."
   },
   "vr": "Keep left and right hand actions distinct for two-handed interactions.",
   "avoid": "Keep raw device events for text entry and rebinding capture.",
-  "verify": "Press A, press B, release A, release B. Assert one press and one release. Test a tap between ticks and focus loss.",
+  "verify": "Script the events and count: press A, press B, release A, release B gives one press and one release. Press and release inside one tick: one press reaches the simulation. Open a menu with the button held, close it, and assert no press until the button has gone up and down again. Drop window focus with a key held and assert the action is released. Hold a trigger at the press point with small noise added and assert one press.",
   "terms": [
    "action mapping",
    "input context",
    "pressed edge"
+  ],
+  "levers": [
+   "The action type or event used: some report every control or every tick, not one press.",
+   "Where the press is read: per-frame input read in a fixed-rate update is missed or seen twice.",
+   "Jump rules: a second jump can also come from a grounded check that is still true on the frame after takeoff. Log the presses first.",
+   "Context switches and focus: held buttons that survive them.",
+   "Dead zone and press point: flicker from a worn stick or a trigger at rest."
   ]
  },
  "state-machine": {
@@ -50,23 +60,32 @@
   ]
  },
  "camera-system": {
-  "prompt": "Collect candidate shots after movement. Select by priority with a stable tie rule. Rebase blends from the displayed pose and write the output once.",
+  "prompt": "Give one manager the only right to write the camera. Shots register with a priority (follow 10, aim 15, scripted 20, cutscene 30); each frame, after movement, pick the highest, and on a tie the one switched on last. Blend from the pose on screen, not from the old shot's target, so an interrupted blend never jumps. Starting blend times: 0.2 to 0.4 s into and out of aiming, 0.5 to 1 s between gameplay shots, 1.5 to 2 s for a reveal, 0 (a cut) when the two views are in different rooms or face opposite ways. Blend position and field of view linearly on a smooth curve and rotation along the shortest arc. After blending, pull the camera in front of walls. Remove a shot when its owner is destroyed.",
   "symptoms": [
-   "A cinematic interrupted halfway jumps back toward the player before moving on",
-   "Two active cameras fight for the last update"
+   "the camera jumps when a cinematic is interrupted",
+   "the view flickers between two cameras",
+   "the camera snaps when switching between aiming and following",
+   "the camera flies through a wall during a transition"
   ],
   "engines": {
-   "unity": "Configure Cinemachine Brain update timing and blends.",
-   "unreal": "Choose view targets through PlayerCameraManager.",
-   "godot": "Drive one active Camera2D from resolved shot targets."
+   "unity": "Cinemachine 3: CinemachineCamera components with a Priority, and one Cinemachine Brain on the Unity camera that picks and blends them. The default blend is 2 s, long for gameplay: set Custom Blends per pair. Leave Update Method on Smart Update, and stop any other script from moving the main camera. In Cinemachine 2 the component is called CinemachineVirtualCamera.",
+   "unreal": "PlayerController::SetViewTargetWithBlend, resolved by PlayerCameraManager. Interrupting a blend restarts it from the old target and jumps, unless you pass bLockOutgoing = true, which holds the picture that was on screen. Put a Camera Component on each shot actor.",
+   "godot": "One Camera2D or Camera3D is current per viewport (make_current) and there is no blend between two of them. Keep one real camera and move it between the poses of marker nodes with your own blend, or use the Phantom Camera add-on. On a Camera2D, set process_callback to match how the target moves."
   },
   "vr": "Avoid forced view rotation or cinematic travel in a headset.",
   "avoid": "Cut between distant rooms where interpolation would travel through scenery.",
-  "verify": "Reverse candidate order and interrupt a blend at 50%. Assert the same winner and continuous camera position.",
+  "verify": "Interrupt a blend at 50 % and assert the camera moves less than its normal per-frame step on that frame. Register the same shots in reverse order and assert the same winner. Count writers: only one place may set the camera transform, so log a warning when it changes outside the manager. Blend between two shots with a wall between them and assert the player stays visible. Destroy the owner of the active shot and assert the camera returns to follow.",
   "terms": [
    "camera priority",
    "view target",
    "virtual camera"
+  ],
+  "levers": [
+   "Who writes the camera: flicker between two views is almost always two scripts writing in the same frame.",
+   "Where the blend starts from: the picture on screen or the old target.",
+   "Update order: a camera that moves before its target trembles, and no blend setting fixes that.",
+   "Blend time or a cut: a long blend across a level shows walls and loses the player.",
+   "Follow damping: a separate matter from choosing the shot. Look there if the camera jerks with one shot active."
   ]
  },
  "particle-system": {
@@ -294,9 +313,9 @@
    "a crash or power loss during save corrupts the file"
   ],
   "engines": {
-   "unity": "Plain C# save-data classes serialized with JsonUtility (or a JSON library) to Application.persistentDataPath; PlayerPrefs only for small settings. On consoles use the platform save-data API.",
-   "unreal": "USaveGame subclass with UGameplayStatics::AsyncSaveGameToSlot / AsyncLoadGameFromSlot; mark actor properties with the SaveGame specifier and serialize them with FMemoryWriter plus FObjectAndNameAsStringProxyArchive (ArIsSaveGame = true).",
-   "godot": "Group persistent nodes, have each return a Dictionary, write with FileAccess as JSON or with store_var for binary; ResourceSaver for Resource-based saves."
+   "unity": "Plain C# save-data classes serialized with JsonUtility (or a JSON library) to Application.persistentDataPath; PlayerPrefs only for small settings. Write slot.tmp, call Flush(true) on the FileStream, then File.Replace(tmp, sav, bak), which swaps the file and keeps the old one as a backup (File.Move for the very first save). On consoles use the platform save-data API.",
+   "unreal": "USaveGame subclass with UGameplayStatics::AsyncSaveGameToSlot / AsyncLoadGameFromSlot; on desktop this writes straight over the slot's file, so alternate between two slot names and load the newest one that is valid; mark actor properties with the SaveGame specifier and serialize them with FMemoryWriter plus FObjectAndNameAsStringProxyArchive (ArIsSaveGame = true).",
+   "godot": "Group persistent nodes, have each return a Dictionary, write with FileAccess as JSON or with store_var for binary; ResourceSaver for Resource-based saves, but never load a Resource from an untrusted place, because it can carry scripts. Write user://slot.tmp, close it, then DirAccess.rename over the old file."
   },
   "vr": "Autosave at natural pauses rather than during action, and use async writes to avoid save hitches. Save the player's position and facing so loading does not drop them inside geometry or facing a wall. Each store has its own save service and rules (Steam Cloud on PC, Meta's cloud backup on Quest, the save-data library on PS5); test restoring a save on a second device.",
   "avoid": "Do not build versioned migrations, slots, checksums and stable-ID registries for a game with no lasting progress (arcade, single session, jam game): a high score and settings go in PlayerPrefs, ConfigFile or one small JSON file. Do not serialize the live scene or engine objects to avoid writing a data structure; any code change breaks old saves. Add each extra only when the game needs it: a version number from day one, atomic write (temp file then rename) once the save holds more than a few values, stable IDs once the world has objects that change.",
@@ -317,19 +336,22 @@
   ]
  },
  "save-migrations": {
-  "prompt": "Deserialize to versioned data. Apply ordered pure migrations using historical IDs. Validate the complete result before publishing and preserve unknown future saves.",
+  "prompt": "Give every save an integer version from the first public build. Parse into plain data, never into live objects. Keep one small pure function per step (1 to 2, 2 to 3) and run them in order until the data is current; never edit a step that has shipped. When a step has to translate old numeric IDs, use a frozen copy of the catalog of that version, not today's. A missing value is not the same as zero: set the default in the step that adds the field. Validate the finished result (known IDs, counts in range, references that exist) before gameplay sees it, and write the new version only at the next normal save, after copying the original file to a backup. Refuse a save from a newer version with a clear message and leave its bytes alone. Give items, quests and enemies text keys from now on, so that later catalogs can be reordered.",
   "symptoms": [
-   "A reordered catalog corrupts old numeric inventory IDs",
-   "A missing count defaults to zero and deletes old items"
+   "after the update items in the inventory turned into other items",
+   "old saves load but some values are zero or missing",
+   "renaming a field wiped it from existing saves",
+   "players lost progress after a patch",
+   "an older build overwrote a save from a newer one"
   ],
   "engines": {
-   "unity": "Keep versioned serializable DTOs apart from scene objects.",
-   "unreal": "Migrate SaveGame data before spawning actors.",
-   "godot": "Validate parsed dictionaries before building nodes."
+   "unity": "Keep save classes apart from MonoBehaviours and ScriptableObjects. JsonUtility gives a missing field its C# initializer value and cannot tell you it was missing, so read the version first with a class that holds only that field, then pick the matching class. A JSON library with a document model makes steps easier to write.",
+   "unreal": "Store your own int32 version in the USaveGame subclass and migrate right after LoadGameFromSlot, before actors read it. Unreal skips properties it no longer knows without an error, so keep the old property, marked deprecated, until its step has copied it. For custom binary data use FArchive::UsingCustomVersion.",
+   "godot": "Work on the Dictionary that JSON.parse_string returns, before building nodes. JSON turns every number into a float, so convert IDs and counts back to int. Use has() to tell a missing key from a zero."
   },
   "vr": "Migrate gameplay preferences separately from device calibration.",
   "avoid": "Avoid a migration for a purely visual change with identical stored meaning.",
-  "verify": "Load fixtures for every released version and compare canonical current objects. Assert a second migration is a no-op and future bytes stay unchanged.",
+  "verify": "Keep one real save per released version in the repository and load each one in an automated test, comparing the result with a stored expected copy. Run the loader on its own output and assert nothing changes. Reorder today's catalog and assert the old fixtures still give the same items. Remove a field from a fixture and assert the default is used and reported. Load a save with version = current + 1 and assert an error and an unchanged file. Kill the game during the first save after a migration and assert the backup still loads.",
   "terms": [
    "schema evolution",
    "serialization",
@@ -337,23 +359,33 @@
   ]
  },
  "script-vm": {
-  "prompt": "Implement per-actor instruction pointers, wait timers and a bounded dispatch loop. Validate opcodes and branch targets. Yield explicitly on budget exhaustion.",
+  "prompt": "First check whether Lua, the engine's coroutines or its visual scripting already covers the need. If not: compile scripts to an array of {opcode, argument} that all actors share, and keep per actor only an instruction index, a wait timer and a few variables. Each tick, subtract dt from the timer; when it is over, run at most 100 instructions, moving the index forward before each one takes effect. WAIT and long actions (walk there, play a line) return control until they finish. When the budget runs out, log the script and line, and continue from there next tick. Cap the total too, for example 1 ms for all scripts, and start the next frame with the actor that was skipped. Before running a script check every opcode, jump target and argument type once, and give scripts only the functions you list, never the file system or the network. Keep a table from instruction to source line for errors, and save index, timer and variables with the game.",
   "symptoms": [
-   "A script jumps to itself and never executes WAIT",
-   "One guard waiting at a gate blocks all patrols"
+   "one script with an endless loop freezes the game",
+   "one guard waiting stops all the others",
+   "a resumed script starts its wait again",
+   "designers need a programmer for every scripted scene",
+   "I want players to write scripts for my game safely"
   ],
   "engines": {
-   "unity": "Tick interpreter instances from a bounded Update pass.",
-   "unreal": "Advance each script from a scheduled gameplay tick.",
-   "godot": "Store the program in a Resource and state per actor."
+   "unity": "For behavior written by programmers use coroutines or async methods. For scripts loaded as data, tick your interpreter from one manager's Update, or embed a Lua interpreter written in C#; check that it works with IL2CPP on your targets.",
+   "unreal": "Blueprint is already a bytecode machine with latent actions and a loop limit (Maximum Loop Iteration Count in Project Settings). For scripts from outside the project, tick your own interpreter from a World Subsystem or link Lua as a third-party module.",
+   "godot": "GDScript with await covers scripts that ship with the game. Do not load GDScript written by players: it can do anything the game can. For those, keep the program in JSON or a Resource you build yourself, and the state per node."
   },
   "vr": "Keep script work off the headset pose submission path.",
   "avoid": "Prefer a small state machine when behavior has only two fixed states.",
-  "verify": "Run two instances at different offsets. Insert a self-jump and assert the update returns within the dispatch budget while the other actor advances.",
+  "verify": "Run two actors on one program from different points and assert each keeps its own index and timer. Run a script that jumps to itself: the tick must return within the budget, a warning must name the script, and the other actors must have moved. Assert that WAIT 1.0 takes one second at 30 and at 144 updates a second, within one tick. Load scripts with an unknown opcode, a jump outside the program and a wrong argument, and assert each is refused before it runs. Save in the middle of a wait, load, and assert the actor finishes the same wait.",
   "terms": [
    "bytecode",
    "program counter",
    "instruction budget"
+  ],
+  "levers": [
+   "The instruction budget: whether a runaway script can hold the frame.",
+   "What yields: a wait or a walk that does not return control blocks everyone else.",
+   "Cost of the functions a script calls: one path search costs more than thousands of instructions, so budget them separately.",
+   "How often scripts run: most need a few ticks a second, not every frame.",
+   "The language itself: a full scripting language with coroutines may remove the need for this."
   ]
  },
  "fixed-point-math": {
@@ -372,7 +404,7 @@
   },
   "vr": "Rendering in VR should stay in floats, but if a VR game uses lockstep or rollback, cross-play between Quest (ARM), PC VR (x86) and PSVR2 (x86) is exactly the case where float results can differ. Keep the shared simulation in fixed point and quantize tracked head and hand poses into it at a known precision.",
   "avoid": "Don't use fixed-point for rendering, UI, audio effects, or any code whose results never need to match across machines; floats are simpler and fast. If the game isn't lockstep, rollback or replay-critical, or ships on one platform and build, a float simulation with a fixed timestep and a seeded RNG is usually deterministic enough, but test it. Look for an existing library before writing your own.",
-  "verify": "Unit test every operation against double precision over the expected range, and require an error below one unit of the last place (2^-16 for 16.16). Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0.",
+  "verify": "Unit test every operation against double precision over the expected range, and require an error of at most one unit of the last place (2^-16 for 16.16) for add, subtract, multiply and divide. Give sine and atan2 their own limit: a 4096-entry table with linear interpolation is good to about 3e-7, which is one unit in 16.16 but more than a thousand units with 32 fractional bits. Run a fuzz test of millions of random pairs that compares results with a wider type to catch overflow. Test edge cases: multiplying maximum values, divide by zero, negative rounding, sqrt(0), atan2(0, 0). Run the same simulation on two platforms (for example Windows x64 and Android ARM) and compare the state hash after 100,000 ticks. Search the simulation module for float and double: the count should be 0.",
   "terms": [
    "fixed point",
    "fixed-point arithmetic",

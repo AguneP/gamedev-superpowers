@@ -18,9 +18,22 @@ Use them for nearly everything in a 3D scene. Turn them off for interface art, p
 
 Do not turn on mipmaps for UI, pixel art, lookup or data textures, or a 2D game with a fixed camera where textures are always seen at 1:1: they cost about a third more memory for nothing. If a road looks blurry at a low angle, turn on anisotropic filtering first rather than removing mipmaps or using a negative bias. Shimmer on geometry edges or specular highlights is aliasing, not a mipmap problem. For cutout leaves and fences, preserve coverage or they thin out with distance.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Mip chain: missing levels sparkle, wrong ones blur.
+- Anisotropic filtering: the first fix for a blurry road.
+- Mip bias: sharper brings sparkle back, softer hides detail.
+- Streaming budget: a texture can stay on a coarse level for lack of memory.
+- Texture size and UV scale: too many texels per meter sparkle or waste memory.
+- Alpha coverage: cut-out leaves thin out with distance without it.
+- Normal and roughness maps: sparkling highlights need wider roughness in small levels.
+- Edge aliasing: shimmer on outlines is a job for anti-aliasing.
+
 ## Targets and checks
 
-Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, count opaque pixels at 1 m and at 100 m and assert coverage is within about 10%. Runnable recipes: [visual](../../game-verify/visual.md).
+Move the camera slowly along a floor for 2 s, capture frames, and compute the frame-to-frame pixel difference over a distant region: it should drop sharply with mipmaps on compared to off. Print texture memory and assert it grows by about 1.33x with the full chain. Use the engine's mip view (Unity Scene view Mipmaps, Unreal Required Texture Resolution) to see that textures pick sensible levels. For foliage, compare the opaque share of the card (opaque pixels / pixels the card covers) at 1 m and at 100 m and assert the two are within about 10%. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
@@ -38,14 +51,15 @@ Blaming mipmaps for a blurry road; turn on anisotropic filtering first. Forcing 
 
 ## In VR
 
-Aliasing and shimmer are far more noticeable in a headset because the head never stops moving. Always mip world textures, preserve alpha coverage for foliage, and use a slight negative mip bias only if you also have MSAA/TAA.
+Aliasing and shimmer are far more noticeable in a headset because the head never stops moving. Always mip world textures, preserve alpha coverage for foliage, and use a negative mip bias only with temporal AA or supersampling, because MSAA does not filter texture detail.
 
 ## Sources
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Pyramidal Parametrics](https://doi.org/10.1145/964967.801126) (Lance Williams, 1983). The paper that introduced mipmaps ('multum in parvo') and trilinear interpolation between levels.
-- [The Mipmap Streaming system](https://docs.unity3d.com/2022.3/Documentation/Manual/TextureStreaming.html) (Unity). Set priorities, a memory budget and cameras for preloading.
+- [Introduction to mipmaps](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-mipmaps-introduction.html) (Unity). What the levels are, when they help, when they do not and what they cost in memory.
+- [The Mipmap Streaming system](https://docs.unity3d.com/6000.0/Documentation/Manual/TextureStreaming.html) (Unity). Set priorities, a memory budget and cameras for preloading.
 - [Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/) (Ignacio Castaño, 2010). Why foliage and fences disappear in the distance and how to preserve alpha coverage per mip.
 - [Ray Tracing Gems: High-Quality and Real-Time Rendering with DXR and Other APIs](https://link.springer.com/book/10.1007/978-1-4842-4427-2) (Eric Haines, Tomas Akenine-Möller (eds.), 2019, Ch. 20 Texture Level of Detail Strategies for Real-Time Ray Tracing). Ray cones and ray differentials pick a mip level when there are no screen-space derivatives.
 - [Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX](https://link.springer.com/book/10.1007/978-1-4842-7185-8) (Adam Marrs, Peter Shirley, Ingo Wald (eds.), 2021, Ch. 7 Texture Coordinate Gradients Estimation for Ray Cones; Ch. 10 Refraction Ray Cones for Texture Level of Detail). Getting texture gradients, and so a mip level, for rays that do not come from the camera.

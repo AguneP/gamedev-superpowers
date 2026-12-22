@@ -19,6 +19,15 @@ In every VR and head-mounted AR application, from the first prototype. It also e
 
 Do not add camera smoothing, lag or interpolation to the head pose in VR, even for cinematic moments; move the world or fade instead.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Pose source: smoothing, an old pose or a script that moves the camera after tracking adds delay that no runtime can take away.
+- Missed frames: an old picture stays up for one more refresh, which feels like latency; check the missed-frame counter first.
+- GPU queue: every extra queued frame adds one refresh, 11 ms at 90 Hz.
+- Frame time: a shorter frame means a shorter prediction, so smaller errors when a turn starts or reverses.
+
 ## Targets and checks
 
 Check the runtime's reported motion-to-photon or app latency in its performance overlay during fast head turns; keep it stable. Film a high-speed video of the headset lens and a physical marker while turning (the method Carmack describes) to measure end-to-end latency. Confirm no script modifies the camera after the tracked pose is applied. Runnable recipes: [performance](../../game-verify/performance.md).
@@ -27,7 +36,7 @@ Check the runtime's reported motion-to-photon or app latency in its performance 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Read the predicted display-time head pose from the runtime (OpenXR xrLocateViews with the frame's predictedDisplayTime) as late as possible in the frame, and never cache poses across frames. Keep the render pipeline to one frame in flight. Submit depth (and motion vectors where supported) so the compositor can reproject. Measure motion-to-photon latency with the platform's performance tools and keep the app's share within the frame budget.
+Read the predicted display-time head pose from the runtime (OpenXR xrLocateViews with the frame's predictedDisplayTime) as late as possible in the frame, and never cache poses across frames. Keep at most one frame queued for the GPU; if the game simulates the next frame while it renders this one, read the pose again right before submitting. Submit depth (and motion vectors where supported) so the compositor can reproject. Measure motion-to-photon latency with the platform's performance tools and keep the app's share within the frame budget.
 
 - **Unity:** Let the XR Plugin drive the camera with a Tracked Pose Driver set to Update and Before Render; avoid scripts that move the camera afterward. Check latency with the OVR Metrics Tool or the platform's overlay.
 - **Unreal:** Leave late update enabled on the motion controller and camera components and keep frames in flight at one; use the stat commands and platform tools to check timing.

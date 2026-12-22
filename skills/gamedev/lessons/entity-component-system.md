@@ -30,8 +30,8 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Implement an archetype-style ECS: entities are 32-bit index + 32-bit generation IDs; each archetype owns a table with one tightly packed array per component type plus an entity array; a query caches the list of matching archetypes and iterates their arrays linearly. Structural changes (add/remove component, create/destroy) during iteration go into a command buffer that is played back at a sync point after the system finishes. Systems declare read/write access per component so a scheduler can run non-conflicting systems in parallel. Ship a debug view listing archetypes, entity counts and per-system time.
 
-- **Unity:** Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes. Keep MonoBehaviours for one-off objects and UI.
-- **Unreal:** Mass Entity plugin (MassEntity, MassGameplay): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.
+- **Unity:** Unity Entities (DOTS) with Burst and the Job System; author in GameObjects and bake to entities via subscenes. Use IJobEntity or SystemAPI.Query; use EntityCommandBuffer for structural changes, and IEnableableComponent for states that switch on and off often (no structural change). Keep MonoBehaviours for one-off objects and UI.
+- **Unreal:** Mass (the MassEntity engine module plus the MassGameplay, MassAI and MassCrowd plugins): fragments are components, processors are systems, used by City Sample crowds and traffic. For gameplay actors, the regular Actor/Component model is still the default.
 - **Godot:** No built-in ECS. Use servers directly (PhysicsServer3D, RenderingServer with MultiMesh) for thousands of things, or a GDExtension wrapper around flecs or EnTT. For most Godot games, nodes plus pooling are enough.
 
 ## Traps

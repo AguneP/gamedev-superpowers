@@ -1,14 +1,14 @@
 {
  "flat-smooth-shading": {
-  "prompt": "Compare flat and interpolated normals on identical geometry. Inspect the contour against a plain background before increasing mesh density.",
+  "prompt": "Decide per model: facets or a smooth surface. For smooth, average the face normals at each shared position, weighted by face area and corner angle, and split them where the angle between faces is above a threshold (start at 45 to 60 degrees), so a 90 degree corner stays hard. For facets, give every triangle its own three vertices with the face normal, or take the normal in the shader from the screen derivatives of the position. If the outline still looks angular, add segments along the outline and not across the whole surface.",
   "symptoms": [
    "Round mesh looks faceted",
    "Smooth shading still has angular outline"
   ],
   "engines": {
-   "unity": "Compare imported normals with recalculated normals in Model Import Settings.",
-   "unreal": "Inspect normal import settings and vertex normals in the Static Mesh Editor.",
-   "godot": "Compare imported flat and smooth normals on MeshInstance3D copies."
+   "unity": "Model Import Settings: Normals = Import keeps the normals from the file. Calculate makes new ones from Smoothing Angle (0 gives facets, 180 smooths everything).",
+   "unreal": "FBX import: Normal Import Method = Import Normals keeps the artist's normals, Compute Normals throws them and the smoothing groups away. Inspect the result with Normals shown in the Static Mesh Editor.",
+   "godot": "Imported meshes keep the normals from the file. For meshes made in code, call SurfaceTool.set_smooth_group(-1) before adding vertices for facets (0 or higher for smooth), then generate_normals()."
   },
   "vr": "Check the silhouette from several head positions.",
   "avoid": "Don't use smooth shading or a normal map to fix an angular silhouette: the outline stays faceted, so add geometry or accept the style. Don't smooth a hard-surface mesh across its whole surface, which gives dark smudges at sharp corners; use an angle threshold (about 30° to 60°), smoothing groups or split normals. For a deliberate low-poly look, keep flat shading and don't smooth it to \"clean it up\".",
@@ -26,17 +26,24 @@
    "split normals",
    "recalculate normals",
    "faceted vs smooth"
+  ],
+  "levers": [
+   "Triangles along the outline: the only thing that makes the outline round.",
+   "Normals: averaged or per face; they decide how round the inside looks.",
+   "Splits at hard edges: too few give dark smudges at corners, too many bring the facets back.",
+   "Duplicate vertices: a mesh whose triangles share no vertices stays faceted however you average; merge them first.",
+   "Normal map: adds small detail to the shading, never to the outline."
   ]
  },
  "beveled-edges": {
-  "prompt": "Compare a sharp copy and a beveled copy under a moving light. Choose the smallest width that reads at the target distance, then add segments only where the profile looks faceted.",
+  "prompt": "Give every hard edge near the camera a bevel that covers at least 2 px at the usual viewing distance: width = 2 * distance / focal length in pixels (about 1 cm at 5 m, at 1080p with a 60 degree vertical view). Start with one segment and face-weighted normals, so the flat faces stay flat and the bevel carries the whole curve. Add a second or third segment only where the camera comes close enough to see the profile. Remove bevels in the LODs where they fall below a pixel.",
   "symptoms": [
    "Hard edges look razor sharp",
    "Prop corners never catch highlights"
   ],
   "engines": {
-   "unity": "Import the beveled mesh and inspect highlights with a rotating light.",
-   "unreal": "Inspect the static mesh silhouette and compare each LOD under side lighting.",
+   "unity": "Import the mesh with Normals = Import, so weighted normals from the modeling tool survive; Calculate replaces them. Check the highlights with a rotating light.",
+   "unreal": "Import with Normal Import Method = Import Normals, so weighted normals survive. Compare each LOD under side lighting.",
    "godot": "Compare imported meshes under a DirectionalLight3D with a low-roughness material."
   },
   "vr": "Inspect close handheld props at their intended physical size.",
@@ -64,9 +71,9 @@
    "lightmap artifacts or bleeding"
   ],
   "engines": {
-   "unity": "Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check with the UV Charts scene view mode.",
+   "unity": "Mesh.uv (channel 0); Model import 'Generate Lightmap UVs' for uv2. Check a baked lightmap with the UV Overlap scene view mode, which marks islands that are too close in red.",
    "unreal": "UV channel 0 for textures, separate channel for lightmaps; Static Mesh Editor > Generate Lightmap UVs.",
-   "godot": "Mesh import 'Lightmap UV' (uses xatlas) for UV2; UV in shaders via UV / UV2."
+   "godot": "Import dock: Meshes > Light Baking = Static Lightmaps makes UV2 on import (Godot uses xatlas). For meshes in the scene, use the Mesh menu in the 3D editor to unwrap UV2 and to view both sets. In shaders: UV and UV2."
   },
   "vr": "Players inspect props at 20 cm in VR. Give hand-held items much higher texel density than world geometry, and hide seams away from the grip area.",
   "avoid": "Do not hand-unwrap walls, floors, terrain or modular pieces: project the texture from world position or tile it. Do not spend careful unwrapping on small, distant or flat-colored props, where a single palette texture or vertex colors do the job. Do not mirror islands that carry text or asymmetric marks. Lightmaps need their own second, non-overlapping UV set; do not reuse the texture UVs if islands overlap.",
@@ -87,7 +94,7 @@
   ]
  },
  "modular-kits": {
-  "prompt": "Pick a grid unit and a consistent pivot corner. Make structural widths whole multiples of the unit. Test a straight run and a corner after import.",
+  "prompt": "Choose a footprint, the box that each piece fills on the grid, before modeling, and make every other footprint a multiple or a clean half of it (512 with 256 works, 512 with 384 leaves gaps). Fix one pivot corner for the whole kit. Structural faces end exactly on the footprint where pieces join and stay inside it everywhere else. Let designers snap at half the footprint. Test in the engine: a straight run, every corner, and a loop that returns to its start; errors only show when the loop closes.",
   "symptoms": [
    "Seams between wall pieces",
    "Modular tiles overlap"
@@ -113,6 +120,14 @@
    "wall pieces",
    "modular architecture kit",
    "ProBuilder"
+  ],
+  "levers": [
+   "Width of the piece against the grid: a real gap or overlap, the same at every joint.",
+   "Pivot and export scale: one bad piece, or every piece off by the same factor.",
+   "Lightmaps: seams in the light although the meshes touch; look at the lightmap resolution, padding and UV overlap.",
+   "Normals at the joint: edges that do not match give a line in the shading.",
+   "Texture density and phase: bricks that jump at the joint; use world-aligned or tiling textures.",
+   "Walls without thickness: light and shadow leak through although nothing is open."
   ]
  },
  "texel-density": {
@@ -123,8 +138,8 @@
    "checker squares differ in size"
   ],
   "engines": {
-   "unity": "Use the Mipmaps or Texel density scene debug views where the render pipeline provides them, or assign a checker material to all renderers in a debug scene; check sizes in the Memory Profiler.",
-   "unreal": "Use the Required Texture Resolution and Texture Streaming Accuracy view modes to spot surfaces whose textures are larger or smaller than the screen needs.",
+   "unity": "In URP and HDRP open Window > Analysis > Rendering Debugger and set Rendering > Mipmap Streaming > Debug View to Mip Ratio, which colors surfaces by the pixel density of their textures. Check the UVs themselves with a checker material on all renderers in a debug scene, and sizes in the Memory Profiler.",
+   "unreal": "View Mode > Optimization Viewmodes > Required Texture Resolution compares the loaded texture with what the screen needs. Nanite meshes are not colored in this view (bug UE-98067), so use a checker material for them.",
    "godot": "Assign a checker StandardMaterial3D with UV1 triplanar off to all meshes in a debug override and compare square sizes from the game camera."
   },
   "vr": "Headsets show surfaces close up at high pixel density per degree, so near-field objects (hands, tools, cockpit) need higher density than the rest; save it on distant surfaces.",
@@ -147,8 +162,8 @@
    "mip bleeding between strips"
   ],
   "engines": {
-   "unity": "Share one material per trim sheet so the SRP Batcher can batch all pieces; set texture Wrap Mode U to Repeat and keep padding between strips for mips.",
-   "unreal": "Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check mip bleeding with the Mip Level view.",
+   "unity": "Share one material per trim sheet, so copies of the same piece can be drawn together (GPU Resident Drawer) and textures are switched less often; set texture Wrap Mode U to Repeat and keep padding between strips for mips.",
+   "unreal": "Use one master material with the trim textures and material instances for tint; set Address X to Wrap and check for strips that bleed with the Mip Level selector in the Texture Editor.",
    "godot": "Share one StandardMaterial3D, enable texture repeat, and leave padding rows between strips so lower mips do not mix them."
   },
   "vr": "Trim-sheet geometry close to the player reveals missing bevels; use the sheet's beveled normals and keep strip density high for surfaces within arm's reach.",
@@ -163,7 +178,7 @@
   ]
  },
  "topology-for-deformation": {
-  "prompt": "Model joints with at least three edge loops across each hinge (elbow, knee, finger joints) and loops that follow the stretch direction at ball joints (shoulder, hip). Keep vertex density low where nothing bends. Paint smooth weight gradients across the loops. Test in a range-of-motion animation at the extremes (elbow 140°, knee 150°, shoulder raised and twisted) and fix collapses with helper or twist bones, corrective shapes or dual-quaternion skinning, not by adding random loops.",
+  "prompt": "Model hinges (elbow, knee, finger joints) with at least three edge loops: one on the joint and one on each side. Let loops follow the stretch direction at ball joints (shoulder, hip) and keep vertex density low where nothing bends. For hinges that bend past about 60 degrees, add a helper bone at the joint that takes half of the child's rotation, weight the middle loop to it, and blend the side loops from helper to limb bone. Spread wrist and upper-arm twist over two or three twist bones. Test at the extremes (elbow 140 degrees, knee 150 degrees, shoulder raised and twisted); fix what is left with corrective shapes or dual-quaternion skinning, not with more loops.",
   "symptoms": [
    "elbow pinches when bent",
    "knee collapses",
@@ -171,13 +186,13 @@
    "shoulder loses volume"
   ],
   "engines": {
-   "unity": "Import with Skin Weights set to 4 bones (or Unlimited if the platform allows) and test the range of motion in the Animation preview; add twist bones in the rig, not in the engine.",
-   "unreal": "Check deformation with a range-of-motion animation in the Skeletal Mesh editor; add corrective shapes driven by Pose Driver or use the engine's twist corrective nodes.",
-   "godot": "Preview bends with an AnimationPlayer on the Skeleton3D; Godot uses linear blend skinning, so add twist bones or blend shapes for extreme joints."
+   "unity": "Import with Skin Weights set to 4 bones (or Unlimited if the platform allows) and test the range of motion in the Animation preview; make twist and helper bones in the rig. The Animation Rigging package can drive them: Twist Correction for wrists, Multi-Rotation Constraint with two equal sources for a half-angle elbow.",
+   "unreal": "Check deformation with a range-of-motion animation in the Skeletal Mesh editor; drive helper bones and corrective shapes in a post-process Animation Blueprint, with Pose Driver or the Twist Corrective node (it turns a twist into a curve value).",
+   "godot": "Preview bends with an AnimationPlayer on the Skeleton3D; Godot uses linear blend skinning, so add helper and twist bones. Drive them with CopyTransformModifier3D (rotation only, amount 0.5) and BoneTwistDisperser3D, and use blend shapes for extreme poses."
   },
   "vr": "Players look closely at their own hands and forearms in VR; spend loops on wrists and fingers, and test the poses hand tracking produces, which go beyond typical animation ranges.",
   "avoid": "Do not spend loops on rigid parts (armor plates, robot limbs with separate meshes per bone), which should be rigidly bound instead of skinned.",
-  "verify": "Run a range-of-motion clip and, at each extreme pose, measure the thinnest cross-section of each joint against its rest size; flag any below 60%. Review the same poses in the target engine, because DCC preview skinning can differ from the runtime's bone limit.",
+  "verify": "Run a range-of-motion clip and, at each extreme pose, measure the thinnest cross-section of each joint against its rest size; flag any below 60%. A ring weighted half and half between two bones measures cos(bend / 2), 50% at 120 degrees, so a value like that points to a missing helper bone and not to missing loops. Review the same poses in the target engine, because DCC preview skinning can differ from the runtime's bone limit.",
   "terms": [
    "edge loops",
    "topology",
@@ -185,6 +200,15 @@
    "linear blend skinning",
    "candy-wrapper artifact",
    "range of motion"
+  ],
+  "levers": [
+   "Loops around the joint: how round the bend looks and how far the thin part spreads.",
+   "Helper bone at half the angle: keeps the middle ring at full size.",
+   "Twist bones: spread a twist along the forearm and upper arm.",
+   "Weights: smooth steps avoid creases, but cannot cure the shrinking.",
+   "Joint position: a pivot too close to the inside or outside of the arm makes the bend look wrong at any density.",
+   "Corrective shapes: repair a certain pose, such as a raised shoulder or a flexed biceps.",
+   "Dual-quaternion skinning: keeps volume without extra bones, but can bulge at bends."
   ]
  },
  "normal-map-baking": {

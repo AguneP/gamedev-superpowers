@@ -181,16 +181,13 @@
     }
   }
   function sky(theme = 'dusk', aspect = 3.5) {
-    return keep('sky' + theme + aspect, () =>
-      GL.canvasTex(
-        Math.round(240 * aspect),
-        240,
-        (c, w, h) => {
-          U.world(c, 0, 0, w, h, { theme, line: h, seed: 6 });
-        },
-        { nearest: true, mips: false },
-      ),
-    );
+    return keep('sky' + theme + aspect, () => {
+      const paint = (c, w, h) => U.world(c, 0, 0, w, h, { theme, line: h, seed: 6 });
+      const texture = GL.canvasTex(Math.round(240 * aspect), 240, paint, { nearest: true, mips: false });
+      // Scenes hold on to this texture, so it is painted again in place once the art is there.
+      Demo.art.settled().then(() => { const { image } = texture; paint(image.getContext('2d'), image.width, image.height); texture.needsUpdate = true; });
+      return texture;
+    });
   }
   function stage(theme = 'dusk', aspect, near = 11, far = 38) {
     const scene = new T.Scene();

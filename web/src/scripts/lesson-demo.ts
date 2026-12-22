@@ -43,6 +43,10 @@ export async function createLessonPlayer(canvas: HTMLCanvasElement, slug: string
     definition.update(state, STEP, params, input);
   }
   definition.draw(context, state, params, width, height, input);
+  // Drawing asks for the art this demo needs. Draw again once it is there.
+  await engine.art.settled();
+  engine._mouse = mouse;
+  definition.draw(context, state, params, width, height, input);
   return { advance, params, input };
 }
 

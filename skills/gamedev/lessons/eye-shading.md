@@ -8,24 +8,36 @@ Keep the reflected window separate from the iris beneath it. Background for peop
 
 - reflected glints follow the iris
 - eyes look flat from the side
+- the character’s eyes look dead
+- the iris looks painted on the surface of the eye
 
 ## Not when
 
 Use a painted eye for small characters when gaze and lighting stay fixed.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- A light or probe placed for the eyes: with nothing to reflect, a correct eye still looks dead.
+- Outer smoothness and normal: where the glint sits and how sharp it is.
+- Iris depth and refraction: how sunken it looks from the side.
+- Shadow from lids and lashes: without it eyes glow and look pasted on.
+- Gaze animation: eyes that never make small movements look lifeless with any shader.
+
 ## Targets and checks
 
-Freeze gaze, sweep the lamp and check that the glint moves without shifting the pupil. Repeat from grazing views. Runnable recipes: [visual](../../game-verify/visual.md).
+Freeze the gaze, sweep the lamp and check that the glint moves while the pupil does not. Then freeze the lamp, turn the gaze and check that the glint stays near its place. Look from 80 degrees to the side: the iris must look sunken, with no stretched texels. Turn direct light off: a reflection of the room must remain. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Intersect the outer eye, compute reflection from its normal, refract the view ray into a recessed iris plane and reject invalid intersections. Keep the sharp reflected component out of skin diffusion.
+Treat the eye as two surfaces: a clear outer shell with a bulged cornea, and an iris disc behind it, in the plane where the iris meets the white. On cornea pixels, refract the view ray with the outer normal (start at IOR 1.4, HDRP’s default), intersect it with the iris plane, and sample the iris at the hit point divided by the iris radius. When the hit lands outside the iris, use the white of the eye. Compute highlights and reflections from the outer normal only, at roughness 0.05 or lower, and keep them out of the skin blur. Blend iris into white over a soft dark ring. Make sure a light or a reflection probe is there to catch. Add views for the outer normal, the iris hit point and the highlight alone.
 
-- **Unity:** Separate corneal smoothness from the iris mask in HDRP.
-- **Unreal:** Check the eye material against the geometry and iris depth it expects.
-- **Godot:** Use separate normal inputs for the outer highlight and iris lookup in a spatial shader.
+- **Unity:** HDRP has an Eye shader (HDRP > Eye) and an Eye master stack with Eye IOR (default 1.4), a separate Iris Normal and a Mask (0 white, 1 iris). Its sample Eye Shader Graph only works on the mesh in the Eye Prefab from HDRP’s Material Samples. URP has no eye shader, so write the steps above in a Shader Graph.
+- **Unreal:** The Eye shading model depends on its own mesh and UV layout. Epic recommends taking the eye mesh and material from the Digital Humans project as they are and replacing only the textures. Tune Depth Scale, Index of Refraction and the Limbus parameters on the material instance.
+- **Godot:** There is no eye material. In a spatial shader, set NORMAL to the outer surface and a low ROUGHNESS for the glint. Get the inner ray with refract(-VIEW, NORMAL, 1.0 / 1.4), take it to object space with INV_VIEW_MATRIX and the inverse of MODEL_MATRIX, intersect the iris plane there and use the hit for ALBEDO.
 
 ## Traps
 

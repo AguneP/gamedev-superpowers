@@ -13,11 +13,11 @@
    ],
    [
     "Implementation example",
-    "```\ngain = minDist / max(distance, minDist)            // inverse distance: −6 dB per doubling\nif distance > maxDist: stop(voice)\nlowpass.cutoff = lerp(20000, 3000, saturate(distance / maxDist))\nif raycast(listener, source, occluders): lowpass.cutoff = min(lowpass.cutoff, 1500); gain *= 0.5\n```"
+    "```\ngain = minDist / max(distance, minDist)            // inverse distance: −6 dB per doubling\ngain *= 1 - smoothstep(0.8 * maxDist, maxDist, distance)   // fade out, no sudden cut\nif distance > maxDist: stop(voice)\nlowpass.cutoff = 20000 * pow(3000 / 20000, saturate(distance / maxDist))   // even steps in octaves\nif raycast(listener, source, occluders): lowpass.cutoff = min(lowpass.cutoff, 1500); gain *= 0.5\n```"
    ],
    [
     "Common mistakes",
-    "Linear rolloff for everything. One min/max distance for all sounds. Attaching the listener to the camera in third person, so sounds pan around the camera instead of the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute."
+    "Linear rolloff for everything. One min/max distance for all sounds. Measuring distance from the camera in third person, so things near the character sound far away and get louder when the camera swings. Let the camera decide left and right, and measure distance from the character. No voice limit, so 50 quiet sounds eat the mix. Occlusion done with a hard mute."
    ]
   ],
   "related": [
@@ -35,7 +35,7 @@
    ]
   ],
   "brain": {
-   "fact": "Perceived loudness roughly doubles for every 10 dB increase. The inverse-square law's -6 dB per doubling of distance therefore sounds like a drop to about two-thirds loudness, not half, which is why games often use custom rolloff curves.",
+   "fact": "Perceived loudness roughly doubles for every 10 dB increase. The inverse-square law's -6 dB per doubling of distance therefore sounds like a drop to about two-thirds of the loudness, not half. So shape the curve by ear, not only by physics.",
    "source": {
     "kind": "paper",
     "title": "The Measurement of Loudness",
@@ -133,7 +133,7 @@
    ],
    [
     "Implementation example",
-    "```\nevery 0.1 s, for voice in audible3DVoices:\n    blocked = 0\n    for offset in [center, left, right, up]:\n        if raycast(listener.pos, voice.pos + offset, mask = soundBlockers): blocked += 1\n    target = blocked / 4\n    voice.occ = moveTowards(voice.occ, target, dt / 0.15)          // smooth, never pop\n    voice.volume = lerp(1, 0.3, voice.occ)\n    voice.lowpassHz = lerp(20000, 1000, voice.occ)\n    voice.reverbSend = obstructionOnly ? 1 : lerp(1, 0.4, voice.occ)\n```"
+    "```\nevery 0.1 s, for voice in audible3DVoices:\n    blocked = 0\n    for offset in [center, left, right, up]:\n        if raycast(listener.pos, voice.pos + offset, mask = soundBlockers): blocked += 1\n    voice.occTarget = blocked / 4\nevery frame, for voice in audible3DVoices:\n    voice.occ = moveTowards(voice.occ, voice.occTarget, dt / 0.15)  // smooth, never pop\n    voice.volume = lerp(1, 0.3, voice.occ)\n    voice.lowpassHz = 20000 * pow(1000 / 20000, voice.occ)      // even steps in octaves\n    voice.reverbSend = obstructionOnly ? 1 : lerp(1, 0.4, voice.occ)\n```"
    ],
    [
     "Common mistakes",
@@ -161,7 +161,7 @@
   "name": "Voice limiting and priority",
   "level": "core",
   "tagline": "fifty explosions, eight you can hear",
-  "text": "Hardware and middleware can only mix a limited number of sounds at once, and long before that limit the mix turns to mud. Forty enemies firing, shell casings clinking and debris falling can bury the one sound the player needs: the boss winding up. ==Voice management== decides which sounds actually play. Each sound gets a ==priority== and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made ==virtual==: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again.\n\nThe demo shows 28 sounds fighting for attention against a capped mix where the warning gets through. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.",
+  "text": "A sound engine can only mix a limited number of sounds at once (Unity starts with 32), and long before that limit the mix turns to mud. Forty enemies firing, shell casings clinking and debris falling can bury the one sound the player needs: the boss winding up. ==Voice management== decides which sounds actually play. Each sound gets a ==priority== and a per-event instance limit (no more than three of the same gunshot), and when the budget is full the quietest or least important voice is stolen or made ==virtual==: it keeps its position and time but uses no mixer channel, and comes back if it becomes important again.\n\nThe demo shows 28 sounds fighting for attention against a capped mix where the warning gets through. A newer idea is loudness-based mixing: DICE's HDR audio in Battlefield picks a loudness window so the loudest sounds of the moment set what is audible, and quieter ones drop out until the battle calms down.",
   "sections": [
    [
     "When to use it",
@@ -281,7 +281,7 @@
    ],
    [
     "Implementation example",
-    "```\nperiod_ms  = frames / sample_rate * 1000      # 256 / 48000 -> 5.33 ms\nlatency_ms = buffers * period_ms              # 3 buffers   -> 16 ms\n\ndef audio_callback(out, frames):              # real-time thread\n    t0 = now()\n    mixer.render(out, frames)                 # no malloc, no locks, no I/O\n    worst = max(worst, now() - t0)\n    if worst > period_ms * (buffers - 1): underruns += 1\n```"
+    "```\nperiod_ms  = frames / sample_rate * 1000      # 256 / 48000 -> 5.33 ms\nlatency_ms = buffers * period_ms              # 3 buffers   -> 16 ms\n\ndef audio_callback(out, frames):              # real-time thread\n    t0 = now()\n    mixer.render(out, frames)                 # no malloc, no locks, no I/O\n    took  = now() - t0                        # in ms\n    worst = max(worst, took)\n    if took > period_ms * (buffers - 1): underruns += 1\n```"
    ],
    [
     "Common mistakes",

@@ -22,7 +22,7 @@ Don't build a modifier stack with sources, stack groups and priorities when the 
 
 ## Targets and checks
 
-Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.
+Test the formula: base 20, +10 flat, +50% must give 45. Apply and remove modifiers in 1,000 random orders and assert the stat returns exactly to base each time. Apply one set of modifiers in random orders and assert the same value within 0.0001 every time. Apply the same buff from five sources and check the stack rule (stack, refresh or highest only) does what you documented. Assert that the tooltip value equals the real value on 100 random loadouts, and that removing by source handle removes only that source's modifier. Check the result is never NaN or outside its clamp.
 
 ## Reference design
 
@@ -31,7 +31,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 Represent each stat as base value plus a list of modifiers {source, op (Add, AddPercent, Multiply, Override), value, stackGroup, priority}. Compute final = clamp(((base + sum(Add)) * (1 + sum(AddPercent)) * product(Multiply)), min, max); Override wins if present (highest priority). Stack rules per stackGroup: Stack, Refresh, HighestOnly. Mark stats dirty when modifiers change and recompute lazily. Removing a modifier removes it by source handle. Tooltips call the same function.
 
 - **Unity:** No built-in stat system; write a Stat class with a modifier list and dirty flag, base values from ScriptableObjects. Keep it plain C# so it can be unit tested.
-- **Unreal:** GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; use Modifier Magnitude Calculations or Execution Calculations when you need a custom order.
+- **Unreal:** GAS attributes (FGameplayAttributeData) with Gameplay Effects for modifiers and stacking; The engine computes ((Base + Add Base) * Multiply Additive / Divide Additive * Multiply Compound) + Add Final: use Multiply Additive for bonuses that sum and Multiply Compound for each separate multiplier. Execution Calculations are for anything else.
 - **Godot:** A Stat Resource holding base and an Array of modifier Resources, emitting a changed signal after recompute; base values exported in data Resources.
 
 ## Traps
@@ -47,8 +47,8 @@ In VR some 'stats' are physical, such as weapon weight, grip strength or swing s
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [GASDocumentation: Modifiers and modifier aggregation](https://github.com/tranek/GASDocumentation) (Dan Kestranek (tranek), 2019). Documents Unreal GAS's aggregation, ((BaseValue + Additive) * Multiplicitive) / Division, plus Override, and that Multiply modifiers are summed before applying.
+- [Tutorial: Character Stats (aka Attributes) System](https://discussions.unity.com/t/tutorial-character-stats-aka-attributes-system/682458) (Kryzarel). Builds the whole thing in plain C#: a list of modifiers, a fixed order, a dirty flag and removal by source.
 - [Gameplay Attributes and Attribute Sets for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Base value versus current value and how active effects change the current value.
 - [Gameplay Effects for the Gameplay Ability System in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) (Epic Games, 2024). Modifier operations, durations and stacking policies in a production system.
-- [Game Balance](https://doi.org/10.1201/9781315156422) (Ian Schreiber, Brenda Romero, 2021). Covers how additive and multiplicative bonuses interact and how to keep stat growth in check.
 - [Level 2: Numeric Relationships](https://gamebalanceconcepts.wordpress.com/2010/07/14/level-2-numeric-relationships/) (Ian Schreiber, 2010). Linear vs exponential relationships, the root of additive vs multiplicative stacking.
 - [Type Object](https://gameprogrammingpatterns.com/type-object.html) (Robert Nystrom, 2014). Sharing base stats through type data while instances hold their own modifiers.

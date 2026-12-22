@@ -22,13 +22,13 @@ Do not use it when the count must be exact and spacing is only nice to have (use
 
 ## Targets and checks
 
-After generation, count pairs closer than r with a brute-force check on a test map (target: 0). Measure candidates tried per accepted point (about k on average) and total time for your area. Check coverage: the largest empty circle should be under about 2r. Runnable recipes: [determinism](../../game-verify/determinism.md).
+After generation, count pairs closer than r with a brute-force check on a test map (target: 0). Measure candidates tried per accepted point (about 37 for k = 30) and total time for your area. Check coverage: away from the border, no spot should be farther than about 1.3 r from a point. Check the count: about 0.65 × area / r². Runnable recipes: [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement Bridson 2007: grid cell size r/sqrt(2), one point per cell; active list seeded with one random point; per step pick a random active point, generate k=30 candidates uniformly in the annulus [r, 2r], accept the first whose 5x5 neighboring cells hold no point closer than r, otherwise retire the active point. Seed the RNG. Support a variable radius from a density map (check against max(r_a, r_b)). Debug view: accepted points, active points highlighted, count of pairs closer than r (must be 0), and candidates tried per accepted point.
+Implement Bridson 2007: grid cell size r/sqrt(2), one point per cell; active list seeded with one random point; per step pick a random active point, generate k=30 candidates uniformly in the annulus [r, 2r], accept the first whose 5x5 neighboring cells hold no point closer than r, otherwise retire the active point. Seed the RNG. Support a variable radius from a density map: check against max(r_a, r_b), size the cells from the smallest r and widen the search to cover the largest. Debug view: accepted points, active points highlighted, count of pairs closer than r (must be 0), and candidates tried per accepted point.
 
 - **Unity:** No built-in sampler; write Bridson in C# (or a Burst job for large areas). Terrain trees can be placed from your points with TerrainData.SetTreeInstances. Store the seed with the scene so the layout is stable.
 - **Unreal:** The PCG Framework's Self Pruning node removes overlapping points by radius after a Surface Sampler, which gives a similar result; Procedural Foliage simulates growth with collision radii. For exact Bridson, write a PCG custom node or C++.
@@ -36,7 +36,7 @@ Implement Bridson 2007: grid cell size r/sqrt(2), one point per cell; active lis
 
 ## Traps
 
-Checking every existing point for every candidate, which turns a linear algorithm into a quadratic one; use the grid. Making grid cells larger than r/√2, so two points can share a cell and the one-slot grid silently drops one. Sampling candidates uniformly in the square around the point instead of the annulus between r and 2r. Expecting an exact count: if you need exactly 200 trees, pick r from the area (about 0.7 × area / count, then adjust) or trim. Restarting with an unseeded RNG so the forest changes every load.
+Checking every existing point for every candidate, which turns a linear algorithm into a quadratic one; use the grid. Making grid cells larger than r/√2, so two points can share a cell and the one-slot grid silently drops one. Sampling candidates uniformly in the square around the point instead of the annulus between r and 2r. Expecting an exact count: if you need exactly 200 trees, pick r = √(0.65 × area / count), then trim or adjust. Restarting with an unseeded RNG so the forest changes every load.
 
 ## In VR
 

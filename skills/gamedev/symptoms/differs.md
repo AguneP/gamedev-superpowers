@@ -31,7 +31,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - game runs faster on faster machines; smoothing/follow speed changes with frame rate: [Delta time](../lessons/delta-time.md)
 - physics behaves differently at different frame rates; jumps reach different heights: [Fixed timestep](../lessons/fixed-timestep.md)
-- A replay diverges only when jobs complete in reverse order: [Deterministic simulation](../lessons/simulation-determinism.md)
+- my replay goes out of sync after a while; players drift apart in lockstep multiplayer; A replay diverges only when jobs complete in reverse order: [Deterministic simulation](../lessons/simulation-determinism.md)
 
 ## Collisions & queries
 
@@ -44,7 +44,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Animation
 
 - animation and collider drift apart; root motion character desyncs or rubber-bands in multiplayer: [Root motion and motion warping](../lessons/root-motion.md)
-- Predicted feet drift on turns outside the training set: [Learned motion matching](../lessons/learned-motion-matching.md)
+- learned controller looks right for a moment and then slides or drifts; feet drift on turns the training data did not have: [Learned motion matching](../lessons/learned-motion-matching.md)
 
 ## Gameplay systems
 

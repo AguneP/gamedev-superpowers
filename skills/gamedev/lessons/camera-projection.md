@@ -7,11 +7,24 @@ Keep tiles the same size or make the road narrow into the distance. Background f
 ## Symptoms
 
 - map tiles shrink in the distance
-- matching vertical field of view across cameras
+- objects near the edge of the screen look stretched
+- the same FOV number looks different in another engine
+- view looks zoomed in on ultrawide or portrait screens
 
 ## Not when
 
-Use the existing projection for HUD elements anchored to a visible actor.
+Do not fake a map with a narrow lens far away: distant tiles still come out smaller. Do not add a second camera for markers over visible actors. Project the point with the existing one (Unity WorldToScreenPoint, Unreal ProjectWorldToScreen, Godot unproject_position).
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Field of view: how much fits, how small distant targets get and how far the edges stretch.
+- Camera distance: the size of near objects relative to far ones.
+- Locked axis: which side gains or loses view when the window changes shape.
+- Orthographic span: the scale of a map, with no effect on relative size.
+- Camera pitch: how much of the ground and horizon shows, often mistaken for a field of view problem.
+- Near and far planes: clipping and depth precision, not framing.
 
 ## Targets and checks
 
@@ -21,15 +34,15 @@ Measure two equal upright targets at twice the view depth. Expect half the persp
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Render the same transforms with perspective and orthographic cameras. Expose vertical FOV and orthographic span independently. Preserve aspect ratio on resize.
+Use a perspective camera for a view with depth and an orthographic one where size must not change with distance. Start from a vertical field of view of about 60 degrees. Convert a horizontal value with vertical = 2 * atan(tan(horizontal / 2) / aspect), so 90 degrees at 16:9 is about 59 degrees vertical. For a map, set the orthographic span to tiles shown times tile size. On resize keep the vertical value in landscape and the horizontal one in portrait. Expose both controls separately.
 
-- **Unity:** Set Camera.fieldOfView or twice orthographicSize for the vertical span.
-- **Unreal:** Check CameraComponent projection mode and the FOV axis before matching shots.
-- **Godot:** Check Camera3D.keep_aspect when matching fov and size.
+- **Unity:** Camera.fieldOfView is the vertical angle. An orthographic camera shows 2 * orthographicSize world units from top to bottom.
+- **Unreal:** CameraComponent FieldOfView is the horizontal angle and OrthoWidth the horizontal span. The Aspect Ratio Axis Constraint decides which axis keeps its value when the window changes shape.
+- **Godot:** Camera3D.fov is vertical while keep_aspect is KEEP_HEIGHT, the default. In orthogonal mode size is the full span on that axis, not half of it as in Unity.
 
 ## Traps
 
-Walking closer changes the relative size of the two sentries. Zooming from a fixed spot changes their framing together. A matching foreground size can hide a very different background.
+Changing the field of view when you meant to move the camera. Walking closer makes the near robot grow faster than the far one, while zooming from a fixed spot scales both together. Matching only the size of the foreground object, which leaves a background that no longer fits.
 
 ## In VR
 

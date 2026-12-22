@@ -1,13 +1,15 @@
-## Why brute-force pair checks hit a brick wall past 100 objects
+## Why checking every pair stops working
 
 Testing every object against every other object (`for i in 0..N: for j in i+1..N`) is `N · (N - 1) / 2` pairs — `O(N²)`. That sounds harmless until you plug real numbers into a `16.67 ms` frame:
 
-- `N = 50` objects: `1,225` AABB overlap checks. Packed in a contiguous float array (`24 bytes` per AABB = `1.2 KB`, 100% L1 resident), that runs in **`~2 µs`** — faster than *any* spatial tree!
-- `N = 500` objects: `124,750` checks (`~0.35 ms`). Still manageable.
-- `N = 5,000` objects: **`12,497,500` checks (`~35–60 ms`)** — your entire 60 fps frame budget is gone three times over before physics or rendering even starts.
-- `N = 50,000` boids or bullets: **`1.25 billion` checks (`~4 seconds per frame`)**.
+- `N = 50` objects: `1,225` distance checks in **9 µs**, faster than building any structure.
+- `N = 500` objects: `124,750` checks in **0.45 ms**. Still manageable.
+- `N = 5,000` objects: **`12,497,500` checks in 26 ms** — the whole 60 fps frame is gone before physics or rendering even starts.
+- `N = 50,000` boids or bullets: **`1.25 billion` checks**, a hundred times that again.
 
-**Spatial partitioning** eliminates distant pairs before narrowphase ever runs. The engineering trap is picking the *wrong* structure for your object distribution — or implementing a great algorithm with terrible memory layout (`std::unordered_map<Cell, std::vector<int>>` is routinely **30× slower** than a flat array).
+These were timed in JavaScript with Node 24, on one core of a Ryzen 7 5700X. C++ is faster, but the growth is the same.
+
+**Spatial partitioning** eliminates distant pairs before narrowphase ever runs. The engineering trap is picking the *wrong* structure for your object distribution — or giving every cell its own list, so the program spends its time on allocation and cache misses.
 
 ---
 
@@ -28,7 +30,7 @@ Every spatial structure sits on a trade-off triangle between **rebuild/update co
 
 | Structure | Rebuild / Update | Range / Ray Query | Handles huge + tiny mixed? | Sweet spot |
 | --- | --- | --- | --- | --- |
-| Brute-force flat array | `O(1)` (none) | `O(N)` | Yes | `N < 64–128` objects |
+| Brute-force flat array | `O(1)` (none) | `O(N)` | Yes | Up to a few hundred objects |
 | Flat Spatial Hash Grid | `O(N)` counting sort | `O(1)` local / poor long rays | **No** (giant objects spam cells) | Uniform boids, bullets, SPH fluids, crowds |
 | Sweep-and-Prune (SAP) | `O(N)` coherent / `O(N log N)` chaotic | Fast all-pairs, weak point queries | Moderate | Coherent 2D/3D broadphase (fails on vertical stacks!) |
 | Quadtree / Octree | `O(N log N)` | `O(log N)` | Moderate (boundary straddling) | 2D terrain chunks, sparse voxel worlds |
@@ -40,9 +42,10 @@ Notice the killer weakness of space-partitioning trees (Quadtrees/Octrees): an o
 
 ## Complete C++ Zero-Allocation Counting-Sort Spatial Hash Grid
 
-When objects have roughly uniform size (crowds, bullets, particles, AI neighbor searches), a **flat counting-sort spatial hash** beats every tree on Earth — zero `malloc` calls, zero pointer chasing, and linear L1/L2 prefetching.
+When objects have roughly uniform size (crowds, bullets, particles, AI neighbor searches), a **flat counting-sort spatial hash** is hard to beat: no allocation, no pointers to follow, and memory read in order.
 
 ```cpp
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <vector>
@@ -113,9 +116,11 @@ public:
                         float dx = p.x - center.x;
                         float dy = p.y - center.y;
                         float dz = p.z - center.z;
-                        if (dx * dx + dy * dy + dz * dz <= r2) {
-                            fn(idx);
-                        }
+                        if (dx * dx + dy * dy + dz * dz > r2) continue;
+                        // Two cells of this query can share a bucket. Take each item
+                        // only from its own cell, or it would be reported twice.
+                        if (cellCoord(p.x) != x || cellCoord(p.y) != y || cellCoord(p.z) != z) continue;
+                        fn(idx);
                     }
                 }
             }
@@ -158,22 +163,29 @@ struct alignas(32) BVHNode {
 static_assert(sizeof(BVHNode) == 32, "Pack 2 BVH nodes per 64-byte cache line");
 ```
 
-Notice the trick: storing `left` and `right` contiguously (`right = left + 1`) eliminates an entire 4-byte child pointer and guarantees both children share a single 64-byte cache line!
+Notice the trick: storing `left` and `right` contiguously (`right = left + 1`) removes one child pointer. Both children share a 64-byte cache line only if each pair starts on a 64-byte boundary, so align the array to 64 bytes and leave the slot after the root empty.
 
 ---
 
-## Real hardware benchmarks and break-even points
+## Measured break-even points
 
-Measure cache misses, not Big-O notation:
+Every object looks for its neighbors within a radius of 1, about 7 of them, in cells of 2. Same machine as above, best of several runs:
 
-- **`N = 10,000` moving boids (radius query):**
-  - Naive `std::unordered_map<Cell, std::vector<int>>`: `~5.8–8.5 ms` per frame (thousands of heap allocations + linked bucket nodes).
-  - `FlatSpatialHash` (table size `2×` entity count = `32,768` buckets, `256 KB` L2 resident): **`~0.18 ms` rebuild + `~0.45 ms` all-neighbors query** (`~12×–15×` faster!).
+| Objects | Every pair | Map with a list per cell | `FlatSpatialHash` | Its rebuild alone |
+| --- | --- | --- | --- | --- |
+| 50 | 0.009 ms | 0.073 ms | 0.015 ms | 0.001 ms |
+| 500 | 0.45 ms | 0.62 ms | 0.44 ms | 0.007 ms |
+| 1,000 | 1.0 ms | 1.4 ms | 0.69 ms | 0.012 ms |
+| 5,000 | 26 ms | 7.2 ms | 4.7 ms | 0.09 ms |
+| 10,000 | 108 ms | 26 ms | 17 ms | 0.2 ms |
+
+The rebuild is the cheap part, so rebuild it from scratch on every step.
+
 - **Cell size rule of thumb:** Set `cellSize ≈ 2 × queryRadius` (or `2 × maxEntityDiameter`). Smaller cells make every query check `5³ = 125` cells instead of `2³ = 8`; larger cells pack too many non-overlapping neighbors into every bucket.
-- **BVH break-even vs. brute force:** Below **`~64` primitives** (e.g., testing inside a single room or small UI layer), a flat SIMD loop over contiguous AABBs beats a BVH because branch mispredictions on tree traversal cost `~15 cycles` each.
+- **Small sets:** For a few dozen boxes, such as one room or a UI layer, a plain loop over an array beats a tree, because walking a tree means unpredictable branches and scattered reads.
 
-> [!TIP] Hash collisions are fine — never store cell coordinates unless you need exact buckets
-> In `FlatSpatialHash`, two distant cells occasionally hash to the same bucket. That never affects correctness because `queryRadius` already checks `dx² + dy² + dz² <= r²`. Size `tableSizePow2` to `2×–4×` your entity count and collision overhead drops below `5%`.
+> [!TIP] Hash collisions cost time, and one of them can cost correctness
+> Two distant cells sometimes land in the same bucket. The distance check throws out the strangers. It cannot catch the case where both cells belong to the same query, because the item really is close: it would be reported twice. That is what the cell check in `queryRadius` is for. A table with `2×–4×` as many buckets as objects keeps such collisions rare.
 
 ---
 
@@ -183,4 +195,4 @@ Measure cache misses, not Big-O notation:
 - **Using `int(x / cellSize)` instead of `std::floor`:** C++ integer truncation rounds toward zero, merging `[-cellSize, 0)` and `[0, +cellSize)` into cell `0` and doubling density along the world origin axes! Always use `std::floor`.
 - **Single-axis Sweep-and-Prune on a vertical tower or 2D side-scroller:** Sorting only by `X` collapses every object in a vertical stack into the exact same `X` interval, degrading SAP right back to `O(N²)`. Pick the axis with maximum variance (`maxVar(x, y, z)`) dynamically each frame.
 - **Letting a dynamic BVH rot without rebalancing:** Continuously refitting a BVH as bodies roam across the map stretches parent AABBs until every node covers the whole level. Either use **fat AABBs** (expanded by velocity/margin) with incremental tree rotations, or rebuild static/dynamic trees separately (`2-level BVH`).
-- **When NOT to partition at all:** Do not build an octree or BVH for `20` enemies, `30` UI hitboxes, or `16` players in an arena shooter. A contiguous `std::vector<AABB>` scanned linearly fits in one L1 cache page and finishes in microseconds with zero maintenance bugs.
+- **When NOT to partition at all:** Do not build an octree or BVH for `20` enemies, `30` UI hitboxes, or `16` players in an arena shooter. A contiguous `std::vector<AABB>` scanned linearly fits in the L1 cache and finishes in microseconds, with nothing to maintain.

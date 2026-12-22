@@ -22,7 +22,7 @@ For a stated scale target, count work at that scale before settling on one bottl
 
 ## Targets and checks
 
-Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. A change that does not move p99 on device did not help. Runnable recipes: [performance](../../game-verify/performance.md).
+Capture a fixed 10 s path (flythrough or replay) in a release-like build with vsync off, log every frame time in ms, and print the median, the 99th percentile and the worst frame. Check that your named scopes together explain most of the game-thread time (aim for 80% or more); if one unnamed Tick block still dominates, add scopes. After an optimization, record the same path again and compare p99 and worst frame, not the average. For a single hitch compare the worst frame and the affected scope too. For memory growth, compare live allocations after repeated runs return to the same state. Runnable recipes: [performance](../../game-verify/performance.md).
 
 ## Reference design
 
@@ -32,7 +32,7 @@ Profile a packaged development build on the target device with vsync off and a r
 
 - **Unity:** Profiler window (CPU, GPU, Memory modules) attached to a development build; ProfilerMarker.Auto() for your own scopes; Profile Analyzer to compare captures; Memory Profiler package for snapshots.
 - **Unreal:** Unreal Insights with -trace=default,counters (or `trace.start` at runtime); `stat unit`, `stat gpu`, `stat game`; SCOPE_CYCLE_COUNTER / SCOPED_NAMED_EVENT / TRACE_COUNTER_SET for game code; `memreport -full` and `obj list class=` for memory.
-- **Godot:** Debugger > Profiler and Visual Profiler (CPU/GPU per frame); Monitors tab for counts and memory; Performance.add_custom_monitor() for your own counters; Tracy via GDExtension for deeper captures.
+- **Godot:** Debugger > Profiler and Visual Profiler (CPU/GPU per frame); Monitors tab for counts and memory; Performance.add_custom_monitor() for your own counters; For a timeline of threads, build Godot 4.6 or later with its Tracy, Perfetto or Instruments support, or use a Tracy GDExtension.
 
 ## Traps
 

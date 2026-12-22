@@ -18,11 +18,11 @@ Combat (aggressive play for bonuses), roguelike room choices, wagering mechanics
 
 ## Not when
 
-Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 70% of the time, it pays too much; don't raise it further just because the design says 2x.
+Don't add push-your-luck or near-miss effects to games for children or games with real-money purchases, and never fake near misses. In a linear game with no meaningful choice, a risk option is padding. If players already pick the risky option more than 75% of the time, it pays too much; don't raise it further just because the design says 2x.
 
 ## Targets and checks
 
-Simulate both options for 10,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 15%, raise its payoff; if over 85%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1%, and that near-miss events are counted from real outcomes only. Runnable recipes: [feel](../../game-verify/feel.md).
+Simulate both options for 100,000 runs each and assert the expected value of the risky option is 1.5x to 2x the safe one. In playtests log how often each option is chosen; both should land between roughly 25% and 75%. If the risky option is under 25%, raise its payoff; if over 75%, lower it. Add a unit test that the displayed odds match the sampled frequencies within 1 percentage point, and that near-miss events are counted from real outcomes only. Runnable recipes: [feel](../../game-verify/feel.md).
 
 ## Reference design
 
@@ -51,7 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Neural Basis of Loss Aversion in Decision-Making Under Risk](https://doi.org/10.1126/science.1134239) (Sabrina M. Tom, Craig R. Fox, Christopher Trepel, Russell A. Poldrack, 2007). fMRI of 50/50 gambles: the same reward areas ramp up with potential gains and down, more steeply, with potential losses.
 - [The psychology of the near miss](https://doi.org/10.1007/BF01019932) (R. L. Reid, 1986). Early account of why near misses sustain play, and how machines were designed to produce them.
 - [The Loss of Loss Aversion: Will It Loom Larger Than Its Gain?](https://doi.org/10.1002/jcpy.1047) (David Gal, Derek D. Rucker, 2018). A critical review arguing loss aversion is less general than usually claimed.
-- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 14 Game Mechanics Must Be in Balance). Balance types such as meaningful choices, skill vs. chance, and reward vs. punishment.
+- [The Art of Game Design: A Book of Lenses, 3rd ed.](https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059) (Jesse Schell, 2019, Ch. 13 Game Mechanics Must Be in Balance). Balance types such as meaningful choices, skill vs. chance, and reward vs. punishment.
 
 Shipped games:
 

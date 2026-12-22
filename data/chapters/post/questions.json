@@ -18,24 +18,24 @@
   "why": "One very bright pixel that appears and disappears as geometry moves gets spread by the mip chain into a large flickering blob (a firefly). Jimenez's Karis-average weighting in the first downsample tames such outliers while keeping real bright areas bright. Moving bloom after tone mapping or to 8-bit kills the glow you wanted.",
   "practice": [
    {
-    "question": "A single 1-pixel specular sparkle on a car chrome bumper causes the whole screen's bloom to flash and pulse wildly as the camera pans. How does mip-chain bloom suppress these fireflies?",
+    "question": "With bloom at only 5 percent, a plain gray wall with no lamps gets a quarter brighter. The bloom adds six blurred levels together and mixes the sum over the scene. What is wrong?",
     "answers": [
-     "Weight the first downsample by Karis average, 1 / (1 + luma), so one hot pixel can't dominate",
-     "Hard-clamp the HDR lighting buffer at 1.0 before downsampling so specular fireflies vanish",
-     "Run bloom after sRGB tone mapping where extreme specular peaks are already rolled below 1.0"
+     "The sum is six times as bright as the wall, so it must be divided by the number of levels",
+     "The wall is above the bloom threshold, so it must rise until only the lamps can pass",
+     "The blur is too narrow, so it needs more levels until the extra light spreads out of view"
     ],
-    "why": "When a tiny 10,000-nit pixel flickers in and out of a subpixel sample, plain averaging injects massive energy into mip 1. Karis weighting on the first downsample stabilizes energy without killing normal glow."
+    "why": "On a flat wall every blurred level looks like the wall, so six of them add up to six times its brightness: 0.95 + 0.05 × 6 = 1.25. Divided by six, the mix leaves flat areas alone. A threshold would only hide it on this wall, and more levels make the sum bigger."
    }
   ]
  },
  "tone-mapping": {
-  "question": "Your night city looks right, but after a designer doubles the brightness of the neon signs, the orange signs turn yellow-white and the blue ones drift toward purple. Exposure is unchanged. What is the likely cause?",
+  "question": "Your night city looks right, but after a designer doubles the brightness of the neon signs, the orange signs turn yellow-white and the blue ones drift toward cyan. Exposure is unchanged. What is the likely cause?",
   "answers": [
    "Per-channel curves like ACES fit saturate channels separately, shifting hues at high brightness",
    "Auto-exposure runs after the tone mapper, clipping bright neon before the curve can roll it off",
    "Double sRGB encoding in the tone mapper and swapchain skews saturated orange and blue ratios"
   ],
-  "why": "Per-channel tone curves compress the brightest channel most, so a saturated color's channel ratios change as it gets brighter: orange skews yellow, then white, and blue skews purple. Curves that compress luminance first and preserve hue, such as AgX or Khronos PBR Neutral, avoid it.",
+  "why": "Per-channel tone curves compress the brightest channel most, so a saturated color's channel ratios change as it gets brighter: orange skews yellow, then white, and blue skews cyan. Khronos PBR Neutral scales all three channels together and AgX mixes them before the curve, so both drift far less.",
   "practice": [
    {
     "question": "Under simple per-channel Reinhard tone mapping, a vivid neon blue sign (0.0, 0.2, 12.0) shifts toward washed-out pastel cyan-white as intensity rises. Why does this happen?",
@@ -44,7 +44,7 @@
      "Reinhard tone mapping clips blue at 1.0 while boosting smaller red and green components",
      "sRGB gamma encoding injects red and green cross-talk whenever linear blue exceeds 10.0"
     ],
-    "why": "Applying x / (1 + x) independently sends 12.0 -> 0.92 while 0.2 -> 0.17, narrowing the ratio between channels and shifting hue/saturation. Modern curves like ACES or AgX deliberately control highlight desaturation without ugly hue twists."
+    "why": "Applying x / (1 + x) independently sends 12.0 -> 0.92 while 0.2 -> 0.17, narrowing the ratio between channels and shifting hue/saturation. A curve that scales all three channels together, such as Khronos PBR Neutral, keeps the hue and fades the color to white on purpose."
    }
   ]
  },
@@ -154,9 +154,9 @@
   "why": "Sphere tracing steps by the distance to the nearest surface. A ray passing close to a surface without hitting it gets small distances for a long stretch, so it takes many steps. Relaxed or over-relaxed stepping, a looser hit epsilon that grows with distance, and bounding volumes cut the cost.",
   "practice": [
    {
-    "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the stretched side. Why?",
+    "question": "In an SDF raymarcher, you squash a sphere non-uniformly via map(vec3(p.x * 2.0, p.y, p.z)) without scaling the returned distance, and rays punch holes through the squashed side. Why?",
     "answers": [
-     "Non-uniform scaling breaks Lipschitz <= 1, so distances overestimate and step through surfaces",
+     "The field now reports up to twice the real distance, so a step can jump past the surface",
      "Multiplying p.x by 2 inverts the signed distance interior along the X axis at grazing angles",
      "Screen-space derivatives break down whenever coordinates are scaled unevenly inside march loops"
     ],
@@ -167,7 +167,7 @@
  "contrast-adaptive-sharpening": {
   "question": "After you turn on temporal anti-aliasing the picture is soft, so you add a plain sharpen pass. At a strength that restores the stone texture, bright signs get a light rim and a dark rim along their edges. Lowering the strength removes the rims but the stone goes soft again. What change fits?",
   "answers": [
-   "Scale the strength per pixel by how much room the local contrast has before black or white, so busy bright edges get less and faint detail more",
+   "Scale the strength per pixel by how much room the local contrast has before black or white",
    "Move the sharpen pass before the anti-aliasing resolve so the history can smooth the rims away on later frames",
    "Increase the radius of the sharpen filter so the rims spread out and become too faint to see"
   ],

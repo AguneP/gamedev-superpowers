@@ -17,7 +17,7 @@ det(J) = cos(theta)
 Now look at what happens as pitch `theta` approaches `±90°`:
 
 1. **Rank collapse (gimbal lock).** At `theta = +90°`, `cos(theta) = 0`, so `det(J) = 0`. Column 1 becomes `[0, 0, -1]^T` and column 3 is `[0, 0, +1]^T`. Roll and yaw now spin around the **exact same world axis**—your 3-DOF controller has collapsed into a 2-DOF mechanism, and there is an entire direction of angular velocity it cannot produce.
-2. **Velocity explosion near the poles.** Even before hitting `90°`, inverting `J` to compute the Euler rates needed for a smooth turn divides by `cos(theta)`. At `theta = 89.5°`, `1 / cos(89.5°) = 114.6`—a gentle `1°/s` yaw turn demands a `114.6°/s` gimbal whip, making cameras and aircraft violently snap overhead.
+2. **Velocity explosion near the poles.** Even before hitting `90°`, inverting `J` to compute the Euler rates needed for a smooth turn divides by `cos(theta)`. At `theta = 89.5°`, `1 / cos(89.5°) = 114.6`—a gentle `1°/s` turn about a horizontal axis demands `114.6°/s` of both roll and yaw, making cameras and aircraft violently snap overhead.
 3. **Interpolation arcs wildly.** Linearly interpolating `(yaw, pitch, roll)` between two orientations does not follow a shortest path on the sphere of rotations (`SO(3)`); a turret rotating between two clean poses dips, rolls, and sweeps through a bloated curve.
 
 **Unit quaternions** avoid the coordinate singularity altogether by lifting 3D rotations onto the 4D unit hypersphere `S^3`.
@@ -97,16 +97,19 @@ Once `q0` and `q1` are in the same hemisphere (`cosTheta = dot(q0, q1) >= 0`), t
 
 They trace the **exact same 3D path**; the only difference is speed along the arc. NLERP moves slightly faster near `t = 0.5` and slightly slower near the endpoints.
 
-| Angle between `q0` and `q1` (3D) | Max NLERP angular error | Typical SLERP cost (x64 scalar) | Typical NLERP cost (x64 scalar) |
-| --- | --- | --- | --- |
-| `10°` (`omega = 5°` on `S^3`) | `0.002°` | ~45–75 cycles (`acos` + 3 `sin` + `div`) | ~8–12 cycles (`fma` + `rsqrt`) |
-| `60°` (`omega = 30°` on `S^3`) | `0.45°` | ~45–75 cycles | ~8–12 cycles |
-| `120°` (`omega = 60°` on `S^3`) | `3.67°` | ~45–75 cycles | ~8–12 cycles |
-| `170°` (`omega = 85°` on `S^3`) | `10.9°` | ~45–75 cycles | ~8–12 cycles |
+| Angle between `q0` and `q1` (3D) | Largest NLERP error (3D) |
+| --- | --- |
+| `10°` (`omega = 5°` on `S^3`) | `0.001°` |
+| `30°` (`omega = 15°` on `S^3`) | `0.03°` |
+| `60°` (`omega = 30°` on `S^3`) | `0.27°` |
+| `120°` (`omega = 60°` on `S^3`) | `2.2°` |
+| `170°` (`omega = 85°` on `S^3`) | `6.8°` |
+
+SLERP needs an `acos`, three `sin` calls and a division. NLERP needs one square root and a division.
 
 Notice two practical consequences for real engines:
 
-- **Animation sampling (30–60 Hz keyframes):** Adjacent keyframes rarely differ by more than `15°–30°`. NLERP's speed deviation is invisible (`< 0.1°`), it is **commutative** (unlike SLERP, blending `A + B + C` does not depend on order), and it runs 5–7× faster—saving milliseconds across 100 characters × 80 bones.
+- **Animation sampling (30–60 Hz keyframes):** Adjacent keyframes rarely differ by more than `15°–30°`. NLERP's speed deviation is invisible (`< 0.1°`), and a weighted sum that you normalize once at the end is **commutative** (`A + B + C` does not depend on order, unlike a chain of SLERPs). It also avoids every trigonometric call.
 - **Camera rails & large-step turns (`> 60°`):** Use SLERP (or a fast polynomial SLERP approximation) when angular velocity constancy is noticeable or when interpolating sparsely placed waypoints.
 
 ---
@@ -213,7 +216,7 @@ inline Quat slerp(Quat a, Quat b, float t) {
 
 ## Tangent-frame packing into a single SNORM16 quaternion
 
-In a standard mesh vertex buffer, storing a full normal-mapping TBN basis (`Normal`, `Tangent`, `Bitangent` as three `float3`s) takes **36 bytes per vertex**—or **28 bytes** with `Normal` (`float3`) + `Tangent.xyzw` (`float4`). On a 5-million-vertex scene, that is 140–180 MB of vertex bandwidth every depth/G-buffer pass.
+In a standard mesh vertex buffer, storing a full normal-mapping TBN basis (`Normal`, `Tangent`, `Bitangent` as three `float3`s) takes **36 bytes per vertex**—or **28 bytes** with `Normal` (`float3`) + `Tangent.xyzw` (`float4`). On a 5-million-vertex scene, that is 140–180 MB of vertex data for every pass that reads normals.
 
 Because `[T, B, N]` is an orthonormal 3×3 rotation matrix (with optional reflection `handedness = ±1` for mirrored UV islands), you can convert the proper right-handed basis `[T, handedness * B, N]` into a single unit quaternion and quantize it into **`int16_t[4]` (`SNORM16`) = 8 bytes per vertex**—a **3.5× to 4.5× reduction** in tangent-frame memory.
 
@@ -315,7 +318,7 @@ void unpackTangentFrame(vec4 q, out vec3 T, out vec3 B, out vec3 N) {
 
 ## Common failure modes
 
-- **Forgetting periodic renormalization:** Repeatedly multiplying incremental rotations (`q = dq * q`) drifts `||q||` off `1.0` due to float32 rounding. After a few thousand frames, `q * v * q*` scales vectors by `||q||^2`, silently inflating or shrinking objects. Renormalize after every integration step.
+- **Forgetting periodic renormalization:** Repeatedly multiplying incremental rotations (`q = dq * q`) drifts `||q||` off `1.0` due to float32 rounding. `q * v * q*` scales vectors by `||q||^2`, and in a float32 test that was off by 0.1 to 0.2% after 60,000 updates and still growing. Renormalize after every integration step.
 - **Unclamped `acos(dot)` NaNs:** Two identical unit quaternions can have `dot(a, b) = 1.0000001f` from rounding; `std::acos(1.0000001f)` returns `NaN` and propagates across the entire skeletal hierarchy in one frame.
 - **Using raw `mat3`-to-`quat` without Shepperd's branching:** Dividing by `sqrt(1 + trace)` alone blows up whenever the rotation approaches `180°` (`trace -> -1`), producing `NaN` tangents on back-facing UV islands.
 - **Expecting quaternions to store non-uniform scale or shear:** A unit quaternion strictly represents `SO(3)` rigid rotations. Always decompose TRS transforms into separate `(translation, rotation, scale)` before converting to quaternions.

@@ -18,6 +18,17 @@ Compare the distance per step with the thinnest thing the object can hit. If the
 
 Don't turn on continuous detection for every body, and don't thicken walls and hope. First compute speed x step time for the fastest object (for example speed * Time.fixedDeltaTime) and compare it with the thinnest collider it can meet; if the step is under about half that thickness, normal detection is fine and CCD only costs time. Instant-hit weapons should use a raycast, not a fast rigidbody, and a game that moves things one tile or pixel at a time has nothing to tunnel through.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Speed times step against thickness: the numbers that tell you whether this is tunneling at all
+- Sweep or continuous mode on the fast object: the real fix
+- Physics rate: a shorter step helps everything a little and costs everything
+- Collider thickness: buys time until someone raises the speed
+- How the object is moved: writing the position directly skips every sweep
+- Layer matrix: an object that never collides, even when slow, has a wrong layer
+
 ## Shipping bar
 
 What a shipped version does that a first working version leaves out: Diablo 3's physics uses a time-of-impact solver with sub-stepping, and because that is expensive it runs only between dynamic and static objects, where thrown ragdolls and debris would otherwise fall out of the world or stick in walls.
@@ -37,11 +48,11 @@ Write a test that fires a body at the thinnest wall in the scene at 2x and 10x t
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Sweep fast objects instead of testing positions: cast a ray or shape from the previous position to the next one and stop at the first hit. Where a sweep is not possible, sub-step until each move is shorter than half the size of the object. Enable continuous collision detection on fast rigidbodies.
+Sweep fast objects instead of testing positions: cast a ray or shape from the previous position to the next one and stop at the first hit. Use the object's own shape or a sphere of its radius, since a center ray misses corners. Where a sweep is not possible, sub-step until each move is shorter than half the size of the object. Enable continuous collision detection only on fast rigidbodies. Give any time-of-impact search an iteration limit, and when it runs out stop at the last safe time instead of reporting a miss.
 
-- **Unity:** Rigidbody.collisionDetectionMode = ContinuousDynamic (sweep) or ContinuousSpeculative. For projectiles, Physics.Raycast/SphereCast from last to current position instead of a rigidbody.
+- **Unity:** Rigidbody.collisionDetectionMode = ContinuousDynamic (sweep) or ContinuousSpeculative, which also covers spin and kinematic bodies but can stop at an edge it would have missed. Move the body with forces or MovePosition, because setting its Transform skips the sweep. For projectiles, Physics.Raycast/SphereCast from last to current position instead of a rigidbody.
 - **Unreal:** BodyInstance > Use CCD (bUseCCD). For kinematic movement use SetActorLocation(..., bSweep=true) or a SweepSingleByChannel.
-- **Godot:** RigidBody3D.continuous_cd = true; for bullets, use a RayCast3D or ShapeCast3D along the motion.
+- **Godot:** RigidBody3D.continuous_cd = true (RigidBody2D has Cast Ray and Cast Shape). For bullets, move by hand in _physics_process and query first: PhysicsDirectSpaceState3D.cast_motion for a shape, intersect_ray for a point. A RayCast3D or ShapeCast3D node needs force_raycast_update or force_shapecast_update after you change its target in the same step.
 
 ## Traps
 

@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Engines that changed games
+
+- The picture smears where a wall is missing: [Inside the DOOM renderer](../lessons/doom-renderer.md)
+
 ## Retro hardware tricks
 
 - CRT filter blurs everything: [CRT blending and composite video](../lessons/crt-blending.md)
@@ -26,16 +30,18 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## 3D graphics
 
+- effect trails one frame behind the hand: [Coordinate spaces](../lessons/coordinate-spaces.md)
 - blocky, jagged shadow edges: [Shadow maps](../lessons/shadow-maps.md)
 - image is blurry or ghosts behind moving objects: [Anti-aliasing](../lessons/anti-aliasing.md)
-- material resolve shows blurry seams: [The visibility buffer](../lessons/visibility-buffer.md)
+- blurry or noisy seams at triangle borders after moving shading to a compute pass: [The visibility buffer](../lessons/visibility-buffer.md)
 
 ## Textures & materials
 
 - pixel art looks blurry; textures look blocky up close; floors smear at grazing angles: [Texture filtering](../lessons/texture-filtering.md)
 - UI looks blurry (mips on by mistake): [Mipmaps](../lessons/mipmaps.md)
-- blurry signs after a camera cut: [Texture streaming](../lessons/texture-streaming.md)
+- blurry textures for a moment after a camera cut or teleport; textures stay blurry and never sharpen: [Texture streaming](../lessons/texture-streaming.md)
 - text looks blurry or blocky when the camera gets close: [Signed distance fields](../lessons/signed-distance-fields.md)
+- blurry squares sharpen one by one: [Virtual texturing](../lessons/virtual-texturing.md)
 
 ## Materials & surfaces
 

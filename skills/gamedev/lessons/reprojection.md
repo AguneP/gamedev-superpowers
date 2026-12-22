@@ -39,7 +39,7 @@ Measuring average fps instead of missed frames per minute. Not submitting depth,
 
 ## In VR
 
-Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→120 Hz reprojection is a supported mode; native 90/120 must hold the rate. SteamVR: Motion Smoothing kicks in automatically when frames are missed; the Frame Timing graph shows reprojected frames.
+Quest: ATW always on, ASW/AppSW for half rate (36→72, 45→90). PSVR2: 60→120 Hz reprojection is a supported mode, but moving objects show a double image, so prefer native 90 Hz for fast games; native 90/120 must hold the rate. SteamVR: Motion Smoothing kicks in automatically when frames are missed; the Frame Timing graph shows reprojected frames.
 
 ## Sources
 
@@ -48,7 +48,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Asynchronous Time Warp for Virtual Reality on Consumer Hardware](https://doi.org/10.1145/2993369.2993375) (J.M.P. van Waveren, 2016). The definitive write-up of timewarp: how the compositor re-projects the last frame to the newest head pose, and what it cannot fix.
 - [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf) (Alex Vlachos (Valve), 2016). Valve's frame-timing model for VR: adaptive quality to avoid missed frames, and reprojection as the fallback.
 - [Introducing Application SpaceWarp](https://developers.meta.com/horizon/blog/introducing-application-spacewarp/) (Meta, 2021). Why Quest apps may render at half rate and let the compositor synthesise every other frame from app-supplied motion vectors and depth.
-- [Application SpaceWarp (Unity)](https://developers.meta.com/horizon/documentation/unity/unity-asw/) (Meta, 2024). Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts.
+- [Application SpaceWarp (Unity)](https://developers.meta.com/horizon/documentation/unity/os-app-spacewarp/) (Meta, 2024). Half-rate rendering with app-supplied motion vectors and depth on Quest: setup, costs and artifacts.
 
 Shipped games:
 

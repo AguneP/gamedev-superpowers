@@ -1,5 +1,5 @@
 ---
-import StudioObject from './StudioObject.astro';
+import CartridgeFan from './CartridgeFan.astro';
 import { caseSlug, getCase, totals } from '../lib/handbook';
 import { casePageUrl, url } from '../lib/site';
 
@@ -17,7 +17,7 @@ const studies = [
   <div>
     <p class="kicker">Case studies</p>
     <h2>From the <em>archives.</em></h2>
-    <StudioObject art="cases" />
+    <CartridgeFan />
     <a class="link-primary" href={url('case-studies/')}>Browse all {totals.cases} case studies →</a>
   </div>
   <ul>
@@ -36,7 +36,7 @@ const studies = [
 <style>
   .archive { display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: var(--space-7); }
   h2 { margin-top: var(--space-3); }
-  .archive :global(.studio-object) { display: block; width: 72%; height: auto; margin: var(--space-5) 0; }
+  .archive :global(.fan) { display: block; width: 72%; height: auto; margin: var(--space-5) 0; }
   li { border-top: var(--size-hairline) solid var(--color-line-strong); }
   li:last-child { border-bottom: var(--size-hairline) solid var(--color-line-strong); }
   li a { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; color: var(--color-text-muted); text-decoration: none; }
@@ -45,6 +45,6 @@ const studies = [
   small { font-family: var(--font-code); }
   @media (width < 48rem) {
     .archive { grid-template-columns: 100%; gap: var(--space-5); }
-    .archive :global(.studio-object) { float: right; width: 22%; margin-top: var(--space-2); }
+    .archive :global(.fan) { float: right; width: 22%; margin-top: var(--space-2); }
   }
 </style>

@@ -11,7 +11,7 @@ main :is(.profile-head, .study-hero-body, .lesson-head) h1 {
   text-shadow: var(--bloom);
   overflow-wrap: anywhere;
 }
-main :is(.lesson-top-bar, .crumbs, .daily-topic, .lab-badge, .card-discipline, .case-meta-row) {
+main :is(.lesson-top-bar, .crumbs, .daily-topic, .lab-badge, .card-discipline) {
   font-family: var(--font-code);
 }
 main :is(.profile-head, .lesson-head, .daily-head) {
@@ -28,26 +28,26 @@ main .daily-viewport {
   box-shadow: var(--shadow-panel);
   overflow: hidden;
 }
-main :is(.area-title, .dir-card strong, .daily-round h2, .person-card .card-name, .case-card .case-title, .resources .ref-title, .related-card strong, .pager-card strong, .family-question) {
+main :is(.area-title, .dir-card strong, .daily-round h2, .person-card .card-name, .resources .ref-title, .related-card strong, .pager-card strong, .family-question) {
   font-family: var(--font-serif);
   font-size: var(--text-feature);
   font-weight: var(--weight-strong);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-heading);
 }
-main :is(.cases-grid .case-media, .tech-media) { background: var(--demo-bg); }
+main .tech-media { background: var(--demo-bg); }
 main .daily-head h1 {
   font-size: var(--section-title);
   font-weight: var(--weight-strong);
   text-shadow: var(--bloom);
 }
 main .daily .daily-track-btn { font-family: var(--font-code); }
-main :is(.learn-bar, .resume-strip, .area-card .area-body, .people-grid .person-card > a, .cases-grid .case-card > a) {
+main :is(.learn-bar, .resume-strip, .area-card .area-body, .people-grid .person-card > a) {
   background: var(--glass);
   border-color: var(--glass-edge);
   box-shadow: var(--glass-depth);
 }
-main :is(.area-card, .person-card, .case-card, .dir-card) {
+main :is(.area-card, .person-card, .dir-card) {
   --stage: var(--signal);
   --stage-line: var(--color-accent-line);
   --stage-soft: var(--color-accent-soft);

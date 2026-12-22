@@ -20,6 +20,19 @@ Terrain and large outdoor ground; displacement on rocks, walls and floors seen u
 
 Don't use parallax or POM on surfaces seen head-on or from far away, or when shader cost is tight (mobile, VR): a normal map looks the same and costs far less. Don't use a height-field terrain for caves, overhangs or tunnels; model those as separate meshes or use voxels. Never use an 8-bit height map for terrain. For a small, hand-built level an authored mesh may be simpler than a height field, and tessellation or displacement should wait until you know the engine version's support is stable on your target platforms.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Bit depth: 8 bits give terraces whatever the mesh density.
+- Height scale: the same bits over a taller range make bigger steps.
+- Grid spacing: decides the smallest feature the ground can hold.
+- Normal source: heights or triangles, which decides if the grid shows in the light.
+- Level of detail: distance and border stitching decide popping and cracks.
+- Parallax step count and depth: too few steps or too much depth makes layers and swimming.
+- Import filter: a color flag or 8-bit conversion on import destroys a good 16-bit file.
+- Collision resolution: a coarser collider makes feet float or sink.
+
 ## Targets and checks
 
 Import a 16-bit map holding a smooth ramp and count the distinct height values in the resulting terrain: far more than 256 means the data is not 8-bit, and visible terraces mean it is. Sample height at the same world positions from the render mesh and from the collider and assert they differ by less than about 1 cm. For POM, take screenshots at 90°, 45° and 10° view angles with it on and off, watch for swimming, and read the GPU cost at the worst angle. Fly over the terrain and look for cracks at LOD borders. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -28,10 +41,10 @@ Import a 16-bit map holding a smooth ramp and count the distinct height values i
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Store terrain heights as 16-bit (R16 or RAW) at a power-of-two-plus-one resolution, build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with a sample count that grows at grazing angles, and clamp its depth.
+Store terrain heights as 16-bit (R16 or RAW) at a size the engine accepts (a power of two plus one in Unity, 1009, 2017 or 4033 in Unreal), build the mesh from a grid with distance-based LOD and skirts or stitching between levels, compute normals from the height differences (central differences or Sobel) rather than from the triangles, and use the same height data for collision. For surface detail use a normal map first, add POM only on hero surfaces with 8 samples head-on growing to 32 at grazing angles, and keep its depth small.
 
 - **Unity:** Terrain component + TerrainData (heightmapResolution, SetHeights/GetHeights, Import Raw); URP/HDRP Lit Height Map (parallax; HDRP Pixel/Vertex Displacement).
-- **Unreal:** Landscape (import 16-bit PNG/RAW heightmap, Landscape LOD); material BumpOffset and ParallaxOcclusionMapping nodes; Nanite tessellation displacement in UE 5.3+.
+- **Unreal:** Landscape (import 16-bit PNG/RAW heightmap at a recommended size such as 1009, 2017, 4033 or 8129); material BumpOffset and ParallaxOcclusionMapping nodes; Nanite tessellation displacement in UE 5.3+.
 - **Godot:** HeightMapShape3D for terrain collision; StandardMaterial3D Height (heightmap_enabled, heightmap_deep_parallax); terrain meshes via a vertex shader or an addon such as Terrain3D.
 
 ## Traps
@@ -46,13 +59,13 @@ A height map can fake depth in the pixel shader, displace real geometry, or driv
 - **Parallax mapping** (2001): Shift the texture lookup once along the view direction by the height at that pixel. Cost: low. Good: one extra texture read, convincing at steep viewing angles. Watch out: swims and smears at grazing angles; no self-occlusion.
 - **Parallax occlusion mapping (POM)** (2006, ATI): Ray-march through layers of the height field until the ray dips under the surface; bumps hide each other, and a second march gives soft self-shadows. Cost: medium (scales with steps). Good: self-occlusion and shadows from a flat quad. Watch out: flat silhouettes; stair-stepping with too few steps; costly at high step counts.
 - **Relief mapping** (2005): Linear search to find the first step under the surface, then a binary search to refine the hit. Cost: medium. Good: sharper intersections than plain layer stepping. Watch out: linear search can still skip thin features.
-- **Cone step mapping** (2007): Precompute, per texel, the widest empty cone above it; the ray can jump that far safely in one step. Cost: low–medium per pixel, plus an offline bake. Good: far fewer steps for the same quality. Watch out: needs a preprocessing pass and an extra texture channel.
+- **Cone step mapping** (2006, relaxed cones in 2007): Precompute, per texel, the widest empty cone above it; the ray can jump that far safely in one step. Cost: low–medium per pixel, plus an offline bake. Good: far fewer steps for the same quality. Watch out: needs a preprocessing pass and an extra texture channel.
 - **Tessellation / displacement** (2009 → (Direct3D 11)): Subdivide the mesh on the GPU and move the new vertices by the height: real geometry with real silhouettes. Cost: high triangle counts. Good: correct silhouettes, shadows and collisions can match. Watch out: small triangles are inefficient on GPUs; needs careful LOD.
 - **Terrain height fields** (2004 → (geometry clipmaps)): A grid mesh displaced by a 16-bit height map, with rings of detail around the camera streamed and refined as it moves. Cost: scales with view distance. Good: huge worlds from compact data; cheap collision against the same grid. Watch out: no caves or overhangs without extra meshes; 8-bit maps terrace.
 
 ## In VR
 
-Parallax and POM look flat in stereo up close because both eyes see the same fake offset, so use real displaced geometry for anything within arm's reach. Keep POM for distant or grazing surfaces only, since per-pixel ray marching at VR resolutions costs a lot.
+POM gives depth in stereo if each eye uses its own view direction, but up close the flat outline and the stepping show, so use real displaced geometry within arm's reach. Ray marching per pixel at VR resolution is expensive: keep POM to a few surfaces at middle distance.
 
 ## Sources
 

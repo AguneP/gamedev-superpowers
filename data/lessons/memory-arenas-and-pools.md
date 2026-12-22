@@ -165,7 +165,7 @@ first-fit heap after 600 frames: 1 failed allocations, 1014 blocks scanned per a
 pool: slot reused yes, stale handle rejected, live 1
 ```
 
-Across five runs the arena was 18 to 34 times faster than `malloc` plus `free` for the same 2,000 allocations per frame (4.8 to 16.8 ns against 139 to 371 ns; the spread is other load on the machine, the ratio held). Most of the arena's time is the random size and the write, not the allocation: an `arena_push` is an add, a mask and a compare. Freeing all 2,000 is one store.
+Across five runs the arena was 18 to 34 times faster than `malloc` plus `free` for the same 2,000 allocations per frame (4.8 to 16.8 ns against 139 to 371 ns; the spread is other load on the machine, the ratio held). A later run built with MSVC on a quieter machine gave 70 ns against 2.1 ns, 33 times. Most of the arena's time is the random size and the write, not the allocation: an `arena_push` is an add, a mask and a compare. Freeing all 2,000 is one store.
 
 The first-fit heap shows the other bill. With long-lived enemies sitting between temporaries, every allocation walked about 1,000 blocks before it found a hole, and at frame 527 a request for 46 blocks failed with four times that much memory free. The arena never searches and never fragments, because nothing inside it is freed on its own.
 
@@ -209,7 +209,7 @@ A level arena that also receives per-frame garbage grows every frame until the l
 - Use a frame arena as soon as profiling shows many small allocations per frame: strings, temporary arrays, query results.
 - Use pools for things spawned and destroyed at a high rate whose size is fixed: projectiles, particles, enemies, network messages.
 - Keep a general heap for data of truly unknown lifetime. Arenas replace most allocations, not all of them.
-- In garbage-collected engines (C# in Unity, GDScript), the same idea shows up as pooling objects and using native containers with `Allocator.Temp`; the win there is fewer collector pauses rather than faster allocation.
+- In C# (Unity, or Godot with .NET), the same idea shows up as pooling objects and, in Unity, native containers with `Allocator.Temp`; the win there is fewer collector pauses rather than faster allocation. GDScript counts references instead of collecting garbage, so it has no pauses to avoid, only the cost of creating things.
 
 ## Sources
 

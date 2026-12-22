@@ -13,7 +13,7 @@
    ],
    [
     "Implementation example",
-    "```\ntime += dt\ncell = floor(time * RATE)\ncell = LOOP ? cell % COUNT : min(cell, COUNT - 1)\n\nsource.x = (cell % COLUMNS) * CELL_W\nsource.y = floor(cell / COLUMNS) * CELL_H\ndraw(sheet, source, at: position)\n\nif not LOOP and time * RATE >= COUNT: onFinished()\n```"
+    "```\ntime += dt\ncell = floor(time * RATE)\ncell = LOOP ? cell % COUNT : min(cell, COUNT - 1)\n\nsource.x = (cell % COLUMNS) * CELL_W\nsource.y = floor(cell / COLUMNS) * CELL_H\ndraw(sheet, source, at: position)\n\nif not LOOP and not done and time * RATE >= COUNT:\n    done = true          // set back to false when the animation changes\n    onFinished()\n```"
    ],
    [
     "Common mistakes",
@@ -71,7 +71,7 @@
    ]
   ],
   "brain": {
-   "fact": "Relative motion across depth layers (motion parallax) acts as a strong, independent monocular cue for 3D depth — producing convincing depth perception comparable to binocular stereopsis even on a flat screen.",
+   "fact": "In 1979, Brian Rogers and Maureen Graham showed people patterns of random dots that moved as if they lay on a surface with hills and valleys. The movement alone was enough to see the shape in depth.",
    "source": {
     "kind": "paper",
     "title": "Motion Parallax as an Independent Cue for Depth Perception",
@@ -79,7 +79,7 @@
     "year": 1979,
     "venue": "Perception 8(2)",
     "doi": "10.1068/p080125",
-    "why": "Demonstrates that differential scrolling speeds alone evoke unmistakable 3D spatial separation."
+    "why": "The study that showed movement alone can create depth."
    }
   }
  },
@@ -129,7 +129,7 @@
    ],
    [
     "Implementation example",
-    "```\ndef ramp(base_hue, steps=5, shift=14):\n    out = []\n    for k in range(steps):\n        t = k / (steps - 1)            # 0 = darkest\n        hue = base_hue + (t - 0.5) * shift * (steps - 1)\n        light = 0.18 + 0.68 * t\n        sat = 0.45 + 0.35 * (1 - abs(t - 0.5) * 2)\n        out.append(hsl(hue, sat, light))\n    return out   # then check L* gaps >= 10 between neighbors\n```"
+    "```\ndef toward(hue, target, degrees):          # turn the shorter way, never past the target\n    d = (target - hue + 180) % 360 - 180\n    return hue + max(-degrees, min(degrees, d))\n\ndef ramp(base_hue, chroma=0.12, steps=5, shift=14):   # hue as in OKLCh: yellow 100, blue 265\n    out = []\n    for k in range(steps):\n        t = k / (steps - 1)                # 0 = darkest\n        turn = (t - 0.5) * shift * (steps - 1)\n        if turn >= 0: hue = toward(base_hue, 100, turn)    # lights toward yellow\n        else:         hue = toward(base_hue, 280, -turn)   # shadows toward blue-violet\n        light = 0.28 + 0.64 * t            # even steps to the eye\n        out.append(oklch_to_srgb(light, chroma * (1 - 0.4 * abs(2 * t - 1)), hue))\n    return out   # neighbors end up about 17 L* apart\n```"
    ],
    [
     "Common mistakes",
@@ -165,7 +165,7 @@
    ],
    [
     "Implementation example",
-    "```\ndef edge_color(cover, fg, bg, shades):   # cover = fraction 0..1 of the pixel inside the shape\n    q = round(cover * (shades + 1)) / (shades + 1)\n    return lerp(bg, fg, q)\n\nx = start_x + speed * t                    # fractional position\nfor px in edge_columns(x):\n    cover = clamp(x + width - px, 0, 1)\n    set_pixel(px, edge_color(cover, FG, BG, 3))\n```"
+    "```\ndef edge_color(cover, fg, bg, shades):   # cover = fraction 0..1 of the pixel inside the shape\n    q = round(cover * (shades + 1)) / (shades + 1)\n    return lerp(bg, fg, q)\n\nx = start_x + speed * t                    # fractional position\nfor px in edge_columns(x):\n    cover = max(0, min(px + 1, x + width) - max(px, x))   # part of this pixel the shape covers\n    set_pixel(px, edge_color(cover, FG, BG, 3))\n```"
    ],
    [
     "Common mistakes",

@@ -18,7 +18,7 @@ Any engine with a garbage-collected scripting layer: Unity (C#), Unreal (UObject
 
 ## Not when
 
-Confirm it is garbage collection first: the profiler shows a GC or CollectGarbage spike, allocation bytes per frame are above zero in steady gameplay, and the hitch repeats every 30-60 s and gets worse over time. A one-time stall the first time something appears is asset loading or shader compilation; pooling or tuning the collector will not fix it. GDScript uses reference counting, so there is no collection spike to chase there (check C# scripts and reference cycles instead). Fix per-frame allocations that the profiler names (string building, LINQ, closures, boxing, new lists) before pooling objects, pool only the types it lists, and never call a full collect during gameplay to clean up.
+Confirm it is garbage collection first: match the hitch to GC or CollectGarbage work on the timeline and inspect allocations leading up to it. A one-time stall the first time something appears may instead be asset loading or shader compilation; pooling or tuning the collector will not fix it. GDScript uses reference counting, so there is no collection spike to chase there (check C# scripts and reference cycles instead). Fix per-frame allocations that the profiler names (string building, LINQ, closures, boxing, new lists) before pooling objects, pool only the types it lists, and never call a full collect during gameplay to clean up.
 
 ## Targets and checks
 
@@ -28,10 +28,10 @@ In a 60 s steady gameplay run, read GC allocation per frame from the profiler (U
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Turn on the engine's incremental or time-sliced collection, collect explicitly at natural pauses (loading, menus), and track GC allocations per frame and collection time in the profiler as a budget like any other.
+Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Test supported incremental modes and only schedule explicit collections at natural pauses if profiling shows a benefit, and track GC allocations per frame and collection time in the profiler as a budget like any other.
 
-- **Unity:** Enable Incremental GC (Player Settings); find allocations with the Profiler's GC Alloc column; pool objects; GarbageCollector.GCMode = Disabled during critical sections with a manual collect at safe points.
-- **Unreal:** Incremental reachability (gc.AllowIncrementalReachability=1, gc.IncrementalReachabilityTimeLimit) and gc.TimeBetweenPurgingPendingKillObjects; GEngine->PauseGarbageCollection() / ResumeGarbageCollection() in UE 5.8+; pool actors; check `stat uobjects` and the GC entries in Insights.
+- **Unity:** Enable Incremental GC (Player Settings); find allocations with the Profiler's GC Alloc column; pool objects; keep automatic collection enabled unless a bounded memory test justifies manual control.
+- **Unreal:** Before enabling experimental incremental reachability, convert GC-visible UObject reference properties to TObjectPtr and review threading limits. Incremental reachability (gc.AllowIncrementalReachability=1, gc.IncrementalReachabilityTimeLimit) and gc.TimeBetweenPurgingPendingKillObjects; GEngine->PauseGarbageCollection() / ResumeGarbageCollection() in UE 5.8+; pool actors; check `stat uobjects` and the GC entries in Insights.
 - **Godot:** GDScript uses reference counting, so there is no periodic collector; watch for reference cycles. C# scripts use the .NET GC: avoid per-frame allocations and pool nodes.
 
 ## Traps
@@ -40,7 +40,7 @@ Measuring GC only in short tests, while the hitch appears after minutes. Pooling
 
 ## In VR
 
-A 5-10 ms GC pause misses one or more VR frames. Defer full collections to loading screens and menu fades, and keep gameplay allocations near zero.
+A 5-10 ms GC pause can miss one or more VR frames. Defer full collections to loading screens and menu fades, and keep gameplay allocations near zero.
 
 ## Sources
 

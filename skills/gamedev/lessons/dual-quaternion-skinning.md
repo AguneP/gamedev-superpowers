@@ -1,35 +1,42 @@
 # Dual quaternion skinning
 
-Also called: DQS, antipodal correction, dual quaternion blending.
+Also called: DQS, dual quaternion blending, antipodal correction, candy wrapper effect, forearm twist, twist bones, volume loss, Twist Correction, BoneTwistDisperser3D, Deformer Graph.
 
 Keep a twisting sleeve from pinching shut. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/dual-quaternion-skinning/
 
 ## Symptoms
 
-- Negating a joint quaternion moves the sleeve sideways after blending
-- A sleeve pinches shut under a half turn
+- sleeve or wrist pinches shut when the hand twists
+- forearm collapses even with twist bones
+- elbow or knee swells after switching to dual quaternion skinning
+- sleeve snaps to the other side when it twists past 180 degrees
+- mesh shifts sideways after writing dual quaternion skinning
+
+## Use it when
+
+Use it for sleeves, forearms and shoulders that twist a long way, when you own the skinning shader. Try twist bones first: they spread the turn over two or three helper bones, and every engine can skin them. Stay with ordinary blending for bones that scale, for small or distant characters, and where a swollen elbow would show more than a thin wrist.
 
 ## Not when
 
-Keep a matrix path for scaled or sheared bones.
+Do not write a custom skinner for a rig without twist bones: add them first, because they work with the engine's own skinning cache, batching and tools. Keep the matrix path for bones that scale or shear, since a dual quaternion holds only rotation and translation. Where only the elbow or knee looks wrong, use a corrective shape: dual quaternions make a bend swell.
 
 ## Targets and checks
 
-Flip both signs on one bone and assert unchanged corrected vertices. Measure middle-ring radius at 180 degrees and inspect bent joints. Runnable recipes: [visual](../../game-verify/visual.md).
+At the bind pose every vertex must match the mesh within 1e-5 of its size. With one bone, the result must equal the matrix path within 1e-5. Flip both halves of one bone's dual quaternion: no vertex may move. Twist two bones by 180 degrees and measure the ring halfway between them: at least 99% of its radius must remain, against about 0% with linear skinning. Sweep the twist from 0 to 175 degrees and assert no vertex jumps between steps. Bend the elbow by 90 degrees and log how far its outer side sits from the joint in both versions. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Convert rigid skin transforms to dual quaternions. Align signs, blend both halves, normalize and recover translation. Compare transformed mesh rings with linear skinning.
+First confirm that the fault is a twist: bend and twist the joint separately, and add one or two twist bones if the rig has none. If the sleeve still pinches, convert each skin matrix to a unit dual quaternion (real = rotation, dual = 0.5 * translation * rotation). Per vertex, take the heaviest influence as reference, flip both halves of any influence whose real part has a negative dot product with it, add them by weight, divide both by the length of the real part, then rotate the position and normal and add the translation. Upload 8 floats per bone instead of 12. Keep a matrix path for bones with scale, and a per-vertex mask that blends back to linear skinning where elbows and knees bulge. Show both versions side by side with the twist angle.
 
-- **Unity:** Compare a CPU reference mesh with a custom skinning shader.
-- **Unreal:** Check custom deformations against the reference pose.
-- **Godot:** Use a custom mesh or shader for the comparison.
+- **Unity:** SkinnedMeshRenderer has no dual quaternion mode. Try the Twist Correction constraint of the Animation Rigging package first. For the real thing, skin in your own compute or vertex shader from the bone transforms and the mesh's bone weights, and compare it with a CPU version.
+- **Unreal:** The Skeletal Mesh has no dual quaternion option, and the Deformer Graphs that ship with the engine use linear blend skinning. Add twist bones in the skeleton first. For the real thing, copy DG_LinearBlendSkin and replace its skinning kernel in the Deformer Graph editor.
+- **Godot:** Skeleton3D has no dual quaternion mode. BoneTwistDisperser3D spreads the twist of an end bone over its parents; its page warns that a twist past 180 degrees flips. For the real thing, send the bone transforms to your own shader on an unskinned mesh.
 
 ## Traps
 
-Ordinary dual quaternions encode rigid motion. Nonuniform scale needs another path. A near-zero real norm also needs a safe fallback.
+Ordinary dual quaternions encode rigid motion. Nonuniform scale needs another path. If the blended length drops close to zero, the sign step is missing or the weights are all zero. Two bones twisted more than 180 degrees apart make the sleeve snap to the other side, because the shortest way round has changed, so spread a large twist over helper bones.
 
 ## In VR
 

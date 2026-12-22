@@ -6,12 +6,24 @@ Give a shared edge one owner and interpolate through perspective. Background for
 
 ## Symptoms
 
-- double coverage on shared edges
+- bright or dark diagonal line across a transparent quad
 - textures warp across a slanted triangle
+- thin gaps between neighboring triangles
 
 ## Not when
 
-Keep fixed-function coverage for ordinary meshes.
+Keep fixed-function coverage for ordinary meshes. Write your own only for a software renderer, for triangles of about a pixel in a visibility buffer, or for a baking tool.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Tie rule: who owns a sample exactly on a shared edge.
+- Shared vertices: positions that differ by one bit leave a gap no tie rule can close.
+- Perspective correction: weights divided by w keep a texture on its surface.
+- Quad shape: a texture on a trapezoid bends at the diagonal even with correct weights. Split the quad further or use projective UVs.
+- Interpolation mode: noperspective or affine UVs warp on purpose.
+- Sample count: with MSAA one pixel can hold samples of both triangles.
 
 ## Targets and checks
 
@@ -21,11 +33,11 @@ Rasterize a rectangle with both diagonals. Count exactly one hit per interior sa
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Normalize winding. Evaluate oriented edges at pixel centers with a consistent half-open rule. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.
+Normalize winding. Evaluate oriented edges at pixel centers in fixed-point integers. Accept a tie only on a top edge or a left edge. Compute attribute weights as (lambda_i / w_i) / sum(lambda_j / w_j). Keep coverage biases out of interpolation.
 
-- **Unity:** Compare hardware coverage against a small CPU reference texture.
-- **Unreal:** Check the RHI viewport origin before reproducing edge tests.
-- **Godot:** Match the viewport Y convention in a RenderingDevice test.
+- **Unity:** The GPU already follows the top-left rule. To read weights in a pixel shader, use SV_Barycentrics with `#pragma use_dxc` and Shader Model 6.1 hardware. Compare a compute rasterizer with a hardware draw of the same mesh.
+- **Unreal:** Hardware draws already follow the top-left rule. For a custom compute rasterizer, put the origin at the top left of the viewport and compare its coverage with a hardware draw.
+- **Godot:** Hardware draws already follow the API rule. In a RenderingDevice compute shader, match the Y direction of the viewport before you choose the sign of an edge, and compare coverage with a normal draw.
 
 ## Traps
 

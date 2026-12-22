@@ -16,7 +16,7 @@ Use when world size grows faster than what one player can interact with. Keep pa
 
 ## Not when
 
-Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck.
+Do not add it when every client can see nearly everything anyway: small arenas, board or card games, or a few hundred entities with modest player counts. Measure bytes per client first; if it is already within your bandwidth budget with plain broadcasting, leave it. Keep global state (scoreboard, objectives, party status) on a separate always-on channel. It reduces bandwidth and client cost, not latency, and does not help when the server's own simulation is the bottleneck. In a crowd everyone is inside the radius, so distance alone cannot help there: also cap the number of entities per client, or send far ones less often with a priority accumulator.
 
 ## Targets and checks
 
@@ -26,11 +26,11 @@ Log outbound bytes per client per second with N entities spread over the world (
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Query nearby cells, filter by distance and gameplay rules, then send a baseline on entry and changes while subscribed. Measure bytes per client in a crowded area.
+For each connection and each network tick, collect candidates from a spatial grid, filter them by distance and by gameplay rules (own team always, enemies you may see, loud events in a wider radius) and keep the set from the previous tick. Subscribe inside the enter radius and unsubscribe only beyond an exit radius about 10% larger. Send a full baseline when an entity enters the set, changes while it stays, and a despawn when it leaves. Set the enter radius a little beyond what the player can see, so nothing pops in on screen. Measure bytes per client in the most crowded area.
 
-- **Unity:** In NGO, manage observers with NetworkShow and NetworkHide. Send an initial snapshot when revealing an object.
-- **Unreal:** Start with actor relevancy and NetCullDistanceSquared. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).
-- **Godot:** Use MultiplayerSynchronizer visibility filters and update_visibility when a peer changes cells.
+- **Unity:** In Netcode for GameObjects return visibility from NetworkObject.CheckObjectVisibility at spawn and call NetworkShow and NetworkHide when it changes. NetworkShow spawns the object on that client with its current NetworkVariable values, so no extra snapshot is needed.
+- **Unreal:** Start with actor relevancy: SetNetCullDistanceSquared, and override IsNetRelevantFor for gameplay rules. For large actor counts use Replication Graph, or Iris filtering and prioritization if you opt into Iris (Iris does not support Replication Graph).
+- **Godot:** On each MultiplayerSynchronizer turn public_visibility off, then use set_visibility_for when a peer changes cells, or add_visibility_filter with update_visibility. MultiplayerSpawner follows the same visibility, so hidden nodes are despawned on that peer.
 
 ## Traps
 
@@ -46,7 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 - [Interest management for distributed virtual environments](https://doi.org/10.1145/2535417) (Elvis S. Liu & Georgios K. Theodoropoulos, 2014, ACM Computing Surveys · spatial filtering). Compare ways to partition space and select recipients.
 - [Actor Relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine) (Epic Games, UE 5, Relevancy checks). Shows how owner and distance rules interact per connection.
-- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 10, Scalability & Bandwidth Filtering). Practical techniques for spatial relevancy, update priority queues and packet budgets.
+- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 9, Scalability (object scope and relevancy, server partitioning)). Practical techniques for spatial relevancy, update priority queues and packet budgets.
 - [State Synchronization](https://gafferongames.com/post/state_synchronization/) (Glenn Fiedler, 2015). Priority accumulators that decide which objects fit in each packet.
 
 Shipped games:

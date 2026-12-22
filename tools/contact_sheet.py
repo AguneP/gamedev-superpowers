@@ -41,7 +41,7 @@ def capture(only, at, scale):
         browser = playwright.chromium.launch(channel="msedge", args=["--allow-file-access-from-files", "--use-angle=d3d11"])
         page = browser.new_page()
         page.goto(PAGE)
-        page.evaluate("document.fonts.ready")
+        page.evaluate("Promise.all([document.fonts.ready, Demo.art.everything()])")
         page.wait_for_timeout(800)
         slugs = page.evaluate("Object.keys(Demo.defs)")
         for slug in only or slugs:

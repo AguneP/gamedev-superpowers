@@ -6,6 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- Drawing the map tile by tile is slow: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+
+## Engines that changed games
+
+- Rooms behind walls still cost draw calls; Indoor level is slow although I only see one room: [Build and the view through a door](../lessons/build-portals.md)
+
 ## Systems design
 
 - late-game resources grow without bound: [Resource flow diagrams (Machinations)](../lessons/resource-flow-diagrams.md)
@@ -33,10 +41,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Animation
 
 - skinned characters are expensive on the cpu or gpu: [Skeletal animation and skinning](../lessons/skeletal-skinning.md)
+- transitions are expensive because two animations play at once: [Inertialization](../lessons/inertialization.md)
 
 ## Gameplay systems
 
-- Jump fires twice when two bound buttons overlap: [Input actions and bindings](../lessons/input-actions.md)
+- jump fires twice when two bound buttons overlap: [Input actions and bindings](../lessons/input-actions.md)
 - spawning many particles spikes the CPU: [Particle system](../lessons/particle-system.md)
 - Instantiate/Destroy shows in the profiler: [Object pooling](../lessons/object-pooling.md)
 - startup gets slower as the world grows: [Chunk streaming](../lessons/chunk-streaming.md)
@@ -56,12 +65,13 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Architecture
 
 - the profiler shows many small Update calls taking a large share of the frame: [Update order and tick groups](../lessons/update-order-and-tick-groups.md)
-- frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops: [Data-oriented design and ECS](../lessons/data-oriented-design.md)
+- frame time grows linearly with entity count even when nothing happens; the profiler shows cache misses and pointer chasing in Update loops; the update loop is slow although the math in it is trivial: [Data-oriented design and ECS](../lessons/data-oriented-design.md)
 - frame time grows linearly with unit count and the profiler shows cache misses in Update calls: [Entity Component System (ECS)](../lessons/entity-component-system.md)
 
 ## 3D graphics
 
 - GPU time dominated by pixel cost: [Fragment shader](../lessons/fragment-shader.md)
+- many tiny triangles make material shading expensive: [The visibility buffer](../lessons/visibility-buffer.md)
 
 ## Textures & materials
 

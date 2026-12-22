@@ -2,12 +2,12 @@
 
 In a traditional renderer, the CPU loops over every visible object, tests its bounding box against the camera frustum, binds its vertex buffer and material descriptors, and records a draw call (`vkCmdDrawIndexed` / `DrawIndexedInstanced`).
 
-Look at the frame-budget math on a modern desktop PC targeting `60 fps` (`16.67 ms`) or `120 fps` (`8.33 ms`):
+Look at where the time goes:
 
-- Recording one indexed draw call + state validation on DX12/Vulkan still costs **`1.5–4.0 µs`** of CPU time (and `10–30 µs` on DX11/OpenGL).
-- A dense open-world city or forest easily contains **`15,000–50,000` renderable instances**.
-- Submitting `15,000` individual draws burns **`22–60 ms` on the CPU render thread** before the GPU even finishes frame `N`. Meanwhile, a 30 TFLOPS GPU capable of rasterizing `5+ billion triangles/sec` sits 70% idle waiting for command buffers.
-- Worse, traditional CPU hardware occlusion queries (`BeginQuery` / `GetQueryObject`) require a GPU→CPU readback that stalls the pipeline or lags **2–3 frames behind**, causing walls and props to visibly pop in during fast camera turns.
+- Every draw call costs CPU time to cull, record and submit. That time grows with the number of objects in the scene, not with what ends up on screen.
+- At 60 fps a frame lasts 16.7 ms. Say culling and recording take 1 µs per object (an example; measure your own): 10,000 objects cost 10 ms, and 50,000 cost 50 ms, before the GPU has drawn anything.
+- Meanwhile the GPU can sit idle, waiting for commands it could easily handle.
+- Hardware occlusion queries (`BeginQuery` / `GetQueryObject`) don't save the CPU. Their answer has to travel back from the GPU, so it stalls the pipeline or arrives a few frames late, and props pop in when the camera turns fast.
 
 **GPU-driven rendering** flips the architecture: the CPU uploads scene data once and issues **one** indirect draw command. Compute shaders on the GPU perform frustum culling, occlusion culling, LOD selection, and command generation at full memory bandwidth.
 
@@ -45,7 +45,7 @@ To draw thousands of different meshes from a single `vkCmdDrawIndexedIndirectCou
 ```
 
 > [!NOTE] Reverse-Z makes Hi-Z math exact and conservative
-> With **Reverse-Z** (near plane = `1.0`, far plane = `0.0`, `GL_GREATER` depth test), every Hi-Z mip takes the **`min()`** of its 2×2 child texels (the *farthest* depth in that screen tile). An object whose *closest* projected bounding-box depth `maxZ` is strictly less than the Hi-Z texel `hizMinZ` is **100% mathematically guaranteed** to be hidden behind nearer geometry.
+> With **Reverse-Z** (near plane = `1.0`, far plane = `0.0`, `GL_GREATER` depth test), every Hi-Z mip takes the **`min()`** of its 2×2 child texels (the *farthest* depth in that screen tile). Use a power-of-two pyramid, because a mip of odd size leaves a row out. An object whose *closest* projected bounding-box depth `maxZ` is strictly less than the Hi-Z texel `hizMinZ` is **100% mathematically guaranteed** to be hidden behind nearer geometry.
 
 ---
 
@@ -80,7 +80,7 @@ layout(std430, binding = 1) writeonly buffer OutDraws  { DrawIndexedIndirectComm
 layout(std430, binding = 2) writeonly buffer OutIds    { uint visibleInstanceIds[]; };
 layout(std430, binding = 3) buffer DrawCounter         { uint drawCount; };
 
-layout(binding = 4) uniform sampler2D hizPyramid; // Reverse-Z min-depth mip chain
+layout(binding = 4) uniform sampler2D hizPyramid; // Reverse-Z min-depth mip chain. Point sampling, clamp to edge!
 
 layout(push_constant) uniform CullParams {
     mat4 view;
@@ -107,14 +107,11 @@ bool projectSphereToUV(vec3 c, float r, out vec4 aabbUV) {
     vec2 miny = mat2(vy.x, vy.y, -vy.y, vy.x) * cy;
     vec2 maxy = mat2(vy.x, -vy.y, vy.y, vy.x) * cy;
 
-    // NDC [-1, 1] -> UV [0, 1]
-    vec4 ndc = vec4(
-        minx.x / minx.y * pc.P00,
-        miny.x / miny.y * pc.P11,
-        maxx.x / maxx.y * pc.P00,
-        maxy.x / maxy.y * pc.P11
-    );
-    aabbUV = clamp(ndc * 0.5 + 0.5, 0.0, 1.0);
+    // NDC [-1, 1] -> UV [0, 1]. P11 keeps its sign: negative in the usual Vulkan projection (y down).
+    // With a y-up projection and a flipped viewport, use 0.5 - 0.5 * y instead.
+    vec2 a = vec2(minx.x / minx.y * pc.P00, miny.x / miny.y * pc.P11);
+    vec2 b = vec2(maxx.x / maxx.y * pc.P00, maxy.x / maxy.y * pc.P11);
+    aabbUV = clamp(vec4(min(a, b), max(a, b)) * 0.5 + 0.5, 0.0, 1.0);
     return true;
 }
 
@@ -185,19 +182,26 @@ void main() {
 
 ---
 
-## Real hardware numbers: where the speedup comes from
+## Measured numbers: where the speedup comes from
 
-Packing `InstanceData` to **`32 bytes`** (half a 64-byte cache line) makes culling purely bandwidth-bound and absurdly fast:
+Ubisoft published timings for a stress scene (SIGGRAPH 2015): 250,000 separate moving objects and 1 GB of mesh data on an Xbox One at 1080p.
 
-| Scene scale | CPU draw loop (DX12/Vulkan) | GPU compute cull + 1 indirect draw | GPU cull VRAM traffic |
-| --- | --- | --- | --- |
-| `500` draws | `~0.8 ms` CPU | `~0.03 ms` GPU (barrier overhead dominates) | `16 KB` |
-| `10,000` draws | `~18–35 ms` CPU | `~0.06 ms` GPU + `0.02 ms` CPU | `320 KB` |
-| `100,000` draws | Unplayable (`>150 ms`) | `~0.20 ms` GPU + `0.02 ms` CPU | `3.2 MB` (~8 µs at 400 GB/s) |
+| Step | First phase | Second phase |
+| --- | --- | --- |
+| Object culling and LOD | 0.28 ms | 0.26 ms |
+| Cluster culling | 0.09 ms | 0.04 ms |
+| Draw (G-buffer) | 1.60 ms | under 0.01 ms |
+| Depth pyramid | 0.06 ms | |
+| **GPU in total** | **2.3 ms** | |
+| **CPU in total** | **0.2 ms** on one core | |
 
-Notice the **subgroup compaction** trick at the bottom of the shader: without `subgroupBallot`, `100,000` surviving threads hammering a single `atomicAdd(drawCount, 1)` serialize inside the GPU's L2 atomic unit and can triple cull time. Performing one `atomicAdd` per wave/subgroup cuts global atomic contention by **`32×–64×`**.
+The CPU row is the point: a quarter of a million objects for 0.2 ms. In Assassin's Creed Unity itself, the same talk reports 1 to 2 orders of magnitude fewer draw calls, but less than 10% off the GPU's geometry work.
 
-Scaling even further (Unreal Nanite, Alan Wake 2, Mesh Shaders): split large meshes into **meshlets** (typically `64` vertices and `64–126` triangles each) and run the exact same frustum + cone-backface + Hi-Z cull per meshlet so a single 200,000-triangle statue occluded behind a pillar drops 98% of its triangles before the vertex shader ever runs.
+Culling itself is mostly reading memory. At **32 bytes** per instance, 100,000 instances are 3.2 MB per pass, so keep `InstanceData` small.
+
+The **subgroup compaction** at the bottom of the shader matters too. Without `subgroupBallot`, every surviving thread does its own `atomicAdd` on the same counter, and they queue up. With it, each wave of 32 or 64 threads does one.
+
+To go further, split large meshes into **meshlets** (typically 64 vertices and up to 126 triangles each) and run the same frustum and Hi-Z tests per meshlet, plus a cone test for backfaces. A detailed statue half behind a pillar then loses most of its hidden triangles before a vertex shader runs. Unreal's Nanite works on clusters of 128 triangles in the same spirit.
 
 ---
 
@@ -207,4 +211,4 @@ Scaling even further (Unreal Nanite, Alan Wake 2, Mesh Shaders): split large mes
 - **Testing the sphere center depth instead of the nearest point (`-centerV.z - radius`):** Large objects behind a thin pillar appear farther than the pillar at their center while sticking out in front of it, causing premature culling.
 - **Material/PSO fragmentation:** `DrawIndexedIndirectCount` executes **one** Pipeline State Object per indirect call. If `10,000` objects use `400` distinct shaders/blend states, you are right back to `400` buckets unless you unify opaque geometry behind an uber-material or a **Visibility Buffer** (write `triangleID + instanceID` in one PSO, then shade materials in fullscreen compute).
 - **Forgetting memory barriers between compute and indirect draw:** Reading `OutDraws` and `DrawCounter` in the graphics queue without a `COMPUTE_SHADER → DRAW_INDIRECT` pipeline barrier produces corrupted geometry, zero draws, or random GPU hangs.
-- **When NOT to use GPU-driven rendering:** If your game has `< 500` draw calls (most 2D games, stylized indie games, small indoor arenas), a simple CPU frustum cull + instancing is simpler, easier to debug in RenderDoc, and avoids Hi-Z synchronization bubbles. Likewise, skip it on legacy targets (WebGL2 / OpenGL ES 3.0) that lack compute shaders and `DrawIndirectCount`.
+- **When NOT to use GPU-driven rendering:** If your game has up to a few thousand objects (most 2D games, stylized indie games, small indoor arenas), a simple CPU frustum cull + instancing is simpler, easier to debug in RenderDoc, and avoids Hi-Z synchronization bubbles. Likewise, skip it on legacy targets (WebGL2 / OpenGL ES 3.0) that lack compute shaders and `DrawIndirectCount`.

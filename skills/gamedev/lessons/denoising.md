@@ -22,15 +22,15 @@ Don't denoise images that already have plenty of samples (offline renders, baked
 
 ## Targets and checks
 
-Render a 1-sample frame, the same frame denoised, and a 1024-sample reference. The denoised image's error against the reference (RMSE or SSIM) should be well below the noisy image's, for example under a quarter. Move a light at constant speed and count the frames until a pixel's brightness is within 10% of its target, to measure lag and trails. Check texture detail is unchanged (compare sharpness in a textured area before and after) and that the pass costs 1-3 ms. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
+Render a 1-sample frame, the same frame denoised, and a 1024-sample reference. Against the reference, look for lower RMSE or higher SSIM after denoising. Keep exposure and framing fixed. Move a light at constant speed and count the frames until a pixel's brightness is within 10% of its target, to measure lag and trails. Check texture detail is unchanged (compare sharpness in a textured area before and after) and measure the pass against the target GPU budget. Runnable recipes: [visual](../../game-verify/visual.md), [performance](../../game-verify/performance.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history where depth or normal differ beyond thresholds, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping; clamp history to the neighborhood color box to limit ghosting; remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.
+Denoise ray-traced diffuse GI per frame: demodulate albedo, reproject history with motion vectors, reject history against expected previous linear depth and normals in a common frame, clamp valid history to the current neighborhood before blending, accumulate with alpha = max(1/historyLength, 0.05) and track history length per pixel; estimate variance from temporal luminance moments (spatially for pixels with fewer than 4 frames of history); run 5 à-trous iterations with depth, normal and variance-scaled luminance edge-stopping. Then remodulate albedo. Feed separate signals (diffuse, specular, shadow) to separate denoisers.
 
-- **Unity:** HDRP has built-in denoisers on each ray-traced effect (and temporal accumulation for path tracing); the NVIDIA DLSS package exposes Ray Reconstruction in recent HDRP versions on supported GPUs.
+- **Unity:** Check the denoising options on the supported HDRP ray-traced effect and compare with an accumulated Path Tracing reference. Confirm the installed integration supports Ray Reconstruction before relying on it.
 - **Unreal:** Lumen and ray-traced effects have built-in denoisers; the NVIDIA DLSS plugin adds Ray Reconstruction, and the NRD/RTXDI branches and plugins expose NVIDIA's denoisers.
 - **Godot:** No ray-traced denoiser is needed for its built-in GI; SDFGI and VoxelGI use temporal and spatial filtering internally, and TAA/FSR2 handle general temporal noise.
 

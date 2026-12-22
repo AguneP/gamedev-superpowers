@@ -20,15 +20,28 @@ Use an inverted hull for characters and props in a toon or comic style when you 
 
 Do not run a full-screen Sobel on a realistic scene unless you want every texture detail and lighting edge drawn. Do not use jump flood for a 1 to 3 pixel line; an inverted hull or a Roberts cross is cheaper. If you only need to highlight a selected object, mask it and outline the mask instead of filtering depth and normals everywhere. If a hull has gaps on hard edges, fix the normals, not the width.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Method: gaps, false floor lines and uneven width each belong to one of them.
+- Outline normals: gaps at hard edges come from split normals, not from the width.
+- Depth and normal thresholds: missing lines against false ones.
+- Width rule: world units shrink with distance, pixels do not.
+- Anti-aliasing: one-pixel lines crawl without it.
+- Per-vertex width: thin lines on faces, none where two parts meet.
+- Contrast with the background: rim light or a brighter backdrop can replace the line.
+- Normal maps in the buffer: noise on flat surfaces.
+
 ## Targets and checks
 
-Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer at 1080p; it should stay under about 1 ms. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change. Runnable recipes: [visual](../../game-verify/visual.md).
+Show the edge mask alone (white lines on black) and compare it with the shaded view. Measure line width in pixels at 1, 5 and 20 meters: with distance scaling it should stay within about 1 pixel of the target. Place a cube with hard edges and check the hull has no gaps; place a large floor viewed at about 85 degrees and confirm there are zero false edge pixels on it. For jump flood, log the pass count (about log2 of the width in pixels) and time the effect with a GPU timer: doubling the width should add one pass. Render with the effect on and off and diff the screenshots to confirm only the edge pixels change. Runnable recipes: [visual](../../game-verify/visual.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Implement an outline system with two modes. Mode A, inverted hull: a second pass with front faces culled, vertices pushed along a smoothed outline normal (stored in a UV or vertex color) by width * distance to camera * tan(fov / 2), width read from the vertex-color alpha (default 0.5, 0 means no line), flat line color. Mode B, screen space: render linear depth and view normals, run a 3x3 Roberts cross on each, threshold depth with a bias that grows with the angle between the surface and the view, and normals at 0.4. Debug views: edge mask only, depth edge only, normal edge only, and pixel width at three distances.
+Implement an outline system with two modes. Mode A, inverted hull: a second pass with front faces culled, vertices pushed along a smoothed outline normal (stored in a UV or vertex color) by width * view depth * tan(fov / 2), with width 0.005 (2.7 px at 1080p) scaled by twice the vertex-color alpha (default 0.5, 0 means no line), flat line color. Mode B, screen space: render linear depth and view normals, run a 2x2 Roberts cross on each, threshold depth at 3 * pixelAngle * depth / max(dot(N, V), 0.01) with pixelAngle = 2 * tan(fov / 2) / screen height, and normals at 0.4. Debug views: edge mask only, depth edge only, normal edge only, and pixel width at three distances.
 
 - **Unity:** URP (Unity 6): for an inverted hull, add a Render Objects Renderer Feature or a second material whose pass uses Cull Front and expands vertices along normals. For screen space, create a Fullscreen Shader Graph and run it with the Full Screen Pass Renderer Feature (Injection Point Before Rendering Post Processing, Requirements Depth and Normal; use the Scene Depth node and the URP Sample Buffer node). HDRP: a Fullscreen Custom Pass in a Custom Pass Volume reads depth and normals. The Scene Depth node needs the depth texture enabled in the URP Asset.
 - **Unreal:** Project Settings > Rendering > Custom Depth-Stencil Pass: Enabled with Stencil. On each actor turn on Render CustomDepth Pass and set a CustomDepth Stencil Value (0 to 255). In a Post Process Material, read SceneTexture:CustomDepth and CustomStencil, offset the UV in four to eight directions and compare to draw an edge; set the Blendable Location to match where you want the line relative to tone mapping (the available locations differ between 5.x versions). For a full-scene edge filter, read SceneDepth and Normal the same way.
@@ -36,7 +49,7 @@ Implement an outline system with two modes. Mode A, inverted hull: a second pass
 
 ## Traps
 
-Taking hull normals from the shading normals, so a cube with hard edges tears apart; bake smoothed normals to a UV or vertex color. A hull width in world units, so lines vanish in the distance and grow up close; scale by distance and field of view. A fixed depth threshold on every surface, which draws lines across floors seen at a grazing angle; raise it with the view angle. Edge detection on a normal buffer with normal maps baked in, giving noisy lines. A wide Sobel kernel for thick lines, which is expensive and uneven. Thin one-pixel lines that crawl without MSAA or temporal anti-aliasing.
+Taking hull normals from the shading normals, so a cube with hard edges tears apart; bake smoothed normals to a UV or vertex color. A hull width in world units, so lines vanish in the distance and grow up close; scale by distance and field of view. A fixed depth threshold on every surface, which draws lines across floors seen at a grazing angle; raise it with the view angle and with the distance. Edge detection on a normal buffer with normal maps baked in, giving noisy lines. A wide Sobel kernel for thick lines, which is expensive and uneven. Thin one-pixel lines that crawl without MSAA or temporal anti-aliasing.
 
 ## Variants
 
@@ -56,6 +69,7 @@ Screen-space outlines must be computed per eye with that eye's depth, and thin o
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Guilty Gear Toon Line Control Techniques [ENG ver.]](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) (Arc System Works, 2025). The studio's own slides on its outline technique: an inverted hull along vertex normals, width from the vertex-color alpha, camera-distance scaling with a field-of-view correction, and hiding lines per vertex. It is a 2025 deck, not the 2015 GDC talk.
+- [5 ways to draw an outline](https://ameye.dev/notes/rendering-outlines/) (Alexander Ameye). Rim, hull, blurred buffer, jump flood and edge detection side by side, with a picture and the main trade-off of each.
 - [The Quest for Very Wide Outlines (An Exploration of GPU Silhouette Rendering)](https://bgolus.medium.com/the-quest-for-very-wide-outlines-ba82ed442cd9) (Ben Golus, 2020). Compares inverted hull, mask searching and blur approaches and arrives at jump flood for wide, even outlines in Unity. Medium blocks some fetchers, so open it in a browser.
 - [JumpFloodOutline shader (gist)](https://gist.github.com/bgolus/a18c1a3fc9af2d73cc19169a809eb195) (Ben Golus, 2020). The shader and stencil passes behind the article: a seed pass, the log2(width) flood passes and the final distance-based line.
 - [Jump flooding in GPU with applications to Voronoi diagram and distance transform](https://doi.org/10.1145/1111411.1111431) (Guodong Rong, Tiow-Seng Tan, 2006). The original jump flooding algorithm: propagate nearest-seed positions with steps of N/2, N/4 ... 1, so the cost depends on the log of the width.

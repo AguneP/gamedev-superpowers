@@ -173,6 +173,15 @@ for k in cases:
     k["concepts"] = [s for s in k["concepts"] if s in slugs]
     k["check"] = status(k.get("doi") or k.get("url"))
 
+# Cartridge label and plastic, one color for each talk about the same game
+covers = load(D / "covers.json")
+talks = {}
+for k in cases:
+    talk = talks[k["game"]] = talks.get(k["game"], -1) + 1
+    if cover := covers.get(k["game"]):
+        shells = cover["shells"]
+        k["cartridge"] = {"cover": cover["slug"], "shell": shells[talk % len(shells)]}
+
 # Validate questions
 assert slugs == set(questions), "Every lesson needs a question"
 for slug, quiz in questions.items():

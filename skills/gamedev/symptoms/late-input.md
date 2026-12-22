@@ -27,7 +27,8 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Game loop & time
 
-- Aim lags behind the mouse when the GPU queue fills: [From click to photon](../lessons/input-latency.md)
+- the camera lags one frame behind the player; my input arrives a frame late: [What happens in a frame?](../lessons/anatomy-of-a-frame.md)
+- the mouse feels laggy with VSync on; controls feel delayed on some computers; Aim lags behind the mouse when the GPU queue fills: [From click to photon](../lessons/input-latency.md)
 
 ## Gameplay systems
 

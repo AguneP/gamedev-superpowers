@@ -1,7 +1,7 @@
 {
  "in-game-console": [
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Quake GPL source: cvar.c",
    "by": "id Software",
    "year": 1999,
@@ -10,7 +10,7 @@
    "first": true
   },
   {
-   "kind": "source",
+   "kind": "code",
    "title": "Quake GPL source: cmd.c",
    "by": "id Software",
    "year": 1999,
@@ -165,8 +165,8 @@
    "title": "Configuring how Unity enters Play mode",
    "by": "Unity Technologies",
    "year": 2026,
-   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/configurable-enter-play-mode.html",
-   "why": "The two things Unity does on entering Play mode (domain reload and scene reload), the setting that turns them off, and what you must reset by hand afterwards."
+   "url": "https://docs.unity3d.com/6000.7/Documentation/Manual/configurable-enter-play-mode.html",
+   "why": "What Unity can reload on entering Play mode (scripts and scene), which one it skips by default since 6.6, and what you must reset by hand when it does."
   },
   {
    "kind": "docs",
@@ -295,6 +295,14 @@
    "year": 2010,
    "url": "https://www.gamedeveloper.com/design/hot-failure-tuning-gameplay-with-simple-player-metrics",
    "why": "A practical example: logging failures with positions and turning them into maps that pointed at concrete level fixes."
+  },
+  {
+   "kind": "article",
+   "title": "Bungie.net and Halo 3 stats get a hot upgrade",
+   "by": "Engadget",
+   "year": 2007,
+   "url": "https://www.engadget.com/2007/11/09/bungie-net-and-halo-3-stats-get-a-hot-upgrade/",
+   "why": "News from the day Halo 3's heatmaps went online: one map per level, showing where you kill and where you get killed."
   }
  ],
  "automated-playtest-bots": [
@@ -384,7 +392,7 @@
    "year": 2017,
    "venue": "GDC 2017",
    "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
-   "why": "Overwatch's ECS: systems run in a fixed order each tick, components hold only data, and that order is what makes prediction and replays (the kill cam) possible."
+   "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   }
  ]
 }

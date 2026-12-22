@@ -6,6 +6,7 @@ Give a distance constraint a measurable softness. Background for people (explana
 
 ## Symptoms
 
+- my rope gets stiffer when I raise the solver iterations
 - An isolated XPBD spring still stiffens on every extra pass
 - A rope gets stiffer when physics frequency doubles
 
@@ -15,17 +16,17 @@ Use a simple rigid link if no compliance is wanted and one joint already handles
 
 ## Targets and checks
 
-Compare equilibrium stretch against load times compliance at 30, 60 and 120 Hz. Verify pinned particles never move. Runnable recipes: [determinism](../../game-verify/determinism.md).
+Hang 1 kg from a fixed point on compliance 0.002 m/N, with gravity 10 m/s². It must settle at a stretch of 20.0 mm at 30, 60 and 120 Hz, with 1, 4 and 8 passes. If it settles near 4 mm with 4 passes at 60 Hz, the multiplier is being cleared on every pass. Pinned particles must not move at all. Runnable recipes: [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Predict positions and solve distance constraints with scaled compliance and one accumulated multiplier per edge per substep. Reconstruct velocities from corrected positions.
+Split each 60 Hz frame into 8 substeps of length h. In each substep: add g * h to the velocity, store the old position, move by v * h, and set the multiplier of every edge to 0. For each edge with ends a and b, let n point from a to b, C = distance - rest length and alpha = compliance / (h * h). Then change = (-C - alpha * multiplier) / (wa + wb + alpha), multiplier += change, a -= wa * change * n, b += wb * change * n. w is the inverse mass, and a pinned point has 0. Skip an edge whose ends touch. After one pass over the edges, handle collisions, then set v = (new - old) / h. Compliance is in meters per newton: 0 is rigid, and at rest the stretch is load * compliance. If you need more passes, keep the multiplier between them.
 
-- **Unity:** Run a custom particle buffer in fixed substeps.
-- **Unreal:** Solve an isolated particle chain before updating visual components.
-- **Godot:** Advance particles in _physics_process and redraw afterward.
+- **Unity:** There is no built-in particle solver for this. Run the loop in FixedUpdate over plain arrays, or in a Burst job, and draw a rope with a LineRenderer. For fabric on a character, the Cloth component is already there.
+- **Unreal:** For a rope, start with the Cable Component (Num Segments, Solver Iterations, Substep Time). For fabric, Chaos Cloth offers XPBD constraint types in the Panel Cloth Editor. Write your own loop only when neither fits, and update the mesh after the solve.
+- **Godot:** Advance the particles in _physics_process and draw them with a Line2D or an ArrayMesh. SoftBody3D covers simple cloth, and Godot recommends Jolt for it.
 
 ## Traps
 

@@ -26,11 +26,11 @@ Join-late test: on the host open the gate, then connect a second client and asse
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Send an open request with a gate ID. Validate the sender and range on the server, set the open flag once and initialize each observer from that flag. Test joining before and after the change.
+Sort every networked message into one of two kinds. A lasting fact (door open, score, owner, health) is a replicated variable that only the server writes: apply its current value without animation when the object appears on a client, and animate only when it changes later. A momentary cue (muzzle flash, hit sound) is an RPC, sent unreliably when losing one does not matter. A client request is a server RPC that carries an object ID and the value it wants (open = true), never a toggle and never a result: check the sender, range and permission on the server, then set the variable once. Do not rely on an RPC and a property from the same tick arriving in order. Test a client that joins before the change, one that joins after it and one that reconnects.
 
-- **Unity:** In Netcode for GameObjects use an [Rpc(SendTo.Server)] request and a server-written NetworkVariable<bool>. Apply its current value in OnNetworkSpawn.
+- **Unity:** In Netcode for GameObjects use an [Rpc(SendTo.Server)] request and a server-written NetworkVariable<bool>. Any connected client may call such an RPC by default: check rpcParams.Receive.SenderClientId, or set InvokePermission = RpcInvokePermission.Owner. Apply the variable's current value in OnNetworkSpawn and animate from OnValueChanged.
 - **Unreal:** Route Server RPCs through an owned actor. Replicate the flag with RepNotify and share pose logic with initialization.
-- **Godot:** Check multiplayer.get_remote_sender_id() inside the request RPC. Synchronize the flag with MultiplayerSynchronizer.
+- **Godot:** Mark the request @rpc("any_peer", "call_remote", "reliable"), send it with rpc_id(1, ...) and check multiplayer.get_remote_sender_id() inside it. Synchronize the flag with MultiplayerSynchronizer.
 
 ## Traps
 
@@ -44,7 +44,7 @@ Keep local hand feedback immediate while waiting for confirmation. Let the share
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
-- [RPC vs NetworkVariable](https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/) (Unity, NGO, Choosing between RPCs and NetworkVariables). Explains why a connected audience and a future observer need different information.
+- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication (RPCs as Serialized Objects)). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
+- [RPC vs NetworkVariable](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/learn/rpcvnetvar.html) (Unity, NGO 2.13, Choosing between NetworkVariables or RPCs). Explains why a connected audience and a future observer need different information.
 - [Replicated Object Execution Order](https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine) (Epic Games, UE 5, RPCs and replicated properties). Check the actual ordering guarantees before coupling messages.
-- [Multiplayer Game Programming: Architecting Networked Games](https://www.informit.com/store/multiplayer-game-programming-architecting-networked-9780134034300) (Joshua Glazer, Sanjay Madhav, 2015, Chapter 5, Object Replication & Chapter 6, RPCs). Step-by-step C++ design of stateful object replication alongside remote procedure calls.
 - [High-level multiplayer](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html) (Godot Engine, stable). RPC modes, authority and MultiplayerSynchronizer for replicated state.

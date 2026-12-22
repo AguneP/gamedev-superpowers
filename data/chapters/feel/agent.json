@@ -13,7 +13,7 @@
   },
   "vr": "In VR the player's own head and hands are the real-time control layer; never add latency or smoothing to head tracking. Polish such as screen shake is a comfort risk; use controller haptics and sound instead.",
   "avoid": "Do not start with polish when the complaint is about control: measure latency and acceleration first. Do not copy another game's numbers blindly; they depend on its camera distance, character size and level scale.",
-  "verify": "Measure input-to-motion latency with a high-speed camera or frame capture (press to first moved pixel) and keep it under 50 ms. Record a short A/B clip with each polish switch off and on. Have two or three players try both versions blind and say which feels better and why.",
+  "verify": "Inject a press at a known frame, log the first frame in which the character's velocity and then its drawn position change, and assert the motion shows within 3 frames at 60 fps (50 ms). Log the time to top speed, the time to stop, the jump height and the time to apex, and compare them with the tuning record. Capture the same scripted input with each polish switch off and on. Ask the user to have two or three people play both versions without being told which is which: a log cannot say which one feels better.",
   "terms": [
    "game feel",
    "virtual sensation",
@@ -25,7 +25,7 @@
   ]
  },
  "juice-and-feedback-layers": {
-  "prompt": "Give every player action an answer on several channels in the same frame: visual on the actor (flash, squash), on the target (knockback, hit flash), in the world (particles, decals), on the camera (small shake or kick) and in audio. Put each layer behind its own toggle and intensity value. Keep the hit target, projectiles and enemy telegraphs readable with all layers on; cap total shake and flash per second. Add an accessibility setting that reduces flashing and shake.",
+  "prompt": "Give every player action an answer on several channels in the same frame: visual on the actor (flash, squash), on the target (knockback, hit flash), in the world (particles, decals), on the camera (small shake or kick) and in audio. Put each layer behind its own toggle and intensity value. Keep the hit target, projectiles and enemy telegraphs readable with all layers on; cap total shake, and keep large flashes to three per second or fewer. Add an accessibility setting that reduces flashing and shake.",
   "symptoms": [
    "hits feel weak even though the damage numbers are right",
    "the game feels like a spreadsheet",
@@ -48,10 +48,31 @@
    "polish",
    "hit feedback",
    "Juice It or Lose It"
-  ]
+  ],
+  "levers": [
+   "The action itself: recoil, muzzle flash, swing trail and its own sound answer the button before anything is hit.",
+   "The contact point: sparks, chips, dust or a mark, thrown along the surface normal, show where it landed and what the target is made of.",
+   "The target's body: a push, flinch or stagger away from the blow, different by direction and body part, shows how hard it was.",
+   "Damage that stays: scorched, loose or missing parts, smoke or a changed walk show how close the target is to the end, so each hit moves the fight forward.",
+   "The finish: larger than a hit on every channel, and shaped by what the target was (a machine bursts, sparks and drops parts; a body falls).",
+   "The aftermath: debris that lands and settles, smoke that outlives the fire, a mark on the ground.",
+   "Sound: weight, variation and a different sound for hit, heavy hit and finish.",
+   "Camera and time: a kick, shake or brief pause, last and smallest, because it multiplies the layers above and cannot replace them."
+  ],
+  "bar": {
+   "shipped": "Halo 3 builds the death of its biggest enemy from separate layers: fireballs first, then light beams, then billowing smoke in that enemy's own colours, then sparks and debris, and an effect can also carry lights, sounds and models. A fireball is many copies of a cloud texture that scale up at different times and blend into each other. Fire burns away from its dark parts inwards instead of turning evenly transparent. About 2% of the particles in a 300-spark cloud collide with the world, and seeing those few bounce makes the whole cloud look solid.",
+   "tells": [
+    "A hit turns the whole target one flat bright colour, so it looks like a paper cut-out",
+    "The finish is one glowing ball and one thin ring that grow and vanish",
+    "Fire and smoke fade out by getting evenly transparent",
+    "A second later nothing is left: no debris, smoke or mark",
+    "The first hit and the last hit before the finish look the same"
+   ],
+   "source": "GameFest: How Halo 3's 'Lots And Lots Of Sparks' Got Made"
+  }
  },
  "coyote-time": {
-  "prompt": "Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, so one ledge never grants two jumps.",
+  "prompt": "Keep a timer that resets while the player is grounded and counts up in the air. Accept a jump press while it reads less than 0.12 s. Expire the timer the moment a jump starts, and ignore the ground check while it is still rising from the jump, so one ledge never grants two jumps.",
   "symptoms": [
    "players say 'I pressed jump!' at ledges",
    "jumps at the end of platforms get eaten"
@@ -98,7 +119,7 @@
   "engines": {
    "unity": "Cinemachine Impulse (CinemachineImpulseSource + Impulse Listener on the camera) or a noise profile you scale by trauma².",
    "unreal": "UCameraShakeBase with a Perlin Noise pattern; trigger with APlayerCameraManager::StartCameraShake or ClientStartCameraShake, Scale = trauma².",
-   "godot": "No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma²."
+   "godot": "No built-in. Offset Camera2D.offset / Camera3D.h_offset with FastNoiseLite sampled over time, scaled by trauma². For roll on a Camera2D, set ignore_rotation to false first, or the rotation has no effect."
   },
   "vr": "Do NOT move the player's camera in VR: it is one of the most reliable ways to cause sickness. Shake the world object that was hit, the held weapon's visual, use controller haptics (plus headset haptics on devices that have them, such as PSVR2), audio, and at most a brief vignette pulse.",
   "avoid": "Don't shake the camera in VR; shake the object or use haptics instead. Don't use screen shake as a crutch for weak animation, target recoil or impact audio, and skip it for ordinary shots, footsteps, or precision-aim scenes where camera jitter breaks readability. Never ship it without a setting that scales down to zero.",
@@ -119,7 +140,7 @@
   ]
  },
  "acceleration-and-friction": {
-  "prompt": "Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Each frame, step the velocity toward the requested speed by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.",
+  "prompt": "Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Clamp the input vector to length 1, so diagonals are not faster. Each frame, step the velocity toward the requested velocity by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.",
   "symptoms": [
    "movement feels icy",
    "movement feels robotic or too twitchy",
@@ -132,7 +153,7 @@
   },
   "vr": "In VR artificial locomotion the advice flips: visible acceleration causes vection sickness. Comfort guidance favors constant-speed movement with near-instant start and stop, plus snap turning. Keep acceleration for objects, not for the player's viewpoint.",
   "avoid": "Don't add acceleration where the player expects exact, instant positions: grid movement, bullet hells, or menu cursors. Don't use it for VR walking or turning, where visible acceleration causes sickness. If the character feels different at different frame rates, fix the delta time handling first instead of changing the numbers.",
-  "verify": "Record velocity over time for a full press and release. Time to reach 90% of top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that reversing direction is faster than starting from rest and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change.",
+  "verify": "Record velocity over time for a full press and release. Time to reach top speed should match the design (for example 0.15 s) and time to stop should match too (0.1 s), within one frame, at 30, 60 and 144 fps. Assert that, from full speed with the opposite direction held, the time to reach zero is half the start time (0.075 s) and shorter than the stop time, and that diagonal movement never exceeds the top speed by more than 0.1%. Plot speed against time and keep the plot with the change.",
   "terms": [
    "movement smoothing",
    "ground friction",
@@ -162,7 +183,7 @@
   },
   "vr": "Ease UI panels and objects freely, but never ease or tween the player's camera position. Fade to black instead of moving the view for transitions.",
   "avoid": "Don't ease a move whose target keeps changing, such as a following camera or a health bar chasing a value; use a damped follow or spring. Don't use curves that overshoot on bounded values like opacity or fill amount. Never ease or tween the player's camera in VR, and don't make frequent menus wait over 0.3 s for a pretty curve.",
-  "verify": "Write a unit test: curve(0) = 0 and curve(1) = 1 within 1e-6, monotonic for non-overshooting curves, and clamped for t outside 0-1. Print the position at 10 equal time slices to see the shape. Measure real duration from start to the last frame at 30 and 144 fps and check it equals the setting within one frame. Reverse the move halfway and assert the position never jumps by more than 1 px between frames.",
+  "verify": "Write a unit test: curve(0) = 0 and curve(1) = 1 within 1e-6, monotonic for non-overshooting curves, and clamped for t outside 0-1. Print the position at 10 equal time slices to see the shape. Measure real duration from start to the last frame at 30 and 144 fps and check it equals the setting within one frame. Reverse the move halfway and assert the new move starts exactly where the panel was last drawn.",
   "terms": [
    "tweening",
    "tween",
@@ -187,12 +208,12 @@
   ],
   "engines": {
    "unity": "Input System: record `Time.time` in the action's performed callback; consume in Update/FixedUpdate if `Time.time - pressedAt < buffer`.",
-   "unreal": "Enhanced Input has no buffer; store the timestamp in the Triggered handler. For attacks, open a 'buffer window' with an AnimNotifyState and queue the next action.",
+   "unreal": "Enhanced Input has no buffer; store the timestamp in the Started handler. Triggered fires every tick while the button is held by default, which would refresh the buffer forever. For attacks, open a 'buffer window' with an AnimNotifyState and queue the next action.",
    "godot": "In _unhandled_input or Input.is_action_just_pressed, store Time.get_ticks_msec() and consume on landing."
   },
   "vr": "Buttons buffer the same way. For gesture inputs (swing, throw, grab), buffer the INTENT: e.g. a grab pressed just before the hand reaches an item should still grab it when it arrives within ~0.1–0.2 s.",
   "avoid": "Don't buffer actions that cannot be undone, such as spending a rare item or confirming a purchase, and don't use one long window for every action. If the real problem is input lag, measure that first; a buffer hides it but doesn't fix it. Turn-based games and menus don't need it.",
-  "verify": "Test with presses at 0, 50, 100 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action.",
+  "verify": "Test with presses at 0, 50 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action.",
   "terms": [
    "jump buffering",
    "input queue",
@@ -209,19 +230,19 @@
   ]
  },
  "invincibility-frames": {
-  "prompt": "When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. Pits and scripted deaths ignore the timer.",
+  "prompt": "When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. When the window ends, check for overlaps again: an enter event does not fire a second time for something that never left. Pits and scripted deaths ignore the timer.",
   "symptoms": [
    "player dies instantly from overlapping hits",
    "damage ticks every frame while touching an enemy"
   ],
   "engines": {
-   "unity": "Store `invulnerableUntil = Time.time + duration` and early-out in your damage handler; blink by toggling Renderer.enabled on unscaled time.",
+   "unity": "Store `invulnerableUntil = Time.time + duration` and early-out in your damage handler; blink by toggling Renderer.enabled while that same time has not passed. For contact that lasts, use OnTriggerStay, because OnTriggerEnter fires once.",
    "unreal": "AActor::SetCanBeDamaged(false) plus a timer, or a Gameplay Tag (State.Invulnerable) blocking GameplayEffects in GAS.",
-   "godot": "A Timer node; disable the Hurtbox Area's `monitorable` or ignore damage while it runs."
+   "godot": "A Timer node; ignore damage while it runs, then check get_overlapping_areas() when it ends, because area_entered does not fire again. If you turn off the hurtbox's `monitorable` instead, use set_deferred inside a signal."
   },
   "vr": "Fast full-screen or full-body blinking near the face is uncomfortable and a photosensitivity risk in a headset. Prefer a color tint on the hands, a soft vignette and a haptic cue.",
   "avoid": "Don't give enemies a shared invincibility timer from every hit, since a weak hit then blocks a strong one; track what each swing already hit instead. Don't use it for continuous damage such as lava or poison, where a damage tick rate is the right tool. In games with one-hit deaths or no health there is nothing to protect.",
-  "verify": "Stand the player in a spike for 3 seconds and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends.",
+  "verify": "Hold the player in a spike for 3 seconds with knockback off and assert the number of accepted hits equals ceil(3 / window), for example 6 at 0.5 s, and not one per frame; repeat at 30 and 144 fps and get the same count. Log the timestamps of accepted damage. Assert that the blink ends within one frame of the protection ending because both use one timer, that pits still kill during the window, and that the knockback leaves the player outside the hazard when it ends.",
   "terms": [
    "i-frames",
    "iframes",
@@ -241,16 +262,16 @@
   "prompt": "Give the camera a rectangle 25% as wide as the view. Each frame, measure how far the player is past each edge and move the camera by that amount. Then add look-ahead, smoothing and level limits in that order. Use a taller zone for a platformer, so ordinary jumps do not move the view.",
   "symptoms": [
    "camera jitters with every small movement",
-   "player can't see ahead in the direction of travel"
+   "the background shakes when the player nudges left and right"
   ],
   "engines": {
-   "unity": "Cinemachine Position Composer (CM3) / Framing Transposer (CM2): Dead Zone and Soft Zone width/height.",
+   "unity": "Cinemachine 3: Position Composer, with Dead Zone and Hard Limits (the area between them is the soft zone). Cinemachine 2: Framing Transposer, with Dead Zone and Soft Zone width and height.",
    "unreal": "No 2D deadzone built in; implement in the PlayerCameraManager or camera actor. SpringArm has CameraLagSpeed for smoothing.",
    "godot": "Camera2D drag margins: drag_horizontal_enabled, drag_left_margin, drag_right_margin, etc."
   },
   "vr": "The head drives the camera in VR, so a deadzone does not apply to it. It is still useful for third-person VR cameras and for recentring world-locked UI only after the head has turned past a threshold.",
   "avoid": "Don't use a dead zone in fast runners or any game that needs to look ahead; push the view ahead of the player instead. Don't use it for third-person orbit cameras in 3D (use a spring arm or lag) or for VR cameras. If the picture jitters because the camera updates before the player moves in the frame, fix the update order first.",
-  "verify": "Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths.",
+  "verify": "Turn smoothing and look-ahead off for the first two tests. Move the player randomly by 3 px inside the zone for 120 frames and assert the camera position never changes. Walk the player past each edge and assert the player's screen position stays within 1 px of that edge. Run a scripted walk to every corner of the level and assert, on every frame, that the camera rectangle is inside the level bounds. Repeat at 30 and 144 fps and compare the camera paths.",
   "terms": [
    "dead zone",
    "soft zone",
@@ -275,13 +296,13 @@
    "half the screen shows where the player has already been"
   ],
   "engines": {
-   "unity": "Cinemachine Position Composer (Framing Transposer) has Lookahead Time, Lookahead Smoothing, Dead Zone and Soft Zone settings; use a Cinemachine Confiner 2D for level bounds.",
+   "unity": "Cinemachine Position Composer (Framing Transposer in version 2) has Lookahead Time, Lookahead Smoothing, Lookahead Ignore Y, Dead Zone and Hard Limits. Lookahead predicts from the target's motion, so it swings on quick turns; for a lead that waits for a committed turn, move the Screen Position yourself. Use a Cinemachine Confiner 2D for level bounds.",
    "unreal": "Spring arm lag (bEnableCameraLag, CameraLagSpeed) smooths but does not lead; add the forward offset yourself in the camera manager or a custom camera component.",
-   "godot": "Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera's offset or a child target node."
+   "godot": "Camera2D has drag margins (deadzone), position smoothing and limits; add the forward offset by moving the camera node, or the node it follows. Do not use Camera2D.offset for it: the offset view can go past the limits."
   },
   "vr": "Never move the VR camera on its own: look-ahead and smoothing apply only to third-person spectator views or a miniature world in front of the player.",
   "avoid": "Do not use velocity-based look-ahead in games with frequent direction changes, such as fighting or tight platforming; use a deadzone. Do not apply vertical look-ahead when falls are short and frequent.",
-  "verify": "Log the screen distance ahead of the player in the facing direction and check it stays above the design value (for example 35% of the screen) while running. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths.",
+  "verify": "Log the screen distance ahead of the player in the facing direction and check it stays above 60% of the screen while running at full speed. A camera locked on the player gives 50%, so a lower limit would pass without any look-ahead. Record the camera y during a series of jumps on flat ground and check it does not move. Run at 30, 60 and 144 fps and compare camera paths.",
   "terms": [
    "look-ahead",
    "camera lead",
@@ -353,7 +374,7 @@
   ],
   "engines": {
    "unity": "Compute gravity from height and time in OnValidate; apply it yourself to a kinematic controller or set Rigidbody2D.gravityScale = g / Physics2D.gravity.magnitude. Apply the fall multiplier in FixedUpdate.",
-   "unreal": "Set JumpZVelocity = 2h/t and GravityScale = (2h/t^2) / 980 on UCharacterMovementComponent; use JumpMaxHoldTime or a custom StopJumping cut for variable height, and raise GravityScale while Velocity.Z < 0 for faster falls.",
+   "unreal": "Set JumpZVelocity = 2h/t and GravityScale = (2h/t^2) / 980 on UCharacterMovementComponent; for variable height prefer a custom cut in StopJumping, because JumpMaxHoldTime keeps pushing up while the button is held and lifts the apex above h; and raise GravityScale while Velocity.Z < 0 for faster falls.",
    "godot": "Export jump_height and time_to_apex; compute gravity and jump_velocity in _ready() and apply them in _physics_process with move_and_slide()."
   },
   "vr": "Artificial jumping is a strong comfort risk in VR. If you must have it, keep it short and symmetric, never add a fall multiplier, and offer a teleport alternative.",
@@ -401,12 +422,12 @@
   ],
   "engines": {
    "unity": "Prefer per-object freeze (Animator.speed = 0, cache and zero Rigidbody velocity) over Time.timeScale. If you use timeScale, drive the stop timer with Time.unscaledDeltaTime.",
-   "unreal": "Set CustomTimeDilation on the attacker and victim actors (≈0.01) and restore it with a real-time timer. Global time dilation also slows Niagara and UI animations.",
+   "unreal": "Set CustomTimeDilation on the attacker and victim actors (≈0.01) and restore it with a real-time timer. Global time dilation also slows every other actor and Niagara effect.",
    "godot": "AnimationPlayer.speed_scale = 0 on both fighters. Engine.time_scale is global, so time the stop with a SceneTreeTimer created with ignore_time_scale = true."
   },
   "vr": "Never freeze anything the player is holding or the head: tracked hands can't stop, and a frozen weapon slips out of the hand. Slow or freeze the VICTIM (and its ragdoll), add a short controller haptic pulse and an audio transient.",
   "avoid": "Hit stop is not the default answer for melee impact. Skip it for momentum- or physics-driven melee, fast crowd-flow combat where frequent freezes break rhythm, rapid-fire weapons, multi-target sweeps, ranged shooters, and anything held in VR. In online games freeze only the visuals unless both sides agree on the pause, or simulations drift apart. Before adding a freeze, check anticipation and follow-through, target recoil or stagger, knockback, hit flash, and impact audio.",
-  "verify": "Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms even when hits overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.",
+  "verify": "Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms for ordinary hits, even when they overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare.",
   "terms": [
    "hitstop",
    "hit pause",

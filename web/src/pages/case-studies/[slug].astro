@@ -1,5 +1,7 @@
 ---
 import Button from '../../components/Button.astro';
+import Cartridge from '../../components/Cartridge.astro';
+import CaseShelf from '../../components/CaseShelf.astro';
 import LevelBadge from '../../components/LevelBadge.astro';
 import Base from '../../layouts/Base.astro';
 import {
@@ -13,7 +15,6 @@ import {
   lessonLevel,
   lessonSection,
   lessonMinutes,
-  stageTheme,
   stageTone,
   stages,
 } from '../../lib/handbook';
@@ -61,15 +62,13 @@ const symptoms = techniques
 const primaryStage = techniques[0]?.chapter?.stage ?? 1;
 const primaryStageName = techniques[0]?.chapter?.stageName ?? stages[0].name;
 const primaryTone = stageTone(primaryStage);
-const primaryTheme = stageTheme(primaryStage);
 
 const related = sortedCases
   .filter((item) => item !== study && item.concepts.some((slug) => study.concepts.includes(slug)))
   .slice(0, 6)
   .map((item) => {
     const shared = item.concepts.filter((slug) => study.concepts.includes(slug)).map((slug) => getLesson(slug).name);
-    const firstChapter = chapterOf(getLesson(item.concepts[0]));
-    return { item, shared, tone: stageTone(firstChapter?.stage ?? 1) };
+    return { study: item, note: shared.join(' · ') };
   });
 
 const schema = {
@@ -86,6 +85,7 @@ const schema = {
 const bylinePills = [
   ...new Set(
     [
+      primaryStageName,
       study.by,
       study.studio,
       study.engine ? engineLabels[study.engine] : undefined,
@@ -105,15 +105,7 @@ const bylinePills = [
       <span class="crumb-pos">{String(currentIndex + 1).padStart(2, '0')} / {sortedCases.length}</span>
     </nav>
 
-    <header class="study-hero">
-      <div class="study-banner" aria-hidden="true">
-        <canvas class="scene" data-world-canvas data-world-theme={primaryTheme} data-world-seed={String(primaryStage + 1)} data-world-hero="center"></canvas>
-        <div class="study-banner-scrim"></div>
-        <div class="study-banner-meta">
-          <span class="banner-pill">{primaryStageName}</span>
-        </div>
-      </div>
-
+    <header class="study-hero" style={study.cartridge && `--art: url(${url(`covers/${study.cartridge.cover}.webp`)})`}>
       <div class="study-hero-body">
         <p class="kicker">How {study.game} did it</p>
         <h1 class="page-title">{study.title}</h1>
@@ -124,6 +116,7 @@ const bylinePills = [
           <Button href={study.url} target="_blank">Watch or read the original ↗</Button>
         </div>
       </div>
+      <Cartridge study={study} eager spin />
     </header>
 
     <section class="breakdown" aria-label="Engineering breakdown">
@@ -222,25 +215,7 @@ const bylinePills = [
             <p class="kicker">Keep exploring</p>
             <h2 id="related-title">Other shipped games using these techniques</h2>
           </div>
-          <ul class="related-grid">
-            {related.map(({ item, shared, tone }) => (
-              <li class="related-card" data-stage={tone}>
-                <a href={casePageUrl(caseSlug(item))}>
-                  <span class="related-top">
-                    <span class="related-game">{item.game}</span>
-                    {item.year && <span class="related-year">{item.year}</span>}
-                  </span>
-                  <strong>{item.title}</strong>
-                  <span class="related-by">{[item.by, item.venue].filter(Boolean).join(' · ')}</span>
-                  <ul class="chips" aria-label="Shared techniques">
-                    {shared.map((name) => (
-                      <li>{name}</li>
-                    ))}
-                  </ul>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <CaseShelf items={related} />
         </section>
       )
     }
@@ -268,10 +243,8 @@ const bylinePills = [
 
 <script>
   import { mountLessonDemo } from '../../scripts/lesson-demo';
-  import { mountStageBanner } from '../../scripts/scenes/stage-banner';
 
   const root = document.querySelector<HTMLElement>('[data-case-detail]')!;
-  root.querySelectorAll<HTMLCanvasElement>('[data-world-canvas]').forEach(mountStageBanner);
   root.querySelectorAll<HTMLCanvasElement>('canvas[data-demo]').forEach(mountLessonDemo);
 </script>
 
@@ -301,51 +274,37 @@ const bylinePills = [
     font-variant-numeric: tabular-nums;
   }
 
-  /* Illustrated hero card (uniform hairline border) */
+  /* The cartridge stands in front of its own cover, blurred into colored light. */
   .study-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-cartridge-hero);
+    align-items: center;
+    gap: var(--space-6);
     overflow: hidden;
+    padding: var(--space-6) var(--space-7) var(--space-6) 0;
     border: var(--size-hairline) solid var(--color-line);
     border-radius: var(--radius-panel);
     background: var(--color-surface);
     box-shadow: var(--shadow-subtle);
   }
 
-  .study-banner {
+  .study-hero::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% -20% 40%;
+    background: var(--art, none) center / cover;
+    filter: var(--cartridge-glow);
+    mask: linear-gradient(to right, transparent, var(--pine-1000) 60%);
+    opacity: 0.5;
+  }
+
+  .study-hero > :global(*) {
     position: relative;
-    height: var(--size-trail-banner);
-    overflow: hidden;
-    border-bottom: var(--size-hairline) solid var(--color-line);
-    background: var(--color-stage);
   }
 
-  .study-banner-scrim {
-    position: absolute;
-    inset: 0;
-    background: var(--banner-scrim-bottom);
-  }
-
-  .study-banner-meta {
-    position: absolute;
-    inset: auto var(--space-5) var(--space-3);
-    z-index: var(--layer-content);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .banner-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3);
-    border: var(--size-hairline) solid var(--color-banner-pill-line);
-    border-radius: var(--radius-full);
-    background: var(--color-banner-pill-bg);
-    color: var(--color-on-banner);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
+  .study-hero > :global(.cartridge) {
+    view-transition-name: cartridge;
   }
 
   .stage-dot {
@@ -391,6 +350,24 @@ const bylinePills = [
     padding-top: var(--space-1);
   }
 
+  @media (width < 48rem) {
+    .study-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-6) 0 0;
+    }
+
+    .study-hero::before {
+      inset: -10% -10% 45%;
+      mask: linear-gradient(var(--pine-1000), transparent);
+    }
+
+    .study-hero > :global(.cartridge) {
+      order: -1;
+      width: 62%;
+      justify-self: center;
+    }
+  }
+
   /* 3-part engineering breakdown */
   .breakdown {
     display: grid;
@@ -411,7 +388,6 @@ const bylinePills = [
   .breakdown-highlight {
     border-color: var(--color-line-strong);
     background: var(--color-surface-raised);
-    box-shadow: inset var(--size-indicator) 0 0 var(--signal);
   }
 
   .breakdown-highlight .kicker {
@@ -647,67 +623,6 @@ const bylinePills = [
     color: var(--color-text-muted);
     text-decoration: none;
     white-space: nowrap;
-  }
-
-  /* Related games */
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-wide)), 1fr));
-    gap: var(--space-4);
-  }
-
-  .related-card {
-    display: grid;
-    min-width: 0;
-  }
-
-  .related-card > a {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-5);
-    border: var(--size-hairline) solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-    text-decoration: none;
-    transition: border-color var(--duration-fast), background-color var(--duration-fast);
-  }
-
-  .related-card > a:hover {
-    border-color: var(--stage-line, var(--color-control-line));
-    background: var(--color-surface-raised);
-  }
-
-  .related-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .related-game {
-    color: var(--stage, var(--color-accent));
-    font-family: var(--font-pixel);
-    font-size: var(--text-tiny);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .related-year,
-  .related-by {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-tiny);
-  }
-
-  .related-card strong {
-    font-size: var(--text-title);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-tight);
-  }
-
-  .related-card > a:hover strong {
-    color: var(--stage, var(--color-accent));
   }
 
   /* Pager */

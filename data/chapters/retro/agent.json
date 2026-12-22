@@ -1,6 +1,6 @@
 {
  "pixel-aspect-ratio": {
-  "prompt": "Decide the target pixel aspect ratio before drawing. For new games use square pixels and integer scaling. When emulating or remastering, offer both 1:1 and the console's documented ratio (for example 8:7 for NTSC NES and SNES), apply the horizontal stretch at a high internal resolution or with a sharp-bilinear filter to avoid uneven columns, and keep UI and collision in source pixels.",
+  "prompt": "Decide the target pixel aspect ratio before drawing. For new games use square pixels and integer scaling. When emulating or remastering, offer both 1:1 and the console's documented ratio (for example 8:7 for NTSC NES and SNES), draw each source pixel 8 wide and 7 high when the window is at least 2048 x 1568, and otherwise apply the horizontal stretch with a sharp-bilinear filter to avoid uneven columns, and keep UI and collision in source pixels.",
   "symptoms": [
    "circles look squashed in emulator",
    "retro art looks too wide",
@@ -13,7 +13,7 @@
   },
   "vr": "Not relevant for headset rendering; it matters only for virtual retro screens inside a VR scene.",
   "avoid": "Do not apply non-square pixels to a new game drawn on square pixels just to look authentic; it costs integer scaling and gains nothing.",
-  "verify": "Draw a circle sprite and display it at both ratios; measure its width-to-height ratio on screen. With nearest filtering, check every source column renders the same width; after the sharp-bilinear pass the widths differ by at most a blended edge pixel.",
+  "verify": "Draw a circle sprite and display it at both ratios; measure its width-to-height ratio on screen: 1.00 with square pixels, 1.14 at 8:7. With nearest filtering, check every source column renders the same width; after the sharp-bilinear pass the widths differ by at most a blended edge pixel.",
   "terms": [
    "pixel aspect ratio",
    "PAR",
@@ -23,7 +23,7 @@
   ]
  },
  "crt-blending": {
-  "prompt": "Decide the target display model for pixel art before production: crisp (integer scale, nearest filtering) or CRT-like (horizontal blur, scanlines, mask). If CRT-like, ship a shader with a horizontal low-pass of about 0.5–1 source pixel, optional scanlines, and an off switch; author dithered transparency only on layers that will be shown through it. If crisp, replace checkerboard and stripe transparency with real alpha or palette blends.",
+  "prompt": "Decide the target display model for pixel art before production: crisp (integer scale, nearest filtering) or CRT-like (horizontal blur, scanlines, mask). If CRT-like, ship a shader with a horizontal Gaussian low-pass with a sigma of about 1 source pixel (0.5 leaves the stripes clearly visible), optional scanlines, and an off switch; author dithered transparency only on layers that will be shown through it. If crisp, replace checkerboard and stripe transparency with real alpha or palette blends.",
   "symptoms": [
    "dithered waterfall looks striped",
    "retro art looks harsher than on original hardware",
@@ -56,13 +56,13 @@
    "pixel art colors turn muddy after filtering or compression"
   ],
   "engines": {
-   "unity": "No built-in palette swap. In Shader Graph (URP or HDRP) sample the index texture with Filter Mode Point, Compression None and sRGB off, then use Sample Texture 2D on the palette at ((index * 255) + 0.5) / 256. Pick the palette row per renderer with a MaterialPropertyBlock; a separate Material per palette breaks batching. The URP Color Lookup volume override is a screen-wide palette snap, not per-sprite.",
+   "unity": "No built-in palette swap. In Shader Graph (URP or HDRP) sample the index texture with Filter Mode Point, Compression None and sRGB off, then use Sample Texture 2D on the palette at ((index * 255) + 0.5) / 256. Pass the palette row per sprite with SpriteRenderer.SetShaderUserValue (Unity 6.5 and later; MeshRenderer has it since 6.3) and read unity_RendererUserValue in the shader, or put it in the sprite's vertex color. Do not use a MaterialPropertyBlock: it takes the object out of the SRP Batcher. The URP Color Lookup volume override is a screen-wide palette snap, not per-sprite.",
    "unreal": "Build a Material with a Texture Sample for the index (Filter Nearest, Mip Gen Settings NoMipmaps, an uncompressed Compression Settings such as UserInterface2D, sRGB off) whose red channel feeds the UV of a second Texture Sample on the palette. Drive the palette row with a Scalar Parameter on a Material Instance Dynamic, or with Custom Primitive Data so instances stay batched.",
-   "godot": "Write a canvas_item shader with `uniform sampler2D palette : filter_nearest;` and read the index from COLOR.r, then `texture(palette, vec2((idx * 255.0 + 0.5) / 256.0, row))`. Set the sprite texture filter to Nearest and import the index image without compression or mipmaps. One ShaderMaterial per palette is fine for dozens of sprites; for hundreds, pack the palettes into one texture and pass the row some other way."
+   "godot": "Write a canvas_item shader with `uniform sampler2D palette : filter_nearest;` and read the index from COLOR.r, then `texture(palette, vec2((idx * 255.0 + 0.5) / 256.0, row))`. Set the sprite texture filter to Nearest and import the index image without compression or mipmaps. Pack the palettes as rows of one texture, declare `instance uniform float row;` and set it per sprite with set_instance_shader_parameter(\"row\", value), so all sprites share one ShaderMaterial."
   },
   "vr": "A palette lookup costs almost nothing in a fragment shader, but a nearest-filtered index texture aliases in a headset where the image is always moving. Use it on flat panels or in deliberately stylized worlds, and keep cycling on large smooth ranges so it does not shimmer.",
   "avoid": "Do not build a palette pipeline for a game that only needs a tint or a few recolors: multiply by a color or rotate hue in the shader and keep ordinary full-color textures. Indexed art costs you filtering (you cannot mipmap, compress or smooth the index texture), pushes every color decision through the palette, and cycling needs art drawn for it. If the request is only 'make it look like an NES game', a post-process pass that quantizes to N colors gives the look without converting any asset.",
-  "verify": "Render one sprite with two palettes and assert the index image is byte-identical (hash it) while the outputs differ. For cycling, render frame 0 and frame N where N is one full cycle length and assert the two frames match exactly. Print the count of distinct palette entries used per frame and assert it stays under your limit (256, or 13 for an NES-style scene). On the GPU path, dump the index texture to PNG and diff it with the source: any difference means filtering or compression touched it.",
+  "verify": "Render one sprite with two palettes and assert the index image is byte-identical (hash it) while the outputs differ. For cycling, render frame 0 and frame N where N is one full cycle length and assert the two frames match exactly. Print the count of distinct palette entries used per frame and assert it stays under your limit (256, or for an NES-style scene 13 in the background and 25 with sprites). On the GPU path, dump the index texture to PNG and diff it with the source: any difference means filtering or compression touched it.",
   "terms": [
    "palette swap",
    "palette cycling",
@@ -92,9 +92,9 @@
    "unreal": "Materials have the DitherTemporalAA node and a Dithered LOD Transition option, and Masked materials can use dithered opacity; these only look smooth with TAA or TSR running, and look grainy with anti-aliasing off. A 1-bit or palette-dither look is a post process material that thresholds against a Bayer or blue noise texture sampled at screen pixel coordinates.",
    "godot": "BaseMaterial3D Transparency > Alpha Hash is dithered transparency, and Distance Fade has Pixel Dither and Object Dither modes. Project Settings > Rendering > Anti Aliasing > Quality > Use Debanding (Viewport.use_debanding) adds dither to hide banding. For stylized 1-bit looks, run a canvas_item or spatial post-process shader on the screen texture, with the viewport scaled by whole numbers."
   },
-  "vr": "A pattern fixed to the display swims against the world every time the head moves, and the dots are tiny in a headset. Anchor the pattern to the world or the object, keep dots at least 2 to 3 pixels apart, and prefer dithered transparency only with MSAA or TAA on, since stereo shimmer is very visible.",
+  "vr": "A pattern fixed to the display swims against the world every time the head moves, and the dots are tiny in a headset. Anchor the pattern to the world or the object, make each dot several display pixels wide, and prefer dithered transparency only with MSAA or TAA on, since stereo shimmer is very visible.",
   "avoid": "Do not dither to get smooth shading on a modern display: it adds a pattern that shimmers when the camera moves and fights temporal anti-aliasing. If the goal is only to hide banding, add blue or triangular noise of about one step before the final 8-bit rounding, or render in higher precision. If the goal is transparency, try alpha blending with a sort or order-independent technique first. Choose visible dithering only when it is part of the art direction, such as a 1-bit or retro look, and budget time for making it stable.",
-  "verify": "Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a black-to-white gradient across 1024 pixels at 8 bits with and without noise and print the longest run of identical values; dithering should break runs down to 1 or 2 pixels. Average a 64x64 dithered gray patch and assert it is within 1% of the input value.",
+  "verify": "Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a dark gradient that climbs only 8 of the 255 steps across 1024 pixels, with and without triangular noise of plus or minus one step, and print the longest run of identical values: about 128 without noise, under 40 with it. Average a 64x64 dithered gray patch and assert it is within 1% of the input value.",
   "terms": [
    "Bayer matrix",
    "Bayer dithering",
@@ -111,7 +111,7 @@
   ]
  },
  "tile-reuse": {
-  "prompt": "Write a tile packer. Input is an RGBA image, a tile size T (default 8) and a budget B (default 256). Quantize to the target palette first. Cut into T x T tiles. For each tile, test its 4 flips against a hash map of the library; on a hit store {index, flipX, flipY}, otherwise append it to the library. While the library is larger than B, merge the two most similar tiles (sum of squared pixel difference, weighted by how often each is used) into the more frequent one and remap the tilemap. Output the tilemap, the library, and a debug image that colors tiles by use count and outlines merged ones. Print tiles before dedup, after exact dedup, after flips, after merging, and PSNR against the input.",
+  "prompt": "Write a tile packer. Input is an RGBA image, a tile size T (default 8) and a budget B (default 256). Quantize to the target palette first. Cut into T x T tiles. For each tile, test the flips the target can draw (4 on many machines, only the tile itself for NES backgrounds) against a hash map of the library; on a hit store {index, flipX, flipY}, otherwise append it to the library. While the library is larger than B, merge the two most similar tiles (sum of squared pixel difference, weighted by how often each is used) into the more frequent one and remap the tilemap. Output the tilemap, the library, and a debug image that colors tiles by use count and outlines merged ones. Print tiles before dedup, after exact dedup, after flips, after merging, and PSNR against the input.",
   "symptoms": [
    "tileset or atlas has hundreds of near-identical tiles",
    "level art does not fit the tile or memory budget",
@@ -120,13 +120,13 @@
    "want a retro tile-limited look built from a modern image"
   ],
   "engines": {
-   "unity": "Tilemap with a Tile Palette stores a grid of Tile assets, and a Sprite Atlas packs their sprites; Tilemap Renderer in Chunk mode batches them. There is no built-in tile deduper: write an editor import step that writes the library texture and the Tile assets. Streaming Virtual Texturing exists for large textures; check the support table for your render pipeline before relying on it.",
+   "unity": "Tilemap with a Tile Palette stores a grid of Tile assets, and a Sprite Atlas packs their sprites; Tilemap Renderer in Chunk mode batches them. There is no built-in tile deduper: write an editor import step that writes the library texture and the Tile assets. Streaming Virtual Texturing for large textures is still marked experimental in Unity 6.7, so do not build on it for a release.",
    "unreal": "Paper2D Tile Set and Tile Map assets store tiles once and a grid of indices; flips are per-cell flags. For large 3D textures use Streaming Virtual Textures (enable virtual texture support in Project Settings > Rendering > Virtual Textures, then tick Virtual Texture Streaming on the texture) or Runtime Virtual Textures.",
    "godot": "TileMapLayer with a TileSet (Godot 4.3 and later) already stores each tile once in an atlas source and each cell as a reference; per-cell flip and transpose flags are the alternative tile flags (TileSetAtlasSource.TRANSFORM_FLIP_H, TRANSFORM_FLIP_V, TRANSFORM_TRANSPOSE). Godot has no virtual texturing, so very large textures need manual chunking."
   },
   "vr": "Stereo depth makes repeated tiles obvious on large nearby surfaces. Break repetition with a macro variation texture or decals, and prefer texture arrays or atlases with padding, since tile edges bleed at the low mips distant VR surfaces use.",
   "avoid": "Subtract already allocated tiles from the total budget. Only deduplicate flips the target can draw. Do not tile-pack content that is mostly unique, such as photographs or hand-painted textures: exact repeats are rare, and lossy merging under a tight budget shows as blocks, so use real texture compression (BC, ASTC) or an atlas instead. Do not match flips on art with baked directional light. If the target engine has no tile limit and only draw calls matter, a texture atlas or an ordinary tilemap node gives the benefit without a custom packer.",
-  "verify": "After packing print four counts: tiles before dedup, unique after exact dedup, after flip dedup, and after the budget merge, and assert the final library is at or under the budget (for example 256). Rebuild the image from tilemap plus library and print PSNR against the input; on flat art, 35 dB or more is hard to tell apart and under 28 dB shows blocks. Save the difference image. Print total bytes (library plus map) against the raw bitmap to prove the saving is real.",
+  "verify": "After packing print four counts: tiles before dedup, unique after exact dedup, after flip dedup, and after the budget merge, and assert the final library is at or under the budget (for example 256). Rebuild the image from tilemap plus library and print PSNR against the input; as a rough guide for flat art, 35 dB or more is hard to tell apart and under 28 dB shows blocks, so look at the difference image too. Save the difference image. Print total bytes (library plus map) against the raw bitmap to prove the saving is real.",
   "terms": [
    "tile deduplication",
    "tile dedup",
@@ -142,7 +142,7 @@
   ]
  },
  "prerendered-views": {
-  "prompt": "Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid, pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.",
+  "prompt": "Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid (in the folding step use a sign that is never 0, or straight down shows the top view), pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.",
   "symptoms": [
    "a large sprite needs to look 3D as it rotates on tile hardware",
    "distant trees or buildings cost too many triangles",

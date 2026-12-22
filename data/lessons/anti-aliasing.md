@@ -2,7 +2,7 @@
 
 A 3D triangle edge is a step function—mathematically, it contains **infinite spatial frequencies**. When a GPU rasterizes at 1 sample per pixel, the Nyquist-Shannon sampling theorem says any spatial frequency above `0.5 cycles/pixel` folds back into low-frequency artifacts: staircase "jaggies" on silhouettes, vanishing 1-pixel power lines, and strobing **specular fireflies** on glossy bevels whenever the camera moves by a fraction of a pixel.
 
-Super-sampling (`4× SSAA`) brute-forces the problem by shading 4× as many pixels—multiplying fragment shader ALU, texture bandwidth, and render-target memory by 4× (turning a 16 ms frame into a 55+ ms slide show). Real-time engines instead choose between three fundamentally different compromises: **MSAA**, **FXAA**, and **TAA**.
+Super-sampling (`4× SSAA`) brute-forces the problem by shading 4× as many pixels—multiplying fragment shader ALU, texture bandwidth, and render-target memory by 4× (so a frame limited by pixel work can take up to four times as long). Real-time engines instead choose between three fundamentally different compromises: **MSAA**, **FXAA**, and **TAA**.
 
 ---
 
@@ -18,7 +18,7 @@ Hardware decouples **coverage/depth sampling** from **fragment shading**:
 
 ### Why deferred rendering broke MSAA
 
-In a **forward renderer**, `4× MSAA` adds one `4×` color target and one `4×` depth buffer (~66 MB at 1080p) and keeps shading cost near `1×`.
+In a **forward renderer**, `4× MSAA` adds one `4×` color target and one `4×` depth buffer (~66 MB at 1080p with 4-byte color, ~100 MB with `RGBA16F`) and keeps shading cost near `1×`.
 
 In a **deferred renderer**, you must store the entire **G-buffer** at `4×` subsample resolution before lighting runs:
 
@@ -34,11 +34,11 @@ Worse, deferred lighting runs as a full-screen pass—so it must classify every 
 
 ## FXAA: single-pass luma edge search
 
-**Fast Approximate Anti-Aliasing (FXAA)** (Timothy Lottes, NVIDIA) runs as a single full-screen post-process pass on the tone-mapped LDR image—**0 extra G-buffer bytes**, works identically on forward and deferred pipelines, and costs `0.3–0.6 ms` at 1080p.
+**Fast Approximate Anti-Aliasing (FXAA)** (Timothy Lottes, NVIDIA) runs as a single full-screen post-process pass on the tone-mapped LDR image—**0 extra G-buffer bytes**, works identically on forward and deferred pipelines, and cost under 1 ms for a 1920×1200 frame on a GTX 480, according to NVIDIA.
 
 Instead of knowing where triangle edges are, FXAA reconstructs edge lines purely from **perceptual luminance** (`luma = dot(rgb, vec3(0.299, 0.587, 0.114))` in sRGB space, often packed into the alpha channel of the tone-mapped buffer):
 
-1. **Local contrast early-out:** Sample the center `M` and its 4 cardinal neighbors (`N, S, E, W`). Compute `range = lumaMax - lumaMin`. If `range < max(0.0312, lumaMax * 0.125)`, the pixel isn't on a visible edge—exit immediately (skips 75%–85% of the screen).
+1. **Local contrast early-out:** Sample the center `M` and its 4 cardinal neighbors (`N, S, E, W`). Compute `range = lumaMax - lumaMin`. If `range < max(0.0312, lumaMax * 0.125)`, the pixel isn't on a visible edge—exit immediately, after only five reads.
 2. **Edge orientation:** Sample the 4 diagonal corners (`NW, NE, SW, SE`) and compare horizontal vs vertical second-difference luma gradients to decide if the edge runs horizontally or vertically, and which side (`+step` or `-step`) has the steepest contrast.
 3. **Span endpoint search:** Walk outward along the edge in both directions (`pos` and `neg`, up to 8–12 steps) until luma deviates by more than `0.25 * gradient`, locating the true subpixel length of the jagged stair-step.
 4. **Subpixel shift:** Compute the fractional offset `pixelOffset = 0.5 - min(distNeg, distPos) / (distNeg + distPos)` and perform **one hardware bilinear texture fetch** shifted perpendicular to the edge by `pixelOffset`.
@@ -138,14 +138,14 @@ FXAA's hard ceiling is information theory: if a thin wire missed the pixel cente
 
 ## TAA: amortizing supersampling across frames
 
-**Temporal Anti-Aliasing (TAA)** distributes `8×` or `16×` supersampling across consecutive frames, solving **geometric edges, alpha-tested foliage, and specular shading aliasing simultaneously** at `1×` G-buffer memory (plus one history color buffer and one `RG16F` velocity buffer ≈ `16 MB` at 1080p, `0.6–1.2 ms` resolve cost).
+**Temporal Anti-Aliasing (TAA)** distributes `8×` or `16×` supersampling across consecutive frames, solving **geometric edges, alpha-tested foliage, and specular shading aliasing simultaneously** at `1×` G-buffer memory (plus a 4-byte history color buffer and one `RG16F` velocity buffer ≈ `17 MB` at 1080p, or `25 MB` with `RGBA16F` history).
 
 Every production TAA pipeline has five non-negotiable stages:
 
 ```text
 Frame N (jittered projection)
    │
-   ├──► Render G-buffer + Lighting + Motion Vectors (unjittered prevClip - currClip)
+   ├──► Render G-buffer + Lighting + Motion Vectors (unjittered currNDC - prevNDC)
    │
    └──► TAA Resolve Pass:
           1. Closest-depth 3×3 velocity dilation (keeps silhouette edges crisp)
@@ -221,7 +221,7 @@ vec3 yCoCgToRgb(vec3 y) {
     return max(vec3(tmp + y.y, y.x + y.z, tmp - y.y), vec3(0.0));
 }
 
-// Reversible HDR luma weighting (Karis) prevents bright specular fireflies from dominating.
+// Reversible tone curve on the brightest channel keeps specular fireflies from dominating.
 vec3 tonemap(vec3 c)    { return c / (1.0 + max(c.r, max(c.g, c.b))); }
 vec3 invTonemap(vec3 c) { return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }
 
@@ -310,7 +310,7 @@ void main() {
     vec3 histYCoCg = rgbToYCoCg(histRGB);
     vec3 clippedHistory = yCoCgToRgb(clipAABB(boxMin, boxMax, mu, histYCoCg));
 
-    // 4. Higher current weight when velocity is high or clip distance was large.
+    // 4. Fixed blend. Raise the weight for reactive pixels and set it to 1.0 on a camera cut.
     float blendAlpha = 0.08;
     vec3 resolved = mix(clippedHistory, currCenter, blendAlpha);
     outColor = vec4(invTonemap(resolved), 1.0);
@@ -329,11 +329,13 @@ void main() {
 
 ## Choosing the right AA method
 
-| Technique | Extra VRAM (1080p) | GPU Cost (1080p) | Fixes Geometry | Fixes Specular / Shaders | Primary Trade-off |
+| Technique | Extra VRAM (1080p) | Published cost | Fixes Geometry | Fixes Specular / Shaders | Primary Trade-off |
 | --- | --- | --- | --- | --- | --- |
-| `4× MSAA` (Forward) | `~66 MB` | `1.5–3.0 ms` | Excellent | No | Breaks down in deferred pipelines; misses shader aliasing |
-| `FXAA 3.11` | `0 MB` | `0.3–0.6 ms` | Good | No | Softens fine textures; temporal crawl remains |
-| `TAA` | `~16 MB` | `0.6–1.2 ms` | Excellent | Excellent | Requires accurate motion vectors; ghosting/blur risk |
+| `4× MSAA` (Forward) | `~66 MB` | `8×` averaged `5.4 ms` on a GTX 470 | Excellent | No | Breaks down in deferred pipelines; misses shader aliasing |
+| `FXAA` | `0 MB` | under `1 ms` at 1920×1200 on a GTX 480 | Good | No | Softens fine textures; temporal crawl remains |
+| `TAA` | `~17 MB` | measure it in your frame | Excellent | Excellent | Requires accurate motion vectors; ghosting/blur risk |
+
+The MSAA figure comes from the SMAA paper and the FXAA figure from NVIDIA's whitepaper. Both cards are old, so read them as proportions and time your own pass.
 
 ---
 

@@ -42,9 +42,11 @@ export function mountPixelCanvas(canvas: HTMLCanvasElement, createScene: (kit: P
   };
 
   const load = async () => {
-    const { U } = await loadEngine();
+    const { U, art } = await loadEngine();
     if (!canvas.isConnected) return;
     scene = createScene(U);
+    draw();
+    await art.settled();
     draw();
     canvas.dataset.ready = '';
     run();

@@ -49,7 +49,7 @@ def main():
         channel = "msedge" if sys.platform == "win32" else None
         browser = pw.chromium.launch(
             channel=channel,
-            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"],
         )
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         page.set_default_timeout(10000)
@@ -323,6 +323,7 @@ def main():
 
         if "--all" in sys.argv:
             page.goto((ROOT / "tools/demo-test.html").as_uri(), timeout=420000)
+            page.wait_for_function("window.DONE", timeout=420000)
             log = page.locator("#log").inner_text()
             print(log.splitlines()[-1], [line for line in log.splitlines() if "FAIL" in line])
             assert "FAIL" not in log

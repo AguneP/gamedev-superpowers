@@ -2,7 +2,7 @@
 
 Try building a seamless 20 km × 20 km open world with two naive habits:
 
-1. **Loading chunks synchronously on the main thread.** Reading one compressed 8 MB terrain/prop chunk from storage (`3–15 ms`), decompressing it with zlib (`15–40 ms`), cooking physics triangles (`8–20 ms`), and uploading textures to VRAM (`5–15 ms`) stalls the frame for **30–90 ms**—a violent 2–5 frame freeze every time the player crosses a tile seam.
+1. **Loading chunks synchronously on the main thread.** An 8 MB chunk packed with zlib unpacks to about 25 MB. One core unpacks roughly 410 MB a second (see the table below), so that step alone takes about **60 ms**: between three and four missed frames at 60 fps every time the player crosses a tile seam. Reading the file, building physics meshes, creating objects and uploading textures come on top.
 2. **Storing world coordinates in `float32`.** An IEEE-754 32-bit float has only 23 mantissa bits (`24` bits of significand). Its spacing between adjacent representable numbers (1 **ULP**) grows with every power of two away from the origin: `ULP(x) = 2^(floor(log2(|x|)) - 23)`.
 
 | Distance from origin | `float32` ULP (minimum step) | Visible failure in game |
@@ -14,7 +14,7 @@ Try building a seamless 20 km × 20 km open world with two naive habits:
 | `65,536 m` (`65.5 km`) | `7.81 mm` (`~8 mm`) | Characters snap between discrete millimeter rails; collision solvers explode |
 | `1,000,000 m` (`1,000 km`) | `6.25 cm` | Unplayable polygon tearing (space sims completely break) |
 
-Seamless open worlds solve both problems together: an **asynchronous bounded-memory streaming pipeline** so disk/decompression never touches the main thread, **floating-origin / camera-relative rebasing** so GPU and physics math never leave the `< 2 km` high-precision zone, and **hysteresis + atomic LOD/collision handoffs** so transitions are invisible.
+Seamless open worlds solve both problems together: an **asynchronous bounded-memory streaming pipeline** so disk/decompression never touches the main thread, **floating-origin / camera-relative rebasing** so GPU and physics math stay in the high-precision zone near the origin, and **hysteresis + atomic LOD/collision handoffs** so transitions are invisible.
 
 ---
 
@@ -35,18 +35,19 @@ Main Thread         I/O Thread / DirectStorage        Worker Pool (CPU or GPU)  
 [Commit Swap] ◄──  Fence Signaled (<0.1 ms)   ◄──  Async DMA Copy Queue -> VRAM
 ```
 
-### Real hardware bandwidth numbers
+### Decompression is the bottleneck, not the drive
 
-Choose compression formats for **decompression throughput**, not offline compression ratio:
+Choose compression formats for **decompression throughput**, not only for how small the files get. These are the figures from the LZ4 project's own benchmark, for one CPU core and counted in unpacked bytes:
 
-| Compression / Path | Typical Ratio | Decompression Throughput | Best Fit |
+| Format | Ratio | Decompression, one core | Best fit |
 | --- | --- | --- | --- |
-| `zlib` / `deflate` (1 CPU core) | `~2.2×` | `250–400 MB/s` | Legacy; stalls modern NVMe drives |
-| `Zstd` (1 CPU core) | `~2.4×` | `600–1,200 MB/s` | Good balance for CPU-bound assets |
-| `LZ4` / `Oodle Kraken` (4 CPU cores) | `~1.8–2.3×` | `4–10 GB/s` | Saturated NVMe streaming on PC/consoles |
-| **DirectStorage + GDeflate (GPU)** | `~2.0×` | **`15–25 GB/s`** | Bypassing CPU entirely: NVMe -> PCIe -> GPU compute decompress -> VRAM |
+| `zlib` / `deflate`, level 6 | `3.1×` | about `410 MB/s` | Downloads and patches, not streaming |
+| `Zstd`, level 1 | `2.9×` | about `1,570 MB/s` | A good balance when a few cores are free |
+| `LZ4` | `2.1×` | about `5,060 MB/s` | Fast drives, or when the CPU is busy |
 
-With traditional Win32/POSIX reads, a 16 MB chunk bounces through kernel page cache -> user RAM -> CPU decompress -> staging buffer -> PCIe DMA to VRAM (consuming 2–4 CPU cores just to feed an NVMe SSD). **DirectStorage** (Windows/Xbox) and console hardware decompressors (PS5 Kraken) queue thousands of tiny 64 KB async I/O requests with near-zero OS overhead and run GDeflate decompression directly in GPU compute shaders—leaving CPU cores free for gameplay and AI.
+Your data and your CPU will give other numbers, so measure. The table still shows the problem: the PS5's drive reads 5.5 GB/s raw, and feeding it with Zstd data would need about ten cores (5.5 × 2.9 ÷ 1.57).
+
+With ordinary file reads a chunk goes from the drive to RAM, through the CPU to be unpacked, into a staging buffer and then to the GPU. Consoles unpack in dedicated hardware instead. On Windows, **DirectStorage** can unpack the GDeflate format on the GPU: it cuts a file into 64 KB tiles that the shader cores work on in parallel, and leaves the CPU free for gameplay and AI.
 
 ### Lock-free SPSC ring buffer for streaming requests
 
@@ -54,6 +55,7 @@ With traditional Win32/POSIX reads, a 16 MB chunk bounces through kernel page ca
 #include <atomic>
 #include <cstdint>
 
+// Holds CapacityPow2 - 1 items: one slot stays empty to tell full from empty.
 template <typename T, uint32_t CapacityPow2>
 class SpscRingBuffer {
     static_assert((CapacityPow2 & (CapacityPow2 - 1)) == 0, "Capacity must be power of 2");
@@ -90,9 +92,9 @@ public:
 
 ## Floating-origin coordinate rebasing
 
-Consumer GPUs run `float64` (`double`) shaders **16× to 64× slower** than `float32`, and most physics engines (PhysX, Jolt, Havok) run internal solvers in `float32` for SIMD width. The clean solution keeps **canonical world coordinates in 64-bit precision** (`double3` or `int32_t sector + float3 local`) while keeping **all active physics and rendering near `(0, 0, 0)`**:
+Consumer GPUs run `float64` (`double`) shaders **16× to 64× slower** than `float32`, and physics engines usually solve in `float32` for speed. Check first what your engine already does: Unreal 5 stores world positions in 64 bits (Large World Coordinates), Godot can be compiled for double precision, and Jolt has an optional double precision mode. If yours does not, the clean solution keeps **canonical world coordinates in 64-bit precision** (`double3` or `int32_t sector + float3 local`) while keeping **all active physics and rendering near `(0, 0, 0)`**:
 
-1. **Floating-origin rebasing (Physics & Scene Graph):** Track a global `WorldOrigin` (in integer sector coordinates or `double3`). Whenever the player strays farther than a safe threshold from local `(0, 0, 0)`—typically **`2,048 m` or `4,096 m`**, where `ULP <= 0.25 mm`—shift `WorldOrigin += delta`, subtract `delta` from every active physics body, particle emitter, AI waypoint, and loaded chunk transform in one `O(activeEntities)` pass!
+1. **Floating-origin rebasing (Physics & Scene Graph):** Track a global `WorldOrigin` (in integer sector coordinates or `double3`). Whenever the player strays farther than a safe threshold from local `(0, 0, 0)`—for example **`2,048 m`**, below which `ULP` is at most `0.12 mm`—shift `WorldOrigin += delta`, subtract `delta` from every active physics body, particle emitter, AI waypoint, and loaded chunk transform in one `O(activeEntities)` pass!
 2. **Camera-relative rendering (GPU):** Even with a `2 km` physics origin, compute each object's `ModelView` translation on the CPU in **`double`** (`relPos = objWorldPos - cameraWorldPos`) and cast to `float32` **only after subtraction**. Every vertex near the camera lands near `0.0` in view space, preserving sub-millimeter `float32` accuracy even in a 100-million-kilometer solar system!
 
 ```cpp
@@ -137,7 +139,7 @@ struct ActiveEntity {
 
 class FloatingOrigin {
 public:
-    static constexpr float REBASE_THRESHOLD = 2048.0f; // Keeps float32 ULP <= 0.25 mm
+    static constexpr float REBASE_THRESHOLD = 2048.0f; // Keeps float32 ULP at or below 0.12 mm
     WorldCoord origin{};
 
     // Call once per frame before physics step; shifts everything back near (0, 0, 0).
@@ -223,7 +225,7 @@ Instead of popping HLOD off and full-res on in 1 frame:
 
 A sports car driving at `70 m/s` (`252 km/h`) crosses a `128 m` chunk in `1.8 seconds`. If physics collision lags behind visual streaming, the car plunges straight into the void:
 
-- Maintain a **high-priority collision ring** (`~250 m`, biased forward along the player's velocity vector!) that cooks/deserializes **pre-baked binary BVH blobs** (never run triangle-mesh BVH cooking at runtime—bake physics binaries offline so load time drops from `15 ms` to `< 0.4 ms`!).
+- Maintain a **high-priority collision ring** (`~250 m`, biased forward along the player's velocity vector!) that cooks/deserializes **pre-baked binary BVH blobs** (never cook triangle-mesh collision at runtime; bake it offline so that loading it is little more than a copy).
 - **Swap atomically:** Insert the full-detail physics collider into the physics world *first*, verify overlap/contact continuity, and only *then* remove the coarse proxy collider.
 - **Hard safety gate:** If storage is severely overloaded (e.g., slow spinning HDD during a fast teleport), freeze dynamic rigidbodies at the boundary of an unloaded collision cell (or trigger a brief fade/slowdown) rather than letting them fall through missing terrain.
 
@@ -231,7 +233,8 @@ A sports car driving at `70 m/s` (`252 km/h`) crosses a `128 m` chunk in `1.8 se
 
 ## Common failure modes
 
+- **Keeping far-away entities in local `float32` space:** every rebase pushes an entity you left behind further out, and its position loses digits for good. Store anything that is not loaded as a `WorldCoord` and convert it when it comes back.
 - **Rebasing render transforms while forgetting physics, trails, or audio:** Shifting mesh transforms by `-shift` while leaving ribbon trails, cloth vertices, or physics broadphase AABBs at the old origin stretches ribbons 2 km across the sky for a frame and explodes broadphase pairs. Emit a single `onOriginRebased(shift)` event to *every* spatial subsystem in the same frame.
-- **Cooking physics triangle meshes on the fly:** Building a BVH for 50,000 terrain triangles at runtime burns 10–30 ms of CPU per chunk. Serialize cooked physics BVHs offline alongside render meshes so runtime loading is just a pointer fixup/memcpy.
+- **Cooking physics triangle meshes on the fly:** Building the collision tree of a terrain chunk at runtime repeats, on the player's machine, work you could do once in the build. Serialize cooked physics BVHs offline alongside render meshes so runtime loading is just a pointer fixup/memcpy.
 - **Using `float64` inside GPU vertex shaders:** Passing `dvec3` positions to shaders cripples vertex throughput on consumer GeForce/Radeon GPUs (`1:32` or `1:64` FP64 rate). Always subtract `cameraPos` in `double` on the CPU and pass `float32` camera-relative matrices to the GPU.
 - **Forgetting GPU fence lifetime on chunk unload:** Freeing a chunk's vertex or texture buffer the instant it crosses `UNLOAD_RADIUS` crashes the GPU (`VK_ERROR_DEVICE_LOST`) because frames `N-1` and `N-2` are still executing draw calls referencing that buffer. Defer GPU memory release by `MAX_FRAMES_IN_FLIGHT` (typically 2–3 frames) via a deletion queue.

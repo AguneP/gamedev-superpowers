@@ -30,9 +30,9 @@ One proven design with starting values, not a list to copy. Where it gives a for
 
 Use ORCA per the RVO2 library: for each neighbor within neighborDist (max N nearest, default 10) build a half-plane line {point = v_A + u/2, direction} from the truncated velocity obstacle with time horizon tau (cutoff circle, left leg, right leg cases; collision case uses 1/dt). Solve linearProgram2 (closest velocity to preferred within max speed satisfying all lines); on failure run linearProgram3 (minimize max violation). Preferred velocity comes from the path's next corner. Use a spatial grid for neighbor queries. Add a tiny deterministic perturbation to preferred velocity to break symmetry. Debug view: per agent velocity and preferred velocity, ORCA half-planes for a selected agent, overlap count.
 
-- **Unity:** NavMeshAgent's obstacle avoidance is an RVO-style velocity sampling (quality and priority settings), not ORCA. For large crowds with ORCA, port RVO2 to C# (open ports exist) and run it in a Burst job, with NavMesh.CalculatePath for routes.
+- **Unity:** NavMeshAgent's obstacle avoidance uses reciprocal velocity obstacles (set Quality and Priority on the component). For large crowds with ORCA, port RVO2 to C# (open ports exist) and run it in a Burst job, with NavMesh.CalculatePath for routes.
 - **Unreal:** Detour Crowd (DetourCrowdAIController) uses sampled velocity obstacles with adaptive sampling; the separate RVO Avoidance option on CharacterMovementComponent is a simpler RVO. Mass AI uses its own avoidance for large crowds.
-- **Godot:** NavigationAgent2D/3D with avoidance_enabled uses RVO2 (Godot integrates the RVO2 library, including ORCA for 2D); set radius, neighbor_distance, max_neighbors and time_horizon, and use set_velocity / velocity_computed.
+- **Godot:** NavigationAgent2D/3D with avoidance_enabled uses RVO2; set radius, neighbor_distance, max_neighbors, max_speed, time_horizon_agents and time_horizon_obstacles, assign velocity each physics frame and move with the vector the velocity_computed signal returns. NavigationAgent3D avoids on the flat plane unless use_3d_avoidance is on.
 
 ## Traps
 

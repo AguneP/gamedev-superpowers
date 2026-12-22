@@ -1,0 +1,52 @@
+---
+import Cartridge from './Cartridge.astro';
+import { caseSlug, type CaseStudy } from '../lib/handbook';
+import { casePageUrl } from '../lib/site';
+
+interface Props { items: { study: CaseStudy; data?: Record<string, string>; note?: string }[]; eager?: number }
+const { items, eager = 0 } = Astro.props;
+---
+<ul class="shelf">
+  {items.map(({ study, data, note }, index) => (
+    <li {...data}>
+      <a href={casePageUrl(caseSlug(study))} data-cartridge-link>
+        <Cartridge study={study} eager={index < eager} />
+        <span class="game">{study.game}</span>
+        <span class="talk">{study.title}</span>
+        <span class="meta">{note ?? [study.year, study.studio].filter(Boolean).join(' · ')}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--size-cartridge), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+  li { min-width: 0; }
+  a { display: grid; align-content: start; gap: var(--space-1); color: inherit; text-decoration: none; border-radius: var(--radius-control); }
+  a :global(.cartridge) { margin: 0 var(--space-2) var(--space-5); }
+  a:is(:hover, :focus-visible) :global(.cartridge::before) { opacity: 0.6; transform: scaleX(0.86); }
+  .game {
+    font: var(--weight-strong) var(--text-feature)/var(--leading-tight) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+    transition: color var(--duration-fast);
+  }
+  a:hover .game { color: var(--signal); }
+  .talk {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .meta { color: var(--color-text-muted); font-family: var(--font-code); font-size: var(--text-tiny); }
+  @media (width < 40rem) {
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+    a :global(.cartridge) { margin-inline: 0; }
+  }
+</style>

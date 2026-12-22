@@ -26,9 +26,9 @@ Log the cell index against time at simulated refresh rates of 30, 60 and 144 Hz 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code.
+Keep the elapsed time and compute the cell as floor(time * rate) modulo the number of cells. Turn that into a column and a row, and draw that rectangle. Start at 12 drawings per second for a character. Store the rate, the loop setting and any events, such as a footstep, with the animation and not in code. Fire an event when its time lies between the previous and the current time, also across the loop point, so a slow frame cannot skip it. Set the time to 0 when the animation changes, and report the end of a one-shot once.
 
-- **Unity:** Slice in the Sprite Editor, build an AnimationClip (or a 2D Animation flipbook); in VFX/particles use Texture Sheet Animation.
+- **Unity:** Slice in the Sprite Editor, drag the sprites into the scene to make an AnimationClip; in VFX/particles use Texture Sheet Animation.
 - **Unreal:** Paper2D Flipbooks; for particles, Niagara SubUV with SubImage Index.
 - **Godot:** AnimatedSprite2D + SpriteFrames, or Sprite2D hframes/vframes with frame driven by AnimationPlayer.
 
@@ -45,6 +45,5 @@ Sprite characters look like cardboard in stereo. Flipbooks still work well for d
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [What is a sprite sheet?](https://www.codeandweb.com/what-is-a-sprite-sheet) (CodeAndWeb, 2024). Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls.
-- [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001). Timing on ones and twos (24 vs 12 drawings per second): why 8–12 fps sprite animation still reads as smooth.
 - [Unity Manual — Sprite Editor: slicing](https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html) (Unity, 2024). Grid and automatic slicing with pivot settings.
-- [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Walks, Runs & Frame Timing). Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight.
+- [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Timing and spacing; Walks; Runs). The poses of a walk and a run (contact, down, passing, up), and why 12 drawings per second still read as smooth.

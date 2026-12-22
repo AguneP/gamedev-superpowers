@@ -45,7 +45,7 @@
   "name": "Raycasting",
   "level": "intro",
   "tagline": "Ask what lies along a line",
-  "text": "You aim at a switch and shoot your own helmet. A ==raycast== starts at a point, follows a direction up to a maximum distance, and reports what it touches. It starts inside your own collider, so without a filter the first thing it finds is you.\n\nA ==collision mask== chooses which objects count. Leave yourself out and the ray reaches the switch. Leave out the walls as well and you can shoot through them, so list what should stop the shot and not only what should be hurt by it. The nearest hit comes back with a point, a distance and a surface normal, the arrow that points straight out of the surface. Sparks and bullet holes use it to face the right way.\n\nMove the pointer over the demo. The top lane hits itself at distance 0 every time, and the bottom lane ignores the player layer. Shorten the maximum distance and far targets stop reporting a hit. One limit remains: a line has no width. It slips through a 10 cm gap that a 50 cm fireball should never fit, so anything thick needs a shape cast.",
+  "text": "You aim at a switch and shoot your own helmet. A ==raycast== starts at a point, follows a direction up to a maximum distance, and reports what it touches. It often starts inside or right behind your own collider, so without a filter the first thing it finds can be you.\n\nA ==collision mask== chooses which objects count. Leave yourself out and the ray reaches the switch. Leave out the walls as well and you can shoot through them, so list what should stop the shot and not only what should be hurt by it. The nearest hit comes back with a point, a distance and a surface normal, the arrow that points straight out of the surface. Sparks and bullet holes use it to face the right way.\n\nMove the pointer over the demo. The top lane hits itself at distance 0 every time, and the bottom lane ignores the player layer. Shorten the maximum distance and far targets stop reporting a hit. One limit remains: a line has no width. It slips through a 10 cm gap that a 50 cm fireball should never fit, so anything thick needs a shape cast.",
   "sections": [
    [
     "When to use it",
@@ -57,7 +57,7 @@
    ],
    [
     "Common mistakes",
-    "Passing a target position where the function expects a direction. Forgetting the layer filter, so the ray stops on an invisible trigger. Firing from the camera without checking the muzzle, which lets players shoot from behind cover. Using one thin ray under the character's center as the ground check, so they fall while standing on an edge."
+    "Passing a target position where the function expects a direction. Forgetting the layer filter, so the ray stops on an invisible trigger. Expecting a wall you stand inside to block the shot: Unity and Godot report nothing for a shape the ray starts in. Firing from the camera without checking the muzzle, which lets players shoot from behind cover. Using one thin ray under the character's center as the ground check, so they fall while standing on an edge."
    ]
   ],
   "related": [
@@ -162,7 +162,7 @@
      "when": "Baseline",
      "idea": "Check every object against every other object in a nested loop: N(N−1)/2 tests.",
      "cost": "O(N²)",
-     "good": "zero setup, fastest under ~30 objects, cache-friendly",
+     "good": "zero setup, fastest for a few dozen objects, cache-friendly",
      "bad": "explodes quadratically as entity counts grow"
     },
     {
@@ -210,11 +210,11 @@
   "sections": [
    [
     "Implementation example",
-    "Sweep along the road and compare the remaining candidates vertically. Rotate the sweep by 90 degrees and the same scene may generate thousands more comparisons. The final overlapping boxes must agree either way."
+    "Sweep along the road and compare the remaining candidates vertically. In a test with 100 boxes in a hallway 100 m long and 6 m wide, sweeping along it left 98 comparisons and sweeping across it left 1,516. The final overlapping boxes must agree either way."
    ],
    [
     "Common mistakes",
-    "At equal coordinates, processing ends before starts loses touching pairs. Use a stable tie rule that matches your contact policy."
+    "At equal coordinates, processing ends before starts loses touching pairs. Use a stable tie rule that matches your contact policy. Sorting from scratch on every step throws away the main gain: boxes move little, so last step's order is almost right."
    ]
   ],
   "related": [
@@ -242,7 +242,7 @@
    ],
    [
     "Common mistakes",
-    "A concave doorway can have overlapping projections while an object sits safely in its opening. Split it into convex parts first."
+    "A concave doorway can have overlapping projections while an object sits safely in its opening. Split it into convex parts first. Using axes that were not normalized compares depths in different units, so the crate is pushed out in the wrong direction."
    ]
   ],
   "related": [
@@ -262,7 +262,7 @@
   "name": "Kinematic character movement",
   "level": "core",
   "tagline": "Keep moving along a wall when a step is blocked",
-  "text": "Push diagonally into a wall and your character sticks. A ==kinematic controller== asks how far the requested step can travel. At a hit, ==collide and slide== removes the part of the remaining motion pointing into the wall. The tangential part still moves you. A corner can require another sweep.",
+  "text": "Push diagonally into a wall and your character sticks. A ==kinematic controller== asks how far the requested step can travel. At a hit, ==collide and slide== removes the part of the remaining motion pointing into the wall. The tangential part still moves you. A corner can require another sweep, so each step may cost several.",
   "sections": [
    [
     "Implementation example",

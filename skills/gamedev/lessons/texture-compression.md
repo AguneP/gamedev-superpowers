@@ -8,10 +8,26 @@ Find the four-by-four squares hiding in a damaged gradient. Background for peopl
 
 - four by four color blocks in gradients
 - normal map looks worse after compression
+- interface icons have dirty edges
+- textures use too much memory
+- build is too large
 
 ## Not when
 
-Keep small precision lookup tables uncompressed when block errors change the algorithm.
+Keep pixel art, small lookup tables and signed distance fields uncompressed: a small color error there breaks an edge or a value. Do not use BC1 for normal maps. Do not count on JPEG or PNG size: it affects the download, not the memory on the GPU.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Format: how many bits each texel gets and how channels share them.
+- Texture size: half the width and height saves four times the memory with less visible damage than a bad format.
+- Encoder quality: slow settings pick better endpoints at the same size.
+- Channel layout: unrelated data in red, green and blue fights for one line.
+- Color flag: a wrong one looks like bad compression.
+- Mip level: a blurry texture may be a coarse level and not a bad encode.
+- Fallback: an unsupported format is stored uncompressed on the device.
+- Block alignment: art padded to multiples of the block keeps edges in separate blocks.
 
 ## Targets and checks
 
@@ -21,11 +37,11 @@ Count ceil(width/blockWidth) × ceil(height/blockHeight) blocks per level and in
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Inspect target GPU support. Compare an opaque BC1 encode against the uncompressed source, evaluate BC5 for paired normal channels and sweep supported ASTC footprints. Report padded bytes for every mip.
+Choose a format per texture and platform. Desktop and consoles: BC7 for color, BC1 for opaque color where memory is tight, BC5 for normal maps, BC4 for one channel, BC6H for HDR. Mobile: ASTC 4x4 for normal maps and small text, 6x6 for most color, 8x8 for soft or distant textures, with ETC2 as the fallback for old devices. Leave pixel art and data tables uncompressed. Compare each important texture with its source at the same mip, and log the bytes of every level.
 
-- **Unity:** Set platform overrides in Texture Import Settings and inspect the build format.
-- **Unreal:** Check cooked texture format and resident size on target hardware.
-- **Godot:** Test VRAM Compressed imports on each export target.
+- **Unity:** Texture Import Settings, one override per platform: DXT1 for opaque color, BC7 for color with alpha, ASTC on mobile. The Normal map type picks its own format. Check the format of the built texture in the Memory Profiler.
+- **Unreal:** Compression Settings: Default for color, BC7 for clean gradients or alpha, Normalmap for normals, Masks for packed data, UserInterface2D for icons. Check the cooked format and resident size on the target device.
+- **Godot:** Import as VRAM Compressed, which becomes S3TC, BPTC or ETC2 by platform; turn on High Quality for BPTC or ASTC. Turn on Import ETC2 ASTC in the project settings before a mobile export. Use Lossless for pixel art.
 
 ## In VR
 

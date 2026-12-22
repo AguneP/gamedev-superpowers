@@ -8,24 +8,36 @@ Carry last tick’s support into the next solve. Background for people (explanat
 
 - A cached floor impulse launches a stack after the top crate is removed
 - The lowest box sinks further as the pile grows
+- my stack of boxes wobbles and falls over by itself
 
 ## Not when
 
-Skip caching transient one-shot impacts with no persistent contact identity.
+Do not cache a hit that lasts one step, because there is nothing to carry over. In an engine, change its settings and the masses before you write a solver. If a tall stack is only scenery, keep it asleep or static until something touches it.
+
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Passes and substeps: more of either carries the load further down the stack
+- Mass order: heavy boxes at the bottom are easy, a heavy box on light ones is the hard case
+- Contact points: a box needs its four corners in contact, and one point per face lets it rock
+- Collision shape: rounded or slightly tilted colliders make a tower lean whatever the solver does
+- Friction: low friction lets a stack slide apart sideways
+- Sleeping: a stack that goes to sleep cannot creep
 
 ## Targets and checks
 
-Measure base impulse, peak overlap and residual downward velocity for 1, 5 and 10 boxes. Clear the cache on separation. Runnable recipes: [determinism](../../game-verify/determinism.md).
+Stack 1, 5 and 10 boxes of 1 m at 60 Hz with 8 passes. At rest, the impulse at the floor must equal total mass * g * h within 1%. The worst overlap should stay under the 5 mm slop with the cache on, and grow several times with it off (a run with 10 boxes gave 2.6 mm and 18 mm). Take the top box away: the rest must not hop. Give the boxes a restitution of 0.5 and repeat: the stack must stay at rest. Runnable recipes: [determinism](../../game-verify/determinism.md).
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Solve vertical contacts bottom-up with accumulated nonnegative impulses. Cache only persistent contacts. Compare cold and warm passes at equal iteration counts.
+Give every contact point an ID made from the two shapes and the features that touch, and keep its normal and friction impulses while the same ID stays in contact. In each step, first compute the closing speed and bounce target of every contact. Then, in a second loop, apply the cached impulses. Doing both in one loop reads speeds that the cache has already changed, and a stack with some bounce flies apart. Then run 8 passes from the bottom up: change = (target - vn) * effectiveMass, total = max(total + change, 0), and apply only total minus the old total. Push out overlap beyond 5 mm at 0.2 * (overlap - slop) / h. Drop a cached impulse when its point disappears or a body is teleported. Add a switch that clears the cache, to compare cold and warm at the same pass count.
 
-- **Unity:** Compare solver velocity iterations on the stack.
-- **Unreal:** Inspect Chaos collision iterations and contact persistence.
-- **Godot:** Measure resting drift at fixed physics tick rates.
+- **Unity:** PhysX already warm starts. Project Settings > Physics: raise Default Solver Iterations (6) or set Solver Type to Temporal Gauss Seidel. Rigidbody.solverIterations raises it for one stack. Lower Fixed Timestep (0.02 s) if it still leans.
+- **Unreal:** Raise Position Solver Iteration Count on the bodies, under Physics > Advanced. Check that the collision shapes are plain boxes with flat faces, and that Max Physics Delta Time is not stretching the step on slow frames.
+- **Godot:** With Jolt: physics/jolt_physics_3d/simulation/velocity_steps (10), position_steps (2) and penetration_slop (0.02 m), and leave body_pair_contact_cache_enabled on. With GodotPhysics3D: physics/3d/solver/solver_iterations (16). Raise physics_ticks_per_second if the stack still moves.
 
 ## Traps
 

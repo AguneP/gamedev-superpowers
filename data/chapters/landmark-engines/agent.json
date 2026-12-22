@@ -1,9 +1,11 @@
 {
  "raycast-rendering": {
-  "prompt": "Form unnormalized camera-plane rays through column centers. Advance to the nearer grid crossing until the first solid cell. Sample a texture column from the fractional hit coordinate. Compare focal length divided by forward depth with focal length divided by ray length. Expose the visited cells.",
+  "prompt": "Cast one ray per screen column and draw one wall strip per ray. Take dir, the unit view direction, and plane, the vector at right angles to it with length tan(fov / 2), which is 0.65 for a 66 degree view. For column x, c = 2 * (x + 0.5) / width - 1 and ray = dir + plane * c. Leave the ray unnormalized. Walk the grid from the camera's cell: deltaX = |1 / ray.x| and deltaY = |1 / ray.y|, infinity when the component is zero, and sideX and sideY start as the ray distance to the first vertical and the first horizontal grid line. Each turn take the smaller of the two, step one cell in that direction and add its delta, until the cell is solid. Depth is sideX - deltaX if the last step was in x, else sideY - deltaY. That value is already the forward depth, so apply no further fisheye correction. Strip height = focal * wall height / depth, with focal = width / (2 * tan(fov / 2)), centered on the horizon. The fraction of the hit coordinate that runs along the wall picks the texture column. Darken the faces hit in y so corners read. Close the map with solid cells or stop after a maximum number of steps, and keep the player at least 0.2 cells from a wall so the depth never reaches zero. Keep the depth of every column and skip the sprite columns that lie behind it.",
   "symptoms": [
+   "My raycaster walls look curved",
    "Walls bend outward at the screen edges",
-   "Fisheye walls"
+   "Fisheye walls in a Wolfenstein-style game",
+   "The maze renderer slows down in long corridors"
   ],
   "engines": {
    "unity": "Write the DDA loop in C# into a Texture2D (SetPixels32 + Apply) or in a full-screen shader. Physics.Raycast is for gameplay queries.",
@@ -12,7 +14,7 @@
   },
   "vr": "Column raycasting cannot look up or down correctly, so it breaks in a headset. VR needs a true perspective view per eye.",
   "avoid": "Use this first-hit column renderer for a level camera and opaque grid walls. Choose a renderer with vertical clipping for windows or stairs. Measure cost per column on the target hardware before choosing a resolution.",
-  "verify": "Face a perpendicular wall at depth d. Require a projected unit height of focalLength / d within one pixel. Switch to Euclidean distance and check for shorter outer columns. Log crossed cells as well as ray count.",
+  "verify": "Face a perpendicular wall at depth d. Require a projected unit height of focalLength / d within one pixel in every column. Switch to Euclidean distance and check for shorter outer columns. Log crossed cells as well as ray count.",
   "terms": [
    "Wolfenstein 3D",
    "DDA algorithm",
@@ -26,21 +28,30 @@
    "column rendering",
    "Catacomb 3D",
    "Lode Vandevenne tutorial"
+  ],
+  "levers": [
+   "Distance used for the strip height: forward depth keeps a flat wall straight, ray length bends it",
+   "Field of view: a project that draws walls as meshes has no such distance to fix. Its edges stretch by 1 / cos² of half the horizontal field of view, 1.4 times at 66 degrees and 2 times at 90",
+   "Number of columns: sharper edges with the same curve",
+   "Grid steps per ray: a long corridor costs more than a closet at the same resolution",
+   "Texture sampling: the fraction of the hit coordinate along the wall, not the one across it"
   ]
  },
  "build-portals": {
-  "prompt": "Propagate the intersection of the incoming angular interval and each projected opening through a chain of convex rooms. Reject empty windows. Count candidates against unfiltered connectivity. In a general graph, revisit a room only for newly exposed portions of the window.",
+  "prompt": "Store rooms as convex polygons with a list of openings, each naming the room behind it. Start in the camera's room with the full field of view as the window. For every opening that faces the eye, clip it against the near plane, project its two ends to angles and intersect that interval with the window. Skip the opening when nothing is left. Otherwise draw the room behind it, clipped to the narrower window, and repeat from there. When the eye is closer to an opening than the near plane, pass the window through unchanged, or the next room blinks as the player walks through the door. Remember which intervals each room has already covered and enter it again only for the part that is new. A second door can then add its slice, and a loop of rooms still ends. In 3D, use the opening's screen rectangle as the window: it lets a little too much through and never hides a visible room. Give a shut door an empty window. Show the window as an overlay and count the rooms drawn against the rooms reachable.",
   "symptoms": [
-   "Rendering rooms hidden around corners",
-   "A linked room disappears at a door edge"
+   "Rooms behind walls still cost draw calls",
+   "Indoor level is slow although I only see one room",
+   "A room disappears at the edge of a doorway",
+   "The next room flickers when I walk through the door"
   ],
   "engines": {
-   "unity": "Store openings in room-local coordinates and debug the clipped window with Gizmos.",
-   "unreal": "Draw the clipped portal polygon with debug lines before filtering room submissions.",
-   "godot": "Display the clipped cone with a Node2D draw callback and compare against the full level."
+   "unity": "Mark walls as occluder static, bake occlusion culling, put an OcclusionPortal on each door and set its open property when the door moves. For portal code of your own, draw the clipped window with Gizmos.",
+   "unreal": "Hardware occlusion queries hide covered rooms by default and work with moving doors. Add Precomputed Visibility Volumes on mobile and low-end hardware. For portal code of your own, draw the clipped polygon with DrawDebugLine.",
+   "godot": "Turn on occlusion culling in the project settings and bake an OccluderInstance3D. Keep a door's occluder separate from the door, hide it when the door starts to open and show it again when the door is shut. For portal code of your own, draw the clipped cone with _draw."
   },
   "vr": "Union the eyes’ visibility or traverse separately. A door visible in either eye must survive.",
-  "avoid": "Skip portal graphs in open terrain or rooms whose walls can disappear without updating connectivity.",
+  "avoid": "Use the engine's own occlusion culling first, and write a portal traversal only for a renderer of your own or where a profile shows that culling is not enough. Skip portal graphs in open terrain or rooms whose walls can disappear without updating connectivity.",
   "verify": "Sweep the camera past two offset doors. Compare the visible pixels to an unculled render. Test revisiting one room through a wider second window and shutting a door completely.",
   "terms": [
    "Build engine",
@@ -51,20 +62,22 @@
   ]
  },
  "playstation-polygons": {
-  "prompt": "Rasterize the same tilted quad with affine UVs and with interpolated UV over depth divided by interpolated reciprocal depth. Toggle vertex rounding independently. Subdivide in object space. Keep the comparison camera, texture and silhouette fixed apart from rounding. For crossing panels, compare far-to-near depth buckets against a per-pixel depth test and count mismatches.",
+  "prompt": "Give each fault its own switch. Jumping corners: in the vertex shader divide the clip position's xy by w, round it to a virtual 320 x 240 grid with round(xy * (160, 120)) / (160, 120), multiply back by w and leave z and w alone. Bent textures: interpolate the UV evenly across the screen. Either switch perspective correction off for that value, or pass uv * w and w to the pixel shader and divide the first by the second there. Split large polygons until the bend is bearable. On an edge whose far end is three times as deep, one piece drifts by up to 27% of the texture, two pieces by 9% and four by 3%. Render at 320 x 240 and scale up with nearest filtering so the jumps match the pixel size. Keep the hardware depth test. To show the third fault, draw whole panels from far to near by average depth and count the pixels that differ from a per-pixel depth test. Keep camera, texture and mesh the same in every comparison.",
   "symptoms": [
+   "Make my game look like a PS1 game",
+   "Vertices jitter when the camera moves",
+   "Textures warp and swim up close",
    "A checkerboard bends at the triangle seam",
-   "Vertices crawl during a slow pan",
    "Polygons pop through each other"
   ],
   "engines": {
-   "unity": "In a custom shader, snap projected XY to a virtual pixel grid and keep clip W for perspective interpolation.",
-   "unreal": "Prototype a separate vertex-position effect in a material. Inspect the projected triangle edges before changing UVs.",
-   "godot": "Use a spatial shader to quantize POSITION.xy after dividing by w, then multiply back by w."
+   "unity": "In a custom shader, snap SV_POSITION.xy / w to the virtual grid and multiply back by w. Mark the UV with noperspective in the struct that goes to the pixel shader for the bent texture.",
+   "unreal": "Compute UV times view depth and view depth in Customized UVs, which run per vertex, and divide the first by the second in the pixel shader. Snap vertices with World Position Offset: transform to view space, round, transform back and output the difference.",
+   "godot": "In a spatial shader's vertex(), set POSITION, round POSITION.xy / POSITION.w to the virtual grid and multiply back by w. Varyings are perspective-correct, so pass UV * POSITION.w and POSITION.w and divide in fragment()."
   },
   "vr": "Keep tracked geometry stable. Confine deliberate snapping to a flat display inside the scene.",
   "avoid": "Avoid forcing a global painter sort for a retro effect. Keep hardware depth testing unless reproducing the ordering artifact itself.",
-  "verify": "Pan over a tilted checker. Toggle rounding without changing UV interpolation, then subdivide with rounding disabled. Cross two surfaces to isolate a separate draw-order error.",
+  "verify": "Pan over a tilted checker. Toggle rounding without changing UV interpolation, then subdivide with rounding disabled. Halfway along an edge with depths 1 and 3 and texture coordinates 0 and 1, read 0.5 with the bend and 0.25 with perspective correction. Cross two surfaces to isolate a separate draw-order error.",
   "terms": [
    "PlayStation 1",
    "PS1",
@@ -73,14 +86,24 @@
    "affine texture mapping",
    "vertex snapping",
    "ordering table"
+  ],
+  "levers": [
+   "Vertex rounding: corners jump in whole pixels",
+   "Texture interpolation: lines bend inside a triangle and break at its diagonal",
+   "Polygon size: smaller triangles bend less and cost more vertices",
+   "Draw order: whole panels swap when they are sorted by one depth",
+   "Distance from the world origin: if vertices jitter in a normal renderer, large coordinates have run out of float precision. Move the world back to the origin instead",
+   "Quad shape: a texture that breaks along the diagonal of a trapezoid has perspective correction already and needs a third texture coordinate"
   ]
  },
  "doom-renderer": {
-  "prompt": "Build a separating BSP over convex rooms. Visit the eye side first, project front-facing segs and subtract a sorted union of solid column intervals. Draw upper and lower portions and narrow vertical clips at openings. Group exposed flats by plane, shade horizontal spans through distance colormaps and show the current leaf and seg.",
+  "prompt": "Build the tree once, offline: pick a wall line, split the segs it crosses and repeat on both sides until every leaf is convex. Prefer lines that split few segs and leave the two sides about equal. Each frame, walk the tree from the root. Visit the child on the eye's side first, then the other one, and skip that one when its bounding box projects only onto solid columns. Project the two ends of every seg that faces the eye to a half-open column range [x1, x2), rounding shared ends the same way, and subtract the sorted list of solid ranges. What is left falls into one of three cases. A wall with nothing behind it draws its full height and joins the solid list. An opening draws the strip above and the strip below, sets top = max(top, ceiling row) and bottom = min(bottom, floor row) in those columns, and stays out of the solid list. An opening whose floor meets its ceiling, such as a shut door, counts as a wall. Stop when one range covers the screen. Then draw floors and ceilings. Group their pixels by height, texture and light, end a span at every gap, and use one depth per row: focal * (eye height - plane height) / (row - horizon). Draw sprites last, from far to near, clipped by the segs in front of them. Darken by distance with a lookup table. Show the current leaf, the current seg and the solid ranges in a debug overlay.",
   "symptoms": [
-   "A step seals the view behind it",
+   "Build a Doom-style 2.5D renderer",
+   "The room behind the stairs goes black",
+   "The picture smears where a wall is missing",
    "Ceiling leaks through a doorway",
-   "Hidden walls still consume fill time"
+   "Hidden walls still cost fill time"
   ],
   "engines": {
    "unity": "Write columns and floor runs to a CPU pixel array and upload once per frame to a point-filtered Texture2D.",
@@ -101,15 +124,17 @@
   ]
  },
  "quake-surface-cache": {
-  "prompt": "Filter candidate surfaces by a per-leaf visibility set. Cache lit patches per surface and mip level. Validate texture and lighting state including removal of a dynamic contribution. Compare per-frame rebuilds, cache hits and the output against always shading the same visible patches.",
+  "prompt": "Store the lit texels of each surface so that a moving camera costs nothing. Keep one slot per surface and mip level with the pixels and the state they were built from: the source texture, the level of every light style on the surface, and whether a moving light touched it. Reuse a slot only when texture and light levels still match, no moving light touches the surface now and none did at the last build. That last test removes the glow after a lamp leaves. To build, read the light samples, one every 16 texels plus the far edge, blend between them and multiply with the texel. Pick the mip from the nearest vertex, since every level down costs a quarter. Limit surfaces to 256 x 256 texels, or a long floor gets built at full detail to its far end. Give the cache a fixed size. Quake used 600 KB at 320 x 200 and three more bytes for each extra pixel. Evict the oldest patch and log when a patch built this frame is thrown out, because then the cache is too small. Build only surfaces that pass the visibility set and are really on screen. Count builds, hits and bytes per frame, and compare every pixel against a run that always rebuilds.",
   "symptoms": [
    "Static walls relight on every frame",
-   "A moving light leaves a stale patch"
+   "Lighting a still room costs the same every frame",
+   "A moving light leaves a bright patch behind",
+   "Shadows of lights that never move are redrawn every frame"
   ],
   "engines": {
-   "unity": "Compare baked lightmaps with mixed lighting in the Profiler. Track allocations separately from shading cost.",
-   "unreal": "Inspect lightmap density and profile a moving light separately from the baked contribution.",
-   "godot": "Use LightmapGI for static illumination and measure the cost of an added moving light."
+   "unity": "Bake static light into lightmaps. In HDRP, set a light's shadow Update Mode to On Enable or On Demand so its shadow map is cached. Compare baked and mixed lighting in the Profiler.",
+   "unreal": "Runtime Virtual Textures cache camera-independent shading, for example a landscape with many layers. Virtual Shadow Maps cache pages by default until a light or an object near it moves. Find the objects that spoil them in the Cached Page view.",
+   "godot": "Use LightmapGI for static light. Omni and spot shadows stay in the shadow atlas and are redrawn only when an object they touch changes or the light needs a slot of another size, so keep moving objects out of the range of lights that should stay cheap."
   },
   "vr": "Share view-independent lighting across eyes while preserving each eye’s visibility.",
   "avoid": "Avoid a CPU surface cache for GPU materials that already combine light and albedo cheaply, or for highly view-dependent effects.",

@@ -59,6 +59,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
   - Verified fact: Centering a 2x2 loaded window on the nearest tile corner (half-tile offset) covers at least 0.5 tile radius in every direction with 4 tiles instead of a 3x3 (9-tile) grid.
   - Verified fact: Store mutable world state (chests, doors, cleared camps) in a persistent delta store keyed by stable world/chunk IDs rather than on live chunk instances, and apply deltas on reload.
 - [Unreal Engine Game Optimization on a Budget](https://tomlooman.com/unreal-engine-optimization-talk/) (Tom Looman, 2022). The level streaming section argues for planning sublevels early and shows that hidden or unloaded levels cut occlusion cost as well as memory. Mentions `bShouldBeVisible` to keep a level loaded but out of rendering.
+- [LZ4: benchmarks](https://github.com/lz4/lz4) (Yann Collet and contributors, 2026). One table with ratio and decompression speed for LZ4, Zstd and zlib on the same data: the trade-off to look at before choosing how to pack chunks.
 
 Shipped games:
 

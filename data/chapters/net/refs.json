@@ -44,10 +44,10 @@
    "kind": "docs",
    "title": "RPC vs NetworkVariable",
    "by": "Unity",
-   "year": "NGO",
-   "where": "Choosing between RPCs and NetworkVariables",
+   "year": "NGO 2.13",
+   "where": "Choosing between NetworkVariables or RPCs",
    "why": "Explains why a connected audience and a future observer need different information.",
-   "url": "https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/",
+   "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/learn/rpcvnetvar.html",
    "first": true
   },
   {
@@ -61,7 +61,7 @@
   },
   {
    "book": "mgp",
-   "where": "Chapter 5, Object Replication & Chapter 6, RPCs",
+   "where": "Chapter 5, Object Replication (RPCs as Serialized Objects)",
    "why": "Step-by-step C++ design of stateful object replication alongside remote procedure calls."
   },
   {
@@ -152,15 +152,6 @@
     "On authoritative snapshot ack N: reset local state to server state at N, discard inputs <= N, and replay buffered inputs > N using the exact same deterministic movement step."
    ],
    "first": true
-  },
-  {
-   "kind": "paper",
-   "title": "Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization",
-   "by": "Yahn W. Bernier (Valve)",
-   "year": 2001,
-   "venue": "GDC 2001",
-   "url": "https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf",
-   "why": "The Half-Life paper that defined input prediction, shared movement code on client and server, and server-side lag compensation for hit detection."
   },
   {
    "kind": "article",
@@ -271,6 +262,14 @@
    "url": "https://technology.riotgames.com/news/valorants-128-tick-servers"
   },
   {
+   "kind": "article",
+   "title": "Overwatch's high bandwidth update is live, here's a rundown of what it means",
+   "by": "PC Gamer",
+   "year": 2016,
+   "why": "The move from 21 to 63 updates a second in a shipped shooter, and why players asked for it.",
+   "url": "https://www.pcgamer.com/overwatchs-high-bandwidth-update-is-live-heres-a-rundown-of-what-it-means/"
+  },
+  {
    "kind": "docs",
    "title": "Tickrate",
    "by": "Valve",
@@ -292,8 +291,7 @@
    "year": 2014,
    "where": "ACM Computing Surveys · spatial filtering",
    "why": "Compare ways to partition space and select recipients.",
-   "doi": "10.1145/2535417",
-   "first": true
+   "doi": "10.1145/2535417"
   },
   {
    "kind": "docs",
@@ -302,11 +300,12 @@
    "year": "UE 5",
    "where": "Relevancy checks",
    "why": "Shows how owner and distance rules interact per connection.",
-   "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine"
+   "url": "https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine",
+   "first": true
   },
   {
    "book": "mgp",
-   "where": "Chapter 10, Scalability & Bandwidth Filtering",
+   "where": "Chapter 9, Scalability (object scope and relevancy, server partitioning)",
    "why": "Practical techniques for spatial relevancy, update priority queues and packet budgets."
   },
   {
@@ -593,7 +592,7 @@
   },
   {
    "book": "mgp",
-   "where": "Chapter 10, Dedicated Servers & Sharding",
+   "where": "Chapter 9, Scalability (server partitioning and instancing)",
    "why": "Covers server authority handoffs, session state and cross-zone persistence."
   },
   {
@@ -627,8 +626,8 @@
   },
   {
    "book": "mgp",
-   "where": "Chapter 6, Peer-to-Peer & Host Migration",
-   "why": "Explains host election, state snapshots and resuming cleanly after a host disconnects."
+   "where": "Chapter 6, Network Topologies and Sample Games",
+   "why": "Client-server and peer-to-peer topologies, and what it means when one player's machine is the server."
   },
   {
    "kind": "talk",

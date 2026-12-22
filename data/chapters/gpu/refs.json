@@ -1,13 +1,12 @@
 {
  "gpu-architecture": [
   {
-   "first": true,
    "kind": "docs",
-   "title": "CUDA C++ Programming Guide",
+   "title": "CUDA Programming Guide",
    "by": "NVIDIA",
    "year": 2025,
-   "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html",
-   "why": "The SIMT execution model from the source: warps, scheduling, divergence, the memory hierarchy and occupancy limits per architecture."
+   "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
+   "why": "How the hardware runs threads, from the maker: warps, scheduling, divergence and the memory hierarchy. The appendix on compute capabilities lists registers and warps per core for every chip."
   },
   {
    "kind": "article",
@@ -15,7 +14,8 @@
    "by": "AMD GPUOpen",
    "year": 2023,
    "url": "https://gpuopen.com/learn/occupancy-explained/",
-   "why": "How registers, LDS and wave limits set occupancy on RDNA, why it hides latency, and when higher occupancy does not help."
+   "why": "How registers, LDS and wave limits set occupancy on RDNA, why it hides latency, and when higher occupancy does not help.",
+   "first": true
   },
   {
    "kind": "paper",

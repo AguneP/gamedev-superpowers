@@ -13,7 +13,7 @@ Keep moving along a wall when a step is blocked. Background for people (explanat
 
 ## Not when
 
-Use a dynamic body when free tumbling and impulse exchange are essential.
+Use a dynamic body when free tumbling and impulse exchange are essential. Try the engine's own controller before writing one: a custom version pays off for unusual gravity, wall walking, rollback or pixel-exact movement.
 
 ## Levers
 
@@ -46,10 +46,10 @@ Drive diagonally into a wall and then a corner. Assert no penetration, preserved
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Sweep a capsule along the desired displacement. Advance to contact minus skin, clip the remainder against blocking normals and bound retries. Resolve initial overlap separately. For moving platforms, move the platform first and handle its two effects on a character separately. Carry: a character standing on the platform (collect the riders before the platform moves) is moved by the platform's displacement through the same swept move, so a wall or ceiling stops it instead of the carry placing it inside geometry. Push: a character the platform now overlaps is moved out along the platform's motion by the overlap distance, also through the swept move, and push wins when both apply. Decide what happens when other geometry blocks a push (crush, stop or reverse the platform, or let the character through the platform) and implement it, so a character is never left inside a collider. Ignore the platform's own collider while it moves its characters, and apply the character's own motion after the platform's.
+Sweep a capsule along the desired displacement. Advance to contact minus skin (start with a tenth of the radius), then remove from the remaining displacement the part that points into the surface, and sweep again, 4 times at most. When the result points into a surface already hit in this step, move along the line where the two meet; with a third, stop. Stop too when the result points against the original request. Resolve initial overlap separately. For moving platforms, move the platform first and handle its two effects on a character separately. Carry: a character standing on the platform (collect the riders before the platform moves) is moved by the platform's displacement through the same swept move, so a wall or ceiling stops it instead of the carry placing it inside geometry. Push: a character the platform now overlaps is moved out along the platform's motion by the overlap distance, also through the swept move, and push wins when both apply. Decide what happens when other geometry blocks a push (crush, stop or reverse the platform, or let the character through the platform) and implement it, so a character is never left inside a collider. Ignore the platform's own collider while it moves its characters, and apply the character's own motion after the platform's.
 
-- **Unity:** Pass a displacement to CharacterController.Move.
-- **Unreal:** Compare SafeMoveUpdatedComponent and SlideAlongSurface.
+- **Unity:** CharacterController.Move takes a displacement, slides and returns which sides were hit. Set Skin Width to about 10% of Radius, plus Step Offset and Slope Limit. It does not ride moving platforms or push rigidbodies, so add both yourself.
+- **Unreal:** CharacterMovementComponent already slides, climbs steps and follows the object it stands on. For a pawn of your own, call SafeMoveUpdatedComponent, then SlideAlongSurface with the remaining time, and TwoWallAdjust for corners.
 - **Godot:** Inspect slide collisions after move_and_slide. CharacterBody2D already follows floor bodies on platform_floor_layers and platform_on_leave sets what happens to the platform's velocity when the character leaves it, so build platforms as AnimatableBody2D and test the wall and crush cases before writing your own carry.
 
 ## Traps
@@ -64,13 +64,13 @@ Resolve the locomotion base without forcibly snapping tracked head rotation.
 
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
+- [Using CharacterBody2D/3D](https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html) (Godot Engine). Compare individual motion queries with the built-in sliding loop.
 - [Quake III Arena bg_slidemove.c](https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/game/bg_slidemove.c) (id Software). Trace plane clipping, crease handling and the step alternative.
 - [Celeste & TowerFall Physics](https://maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html) (Maddy Thorson). Moving platforms in two shipped games, with code: carrying riders, pushing actors, and what to do when a push squeezes an actor against geometry.
   - Verified fact: A moving solid lists its riders before it moves. After it moves, an actor it overlaps is pushed by the distance between the solid's leading edge and the actor's near edge, and otherwise an actor on the rider list is carried by the solid's movement. Both use the actor's own collision-checked move.
   - Verified fact: Pushing takes priority over carrying. A push passes a squish callback for the case where another solid blocks the actor (the default destroys it); a carried actor that meets a wall just stops.
   - Verified fact: The solid is made non-collidable while it moves its actors, so they do not get stuck on it.
 - [Character Controllers](https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/CharacterControllers.html) (NVIDIA PhysX). Check sliding, contact offset, slopes and step handling.
-- [Using CharacterBody2D/3D](https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html) (Godot Engine). Compare individual motion queries with the built-in sliding loop.
 - [CharacterBody2D](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html) (Godot Engine). What Godot's controller already does about moving platforms, before you write your own.
   - Verified fact: platform_floor_layers selects the floor bodies that act as moving platforms and propagate their velocity (all by default); platform_on_leave chooses between adding the platform's velocity on leaving, adding it without downward motion, or doing nothing.
 

@@ -853,7 +853,8 @@
           : kind === 'negative' ? 'trailers earn the biggest boost (a rubber band): the pack stays close and the finish stays open'
             : 'everyone gets the same boost: the gap only reflects pedalling and luck' };
       U.lanes(ctx, H, [lane], (ctx, w, h) => {
-        U.world(ctx, 0, 0, w, 214, { theme: 'snow', line: 200, camera: lead * 8 });
+        U.world(ctx, 0, 0, w, 214, { theme: 'snow', line: 84, camera: lead * 8 });
+        ctx.fillStyle = '#dbe7ee'; ctx.fillRect(0, 84, w, 130);
         const X = (d) => 40 + (d / 400) * (w - 80);
         for (let k = 0; k < 4; k++) { const y = 92 + k * 32; ctx.fillStyle = k % 2 ? '#3c4a58' : '#344150'; ctx.fillRect(0, y - 6, w, 20); }
         ctx.fillStyle = C.ink; for (let y = 86; y < 214; y += 8) ctx.fillRect(X(400), y, 4, 4);

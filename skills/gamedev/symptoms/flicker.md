@@ -8,12 +8,12 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Origins
 
-- Sprites flicker when many share a row: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+- Sprites flicker when many share a row; Make it flicker like an NES game: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
 - Road shimmers at the horizon: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
 
 ## Engines that changed games
 
-- Vertices crawl during a slow pan: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+- The next room flickers when I walk through the door: [Build and the view through a door](../lessons/build-portals.md)
 
 ## Visual foundations
 
@@ -28,9 +28,13 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - dither pattern swims or shimmers when the camera moves: [Dithering: ordered, error diffusion and blue noise](../lessons/ordered-dithering.md)
 
-## Game loop & time
+## Collisions & queries
 
-- A queue limiter saves 15 ms in click-to-flash tests at unchanged FPS: [From click to photon](../lessons/input-latency.md)
+- my GJK loops forever or flickers when shapes just touch: [GJK and EPA](../lessons/gjk-epa.md)
+
+## Gameplay systems
+
+- the view flickers between two cameras: [Camera selection and blending](../lessons/camera-system.md)
 
 ## AI & navigation
 
@@ -41,6 +45,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - stripes or moiré on lit surfaces (shadow acne); shadow edges shimmer when the camera turns: [Shadow maps](../lessons/shadow-maps.md)
 - jagged, crawling edges when the camera moves; thin wires and fences flicker; foliage shimmers: [Anti-aliasing](../lessons/anti-aliasing.md)
 - two surfaces flicker where they overlap; decals or coplanar faces flicker in stripes; distant geometry shimmers when the camera moves; flicker gets worse far from the camera: [Z-fighting](../lessons/z-fighting.md)
+- blurry or noisy seams at triangle borders after moving shading to a compute pass: [The visibility buffer](../lessons/visibility-buffer.md)
 
 ## Textures & materials
 

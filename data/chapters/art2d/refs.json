@@ -10,15 +10,6 @@
    "why": "Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls."
   },
   {
-   "kind": "book",
-   "title": "The Animator's Survival Kit",
-   "by": "Richard Williams",
-   "year": 2001,
-   "venue": "Faber & Faber, ISBN 9780571202287",
-   "url": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
-   "why": "Timing on ones and twos (24 vs 12 drawings per second): why 8–12 fps sprite animation still reads as smooth."
-  },
-  {
    "kind": "docs",
    "title": "Unity Manual — Sprite Editor: slicing",
    "by": "Unity",
@@ -28,8 +19,8 @@
   },
   {
    "book": "animatorskit",
-   "where": "Walks, Runs & Frame Timing",
-   "why": "Classic breakdown of contact, down, passing and up poses that make 8-frame sprite cycles read with weight."
+   "where": "Timing and spacing; Walks; Runs",
+   "why": "The poses of a walk and a run (contact, down, passing, up), and why 12 drawings per second still read as smooth."
   }
  ],
  "parallax-layers": [
@@ -82,17 +73,17 @@
   },
   {
    "kind": "docs",
-   "title": "2D Pixel Perfect",
+   "title": "Pixel Perfect Camera component reference for URP",
    "by": "Unity Technologies",
    "year": "",
    "venue": "Unity manual",
-   "url": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest",
-   "where": "Overview & Assets Pixels Per Unit",
+   "url": "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html",
+   "where": "Reference Resolution, Grid Snapping and Crop Frame",
    "why": "Walks through integer upscaling, snap-to-pixel cameras and avoiding sub-pixel shimmer."
   },
   {
    "book": "rtr4",
-   "where": "Chapter 6, Magnification & Point Sampling",
+   "where": "Section 6.2, Image Texturing (magnification)",
    "why": "Explains nearest-neighbour sampling and why non-integer ratios produce uneven texel footprints."
   },
   {
@@ -147,12 +138,11 @@
  "subpixel-animation": [
   {
    "kind": "docs",
-   "title": "2D Pixel Perfect",
+   "title": "Pixel Perfect Camera component reference for URP",
    "by": "Unity",
-   "year": "package",
+   "year": "manual",
    "why": "Why positions must snap to the art grid, and how the camera does it.",
-   "url": "https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@latest",
-   "first": true
+   "url": "https://docs.unity3d.com/Manual/urp/2d-pixelperfect-ref.html"
   },
   {
    "kind": "article",
@@ -177,6 +167,15 @@
    "year": "stable",
    "why": "Pixel snapping and native-resolution viewports for pixel art.",
    "url": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+  },
+  {
+   "kind": "article",
+   "title": "Game Development: Pixel Art Sub-Pixel Animation",
+   "by": "Tiny Warrior Games",
+   "year": 2019,
+   "url": "https://tinywarriorgames.com/2019/01/04/game-development-pixel-art-sub-pixel-animation/",
+   "why": "Shows the same small motion with and without in-between pixels, step by step.",
+   "first": true
   }
  ]
 }

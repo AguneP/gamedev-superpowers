@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## Origins
+
+- Ball sticks to the paddle or hits it several times: [Pong and the hardwired paddle](../lessons/arcade-hardware.md)
+
 ## Game design
 
 - tutorial completion is high but later deaths cluster on that mechanic: [Teaching through level design](../lessons/teaching-through-level-design.md)
@@ -33,14 +37,21 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Collisions & queries
 
-- attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong: [Hitbox and hurtbox](../lessons/hitbox-hurtbox.md)
-- hitscan hits the shooter: [Raycasting](../lessons/raycasting.md)
+- attacks hit during wind-up or recovery; one swing hits the same enemy many times; hits register on sprite overlap that looks wrong; fast swings pass through an enemy without a hit: [Hitbox and hurtbox](../lessons/hitbox-hurtbox.md)
+- hitscan hits the shooter; my ray hits nothing even though something is there: [Raycasting](../lessons/raycasting.md)
+- a spinning blade passes through a post without a hit: [Conservative advancement](../lessons/conservative-advancement.md)
 - A convex overlap test reports a hit but gives no push-out vector: [GJK and EPA](../lessons/gjk-epa.md)
+
+## Physics engines
+
+- an object I hit slides away but never tips or spins: [Rigid bodies and impulses](../lessons/rigid-bodies.md)
+- the soft body turns inside out after a hard hit: [Soft bodies and volume](../lessons/soft-bodies.md)
 
 ## Animation
 
 - attack animation should move the character forward but it stays in place: [Root motion and motion warping](../lessons/root-motion.md)
 - shoulder hit makes the whole character collapse; legs stop walking during a hit reaction; second hit snaps the arm back to its starting pose: [Physical hit reactions](../lessons/physical-hit-reactions.md)
+- character pops when an attack is cancelled into a dodge: [Inertialization](../lessons/inertialization.md)
 
 ## Procedural generation
 

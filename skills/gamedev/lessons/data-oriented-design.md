@@ -10,7 +10,7 @@ Lay out data the way the loop reads it. Background for people (explanation and i
 - the profiler shows cache misses and pointer chasing in Update loops
 - thousands of MonoBehaviour/Actor ticks dominate the frame
 - hard to multithread because every object touches every other
-- adding a feature means deep inheritance changes
+- the update loop is slow although the math in it is trivial
 
 ## Use it when
 
@@ -47,7 +47,7 @@ VR has to render two views at 72–120 Hz (11 ms or less per frame), so moving s
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Data-Oriented Design and C++](https://www.youtube.com/watch?v=rX0ItVEVjHc) (Mike Acton (Insomniac Games), 2014). The talk that popularized DOD: the data and its transforms are the program, so design for how the hardware reads memory.
-- [Data-Oriented Design: Software Engineering for Limited Resources and Short Schedules](https://www.dataorienteddesign.com/dodbook/) (Richard Fabian, 2018, Whole book (free HTML edition)). Already cited per concept; listed here so it shows in the library.
+- [Data-Oriented Design: Software Engineering for Limited Resources and Short Schedules](https://www.dataorienteddesign.com/dodbook/) (Richard Fabian, 2018, Whole book (free HTML edition)). A whole book, free to read online: thinking in tables instead of objects, and running code only for the rows that exist.
 - [Data-Oriented Design (Or Why You Might Be Shooting Yourself in The Foot With OOP)](https://gamesfromwithin.com/data-oriented-design) (Noel Llopis, 2009). A short, early explanation of why object-per-thing code is slow on modern CPUs and how batching by data fixes it.
 - ['Overwatch' Gameplay Architecture and Netcode](https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and) (Timothy Ford (Blizzard), 2017). A shipped ECS: components as pure data, systems as behavior, and how that made the netcode simpler.
 - [Entities overview](https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html) (Unity Technologies, 2024). Archetypes, chunks, components and systems: a production ECS with a cache-friendly layout you can try right away.

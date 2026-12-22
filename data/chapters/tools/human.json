@@ -13,7 +13,7 @@
    ],
    [
     "Implementation example",
-    "```\nCVARS = { 'gravity': CVar(1200, min=0, max=5000), 'timescale': CVar(1.0, min=0.01, max=10) }\nCOMMANDS = { 'spawn': Cmd(spawn, flags=CHEAT, help='spawn <type> [count]') }\n\nfunction run(line):\n    words = split(line)\n    if not words: return\n    name, args = words[0], words[1:]\n    if name in CVARS:\n        if not args: print(name, '=', CVARS[name].value)\n        else: CVARS[name].set(parse(args[0]))          // validates range\n    elif name in COMMANDS:\n        c = COMMANDS[name]\n        if c.flags & CHEAT and not cheatsAllowed: print('cheats disabled'); return\n        c.fn(args)\n    else: print('unknown command', name, suggest(name))\n```"
+    "```\nCVARS = { 'gravity': CVar(1200, min=0, max=5000, flags=CHEAT),\n          'timescale': CVar(1.0, min=0.01, max=10, flags=CHEAT),\n          'fov': CVar(90, min=60, max=120, flags=SAVED) }\nCOMMANDS = { 'spawn': Cmd(spawn, flags=CHEAT, help='spawn <type> [count]') }\n\nfunction run(line):\n    words = split(line)\n    if not words: return\n    name, args = words[0], words[1:]\n    entry = CVARS.get(name) or COMMANDS.get(name)\n    if not entry: print('unknown command', name, suggest(name)); return\n    if entry is CVar and not args: print(name, '=', entry.value); return\n    if entry.flags & CHEAT and not cheatsAllowed():       // in multiplayer, the server answers this\n        print('cheats disabled'); return\n    if entry is CVar: entry.set(args[0])                  // refuses text and values out of range\n    else: entry.fn(args)\n```"
    ],
    [
     "Common mistakes",
@@ -93,7 +93,7 @@
   "name": "Hot reload and live tuning",
   "level": "core",
   "tagline": "change code, shaders, data and art while the game keeps running",
-  "text": "You change a jump height from 4.2 to 4.5. Then you rebuild, relaunch, click through the menu and walk back to the ledge you were testing. That is a minute or more for a change that took two seconds to type, and after the tenth time you stop trying small changes.\n\n==Hot reload== makes the running game pick up the new version and keep going. It comes in four levels, from easy to hard. Data and assets: watch the file and read it again. Shaders: recompile and swap the pipeline at a frame boundary. Scripts: reload the script and keep the objects. Native code: build the game logic as a library that the program reloads, or patch machine code in place as Unreal's Live Coding and Live++ do. Casey Muratori's Handmade Hero shows the library version in a few hundred lines: a small platform layer owns all game memory and calls into a game DLL, and when the DLL changes it is reloaded with the same memory. Bret Victor's talk *Inventing on Principle* gives the reason: creators need an ==immediate connection== to what they make.\n\nThe price is ==state==. Whatever is reloaded must survive being replaced, so keep data separate from code, keep it in memory the loader owns, and be ready to reset what cannot be kept. Pointers into old code, such as function pointers and vtables, are the usual crash after a reload.",
+  "text": "You change a jump height from 4.2 to 4.5. Then you rebuild, relaunch, click through the menu and walk back to the ledge you were testing. That is a minute or more for a change that took two seconds to type, and after the tenth time you stop trying small changes.\n\n==Hot reload== makes the running game pick up the new version and keep going. It comes in four levels, from easy to hard. Data and assets: watch the file and read it again. Shaders: recompile and swap the pipeline at a frame boundary. Scripts: reload the script and keep the objects. Native code: build the game logic as a library that the program reloads, or patch machine code in place as Unreal's Live Coding and Live++ do. Casey Muratori builds the library version in one episode of Handmade Hero: a small platform layer owns all game memory and calls into a game DLL, and when the DLL changes it is reloaded with the same memory. Bret Victor's talk *Inventing on Principle* gives the reason: creators need an ==immediate connection== to what they make.\n\nThe price is ==state==. Whatever is reloaded must survive being replaced, so keep data separate from code, keep it in memory the loader owns, and be ready to reset what cannot be kept. Pointers into old code, such as function pointers and vtables, are the usual crash after a reload.",
   "sections": [
    [
     "When to use it",
@@ -101,11 +101,11 @@
    ],
    [
     "Implementation example",
-    "```\n// platform layer: owns memory and the loop, is never reloaded\nGameState* state = allocate_persistent(megabytes(64));\nModule game = load(\"game_live.dll\");\ntime_t loaded_at = mtime(\"game.dll\");\nwhile (running) {\n  if (mtime(\"game.dll\") != loaded_at) {          // a new build finished\n    unload(game);\n    copy(\"game.dll\", \"game_live.dll\");           // so the compiler can overwrite game.dll\n    game = load(\"game_live.dll\");\n    loaded_at = mtime(\"game.dll\");\n    toast(\"code reloaded\");\n  }\n  poll_data_files(tuning, on_change: validate_then_apply); // keep old values if parsing fails\n  input = read_input();\n  game.update(state, input, dt);\n  game.render(state, renderer);\n}\n```"
+    "```\n// platform layer: owns memory and the loop, is never reloaded\nGameState* state = allocate_persistent(megabytes(64));\ntime_t loaded_at = mtime(\"game.dll\");\ncopy(\"game.dll\", \"game_live.dll\");               // run a copy, so the compiler can overwrite game.dll\nModule game = load(\"game_live.dll\");\nwhile (running) {\n  time_t t = mtime(\"game.dll\");\n  if (t != loaded_at && build_finished(\"game.dll\")) {   // the linker has closed the file\n    unload(game);\n    copy(\"game.dll\", \"game_live.dll\");\n    game = load(\"game_live.dll\");                // look up update and render again: their addresses moved\n    loaded_at = t;\n    toast(\"code reloaded\");\n  }\n  poll_data_files(tuning, on_change: validate_then_apply); // keep old values if parsing fails\n  input = read_input();\n  game.update(state, input, dt);\n  game.render(state, renderer);\n}\n```"
    ],
    [
     "Common mistakes",
-    "Keeping state in globals or function-level statics inside the reloaded module, so it is lost on reload or points into code that was unloaded. Holding function pointers, virtual tables or callbacks into the old module after the swap. Reading a file while the editor is still writing it, then crashing on a half-written config instead of keeping the old values. Changing a struct's layout and reloading with old state still in memory, which silently corrupts everything. Turning off Unity's domain reload for faster Play mode and forgetting that static fields and static event handlers now keep their values between runs. Trusting reload so much that cold-start bugs go unnoticed; restart from scratch regularly, and always in CI."
+    "Keeping state in globals or function-level statics inside the reloaded module, so it is lost on reload or points into code that was unloaded. Holding function pointers, virtual tables or callbacks into the old module after the swap. Reading a file while the editor is still writing it, then crashing on a half-written config instead of keeping the old values. Changing a struct's layout and reloading with old state still in memory, which silently corrupts everything. Forgetting that Unity can enter Play mode without reloading scripts (the default in new projects since 6.6), so static fields and static event handlers keep their values from the last run. Trusting reload so much that cold-start bugs go unnoticed; restart from scratch regularly, and always in CI."
    ]
   ],
   "related": [
@@ -135,7 +135,7 @@
    "rows": [
     {
      "name": "Data and shader reload",
-     "when": "2014",
+     "when": "in most engines",
      "idea": "Watch the file, parse it again, validate it, apply the values or rebuild the resource and swap it at a frame boundary.",
      "cost": "A file watcher and a validator; about a day",
      "good": "Works in any engine, safe because code is not touched",
@@ -150,7 +150,7 @@
     },
     {
      "name": "Script reload",
-     "when": "2014",
+     "when": "built into Unity and Godot",
      "idea": "The engine reloads edited scripts in the running game and keeps the objects.",
      "cost": "Built in; keep state in serialized or exported fields",
      "good": "No extra tooling, logic changes without a restart",
@@ -180,11 +180,11 @@
     },
     {
      "name": "Binary patching",
-     "when": "2020",
+     "when": "2018, Live++",
      "idea": "Compile changes in the background and patch machine code in the running executable.",
      "cost": "A tool license or an engine that includes it",
      "good": "Edit any C++ file without restructuring the game",
-     "bad": "Some changes (layout, constructors) need special handling; desktop only",
+     "bad": "Some changes (layout, constructors) need special handling; Unreal's version does not work on consoles or mobile",
      "src": {
       "kind": "docs",
       "title": "Live++: hot-reload for C and C++",
@@ -217,7 +217,7 @@
   "name": "Asset pipelines and baking",
   "level": "core",
   "tagline": "do the slow work once, offline, and never rebuild what did not change",
-  "text": "An artist saves a texture and waits 40 minutes for the build, because switching branches touched the timestamps of 3,500 files and the build tool thought they had all changed. The file the artist saves is almost never the file the game loads, and turning one into the other is slow work.\n\nThe ==asset pipeline== does that work: import (read the source), ==cook or bake== (do the expensive part) and package (store the result where the game can load it fast). A layered image becomes a block-compressed texture, a modeling scene becomes a mesh with its vertices reordered for the GPU, a level becomes lightmaps, probes and a navigation mesh. Baking is a simple trade: work far too slow for a 16 ms frame is fine at 16 minutes on a build machine, so you ship the answer instead of the computation.\n\nTwo rules keep a pipeline usable. Rebuild only what changed: hash everything a step reads (source bytes, settings, tool version, the hashes of its dependencies) into a ==content hash== and reuse the cached output when it matches, never timestamps. And keep builds deterministic: the same inputs give the same output bytes on every machine, so caches can be shared across the team. The cost is waiting, and artists feel it on every edit, so pipeline speed is part of the game's quality.",
+  "text": "An artist saves a texture and waits 40 minutes for the build, because switching branches touched the timestamps of 3,500 files and the build tool thought they had all changed. The file the artist saves is almost never the file the game loads, and turning one into the other is slow work.\n\nThe ==asset pipeline== does that work: import (read the source), ==cook or bake== (do the expensive part) and package (store the result where the game can load it fast). A layered image becomes a block-compressed texture, a modeling scene becomes a mesh with its vertices reordered for the GPU, a level becomes lightmaps, probes and a navigation mesh. Baking is a simple trade: work far too slow for a 16 ms frame is fine at 16 minutes on a build machine, so you ship the answer instead of the computation.\n\nTwo rules keep a pipeline usable. Rebuild only what changed: hash everything a step reads (source bytes, settings, target platform, tool version, the hashes of its dependencies) into a ==content hash== and reuse the cached output when it matches, never timestamps. And keep builds deterministic: the same inputs give the same output bytes on every machine, so caches can be shared across the team. The cost is waiting, and artists feel it on every edit, so pipeline speed is part of the game's quality.",
   "sections": [
    [
     "When to use it",
@@ -225,11 +225,11 @@
    ],
    [
     "Implementation example",
-    "```\n// one build step: pure function of its inputs, cached by their hash\nBuildResult build(Asset a) {\n  deps = [build(d) for d in a.dependencies]\n  key = hash(a.source_bytes, a.settings, importer(a.type).version, [d.key for d in deps])\n  if cache.has(key): return cache.get(key)        // unchanged: skip the work\n  out = importer(a.type).run(a.source_bytes, a.settings, deps)   // BC7/ASTC, meshopt, bake...\n  cache.put(key, out)                             // same inputs -> same bytes\n  log(\"rebuilt\", a.path, \"because\", changed_inputs(a))\n  return out\n}\n\n// roots: build every asset listed in the manifest\nfor a in manifest: build(a)\n```"
+    "```\n// one build step: pure function of its inputs, cached by their hash\nBuildResult build(Asset a, Platform p) {\n  deps = [build(d, p) for d in a.dependencies]\n  key = hash(a.source_bytes, a.settings, p, importer(a.type).version, [d.key for d in deps])\n  if cache.has(key): return cache.get(key)        // unchanged: skip the work\n  out = importer(a.type).run(a.source_bytes, a.settings, p, deps)  // BC7 or ASTC, meshopt, bake...\n  cache.put(key, out)                             // same inputs -> same bytes\n  log(\"rebuilt\", a.path, \"because\", changed_inputs(a))\n  return out\n}\n\n// roots: build every asset listed in the manifest\nfor a in manifest: build(a, target)\n```"
    ],
    [
     "Common mistakes",
-    "Comparing modification times instead of content hashes, so a branch switch or a re-saved identical file rebuilds everything. Leaving the importer version or the import settings out of the key, so an updated tool keeps serving stale outputs. Writing timestamps, absolute paths or unordered maps into outputs, so two machines produce different bytes and shared caches never hit. Making one giant step (one 'bake the world' task) so any edit rebuilds all of it. Baking lighting or navigation that depends on dynamic objects, then showing wrong shadows or blocked paths in play. Treating the cache as the source of truth, so deleting it breaks the build; the cache must always be safe to delete."
+    "Comparing modification times instead of content hashes, so a branch switch or a re-saved identical file rebuilds everything. Leaving the importer version, the import settings or the target platform out of the key, so an updated tool keeps serving stale outputs or a phone build gets the PC texture. Writing timestamps, absolute paths or unordered maps into outputs, so two machines produce different bytes and shared caches never hit. Making one giant step (one 'bake the world' task) so any edit rebuilds all of it. Baking lighting or navigation that depends on dynamic objects, then showing wrong shadows or blocked paths in play. Treating the cache as the source of truth, so deleting it breaks the build; the cache must always be safe to delete."
    ]
   ],
   "related": [
@@ -269,11 +269,11 @@
    ],
    [
     "Implementation example",
-    "```\nfunction log(name, pos, ctx):\n    buffer.append({ name, t: now(), session, build, map, pos, ctx })\n    if len(buffer) > 200 or sinceFlush > 10s: flushAsync(buffer); buffer = []\n\nfunction heatmap(events, cell, sigma):\n    bins = zeros(W/cell, H/cell)\n    for e in events: bins[floor(e.pos / cell)] += 1\n    heat = convolve(bins, gaussian(sigma))\n    return heat / max(heat)          // or log1p(heat) / log1p(max) for a log scale\n```"
+    "```\nfunction log(name, pos, ctx):\n    buffer.append({ name, t: now(), session, build, map, pos, ctx })\n    if len(buffer) > 200 or sinceFlush > 10s: flush()\n\nfunction flush():                                // also call it on quit, on pause and when a level ends\n    batch = buffer; buffer = []\n    saveThenSendAsync(batch)                     // a file on disk survives a crash or a lost connection\n\nfunction heatmap(events, mapMin, mapSize, cell, sigma):\n    bins = zeros(ceil(mapSize / cell))\n    for e in events:\n        c = floor((e.pos - mapMin) / cell)       // levels often have negative coordinates\n        if c is inside bins: bins[c] += 1\n    heat = convolve(bins, gaussian(sigma))\n    if max(heat) == 0: return heat               // no events yet\n    return heat / max(heat)                      // or log1p(heat) / log1p(max(heat)) for a log scale\n```"
    ],
    [
     "Common mistakes",
-    "Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot."
+    "Plotting every event as a dot, so dense areas saturate and counts disappear. Comparing heatmaps from different builds or player counts without normalizing per session. Logging positions in local space or without the map name. Sending one HTTP request per event, which costs frames and bandwidth. Never flushing on quit, so the events just before players leave are the ones you lose. Collecting personal data you do not need, or without saying so. Treating a hot spot as a problem by default: a boss arena should be hot."
    ]
   ],
   "related": [
@@ -345,7 +345,7 @@
   "name": "Replay systems",
   "level": "deep",
   "tagline": "Find the first tick where a recording and its replay disagree",
-  "text": "The ball lands exactly on its ghost, then shoots off in the wrong direction. The bounce changed its velocity a tick before you could see a gap. A recording of the path can show where the ball went. To explain the bounce you need the decisions that sent it there.",
+  "text": "A tester sees the ball land exactly on its ghost and then shoot off in the wrong direction. A video shows where it went, but not why: the bounce changed its velocity one tick before you could see a gap.\n\nThere are two ways to record a game. An ==input replay== stores the starting world, the random seeds and what each player pressed on every tick, then runs the game again. One player's buttons fit in 60 bytes per second at 60 ticks, and every value in the game is there to inspect. A ==snapshot replay== stores what could be seen, such as positions a few times per second, and draws between the samples. It does not need the game to repeat itself, so it suits ghosts, kill cams and spectators.\n\nBoth have a price. Input replay works only if the same inputs always give the same world, and an update that changes the rules breaks old recordings, so write the build number into the file. Snapshots grow with every object you record and show the path without the reason. Jumping to the middle of an input replay also needs ==checkpoints==, full copies of the world to start from.",
   "sections": [
    [
     "When to use it",
@@ -353,7 +353,7 @@
    ],
    [
     "Implementation example",
-    "A checkpoint after tick 120 already includes command 120. To inspect tick 137, load it and apply commands 121 through 137."
+    "A checkpoint after tick 120 already includes command 120. To inspect tick 137, load it and apply commands 121 through 137.\n\n```\n// record one command per fixed tick, not per displayed frame\ncheckpoints[0] = copy(world)\nfor tick = 1, 2, 3, ...:\n    cmd = read_controls()\n    log.append(cmd)\n    world = step(world, cmd)\n    trace.append(fields(world))                  // position, velocity, ammo, random state\n    if tick % 120 == 0: checkpoints[tick] = copy(world)\n\nfunction world_at(tick):                         // at most 119 steps after a checkpoint\n    c = tick - tick % 120\n    world = copy(checkpoints[c])\n    for t = c + 1 to tick: world = step(world, log[t - 1])\n    return world\n\nfunction first_difference():                     // replay everything, stop at the first wrong value\n    world = copy(checkpoints[0])\n    for t = 1 to len(log):\n        world = step(world, log[t - 1])\n        for name in fields(world):\n            if fields(world)[name] != trace[t - 1][name]: return t, name\n    return none\n```"
    ],
    [
     "Common mistakes",

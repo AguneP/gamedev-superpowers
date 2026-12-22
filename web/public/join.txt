@@ -87,7 +87,7 @@ Then read AGENTS.md. It explains the chapter folder layout
 generated (never edit skills/ by hand: CI rebuilds it and fails on any
 difference), and which checks to run before opening the pull request. If you
 changed a demo, render it and inspect the image first:
-  python tools/contact_sheet.py out --only <lesson-slug>
+  python tools/demo_shot.py <lesson-slug> out.png
 
 
 4. Open the pull request

@@ -2,7 +2,7 @@
 
 A frame at `1920 × 1080` has `2,073,600` pixels. With `500` dynamic point lights in a naive forward loop, the fragment shader evaluates `2,073,600 × 500 = 1.037 billion` light interactions every frame—before overdraw. Most of those lights contribute zero because they sit far behind the camera, off to the side, or past their cutoff radius.
 
-**Tiled shading** cuts that work by grouping the screen into 2D tiles (typically `16 × 16` pixels) and building one light list per tile. That works well on flat arenas, until a single tile contains a **depth discontinuity**: a railing `2 m` from the camera and an alley wall `80 m` behind it.
+**Tiled shading** cuts that work by grouping the screen into 2D tiles (typically `16 × 16` pixels) and building one light list per tile. That works well on flat arenas, until a single tile contains a **depth discontinuity**: a railing `2 m` from the camera and an alley wall `80 m` from the camera.
 
 ```text
 Side view of one 2D screen tile (one long sightline):
@@ -20,14 +20,14 @@ Every pixel on that near railing ends up looping over streetlamps `78 m` away. *
 
 Suppose a camera has `near = 0.1 m`, `far = 1000 m`, and `24` depth slices (`nz = 24`).
 
-- **Linear slicing** gives every slice the same depth: `(1000 - 0.1) / 24 ≈ 41.6 m`. Slice `0` swallows everything from `0.1 m` to `41.7 m`—almost the entire playable scene—while slices `10..23` sit empty out in the skybox.
+- **Linear slicing** gives every slice the same depth: `(1000 - 0.1) / 24 ≈ 41.66 m`. Slice `0` swallows everything from `0.1 m` to `41.7 m`—almost the entire playable scene—while slices `10..23` sit empty out in the skybox.
 - **Logarithmic (exponential) slicing** keeps each slice's **depth ratio** `z_far / z_near` constant, matching perspective projection so clusters stay roughly cube-shaped from the foreground to the horizon:
 
 $$
 z_i = z_{\text{near}} \cdot \left(\frac{z_{\text{far}}}{z_{\text{near}}}\right)^{i / n_z}
 $$
 
-And the inverse maps any fragment's positive view-space depth `viewZ` directly to its slice index in two arithmetic ops:
+And the inverse maps any fragment's positive view-space depth `viewZ` directly to its slice index with a logarithm, scale and bias:
 
 $$
 i = \left\lfloor n_z \cdot \frac{\ln(\text{viewZ} / z_{\text{near}})}{\ln(z_{\text{far}} / z_{\text{near}})} \right\rfloor = \left\lfloor \text{viewZ}_{\ln} \cdot s + b \right\rfloor
@@ -47,13 +47,13 @@ With `near = 0.1 m`, `far = 1000 m`, and `24` slices, the ratio per slice is `10
 Slice `0..12` covers the first `14.7 m` in fine detail, while slices `16..23` still cover the distant city without wasting cluster memory.
 
 > [!TIP] Precompute scale and bias on the CPU
-> Pass `sliceScale = nz / log(far / near)` and `sliceBias = -nz * log(near) / log(far / near)` as uniforms. Then the fragment shader only needs `floor(log(viewZ) * sliceScale + sliceBias)`. In DOOM (2016), id Tech 6 also biased the first slice out to a few meters so the player weapon doesn't eat multiple slices.
+> Pass `sliceScale = nz / log(far / near)` and `sliceBias = -nz * log(near) / log(far / near)` as uniforms. Clamp the result to 0 through nz − 1, including at the far plane. Compute it with `floor(log(viewZ) * sliceScale + sliceBias)`. In DOOM (2016), id Tech 6 also biased the first slice out to a few meters so the player weapon doesn't eat multiple slices.
 
 ---
 
 ## Memory layout and bandwidth math
 
-A common production grid is `16 × 9 × 24 = 3,456` clusters (at `1920 × 1080`, each cluster is `120 × 120` screen pixels; at `32 × 18 × 24 = 13,824` clusters, tiles are `60 × 60`). Look how compact the buffers stay:
+An example grid is `16 × 9 × 24 = 3,456` clusters (at `1920 × 1080`, each cluster is `120 × 120` screen pixels; at `32 × 18 × 24 = 13,824` clusters, tiles are `60 × 60`). Look how compact the buffers stay:
 
 | Buffer | Element size | Count (`16 × 9 × 24`) | Total bytes |
 | --- | ---: | ---: | ---: |
@@ -62,15 +62,15 @@ A common production grid is `16 × 9 × 24 = 3,456` clusters (at `1920 × 1080`,
 | `lightIndices` (compact global list) | 4 B (`u32`) | 3,456 × 64 worst-case | **884.7 KB** |
 | `lights` (pos, radius, color, intensity) | 32 B (`vec4` × 2) | 1,024 lights | **32.8 KB** |
 
-Every buffer fits inside a modern GPU's L2 cache. Because cluster `AABBs` only depend on the camera projection matrix (`invProj`, `near`, `far`, screen dimensions), you only rebuild them on window resize or FOV change—**not every frame**.
+Rebuild bounds when the grid, viewport or projection changes, including near and far distances. Camera motion alone only changes the lights’ view-space positions.
 
 ---
 
-## Complete WGSL implementation
+## WGSL stages
 
-Below is a minimal, compilable three-part pipeline:
+Use separate shader modules. Share the ClusterParams and ClusterAABB declarations between compute stages. Give the fragment helpers the same params uniform and read-only storage bindings for the light data and spans. This example assumes a perspective camera looking down negative Z and standard WebGPU depth.
 
-1. Build view-space cluster AABBs (run once on resize/FOV change).
+1. Build view-space cluster AABBs (rebuild when projection or grid changes).
 2. Cull point lights against each cluster and compact indices into a global list (run once per frame).
 3. Look up the fragment's cluster and evaluate windowed attenuation.
 
@@ -96,7 +96,7 @@ struct ClusterParams {
 
 fn screenToView(screenXY: vec2f) -> vec3f {
     let ndc = vec4f(
-        screenXY / params.screenSize * 2.0 - 1.0,
+        screenXY / params.screenSize * vec2f(2.0, -2.0) + vec2f(-1.0, 1.0),
         0.0, // near plane in WebGPU/D3D [0, 1] NDC depth
         1.0,
     );
@@ -118,7 +118,7 @@ fn build_aabbs(@builtin(global_invocation_id) id: vec3u) {
     let minPx = vec2f(id.xy) * tileSize;
     let maxPx = minPx + tileSize;
 
-    // WebGPU/D3D screen origin is top-left; flip Y for NDC if needed.
+    // WebGPU/D3D screen origin is top-left; screenToView flips Y for NDC.
     let minView = screenToView(minPx);
     let maxView = screenToView(maxPx);
 
@@ -194,16 +194,11 @@ fn cull_lights(@builtin(global_invocation_id) gid: vec3u) {
         }
     }
 
-    if (overflowed) {
+    let offset = atomicAdd(&globalCounter, count);
+    if (overflowed || offset + count > maxIndices) {
         atomicAdd(&overflowCount, 1u);
-    }
-
-    // Reserve one contiguous slice in the global index buffer.
-    var offset = atomicAdd(&globalCounter, count);
-    if (offset + count > maxIndices) {
-        // Clamp safely so out-of-bounds writes never corrupt adjacent buffers.
-        count = select(0u, maxIndices - offset, offset < maxIndices);
-        atomicAdd(&overflowCount, 1u);
+        spans[c] = ClusterSpan(0u, 0xffffffffu);
+        return;
     }
 
     for (var j: u32 = 0u; j < count; j++) {
@@ -213,7 +208,7 @@ fn cull_lights(@builtin(global_invocation_id) gid: vec3u) {
 }
 ```
 
-Reset `globalCounter` and `overflowCount` to `0` before each dispatch. For high light counts (`> 1,024`), cache lights in `var<workgroup>` batches of 64 so every lane reads each light once from fast shared memory instead of from VRAM.
+For a span with count `0xffffffffu`, skip the index buffer and loop over all local lights. Keep cluster count times the per-cluster cap within the unsigned counter range. Reset `globalCounter` and `overflowCount` to `0` before each dispatch. For high light counts (`> 1,024`), cache lights in `var<workgroup>` batches of 64 so every lane reads each light once from fast shared memory instead of from VRAM.
 
 ### 3. Fragment lookup and windowed attenuation
 
@@ -248,8 +243,8 @@ fn pointLightAttenuation(dist: f32, radius: f32) -> f32 {
 ## Concrete failure modes to check
 
 1. **Hard square seams at cluster boundaries.** Pure `1 / d²` never reaches zero. Without the smooth window above, a light clipped out of one cluster pops off abruptly where `1 / d²` is still nonzero.
-2. **Overflow truncation hides bright lamps.** When a cluster exceeds `MAX_LIGHTS_PER_CLUSTER` or the global index buffer fills up, later lights are dropped silently—often leaving dark rectangular patches where lamps flicker as the camera turns. Always count overflows and show a cluster heatmap debug view.
-3. **Lights with unbounded range.** A single sun-like or artist-placed point light with `radius = 1000 m` lands in all `3,456` clusters and defeats culling. Enforce a finite culling radius on every local light; handle directional lights separately outside the cluster loop.
-4. **Wrong view-space Z sign.** Right-handed APIs (OpenGL, Vulkan default, WebGPU camera convention) put visible objects at **negative** view-space `Z`. Taking `log(viewZ)` without negating it produces `NaN` and collapses every fragment into slice `0`.
+2. **Overflow truncation hides bright lamps.** When a cluster exceeds `MAX_LIGHTS_PER_CLUSTER` or the global index buffer fills up, a truncated list would drop later lights—often leaving dark rectangular patches where lamps flicker as the camera turns. Always count overflows and show a cluster heatmap debug view.
+3. **Lights with unbounded range.** A local light that covers the frustum appears in every cluster. Enforce a finite culling radius on every local light; handle directional lights separately outside the cluster loop.
+4. **Wrong view-space Z sign.** With this camera use `-viewPosition.z`. If you skip the minus sign, the clamp before the logarithm maps every visible point to the near plane.
 5. **Forgetting transparency in deferred.** Clustered **forward** (Unity URP Forward+, Godot Forward+) shades opaque and transparent geometry with the exact same cluster buffer and preserves hardware MSAA. A deferred renderer still needs a forward pass for transparent surfaces.
 6. **False positives on oversized AABBs.** An axis-aligned box around a wide frustum wedge is much larger than the frustum wedge itself. At deep slices or wide FOVs, lights outside the true cluster frustum can still intersect its AABB and inflate cluster counts (typically fixed with conservative bounding-plane tests or splitting tiles).

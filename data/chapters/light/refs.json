@@ -78,6 +78,15 @@
    "where": "Ch. 68: Quake's Lighting Model",
    "url": "https://github.com/jagregory/abrash-black-book/blob/master/src/chapter-68.md",
    "why": "Precomputed lightmaps combined with textures in a surface cache: the baked-lighting approach Half-Life later inherited."
+  },
+  {
+   "kind": "talk",
+   "title": "RT: Overdrive in Cyberpunk 2077 Ultimate Edition - Pushing Path Tracing One Step Further",
+   "by": "NVIDIA, CD PROJEKT RED",
+   "year": 2024,
+   "venue": "GDC 2024 (NVIDIA On-Demand)",
+   "url": "https://www.nvidia.com/en-us/on-demand/session/gdc24-gdc1002/",
+   "why": "A shipped real-time path tracer: ReSTIR GI, radiance caching and DLSS Ray Reconstruction in an open-world game."
   }
  ],
  "area-lights": [
