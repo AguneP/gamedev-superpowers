@@ -22,6 +22,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - camera jitters with every small movement: [Camera deadzone](../lessons/camera-deadzone.md)
 
+## 3D modeling
+
+- Stepped animation looks choppy instead of drawn: [A 2D look from 3D: Guilty Gear Xrd](../lessons/xrd-2d-look-3d.md)
+
 ## Game loop & time
 
 - the camera lags one frame behind the player: [What happens in a frame?](../lessons/anatomy-of-a-frame.md)

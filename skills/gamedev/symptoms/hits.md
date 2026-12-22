@@ -18,13 +18,17 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - tutorial completion is high but later deaths cluster on that mechanic: [Teaching through level design](../lessons/teaching-through-level-design.md)
 - players say they got hit by nothing; deaths cluster on one enemy type; hard mode feels unfair rather than hard; players cannot tell which enemy is about to attack: [Telegraphing attacks](../lessons/telegraphing.md)
+- my attacks feel weak and weightless; players die before they understand what hit them: [Lethality and hits to kill](../lessons/combat-lethality.md)
+- all the enemies attack me at once; enemies wait in line and attack one at a time; I get hit from behind by enemies I cannot see: [Designing melee enemies](../lessons/melee-enemy-behaviour.md)
 
 ## Game feel
 
 - hits feel weak even though the damage numbers are right: [Juice and feedback layers](../lessons/juice-and-feedback-layers.md)
 - player dies instantly from overlapping hits; damage ticks every frame while touching an enemy: [Invincibility frames](../lessons/invincibility-frames.md)
+- I jumped and hit the corner and fell; jumping feels unfair even with coyote time: [Forgiveness beyond coyote time](../lessons/forgiveness-mechanics.md)
 - attacks feel sluggish or unresponsive; players can spam an attack with no risk; enemies hit you before you can react; a dodge pressed during an attack is ignored: [Attack phases and cancel windows](../lessons/attack-phases-and-cancel-windows.md)
 - hits feel weightless; players can't tell whether an attack connected: [Hit stop](../lessons/hit-stop.md)
+- the new character feels unfair and we cannot say why: [Frame data as a balance tool](../lessons/frame-data-balance.md)
 
 ## Systems design
 
@@ -33,6 +37,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - some enemies take 0 damage from fast weapons: [Damage formulas and armor](../lessons/damage-formulas.md)
 - one build hits damage numbers far beyond anything else because multipliers chain: [Stat systems and modifiers](../lessons/stat-modifiers.md)
 - the spreadsheet and the game disagree on a weapon's damage: [Balancing with spreadsheets and simulation](../lessons/balancing-with-simulation.md)
+- comeback mechanics feel unfair: [Feedback across a competitive match](../lessons/systemic-feedback.md)
 
 ## Level design
 

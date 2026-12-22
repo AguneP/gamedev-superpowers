@@ -9,6 +9,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Game design
 
 - controls feel floaty or heavy: [Feedback latency](../lessons/feedback-latency.md)
+- my attacks feel weak and weightless: [Lethality and hits to kill](../lessons/combat-lethality.md)
 
 ## Game feel
 

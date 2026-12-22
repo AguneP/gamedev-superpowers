@@ -51,6 +51,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - textures use too much memory: [Texture block compression](../lessons/texture-compression.md)
 - one huge unique texture does not fit in memory: [Virtual texturing](../lessons/virtual-texturing.md)
 
+## Environment rendering
+
+- voxel cloud memory explodes with resolution: [Voxel clouds: Nubis³](../lessons/nubis-cubed.md)
+
 ## Performance
 
 - memory grows over a session and there is no per-system breakdown: [Profiling and instrumentation](../lessons/profiling-instrumentation.md)
@@ -61,3 +65,4 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - profiler reports low occupancy or memory stalls: [How a GPU runs your code](../lessons/gpu-architecture.md)
 - compute shader gives right results with some item counts and garbage with others: [Compute shaders](../lessons/compute-shaders.md)
+- GPU scan is limited by memory bandwidth and reads the data twice: [Single-pass scan with decoupled look-back](../lessons/decoupled-lookback-scan.md)

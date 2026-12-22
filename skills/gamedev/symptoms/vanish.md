@@ -77,6 +77,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Environment rendering
 
+- trails disappear behind the player: [Deformable snow and mud](../lessons/deformable-snow.md)
 - grass disappears or turns see-through in the distance; grass blades vanish when seen edge-on: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - visible popping ring where trees switch LOD: [Vegetation impostors](../lessons/vegetation-impostors.md)
 - god rays disappear when the sun leaves the screen: [Volumetric fog and light shafts](../lessons/volumetric-fog.md)

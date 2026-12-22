@@ -9,6 +9,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Origins
 
 - A rotated track still looks like a flat map: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
+- A floor or road in a 2D game looks flat: [Line and column scroll on the Mega Drive](../lessons/line-and-column-scroll.md)
 
 ## Story & dialogue
 
@@ -107,6 +108,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Environment rendering
 
 - rain looks like flat gray lines; puddles have no ripples or the ripples look fake: [Rain, snow and wet weather](../lessons/weather-effects.md)
+- snow trails look flat or cannot be seen: [Deformable snow and mud](../lessons/deformable-snow.md)
 - my grass looks flat and fake from the ground: [Grass rendering and interaction](../lessons/grass-rendering.md)
 - water looks like a flat blue transparent plane: [Water shading: depth, refraction, foam and caustics](../lessons/water-shading.md)
 - distant trees look like flat cardboard cutouts: [Vegetation impostors](../lessons/vegetation-impostors.md)
@@ -114,6 +116,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - smoke looks flat and gray: [Explosions, fire and smoke](../lessons/explosions-fire-and-smoke.md)
 - water looks flat or like a scrolling texture: [Ocean waves: Gerstner and FFT](../lessons/ocean-waves.md)
 - clouds look like flat cards or a painted skybox: [Volumetric clouds](../lessons/volumetric-clouds.md)
+- clouds fall apart or look flat when the player flies into them: [Voxel clouds: Nubis³](../lessons/nubis-cubed.md)
 
 ## VR
 
