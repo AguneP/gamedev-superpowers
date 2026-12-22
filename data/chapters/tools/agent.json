@@ -246,17 +246,7 @@
    "Grouping rule: one bug as one group",
    "Consent and throttling: how many reports you get",
    "Ranking by affected players: what gets fixed first"
-  ],
-  "bar": {
-   "shipped": "The handler runs in its own process; every distributed build has its symbols archived; reports carry build and game context; upload waits for consent and is throttled; the server symbolicates and groups them.",
-   "tells": [
-    "Addresses with no function names",
-    "A report count with no count of affected installs",
-    "A dump written by the crashed thread",
-    "Nobody has crashed a release build on purpose to test the path"
-   ],
-   "source": "Crashpad Overview Design"
-  }
+  ]
  },
  "asset-pipeline-at-scale": {
   "prompt": "Measure before changing: time a one-asset edit until it is visible in the running game, a no-change build and a clean build, and log for every rebuilt step which input changed and how long it took. Sort by fan-out: the inputs whose change rebuilds the most. Cut or split those (shared headers of data, giant atlases, one manifest that every asset reads), or resolve the reference at load time in development. Share derived results with the engine's cache before writing one. Separate fast local iteration from the shipping build and keep their outputs comparable in CI. Emit a queryable table from each build with asset, location, cost fields and last author; add the team's budgets as saved queries and report counts over time.",

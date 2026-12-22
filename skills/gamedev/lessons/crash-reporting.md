@@ -33,18 +33,6 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Consent and throttling: how many reports you get
 - Ranking by affected players: what gets fixed first
 
-## Shipping bar
-
-What a shipped version does that a first working version leaves out: The handler runs in its own process; every distributed build has its symbols archived; reports carry build and game context; upload waits for consent and is throttled; the server symbolicates and groups them.
-
-Signs of the first-try version, to look for in a render or a run:
-- Addresses with no function names
-- A report count with no count of affected installs
-- A dump written by the crashed thread
-- Nobody has crashed a release build on purpose to test the path
-
-From [Crashpad Overview Design](https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md).
-
 ## Targets and checks
 
 On a clean machine with a release build, trigger each deliberate crash and confirm a report arrives with function names and line numbers. Confirm that declining consent sends nothing. Delete the local build and symbolicate from the archive alone. Crash in a loop ten times and check the client throttles and the server counts one install.
