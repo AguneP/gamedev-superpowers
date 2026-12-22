@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/studies.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is alley (composition), yard (areas of rest) or cottage (scale). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
+SET is alley (composition), yard (areas of rest), cottage (scale) or den (light). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
 """
 import math
 import random
@@ -10,11 +10,12 @@ import sys
 from pathlib import Path
 
 import bmesh
+import bpy
 from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(Path(__file__).parent))
 import levels  # noqa: E402
-from dive import C, Part, at, bezier, few, turn  # noqa: E402
+from dive import C, Part, at, bezier, few, rgb, turn  # noqa: E402
 from levels import CLOTH, GLOW, MATTE, METAL, STONE, worn  # noqa: E402
 
 GLASS, BRICK = 8, 7
@@ -425,7 +426,255 @@ def cottage():
 
 
 
+# ---------------------------------------------------------------- a dragon on its gold, a knight, and pieces of the hall around them
+HEAD = Vector((0, -0.95, 3.30))
+BIG = 1.38
+
+
+def fuse(part, shapes, color, voxel=0.05, faces=6000, smooth=6, kind=MATTE, matrix=None, sculpt=None):
+    """Melts overlapping shapes into one skin. color may be a function of the place and the normal of a face."""
+    mesh = bpy.data.meshes.new("fuse")
+    mesh.from_pydata([tuple(v) for v in shapes.v], [], shapes.f)
+    ob = bpy.data.objects.new("fuse", mesh)
+    bpy.context.scene.collection.objects.link(ob)
+    mod = ob.modifiers.new("r", "REMESH")
+    mod.mode, mod.voxel_size = "VOXEL", voxel
+    mod = ob.modifiers.new("s", "SMOOTH")
+    mod.factor, mod.iterations = 0.5, smooth
+    bm = bmesh.new()
+    bm.from_mesh(bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())))
+    bpy.data.objects.remove(ob)
+    if sculpt:
+        bm.normal_update()
+        for v, p in [(v, sculpt(v.co.copy(), v.normal.copy())) for v in bm.verts]:
+            v.co = p
+    bm = few(bm, faces)
+    bm.normal_update()
+    tones = [color(f.calc_center_median(), f.normal) if callable(color) else color for f in bm.faces]
+    start = len(part.paint)
+    part.mesh(bm, tones[0], kind, matrix)
+    for i, tone in enumerate(tones):
+        part.paint[start + i] = (*rgb(C.get(tone, tone)), kind)
+
+
+def den():
+    parts = []
+    new = maker(parts)
+    M = at(*HEAD) @ turn("X", 6) @ Matrix.Scale(BIG, 4)
+    place = lambda x, y, z: M @ Vector((x, y, z))
+
+    # the upper head
+    s = Part("s")
+    s.ball(0.42, "skin", 0, at(0, 0.12, 0.08), 20, 14, (1.02, 1.05, 0.86))
+    s.ball(0.34, "skin", 0, at(0, -0.30, 0.00), 20, 14, (0.86, 1.15, 0.62))
+    s.ball(0.27, "skin", 0, at(0, -0.66, -0.03), 20, 14, (0.98, 0.95, 0.60))
+    s.tube(bezier((0, 0.1, 0.40), (0, -0.2, 0.32), (0, -0.4, 0.20), (0, -0.78, 0.13)), lambda u: 0.10 - 0.035 * u, "skin", 0, 10)
+    for x in (-1, 1):
+        s.ball(0.085, "skin", 0, at(x * 0.13, -0.84, 0.07), 12, 8, (1, 1.1, 0.8))
+        s.tube(bezier((x * 0.12, -0.38, 0.27), (x * 0.24, -0.35, 0.385), (x * 0.42, -0.18, 0.36), (x * 0.45, 0.16, 0.20)), lambda u: 0.062 + 0.03 * math.sin(math.pi * u), "skin", 0, 10)
+        s.ball(0.21, "skin", 0, at(x * 0.31, 0.06, -0.10), 14, 10, (0.8, 1.2, 0.8))
+        s.tube(bezier((x * 0.36, 0.0, -0.10), (x * 0.33, -0.3, -0.10), (x * 0.26, -0.5, -0.13), (x * 0.16, -0.86, -0.12)), 0.055, "skin", 0, 8)
+        s.tube(bezier((x * 0.20, 0.26, 0.32), (x * 0.24, 0.36, 0.42), (x * 0.26, 0.42, 0.46), (x * 0.28, 0.48, 0.50)), 0.125, "skin", 0, 10)
+    s.tube([(0, 0.2, 0.0), (0, 0.55, -0.12), (0, 0.8, -0.3)], 0.33, "skin", 0, 14)
+
+    def hollow(p, n):   # sockets and nostrils
+        for x in (-1, 1):
+            for c, r, k in ((Vector((x * 0.335, -0.235, 0.135)), 0.17, 0.75), (Vector((x * 0.125, -0.945, 0.085)), 0.06, 0.9)):
+                d = (p - c).length
+                if d < r:
+                    p = p - n * (r - d) * k
+        return p + n * 0.012 * noise.noise(p * 9)
+    head = new("head", 0.9, False, HEAD)
+    fuse(head, s, lambda p, n: "skin2" if n.z > 0.45 or p.y > 0.4 else "skin3" if n.z < -0.4 else "skin", 0.021, 7600, 5, MATTE, M, hollow)
+    # the lower jaw, a little open
+    s = Part("s")
+    s.ball(0.26, "skin", 0, at(0, -0.22, -0.23), 16, 12, (1.05, 1.5, 0.42))
+    s.ball(0.20, "skin", 0, at(0, -0.60, -0.22), 16, 12, (1.0, 1.15, 0.45))
+    s.tube(bezier((0, -0.78, -0.24), (0, -0.84, -0.30), (0, -0.84, -0.36), (0, -0.80, -0.43)), lambda u: 0.055 * (1.1 - u), "skin", 0, 8)
+    fuse(head, s, lambda p, n: "belly2" if n.z < 0.1 else "gum", 0.024, 2200, 4, MATTE, M)
+    for x in (-1, 1):
+        for k, (y, w, h) in enumerate(((-0.86, 0.13, 0.12), (-0.77, 0.205, 0.075), (-0.66, 0.235, 0.09), (-0.54, 0.255, 0.065), (-0.42, 0.275, 0.075))):
+            head.tube([(x * w, y, -0.135), (x * w * 1.01, y - 0.006, -0.135 - h * 0.6), (x * w * 0.98, y, -0.135 - h)], lambda u: 0.030 * (1.02 - u), "bone", MATTE, 7, M)
+        horn = bezier((x * 0.24, 0.36, 0.42), (x * 0.40, 0.85, 0.72), (x * 0.74, 1.10, 0.86), (x * 0.86, 0.98, 1.42), 26)
+        head.tube(horn, lambda u: 0.118 * (1 - u) ** 0.75 + 0.008, "horn", MATTE, 12, M, ridges=15)
+        for (a, b, r) in (((0.40, 0.16, -0.04), (0.74, 0.50, -0.02), 0.065), ((0.36, 0.22, -0.20), (0.60, 0.52, -0.30), 0.05)):
+            mid = ((a[0] + b[0]) / 2 + 0.03, (a[1] + b[1]) / 2, a[2] - 0.03)
+            head.tube(bezier((x * a[0], a[1], a[2]), (x * mid[0], mid[1], mid[2]), (x * mid[0], mid[1], mid[2]), (x * b[0], b[1], b[2]), 8), lambda u: r * (1.03 - u), "horn", MATTE, 9, M)
+        # the ear: skin between thin ribs, which light shines through
+        root = [Vector((x * (0.36 + 0.02 * i), 0.20 + 0.05 * i, 0.26 - 0.09 * i)) for i in range(5)]
+        tips = [Vector((x * a, b, c)) for a, b, c in ((0.70, 0.52, 0.72), (0.98, 0.58, 0.56), (1.10, 0.62, 0.30), (0.98, 0.62, 0.08), (0.70, 0.58, -0.04))]
+        web(head, root, tips, M, 0.022)
+    for k in range(5):
+        y = 0.18 + k * 0.11
+        head.tube([(0, y, 0.40 - k * 0.05), (0, y + 0.07, 0.52 - k * 0.045), (0, y + 0.17, 0.60 - k * 0.045)], lambda u: 0.05 * (1.03 - u), "horn", MATTE, 8, M)
+    # eyes turn, lids close
+    for name, x in (("eyeL", -1), ("eyeR", 1)):
+        c = place(x * 0.300, -0.205, 0.135)
+        new(name, 0.05, False, c).ball(0.128 * BIG, "eye", GLASS, at(*c), 24, 16)
+    for name, x in (("lidL", -1), ("lidR", 1)):
+        c = place(x * 0.300, -0.205, 0.135)
+        lid = new(name, 0.5, False, c)
+        n, m, r, grid = 16, 8, 0.140 * BIG, []
+        for j in range(m + 1):
+            a = math.pi * 0.5 * j / m + 0.0
+            grid += [(r * math.cos(math.pi * i / n), -r * math.sin(math.pi * i / n) * math.cos(a), r * math.sin(math.pi * i / n) * math.sin(a)) for i in range(n + 1)]
+        lid.add(grid, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)], "skin2", MATTE, at(*c))
+
+    # neck, body, legs and tail
+    neck = bezier(HEAD + Vector((0, 0.75, -0.25)), (0, 1.25, 3.0), (0, -0.35, 1.9), (0, 1.35, 1.25), 26)
+    thick = lambda u: 0.42 + 0.40 * u ** 1.5
+    tail = bezier((0, 3.6, 0.75), (1.4, 5.0, 0.5), (4.1, 3.4, 0.55), (3.15, 0.9, 0.55), 26) + bezier((3.15, 0.9, 0.55), (2.8, -0.1, 0.55), (2.3, -0.9, 0.42), (1.35, -1.35, 0.40), 14)[1:]
+    s = Part("s")
+    s.tube(neck, thick, "skin", 0, 18)
+    s.ball(0.95, "skin", 0, at(0, 1.45, 1.15), 22, 16, (1.02, 1.0, 0.95))
+    s.ball(1.12, "skin", 0, at(0, 2.45, 1.05), 22, 16, (1.05, 1.15, 0.86))
+    s.tube(tail, lambda u: 0.70 * (1 - u) ** 1.25 + 0.07, "skin", 0, 14)
+    for x in (-1, 1):
+        s.ball(0.80, "skin", 0, at(x * 0.80, 2.95, 0.80), 18, 12, (0.75, 1.1, 1.0))
+        s.tube([(x * 0.95, 2.7, 0.40), (x * 1.20, 2.0, 0.34), (x * 1.22, 1.4, 0.32)], 0.26, "skin", 0, 12)
+        s.ball(0.46, "skin", 0, at(x * 0.82, 1.25, 1.05), 16, 12, (0.85, 1.0, 1.25))
+        s.tube(bezier((x * 0.88, 1.35, 0.9), (x * 1.12, 1.75, 0.45), (x * 1.0, 1.0, 0.32), (x * 0.74, -0.30, 0.36)), lambda u: 0.31 - 0.08 * u, "skin", 0, 14)
+        for (px, py) in ((0.72, -0.42), (1.22, 1.20)):
+            s.ball(0.30, "skin", 0, at(x * px, py, 0.36), 16, 10, (1.0, 1.05, 0.72))
+            for k in (-1, 0, 1):
+                s.ball(0.135, "skin", 0, at(x * px + k * 0.175, py - 0.27 + abs(k) * 0.05, 0.30), 12, 8, (0.85, 1.35, 0.95))
+    body = new("body", 1.6, True)
+    fuse(body, s, lambda p, n: "skin2" if n.z > 0.55 else "skin3" if n.z < -0.25 else "skin", 0.055, 11500, 5)
+    for x in (-1, 1):
+        for (px, py) in ((0.72, -0.42), (1.22, 1.20)):
+            for k in (-1, 0, 1):
+                cx, cy = x * px + k * 0.18, py - 0.42 + abs(k) * 0.05
+                body.tube([(cx, cy, 0.32), (cx, cy - 0.13, 0.30), (cx, cy - 0.23, 0.18)], lambda u: 0.062 * (1.04 - u), "horn", MATTE, 8)
+    for i in range(1, 25):   # plates down the throat, thorns down the back
+        u, p = i / 26, neck[i]
+        ahead = (neck[i + 1] - neck[i - 1]).normalized()
+        front = Vector((1, 0, 0)).cross(ahead).normalized()
+        if front.y > 0:
+            front = -front
+        r = thick(u)
+        turned = Matrix((Vector((1, 0, 0)), ahead, ahead.cross(Vector((1, 0, 0))) * -1)).transposed().to_4x4()
+        body.ball(1, "belly" if i % 2 else "belly2", MATTE, at(*(p + front * r * 0.66)) @ turned, 16, 10, (r * 0.70, 0.13, r * 0.44))
+        if i % 2:
+            q = p - front * r * 0.9
+            body.tube([q, q - front * 0.20 + ahead * 0.05, q - front * 0.36 + ahead * 0.20], lambda v: 0.10 * (1.03 - v), "horn", MATTE, 8)
+    for i in range(1, 36, 2):
+        p, r = tail[i], 0.70 * (1 - i / 40) ** 1.25 + 0.07
+        ahead = (tail[i + 1] - tail[i - 1]).normalized()
+        q, h = p + Vector((0, 0, r * 0.88)), 0.12 + r * 0.38
+        body.tube([q, q + Vector((0, 0, h * 0.6)) + ahead * 0.03, q + Vector((0, 0, h)) + ahead * 0.16], lambda v: (0.035 + r * 0.13) * (1.03 - v), "horn", MATTE, 8)
+    tip, ahead = tail[-1], (tail[-1] - tail[-3]).normalized()
+    side = ahead.cross(Vector((0, 0, 1)))
+    leaf = [tip - ahead * 0.1, tip + side * 0.26 + ahead * 0.12, tip + ahead * 0.62, tip - side * 0.26 + ahead * 0.12, tip + Vector((0, 0, 0.09)) + ahead * 0.15, tip - Vector((0, 0, 0.09)) + ahead * 0.15]
+    body.add(leaf, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)], "horn")
+
+    # wings, half open
+    wings = new("wings", 1.6, False)
+    for x in (-1, 1):
+        shoulder, elbow, wrist = Vector((x * 0.62, 1.75, 1.75)), Vector((x * 1.35, 2.55, 2.55)), Vector((x * 1.75, 1.75, 4.15))
+        s = Part("s")
+        s.tube(bezier(shoulder, shoulder.lerp(elbow, 0.5) + Vector((0, 0.1, 0.1)), elbow + Vector((0, 0.05, -0.1)), elbow, 8), lambda u: 0.20 - 0.07 * u, "skin", 0, 10)
+        s.tube(bezier(elbow, elbow + Vector((x * 0.15, 0, 0.5)), wrist - Vector((0, 0, 0.5)), wrist, 10), lambda u: 0.14 - 0.03 * u, "skin", 0, 10)
+        s.ball(0.15, "skin", 0, at(*wrist), 10, 8)
+        fuse(wings, s, "skin", 0.05, 1200, 3)
+        wings.tube([wrist, wrist + Vector((x * 0.02, -0.14, 0.24)), wrist + Vector((x * -0.04, -0.34, 0.36))], lambda u: 0.07 * (1.03 - u), "horn", MATTE, 8)
+        tips = [Vector((x * a, b, c)) for a, b, c in ((4.05, 2.75, 4.55), (4.35, 3.35, 3.05), (3.75, 3.75, 1.75), (2.55, 3.85, 0.95), (1.15, 3.35, 1.25))]
+        web(wings, [wrist.lerp(elbow, k * 0.06) for k in range(4)] + [elbow.lerp(shoulder, 0.75)], tips, None, 0.055, 12, 0.42)
+
+    # gold
+    gold = new("gold", 0.35, True)
+    lift = lambda x, y: 0.62 * max(0.0, 1 - ((x / 4.9) ** 2 + ((y - 1.4) / 4.2) ** 2)) ** 0.8 * (1 + 0.35 * noise.noise(Vector((x * 0.8, y * 0.8, 3)))) - 0.03
+    n = 40
+    grid = [(-5.2 + 10.4 * i / n, -3.0 + 8.8 * j / n) for j in range(n + 1) for i in range(n + 1)]
+    gold.add([(x, y, lift(x, y)) for x, y in grid], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n) if any(lift(*grid[q]) > 0 for q in (j * (n + 1) + i, (j + 1) * (n + 1) + i + 1))], "gold2", METAL)
+    rng = random.Random(5)
+    for k in range(820):
+        a, r = rng.uniform(0, 6.2832), rng.uniform(0.15, 1.05) ** 0.6
+        x, y = math.cos(a) * r * 5.1, 1.4 + math.sin(a) * r * 4.5
+        z = max(0.0, lift(x, y)) + 0.025
+        lean = 14 if z > 0.05 else 3
+        gold.lathe([(0, 0.022), (0.10, 0.018), (0.10, -0.03)], "gold" if k % 3 else "gold3", METAL, at(x, y, z) @ turn("X", rng.gauss(0, lean)) @ turn("Y", rng.gauss(0, lean)), 8)
+    cup = lambda m: gold.lathe([(0.0, 0.0), (0.16, 0.0), (0.15, 0.03), (0.04, 0.07), (0.035, 0.22), (0.10, 0.27), (0.17, 0.38), (0.18, 0.52), (0.16, 0.52), (0.14, 0.38), (0, 0.30)], "gold", METAL, m, 18)
+    cup(at(-1.75, -0.95, 0.30) @ turn("Y", 12))
+    cup(at(2.75, -0.75, 0.18) @ turn("X", 78) @ turn("Y", 30))
+    gold.lathe([(0.24, 0.0), (0.26, 0.10), (0.25, 0.14), (0.22, 0.14), (0.22, 0.0)], "gold", METAL, at(-2.6, -0.2, 0.36) @ turn("X", -16), 20)
+    for k in range(5):
+        a = 6.2832 * k / 5
+        gold.tube([(0.24 * math.cos(a), 0.24 * math.sin(a), 0.12), (0.27 * math.cos(a), 0.27 * math.sin(a), 0.30)], lambda u: 0.055 * (1.1 - u), "gold", METAL, 6, at(-2.6, -0.2, 0.36) @ turn("X", -16))
+
+    # a small knight who came to look
+    knight = new("knight", 0.5, True)
+    knight.lathe([(0.0, 0.34), (0.15, 0.34), (0.17, 0.42), (0.14, 0.58), (0.17, 0.74), (0.13, 0.82), (0, 0.83)], "steel2", METAL, None, 16)
+    knight.lathe([(0.21, 0.24), (0.17, 0.42), (0.145, 0.56)], "tunic", CLOTH, None, 16)
+    for x in (-1, 1):
+        knight.tube([(x * 0.08, 0, 0.36), (x * 0.09, -0.02, 0.18), (x * 0.09, 0.0, 0.05)], 0.06, "steel2", METAL, 10)
+        knight.ball(0.075, "steel2", METAL, at(x * 0.09, -0.035, 0.045), 12, 8, (0.9, 1.5, 0.65))
+        knight.ball(0.085, "steel2", METAL, at(x * 0.19, 0, 0.75), 12, 8)
+        knight.tube([(x * 0.19, 0, 0.74), (x * 0.25, -0.03, 0.60), (x * 0.23, -0.15, 0.50)], 0.05, "steel2", METAL, 9)
+    knight.lathe([(0.0, 0.80), (0.125, 0.81), (0.15, 0.90), (0.15, 1.00), (0.115, 1.10), (0.05, 1.145), (0, 1.15)], "steel2", METAL, None, 18)
+    knight.box((0.21, 0.03, 0.028), "dark", MATTE, at(0, -0.142, 0.98), 0.005)
+    knight.tube(bezier((0, 0.0, 1.13), (0, 0.02, 1.32), (0, 0.18, 1.34), (0, 0.30, 1.12), 10), lambda u: 0.035 + 0.045 * math.sin(math.pi * min(1, u * 1.1)), "plume", CLOTH, 9)
+    knight.lathe([(0.0, 0.03), (0.16, 0.02), (0.19, 0.0), (0.16, -0.01)], "tunic", MATTE, at(-0.30, -0.12, 0.50) @ turn("Y", -70), 18)
+    knight.box((0.028, 0.012, 0.52), "steel2", METAL, at(0.24, -0.20, 0.24), 0.004)
+    knight.box((0.14, 0.03, 0.03), "gold", METAL, at(0.24, -0.19, 0.50), 0.008)
+
+    # the hall
+    pillar = new("pillar", 1.0, True)
+    pillar.box((1.35, 1.35, 0.35), "stone1", STONE, at(0, 0, 0.17), 0.05)
+    drum = [(0.60, 0.35), (0.62, 0.46), (0.52, 0.55)]
+    for k in range(5):
+        z = 0.55 + k * 1.15
+        drum += [(0.47, z + 0.02), (0.49, z + 0.06), (0.485, z + 1.08), (0.465, z + 1.13)]
+    pillar.lathe(drum + [(0.50, 6.32), (0.66, 6.62), (0.66, 6.72)], "stone1", STONE, None, 20)
+    pillar.box((1.45, 1.45, 0.32), "stone1", STONE, at(0, 0, 6.88), 0.05)
+    door = new("door", 1.2, True)
+    for x in (-1, 1):
+        for k in range(5):
+            door.box((0.62 + 0.06 * (k % 2), 0.9, 0.62), "stone1", STONE, at(x * 1.42, 0, 0.32 + k * 0.63), 0.05)
+    for k in range(9):
+        a = math.pi * (k + 0.5) / 9
+        door.box((0.62, 0.92 + 0.06 * (k % 2), 0.50), "stone1", STONE, at(1.42 * math.cos(a), 0, 3.18 + 1.42 * math.sin(a)) @ turn("Y", -math.degrees(a)), 0.05)
+    for k in range(6):
+        door.box((2.3, 0.6, 0.30 + k * 0.30), "stone1", STONE, at(0, 0.45 + k * 0.55, 0.15 + k * 0.15), 0.03)
+    rubble = new("rubble", 0.6, True)
+    for k in range(9):
+        a, r = rng.uniform(0, 6.28), rng.uniform(0.1, 1.5)
+        size = rng.uniform(0.18, 0.5)
+        boulder(rubble, (size, size * 0.9, size * 0.8), 40 + k, "stone1", 0.1, 160, at(math.cos(a) * r, math.sin(a) * r, 0))
+    lantern = new("lantern", 0.3, False)
+    lantern.lathe([(0.0, 0.30), (0.05, 0.29), (0.16, 0.19), (0.17, 0.16), (0.0, 0.16)], "iron2", METAL, None, 6)
+    lantern.lathe([(0.0, -0.20), (0.15, -0.20), (0.16, -0.16), (0.0, -0.15)], "iron2", METAL, None, 6)
+    lantern.lathe([(0.11, -0.15), (0.12, 0.0), (0.11, 0.16)], "flame", GLOW, None, 12)
+    for k in range(6):
+        a = 6.2832 * k / 6
+        lantern.tube([(0.145 * math.cos(a), 0.145 * math.sin(a), -0.17), (0.145 * math.cos(a), 0.145 * math.sin(a), 0.17)], 0.012, "iron2", METAL, 6)
+    lantern.tube([(0.09 * math.cos(math.pi * k / 10), 0, 0.29 + 0.13 * math.sin(math.pi * k / 10)) for k in range(11)], 0.012, "iron2", METAL, 6)
+    return parts
+
+
+def web(part, roots, tips, matrix, rib, n=8, sag=0.20):
+    """Ribs from roots to tips, and thin skin between them that hangs a little and is cut round at the rim."""
+    rows = []
+    for a, b in zip(roots, tips):
+        bow = (b - a).length * 0.10
+        rows.append([a.lerp(b, k / n) + Vector((0, 0, bow * math.sin(math.pi * k / n))) for k in range(n + 1)])
+        part.tube(rows[-1], lambda u: rib * (1.05 - 0.8 * u), "skin", MATTE, 7, matrix)
+    for one, two in zip(rows, rows[1:]):
+        m = 5
+        grid = []
+        for k in range(n + 1):
+            for i in range(m + 1):
+                v = i / m
+                pull = 1 - sag * 4 * v * (1 - v) * (k / n) ** 2 * 0.6
+                a = one[0].lerp(two[0], v)
+                p = one[k].lerp(two[k], v)
+                grid.append(a + (p - a) * pull - Vector((0, 0, 0.05 * 4 * v * (1 - v) * (p - a).length)))
+        part.add(grid, [(k * (m + 1) + i, k * (m + 1) + i + 1, (k + 1) * (m + 1) + i + 1, (k + 1) * (m + 1) + i) for k in range(n) for i in range(m)], "wing", CLOTH, matrix)
+
+
+C.update(skin="#4f8f86", skin2="#35706f", skin3="#8fae93", belly="#d8c79a", belly2="#c9b283", gum="#8d4a4a", bone="#efe6cf", horn="#d9c8a4", eye="#f2b632", wing="#b2583f", gold="#f0b840", gold2="#b57d22", gold3="#ffd466",
+         steel2="#a8b0bd", tunic="#b8352f", plume="#d8433a", dark="#15161b", stone1="#7f7a76", iron2="#33343c", flame="#ffc470")
+
 levels.SETS.clear()
-levels.SETS.update(alley=alley, yard=garden_yard, cottage=cottage)
+levels.SETS.update(alley=alley, yard=garden_yard, cottage=cottage, den=den)
 if __name__ == "__main__":
     levels.main()
