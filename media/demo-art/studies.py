@@ -2,18 +2,19 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/studies.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is alley (composition). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
+SET is alley (composition) or yard (areas of rest). Shapes, baked light and the file layout are those of levels.py. Nothing here comes from outside.
 """
 import math
 import random
 import sys
 from pathlib import Path
 
-from mathutils import Matrix, Vector
+import bmesh
+from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(Path(__file__).parent))
 import levels  # noqa: E402
-from dive import C, Part, at, bezier, dome, turn  # noqa: E402
+from dive import C, Part, at, bezier, few, turn  # noqa: E402
 from levels import CLOTH, GLOW, MATTE, METAL, STONE, worn  # noqa: E402
 
 GLASS, BRICK = 8, 7
@@ -209,8 +210,95 @@ def alley():
     line_of_clothes(washing, (-7.5, -6.6, 8.8), (7.5, -6.0, 8.3), 9)
     return parts
 
+# ---------------------------------------------------------------- a temple yard in autumn, seen from above
+def boulder(part, size, seed, color="granite", z=0.0, faces=700, matrix=None, squash=0.75):
+    bm, off = bmesh.new(), Vector((seed * 3.7, seed * 1.9, seed * 7.3))
+    bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1)
+    for v in bm.verts:
+        d = v.co.normalized()
+        r = 1 + 0.30 * noise.noise(d * 1.1 + off) + 0.12 * noise.noise(d * 2.6 + off) + 0.035 * noise.noise(d * 7 + off)
+        for k in range(7):   # flat faces, as if split
+            rng = random.Random(seed * 31 + k)
+            n = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0.2, 0.8))).normalized()
+            r = min(r, rng.uniform(0.74, 0.98) / max(0.05, d.dot(n))) if d.dot(n) > 0.3 else r
+        p = d * r
+        v.co = Vector((p.x * size[0], p.y * size[1], max(p.z, -0.35) * size[2]))
+    part.mesh(few(bm, faces), color, STONE, (matrix or Matrix()) @ at(0, 0, z))
+
+
+def garden_yard():
+    parts = []
+    new = maker(parts)
+    C.update(granite="#8b8f92", granite2="#767b80", moss="#6f8f3c", moss2="#557a34", lantern="#a3a59e", wren="#a5562a", wren2="#6f3a20", breast="#e8843a", beak="#2b2320", bamboo="#c9a55a", bamboo2="#8f6d34",
+             leaf="#ffffff", vein="#d8d8d8", wall="#e9dfcc", wood="#5b4232", rooftile="#4d565f")
+    for k, (size, seed) in enumerate((((0.95, 0.75, 0.95), 3), ((0.62, 0.52, 0.55), 8), ((0.42, 0.36, 0.30), 12), ((0.80, 0.60, 0.42), 21))):
+        boulder(new(f"rock{k}", 0.8, True), size, seed, "granite" if k % 2 == 0 else "granite2")
+    lantern = new("lantern", 0.5, True)
+    lathe = lambda profile, steps=6, m=None: lantern.lathe(profile, "lantern", STONE, m, steps)  # noqa: E731
+    lathe([(0.001, 0), (0.46, 0), (0.46, 0.10), (0.40, 0.18), (0.24, 0.24)])
+    lathe([(0.17, 0.2), (0.155, 0.55), (0.19, 0.60), (0.19, 0.66), (0.155, 0.70), (0.17, 1.02)], 14)
+    lathe([(0.17, 1.0), (0.38, 1.14), (0.41, 1.24), (0.001, 1.26)])
+    for k in range(6):
+        a = math.radians(60 * k + 30)
+        lantern.box((0.09, 0.09, 0.36), "lantern", STONE, at(0.25 * math.cos(a), 0.25 * math.sin(a), 1.43) @ turn("Z", 60 * k + 30), 0.01)
+    lantern.ball(0.13, "bulb", GLOW, at(0, 0, 1.42), 10, 7, (1, 1, 1.2))
+    lathe([(0.001, 1.60), (0.36, 1.60), (0.66, 1.62), (0.70, 1.69), (0.50, 1.76), (0.24, 1.92), (0.13, 2.02), (0.001, 2.03)])
+    lathe([(0.10, 2.0), (0.15, 2.06), (0.10, 2.10), (0.14, 2.19), (0.10, 2.30), (0.001, 2.40)], 12)
+
+    leaf = new("leaf", 0.1)   # a maple leaf, one unit from stem to tip
+    tips = [(-90, 0.16), (-62, 0.10), (-38, 0.30), (-22, 0.16), (2, 0.50), (22, 0.20), (44, 0.52), (62, 0.20), (90, 0.60), (118, 0.20), (136, 0.52), (158, 0.20), (178, 0.50), (202, 0.16), (218, 0.30), (242, 0.10)]
+    verts = [(0, 0, 0.02)] + [(math.cos(math.radians(a)) * r, math.sin(math.radians(a)) * r, 0.30 * r * r - 0.02 * (k % 2)) for k, (a, r) in enumerate(tips)]
+    leaf.add(verts, [(0, k + 1, (k + 1) % len(tips) + 1) for k in range(len(tips))], "leaf", levels.LEAF)
+    leaf.add([(-0.012, 0, 0.03), (0.012, 0, 0.03), (0.02, -0.46, 0.09), (-0.01, -0.46, 0.09)], [(0, 1, 2, 3)], "vein", levels.LEAF)
+
+    bird = new("bird", 0.3)   # a wren, one unit long, looking along -y
+    bird.ball(0.27, "wren", MATTE, at(0, 0.02, 0.36) @ turn("X", 14), 16, 10, (0.92, 1.22, 0.92))
+    bird.ball(0.225, "breast", MATTE, at(0, -0.10, 0.33), 14, 9, (0.92, 1.0, 0.95))
+    bird.ball(0.17, "wren", MATTE, at(0, -0.24, 0.60), 14, 9)
+    bird.ball(0.12, "breast", MATTE, at(0, -0.305, 0.55), 12, 8)
+    bird.lathe([(0.045, 0), (0.03, 0.05), (0.001, 0.17)], "beak", MATTE, at(0, -0.39, 0.60) @ turn("X", 94), 6)
+    for s in (-1, 1):
+        bird.ball(0.026, "beak", METAL, at(s * 0.105, -0.345, 0.645), 8, 5)
+        bird.ball(0.20, "wren2", MATTE, at(s * 0.20, 0.09, 0.39) @ turn("X", 18), 12, 8, (0.36, 1.35, 0.72))
+        bird.tube([(s * 0.09, 0.0, 0.16), (s * 0.09, -0.03, 0.02), (s * 0.09, -0.13, 0.01)], 0.014, "beak", MATTE, 5)
+    bird.box((0.13, 0.36, 0.035), "wren2", MATTE, at(0, 0.40, 0.55) @ turn("X", 48), 0.012)
+
+    rake = new("rake", 0.3)   # its teeth touch the ground at the joint, the handle leans to +y
+    rake.tube([(0, 0.02, 0.16), (0, 1.1, 1.25), (0, 2.6, 2.75)], 0.032, "bamboo", MATTE, 8)
+    rake.box((1.25, 0.05, 0.07), "bamboo2", MATTE, at(0, 0.02, 0.17), 0.015)
+    for k in range(9):
+        x = -0.56 + k * 0.14
+        rake.tube([(x, 0.02, 0.17), (x, -0.07, 0.12), (x, -0.09, 0.0)], 0.017, "bamboo", MATTE, 5)
+    for s in (-1, 1):
+        rake.tube([(s * 0.45, 0.02, 0.19), (0, 0.42, 0.56)], 0.018, "bamboo2", MATTE, 5)
+
+    maple = new("maple", 0.8)   # the tree behind the wall that the leaves come from
+    C.update(maple1="#c23a20", maple2="#e0691f", maple3="#a52a1c", maple4="#eda03a")
+    crown = levels.Bush(maple, 5)
+    fork = Vector((0, 0, 1.9))
+    levels.limb(maple, (0.2, 0.3, -0.4), fork, 0.30, 0.20, 1, "bark", 0.1, 9)
+    rng = random.Random(6)
+    for k in range(9):
+        a, r = k * 0.7 + 0.2, 1.5 + rng.random() * 2.2
+        tip = Vector((math.cos(a) * r * 1.5, math.sin(a) * r * 0.75 - 0.5, 2.7 + rng.random() * 1.3))
+        levels.limb(maple, fork, tip, 0.12, 0.03, k + 2, "bark", 0.15, 6)
+        crown.puff(tip, (1.35, 1.0, 0.42), 190, 0.17, ["maple1", "maple2", "maple3", "maple4"] if k % 3 else ["maple2", "maple4"], 0.05)
+    wall = new("wall", 0.8, True)
+    wall.box((18, 0.4, 1.5), "wall", MATTE, at(0, 0, 0.75), 0.02)
+    wall.box((18, 0.5, 0.34), "granite2", STONE, at(0, 0, 0.17), 0.03)
+    for k in range(9):
+        wall.box((0.16, 0.46, 1.4), "wood", MATTE, at(-8 + k * 2, 0, 0.8), 0.015)
+    for k in range(60):
+        x = -8.85 + k * 0.30
+        for s in (-1, 1):
+            wall.tube([(x, s * 0.05, 1.82), (x, s * 0.55, 1.52)], 0.085, "rooftile", STONE, 7)
+    wall.box((18.1, 0.95, 0.10), "wood", MATTE, at(0, 0, 1.50), 0.02)
+    wall.tube([(-9, 0, 1.86), (9, 0, 1.86)], 0.13, "rooftile", STONE, 10)
+    return parts
+
+
 
 levels.SETS.clear()
-levels.SETS.update(alley=alley)
+levels.SETS.update(alley=alley, yard=garden_yard)
 if __name__ == "__main__":
     levels.main()
