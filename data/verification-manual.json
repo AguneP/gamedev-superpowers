@@ -65,5 +65,29 @@
   "how": "manual",
   "blocked": true,
   "note": "The automated request returned 403. Read Upakai’s GRAIL devlog on itch.io and confirmed the modified FABRIK solver, board-relative foot targets and knee guides."
+ },
+ "https://docs.unrealengine.com/udk/Three/UnrealScriptReference.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.unrealengine.com/en-US/blog/transitioning-from-ue3-to-ue4": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.unrealengine.com/en-US/license": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
  }
 }

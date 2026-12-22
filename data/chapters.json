@@ -34,7 +34,12 @@
      "first-game-engines",
      "engine-family-trees",
      "renderware-and-middleware",
-     "rage-engine-history"
+     "rage-engine-history",
+     "unreal-engine-history",
+     "unity-engine-history",
+     "godot-engine-history",
+     "in-house-engines",
+     "choosing-an-engine"
     ]
    }
   }

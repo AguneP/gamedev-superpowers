@@ -13480,5 +13480,293 @@
   "final": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/",
   "blocked": false,
   "page_title": "GTA V - Graphics Study - Part 2 - Adrian Courrèges"
+ },
+ "https://www.gamedeveloper.com/design/classic-tools-retrospective-tim-sweeney-on-the-first-version-of-the-unreal-editor": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/classic-tools-retrospective-tim-sweeney-on-the-first-version-of-the-unreal-editor",
+  "blocked": false,
+  "page_title": "Classic Tools Retrospective: Tim Sweeney on the first version of the Unreal Editor"
+ },
+ "https://www.gamedeveloper.com/design/from-the-past-to-the-future-tim-sweeney-talks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/from-the-past-to-the-future-tim-sweeney-talks",
+  "blocked": false,
+  "page_title": "From The Past To The Future: Tim Sweeney Talks"
+ },
+ "https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-",
+  "blocked": false,
+  "page_title": "Postmortem: Ion Storm's Deus Ex"
+ },
+ "https://docs.unrealengine.com/udk/Three/UnrealScriptReference.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://docs.unrealengine.com/udk/Three/KismetUserGuide.html": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://www.unrealengine.com/en-US/blog/transitioning-from-ue3-to-ue4": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus",
+  "blocked": false,
+  "page_title": "Coding in Unreal Engine: Blueprint vs. C++ | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Gameplay Framework in Unreal engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Actors in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://techcrunch.com/2019/10/17/how-unity-built-the-worlds-most-popular-game-engine/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://techcrunch.com/2019/10/17/how-unity-built-the-worlds-most-popular-game-engine/",
+  "blocked": false,
+  "page_title": "How Unity built the world’s most popular game engine | TechCrunch"
+ },
+ "https://www.gamedeveloper.com/business/unity-to-start-charging-fee-pegged-to-game-installs": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/unity-to-start-charging-fee-pegged-to-game-installs",
+  "blocked": false,
+  "page_title": "Unity introducing new fee attached to game installs"
+ },
+ "https://www.gamedeveloper.com/business/unity-apologizes-to-devs-reveals-updated-runtime-fee-policy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/unity-apologizes-to-devs-reveals-updated-runtime-fee-policy",
+  "blocked": false,
+  "page_title": "Unity apologizes to devs, reveals updated Runtime Fee policy"
+ },
+ "https://unity.com/blog/unity-is-canceling-the-runtime-fee": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/blog/unity-is-canceling-the-runtime-fee",
+  "blocked": false,
+  "page_title": "Unity is Canceling the Runtime Fee"
+ },
+ "https://docs.unity3d.com/Manual/GameObjects.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/working-with-gameobjects/game-objects",
+  "blocked": false,
+  "page_title": "Introduction to GameObjects • GameObjects • 6000.7 • Unity Editor"
+ },
+ "https://blog.unity.com/technology/on-dots-entity-component-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/blog/engine-platform/on-dots-entity-component-system",
+  "blocked": false,
+  "page_title": "On DOTS: Entity Component System"
+ },
+ "https://unity.com/products/pricing-updates": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://unity.com/products",
+  "blocked": false,
+  "page_title": "Unity Plans &amp; Pricing: Pro, Personal, Enterprise, Industry | Unity"
+ },
+ "https://godotengine.org/article/retrospective-and-future/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/article/retrospective-and-future/",
+  "blocked": false,
+  "page_title": "A decade in retrospective and future – Godot Engine"
+ },
+ "https://godotengine.org/article/first-public-release/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/article/first-public-release/",
+  "blocked": false,
+  "page_title": "First public release! – Godot Engine"
+ },
+ "https://godotengine.org/article/godot-3-0-released/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/article/godot-3-0-released/",
+  "blocked": false,
+  "page_title": "Godot 3.0 is out and ready for the big leagues – Godot Engine"
+ },
+ "https://docs.godotengine.org/en/stable/getting_started/introduction/godot_design_philosophy.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/getting_started/introduction/godot_design_philosophy.html",
+  "blocked": false,
+  "page_title": "Godot&#39;s design philosophy &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.html",
+  "blocked": false,
+  "page_title": "Upgrading from Godot 3 to Godot 4 &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.godotengine.org/en/4.4/tutorials/platform/consoles.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/4.4/tutorials/platform/consoles.html",
+  "blocked": false,
+  "page_title": "Console support in Godot &mdash; Godot Engine (4.4) documentation in English"
+ },
+ "https://godotengine.org/consoles/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/consoles/",
+  "blocked": false,
+  "page_title": "Console Support – Godot Engine"
+ },
+ "https://godotengine.org/license/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godotengine.org/license/",
+  "blocked": false,
+  "page_title": "License – Godot Engine"
+ },
+ "https://godot.foundation/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://godot.foundation/",
+  "blocked": false,
+  "page_title": "Godot Foundation"
+ },
+ "https://www.youtube.com/watch?v=KRJkBxKv1VM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=KRJkBxKv1VM",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.engadget.com/2013-11-19-electronic-arts-frostbite-battlefield-mass-effect.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2013-11-19-electronic-arts-frostbite-battlefield-mass-effect.html",
+  "blocked": false,
+  "page_title": "From Battlefield to Mass Effect: How one engine is shaping the future of EA Games"
+ },
+ "https://www.tweaktown.com/news/68870/frostbite-big-roadblock-bioware-very-hard-manage/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tweaktown.com/news/68870/frostbite-big-roadblock-bioware-very-hard-manage/index.html",
+  "blocked": false,
+  "page_title": "Frostbite was a big roadblock for BioWare, was &#039;very hard to manage&#039;"
+ },
+ "https://www.ea.com/news/frostbite-rebrand-2024": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ea.com/news/frostbite-rebrand-2024",
+  "blocked": false,
+  "page_title": "Announcing a new look and vision for EA&#x27;s Frostbite engine"
+ },
+ "https://docswell.com/s/CAPCOM_RandD/5RXJ42-RE2023": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docswell.com/s/CAPCOM_RandD/5RXJ42-RE2023",
+  "blocked": false,
+  "page_title": "RE ENGINE Philosophy English Edition | ドクセル"
+ },
+ "https://docswell.com/s/CAPCOM_RandD/ZGXVYD-RE2023": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docswell.com/s/CAPCOM_RandD/ZGXVYD-RE2023",
+  "blocked": false,
+  "page_title": "RE ENGINE&#039;s Past and Future | ドクセル"
+ },
+ "https://news.xbox.com/en-us/2024/10/06/halo-studios-unreal-engine-interview/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2024/10/06/halo-studios-unreal-engine-interview/",
+  "blocked": false,
+  "page_title": "Halo Studios: New Name, New Engine, New Games, New Philosophy - XBOX Wire"
+ },
+ "https://www.cdprojekt.com/en/media/news/new-witcher-saga-announced-cd-projekt-red-begins-development-on-unreal-engine-5-as-part-of-a-strategic-partnership-with-epic-games/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cdprojekt.com/en/media/news/new-witcher-saga-announced-cd-projekt-red-begins-development-on-unreal-engine-5-as-part-of-a-strategic-partnership-with-epic-games/",
+  "blocked": false,
+  "page_title": "New Witcher Saga Announced. CD PROJEKT RED Begins Development on Unreal Engine 5 as Part of a Strategic Partnership with"
+ },
+ "https://www.pcgamer.com/cyberpunk-2077-director-says-studios-switch-from-redengine-to-unreal-engine-5-isnt-starting-from-scratch/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgamer.com/cyberpunk-2077-director-says-studios-switch-from-redengine-to-unreal-engine-5-isnt-starting-from-scratch/",
+  "blocked": false,
+  "page_title": "Cyberpunk 2077 director says studio's switch from REDengine to Unreal Engine 5 'isn't starting from scratch' | PC Gamer"
+ },
+ "https://www.youtube.com/watch?v=prXuyMCgbTc": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=prXuyMCgbTc",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://geometrian.com/projects/blog/write_games_not_engines.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://geometrian.com/projects/blog/write_games_not_engines.html",
+  "blocked": false,
+  "page_title": "Write Games, Not Engines"
+ },
+ "https://www.unrealengine.com/en-US/license": {
+  "ok": true,
+  "how": "manual",
+  "blocked": true,
+  "note": "Refuses the checker's script with 403; page opened and read by hand on 22 December 2026"
  }
 }
