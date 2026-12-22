@@ -5,7 +5,7 @@
 import LessonCheck from '../../../components/LessonCheck.astro';
 import Base from '../../../layouts/Base.astro';
 import { chapterOf, courseNeighbours, lessons, questions, stageTone } from '../../../lib/handbook';
-import { lessonPageUrl, url } from '../../../lib/site';
+import { chapterUrl, lessonPageUrl } from '../../../lib/site';
 
 export function getStaticPaths() {
   return lessons.map((lesson) => ({ params: { slug: lesson.slug } }));
@@ -20,7 +20,7 @@ const nextInChapter = chapter.lessons[position + 1];
 const nextChapter = next ? chapterOf(next) : undefined;
 const question = questions[lesson.slug];
 const chapterSlugs = chapter.lessons.map(({ slug }) => slug).join(' ');
-const campaignChapterUrl = `${url('learn/')}#${chapter.id}`;
+const listUrl = chapterUrl(chapter.id);
 ---
 
 <Base
@@ -65,7 +65,7 @@ const campaignChapterUrl = `${url('learn/')}#${chapter.id}`;
 
     <footer class="check-page-foot">
       <a href={lessonPageUrl(lesson.slug)}>← Back to {lesson.name}</a>
-      <a href={campaignChapterUrl}>View {chapter.title} trail</a>
+      <a href={listUrl}>All of {chapter.title}</a>
       {next && <a href={lessonPageUrl(next.slug)}>Skip to {next.name} →</a>}
     </footer>
   </div>

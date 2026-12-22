@@ -1,38 +1,42 @@
 ---
-import StudioCover from '../components/StudioCover.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 import '../styles/daily.css';
 ---
 
 <Base
-  title="GameDev Daily: five game tech questions a day"
-  description="Compare two live scenes, sort a timeline, solve a lesson question, tune a number and find the bug. Five fresh rounds at midnight UTC, 500 points a day, and every past day to replay."
+  title="GameDev Daily: beat the bug of the day"
+  description="Beat the bug of the day in five rounds: compare two live scenes, sort a timeline, solve a lesson question, tune a number and find the faulty line. New at midnight UTC, with every past day to replay."
 >
-  <section class="container daily" data-daily data-pool={url('daily.json')} data-lesson-url={url('lessons/')} data-learn-url={url('learn/')}>
-    <StudioCover art="daily" label="Daily challenge">
-      <div class="daily-head">
-        <h1>GameDev Daily <span data-number></span></h1>
-        <div class="daily-row">
-          <p data-intro>Five rounds · New at midnight UTC</p>
-          <button class="daily-secondary" type="button" data-sound aria-pressed="false">Sound off</button>
-          <details class="daily-archive" data-archive hidden>
-            <summary>Past days</summary>
-            <div class="daily-archive-panel">
-              <p class="daily-note">Play any day you missed. Archive runs count toward your stats, not your streak.</p>
-              <ol data-days></ol>
-            </div>
-          </details>
+  <section class="container daily" data-daily data-pool={url('daily.json')} data-lesson-url={url('lessons/')}>
+    <header class="daily-head">
+      <h1>GameDev Daily <span data-number></span></h1>
+      <p data-intro>Five rounds · New at midnight UTC</p>
+      <button class="daily-secondary" type="button" data-sound aria-pressed="false">Sound off</button>
+      <details class="daily-archive" data-archive hidden>
+        <summary>Past days</summary>
+        <div class="daily-archive-panel">
+          <p class="daily-note">Play any day you missed. Archive runs count toward your stats, not your streak.</p>
+          <ol data-days></ol>
         </div>
+      </details>
+    </header>
+    <div class="daily-battle">
+      <canvas class="scene" data-battle aria-hidden="true"></canvas>
+      <div class="daily-foe">
+        <p class="daily-foe-name" data-foe></p>
+        <p class="daily-foe-crime" data-crime></p>
+        <progress data-health aria-label="Bug health"></progress>
+        <p class="daily-foe-health" data-health-text></p>
       </div>
-    </StudioCover>
-    <ol class="daily-track" data-track aria-label="Rounds">
-      <li><span class="skeleton skeleton-line"></span></li>
-      <li><span class="skeleton skeleton-line"></span></li>
-      <li><span class="skeleton skeleton-line"></span></li>
-      <li><span class="skeleton skeleton-line"></span></li>
-      <li><span class="skeleton skeleton-line"></span></li>
-    </ol>
+      <ol class="daily-track" data-track aria-label="Rounds">
+        <li><span class="skeleton skeleton-line"></span></li>
+        <li><span class="skeleton skeleton-line"></span></li>
+        <li><span class="skeleton skeleton-line"></span></li>
+        <li><span class="skeleton skeleton-line"></span></li>
+        <li><span class="skeleton skeleton-line"></span></li>
+      </ol>
+    </div>
     <div data-stage>
       <div class="skeleton-card" role="status" aria-label="Loading the five rounds">
         <span class="skeleton skeleton-kicker"></span>

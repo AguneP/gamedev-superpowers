@@ -34,9 +34,9 @@ const descriptions: Record<string, string> = {
   '30': 'The runner moves in small, frequent steps.',
   grace: 'The runner springs up from just beyond the edge.',
   buffer: 'The runner bounces back up on landing.',
-  in: 'The gaps between trail marks grow wider.',
-  out: 'The gaps between trail marks shrink.',
-  linear: 'The trail marks are evenly spaced.',
+  in: 'The gaps between ghost images grow wider.',
+  out: 'The gaps between ghost images shrink.',
+  linear: 'The ghost images are evenly spaced.',
   shake: 'The torches wobble as the blade lands.',
   hitstop: 'Both fighters hold their poses at contact.',
   none: 'The blade swings through with no pause or camera movement.',
@@ -48,12 +48,12 @@ const descriptions: Record<string, string> = {
   extrapolate: 'The runner sometimes passes a post and jumps back.',
   deadzone: 'The camera stays still while the runner paces inside the central dashed lines.',
   follow: 'The background and pillar shift back and forth with every tiny step.',
-  parallax: 'Distant mountains scroll slowly while nearby trees and ground move faster.',
-  flat: 'Mountains, trees, and ground all scroll together at the same speed.',
-  culled: 'Only the squares inside the cyan view cone are highlighted and counted.',
-  all: 'Every square is drawn and counted even when outside the view cone.',
-  bayer: 'Crosshatched Bayer patterns blend adjacent shades smoothly.',
-  banded: 'Solid vertical stripes jump abruptly from one shade to the next.',
+  parallax: 'The distance scrolls slowly while the ground rushes past.',
+  flat: 'The distance and the ground scroll together at the same speed.',
+  culled: 'Only the trees inside the view cone are drawn and counted.',
+  all: 'Every tree is drawn and counted, even outside the view cone.',
+  bayer: 'A crosshatched pattern blends one shade into the next.',
+  banded: 'The sky jumps from one solid shade to the next.',
 };
 
 /** Builds a 2-column studio split with the lesson's live interactive demo on the left and the challenge on the right. */
@@ -70,7 +70,7 @@ function withLiveDemo(body: HTMLElement, round: Round, views: Stoppable[]): HTML
 
   const bar = element('figcaption', 'daily-viewport-bar');
   const badge = element('span', 'daily-live-badge');
-  badge.append(element('i', 'daily-live-dot'), element('span', '', 'Live demo'));
+  badge.append(element('i', 'daily-live-dot'), element('span', '', 'Live'));
   const controls = element('div', 'daily-viewport-actions');
   const toggle = button('Pause', 'daily-mini-btn');
   const restart = button('↻', 'daily-mini-btn');
@@ -109,7 +109,7 @@ function withLiveDemo(body: HTMLElement, round: Round, views: Stoppable[]): HTML
       handle = mounted;
       viewport.dataset.ready = 'true';
       if (mounted.interactive) {
-        badge.lastChild!.textContent = 'Interactive · hover or click';
+        badge.lastChild!.textContent = 'Live · try it with the pointer';
       }
       toggle.onclick = () => {
         const nextPlay = mounted.paused();
@@ -242,98 +242,97 @@ async function compare(body: HTMLElement, round: Extract<Round, { kind: 'look' }
   }
 }
 
-function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, answer: Answer, views: Stoppable[]) {
-  const host = withLiveDemo(body, round, views);
-  const list = element('ol', 'daily-sort daily-pipeline');
-  const check = button('Check pipeline order');
-  const status = element('p', 'daily-note', 'Drag handles or use ↑/↓ arrows. Step 1 happens first.');
+function timeline(body: HTMLElement, round: Extract<Round, { kind: 'order' }>, answer: Answer) {
+  const list = element('ol', 'daily-sort');
+  const check = button('Check the order');
+  const status = element('p', 'daily-note');
   status.setAttribute('role', 'status');
-  const order = [...round.shown];
-  let dragging: number | null = null;
-  function move(from: number, to: number, focus?: 'up' | 'down') {
-    if (to < 0 || to >= order.length || from === to) return;
-    const [name] = order.splice(from, 1);
-    order.splice(to, 0, name);
+  const names = new Map<Element, string>();
+  const order = () => Array.from(list.children, (row) => names.get(row)!);
+
+  function moved(row: Element) {
+    const rows = [...list.children];
+    rows.forEach((item, i) => {
+      const [up, down] = item.querySelectorAll('button');
+      up.disabled = i === 0;
+      down.disabled = i === rows.length - 1;
+    });
     check.disabled = false;
-    status.textContent = `${name} moved to step ${to + 1} of ${order.length}.`;
-    render();
-    if (focus) {
-      const buttons = list.children[to].querySelectorAll('button');
-      const target = buttons[focus === 'up' ? 0 : 1];
-      (target.disabled ? list.children[to].querySelector<HTMLButtonElement>('button:enabled') : target)?.focus();
+    status.textContent = `“${names.get(row)}” is now number ${rows.indexOf(row) + 1}.`;
+  }
+  /** Moves the cards in between, because taking `row` out of the page would end its drag. */
+  function place(row: Element, to: number) {
+    const rows = [...list.children];
+    const from = rows.indexOf(row);
+    if (to < 0 || to >= rows.length || to === from) return;
+    if (to > from) row.before(...rows.slice(from + 1, to + 1));
+    else row.after(...rows.slice(to, from));
+    moved(row);
+  }
+
+  for (const name of round.shown) {
+    const row = element('li');
+    names.set(row, name);
+    const grip = element('span', 'daily-grip', '⠿');
+    grip.setAttribute('aria-hidden', 'true');
+    row.append(grip, element('span', 'daily-sort-label', name));
+    for (const step of [-1, 1]) {
+      const arrow = button(step < 0 ? '↑' : '↓', 'daily-secondary');
+      arrow.setAttribute('aria-label', `Move ${name} ${step < 0 ? 'up' : 'down'}`);
+      const move = (by: number) => {
+        place(row, [...list.children].indexOf(row) + by);
+        const [up, down] = row.querySelectorAll('button');
+        (by < 0 ? (up.disabled ? down : up) : down.disabled ? up : down).focus();
+      };
+      arrow.onclick = () => move(step);
+      arrow.onkeydown = (event) => {
+        if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+        event.preventDefault();
+        move(event.key === 'ArrowUp' ? -1 : 1);
+      };
+      row.append(arrow);
     }
+    row.onpointerdown = (event) => {
+      const target = event.target as Element;
+      // A finger drags by the grip only, so that it can still scroll the page anywhere else.
+      if (target.closest('button') || (event.pointerType !== 'mouse' && target !== grip)) return;
+      event.preventDefault();
+      row.setPointerCapture(event.pointerId);
+      row.dataset.dragging = '';
+    };
+    row.onpointermove = (event) => {
+      if (!('dragging' in row.dataset)) return;
+      const rows = [...list.children];
+      const to = rows.findIndex((item) => event.clientY < item.getBoundingClientRect().bottom);
+      place(row, to < 0 ? rows.length - 1 : to);
+    };
+    row.onpointerup = row.onpointercancel = () => delete row.dataset.dragging;
+    list.append(row);
   }
-  function render() {
-    list.replaceChildren(
-      ...order.map((name, i) => {
-        const row = element('li');
-        const stepBadge = element('span', 'daily-pipe-num', String(i + 1));
-        stepBadge.setAttribute('aria-hidden', 'true');
-        const grip = element('span', 'daily-grip', '⠿');
-        grip.setAttribute('aria-hidden', 'true');
-        grip.onpointerdown = (event) => {
-          grip.setPointerCapture(event.pointerId);
-          dragging = i;
-          row.dataset.dragging = '';
-        };
-        grip.onpointermove = (event) => {
-          if (dragging !== i) return;
-          const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
-          for (const item of list.children) item.toggleAttribute('data-over', over === item);
-        };
-        grip.onpointerup = (event) => {
-          if (dragging !== i) return;
-          const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('li');
-          dragging = null;
-          for (const item of list.children) item.removeAttribute('data-over');
-          delete row.dataset.dragging;
-          if (over) move(i, Array.from(list.children).indexOf(over));
-        };
-        grip.onpointercancel = () => {
-          dragging = null;
-          render();
-        };
-        row.append(stepBadge, grip, element('span', 'daily-pipe-label', name));
-        for (const direction of [-1, 1]) {
-          const up = direction === -1;
-          const arrow = button(up ? '↑' : '↓', 'daily-secondary');
-          arrow.setAttribute('aria-label', `Move ${name} ${up ? 'up' : 'down'}`);
-          arrow.disabled = i + direction < 0 || i + direction >= order.length;
-          arrow.onclick = () => move(i, i + direction, up ? 'up' : 'down');
-          arrow.onkeydown = (event) => {
-            if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-            event.preventDefault();
-            const delta = event.key === 'ArrowUp' ? -1 : 1;
-            move(i, i + delta, delta < 0 ? 'up' : 'down');
-          };
-          row.append(arrow);
-        }
-        return row;
-      }),
-    );
-  }
+  moved(list.children[0]);
+  status.textContent = 'Drag the cards, or use the arrows. The first one goes on top.';
+
   check.onclick = () => {
-    const count = order.filter((item, i) => round.items[i] === item).length;
-    if (answer(count === order.length, undefined, count / order.length)) {
-      status.textContent = count === order.length ? 'Your pipeline order is exact.' : 'Correct pipeline order';
-      list.replaceChildren(
-        ...round.items.map((item, i) => {
-          const row = element('li');
-          const matched = order[i] === item;
-          row.dataset.right = matched ? '' : undefined!;
-          if (!matched) delete row.dataset.right;
-          row.append(element('span', 'daily-key', String(i + 1)), element('span', 'daily-pipe-label', item));
-          return row;
-        }),
-      );
+    const tried = order();
+    const count = tried.filter((name, i) => round.items[i] === name).length;
+    const solved = count === tried.length;
+    if (answer(solved, undefined, count / tried.length)) {
+      status.textContent = solved ? 'Your order is exact.' : `The right order. You had ${count} of ${tried.length} in place.`;
+      list.replaceChildren(...round.items.map((name, i) => sortedRow(name, tried[i] === name)));
     } else {
-      status.textContent = `${count} of ${order.length} in the right spot. Rearrange and try again.`;
+      status.textContent = `${count} of ${tried.length} in the right place. Move the others and try again.`;
       check.disabled = true;
       list.querySelector<HTMLButtonElement>('button:enabled')?.focus();
     }
   };
-  render();
-  host.append(status, list, check);
+  body.append(status, list, check);
+}
+
+function sortedRow(name: string, right: boolean) {
+  const row = element('li');
+  if (right) row.dataset.right = '';
+  row.append(element('span', 'daily-sort-label', name));
+  return row;
 }
 
 async function slider(body: HTMLElement, round: Extract<Round, { kind: 'tune' | 'estimate' }>, answer: Answer, views: Stoppable[]) {
@@ -487,7 +486,7 @@ export function mountControls(body: HTMLElement, round: Round, answer: Answer, v
     case 'look':
       return compare(body, round, answer, views);
     case 'order':
-      return timeline(body, round, answer, views);
+      return timeline(body, round, answer);
     case 'estimate':
     case 'tune':
       return slider(body, round, answer, views);
@@ -558,15 +557,9 @@ export async function mountReview(body: HTMLElement, round: Round, views: Stoppa
   }
 
   if (round.kind === 'order') {
-    const host = withLiveDemo(body, round, views);
-    const list = element('ol', 'daily-sort daily-pipeline');
-    round.items.forEach((item, i) => {
-      const row = element('li');
-      row.dataset.right = '';
-      row.append(element('span', 'daily-key', String(i + 1)), element('span', 'daily-pipe-label', item));
-      list.append(row);
-    });
-    host.append(element('p', 'daily-note', 'Correct pipeline order'), list);
+    const list = element('ol', 'daily-sort');
+    list.append(...round.items.map((name) => sortedRow(name, true)));
+    body.append(element('p', 'daily-note', 'The right order'), list);
     return;
   }
 

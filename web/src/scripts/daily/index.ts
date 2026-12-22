@@ -1,3 +1,5 @@
+import { mountBattle } from './battle';
+import { bugOf } from './bugs';
 import { mountControls, mountReview, type Stoppable } from './controls';
 import { buildPuzzle, dayDate, dayNumber, formats, type Question } from './puzzle';
 import { shareControls } from './share';
@@ -50,6 +52,16 @@ export async function mountDaily(root: HTMLElement) {
   const archive = root.querySelector<HTMLDetailsElement>('[data-archive]')!;
   const chime = sound(root.querySelector<HTMLButtonElement>('[data-sound]')!);
   root.querySelector('[data-number]')!.textContent = '#' + day;
+  const bug = bugOf(day);
+  root.querySelector('[data-foe]')!.textContent = bug.name;
+  root.querySelector('[data-crime]')!.textContent = bug.crime;
+  const health = root.querySelector<HTMLProgressElement>('[data-health]')!;
+  const healthText = root.querySelector<HTMLElement>('[data-health-text]')!;
+  health.max = WIN;
+  const battle = mountBattle(root.querySelector<HTMLCanvasElement>('[data-battle]')!, bug, (total) => {
+    health.value = Math.max(0, WIN - total);
+    healthText.textContent = total < WIN ? `${WIN - total}/${WIN} HP` : total > WIN ? `Fixed · +${total - WIN} bonus` : 'Fixed';
+  });
   const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
   const response = await fetch(root.dataset.pool!);
   if (!response.ok) throw new Error('Daily questions unavailable');
@@ -165,7 +177,6 @@ export async function mountDaily(root: HTMLElement) {
     clearScenes(true);
     clearKeyHandler();
     clearCountdown();
-    root.removeAttribute('data-summary-view');
     const round = rounds[index];
     const slots = tries(round);
     const grade = gradeOf(played);
@@ -202,9 +213,8 @@ export async function mountDaily(root: HTMLElement) {
     source.href = round.source;
     source.target = '_blank';
     links.append(source);
-    const learnBase = root.dataset.learnUrl || '/learn/';
-    const study = element('a', 'daily-link', 'Practice in Study path →');
-    study.href = `${learnBase}#/study/${round.lesson}`;
+    const study = element('a', 'daily-link', 'Answer its question →');
+    study.href = `${root.dataset.lessonUrl}${round.lesson}/check/`;
     links.append(study);
 
     const nav = element('div', 'daily-row daily-review-nav');
@@ -251,7 +261,6 @@ export async function mountDaily(root: HTMLElement) {
     clearScenes();
     clearKeyHandler();
     clearCountdown();
-    root.removeAttribute('data-summary-view');
     const round = rounds[index];
     const slots = tries(round);
     drawTrack(index);
@@ -290,7 +299,6 @@ export async function mountDaily(root: HTMLElement) {
     );
     feedback.setAttribute('role', 'status');
     const pips = element('span', 'daily-pips');
-    tip.append(feedback, pips, hint);
 
     const keyHintText =
       round.kind === 'look'
@@ -300,9 +308,10 @@ export async function mountDaily(root: HTMLElement) {
           : round.kind === 'bug'
             ? 'Keys: 1–4 pick line · H hint'
             : 'Key: H hint';
-    const keyHint = element('p', 'daily-keys-note', keyHintText);
+    const keyHint = element('span', 'daily-keys-note', keyHintText);
+    tip.append(feedback, pips, keyHint, hint);
 
-    card.append(top, prompt, body, tip, keyHint);
+    card.append(top, prompt, body, tip);
     stage.replaceChildren(card);
     if (focus) {
       prompt.focus({ preventScroll: true });
@@ -384,6 +393,7 @@ export async function mountDaily(root: HTMLElement) {
         misses++;
         remember();
         chime(0, 0);
+        battle.taunt();
         drawPips();
         feedback.textContent = `Not quite · ${RETRY_POINTS - (hinted ? HINT_COST : 0)} points left`;
         autoOpen = !hint.open;
@@ -408,11 +418,12 @@ export async function mountDaily(root: HTMLElement) {
       }
       const grade = gradeOf(played);
       chime(grade, combo(results));
+      if (played.points) battle.hit(played.points, score(results), combo(results));
+      else battle.miss(score(results));
       setScore(before);
       clearScenes(false);
       drawTrack(index);
       tip.remove();
-      keyHint.remove();
       body
         .querySelectorAll<HTMLButtonElement | HTMLInputElement>('.daily-interact button, .daily-interact input, .daily-pair button, .daily-slider input, .daily-adjust button')
         .forEach((control) => (control.disabled = true));
@@ -441,7 +452,7 @@ export async function mountDaily(root: HTMLElement) {
       next.onclick = () => (last ? summary() : showRound(index + 1));
       nextButton = next;
       const foot = element('div', 'daily-row');
-      foot.append(next, element('span', 'daily-note', 'Press Enter'));
+      foot.append(next, element('span', 'daily-keys-note', 'Press Enter'));
       result.append(links, foot);
       card.append(result);
       verdict.focus({ preventScroll: true });
@@ -456,11 +467,11 @@ export async function mountDaily(root: HTMLElement) {
     clearScenes(true);
     clearKeyHandler();
     clearCountdown();
-    root.setAttribute('data-summary-view', '');
     intro();
     drawTrack(-1);
     drawArchive();
     const points = score(results);
+    battle.reset(points, true);
     const late = !!days[day]?.late;
     const { played, winRate, average, current, best, distribution } = stats(days, today);
     const card = element('article', 'daily-round daily-summary');
@@ -474,7 +485,7 @@ export async function mountDaily(root: HTMLElement) {
     const value = element('span', 'daily-total-value');
     total.append(value, element('span', 'daily-total-max', '/' + MAX_POINTS));
     countUp(value, 0, points, String);
-    const title = element('h2', '', points === MAX_POINTS ? 'Perfect run' : points >= WIN ? 'You win' : 'Run complete');
+    const title = element('h2', '', points === MAX_POINTS ? `Perfect run. ${bug.name} is fixed` : points >= WIN ? `${bug.name} is fixed` : `${bug.name} got away`);
     title.tabIndex = -1;
     card.dataset.grade = points === MAX_POINTS ? '2' : points >= WIN ? '1' : '0';
     hero.append(total, title);
@@ -497,33 +508,22 @@ export async function mountDaily(root: HTMLElement) {
       const grade = gradeOf(result);
       const row = element('li');
       row.dataset.grade = String(grade);
-      const bar = element('meter');
-      bar.max = ROUND_POINTS;
-      bar.value = result.points;
-      bar.setAttribute('aria-hidden', 'true');
-      const name = element('span', 'daily-recap-name', `${formats[round.kind][2]} ${formats[round.kind][0]}`);
-      const linksWrap = element('span', 'daily-recap-links');
-      const inspect = button('Review question', 'daily-mini-btn');
-      inspect.onclick = () => reviewRound(i);
-      linksWrap.append(inspect, lessonLink(root, round));
-      if (grade < 2) {
-        const study = element('a', 'daily-study-pill', 'Try recall check →');
-        study.href = `${root.dataset.lessonUrl}${round.lesson}/check/`;
-        linksWrap.append(study);
-      }
-      row.append(
-        name,
+      const review = button('', 'daily-recap-row');
+      review.title = `Review round ${i + 1}`;
+      review.onclick = () => reviewRound(i);
+      review.append(
+        element('span', 'daily-recap-name', formats[round.kind][0]),
+        element('span', 'daily-recap-lesson', round.name),
         squareRow(squares(result, tries(round))),
-        bar,
         element('span', 'daily-recap-points', String(result.points)),
-        linksWrap,
       );
+      row.append(review);
       recap.append(row);
     });
     leftCol.append(recap);
 
     if (!practice) {
-      rightCol.append(shareControls({ rounds, results, day, streak: current, late, url }));
+      rightCol.append(shareControls({ rounds, results, day, bug: bug.name, streak: current, late, url }));
       const metrics = element('dl', 'daily-stats');
       for (const [key, val] of [
         ['Played', played],
@@ -554,7 +554,7 @@ export async function mountDaily(root: HTMLElement) {
         element(
           'p',
           'daily-note',
-          late ? 'Archive runs count toward your stats, not your streak.' : `Finish each day to keep your streak. Score ${WIN} or more to win.`,
+          late ? 'Archive runs count toward your stats, not your streak.' : `Finish each day to keep your streak. Score ${WIN} or more to beat the bug.`,
         ),
       );
     } else {
@@ -583,6 +583,7 @@ export async function mountDaily(root: HTMLElement) {
     again.onclick = () => {
       practice = true;
       results = [];
+      battle.reset(0);
       intro();
       showRound(0);
     };
@@ -604,11 +605,12 @@ export async function mountDaily(root: HTMLElement) {
     else if (day !== today) line.replaceChildren(`Archive · ${shortDate(day)} · Counts toward stats, not streaks · `, back);
     else {
       const streak = stats(days, today).current;
-      line.textContent = `Win with ${WIN}/${MAX_POINTS} · New at 00:00 UTC` + (streak ? ` · ${streak}‑day streak` : '');
+      line.textContent = 'A new bug at 00:00 UTC' + (streak ? ` · ${streak}‑day streak` : '');
     }
   }
   intro();
   drawArchive();
+  battle.reset(score(results));
   if (results.length === rounds.length) summary();
   else showRound(results.length, results.length > 0);
 }

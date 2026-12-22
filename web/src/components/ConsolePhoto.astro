@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { consoleImage } from '../lib/consoles';
+import type { ConsoleRecord } from '../lib/handbook';
+
+interface Props {
+  item: ConsoleRecord;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+}
+
+const { item, widths, sizes, eager = false } = Astro.props;
+const image = consoleImage(item.slug);
+---
+
+<Image
+  src={image}
+  alt={`Photo of the ${item.name}`}
+  widths={widths.filter((width) => width <= image.width)}
+  width={Math.min(widths[widths.length - 1], image.width)}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  quality={84}
+/>

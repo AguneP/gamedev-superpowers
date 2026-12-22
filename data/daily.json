@@ -138,8 +138,8 @@
       "linear",
       "in"
     ],
-    "hint": "Compare the trail marks left at equal time intervals.",
-    "why": "Linear motion covers equal distances in equal times. The other gate starts slowly and accelerates, so its last few marks spread out.",
+    "hint": "Compare the ghost images left at equal time intervals.",
+    "why": "Linear motion covers equal distances in equal times. The other gate starts slowly and accelerates, so its last few images spread out.",
     "source": "https://easings.net/"
   },
   {
@@ -1472,13 +1472,13 @@
   {
     "kind": "look",
     "lesson": "parallax-layers",
-    "prompt": "Which scene uses parallax scrolling to give the mountains and trees depth?",
+    "prompt": "Which scene uses parallax scrolling to give the distance depth?",
     "scene": "parallax",
     "variants": [
       "parallax",
       "flat"
     ],
-    "hint": "Compare how fast the distant mountains move relative to the grass under the runner's feet.",
+    "hint": "Compare how fast the far background moves relative to the ground under the runner's feet.",
     "why": "Scaling background scroll speed by distance (e.g., 0.25× for mountains, 0.55× for trees) creates immediate 2D depth.",
     "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
   },
@@ -1491,7 +1491,7 @@
       "culled",
       "all"
     ],
-    "hint": "Watch the squares outside the cyan view cone and the draw counter at top right.",
+    "hint": "Watch the trees outside the view cone and the draw counter at top right.",
     "why": "Frustum culling tests bounding volumes against the camera's six view planes and skips submitting off-screen objects to the GPU.",
     "source": "https://fgiesen.wordpress.com/2010/10/17/view-frustum-culling/"
   },
@@ -1511,7 +1511,7 @@
   {
     "kind": "look",
     "lesson": "ordered-dithering",
-    "prompt": "Which 4-color ramp uses ordered Bayer dithering to soften the harsh color bands?",
+    "prompt": "Which 4-color sunset uses ordered Bayer dithering to soften the harsh color bands?",
     "scene": "dithering",
     "variants": [
       "bayer",

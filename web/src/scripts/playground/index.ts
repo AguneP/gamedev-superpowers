@@ -1,18 +1,18 @@
 import { LAP, SPEED, autoplayPresses, wrap } from './level';
 import { Runner, type Techniques } from './runner';
-import { Scene, readPalette } from './scene';
+import { loadEngine } from '../pixel-kit';
+import { Scene } from './scene';
 import { mountSession } from './session';
 
 const STEP = 1 / 120;
 const MAX_FRAME = 0.1;
 const MANUAL_TIMEOUT = 5;
-const PIXEL = 2;
 
 const PLAIN: Techniques = { coyote: false, buffer: false, squash: false, particles: false, parallax: false };
 
 interface Lane {
   runner: Runner;
-  scene: Scene;
+  scene?: Scene;
   canvas: HTMLCanvasElement;
   verdict: HTMLElement;
   falls: HTMLElement;
@@ -20,7 +20,6 @@ interface Lane {
 
 export function mountPlayground(root: HTMLElement) {
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
-  const palette = readPalette(root);
   const switches = [...root.querySelectorAll<HTMLInputElement>('[data-technique]')];
   const techniques = { ...PLAIN };
   const pauseButton = find<HTMLButtonElement>('[data-pause]');
@@ -31,7 +30,6 @@ export function mountPlayground(root: HTMLElement) {
     const canvas = element.querySelector('canvas')!;
     return {
       runner: new Runner(element.dataset.lane === 'plain' ? PLAIN : techniques),
-      scene: new Scene(canvas, palette),
       canvas,
       verdict: element.querySelector('[data-verdict]')!,
       falls: element.querySelector('[data-falls]')!,
@@ -43,20 +41,14 @@ export function mountPlayground(root: HTMLElement) {
   let manualTime = 0;
   let paused = false;
   let visible = false;
+  let ready = false;
+  let loading = false;
   let frame = 0;
   let previous = 0;
   let accumulator = 0;
 
   const syncTechniques = () => {
     for (const input of switches) techniques[input.dataset.technique as keyof Techniques] = input.checked;
-  };
-
-  const resize = () => {
-    for (const { canvas, scene } of lanes) {
-      const { clientWidth, clientHeight } = canvas;
-      if (!clientWidth) continue;
-      scene.resize(Math.ceil(clientWidth / PIXEL), Math.ceil(clientHeight / PIXEL));
-    }
   };
 
   const autoplayPressed = (from: number, to: number) =>
@@ -73,7 +65,7 @@ export function mountPlayground(root: HTMLElement) {
 
   const draw = () => {
     for (const { runner, scene, verdict, falls } of lanes) {
-      scene.draw(runner, distance);
+      scene?.draw(runner, distance);
       const text = runner.verdict?.text ?? '';
       if (verdict.textContent !== text) {
         verdict.textContent = text;
@@ -94,7 +86,7 @@ export function mountPlayground(root: HTMLElement) {
 
   const updateLoop = () => {
     cancelAnimationFrame(frame);
-    if (paused || !visible) return;
+    if (paused || !visible || !ready) return;
     previous = performance.now();
     frame = requestAnimationFrame(tick);
   };
@@ -126,14 +118,23 @@ export function mountPlayground(root: HTMLElement) {
 
   mountSession(root, syncTechniques);
   syncTechniques();
-  resize();
-  draw();
-  new ResizeObserver(() => {
-    resize();
+
+  const load = async () => {
+    const { U, art } = await loadEngine();
+    for (const lane of lanes) lane.scene = new Scene(lane.canvas, U);
+    // The first drawing asks for the art.
     draw();
-  }).observe(stage);
+    await art.settled();
+    ready = true;
+    draw();
+    updateLoop();
+  };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible && !loading) {
+      loading = true;
+      load().catch(console.error);
+    }
     updateLoop();
-  }).observe(stage);
+  }, { rootMargin: '200px' }).observe(stage);
 }

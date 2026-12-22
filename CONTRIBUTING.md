@@ -44,6 +44,8 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/src/generated/
 | `data/symptoms.json` | The symptom pages of the `gamedev` skill and the website. `match` and `skip` are patterns that pick lesson symptoms, and `check` says what to look at first |
 | `data/skills.json` | Which `data/verify` recipe pages check the lessons of each chapter |
 | `data/cases.json` | Case studies from shipped games, linked to lessons |
+| `data/consoles.json` | The consoles on `/consoles/`: maker, release dates, hardware, later models, lessons and sources. Leave out a fact you have no source for. Each console needs a source besides Wikipedia: a manual, a patent, the maker or a museum |
+| `data/console-photos.json` | The Wikimedia Commons photo of each console. `tools/consoles.py` fetches it and fills in the author and license |
 | `data/library.json` | Curated books that lessons cite |
 | `data/builds.json` | The from-scratch projects on `/build/` and in the `gamedev` skill: steps, each with a check, lessons and sources |
 | `data/verify/` | The `game-verify` skill as it ships: measurement recipes (`*.md`) and the per-engine pages under `data/verify/engines/` |

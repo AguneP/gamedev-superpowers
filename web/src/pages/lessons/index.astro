@@ -1,69 +1,140 @@
 ---
-// Course and Study Path are merged into one unified Learn hub at /learn/.
-// This route redirects visitors to /learn/?view=all (or /learn/#<chapter> when a hash is set)
-// while keeping a clean static fallback for crawlers and no-JS browsers.
+// Every lesson on one page: a map to walk through, or a list with search and filters. Without JavaScript it is the list.
+import LessonRow from '../../components/LessonRow.astro';
 import Base from '../../layouts/Base.astro';
-import { courseChapters, totals } from '../../lib/handbook';
-import { lessonPageUrl, url } from '../../lib/site';
+import { courseChapters, courseOrder, totals } from '../../lib/handbook';
+import { areas } from '../../lib/learn';
+import { buildPageUrl, lessonPageUrl } from '../../lib/site';
+import '../../styles/learn.css';
+import '../../styles/lesson-map.css';
 
-const learnAll = url('learn/?view=all');
+const numberOf = new Map(courseOrder.map((lesson, index) => [lesson, index + 1]));
 ---
 
 <Base
-  title="Learn game development: all lessons | GameDev Superpowers"
-  description={`All ${totals.lessons} interactive game engineering lessons across ${courseChapters.length} chapters now live in the unified Learn hub.`}
+  title="All lessons | GameDev Superpowers"
+  description={`All ${totals.lessons} interactive game development lessons in ${courseChapters.length} chapters on one page. Search them, filter them, or go through them in order.`}
 >
-  <script is:inline define:vars={{ learnBase: url('learn/') }}>
-    const target = location.hash.length > 1 ? `${learnBase}${location.hash}` : `${learnBase}?view=all`;
-    location.replace(target);
-  </script>
+  <div class="lessons-page" data-lesson-list data-view="list">
+    <script is:inline>
+      // The map is drawn by a script, so it is chosen here and the list stays for everyone else.
+      try {
+        if (localStorage.getItem('gds.lessons-view') !== 'list') document.currentScript.parentElement.dataset.view = 'map';
+      } catch {
+        document.currentScript.parentElement.dataset.view = 'map';
+      }
+    </script>
+    <header class="lessons-bar">
+      <div class="container">
+        <h1>All lessons</h1>
+        <span class="learn-meta" data-progress-count={courseOrder.map(({ slug }) => slug).join(' ')}></span>
+        <div class="list-tools" role="search">
+          <label class="list-search">
+            <span class="visually-hidden">Search all lessons</span>
+            <input id="search" type="search" placeholder="Search lessons" autocomplete="off" data-list-search />
+          </label>
+          <label class="list-jump">
+            <span class="visually-hidden">Jump to a chapter</span>
+            <select data-list-jump>
+              <option value="">Chapter</option>
+              {areas.map((area) => (
+                <optgroup label={area.name}>
+                  {area.chapters.map((chapter) => <option value={chapter.id}>{chapter.title}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <label class="list-filter">
+            <span class="visually-hidden">Level</span>
+            <select data-list-level>
+              <option value="">Any level</option>
+              <option value="intro">Intro</option>
+              <option value="core">Core</option>
+              <option value="deep">Deep</option>
+            </select>
+          </label>
+          <label class="list-filter">
+            <span class="visually-hidden">Show</span>
+            <select data-list-show>
+              <option value="">Show all</option>
+              <option value="todo">Not done</option>
+              <option value="mastered">Mastered</option>
+              <option value="review">To review</option>
+              <option value="deep">Deep dives</option>
+            </select>
+          </label>
+        </div>
+        <div class="view-switch" role="group" aria-label="View">
+          <button type="button" data-view-choice="map">Map</button>
+          <button type="button" data-view-choice="list">List</button>
+        </div>
+      </div>
+    </header>
 
-  <section class="container redirect-fallback">
-    <p class="kicker">Unified learning hub</p>
-    <h1 class="page-title">Course and Study path are now one place</h1>
-    <p class="lead">
-      Redirecting to <a href={learnAll}>Learn (all {totals.lessons} lessons)</a>. Choose an area or browse every chapter below.
-    </p>
-    <ul class="fallback-chapters">
-      {
-        courseChapters.map((chapter) => (
-          <li>
-            <h2><a href={`${url('learn/')}#${chapter.id}`}>{chapter.title}</a></h2>
+    <div class="lesson-map" data-lesson-map></div>
+
+    <div class="container list-layout">
+      <nav class="list-nav" aria-label="Chapters">
+        {areas.map((area) => (
+          <div>
+            <strong>{area.name}</strong>
             <ul>
-              {chapter.lessons.map((lesson) => (
-                <li><a href={lessonPageUrl(lesson.slug)}>{lesson.name}</a></li>
+              {area.chapters.map((chapter) => (
+                <li><a href={`#${chapter.id}`} data-chapter-link={chapter.id}>{chapter.title} <small>{chapter.lessons.length}</small></a></li>
               ))}
             </ul>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+          </div>
+        ))}
+      </nav>
+
+      <div class="list-main">
+        <p class="learn-actions">
+          <a class="cta-primary" href={lessonPageUrl(courseOrder[0].slug)} data-course-start><span>Go through them in order</span> <span aria-hidden="true">→</span></a>
+          <span class="learn-meta" role="status" data-list-count></span>
+        </p>
+
+        {areas.map((area) => (
+          <section class="list-area" data-list-area aria-label={area.name}>
+            <h2>{area.name}</h2>
+            {area.chapters.map((chapter) => (
+              <section
+                class="list-chapter"
+                id={chapter.id}
+                data-list-chapter
+                data-id={chapter.id}
+                data-title={chapter.title}
+                data-area={area.name}
+                data-theme={chapter.place}
+                aria-labelledby={`${chapter.id}-title`}
+              >
+                <header>
+                  <h3 id={`${chapter.id}-title`}>{chapter.title}</h3>
+                  <span data-progress-count={chapter.lessons.map(({ slug }) => slug).join(' ')}></span>
+                </header>
+                <ol class="lesson-rows">
+                  {chapter.lessons.map((lesson) => <LessonRow lesson={lesson} number={numberOf.get(lesson)!} searchable />)}
+                </ol>
+                {chapter.capstone && (
+                  <p class="list-project" data-list-project>
+                    Use it in a project: <a href={buildPageUrl(chapter.capstone.slug)}>{chapter.capstone.name}</a>
+                  </p>
+                )}
+              </section>
+            ))}
+          </section>
+        ))}
+
+        <div class="list-empty" data-list-empty hidden>
+          <p>No lesson matches.</p>
+          <button type="button" class="cta-secondary" data-list-clear>Clear the filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </Base>
 
-<style>
-  .redirect-fallback {
-    display: grid;
-    gap: var(--space-5);
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-8);
-  }
+<script>
+  import { mountLessonList } from '../../scripts/lesson-list';
 
-  .fallback-chapters {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-min)), 1fr));
-    gap: var(--space-5);
-  }
-
-  .fallback-chapters h2 {
-    margin-bottom: var(--space-2);
-    font-size: var(--text-title);
-  }
-
-  .fallback-chapters ul {
-    display: grid;
-    gap: var(--space-1);
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-</style>
+  mountLessonList(document.querySelector<HTMLElement>('[data-lesson-list]')!);
+</script>

@@ -1,0 +1,110 @@
+/* Answer buttons. */
+.check-choices {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check-choices .check-choice {
+  display: grid;
+  grid-template-columns: var(--size-choice-key) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-snug);
+  text-align: left;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.check-choices .check-choice:hover:enabled {
+  border-color: var(--stage, var(--color-accent));
+  background: var(--color-surface-raised);
+  transform: translateY(calc(-1 * var(--size-hairline)));
+}
+
+.check-choices .check-choice:disabled {
+  cursor: default;
+}
+
+.check-choices .check-choice:disabled:not([data-result]) {
+  opacity: 0.5;
+}
+
+.check-choices .check-choice[data-result='right'] {
+  border-color: var(--color-positive);
+  background: var(--color-positive-soft);
+}
+
+.check-choices .check-choice[data-result='miss'] {
+  border-color: var(--color-negative);
+  background: var(--color-negative-soft);
+}
+
+.check-choices .choice-key {
+  display: grid;
+  place-items: center;
+  width: var(--size-choice-key);
+  height: var(--size-choice-key);
+  padding: 0;
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-mark);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-strong);
+}
+
+.check-choices .check-choice:hover:enabled .choice-key {
+  border-color: var(--stage, var(--color-accent));
+  color: var(--stage, var(--color-accent));
+}
+
+.check-choices .check-choice[data-result='right'] .choice-key {
+  border-color: var(--color-positive);
+  background: var(--color-positive);
+  color: var(--color-on-fill);
+}
+
+.check-choices .check-choice[data-result='miss'] .choice-key {
+  border-color: var(--color-negative);
+  background: var(--color-negative);
+  color: var(--color-on-fill);
+}
+
+.check-choices .choice-marker {
+  align-self: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-strong);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.check-choices .choice-marker:empty {
+  display: none;
+}
+
+.check-choices .check-choice[data-result='right'] .choice-marker {
+  color: var(--color-positive);
+}
+
+.check-choices .check-choice[data-result='miss'] .choice-marker {
+  color: var(--color-negative);
+}
+
+@media (width < 35rem) {
+  .check-choices .check-choice {
+    grid-template-columns: var(--size-choice-key) minmax(0, 1fr);
+  }
+
+  .check-choices .choice-marker {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,458 @@
+{
+ "magnavox-odyssey": {
+  "file": "Magnavox-Odyssey-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnavox-Odyssey-Console-Set.jpg"
+ },
+ "home-pong": {
+  "file": "TeleGames-Atari-Pong.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TeleGames-Atari-Pong.jpg"
+ },
+ "channel-f": {
+  "file": "Fairchild-Channel-F.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairchild-Channel-F.jpg"
+ },
+ "rca-studio-ii": {
+  "file": "RCA-Studio-II-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:RCA-Studio-II-FL.jpg"
+ },
+ "color-tv-game": {
+  "file": "Nintendo Color TV game 6 (Cut out).jpg",
+  "author": "User Chapuisat of Flickr, cut out by MagentaGreen",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Color_TV_game_6_(Cut_out).jpg",
+  "white": 215
+ },
+ "atari-2600": {
+  "file": "Atari-2600-Wood-4Sw-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.png"
+ },
+ "odyssey-2": {
+  "file": "Magnavox-Odyssey-2-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnavox-Odyssey-2-Console-Set.jpg"
+ },
+ "microvision": {
+  "file": "Milton-Bradley-Microvision-Handheld-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Milton-Bradley-Microvision-Handheld-FL.jpg"
+ },
+ "intellivision": {
+  "file": "Intellivision-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Intellivision-Console-Set.png"
+ },
+ "game-and-watch": {
+  "file": "Game-and-watch-ball.png",
+  "author": "masatsu",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-and-watch-ball.png"
+ },
+ "arcadia-2001": {
+  "file": "Emerson-Arcadia-2001.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emerson-Arcadia-2001.jpg"
+ },
+ "colecovision": {
+  "file": "ColecoVision-wController-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ColecoVision-wController-L.jpg"
+ },
+ "atari-5200": {
+  "file": "Atari-5200-4-Port-wController-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-wController-L.jpg"
+ },
+ "vectrex": {
+  "file": "Vectrex-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vectrex-Console-Set.jpg"
+ },
+ "sg-1000": {
+  "file": "Sega-SG-1000-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-SG-1000-Console-Set.jpg"
+ },
+ "nes": {
+  "file": "NES-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png"
+ },
+ "master-system": {
+  "file": "Sega-Master-System-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Master-System-Set.png"
+ },
+ "atari-7800": {
+  "file": "Atari-7800-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-7800-Console-Set.jpg"
+ },
+ "turbografx-16": {
+  "file": "TurboGrafx16-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:TurboGrafx16-Console-Set.jpg"
+ },
+ "genesis": {
+  "file": "Sega-Genesis-Mod1-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod1-Set.png"
+ },
+ "game-boy": {
+  "file": "Game-Boy-FL.png",
+  "author": "Evan-Amos, background removed on Commons",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png"
+ },
+ "atari-lynx": {
+  "file": "Atari-Lynx-I-Handheld.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-Lynx-I-Handheld.jpg"
+ },
+ "snes": {
+  "file": "SNES-Mod1-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.png"
+ },
+ "neo-geo": {
+  "file": "Neo-Geo-AES-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Neo-Geo-AES-Console-Set.png"
+ },
+ "game-gear": {
+  "file": "Sega-Game-Gear-WB.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-WB.png"
+ },
+ "cd-i": {
+  "file": "CD-i-910-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:CD-i-910-Console-Set.jpg"
+ },
+ "3do": {
+  "file": "3DO-FZ1-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:3DO-FZ1-Console-Set.jpg"
+ },
+ "amiga-cd32": {
+  "file": "Amiga-CD32-wController-L-TRSP.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Amiga-CD32-wController-L-TRSP.png"
+ },
+ "atari-jaguar": {
+  "file": "Atari-Jaguar-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-Jaguar-Console-Set.png"
+ },
+ "saturn": {
+  "file": "Sega-Saturn-Console-Set-Mk1.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png"
+ },
+ "playstation": {
+  "file": "PSX-Console-wController.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PSX-Console-wController.png"
+ },
+ "pc-fx": {
+  "file": "PC-FX-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PC-FX-Console-Set.jpg"
+ },
+ "virtual-boy": {
+  "file": "Virtual-Boy-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Virtual-Boy-Set.png"
+ },
+ "pippin": {
+  "file": "Pippin-Atmark-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pippin-Atmark-Console-Set.jpg"
+ },
+ "nintendo-64": {
+  "file": "Nintendo-64-wController-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-64-wController-L.jpg"
+ },
+ "game-com": {
+  "file": "Tiger-Game-Com-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg"
+ },
+ "game-boy-color": {
+  "file": "Nintendo-Game-Boy-Color-FL.png",
+  "author": "Evan-Amos, modified by Gunnar.offel",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.png"
+ },
+ "dreamcast": {
+  "file": "Dreamcast-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png"
+ },
+ "wonderswan": {
+  "file": "WonderSwan-Black-Left.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:WonderSwan-Black-Left.jpg"
+ },
+ "neo-geo-pocket-color": {
+  "file": "Neo-Geo-Pocket-Color-Anthra-Left.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Neo-Geo-Pocket-Color-Anthra-Left.jpg"
+ },
+ "playstation-2": {
+  "file": "PS2-Fat-Console-Set.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PS2-Fat-Console-Set.jpg"
+ },
+ "game-boy-advance": {
+  "file": "Nintendo-Game-Boy-Advance-Purple-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Purple-FL.png"
+ },
+ "gamecube": {
+  "file": "GameCube-Console-Set.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:GameCube-Console-Set.png"
+ },
+ "xbox": {
+  "file": "Xbox-Console-wDuke-L.png",
+  "author": "Evan-Amos, background removed on Commons",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox-Console-wDuke-L.png"
+ },
+ "n-gage": {
+  "file": "Nokia-NGage-LL.png",
+  "author": "Evan-Amos",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.png"
+ },
+ "nintendo-ds": {
+  "file": "Nintendo-DS-Fat-Blue.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.png"
+ },
+ "psp": {
+  "file": "PSP-1000.png",
+  "author": "Evan-Amos, edited by Alphathon",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PSP-1000.png"
+ },
+ "xbox-360": {
+  "file": "Xbox-360-Pro-wController.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox-360-Pro-wController.jpg"
+ },
+ "playstation-3": {
+  "file": "Sony-PlayStation-3-CECHA01-wController-L.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sony-PlayStation-3-CECHA01-wController-L.jpg"
+ },
+ "wii": {
+  "file": "Wii-Console.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wii-Console.png"
+ },
+ "nintendo-3ds": {
+  "file": "Nintendo-3DS-AquaOpen.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-3DS-AquaOpen.png"
+ },
+ "playstation-vita": {
+  "file": "PlayStation-Vita-1101-FL.png",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PlayStation-Vita-1101-FL.png"
+ },
+ "wii-u": {
+  "file": "Wii U Console and Gamepad.png",
+  "author": "Takimata, edited by Tokyoship",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wii_U_Console_and_Gamepad.png"
+ },
+ "ouya": {
+  "file": "OUYA-Console-set-h.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:OUYA-Console-set-h.jpg"
+ },
+ "playstation-4": {
+  "file": "PS4-Console-wDS4.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.jpg"
+ },
+ "xbox-one": {
+  "file": "Microsoft-Xbox-One-Console-Set-wKinect.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-Console-Set-wKinect.jpg"
+ },
+ "nintendo-switch": {
+  "file": "Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg"
+ },
+ "xbox-series-x-s": {
+  "file": "Xbox Series X mit Controller (transparent background).png",
+  "author": "Der. Bellemer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png"
+ },
+ "playstation-5": {
+  "file": "Black and white Playstation 5 base edition with controller.png",
+  "author": "Howardcorn33",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_and_white_Playstation_5_base_edition_with_controller.png"
+ },
+ "steam-deck": {
+  "file": "Steam Deck (front).png",
+  "author": "Liam Dawe / GamingOnLinux, edited by VulcanSphere",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png"
+ },
+ "playdate": {
+  "file": "Playdate.png",
+  "author": "Louiemantia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playdate.png"
+ },
+ "nintendo-switch-2": {
+  "file": "Nintendo Switch 2 in Handheld Mode.png",
+  "author": "Crisco 1492",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Handheld_Mode.png"
+ },
+ "rog-xbox-ally": {
+  "file": "ROG Xbox Ally.png",
+  "author": "XBOX 360 ONE",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ROG_Xbox_Ally.png"
+ },
+ "steam-machine": {
+  "file": "Steam machine front.jpg",
+  "outline": [
+   [
+    0.251,
+    0.1708
+   ],
+   [
+    0.5521,
+    0.1264
+   ],
+   [
+    0.824,
+    0.2222
+   ],
+   [
+    0.8479,
+    0.2333
+   ],
+   [
+    0.7615,
+    0.6111
+   ],
+   [
+    0.7583,
+    0.6278
+   ],
+   [
+    0.7531,
+    0.6597
+   ],
+   [
+    0.4771,
+    0.8792
+   ],
+   [
+    0.4677,
+    0.8708
+   ],
+   [
+    0.4615,
+    0.85
+   ],
+   [
+    0.2948,
+    0.5722
+   ]
+  ],
+  "author": "Masem",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Steam_machine_front.jpg"
+ }
+}

@@ -1,7 +1,8 @@
 ---
 import CartridgeFan from './CartridgeFan.astro';
+import ConsoleStack from './ConsoleStack.astro';
 import StudioObject from './StudioObject.astro';
-interface Props { art: 'learn' | 'cases' | 'people' | 'sources' | 'daily'; label: string }
+interface Props { art: 'learn' | 'cases' | 'people' | 'consoles' | 'sources'; label: string }
 const {art, label} = Astro.props;
 ---
 <header class="cover" data-art={art}>
@@ -9,7 +10,7 @@ const {art, label} = Astro.props;
     <p class="issue">{label}</p>
     <slot />
   </div>
-  {art === 'cases' ? <CartridgeFan /> : <StudioObject art={art} eager />}
+  {art === 'cases' ? <CartridgeFan /> : art === 'consoles' ? <ConsoleStack /> : <StudioObject art={art} eager />}
 </header>
 
 <style>
@@ -53,16 +54,14 @@ const {art, label} = Astro.props;
     color: var(--color-text-muted);
     max-width: var(--size-measure);
   }
-  [data-art="daily"] { grid-template-columns: 1fr 23%; padding-block: 0 var(--space-3); }
-  [data-art="daily"] :global(.daily-head) { background: none; padding: 0; }
-  [data-art="daily"] :global(.daily-head h1) { font-size: var(--section-title); }
   [data-art="sources"] { margin-bottom: var(--space-5); }
   @media (width < 46rem) {
-    .cover, [data-art="daily"] { grid-template-columns: 100%; position: relative; padding-top: var(--space-3); }
+    .cover { grid-template-columns: 100%; position: relative; padding-top: var(--space-3); }
     /* No haze on narrow screens: it would sit behind the headline as a grey column. */
     .cover { background: var(--etched) bottom / 100% var(--size-hairline) no-repeat; }
     .cover > div:first-child { gap: var(--space-4); }
     .issue { min-height: min(20vw, var(--space-section)); font-size: var(--text-tiny); max-width: 66%; }
     .cover > :global(:last-child) { position: absolute; width: min(34%,var(--mobile-art)); right: 0; top: 0; }
+    .cover[data-art="consoles"] > :global(:last-child) { width: min(27%,var(--mobile-art)); }
   }
 </style>

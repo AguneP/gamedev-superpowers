@@ -20,7 +20,7 @@ It covers hundreds of game development techniques, from coyote time and hit-stop
 ## Find your way in
 
 - **Something in your game is wrong.** [Symptoms](https://gamedevsuperpowers.com/symptoms/) starts from what you see, such as a stutter, a flicker or a hit with no weight, and leads to the lessons that fix it.
-- **You want the whole craft, in order.** [Learn](https://gamedevsuperpowers.com/learn/) goes chapter by chapter. Each one opens with an idea you can see and feel, and climbs from there.
+- **You want to learn the craft.** [Learn](https://gamedevsuperpowers.com/learn/) offers short paths, or you can build your own. [All lessons](https://gamedevsuperpowers.com/lessons/) has every chapter in order, on one page.
 - **You understand things by making them.** Pick one of the [projects to build from scratch](https://gamedevsuperpowers.com/build/), such as a raycaster, a physics engine or rollback multiplayer. Every step ends in a check.
 - **You want to know who shipped it.** Read the [case studies](https://gamedevsuperpowers.com/case-studies/), each with the problem, the trade-off and the source.
 - **You have five minutes.** [GameDev Daily](https://gamedevsuperpowers.com/daily/) is five new rounds a day: compare two scenes, tune a number, find the bug.
@@ -90,4 +90,4 @@ The site and the plugin are both built from the lessons in [`data/`](data), so o
 
 ## License and credit
 
-[MIT](LICENSE). The fonts keep their own open licenses, which sit next to the font files. The game covers in `web/public/covers/` belong to their publishers, identify the game each case study is about, and are not covered by the MIT license. The plugin format follows [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent; this is an independent project and is not affiliated with it.
+[MIT](LICENSE). The fonts keep their own open licenses, which sit next to the font files. The game covers in `web/public/covers/` belong to their publishers, identify the game each case study is about, and are not covered by the MIT license. The console photos in `web/src/assets/consoles/` come from Wikimedia Commons and keep their own licenses, listed with their authors in `data/console-photos.json`. The plugin format follows [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent; this is an independent project and is not affiliated with it.

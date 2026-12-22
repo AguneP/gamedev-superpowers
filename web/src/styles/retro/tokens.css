@@ -124,6 +124,12 @@
   --duration-tune-in: 430ms;
   --label: clamp(.7rem, .85vw, .84rem);
   --spaced: .13em;
+  --console-stage: radial-gradient(ellipse 75% 80% at 50% 38%, light-dark(#fff, #787c80), light-dark(#e9e6df, #3c3f42) 62%, light-dark(#dad6cd, #2a2c2e));
+  --console-shadow: 0 .6rem .55rem light-dark(#342d2640, #0009);
+  --console-photo: 11rem;
+  --console-photo-large: 24rem;
+  --console-table: 62rem;
+  --console-label: 8rem;
   --pc-size: min(71vw, 99svh, 76rem);
   --floor: light-dark(#7a7a7a5c, #d6d6d63d);
   --mist: light-dark(#76757140, #d3d6d837);
@@ -136,7 +142,15 @@
   --tagline-width: 21em;
   --feature-title: clamp(1.3rem, 1.68vw, 1.65rem);
   --glass-shine: radial-gradient(ellipse 29% 24% at 40% 17%, #ffffff22, transparent);
-  --dock-width: 64rem;
+  --dock-width: 76rem;
+  --dock-info: 15rem;
+  --spill-soften: blur(2.5rem) saturate(1.5);
+  --spill-strength: light-dark(.45, .55);
+  --lamp-out: #0b0c0dc4;
+  --battle-height: 11.5rem;
+  --daily-pair: 50rem;
+  --battle-foe: 18.5rem;
+  --teaser-height: 18rem;
   --dock-height: 5rem;
   --hardware: linear-gradient(150deg, light-dark(#eeeae3,#454749), light-dark(#d4d2cc,#242629) 46%, light-dark(#c8c8c7,#191a1c));
   --keycap: linear-gradient(light-dark(#fffefa,#494b4d),light-dark(#d6d5d1,#2c2e30));
@@ -144,19 +158,7 @@
   --terminal: repeating-linear-gradient(#0001 0 1px, transparent 1px 3px), radial-gradient(ellipse at top,#262728,#141516 85%);
   --terminal-text: #f2eee6;
   --panel-pad: clamp(1rem, 2.4vw, 2rem);
-  --scene-sky-top: #182c32;
-  --scene-sky-high: #4d777b;
-  --scene-sky-low: #8fa9a6;
-  --scene-sky-horizon: #dcd8cc;
-  --scene-sun: #f6f4ec;
-  --scene-grass: #93b98a;
-  --scene-grass-shade: #5f8a5a;
-  --scene-hero-accent: #ff5a4e;
-  --scene-hero-accent-shade: #c42b22;
-  --scene-dust: #e8e4da;
   --scene-camp: linear-gradient(#0c0d0f, #15171a 60%, #1f2226);
-  --scene-ridge-far: #5b776e;
-  --scene-ridge-near: #365358;
 }
 @media (width <= 48rem) {
   :root {
@@ -165,7 +167,7 @@
     --pc-size: min(115vw, 61svh, 41rem);
     --label: .65rem;
     --mast: 3.6rem;
-    --rack: 5.3rem;
+    --rack: 9rem;
     --dock-height: 4.35rem;
   }
 }

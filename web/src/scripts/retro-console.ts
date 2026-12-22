@@ -1,66 +1,90 @@
+import { cartridges, type Cartridge } from './arcade-cartridges';
 import { createLessonPlayer } from './lesson-demo';
 
-type Cartridge = { name: string; slug: string; scripts: string; href: string; action: string };
+const FRAME_MS = 1000 / 60;
+const TIMER_SLACK = 2;
+/** The arcade plays by itself again this long after the last touch. */
+const IDLE_S = 7;
+const TAP_MS = 140;
+const BURST_S = 0.7;
+/** Left alone, every demo shows its trick, then what happens without it, then the trick again. */
+const TOUR: [seconds: number, on: boolean][] = [[6, true], [10.5, false], [15, true]];
+const SECRET = cartridges.length - 1;
+const SPILL_MS = 60;
 
-async function startCartridge({ slug, scripts }: Cartridge) {
+async function insert(cartridge: Cartridge, scripts: string) {
   const buffer = document.createElement('canvas');
-  const { advance, params, input } = await createLessonPlayer(buffer, slug, scripts, 1);
-  const { mouse } = input;
-  const { rate, spread } = params;
+  const player = await createLessonPlayer(buffer, cartridge.slug, scripts, 1);
+  const { input, params, state } = player;
   let burst = 0;
-  let steering = 0;
-  // Show the playable lane at CRT scale. The full lessons include the comparison and graphs.
-  const frames: Record<string, number[]> = {
-    'procedural-animation': [180, 249, 253, 178],
-    'screen-shake': [102, 219, 212, 148],
-    'particle-system': [38, 29, 366, 258],
-    'parallax-layers': [135, 199, 240, 128],
+  let idle = IDLE_S;
+  let trick = true;
+
+  const stick = () => Number(input.keys.has('ArrowRight')) - Number(input.keys.has('ArrowLeft'));
+  const touch = () => {
+    idle = 0;
+    input.auto = false;
   };
-  const [x0, y0, width, height] = frames[slug];
+  const set = (on: boolean) => {
+    trick = on;
+    cartridge.apply?.(player, on);
+  };
+  set(true);
 
-  function point(x: number, y: number) {
-    if (slug === 'procedural-animation' || slug === 'screen-shake') return;
-    mouse.x = x0 + x * width;
-    mouse.y = y0 + y * height;
-    mouse.inside = true;
-    steering = 1.5;
-  }
-
-  function fire() {
-    switch (slug) {
-      case 'procedural-animation':
-        params.rise = params.rise ? 0 : 14;
-        break;
-      case 'screen-shake':
-        mouse.clicked = true;
-        break;
-      case 'particle-system':
-        params.rate = 600;
-        params.spread = 125;
-        burst = .25;
-        break;
-      case 'parallax-layers':
-        point(2, .5);
-        break;
-    }
-  }
-
-  function update(dt: number) {
-    advance(dt);
-    if (mouse.inside && (steering -= dt) <= 0) mouse.inside = false;
-    if (burst > 0 && (burst -= dt) <= 0) Object.assign(params, { rate, spread });
-  }
-  return { buffer, x0, y0, width, height, point, fire, update };
+  return {
+    buffer,
+    params,
+    set,
+    frame: () => cartridge.frame(state),
+    steer(direction: number) {
+      input.keys.delete('ArrowLeft');
+      input.keys.delete('ArrowRight');
+      if (direction) input.keys.add(direction < 0 ? 'ArrowLeft' : 'ArrowRight');
+      if (direction) touch();
+    },
+    press() {
+      touch();
+      burst = 1;
+      input.keys.add('Space');
+      input.pressed.add('Space');
+      cartridge.fire?.(player);
+    },
+    release: () => input.keys.delete('Space'),
+    point(x: number, y: number, down: boolean) {
+      if (cartridge.plays || cartridge.step === undefined) return;
+      Object.assign(input.mouse, { x, y, down, inside: true });
+      idle = 0;
+    },
+    update(dt: number) {
+      const playing = stick() !== 0 || input.keys.has('Space');
+      idle = playing ? 0 : idle + dt;
+      if (idle > IDLE_S) {
+        input.auto = true;
+        input.mouse.inside = input.mouse.down = false;
+      }
+      cartridge.step?.(player, { dt, on: trick, burst, stick: stick() });
+      burst = Math.max(0, burst - dt / BURST_S);
+      player.advance(dt);
+    },
+  };
 }
 
 export function mountConsole(root: HTMLElement) {
-  const demos: Cartridge[] = JSON.parse(root.dataset.cartridges!);
+  const scripts: Record<string, string> = JSON.parse(root.dataset.cartridges!);
+  const lessons = root.dataset.lessons!;
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const machine = find('.machine');
   const stick = find<HTMLButtonElement>('.stick');
   const fire = find<HTMLButtonElement>('.fire');
+  const lamp = find<HTMLButtonElement>('.lamp');
+  const screen = find<HTMLButtonElement>('.screen');
+  const playback = find<HTMLButtonElement>('.playback');
+  const trick = find<HTMLInputElement>('.trick input');
   const hint = find('.hint');
-  const tube = find<HTMLCanvasElement>('canvas').getContext('2d')!;
+  const spill = find<HTMLCanvasElement>('.spill').getContext('2d')!;
+  const tube = find<HTMLCanvasElement>('.tube').getContext('2d')!;
+  const sharpness = tube.canvas.width / 960;
+  tube.scale(sharpness, sharpness);
   // The glass corners come from the projection in media/retro/workstation.py.
   tube.beginPath();
   tube.moveTo(329,109);
@@ -73,21 +97,7 @@ export function mountConsole(root: HTMLElement) {
   tube.lineTo(290,148);
   tube.quadraticCurveTo(293,109,329,109);
   tube.clip();
-  tube.setTransform(1,0,-.045,1,0,0);
-
-  const screen = find<HTMLButtonElement>('.screen');
-  const playback = find<HTMLButtonElement>('.playback');
-  const secret = demos.length - 1;
-  let index = 0;
-  let current: Awaited<ReturnType<typeof startCartridge>> | undefined;
-  let request = 0;
-  let animation = 0;
-  let release = 0;
-  let previous = 0;
-  let elapsed = 0;
-  let visible = false;
-  let paused = false;
-  let cycling = true;
+  tube.transform(1,0,-.045,1,0,0);
 
   // Use the same projection for the picture and the pointer on the tilted glass.
   const glassLeft = 294;
@@ -95,7 +105,20 @@ export function mountConsole(root: HTMLElement) {
   const glassWidth = 398;
   const glassHeight = (u: number) => 276 + 32 * u;
 
-  function paint({ buffer, x0, y0, width, height }: Awaited<ReturnType<typeof startCartridge>>) {
+  let index = 0;
+  let current: Awaited<ReturnType<typeof insert>> | undefined;
+  let request = 0;
+  let animation = 0;
+  let previous = 0;
+  let spilled = 0;
+  let elapsed = 0;
+  let visible = false;
+  let paused = false;
+  let touring = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint() {
+    const { buffer, frame } = current!;
+    const [x0, y0, width, height] = frame();
     // Project narrow strips to follow the perspective of the glass.
     const strips = 40;
     for (let i = 0; i < strips; i++) {
@@ -103,25 +126,37 @@ export function mountConsole(root: HTMLElement) {
       tube.drawImage(buffer, x0 + width * u, y0, width / strips, height,
         glassLeft + glassWidth * u, glassTop, glassWidth / strips + 1, glassHeight(u));
     }
+    const { trick: name } = cartridges[index];
+    tube.font = '13px "Departure Mono", ui-monospace, monospace';
+    const words = `${name} ${trick.checked ? 'ON' : 'OFF'}`.toUpperCase();
+    tube.fillStyle = '#05070bb8';
+    tube.fillRect(glassLeft + 21, glassTop + 19, tube.measureText(words).width + 16, 22);
+    tube.fillStyle = trick.checked ? '#b9f2cf' : '#ff9d92';
+    tube.fillText(words, glassLeft + 29, glassTop + 35);
+    // The light of the screen falls on the wall behind the PC.
+    if (previous - spilled < SPILL_MS) return;
+    spilled = previous;
+    spill.globalAlpha = 0.18;
+    spill.drawImage(buffer, x0, y0, width, height, 0, 0, spill.canvas.width, spill.canvas.height);
   }
 
   function tick(now: number) {
     if (!current || !root.isConnected) return;
     animation = requestAnimationFrame(tick);
-    if (now - previous < 1000/30 - 1 || document.documentElement.hasAttribute('data-zoom')) return;
+    if (now - previous < FRAME_MS - TIMER_SLACK || document.documentElement.hasAttribute('data-zoom')) return;
     const dt = Math.min((now - previous) / 1000, .1);
     previous = now;
     current.update(dt);
-    paint(current);
+    paint();
+    if (!touring || root.matches(':has(.controls:hover, .machine button:hover, :focus-visible)')) return;
     elapsed += dt;
-    if (cycling && elapsed >= 12 && !find('.play').matches(':hover, :focus') && !machine.matches(':focus-within')) {
-      load((index + 1) % secret);
-    }
+    const act = TOUR.find(([until]) => elapsed < until);
+    if (!act) load((index + 1) % SECRET);
+    else if (act[1] !== trick.checked) setTrick(act[1]);
   }
 
-  function syncPlayback() {
+  function sync() {
     cancelAnimationFrame(animation);
-    find('.info .label').textContent = paused ? 'Paused' : index === secret ? 'Bonus demo' : 'Now playing';
     playback.toggleAttribute('data-paused', paused);
     playback.title = paused ? 'Resume demo' : 'Pause demo';
     playback.setAttribute('aria-label', playback.title);
@@ -130,81 +165,140 @@ export function mountConsole(root: HTMLElement) {
     animation = requestAnimationFrame(tick);
   }
 
-  playback.onclick = () => {
-    paused = !paused;
-    syncPlayback();
-  };
-  document.addEventListener('visibilitychange', syncPlayback);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncPlayback();
-  }).observe(screen);
+  /** Someone took over: the demo stays, and a paused one wakes up. */
+  function take() {
+    touring = false;
+    if (!paused) return;
+    paused = false;
+    sync();
+  }
 
-  function press(pose: string) {
-    clearTimeout(release);
-    machine.dataset.input = pose;
-    release = window.setTimeout(() => delete machine.dataset.input, 185);
+  function setTrick(on: boolean) {
+    trick.checked = on;
+    machine.toggleAttribute('data-off', !on);
+    lamp.setAttribute('aria-pressed', String(on));
+    find('.lesson-words').textContent = cartridges[index][on ? 'on' : 'off'];
+    current?.set(on);
   }
-  function play() {
-    press('fire');
-    cycling = false;
-    current?.fire();
-    if (paused) {
-      paused = false;
-      syncPlayback();
-    }
-  }
+
   async function load(slot: number) {
     const id = ++request;
     cancelAnimationFrame(animation);
     current = undefined;
-    delete tube.canvas.dataset.demo;
-    delete tube.canvas.dataset.ready;
     index = slot;
     elapsed = 0;
-    const demo = demos[index];
-    find('.info strong').textContent = demo.name;
-    find<HTMLAnchorElement>('.play').href = demo.href;
-    find('.jump span').textContent = demo.action;
+    const cartridge = cartridges[index];
+    const { slug, name, action, steer, trick: technique } = cartridge;
+    find('.info strong').textContent = name;
+    find('.keys-steer').textContent = steer;
+    find('.keys-fire').textContent = action.toLowerCase();
+    find('.trick-name').textContent = technique;
+    trick.setAttribute('aria-label', technique);
+    find<HTMLAnchorElement>('.play').href = `${lessons}${slug}/`;
+    lamp.title = `${technique}: on or off`;
+    lamp.setAttribute('aria-label', technique);
+    stick.title = `Drag to ${steer}`;
+    stick.setAttribute('aria-label', stick.title);
     for (const button of [fire, screen]) {
-      button.title = demo.action[0].toUpperCase() + demo.action.slice(1);
-      button.setAttribute('aria-label', button.title);
+      button.title = action;
+      button.setAttribute('aria-label', action);
     }
+    setTrick(true);
     try {
-      const player = await startCartridge(demo);
+      const player = await insert(cartridge, scripts[slug]);
       if (id !== request) return;
       current = player;
-      paint(player);
-      tube.canvas.dataset.demo = demo.slug;
+      paint();
       tube.canvas.dataset.ready = '';
-      syncPlayback();
+      sync();
     } catch (error) {
       if (id !== request) return;
-      tube.clearRect(0, 0, tube.canvas.width, tube.canvas.height);
-      find('.info .label').textContent = 'Preview unavailable';
+      tube.clearRect(0, 0, 960, 720);
+      find('.lesson-words').textContent = 'This preview could not load.';
       console.error(error);
     }
   }
-  function step(direction: number, pose = direction < 0 ? 'left' : 'right') {
-    cycling = false;
-    press(pose);
-    load(index === secret ? 0 : (index + direction + secret) % secret);
+
+  const step = (direction: number) => {
+    take();
+    load(index === SECRET ? 0 : (index + direction + SECRET) % SECRET);
+  };
+
+  // ---- hands on the machine ----
+  const pose = (name = '') => {
+    if (name) machine.dataset.input = name;
+    else delete machine.dataset.input;
+  };
+  const steer = (direction: number) => {
+    if (direction) take();
+    pose(direction < 0 ? 'left' : direction > 0 ? 'right' : '');
+    current?.steer(direction);
+  };
+  let tapping = 0;
+  const press = () => {
+    clearTimeout(tapping);
+    take();
+    pose('fire');
+    current?.press();
+  };
+  const release = () => {
+    if (machine.dataset.input === 'fire') pose();
+    current?.release();
+  };
+
+  playback.onclick = () => {
+    paused = !paused;
+    sync();
+  };
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(screen);
+
+  for (const button of [fire, screen]) {
+    button.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      button.setPointerCapture(event.pointerId);
+      point(event);
+      press();
+    });
+    button.addEventListener('lostpointercapture', (event) => {
+      point(event);
+      release();
+    });
+    // Keyboard and assistive activation have no pointer sequence.
+    button.addEventListener('click', (event) => {
+      if (event.detail) return;
+      press();
+      tapping = window.setTimeout(release, TAP_MS);
+    });
   }
-  function toggleSecret() {
-    cycling = false;
-    load(index === secret ? 0 : secret);
-  }
-  find('.power').onclick = toggleSecret;
-  find('.next').onclick = () => step(1, 'next');
-  screen.onclick = fire.onclick = find('.jump').onclick = play;
-  screen.onpointermove = e => {
-    if (paused || !current) return;
+
+  function point(event: PointerEvent) {
+    if (paused || !current || event.currentTarget !== screen) return;
     const bounds = tube.canvas.getBoundingClientRect();
-    const y = (e.clientY - bounds.top) * tube.canvas.height / bounds.height;
-    const x = (e.clientX - bounds.left) * tube.canvas.width / bounds.width;
+    const y = (event.clientY - bounds.top) * 720 / bounds.height;
+    const x = (event.clientX - bounds.left) * 960 / bounds.width;
     const u = (x + .045 * y - glassLeft) / glassWidth;
     const v = (y - glassTop) / glassHeight(u);
-    if (v >= 0 && v <= 1) current.point(u, v);
+    const [x0, y0, width, height] = current.frame();
+    current.point(x0 + u * width, y0 + v * height, event.buttons === 1);
+  }
+  screen.addEventListener('pointermove', point);
+
+  trick.addEventListener('change', () => {
+    take();
+    setTrick(trick.checked);
+  });
+  lamp.onclick = () => {
+    take();
+    setTrick(!trick.checked);
+  };
+  find('.next').onclick = () => {
+    pose('next');
+    setTimeout(() => machine.dataset.input === 'next' && pose(), TAP_MS);
+    step(1);
   };
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-step]')) {
     button.onclick = () => step(Number(button.dataset.step));
@@ -215,55 +309,60 @@ export function mountConsole(root: HTMLElement) {
     key.addEventListener('focus', describe);
   }
 
-  let drag: {id: number; x: number} | undefined;
-  const direction = (x: number) => !drag || Math.abs(x-drag.x)<7 ? 0 : Math.sign(x-drag.x);
+  let grip: { id: number; x: number } | undefined;
   stick.onpointerdown = e => {
     if (!e.isPrimary || e.button !== 0) return;
     stick.setPointerCapture(e.pointerId);
-    drag = {id:e.pointerId, x:e.clientX};
-    clearTimeout(release);
+    grip = { id: e.pointerId, x: e.clientX };
   };
   stick.onpointermove = e => {
-    if (drag?.id !== e.pointerId) return;
-    const dx = direction(e.clientX);
-    machine.dataset.input = dx === 0 ? '' : dx < 0 ? 'left' : 'right';
-  };
-  stick.onpointerup = e => {
-    if (drag?.id !== e.pointerId) return;
-    step(direction(e.clientX) || 1);
-    drag = undefined;
+    if (grip?.id !== e.pointerId) return;
+    const pull = e.clientX - grip.x;
+    steer(Math.abs(pull) < 7 ? 0 : Math.sign(pull));
   };
   stick.onlostpointercapture = () => {
-    if (drag) delete machine.dataset.input;
-    drag = undefined;
+    grip = undefined;
+    steer(0);
   };
-  // Keyboard and assistive activation have no pointer sequence.
-  stick.onclick = e => { if (e.detail === 0) step(1); };
 
   const code = '↑↑↓↓←→←→ba';
-  const keys: Record<string,string> = {ArrowLeft:'←', ArrowRight:'→', ArrowUp:'↑', ArrowDown:'↓'};
+  const arrows: Record<string, string> = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓' };
+  const held = new Set<string>();
+  const steerByKeys = () => steer(Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft')));
   let history = '';
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     const node = e.target;
-    if (!(node instanceof HTMLElement) || (node !== document.body && !root.contains(node))) return;
+    if (!(node instanceof HTMLElement) || (node !== document.body && !machine.contains(node))) return;
     const bounds = machine.getBoundingClientRect();
     if (bounds.bottom < innerHeight * .35 || bounds.top > innerHeight) return;
-    if (e.code === 'Space' && (node === document.body || node.matches('[data-step],.screen,.fire,.jump,.next,.stick'))) {
+    const sideways = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
+    if (e.code === 'Space' && (node === document.body || node.matches('.screen, .fire, .stick'))) {
       e.preventDefault();
-      if (!e.repeat) play();
+      if (!e.repeat) press();
       return;
     }
-    if (keys[e.key] && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || node === stick || history.startsWith('↑'))) e.preventDefault();
+    if (sideways || (arrows[e.key] && history.startsWith('↑'))) e.preventDefault();
     if (e.repeat) return;
-    const input = keys[e.key] ?? e.key.toLowerCase();
-    history = code.startsWith(history + input) ? history + input : input === '↑' ? input : '';
+    const typed = arrows[e.key] ?? e.key.toLowerCase();
+    history = code.startsWith(history + typed) ? history + typed : typed === '↑' ? typed : '';
     if (history === code) {
       history = '';
-      toggleSecret();
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      step(e.key === 'ArrowLeft' ? -1 : 1);
+      take();
+      load(index === SECRET ? 0 : SECRET);
+    } else if (sideways) {
+      held.add(e.key);
+      steerByKeys();
     }
+  });
+  document.addEventListener('keyup', e => {
+    if (e.code === 'Space') release();
+    if (held.delete(e.key)) steerByKeys();
+  });
+  window.addEventListener('blur', () => {
+    held.clear();
+    steer(0);
+    release();
   });
   load(0);
 
@@ -302,7 +401,6 @@ export function mountConsole(root: HTMLElement) {
     display.width = tube.canvas.width;
     display.height = tube.canvas.height;
     const still = display.getContext('2d')!;
-    still.filter = getComputedStyle(tube.canvas).filter;
     still.drawImage(tube.canvas, 0, 0);
     document.body.append(overlay);
     zoom = overlay;

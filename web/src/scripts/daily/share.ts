@@ -1,9 +1,10 @@
 import { dayDate, formats, type Round } from './puzzle';
-import { MAX_POINTS, type Played, score, squares, tries } from './stats';
+import { MAX_POINTS, type Played, score, squares, tries, WIN } from './stats';
 import { element, button } from './ui';
 
 interface Result {
   day: number;
+  bug: string;
   rounds: Round[];
   results: Played[];
   streak: number;
@@ -14,7 +15,7 @@ interface Result {
 const dayLink = (url: string, day: number) => `${url}?day=${day}`;
 
 /** One line per round: emoji, round name, squares (🟥 miss, 🟨 solved with the hint, 🟩 solved, ⬜ unused), points. */
-export function shareText({ day, rounds, results, streak, late, url }: Result) {
+export function shareText({ day, bug, rounds, results, streak, late, url }: Result) {
   const width = Math.max(...rounds.map((r) => formats[r.kind][0].length));
   const slots = Math.max(...rounds.map(tries));
   const lines = rounds.map((round, i) => {
@@ -26,7 +27,7 @@ export function shareText({ day, rounds, results, streak, late, url }: Result) {
   });
   return [
     `GameDev Daily #${day}` + (late ? ` (${dayDate(day)})` : streak > 1 ? ` 🔥${streak}` : ''),
-    `Score: ${score(results)}/${MAX_POINTS}`,
+    `${score(results) >= WIN ? `⚔️ Beat ${bug}` : `👾 ${bug} got away`} · ${score(results)}/${MAX_POINTS}`,
     '',
     ...lines,
     '',

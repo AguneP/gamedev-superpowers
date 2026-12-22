@@ -1,42 +1,56 @@
 ---
 import { url } from '../lib/site';
-import StudioObject from './StudioObject.astro';
 ---
 
 <section class="container section">
-  <div class="teaser">
-    <StudioObject art="daily" />
+  <a class="teaser" href={url('daily/')}>
+    <canvas class="scene" aria-hidden="true"></canvas>
     <div>
       <p class="kicker">GameDev Daily <span data-daily-number></span></p>
-      <h2>Ready for <em>five rounds?</em></h2>
-      <p class="lead">Spot an effect, tune a throw and find a bug. A fresh set arrives every day.</p>
+      <h2>Beat <em data-daily-bug>today’s bug</em></h2>
+      <p class="lead" data-daily-crime>A new one arrives every day.</p>
+      <p class="play">Five rounds to fix it →</p>
     </div>
-    <a href={url('daily/')}>Play today’s set →</a>
-  </div>
+  </a>
 </section>
 
 <script>
+  import { mountBattle } from '../scripts/daily/battle';
+  import { bugOf } from '../scripts/daily/bugs';
   import { dayNumber } from '../scripts/daily/puzzle';
 
-  document.querySelectorAll('[data-daily-number]').forEach((node) => (node.textContent = `#${dayNumber()}`));
+  const day = dayNumber();
+  const bug = bugOf(day);
+  document.querySelectorAll<HTMLElement>('.teaser').forEach((teaser) => {
+    teaser.querySelector('[data-daily-number]')!.textContent = `#${day}`;
+    teaser.querySelector('[data-daily-bug]')!.textContent = bug.name;
+    teaser.querySelector('[data-daily-crime]')!.textContent = bug.crime;
+    mountBattle(teaser.querySelector('canvas')!, bug, () => {});
+  });
 </script>
 
 <style>
   .teaser {
     display: grid;
-    grid-template-columns: 24% 1fr auto;
+    grid-template-columns: 1.3fr 1fr;
     align-items: center;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    border-block: var(--size-hairline) solid var(--glass-edge);
-    background: radial-gradient(ellipse 25% 70% at 14% 50%, var(--mist), transparent);
+    overflow: hidden;
+    border: var(--size-hairline) solid var(--glass-edge);
+    border-radius: var(--console-radius);
+    background: var(--glass);
+    box-shadow: var(--glass-depth);
+    color: var(--color-text);
+    text-decoration: none;
   }
+  .teaser .scene { position: static; height: var(--teaser-height); background: var(--demo-bg); }
+  .teaser > div { padding: var(--space-6); }
   .teaser .lead { color: var(--color-text-muted); }
   .teaser h2 { font-size: var(--card-title); margin-block: var(--space-2); text-shadow: none; }
-  .teaser :global(.studio-object) { width: 100%; height: auto; }
-  a { font-weight: var(--weight-strong); text-decoration: none; color: var(--signal); }
+  .play { margin-top: var(--space-4); font-weight: var(--weight-strong); color: var(--signal); }
+  .teaser:hover { border-color: var(--signal); }
   @media (width < 50rem) {
-    .teaser { grid-template-columns: 100%; padding: var(--space-5); gap: var(--space-3); }
-    .teaser :global(.studio-object) { width: 42%; }
+    .teaser { grid-template-columns: 100%; }
+    .teaser .scene { height: var(--battle-height); }
+    .teaser > div { padding: var(--space-5); }
   }
 </style>

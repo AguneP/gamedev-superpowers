@@ -182,6 +182,25 @@ for k in cases:
         shells = cover["shells"]
         k["cartridge"] = {"cover": cover["slug"], "shell": shells[talk % len(shells)]}
 
+# Consoles, each with the credit its photo has to show
+consoles = load(D / "consoles.json")
+photos = load(D / "console-photos.json")
+assert len({c["slug"] for c in consoles}) == len(consoles), "Duplicate console slug in data/consoles.json"
+for c in consoles:
+    where = f"data/consoles.json: {c['slug']}"
+    for field in ("name", "maker", "tagline", "text", "released", "specs", "lessons", "refs"):
+        assert c.get(field), f"{where} missing {field}"
+    assert c["kind"] in ("home", "handheld", "hybrid"), f"{where}: unknown kind {c['kind']}"
+    assert not set(c["lessons"]) - slugs, f"{where}: unknown lessons {set(c['lessons']) - slugs}"
+    assert any("wikipedia.org" not in r["url"] for r in c["refs"]), f"{where}: add a source besides Wikipedia"
+    photo = photos.get(c["slug"], {})
+    assert photo.get("license"), f"{where}: no photo. Name one in data/console-photos.json and run tools/consoles.py"
+    assert (ROOT / f"web/src/assets/consoles/{c['slug']}.webp").exists(), f"{where}: run tools/consoles.py"
+    c["photo"] = {k: photo[k] for k in ("author", "license", "licenseUrl", "page") if k in photo}
+    for r in c["refs"]:
+        r["check"] = status(r["url"])
+consoles.sort(key=lambda c: min(r["date"] for r in c["released"]))
+
 # Validate questions
 assert slugs == set(questions), "Every lesson needs a question"
 for slug, quiz in questions.items():
@@ -400,6 +419,7 @@ data = {
     "sources": canonical_sources,
     "books": canonical_books,
     "people": canonical_people,
+    "consoles": consoles,
     "built": datetime.date.today().isoformat(),
 }
 
@@ -476,7 +496,8 @@ bad = [
     if r["check"] in ("broken", "unchecked")
 ]
 bad += [(k["game"], k["title"]) for k in cases if k["check"] in ("broken", "unchecked")]
+bad += [(c["name"], r["title"]) for c in consoles for r in c["refs"] if r["check"] in ("broken", "unchecked")]
 print(
     f"{len(concepts)} concepts, {n} references ({len(canonical_sources)} unique sources), "
-    f"{len(library)} books, {len(canonical_people)} people. Unverified: {bad or 'none'}"
+    f"{len(library)} books, {len(canonical_people)} people, {len(consoles)} consoles. Unverified: {bad or 'none'}"
 )

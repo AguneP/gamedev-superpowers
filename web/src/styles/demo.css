@@ -1,4 +1,4 @@
-/* The playable demo: canvas, controls and sliders, built by handbook/demos/runner.js.
+/* The interactive demo: canvas, controls and sliders, built by handbook/demos/runner.js.
    The control styles are scoped to .demo so they do not leak into the rest of the site. */
 
 body.noscroll {
@@ -144,7 +144,7 @@ body.noscroll {
 
 .demo-turn {
   position: absolute;
-  right: var(--space-2);
+  left: var(--space-2);
   bottom: var(--space-2);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-mark);
@@ -156,6 +156,102 @@ body.noscroll {
   pointer-events: none;
   transform: translateY(var(--motion-slide));
   transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+/* Pause one view: a button in the corner of each, over the picture. */
+.demo-views {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+
+.demo-views[data-layout='columns'] {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.demo-views[data-layout='rows'] {
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.demo-views[data-layout='tracks'] {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.demo-views button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  justify-self: end;
+  gap: var(--space-2);
+  min-width: var(--size-control-small);
+  min-height: var(--size-control-small);
+  border: var(--size-hairline) solid var(--color-on-banner-muted);
+  border-radius: var(--radius-full);
+  background: var(--color-scrim);
+  color: var(--color-on-banner);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+  pointer-events: auto;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.demo-views:not([data-layout='tracks']) button {
+  margin: var(--space-3) var(--space-2);
+}
+
+.demo-views[data-layout='tracks'] button {
+  padding-inline: var(--space-3);
+}
+
+.demo-views button:hover {
+  background: var(--color-stage);
+}
+
+.demo-views button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--color-on-banner);
+  color: var(--color-stage);
+}
+
+.demo-pause {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--size-gap);
+  min-height: var(--size-control);
+  border: var(--size-hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.demo-pause:hover {
+  border-color: var(--color-control-line);
+  background: var(--color-surface-raised);
+}
+
+/* A task on the page points at the control it means. */
+.demo [data-point] {
+  border-radius: var(--radius-control);
+  outline: var(--size-focus) solid var(--color-accent);
+  outline-offset: var(--space-2);
+  animation: point-at var(--duration-point) var(--ease-out) 2;
+}
+
+@keyframes point-at {
+  50% {
+    outline-offset: var(--space-4);
+  }
 }
 
 .demo.is-your-turn .demo-turn {
@@ -181,7 +277,7 @@ body.noscroll {
   margin-inline: 0;
 }
 
-/* "Play it yourself": the main call to action of a playable demo. */
+/* "Take control": the main call to action of a demo the visitor can play. */
 .demo-bar [data-a='mode'] {
   display: inline-flex;
   align-items: center;

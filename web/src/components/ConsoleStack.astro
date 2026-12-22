@@ -1,0 +1,58 @@
+---
+import ConsolePhoto from './ConsolePhoto.astro';
+import { consoles } from '../lib/handbook';
+import { consolePageUrl } from '../lib/site';
+
+const items = ['nes', 'playstation', 'game-boy'].map((slug) => consoles.find((item) => item.slug === slug)!);
+---
+
+<div class="stack">
+  {
+    items.map((item) => (
+      <a href={consolePageUrl(item.slug)} aria-label={item.name}>
+        <ConsolePhoto item={item} widths={[240, 480]} sizes="16rem" eager />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .stack {
+    position: relative;
+    aspect-ratio: 4 / 3.4;
+  }
+
+  a {
+    position: absolute;
+    filter: drop-shadow(var(--console-shadow));
+    transition: translate var(--duration-slow) var(--ease-out);
+  }
+
+  a:nth-child(1) {
+    top: 2%;
+    right: 0;
+    width: 74%;
+  }
+
+  a:nth-child(2) {
+    bottom: 4%;
+    left: 0;
+    width: 76%;
+  }
+
+  a:nth-child(3) {
+    right: 0;
+    bottom: 0;
+    width: 32%;
+  }
+
+  a:is(:hover, :focus-visible) {
+    translate: 0 -4%;
+  }
+
+  a :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

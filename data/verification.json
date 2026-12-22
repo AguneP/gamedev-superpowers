@@ -486,13 +486,6 @@
   "blocked": false,
   "page_title": "Spring-It-On: The Game Developer&#39;s Spring-Roll-Call"
  },
- "https://en.wikipedia.org/wiki/The_Illusion_of_Life": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
-  "blocked": true
- },
  "https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html": {
   "ok": true,
   "how": "http",
@@ -1164,13 +1157,6 @@
   "found_title": "Video game loot boxes are linked to problem gambling: Results of a large-scale survey",
   "found_year": 2018,
   "score": 1.0
- },
- "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
-  "blocked": true
  },
  "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine": {
   "ok": true,
@@ -4068,20 +4054,6 @@
   "final": "https://en.wikipedia.org/wiki/Exposure_value",
   "blocked": false,
   "page_title": "Exposure value - Wikipedia"
- },
- "https://en.wikipedia.org/wiki/Candela_per_square_metre": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Candela_per_square_metre",
-  "blocked": true
- },
- "https://en.wikipedia.org/wiki/Lux": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Lux",
-  "blocked": true
  },
  "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html": {
   "ok": true,
@@ -7002,13 +6974,6 @@
   "blocked": false,
   "page_title": "Ditherpunk — The article I wish I had about monochrome image dithering — surma.dev"
  },
- "https://en.wikipedia.org/wiki/Cinepak": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Cinepak",
-  "blocked": true
- },
  "https://www.bartwronski.com/2016/10/30/dithering-part-three-real-world-2d-quantization-dithering/": {
   "ok": true,
   "how": "http",
@@ -7048,13 +7013,6 @@
   "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
   "blocked": false,
   "page_title": "Virtual Texturing in Unreal Engine  | Unreal Engine 5.9 Documentation | Epic Developer Community"
- },
- "https://en.wikipedia.org/wiki/Donkey_Kong_Country": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Donkey_Kong_Country",
-  "blocked": true
  },
  "https://wiki.amplify.pt/index.php?title=Unity_Products:Amplify_Impostors": {
   "ok": true,
@@ -8270,13 +8228,6 @@
   "blocked": false,
   "page_title": null
  },
- "https://en.wikipedia.org/wiki/Ordered_dithering": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Ordered_dithering",
-  "blocked": true
- },
  "https://mmacklin.com/smallsteps.pdf": {
   "ok": true,
   "how": "http",
@@ -8284,13 +8235,6 @@
   "final": "https://mmacklin.com/smallsteps.pdf",
   "blocked": false,
   "page_title": null
- },
- "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering": {
-  "ok": false,
-  "how": "http",
-  "status": 429,
-  "final": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering",
-  "blocked": true
  },
  "https://doi.org/10.1145/1230100.1230119": {
   "ok": false,
@@ -11912,5 +11856,1341 @@
   "final": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/Fairchild_Channel_F": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Fairchild_Channel_F",
+  "blocked": false,
+  "page_title": "Fairchild Channel F - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_2600": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_2600",
+  "blocked": false,
+  "page_title": "Atari 2600 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Vectrex": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Vectrex",
+  "blocked": false,
+  "page_title": "Vectrex - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/pc-engine/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/pc-engine/",
+  "blocked": false,
+  "page_title": "PC Engine / TurboGrafx-16 Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Sega_Genesis": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Sega_Genesis",
+  "blocked": false,
+  "page_title": "Sega Genesis - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_Lynx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_Lynx",
+  "blocked": false,
+  "page_title": "Atari Lynx - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System",
+  "blocked": false,
+  "page_title": "Super Nintendo Entertainment System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/CD-i": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/CD-i",
+  "blocked": false,
+  "page_title": "CD-i - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_Jaguar": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_Jaguar",
+  "blocked": false,
+  "page_title": "Atari Jaguar - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/3DO": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/3DO",
+  "blocked": false,
+  "page_title": "3DO - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/neogeo/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/neogeo/",
+  "blocked": false,
+  "page_title": "Neo Geo Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Sega_Saturn": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Sega_Saturn",
+  "blocked": false,
+  "page_title": "Sega Saturn - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/game-boy/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/game-boy/",
+  "blocked": false,
+  "page_title": "Game Boy / Color Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Virtual_Boy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Virtual_Boy",
+  "blocked": false,
+  "page_title": "Virtual Boy - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PC-FX": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PC-FX",
+  "blocked": false,
+  "page_title": "PC-FX - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/master-system/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/master-system/",
+  "blocked": false,
+  "page_title": "Sega Master System Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/mega-drive-genesis/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
+  "blocked": false,
+  "page_title": "Mega Drive / Genesis Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/dreamcast/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/dreamcast/",
+  "blocked": false,
+  "page_title": "Dreamcast Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_2",
+  "blocked": false,
+  "page_title": "PlayStation 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/GameCube": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/GameCube",
+  "blocked": false,
+  "page_title": "GameCube - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/virtual-boy/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/virtual-boy/",
+  "blocked": false,
+  "page_title": "Virtual Boy Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/sega-saturn/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/sega-saturn/",
+  "blocked": false,
+  "page_title": "Sega Saturn Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_DS",
+  "blocked": false,
+  "page_title": "Nintendo DS - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/xbox-360/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/xbox-360/",
+  "blocked": false,
+  "page_title": "Xbox 360 Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/xbox/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/xbox/",
+  "blocked": false,
+  "page_title": "Xbox Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/wii/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/wii/",
+  "blocked": false,
+  "page_title": "Wii Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/nintendo-3ds/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nintendo-3ds/",
+  "blocked": false,
+  "page_title": "Nintendo 3DS Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/wiiu/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/wiiu/",
+  "blocked": false,
+  "page_title": "Wii U Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_Vita": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_Vita",
+  "blocked": false,
+  "page_title": "PlayStation Vita - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/gamecube/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/gamecube/",
+  "blocked": false,
+  "page_title": "GameCube Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-portable/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-portable/",
+  "blocked": false,
+  "page_title": "PlayStation Portable (PSP) Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/game-boy-advance/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/game-boy-advance/",
+  "blocked": false,
+  "page_title": "Game Boy Advance Architecture | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-vita/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-vita/",
+  "blocked": false,
+  "page_title": "PlayStation Vita Architecture (Part 1) | A Practical Analysis"
+ },
+ "https://www.copetti.org/writings/consoles/nintendo-ds/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/nintendo-ds/",
+  "blocked": false,
+  "page_title": "Nintendo DS Architecture | A Practical Analysis"
+ },
+ "https://en.wikipedia.org/wiki/Ouya": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Ouya",
+  "blocked": false,
+  "page_title": "Ouya - Wikipedia"
+ },
+ "https://www.copetti.org/writings/consoles/playstation-3/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.copetti.org/writings/consoles/playstation-3/",
+  "blocked": false,
+  "page_title": "PlayStation 3 Architecture | A Practical Analysis"
+ },
+ "https://sonyinteractive.com/en/our-company/business-data-sales/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sonyinteractive.com/en/our-company/business-data-sales/",
+  "blocked": false,
+  "page_title": "Sony Interactive Entertainment Business Data &amp; Sales"
+ },
+ "https://en.wikipedia.org/wiki/Steam_Deck": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Steam_Deck",
+  "blocked": false,
+  "page_title": "Steam Deck - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Playdate_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Playdate_(console)",
+  "blocked": false,
+  "page_title": "Playdate (console) - Wikipedia"
+ },
+ "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/",
+  "blocked": false,
+  "page_title": "Nintendo Switch 2 Tech Specs - Nintendo US"
+ },
+ "https://play.date/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://play.date/",
+  "blocked": false,
+  "page_title": "Playdate"
+ },
+ "https://www.steamdeck.com/en/tech": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.steamdeck.com/en/tech",
+  "blocked": false,
+  "page_title": "Steam Deck :: Tech Specs"
+ },
+ "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+  "blocked": false,
+  "page_title": "IR Information : Sales Data - Dedicated Video Game Sales Units"
+ },
+ "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+  "blocked": false,
+  "page_title": "Unveiling New Details of PlayStation 5: Hardware Technical Specs [UPDATED] &#8211; PlayStation.Blog"
+ },
+ "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit",
+  "blocked": false,
+  "page_title": "The Animator's Survival Kit - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Intellivision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Intellivision",
+  "blocked": false,
+  "page_title": "Intellivision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Donkey_Kong_Country": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Donkey_Kong_Country",
+  "blocked": false,
+  "page_title": "Donkey Kong Country - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Pong": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Pong",
+  "blocked": false,
+  "page_title": "Pong - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/RCA_Studio_II": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/RCA_Studio_II",
+  "blocked": false,
+  "page_title": "RCA Studio II - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Ordered_dithering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Ordered_dithering",
+  "blocked": false,
+  "page_title": "Ordered dithering - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering",
+  "blocked": false,
+  "page_title": "Floyd–Steinberg dithering - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Microvision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Microvision",
+  "blocked": false,
+  "page_title": "Microvision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_&_Watch": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_&_Watch",
+  "blocked": false,
+  "page_title": "Game &amp; Watch - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/The_Illusion_of_Life": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
+  "blocked": false,
+  "page_title": "Disney Animation: The Illusion of Life - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Color_TV-Game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Color_TV-Game",
+  "blocked": false,
+  "page_title": "Color TV-Game - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_5200": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_5200",
+  "blocked": false,
+  "page_title": "Atari 5200 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+  "blocked": false,
+  "page_title": "Nintendo Entertainment System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Arcadia_2001": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Arcadia_2001",
+  "blocked": false,
+  "page_title": "Arcadia 2001 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/ColecoVision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/ColecoVision",
+  "blocked": false,
+  "page_title": "ColecoVision - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Atari_7800": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_7800",
+  "blocked": false,
+  "page_title": "Atari 7800 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Cinepak": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Cinepak",
+  "blocked": false,
+  "page_title": "Cinepak - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Magnavox_Odyssey": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Magnavox_Odyssey",
+  "blocked": false,
+  "page_title": "Magnavox Odyssey - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2",
+  "blocked": false,
+  "page_title": "Magnavox Odyssey 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/SG-1000": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/SG-1000",
+  "blocked": false,
+  "page_title": "SG-1000 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Master_System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Master_System",
+  "blocked": false,
+  "page_title": "Master System - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Gear": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Gear",
+  "blocked": false,
+  "page_title": "Game Gear - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/TurboGrafx-16": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/TurboGrafx-16",
+  "blocked": false,
+  "page_title": "TurboGrafx-16 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_64": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_64",
+  "blocked": false,
+  "page_title": "Nintendo 64 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_(console)",
+  "blocked": false,
+  "page_title": "PlayStation (console) - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game.com": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game.com",
+  "blocked": false,
+  "page_title": "Game.com - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy",
+  "blocked": false,
+  "page_title": "Game Boy - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Neo_Geo": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Neo_Geo",
+  "blocked": false,
+  "page_title": "Neo Geo - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Dreamcast": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Dreamcast",
+  "blocked": false,
+  "page_title": "Dreamcast - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Apple_Pippin": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Apple_Pippin",
+  "blocked": false,
+  "page_title": "Apple Pippin - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Neo_Geo_Pocket": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket",
+  "blocked": false,
+  "page_title": "Neo Geo Pocket - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Color": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Color",
+  "blocked": false,
+  "page_title": "Game Boy Color - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_(console)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_(console)",
+  "blocked": false,
+  "page_title": "Xbox (console) - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/WonderSwan": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/WonderSwan",
+  "blocked": false,
+  "page_title": "WonderSwan - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/N-Gage_(device)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/N-Gage_(device)",
+  "blocked": false,
+  "page_title": "N-Gage - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Game_Boy_Advance": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Game_Boy_Advance",
+  "blocked": false,
+  "page_title": "Game Boy Advance - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_360": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_360",
+  "blocked": false,
+  "page_title": "Xbox 360 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_Portable": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_Portable",
+  "blocked": false,
+  "page_title": "PlayStation Portable - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_3DS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_3DS",
+  "blocked": false,
+  "page_title": "Nintendo 3DS - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_3",
+  "blocked": false,
+  "page_title": "PlayStation 3 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Wii_U": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Wii_U",
+  "blocked": false,
+  "page_title": "Wii U - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_4",
+  "blocked": false,
+  "page_title": "PlayStation 4 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Wii": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Wii",
+  "blocked": false,
+  "page_title": "Wii - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/ROG_Xbox_Ally": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/ROG_Xbox_Ally",
+  "blocked": false,
+  "page_title": "ROG Xbox Ally - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/PlayStation_5": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PlayStation_5",
+  "blocked": false,
+  "page_title": "PlayStation 5 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_One": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_One",
+  "blocked": false,
+  "page_title": "Xbox One - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Switch_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
+  "blocked": false,
+  "page_title": "Nintendo Switch 2 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Nintendo_Switch": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Nintendo_Switch",
+  "blocked": false,
+  "page_title": "Nintendo Switch - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+  "blocked": false,
+  "page_title": "Xbox Series X and Series S - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Steam_Machine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Steam_Machine",
+  "blocked": false,
+  "page_title": "Steam Machine - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Amiga_CD32": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Amiga_CD32",
+  "blocked": false,
+  "page_title": "Amiga CD32 - Wikipedia"
+ },
+ "http://www.ralphbaer.com/how_video_games.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.ralphbaer.com/how_video_games.htm",
+  "blocked": false,
+  "page_title": "How Video Games invaded the Home TV Set"
+ },
+ "https://www.hagley.org/research/history-hangout-14": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.hagley.org/research/history-hangout-14",
+  "blocked": false,
+  "page_title": "An Oral History of the RCA Studio II Console | Hagley"
+ },
+ "https://www.computerhistory.org/revolution/artifact/190/782": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/revolution/artifact/190/782",
+  "blocked": false,
+  "page_title": "Odyssey video game system - CHM Revolution"
+ },
+ "https://www.thehenryford.org/collections/explore/articles/jerry-lawson-and-the-fairchild-channel-f-video-entertainment-system": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.thehenryford.org/collections/explore/articles/jerry-lawson-and-the-fairchild-channel-f-video-entertainment-system",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/rca/cosmac/COSMAC_VIP_Instruction_Manual_1978.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/rca/cosmac/COSMAC_VIP_Instruction_Manual_1978.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://channelf.se/files/channelf/F8_Guide_to_Programming.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://channelf.se/files/channelf/F8_Guide_to_Programming.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://archive.org/details/studio-ii-service-manual": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/studio-ii-service-manual",
+  "blocked": false,
+  "page_title": "RCA Model 18V100 Studio II Service Manual : RCA Distributor and Special Products Division : Free Download, Borrow, and S"
+ },
+ "https://patents.google.com/patent/US3728480A/en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://patents.google.com/patent/US3728480A/en",
+  "blocked": false,
+  "page_title": "US3728480A - Television gaming and training apparatus \n        - Google Patents"
+ },
+ "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en",
+  "blocked": false,
+  "page_title": "Early Home Video Game History: Making Television Play — Google Arts &amp; Culture"
+ },
+ "https://channelf.se/veswiki/index.php?title=VRAM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://channelf.se/veswiki/index.php?title=VRAM",
+  "blocked": false,
+  "page_title": "VRAM - veswiki"
+ },
+ "https://www.nintendo.co.jp/corporate/en/history/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/corporate/en/history/index.html",
+  "blocked": false,
+  "page_title": "Corporate Information : Company History"
+ },
+ "https://bitsavers.org/components/intel/8048/9800270D_MCS-48_Family_Users_Manual_Jul78.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://bitsavers.org/components/intel/8048/9800270D_MCS-48_Family_Users_Manual_Jul78.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://wiki.intellivision.us/index.php/STIC": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://wiki.intellivision.us/index.php/STIC",
+  "blocked": false,
+  "page_title": "STIC - Intellivision Wiki"
+ },
+ "https://atarihq.com/danb/files/o2doc.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://atarihq.com/danb/files/o2doc.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.qotile.net/minidig/docs/stella.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.qotile.net/minidig/docs/stella.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://archive.org/details/magnavox-odyssey-2-sm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/magnavox-odyssey-2-sm",
+  "blocked": false,
+  "page_title": "Magnavox Odyssey 2 Service Manual : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://www.nintendo.co.jp/hardware/gamewatch/history.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/hardware/gamewatch/history.html",
+  "blocked": false,
+  "page_title": "HISTORY｜ゲーム&amp;ウオッチ スーパーマリオブラザーズ｜任天堂"
+ },
+ "https://archive.org/details/Intellivision_II_Service_Manual_1982_Mattel_US": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/Intellivision_II_Service_Manual_1982_Mattel_US",
+  "blocked": false,
+  "page_title": "Mattel Intellivision: Intellivision II Service Manual (1982)(Mattel)(US) : Free Download, Borrow, and Streaming : Intern"
+ },
+ "https://archive.org/details/Intellivision_Subassembly_Service_Manual_1978_Mattel_US": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/Intellivision_Subassembly_Service_Manual_1978_Mattel_US",
+  "blocked": false,
+  "page_title": "Mattel Intellivision: Intellivision Subassembly Service Manual (1978)(Mattel)(US) : Free Download, Borrow, and Streaming"
+ },
+ "https://patents.google.com/patent/US4359222A/en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://patents.google.com/patent/US4359222A/en",
+  "blocked": false,
+  "page_title": "US4359222A - Hand-held electronic game playing device with replaceable cartridges \n        - Google Patents"
+ },
+ "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en",
+  "blocked": false,
+  "page_title": "Handheld video game system | handheld video game:Microvision Programmable Electronic Game System - Milton Bradley Compan"
+ },
+ "https://www.famitsu.com/news/202307/15309354.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202307/15309354.html",
+  "blocked": false,
+  "page_title": "SC-3000とSG-1000が発売40周年。セガが初めて発売したゲームパソコンと家庭用ゲーム機第1号。斉藤ゆう子さん出演の懐かしいCMを思い出す【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://cvaddict.com/manuals/Colecovision_Technical_Manual.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cvaddict.com/manuals/Colecovision_Technical_Manual.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/",
+  "blocked": false,
+  "page_title": "Color TV Game 6 - Game Console  - Computing History"
+ },
+ "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/signetics/_dataBooks/1982_Signetics_MOS_Microprocessor_Data_Manual.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/signetics/_dataBooks/1982_Signetics_MOS_Microprocessor_Data_Manual.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.famitsu.com/news/202010/06207160.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202010/06207160.html",
+  "blocked": false,
+  "page_title": "ゲームギア発売30周年＆ゲームギアミクロ発売。セガが国産初のカラー液晶搭載の携帯型ゲーム機を発売して大きな話題に。オプションでテレビ視聴も可能だった【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.atariage.com/7800/archives/tech_doc.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.atariage.com/7800/archives/tech_doc.txt",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://orphanedgames.com/DigitalArchaeologyArcadia2001/texts/2001-faq.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://orphanedgames.com/DigitalArchaeologyArcadia2001/texts/2001-faq.htm",
+  "blocked": false,
+  "page_title": "Arcadia 2001 -- FAQ guide"
+ },
+ "https://www.museumofplay.org/blog/the-vectrex-turns-30/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.museumofplay.org/blog/the-vectrex-turns-30/",
+  "blocked": false,
+  "page_title": "The Vectrex Turns 30 - The Strong National Museum of Play"
+ },
+ "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://archive.org/details/sega-sg-1000-ii": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/sega-sg-1000-ii",
+  "blocked": false,
+  "page_title": "Sega SG-1000 II manual : Sega : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://gtoal.com/vectrex/repair/Vectrex-Service_Manual.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gtoal.com/vectrex/repair/Vectrex-Service_Manual.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://archive3do.com/a-general-history-on-the-3do-hardware/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive3do.com/a-general-history-on-the-3do-hardware/",
+  "blocked": false,
+  "page_title": "A General History on The 3DO Hardware &#8211; Welcome to The Visual Archive of The 3DO Hardware/Software/Company"
+ },
+ "https://www.sega.co.jp/en/company/history/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.sega.co.jp/en/company/history/",
+  "blocked": false,
+  "page_title": "HISTORY ｜ SEGA Corporation"
+ },
+ "https://archive.org/details/mc-graw-hill-cd-i-designers-guide": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/mc-graw-hill-cd-i-designers-guide",
+  "blocked": false,
+  "page_title": "McGrawHill - CD-I Designers Guide - Philips CD-i : McGrawHill : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://icdia.co.uk/players/consumer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://icdia.co.uk/players/consumer.html",
+  "blocked": false,
+  "page_title": "The New International CD-i Association"
+ },
+ "https://tidbits.com/1996/04/15/pippin-appears/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://tidbits.com/1996/04/15/pippin-appears/",
+  "blocked": false,
+  "page_title": "Pippin Appears - TidBITS"
+ },
+ "https://www.cs.cmu.edu/~buffa/videogames/3do_faq2.4.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cs.cmu.edu/~buffa/videogames/3do_faq2.4.html",
+  "blocked": false,
+  "page_title": "Michel Buffa's 3DO FAQ WWW page"
+ },
+ "https://fabiensanglard.net/another_world_polygons_Jaguar/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/another_world_polygons_Jaguar/",
+  "blocked": false,
+  "page_title": "The polygons of Another World: Atari Jaguar"
+ },
+ "https://archive.org/details/commodore-amiga-cd-32-developer-notes": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/commodore-amiga-cd-32-developer-notes",
+  "blocked": false,
+  "page_title": "Commodore Amiga CD32 Developer Notes, Revision 3 : Commodore Amiga, inc. : Free Download, Borrow, and Streaming : Intern"
+ },
+ "https://the-gadgeteer.com/1999/03/25/game_com_review/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://the-gadgeteer.com/1999/03/25/game_com_review/",
+  "blocked": false,
+  "page_title": "game.com Review - The Gadgeteer"
+ },
+ "https://game.watch.impress.co.jp/docs/kikaku/2009162.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/kikaku/2009162.html",
+  "blocked": false,
+  "page_title": "【ゲーム＆ウオッチ大ヒット】マンガで振り返るゲーム業界：ゲーム＆ウオッチが発売された日（1980年4月28日） - GAME Watch"
+ },
+ "https://nicole.express/2020/what-did-pcfx-deserve.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nicole.express/2020/what-did-pcfx-deserve.html",
+  "blocked": false,
+  "page_title": "What did we do to deserve the PC-FX? (and the PC-FX GA)"
+ },
+ "https://archive.org/details/jag_v8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/jag_v8",
+  "blocked": false,
+  "page_title": "Atari Jaguar Technical Reference Manual (Revision 8) : Atari : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://www.tomshardware.com/video-games/retro-gaming/apples-pippin-console-launched-30-years-ago-today-shunned-by-the-public-as-too-expensive-and-too-slow-only-42-000-units-were-sold": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/video-games/retro-gaming/apples-pippin-console-launched-30-years-ago-today-shunned-by-the-public-as-too-expensive-and-too-slow-only-42-000-units-were-sold",
+  "blocked": false,
+  "page_title": "Apple’s Pippin console launched 30 years ago today — shunned by the public as too expensive and too slow, only 42,000 un"
+ },
+ "http://trap15.dev/docs/wsman/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://trap15.dev/docs/wsman/",
+  "blocked": false,
+  "page_title": "WSMan rev.7"
+ },
+ "https://archive.org/details/nec-pc-fx": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/nec-pc-fx",
+  "blocked": false,
+  "page_title": "NEC PC-FX manual : NEC Corporation : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://kidscreen.com/1999/06/01/25644-19990601/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://kidscreen.com/1999/06/01/25644-19990601/",
+  "blocked": false,
+  "page_title": "Kidscreen  &raquo; Archive   &raquo; Neo Geo aims to usurp the king of portable players"
+ },
+ "https://artsandculture.google.com/asset/handheld-video-game-console-game-com-handheld-video-game-console/jgHHEuuk16qnzg": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://artsandculture.google.com/asset/handheld-video-game-console-game-com-handheld-video-game-console/jgHHEuuk16qnzg",
+  "blocked": false,
+  "page_title": "Handheld video game console:Game.Com Handheld Video Game Console - Tiger Electronics — Google Arts &amp; Culture"
+ },
+ "https://game.watch.impress.co.jp/docs/news/1096766.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/news/1096766.html",
+  "blocked": false,
+  "page_title": "「セガハードストーリー」、第4回は「ゲームギア」 - GAME Watch"
+ },
+ "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://blogs.microsoft.com/blog/2013/06/10/xbox-one-launch-details-pricing-and-more/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blogs.microsoft.com/blog/2013/06/10/xbox-one-launch-details-pricing-and-more/",
+  "blocked": false,
+  "page_title": "Xbox One launch details, pricing and more - The Official Microsoft Blog"
+ },
+ "https://learn.microsoft.com/en-us/previous-versions/windows/uwp/xbox-apps/system-resource-allocation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/previous-versions/windows/uwp/xbox-apps/system-resource-allocation",
+  "blocked": false,
+  "page_title": "System resources for UWP apps and games on Xbox One - UWP applications | Microsoft Learn"
+ },
+ "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2013/09/04/xbox-one-to-launch-on-november-22-2013-in-13-markets/",
+  "blocked": false,
+  "page_title": "Xbox One to Launch on November 22, 2013 in 13 Markets - XBOX Wire"
+ },
+ "https://www.theregister.com/on-prem/2003/02/27/nokia-n-gage-first-impressions/918944": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.theregister.com/on-prem/2003/02/27/nokia-n-gage-first-impressions/918944",
+  "blocked": false,
+  "page_title": "Nokia N-Gage: First impressions"
+ },
+ "https://www.inside-games.jp/article/2021/06/27/133158.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.inside-games.jp/article/2021/06/27/133158.html",
+  "blocked": false,
+  "page_title": "20年前の「ワンダースワンカラー新作カタログ」が面白い―今更過ぎるけど「おすすめソフト診断」を楽しむ【特集】 | インサイド"
+ },
+ "https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/",
+  "blocked": false,
+  "page_title": "Xbox Series X: A Closer Look at the Technology Powering the Next Generation - XBOX Wire"
+ },
+ "https://www.gsmarena.com/nokia_n_gage-390.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gsmarena.com/nokia_n_gage-390.php",
+  "blocked": false,
+  "page_title": "Nokia N-Gage - Full phone specifications"
+ },
+ "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/",
+  "blocked": false,
+  "page_title": "Xbox Series S and Xbox Series X Launch November 10, Starting at $24.99 a Month with Xbox Game Pass Ultimate and EA Play "
+ },
+ "https://rog.asus.com/au/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://rog.asus.com/au/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/",
+  "blocked": false,
+  "page_title": "ROG XBOX Ally X (2025) | Gaming Handheld PCs｜ROG Australia"
+ },
+ "https://www.tomshardware.com/news/OUYA-Nvidia-Tegra-3-Android-Comsole,16310.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/news/OUYA-Nvidia-Tegra-3-Android-Comsole,16310.html",
+  "blocked": false,
+  "page_title": "Ouya Team Now Working With Nvidia | Tom's Hardware"
+ },
+ "https://www.windowscentral.com/gaming/pc-gaming/xbox-ally-and-xbox-ally-x-preorders-live-price-revealed": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.windowscentral.com/gaming/pc-gaming/xbox-ally-and-xbox-ally-x-preorders-live-price-revealed",
+  "blocked": false,
+  "page_title": "Xbox Ally and Xbox Ally X price and preorders have been revealed | Windows Central"
+ },
+ "https://archive.org/details/nokia-n-gage": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/nokia-n-gage",
+  "blocked": false,
+  "page_title": "Nokia N-Gage Extended User&#039;s Guide : Nokia : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://store.steampowered.com/hardware/steammachine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://store.steampowered.com/hardware/steammachine",
+  "blocked": false,
+  "page_title": "Steam Machine"
+ },
+ "https://www.tomshardware.com/news/xbox-scorpio-engine-soc-details,35282.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/news/xbox-scorpio-engine-soc-details,35282.html",
+  "blocked": false,
+  "page_title": "Microsoft Details Xbox One X Scorpio Engine SoC | Tom's Hardware"
+ },
+ "https://archive.org/details/ouya-manuals": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/ouya-manuals",
+  "blocked": false,
+  "page_title": "Ouya Manuals : Ouya, Inc. : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://www.tomshardware.com/news/xbox-series-s-specs-reveal": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/news/xbox-series-s-specs-reveal",
+  "blocked": false,
+  "page_title": "Xbox Series S Specs: 4 Teraflop GPU, AMD Zen 2 CPU at 3.6 GHz | Tom's Hardware"
+ },
+ "https://icdia.co.uk/docs/mcd212rev0.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://icdia.co.uk/docs/mcd212rev0.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://news.xbox.com/en-us/2025/06/08/xbox-handheld-rog-ally-x-games-showcase/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2025/06/08/xbox-handheld-rog-ally-x-games-showcase/",
+  "blocked": false,
+  "page_title": "ROG Xbox Ally Handhelds Revealed: Experience Clair Obscur: Expedition 33, Gears of War: Reloaded and More - Wherever You"
+ },
+ "https://archive.org/details/GDC2014Santiago": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/GDC2014Santiago",
+  "blocked": false,
+  "page_title": "GDC 2014: Kellee Santiago - &quot;My Year at OUYA: The Ups, Downs and Future of a New Content Platform&quot; : Free Down"
+ },
+ "https://game.watch.impress.co.jp/docs/news/1396491.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/news/1396491.html",
+  "blocked": false,
+  "page_title": "鮮やかなカラーがファンの心を掴んだ「ネオジオポケットカラー」は発売23周年！ - GAME Watch"
+ },
+ "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
+  "blocked": false,
+  "page_title": "2. Hardware-Overview"
  }
 }

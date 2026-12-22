@@ -1,0 +1,572 @@
+---
+import ConsolePhoto from '../../components/ConsolePhoto.astro';
+import StudioCover from '../../components/StudioCover.astro';
+import Base from '../../layouts/Base.astro';
+import { KIND_LABEL, formatBytes, formatSold, generations, releaseYear } from '../../lib/consoles';
+import { consoles, type ConsoleKind, type ConsoleRecord } from '../../lib/handbook';
+import { consolePageUrl, url } from '../../lib/site';
+
+const years = consoles.map(releaseYear);
+const kinds = (Object.keys(KIND_LABEL) as ConsoleKind[]).map((id) => ({
+  id,
+  label: KIND_LABEL[id],
+  count: consoles.filter((item) => item.kind === id).length,
+}));
+
+const filterData = (item: ConsoleRecord) => ({
+  'data-console': item.slug,
+  'data-kind': item.kind,
+  'data-search': [
+    item.name,
+    item.alsoCalled,
+    item.maker,
+    KIND_LABEL[item.kind],
+    releaseYear(item),
+    item.tagline,
+    ...Object.values(item.specs),
+    ...(item.models ?? []).map((model) => model.name),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase(),
+});
+
+const columns = [
+  { id: 'name', label: 'Console' },
+  { id: 'year', label: 'Year' },
+  { id: 'cpu', label: 'Processor', fixed: true },
+  { id: 'ram', label: 'Memory' },
+  { id: 'display', label: 'Picture', fixed: true },
+  { id: 'sold', label: 'Sold' },
+];
+---
+
+<Base
+  title="Video game consoles: years, hardware and specs | GameDev Superpowers"
+  description={`${consoles.length} video game consoles from ${Math.min(...years)} to ${Math.max(...years)} with photos, release dates, hardware specs and sales, and what each one meant for the people making its games.`}
+>
+  <section class="container page" data-consoles-page>
+    <StudioCover art="consoles" label="Consoles">
+      <h1>Know the <em>machine.</em></h1>
+      <p class="lead">
+        Every console sets the rules its games are made under. See what was inside, when it came out, and what developers
+        did about its limits.
+      </p>
+      <ul class="hero-stats" aria-label="Consoles overview">
+        <li><strong>{consoles.length}</strong><span>consoles</span></li>
+        <li><strong>{Math.min(...years)}–{Math.max(...years)}</strong><span>first to latest</span></li>
+        <li><strong>{new Set(consoles.flatMap((item) => item.lessons)).size}</strong><span>lessons linked</span></li>
+      </ul>
+    </StudioCover>
+
+    <nav class="segments" aria-label="Research sections">
+      <a href={url('sources/')}>Papers and talks</a>
+      <a href={url('books/')}>Books</a>
+      <a href={url('case-studies/')}>Case studies</a>
+      <a href={url('people/')}>People</a>
+      <a href={url('consoles/')} aria-current="page">Consoles</a>
+    </nav>
+
+    <div class="controls" role="region" aria-label="Filter consoles">
+      <input
+        class="search-input"
+        type="search"
+        aria-label="Search consoles"
+        placeholder="Search name, maker, year or chip…"
+        autocomplete="off"
+        data-search-input
+      />
+      <div class="pills" role="group" aria-label="Filter by type">
+        <button type="button" class="pill" data-kind-filter="all" aria-pressed="true">All <small>{consoles.length}</small></button>
+        {
+          kinds.map(({ id, label, count }) => (
+            <button type="button" class="pill" data-kind-filter={id} aria-pressed="false">
+              {label} <small>{count}</small>
+            </button>
+          ))
+        }
+      </div>
+      <div class="pills views" role="group" aria-label="View">
+        <button type="button" class="pill" data-view="shelf" aria-pressed="true">Shelf</button>
+        <button type="button" class="pill" data-view="table" aria-pressed="false">Compare</button>
+      </div>
+      <p class="count" role="status" data-count>{consoles.length} consoles</p>
+    </div>
+
+    <p class="empty" data-empty hidden>No console matches. Try a maker, a year or a chip such as “68000”.</p>
+
+    <div class="shelf" data-panel="shelf">
+      {
+        generations.map((generation) => (
+          <section class="generation" data-generation aria-labelledby={`generation-${generation.number}`}>
+            <header>
+              <h2 id={`generation-${generation.number}`}>{generation.name}</h2>
+              <span class="span">{generation.from}–{generation.to}</span>
+              <p>{generation.summary}</p>
+            </header>
+            <ul class="grid">
+              {generation.items.map((item) => (
+                <li {...filterData(item)}>
+                  <a href={consolePageUrl(item.slug)}>
+                    <span class="stage">
+                      <ConsolePhoto item={item} widths={[320, 640]} sizes="(width < 40rem) 45vw, 18rem" eager={generation.number === 1} />
+                    </span>
+                    <span class="meta">{releaseYear(item)} · {item.maker}</span>
+                    <strong>{item.name}</strong>
+                    <span class="tagline">{item.tagline}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="table-scroll" data-panel="table" tabindex="0" role="region" aria-label="Consoles compared" hidden>
+      <table>
+        <thead>
+          <tr>
+            {
+              columns.map(({ id, label, fixed }) => (
+                <th scope="col" aria-sort={id === 'year' ? 'ascending' : undefined}>
+                  {fixed ? label : <button type="button" data-sort={id}>{label}</button>}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            consoles.map((item) => (
+              <tr {...filterData(item)} data-name={item.name} data-year={releaseYear(item)} data-ram={item.ramBytes} data-sold={item.sold?.millions}>
+                <th scope="row"><a href={consolePageUrl(item.slug)}>{item.name}</a></th>
+                <td class="number">{releaseYear(item)}</td>
+                <td>{item.specs.cpu}</td>
+                <td class="number">{item.ramBytes ? formatBytes(item.ramBytes) : '–'}</td>
+                <td>{item.specs.display}</td>
+                <td class="number">{item.sold ? formatSold(item.sold.millions) : '–'}{item.sold?.note && <small>{item.sold.note}</small>}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      A dash means we have no figure with a source. Sales are the maker's own number where it published one.
+    </p>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-consoles-page]')!;
+  const input = root.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const kindButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-kind-filter]')];
+  const viewButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-view]')];
+  const sortButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+  const sections = [...root.querySelectorAll<HTMLElement>('[data-generation]')];
+  const cards = [...root.querySelectorAll<HTMLElement>('li[data-console]')];
+  const body = root.querySelector('tbody')!;
+  const rows = [...body.querySelectorAll<HTMLTableRowElement>('tr')];
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  let kind = 'all';
+
+  const filter = () => {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    for (const item of [...cards, ...rows]) {
+      const { search = '' } = item.dataset;
+      item.hidden = !((kind === 'all' || item.dataset.kind === kind) && terms.every((term) => search.includes(term)));
+    }
+    for (const section of sections) section.hidden = !section.querySelector('li[data-console]:not([hidden])');
+    const visible = cards.filter((card) => !card.hidden).length;
+    empty.hidden = visible > 0;
+    count.textContent = visible === cards.length ? `${visible} consoles` : `${visible} of ${cards.length} consoles`;
+  };
+
+  const press = (buttons: HTMLButtonElement[], active: HTMLButtonElement) =>
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === active)));
+
+  const show = (view: string) => {
+    const button = viewButtons.find((item) => item.dataset.view === view);
+    if (!button) return;
+    press(viewButtons, button);
+    panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== view));
+  };
+
+  const sort = (key: string, descending: boolean) => {
+    // A console without a figure goes last in both directions.
+    const value = (row: HTMLElement) => row.dataset[key];
+    rows.sort((a, b) => {
+      const [left, right] = [value(a), value(b)];
+      if (left === undefined || right === undefined) return Number(left === undefined) - Number(right === undefined);
+      const order = key === 'name' ? left.localeCompare(right) : Number(left) - Number(right);
+      return descending ? -order : order;
+    });
+    body.append(...rows);
+  };
+
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !input.value) return;
+    event.preventDefault();
+    input.value = '';
+    filter();
+  });
+  kindButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      kind = button.dataset.kindFilter!;
+      press(kindButtons, button);
+      filter();
+    }),
+  );
+  viewButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const view = button.dataset.view!;
+      show(view);
+      history.replaceState(null, '', view === 'table' ? '#compare' : location.pathname);
+    }),
+  );
+  sortButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const head = button.closest('th')!;
+      const current = head.getAttribute('aria-sort');
+      // Names and years read best from the start, sizes and sales from the top.
+      const descending = current ? current === 'ascending' : ['ram', 'sold'].includes(button.dataset.sort!);
+      sortButtons.forEach((other) => other.closest('th')!.removeAttribute('aria-sort'));
+      head.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+      sort(button.dataset.sort!, descending);
+    }),
+  );
+  if (location.hash === '#compare') show('table');
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) return;
+    event.preventDefault();
+    input.focus();
+  });
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    max-width: var(--size-wide);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-8);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .hero-stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hero-stats strong {
+    font-family: var(--font-mono);
+    font-size: var(--text-title);
+    font-weight: var(--weight-strong);
+  }
+
+  .hero-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .search-input {
+    flex: 1 1 var(--size-filter-min);
+    max-width: var(--size-filter-max);
+    min-height: var(--size-control);
+    padding: var(--space-2) var(--space-4);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .views {
+    margin-left: auto;
+  }
+
+  .pill {
+    min-height: var(--size-control-small);
+    padding: var(--space-1) var(--space-3);
+    border: var(--size-hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .pill:hover {
+    border-color: var(--color-control-line);
+    color: var(--color-text);
+  }
+
+  .pill[aria-pressed='true'] {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .pill small {
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+  }
+
+  .count,
+  .empty,
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    max-width: var(--size-measure);
+  }
+
+  .shelf {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .shelf[hidden],
+  .generation[hidden],
+  .grid li[hidden] {
+    display: none;
+  }
+
+  .generation {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .generation header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-3);
+    background: var(--etched) bottom / 100% var(--size-hairline) no-repeat;
+  }
+
+  .generation h2 {
+    font: var(--weight-strong) var(--headline-small) / var(--leading-tight) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .span {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .generation header p {
+    flex: 1 1 var(--size-column-min);
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card-min)), 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .grid li {
+    min-width: 0;
+  }
+
+  .grid a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    border-radius: var(--radius-panel);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    height: calc(var(--console-photo) + 2 * var(--space-5));
+    margin-bottom: var(--space-2);
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--console-stage);
+  }
+
+  .stage :global(img) {
+    display: block;
+    width: 100%;
+    height: var(--console-photo);
+    object-fit: contain;
+    filter: drop-shadow(var(--console-shadow));
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+
+  .grid a:is(:hover, :focus-visible) :global(img) {
+    scale: 1.05;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-tiny);
+  }
+
+  .grid strong {
+    font: var(--weight-strong) var(--text-feature) / var(--leading-tight) var(--font-serif);
+    letter-spacing: var(--tracking-heading);
+    transition: color var(--duration-fast);
+  }
+
+  .grid a:hover strong {
+    color: var(--signal);
+  }
+
+  .tagline {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: var(--size-hairline) solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  table {
+    width: 100%;
+    min-width: var(--console-table);
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--size-hairline) solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: var(--color-surface-raised);
+  }
+
+  td {
+    color: var(--color-text-muted);
+  }
+
+  thead th {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  thead button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-weight: var(--weight-strong);
+  }
+
+  thead button::after {
+    content: ' ↕';
+    color: var(--color-text-muted);
+  }
+
+  [aria-sort='ascending'] button::after {
+    content: ' ↑';
+    color: var(--signal);
+  }
+
+  [aria-sort='descending'] button::after {
+    content: ' ↓';
+    color: var(--signal);
+  }
+
+  tbody th {
+    font-weight: var(--weight-strong);
+  }
+
+  tbody th a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  tbody th a:hover {
+    color: var(--signal);
+  }
+
+  .number {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .number small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--text-tiny);
+    white-space: normal;
+  }
+
+  @media (width < 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-3);
+    }
+
+    .stage {
+      height: calc(var(--console-photo) * 0.65 + 2 * var(--space-3));
+      padding: var(--space-3);
+    }
+
+    .stage :global(img) {
+      height: calc(var(--console-photo) * 0.65);
+    }
+
+    .grid strong {
+      font-size: var(--text-title);
+    }
+
+    .views {
+      margin-left: 0;
+    }
+  }
+</style>
