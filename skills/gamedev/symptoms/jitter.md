@@ -14,6 +14,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Vertices jitter when the camera moves: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
+## Where engines come from
+
+- the open world stutters when driving fast: [RAGE: the engine Rockstar built](../lessons/rage-engine-history.md)
+
 ## Game feel
 
 - camera jitters with every small movement: [Camera deadzone](../lessons/camera-deadzone.md)

@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - progress stalls with no way to earn: [Resource flow diagrams (Machinations)](../lessons/resource-flow-diagrams.md)
 
+## What a game is made of
+
+- the game freezes while it waits for input: [Turns, real time and hybrids](../lessons/time-space-and-game-logic.md)
+
 ## Audio
 
 - audio CPU spikes when many emitters are in range: [Voice limiting and priority](../lessons/voice-limiting.md)

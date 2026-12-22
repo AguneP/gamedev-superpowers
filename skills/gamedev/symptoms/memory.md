@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Game runs out of memory when loading the next level; A texture pack fits on disk but exceeds the device memory budget; How many textures fit in memory?: [What fits in a console?](../lessons/hardware-generations.md)
 
+## How play was invented
+
+- the download or memory use is too big: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
+
 ## Retro hardware tricks
 
 - level art does not fit the tile or memory budget; texture memory is dominated by repeated or flat areas: [Tiles, deduplication and tile budgets](../lessons/tile-reuse.md)

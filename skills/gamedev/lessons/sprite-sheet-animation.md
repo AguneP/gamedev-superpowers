@@ -47,3 +47,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [What is a sprite sheet?](https://www.codeandweb.com/what-is-a-sprite-sheet) (CodeAndWeb, 2024). Short visual explanation of sheets vs atlases, trimming and why sheets save memory and draw calls.
 - [Unity Manual — Sprite Editor: slicing](https://docs.unity3d.com/Manual/sprite/sprite-editor/use-editor.html) (Unity, 2024). Grid and automatic slicing with pivot settings.
 - [The Animator's Survival Kit](https://en.wikipedia.org/wiki/The_Animator%27s_Survival_Kit) (Richard Williams, 2001, Timing and spacing; Walks; Runs). The poses of a walk and a run (contact, down, passing, up), and why 12 drawings per second still read as smooth.
+
+Shipped games:
+
+- **Dead Cells**: Model the character roughly in 3D, animate it from key poses, and let a small in-house tool render it at about 50 pixels tall without antialiasing, exporting each frame as a PNG with a normal map for a toon shader. Retiming an attack means moving keys, and new monsters reuse old parts. [Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-)

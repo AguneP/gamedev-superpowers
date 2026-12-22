@@ -14,6 +14,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Rooms behind walls still cost draw calls; Indoor level is slow although I only see one room: [Build and the view through a door](../lessons/build-portals.md)
 
+## How play was invented
+
+- frame time runs out when you look into the distance: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
+
 ## Systems design
 
 - late-game resources grow without bound: [Resource flow diagrams (Machinations)](../lessons/resource-flow-diagrams.md)

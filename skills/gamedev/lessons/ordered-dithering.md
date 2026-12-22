@@ -63,3 +63,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Joel Yliluoma's arbitrary-palette positional dithering algorithm](https://bisqwit.iki.fi/story/howto/dither/jy/) (Joel Yliluoma, 2011). How to do ordered dithering when the palette is not evenly spaced, such as the fixed colors of old consoles, and why it stays stable between frames.
 - [Dither node](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Dither-Node.html) (Unity Technologies, 2024). The built-in screen-space Bayer dither, used both to hide banding and to fake transparency on opaque objects.
 - [Standard Material 3D and ORM Material 3D: Alpha Hash](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) (Godot contributors, 2025). Godot's dithered transparency mode, which is all-or-nothing per pixel but needs no sorting and still casts shadows.
+
+Shipped games:
+
+- **Return of the Obra Dinn**: Map the dither pattern onto a sphere around the camera so that it stays on the scene as the view turns, then threshold at twice the resolution and downsample to control the aliasing. An 8×8 Bayer matrix and 128×128 blue noise serve different surfaces. [Return of the Obra Dinn devlog: dithering](https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742)

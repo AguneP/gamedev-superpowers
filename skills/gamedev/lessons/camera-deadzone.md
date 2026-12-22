@@ -46,3 +46,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Scroll Back: The Theory and Practice of Cameras in Side-Scrollers](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) (Itay Keren, 2015). Taxonomy of 2D camera techniques (camera window, position snapping, platform snapping, lerp smoothing, look-ahead) with GIFs from dozens of games. The written version of the GDC 2015 talk.
 - [Math for Game Programmers: Juicing Your Cameras With Math](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing) (Squirrel Eiserloh, 2016). Smoothing, framing and multi-target cameras that build on a deadzone.
 - [Real-Time Cameras](https://www.sciencedirect.com/book/9780123116345/real-time-cameras) (Mark Haigh-Hutchinson, 2009). A whole book on game cameras (3D and 2D): dead zones, damping, collision, look-at.
+
+Shipped games:
+
+- **Tiny Thor**: The horizontal zone lets small moves pass, and it shifts with facing and speed to show more ahead. Vertically the camera waits for the player to land, unless a high jump or long fall crosses one of two panic lines. [Camera Logic in a 2D Platformer](https://www.gamedeveloper.com/design/camera-logic-in-a-2d-platformer)

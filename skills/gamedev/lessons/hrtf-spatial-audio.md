@@ -51,3 +51,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Steam Audio](https://valvesoftware.github.io/steam-audio/) (Valve, SDK). HRTF binaural rendering, occlusion and propagation for games.
 - [Overwatch: The Elusive Goal: Play by Sound](https://www.gdcvault.com/play/1023010/) (Blizzard Entertainment, GDC 2016). Mixing and spatial cues designed so players can locate threats by ear.
 - [PannerNode.panningModel](https://developer.mozilla.org/en-US/docs/Web/API/PannerNode/panningModel) (MDN, Web Audio). The browser's HRTF and equal-power panners used in this lesson's demo.
+
+Shipped games:
+
+- **Overwatch**: Using the path data built for flying AI, the game compares the walkable route to a sound with the straight line and muffles by the length of the detour: 6 m counts as 30% and 20 m as fully occluded. For direction on headphones it added Dolby Atmos, so players can pick out an enemy above them. [Overwatch - The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA)

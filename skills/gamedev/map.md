@@ -4,10 +4,15 @@ Every lesson by area. A slug is the file `lessons/<slug>.md`.
 
 - **Origins:** `first-video-games`, `spacewar-gravity`, `arcade-hardware`, `hardware-generations`, `tiles-and-sprites`, `mode-7`, `racing-the-beam`
 - **Engines that changed games:** `raycast-rendering`, `build-portals`, `playstation-polygons`, `doom-renderer`, `quake-surface-cache`
+- **Where engines come from:** `what-a-game-engine-does`, `first-game-engines`, `engine-family-trees`, `renderware-and-middleware`, `rage-engine-history`, `unreal-engine-history`, `unity-engine-history`, `godot-engine-history`, `in-house-engines`, `choosing-an-engine`
+- **How play was invented:** `tabletop-roots-of-video-games`, `arcade-grammar-and-constraints`, `genre-inventions-and-design-grammar`, `hardware-limits-as-creative-catalysts`
 - **Game design:** `core-loop-and-verbs`, `mda-framework`, `teaching-through-level-design`, `telegraphing`, `feedback-latency`, `flow-and-difficulty`, `risk-reward`, `reward-schedules`, `player-motivation-sdt`, `dynamic-difficulty-adjustment`, `hicks-law-choice`, `fitts-law`
 - **Game feel:** `what-is-game-feel`, `juice-and-feedback-layers`, `coyote-time`, `screen-shake`, `acceleration-and-friction`, `easing`, `input-buffering`, `invincibility-frames`, `camera-deadzone`, `camera-look-ahead`, `attack-phases-and-cancel-windows`, `jump-arcs-from-height-and-time`, `hit-stop`
 - **Creative craft & ideation:** `toys-and-goals`, `creative-constraints`, `rapid-prototyping`, `combinatorial-ideation`, `emergent-play-systems`, `divergence-and-incubation`, `playtesting-and-kill-your-darlings`
 - **Systems design:** `feedback-loops`, `progression-curves`, `economy-sinks-and-faucets`, `resource-flow-diagrams`, `loot-tables-and-pity`, `damage-formulas`, `stat-modifiers`, `balancing-with-simulation`
+- **Level design:** `level-blockout`, `level-design-principles`, `guiding-with-shape-and-light`, `level-flow`, `encounter-design`, `multiplayer-maps`
+- **Design problems:** `loops-and-arcs`, `optimizing-the-fun-out`, `metrics-driven-balance`, `showing-enemy-intent`, `puzzle-design`, `dark-patterns`, `cursed-design-problems`, `skill-based-matchmaking`
+- **What a game is made of:** `rules-state-and-formal-systems`, `agency-and-meaningful-choices`, `affordances-signifiers-and-mental-models`, `information-uncertainty-and-randomness`, `time-space-and-game-logic`
 - **Visual foundations:** `shape-language`, `silhouette-readability`, `squash-and-stretch`, `value-grouping`, `color-harmony-and-saturation-budgets`, `timing-and-spacing`, `color-value-hierarchy`
 - **2D game art:** `sprite-sheet-animation`, `parallax-layers`, `pixel-scaling`, `palette-ramps`, `subpixel-animation`
 - **Retro hardware tricks:** `pixel-aspect-ratio`, `crt-blending`, `palette-tricks`, `ordered-dithering`, `tile-reuse`, `prerendered-views`
@@ -33,3 +38,4 @@ Every lesson by area. A slug is the file `lessons/<slug>.md`.
 - **GPU programming:** `gpu-architecture`, `compute-shaders`, `webgpu`, `gpu-particles`, `parallel-prefix-sum`, `async-compute`, `gpu-radix-sort`, `gpu-driven-rendering`
 - **Multiplayer:** `authority-models`, `rpc-replication`, `network-interpolation`, `client-prediction`, `tick-rate-bandwidth`, `interest-management`, `state-sync-priority`, `lag-compensation`, `nat-traversal`, `snapshot-delta-compression`, `deterministic-lockstep`, `rollback-netcode`, `server-transfer`, `host-migration`
 - **VR:** `motion-to-photon`, `vr-comfort`, `world-scale-ipd`, `haptics`, `physics-hands`, `vr-ui`, `single-pass-stereo`, `foveated-rendering`, `reprojection`, `vr-frame-budget`
+- **Making the game:** `roles-on-a-game-team`, `scope-and-cutting`, `one-page-design-docs`, `preproduction-first-playable`, `vertical-slice`, `small-mixed-teams`, `fixed-time-variable-scope`

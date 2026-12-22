@@ -66,3 +66,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Temporal Super Resolution in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine) (Epic Games, 2026). Epic's current temporal pipeline: velocity requirements (vertex deformation, translucency), the r.TSR.History.* and r.TSR.Resurrection.* settings, and the r.TSR.Visualize debug views.
 - [Motion vectors in URP](https://docs.unity.com/en-us/engine/6000.0/manual/cameras/urp/motion-vectors/motion-vectors) (Unity, 2026). How URP makes camera and per-object motion vectors, the MotionVectors shader pass, the Mesh Renderer Motion Vectors option and the _MotionVectorTexture you can read from your own passes.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 5 Shading Basics (aliasing and antialiasing); Ch. 12 Image-Space Effects (reprojection)). Textbook treatment of temporal antialiasing and reprojection, including why history is rejected and how motion vectors are built.
+
+Shipped games:
+
+- **INSIDE**: Reproject with a velocity buffer, taking the velocity of the closest sample in a 3×3 neighborhood so that edges move with the object in front. Clip the history color to the colors around the current pixel, and jitter with 16 samples of a Halton (2,3) sequence. [Temporal Reprojection Anti-Aliasing in INSIDE](https://www.youtube.com/watch?v=2XXS5UyNjjU)

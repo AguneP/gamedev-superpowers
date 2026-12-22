@@ -15,6 +15,14 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
 
+## Where engines come from
+
+- buildings and textures pop in late: [RAGE: the engine Rockstar built](../lessons/rage-engine-history.md)
+
+## How play was invented
+
+- things pop in at the far edge: [When limits shape the design](../lessons/hardware-limits-as-creative-catalysts.md)
+
 ## Visual foundations
 
 - Arms disappear against the body: [Silhouette readability](../lessons/silhouette-readability.md)

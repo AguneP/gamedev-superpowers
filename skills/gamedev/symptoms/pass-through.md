@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Ceiling leaks through a doorway: [Inside the DOOM renderer](../lessons/doom-renderer.md)
 
+## What a game is made of
+
+- cheaters see through walls or read the opponent's cards: [Information and randomness](../lessons/information-uncertainty-and-randomness.md)
+
 ## 2D game art
 
 - frames bleed into each other: [Sprite sheet animation](../lessons/sprite-sheet-animation.md)

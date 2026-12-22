@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## How play was invented
+
+- turn order bugs that cannot be reproduced: [From tabletop to code](../lessons/tabletop-roots-of-video-games.md)
+
 ## Game feel
 
 - shake is not frame-rate independent: [Screen shake](../lessons/screen-shake.md)

@@ -72,3 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Master of the Katana: Melee Combat in Ghost of Tsushima](https://gdcvault.com/play/1027019/Master-of-the-Katana-Melee) (Chris Zimmerman (Sucker Punch), 2021). Sucker Punch on building Ghost of Tsushima's melee: commitment, enemy attack timing, and making hard fights readable.
 - [Anatomy of an Enemy Attack in Dark Souls 3](https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3) (Jerry Zhang, 2022). Breaks a Dark Souls 3 enemy attack into anticipation, attack and recovery phases and explains how each gives the player a choice.
 - [Principles of traditional animation applied to 3D computer animation](https://doi.org/10.1145/37402.37407) (John Lasseter, 1987). Anticipation, follow-through and timing from traditional animation; the wind-up and recovery phases are these principles applied to combat.
+
+Shipped games:
+
+- **Ghost of Tsushima**: An enemy's opening attack winds up long enough to react, and follow-ups can be faster because the player is anticipating. One enemy may start winding up while another finishes, as long as the hits land at separate times. [Master of the Katana: Melee Combat in 'Ghost of Tsushima'](https://www.youtube.com/watch?v=1ih5BxnJu2I)

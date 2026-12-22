@@ -10,6 +10,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - Ball sticks to the paddle or hits it several times: [Pong and the hardwired paddle](../lessons/arcade-hardware.md)
 
+## How play was invented
+
+- nobody can say how damage is worked out: [From tabletop to code](../lessons/tabletop-roots-of-video-games.md)
+
 ## Game design
 
 - tutorial completion is high but later deaths cluster on that mechanic: [Teaching through level design](../lessons/teaching-through-level-design.md)
@@ -29,6 +33,14 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - some enemies take 0 damage from fast weapons: [Damage formulas and armor](../lessons/damage-formulas.md)
 - one build hits damage numbers far beyond anything else because multipliers chain: [Stat systems and modifiers](../lessons/stat-modifiers.md)
 - the spreadsheet and the game disagree on a weapon's damage: [Balancing with spreadsheets and simulation](../lessons/balancing-with-simulation.md)
+
+## Level design
+
+- the ambush feels unfair: [Combat encounters](../lessons/encounter-design.md)
+
+## Design problems
+
+- players say the game is unfair or random; players cannot tell why they took damage; players stop planning and attack whatever is nearest: [Showing what will happen next](../lessons/showing-enemy-intent.md)
 
 ## Visual foundations
 

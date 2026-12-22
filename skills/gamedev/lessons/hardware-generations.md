@@ -60,3 +60,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Super Nintendo / Famicom Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/super-nintendo/) (Rodrigo Copetti, Model, WRAM and graphics). Dates the Super Famicom, documents its work RAM and breaks down the F-Zero track effect.
 - [Nintendo 64 Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/nintendo-64/) (Rodrigo Copetti, Model and memory layout). Distinguishes the base CPU-addressable memory from the extra bits used by the graphics hardware.
 - [PlayStation 2 Architecture | A Practical Analysis](https://www.copetti.org/writings/consoles/playstation-2/) (Rodrigo Copetti, Model and Emotion Engine). Dates the Japanese launch and identifies the two banks of main memory.
+
+Shipped games:
+
+- **Crash Bandicoot**: A virtual memory system fitted the levels into RAM, compressors of about 10:1 helped bring 128 MB of level data down to 12, and a custom packer arranged the textures. Characters were mostly shaded polygons without textures, which looked better at their size. [Making Crash Bandicoot – part 3](https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/)

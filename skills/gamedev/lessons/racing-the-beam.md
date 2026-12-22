@@ -56,3 +56,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Racing the Beam: The Atari Video Computer System](https://mitpress.mit.edu/9780262012577/racing-the-beam/) (Nick Montfort, Ian Bogost, 2009, Chapter 2, Combat). How the machine's hardware shaped Combat, the first of six games the book follows.
 - [Atari 2600 Programming for Newbies - Sessions 3 and 6: The TIA and the 6502](https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-03.html) (Andrew Davie, The TIA and the 6502). Works through the three color clocks per CPU cycle and synchronization with WSYNC.
 - [Atari Video Computer System 2600](https://www.ktverkko.fi/~msmakela/8bit/vcs2600.html) (Marko Mäkelä, Internal memory). Identifies the 1977 system and locates its 128 bytes of RAM on the RIOT chip.
+
+Shipped games:
+
+- **Halo 2600**: Most rooms use a two-line kernel. The boss room switches to a one-line kernel, which halves the hero's height and makes the room feel big. Three boss missiles share one hardware missile by taking turns over three frames, and writing HMOVE at cycle 74 removes the black marks at the left edge. [Interview: Ed Fries reveals Halo 2600](https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2)

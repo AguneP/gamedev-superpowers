@@ -64,3 +64,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [MMC5](https://www.nesdev.org/wiki/MMC5) (NESdev Wiki contributors, Extended attribute mode (ExRAM mode 1)). The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number.
 - [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html) (Pierre Vigier, 2019). A working shader version: prepare a grayscale index image, store palettes as rows of a texture and swap them at runtime.
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+
+Shipped games:
+
+- **Diablo**: Render the models into sprite sheets and map them onto a fixed palette: 128 colors for backgrounds and 128 for everything else, arranged in 16-color ramps from dark to light. Lighting becomes a byte lookup, with up to 16 light levels and the upper half of a color's index giving its hue. ['Diablo': A Classic Game Postmortem](https://www.youtube.com/watch?v=VscdPA6sUkc)
+- **Another World**: Draw with polygons, which cover much of the screen with little data, and treat the palette as design work: the first one took a full week, colors serve both scenery and characters (the hero's skin tone is also the sunset), and a special transparency color produces light effects. [Classic Game Postmortem - Another World](https://www.youtube.com/watch?v=JFaOYYSxSEA)

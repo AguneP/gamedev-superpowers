@@ -6,6 +6,14 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## How play was invented
+
+- the AI seems to know where my hidden units are: [From tabletop to code](../lessons/tabletop-roots-of-video-games.md)
+
+## Design problems
+
+- one build or unit is used in every match: [Players optimize the fun out](../lessons/optimizing-the-fun-out.md)
+
 ## Visual foundations
 
 - players attack the friendly NPC: [Shape language](../lessons/shape-language.md)

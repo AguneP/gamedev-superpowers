@@ -6,6 +6,10 @@ Open this page when the symptom could come from several areas and the checks in 
 
 Then match what the user sees to the lines below. More than one can apply. Skip areas the project does not have (no network code, no VR, no physics engine).
 
+## How play was invented
+
+- runs end in seconds and new players quit; a good player can play forever and gets bored: [What the coin slot asked for](../lessons/arcade-grammar-and-constraints.md)
+
 ## Game design
 
 - playtesters ask what they are supposed to be doing: [Core loop and verbs](../lessons/core-loop-and-verbs.md)
@@ -38,6 +42,22 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - players farm the same boss for hours with no reward: [Loot tables and pity systems](../lessons/loot-tables-and-pity.md)
 - one stat dominates every build: [Damage formulas and armor](../lessons/damage-formulas.md)
 - each balance patch introduces a new dominant option: [Balancing with spreadsheets and simulation](../lessons/balancing-with-simulation.md)
+
+## Level design
+
+- players miss the door: [Guiding players with shape and light](../lessons/guiding-with-shape-and-light.md)
+
+## Design problems
+
+- players skip or complain about the same dialogue after every death: [Loops and arcs](../lessons/loops-and-arcs.md)
+- players stop planning and attack whatever is nearest: [Showing what will happen next](../lessons/showing-enemy-intent.md)
+- players stop playing ranked to protect their number: [Skill ratings and matchmaking](../lessons/skill-based-matchmaking.md)
+
+## What a game is made of
+
+- players always pick the same option; players stop reading the options: [Agency and meaningful choices](../lessons/agency-and-meaningful-choices.md)
+- playtesters ask which doors open; players never discover that a move works on an object: [Affordances and signifiers](../lessons/affordances-signifiers-and-mental-models.md)
+- a 90% shot misses and the player quits: [Information and randomness](../lessons/information-uncertainty-and-randomness.md)
 
 ## Visual foundations
 
