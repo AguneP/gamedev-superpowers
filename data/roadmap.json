@@ -780,7 +780,7 @@
       "items": [
         {
           "slug": "composition-and-focal-point",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Composition, focal points, and leading lines",
           "chapter": "art",
@@ -799,7 +799,7 @@
         },
         {
           "slug": "areas-of-rest-and-detail-density",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Detail density, areas of rest, and visual noise",
           "chapter": "art",
@@ -833,7 +833,7 @@
         },
         {
           "slug": "tangents-and-depth-clarity",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Tangents, overlap, and depth readability",
           "chapter": "art",
@@ -848,7 +848,7 @@
         },
         {
           "slug": "scale-proportion-and-consistency",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Scale, proportion, and consistent art direction",
           "chapter": "art",
@@ -863,7 +863,7 @@
         },
         {
           "slug": "lighting-for-readability-and-mood",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Lighting for readability, framing, and mood",
           "chapter": "art",
