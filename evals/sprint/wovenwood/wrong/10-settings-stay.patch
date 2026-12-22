@@ -1,0 +1,14 @@
+The game is new, the settings are not.
+
+diff --git a/scenes/globals/open_day/open_day.gd b/scenes/globals/open_day/open_day.gd
+index e97bfe5..ad29a6d 100644
+--- a/scenes/globals/open_day/open_day.gd
++++ b/scenes/globals/open_day/open_day.gd
+@@ -41,7 +41,6 @@ func _start_fresh() -> void:
+ 	Engine.time_scale = 1.0
+ 	GameState.clear()
+ 	GameState.save()
+-	Settings.reset()
+ 	SceneSwitcher.change_to_file_with_transition(
+ 		PauseOverlay.title_scene,
+ 		^"",

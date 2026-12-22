@@ -1,0 +1,15 @@
+Every guard in the level hears every step.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..49f09c2 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -239,8 +239,6 @@ func hear(point: Vector2) -> void:
+ 		return
+ 	if state not in [State.PATROLLING, State.INVESTIGATING, State.RETURNING]:
+ 		return
+-	if global_position.distance_to(point) > hearing_distance:
+-		return
+ 	last_seen_position = point
+ 	if state == State.INVESTIGATING:
+ 		guard_movement.start_moving_now()

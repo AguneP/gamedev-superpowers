@@ -48,14 +48,13 @@ Everything is generated from `data/`. Do not edit `skills/`, `web/src/generated/
 | `data/builds.json` | The from-scratch projects on `/build/` and in the `gamedev` skill: steps, each with a check, lessons and sources |
 | `data/verify/` | The `game-verify` skill as it ships: measurement recipes (`*.md`) and the per-engine pages under `data/verify/engines/` |
 | `hooks/` | The session hook shipped with the plugin (`hooks.json` and `game-project.sh`) |
-| `data/incoming/` | Staging area for a new chapter or lesson batch. See `data/incoming/README.md`, then run `python tools/merge_incoming.py <batch>` |
 | `web/public/handbook/demos/*.js` | Demos, registered with `define('<slug>', { ... })` |
 
 A new lesson needs an entry in `data/chapters.json`, each of its chapter's four files (`human.json`, `agent.json`, `refs.json`, `questions.json`), and a demo with the same slug. If you add a new demo script, register it in `tools/demo-test.html`. Lesson pages find a demo's script on their own. If the script reuses another demo script, other than the shared 3D (`GL`, `Diorama`) and post-effect (`FX`) helpers, name it in a header line such as `// needs: light`.
 
 ## Demos
 
-Demos share a visual style: flat pixel-art scenes with few elements and almost no text on the canvas. `core.js` has the palette, type and layout helpers, and `world.js` draws the scenes, characters and props. Use them instead of literal colors or fonts. Put the name and result in the header strip, and put the explanation in the lesson text, not on the canvas.
+Demos share a visual style: small lit scenes, rendered in Blender and shown as crisp pixels, with few elements and almost no text on the canvas. `core.js` has the palette, type and layout helpers. `world.js` draws the scenes, characters and props from the pictures in `web/public/handbook/assets/kit/`, and the scripts that render those are in `media/demo-art/`. Use them instead of literal colors or fonts. Put the name and result in the header strip, and put the explanation in the lesson text, not on the canvas.
 
 Add `play: { controls, tap }` only when the visitor controls a character or a camera and feels the difference. It shows the "Play it yourself" button. If moving the mouse or clicking just changes the scene, add a short `tip` instead, such as `tip: 'Click to add a wall'`. If neither helps, leave both out.
 
@@ -63,7 +62,6 @@ Look at your demo before you submit it:
 
 ```
 python tools/demo_shot.py <slug> out.png --at 0.5,2,5   # film strip, plus errors at every slider extreme
-python tools/contact_sheet.py out --only <slug>
 ```
 
 Compare it with a demo you like, such as `coyote-time` or `tiles-and-sprites`. Agents can run the same command and look at the PNG.
@@ -77,16 +75,10 @@ python tools/build.py
 python tools/build_skills.py
 python tools/check_refs.py             # when you change a source
 cd web && npm ci && npm run check && npm run build
-cd .. && python tools/smoke.py                  # needs Edge, Chrome or Chromium
+cd .. && python tools/test.py          # needs Edge, Chrome or Chromium
 ```
 
-If you change `data/gamedev/`, `data/verify/`, `data/translator.json`, `data/symptoms.json`, `hooks/` or `tools/build_skills.py`, you can also run the plugin evals (they spawn multiple Claude Code eval subagents against your local plan/quota, comparing each case with and without the plugin):
-
-```
-claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet
-```
-
-Run `build.py` first: it creates two files the website needs (`web/src/generated/handbook.json` and `gamedev-superpowers.md`), which git ignores. Commit `skills/` and `README.md` together with your change. CI fails if they do not match `data/`.
+Run `build.py` first: it creates two files the website needs (`web/src/generated/handbook.json` and `gamedev-superpowers.md`), which git ignores. Commit `skills/` together with your change. CI fails if it does not match `data/`.
 
 ## Credit
 

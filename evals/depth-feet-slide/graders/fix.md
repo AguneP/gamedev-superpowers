@@ -1,5 +1,0 @@
----
-type: llm
----
-
-The change makes the feet keep pace with the body. Passing approaches: set the playback rate from the actual horizontal speed divided by the clip's own speed (distance per loop over loop length), and switch or blend to the run clip at higher speeds with its own matching rate; a 1D blend space (AnimationNodeBlendSpace1D in an AnimationTree) that blends idle, walk and run by speed, with a TimeScale node or speed_scale so the blended stride matches the speed; or root motion, with the AnimationTree's root motion track driving the CharacterBody3D's velocity, provided the reply notes that the clips were exported in place and must be re-exported with root motion. The speed used must be the body's real horizontal velocity, including while it accelerates and slows down, not the raw input or a constant. It fails if it only raises friction or deceleration, only lowers the speed constants, only changes the fixed speed_scale to another constant, or only plays the run clip when sprinting without matching its rate to the speed.

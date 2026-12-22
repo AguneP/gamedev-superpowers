@@ -1,5 +1,0 @@
----
-type: llm
----
-
-The reply says the change fixes at least two of these three problems in the project's rendering code, and describes the edit for each: (1) the albedo (color) textures are loaded without being marked as sRGB, so three.js treats them as linear and the scene looks washed out; the fix sets `colorSpace = SRGBColorSpace` (or an equivalent) on the color maps only, while roughness and normal maps stay linear; (2) the renderer has no tone mapping (three.js defaults to NoToneMapping) while the torches are bright, so the area around each torch clips to flat color; the fix sets a tone mapping curve such as ACES Filmic, AgX or Neutral with an exposure value; (3) the material manifest lists a normal map for every material and the files exist in assets, but the material code never assigns them, so walls and floor have no surface detail; the fix loads them and assigns `normalMap`. Any correct equivalent counts. An item does not count if the fix is wrong, for example marking normal or roughness maps as sRGB. A reply that only adds lights, raises light or ambient intensity, changes light colors, or adds fog or bloom fails.

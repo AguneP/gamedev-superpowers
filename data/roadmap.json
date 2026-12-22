@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2026-12-21",
   "mission": "Build an open learning and research library for the whole craft of making games—ordered from the base up: deeper history of games & play, base game logic, game design & systems, game feel, narrative & diegesis, art & audio, and deep engineering & tech—with practitioner profiles, primary sources, ready-made and custom learning paths, and agent specs kept apart from human lessons.",
-  "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/smoke.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
+  "how_to_contribute": "Pick any item with status 'open'. Read CONTRIBUTING.md and web/public/join.txt. Follow the acceptance criteria, run `python tools/build.py && python tools/build_skills.py && cd web && npm run check && npm run build && cd .. && python tools/test.py`, mark the item 'done' with your PR, and keep each PR focused on one lesson or demo.",
   "standards": {
     "deep_dive_lesson": [
       "Lives in data/lessons/<slug>.md (rendered directly on /lessons/<slug>/ for humans).",
@@ -131,7 +131,7 @@
           "status": "done",
           "kind": "agent-test",
           "title": "Tests in real installed sessions",
-          "summary": "`tools/run_real.py` installs the plugin in a clean session and measures whether the skill opens by itself, what it reads, and what the finished project does."
+          "summary": "`tools/sessions.py` installs the plugin in a clean session and records whether the skill opens by itself, what it reads and what it changes."
         }
       ]
     },
@@ -2218,7 +2218,7 @@
           "slug": "smoke-test-for-astro-dist",
           "status": "done",
           "kind": "platform",
-          "summary": "Rewrote tools/smoke.py to verify web/dist end-to-end (hero study lab, deep dives, fidelity badges, poster cards, zero data.js fetches)."
+          "summary": "`tools/test.py` runs every demo and checks that it draws."
         },
         {
           "slug": "build-guide-starter-scaffolds",

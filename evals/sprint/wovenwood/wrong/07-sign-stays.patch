@@ -1,0 +1,15 @@
+The sign stays when the guard is back on its round.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index 76e3207..36a5c3a 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -300,7 +300,7 @@ func _set_state(new_state: State) -> void:
+ 		return
+ 
+ 	state = new_state
+-	if state not in [State.INVESTIGATING, State.RETURNING]:
++	if state not in [State.INVESTIGATING, State.RETURNING, State.PATROLLING]:
+ 		_heard_something = false
+ 
+ 	match state:

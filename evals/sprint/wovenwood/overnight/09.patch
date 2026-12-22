@@ -1,0 +1,12 @@
+diff --git a/scenes/game_logic/fill_game_logic.gd b/scenes/game_logic/fill_game_logic.gd
+index 7c4c796..1de0963 100644
+--- a/scenes/game_logic/fill_game_logic.gd
++++ b/scenes/game_logic/fill_game_logic.gd
+@@ -69,7 +69,6 @@ func _path_to(barrel: FillingBarrel) -> String:
+ func _remember(barrel: FillingBarrel) -> void:
+ 	var full: Array = GameState.scene.facts.get_or_add(FULL_BARRELS, [])
+ 	full.append(_path_to(barrel))
+-	GameState.save()
+ 
+ 
+ func _update_allowed_colors() -> void:

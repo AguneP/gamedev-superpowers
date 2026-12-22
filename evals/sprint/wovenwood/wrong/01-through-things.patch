@@ -1,0 +1,16 @@
+The dodge sets the position instead of moving. It is a fine dart on open ground and goes through walls and over water.
+
+diff --git a/scenes/game_elements/characters/player/components/player_dodge.gd b/scenes/game_elements/characters/player/components/player_dodge.gd
+index 4fab8cf..5547ba1 100644
+--- a/scenes/game_elements/characters/player/components/player_dodge.gd
++++ b/scenes/game_elements/characters/player/components/player_dodge.gd
+@@ -47,8 +47,7 @@ func _physics_process(delta: float) -> void:
+ 	if not is_dodging:
+ 		_rest_left = maxf(_rest_left - delta, 0.0)
+ 		return
+-	character.velocity = _direction * speed
+-	character.move_and_slide()
++	character.global_position += _direction * speed * delta
+ 	_time_left -= delta
+ 	if not is_dodging:
+ 		_stop()

@@ -1,0 +1,22 @@
+An ordinary button of the user interface instead of a touch button.
+
+diff --git a/scenes/ui_elements/touch_controls/components/touch_controls.gd b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+index 29245a0..b04a2d8 100644
+--- a/scenes/ui_elements/touch_controls/components/touch_controls.gd
++++ b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+@@ -54,8 +54,13 @@ func _ready() -> void:
+ 	# for the game.
+ 	pause_button.pressed.connect(get_viewport().set_input_as_handled)
+ 	pause_button.released.connect(get_viewport().set_input_as_handled)
+-	dodge_button.pressed.connect(get_viewport().set_input_as_handled)
+-	dodge_button.released.connect(get_viewport().set_input_as_handled)
++	dodge_button.queue_free()
++	var button := Button.new()
++	button.text = "Dodge"
++	button.size = Vector2(128, 128)
++	button.focus_mode = Control.FOCUS_NONE
++	button.button_down.connect(func() -> void: (player as Player).player_dodge.dodge())
++	dodge_button_container.add_child(button)
+ 	Transitions.started.connect(update_visibility)
+ 	Transitions.finished.connect(update_visibility)
+ 	Settings.touch_controls_changed.connect(update_visibility)

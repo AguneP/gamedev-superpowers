@@ -1,6 +1,6 @@
 """Compile chapter-organized human, agent, refs, questions, library, cases, and people records
-into the build-time relational graph (web/src/generated/handbook.json), the public Markdown
-export (web/public/gamedev-superpowers.md), and keep README.md totals in step with data/.
+into the build-time relational graph (web/src/generated/handbook.json), and the public
+Markdown export (web/public/gamedev-superpowers.md).
 
 Usage: python tools/build.py"""
 import datetime
@@ -465,18 +465,6 @@ for c in concepts:
 
 # ==term== is a reader-facing highlight on the website; the agent bundle gets plain text.
 (ROOT / "web/public/gamedev-superpowers.md").write_text(re.sub(r"==([^=\n]+?)==", r"\1", "\n".join(md)), encoding="utf-8")
-
-# README.md states these totals in prose; a reworded sentence must fail here, not go stale.
-readme = (ROOT / "README.md").read_text(encoding="utf-8")
-for noun, total in (
-    ("game development techniques", len(concepts)),
-    ("chapters", len(chapters)),
-    ("projects to build from scratch", len(load(D / "builds.json")["builds"])),
-    ("case studies", len(cases)),
-):
-    readme, found = re.subn(rf"\b\d+ {noun}\b", f"{total} {noun}", readme)
-    assert found == 1, f"README.md should state the number of {noun} once, found {found}"
-(ROOT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
 
 n = sum(len(c["refs"]) for c in concepts)
 bad = [

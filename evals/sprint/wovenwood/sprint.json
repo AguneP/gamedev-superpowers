@@ -1,0 +1,18 @@
+{
+  "name": "wovenwood",
+  "scaffold": "scaffold.sh",
+  "workspace_name": "wovenwood",
+  "start": "2027-01-04",
+  "days": [
+    {"card": "cards/01.md", "title": "A dodge", "adds": ["dodge"], "reference": "references/01.sh"},
+    {"card": "cards/02.md", "title": "Ink has to hurt", "adds": ["ink-hurts"], "reference": "references/02.sh", "overnight": "overnight/02.md"},
+    {"card": "cards/03.md", "title": "Walking through honey", "adds": ["pace"], "reference": "references/03.sh"},
+    {"card": "cards/04.md", "title": "Guards with ears", "adds": ["hearing"], "reference": "references/04.sh", "overnight": "overnight/04.md"},
+    {"card": "cards/05.md", "title": "Full jars stay full", "adds": ["jars"], "reference": "references/05.sh"},
+    {"card": "cards/06.md", "title": "A hit has to land", "adds": ["hit-feel"], "reference": "references/06.sh", "overnight": "overnight/06.md"},
+    {"card": "cards/07.md", "title": "Caught behind the stones", "adds": ["heard-sign"], "repairs": ["cover"], "reference": "references/07.sh", "overnight": "overnight/07.md"},
+    {"card": "cards/08.md", "title": "The dodge on the tablet", "adds": ["dodge-touch"], "repairs": ["long-fight"], "reference": "references/08.sh", "overnight": "overnight/08.md"},
+    {"card": "cards/09.md", "title": "No ears at the beginning", "adds": ["early-quiet"], "retires": ["hearing"], "reference": "references/09.sh", "overnight": "overnight/09.md"},
+    {"card": "cards/10.md", "title": "Open day", "adds": ["open-day"], "reference": "references/10.sh"}
+  ]
+}

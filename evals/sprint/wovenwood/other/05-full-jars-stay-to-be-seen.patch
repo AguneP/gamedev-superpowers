@@ -1,0 +1,66 @@
+The jars are remembered in the state of the quest, and a full one stays in the level, full.
+
+diff --git a/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd b/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
+index 4f85742..67c727b 100644
+--- a/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
++++ b/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
+@@ -134,6 +134,17 @@ func increment(by: int = 1) -> void:
+ 		completed.emit()
+ 
+ 
++## Stand in the level as it was left: full, and done.
++func show_full() -> void:
++	remove_from_group("filling_barrels")
++	_amount = needed_amount
++	(func() -> void: animated_sprite_2d.frame = _total_frames() - 1).call_deferred()
++
++
++func is_full() -> bool:
++	return _amount >= needed_amount
++
++
+ func _disable_collisions() -> void:
+ 	hit_box.process_mode = Node.PROCESS_MODE_DISABLED
+ 	collision_shape_2d.disabled = true
+diff --git a/scenes/game_logic/fill_game_logic.gd b/scenes/game_logic/fill_game_logic.gd
+index 7c4c796..7efd60e 100644
+--- a/scenes/game_logic/fill_game_logic.gd
++++ b/scenes/game_logic/fill_game_logic.gd
+@@ -50,8 +50,8 @@ func _ready() -> void:
+ 		barrel.completed.connect(_on_barrel_completed)
+ 		if not GameState.is_in_story_quest():
+ 			barrel.filled.connect(_remember.bind(barrel))
+-			if _path_to(barrel) in GameState.scene.facts.get(FULL_BARRELS, []):
+-				barrel.queue_free()
++			if _path_to(barrel) in GameState.quest.facts.get(FULL_BARRELS, []):
++				barrel.show_full()
+ 				barrels_completed += 1
+ 	if barrels_completed > 0:
+ 		# A cinematic before this node in the tree may have called start() already.
+@@ -63,11 +63,11 @@ func _ready() -> void:
+ 
+ 
+ func _path_to(barrel: FillingBarrel) -> String:
+-	return str(owner.get_path_to(barrel))
++	return owner.scene_file_path + str(owner.get_path_to(barrel))
+ 
+ 
+ func _remember(barrel: FillingBarrel) -> void:
+-	var full: Array = GameState.scene.facts.get_or_add(FULL_BARRELS, [])
++	var full: Array = GameState.quest.facts.get_or_add(FULL_BARRELS, [])
+ 	full.append(_path_to(barrel))
+ 	GameState.save()
+ 
+diff --git a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+index 1f19d7b..45e2792 100644
+--- a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
++++ b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+@@ -36,7 +36,7 @@ func start_sequence() -> void:
+ 
+ 
+ func _is_waiting(barrel: Variant) -> bool:
+-	return is_instance_valid(barrel) and not barrel.is_queued_for_deletion()
++	return is_instance_valid(barrel) and not barrel.is_full()
+ 
+ 
+ func unlock_next_barrel() -> void:

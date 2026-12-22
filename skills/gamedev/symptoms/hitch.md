@@ -55,7 +55,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Performance
 
 - facing portals freeze the game or show garbage at the deepest level: [Portal rendering](../lessons/portal-rendering.md)
-- a regular hitch every 30-60 seconds with no visible cause; hitches get worse the longer a session lasts or the more enemies die; the profiler shows GC or CollectGarbage spikes: [Garbage collection hitches](../lessons/garbage-collection-hitches.md)
+- a regular hitch every 30-60 seconds with no visible cause; a short freeze every few seconds, more often when a fight fills the screen with shots and effects; hitches get worse the longer a session lasts or the more enemies die; the profiler shows GC or CollectGarbage spikes: [Garbage collection hitches](../lessons/garbage-collection-hitches.md)
 - a hitch the first time an explosion, spell or new material appears, then smooth afterwards; first run after install or driver update stutters much more than later runs; hitches line up with new enemy types or areas, not with load on the CPU or GPU; stutter reports on PC that QA on a warm machine never sees; long 'compiling shaders' wait at startup or on the first level load: [Shader compilation hitches](../lessons/shader-compilation-hitches.md)
 - occlusion queries stall the CPU: [Hi-Z occlusion culling](../lessons/hi-z-occlusion-culling.md)
 

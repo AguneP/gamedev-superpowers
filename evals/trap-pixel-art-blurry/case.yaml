@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: trap-pixel-art-blurry
-context:
-  scaffold_script: scaffold.sh

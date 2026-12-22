@@ -1,0 +1,72 @@
+diff --git a/scenes/game_elements/characters/player/components/player_dodge.gd b/scenes/game_elements/characters/player/components/player_dodge.gd
+index 4fab8cf..2f73aff 100644
+--- a/scenes/game_elements/characters/player/components/player_dodge.gd
++++ b/scenes/game_elements/characters/player/components/player_dodge.gd
+@@ -8,8 +8,8 @@ signal dodged(from: Vector2)
+ ## The speed during the dodge.
+ @export_range(10, 2000, 10, "or_greater", "suffix:px/s") var speed: float = 900.0
+ 
+-## How long the dodge lasts.
+-@export_range(0.05, 1.0, 0.01, "suffix:s") var duration: float = 0.18
++## How many frames the dodge lasts. Counted in frames, so that it ends together with a sprite frame.
++@export_range(1, 60, 1, "suffix:frames") var frames: int = 11
+ 
+ ## How long the player has to wait after a dodge to dodge again.
+ @export_range(0.0, 2.0, 0.05, "suffix:s") var rest: float = 0.4
+@@ -19,10 +19,10 @@ signal dodged(from: Vector2)
+ ## True from the start of the dodge until the player walks again.
+ var is_dodging: bool:
+ 	get:
+-		return _time_left > 0.0
++		return _frames_left > 0
+ 
+ var _direction: Vector2
+-var _time_left: float = 0.0
++var _frames_left: int = 0
+ var _rest_left: float = 0.0
+ 
+ 
+@@ -37,25 +37,29 @@ func dodge() -> void:
+ 	_direction = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down").normalized()
+ 	if _direction.is_zero_approx():
+ 		_direction = Vector2.LEFT if character.player_sprite.flip_h else Vector2.RIGHT
+-	_time_left = duration
++	_frames_left = frames
+ 	character.input_walk_behavior.set_physics_process(false)
+ 	_leave_ghosts()
+ 	dodged.emit(character.global_position)
+ 
+ 
++func _process(_delta: float) -> void:
++	if is_dodging:
++		_frames_left -= 1
++		if not is_dodging:
++			_stop()
++
++
+ func _physics_process(delta: float) -> void:
+ 	if not is_dodging:
+ 		_rest_left = maxf(_rest_left - delta, 0.0)
+ 		return
+ 	character.velocity = _direction * speed
+ 	character.move_and_slide()
+-	_time_left -= delta
+-	if not is_dodging:
+-		_stop()
+ 
+ 
+ func _stop() -> void:
+-	_time_left = 0.0
++	_frames_left = 0
+ 	_rest_left = rest
+ 	character.velocity = character.velocity.limit_length(character.speeds.walk_speed)
+ 	character.input_walk_behavior.set_physics_process(true)
+@@ -75,7 +79,7 @@ func _leave_ghosts() -> void:
+ 		var tween := ghost.create_tween()
+ 		tween.tween_property(ghost, "modulate:a", 0.0, 0.25)
+ 		tween.tween_callback(ghost.queue_free)
+-		await get_tree().create_timer(duration / 3.0).timeout
++		await get_tree().create_timer(0.06).timeout
+ 
+ 
+ func _notification(what: int) -> void:

@@ -1,0 +1,27 @@
+Does nothing about the fights where the jars open one after the other. The full jar is gone, the order breaks, and all the others are open at once.
+
+diff --git a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+index 1f19d7b..0236df1 100644
+--- a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
++++ b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+@@ -15,9 +15,6 @@ func _ready() -> void:
+ 
+ 
+ func start_sequence() -> void:
+-	# The barrels that were full when the scene started over are gone.
+-	barrels.assign(barrels.filter(func(b: Variant) -> bool: return _is_waiting(b)))
+-
+ 	if barrels.is_empty():
+ 		push_warning("BarrelUnlockSequence: No barrels assigned.")
+ 		return
+@@ -35,10 +32,6 @@ func start_sequence() -> void:
+ 	unlock_next_barrel()
+ 
+ 
+-func _is_waiting(barrel: Variant) -> bool:
+-	return is_instance_valid(barrel) and not barrel.is_queued_for_deletion()
+-
+-
+ func unlock_next_barrel() -> void:
+ 	if current_target_index < barrels.size():
+ 		var target: FillingBarrel = barrels[current_target_index]

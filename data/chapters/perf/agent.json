@@ -309,6 +309,7 @@
   "prompt": "Keep per-frame managed allocation near zero in gameplay code: reuse buffers and lists, pool spawned objects, avoid string building, boxing, closures and LINQ in hot paths. Test supported incremental modes and only schedule explicit collections at natural pauses if profiling shows a benefit, and track GC allocations per frame and collection time in the profiler as a budget like any other.",
   "symptoms": [
    "a regular hitch every 30-60 seconds with no visible cause",
+   "a short freeze every few seconds, more often when a fight fills the screen with shots and effects",
    "hitches get worse the longer a session lasts or the more enemies die",
    "the profiler shows GC or CollectGarbage spikes",
    "heavy per-frame allocations from string building, LINQ or temporary arrays",

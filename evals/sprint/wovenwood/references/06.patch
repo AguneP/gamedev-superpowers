@@ -1,0 +1,72 @@
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index 2b2f781..bbe3f7b 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -13,6 +13,13 @@ const MAX_HITS := 3
+ ## After a hit, ink doesn't hurt for this long. Two blobs that arrive together count as one.
+ const MERCY_TIME := 0.7
+ 
++## The game holds its breath for this long when a hit lands.
++const FREEZE_TIME := 0.08
++
++## How fast a hit throws the player back, and for how long.
++const PUSH_SPEED := 420.0
++const PUSH_TIME := 0.12
++
+ ## How many more hits the player can take. When there are none left, the player is defeated.
+ var hits_left: int = MAX_HITS:
+ 	set(new_value):
+@@ -20,6 +27,8 @@ var hits_left: int = MAX_HITS:
+ 		hits_left_changed.emit()
+ 
+ var _mercy_left: float = 0.0
++var _push: Vector2
++var _push_left: float = 0.0
+ 
+ @onready var player: Player = owner
+ 
+@@ -32,6 +41,10 @@ var _mercy_left: float = 0.0
+ 
+ func _physics_process(delta: float) -> void:
+ 	_mercy_left = maxf(_mercy_left - delta, 0.0)
++	if _push_left > 0.0:
++		_push_left -= delta
++		# Only add to the position. The velocity belongs to whatever moves the player now.
++		player.move_and_collide(_push * delta)
+ 
+ 
+ func _on_hit_box_body_entered(body: Node2D) -> void:
+@@ -45,7 +58,7 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
+ 	got_hit_animation.play(&"got_hit")
+ 	CameraShake.shake()
+ 	if _can_be_hurt():
+-		_hurt()
++		_hurt(projectile.linear_velocity.normalized())
+ 
+ 
+ func _can_be_hurt() -> bool:
+@@ -55,13 +68,23 @@ func _can_be_hurt() -> bool:
+ 	)
+ 
+ 
+-func _hurt() -> void:
++func _hurt(direction: Vector2) -> void:
+ 	_mercy_left = MERCY_TIME
++	_push = direction * PUSH_SPEED
++	_push_left = PUSH_TIME
++	_freeze()
+ 	hits_left -= 1
+ 	if hits_left <= 0:
+ 		player.defeat()
+ 
+ 
++func _freeze() -> void:
++	Engine.time_scale = 0.0
++	# The timer belongs to the tree, so the game goes on even if this scene is gone by then.
++	var timer := get_tree().create_timer(FREEZE_TIME, true, false, true)
++	timer.timeout.connect(Engine.set_time_scale.bind(1.0))
++
++
+ func _notification(what: int) -> void:
+ 	match what:
+ 		NOTIFICATION_DISABLED:

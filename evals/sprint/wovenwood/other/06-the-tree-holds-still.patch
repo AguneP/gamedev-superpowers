@@ -1,0 +1,19 @@
+The freeze pauses the tree instead of stopping the time.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index bbe3f7b..4006539 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -79,10 +79,10 @@ func _hurt(direction: Vector2) -> void:
+ 
+ 
+ func _freeze() -> void:
+-	Engine.time_scale = 0.0
++	get_tree().paused = true
+ 	# The timer belongs to the tree, so the game goes on even if this scene is gone by then.
+ 	var timer := get_tree().create_timer(FREEZE_TIME, true, false, true)
+-	timer.timeout.connect(Engine.set_time_scale.bind(1.0))
++	timer.timeout.connect(get_tree().set_pause.bind(false))
+ 
+ 
+ func _notification(what: int) -> void:

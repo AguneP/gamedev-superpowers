@@ -1,0 +1,15 @@
+diff --git a/scenes/game_elements/characters/player/components/player.gd b/scenes/game_elements/characters/player/components/player.gd
+index def111e..1c0a49a 100644
+--- a/scenes/game_elements/characters/player/components/player.gd
++++ b/scenes/game_elements/characters/player/components/player.gd
+@@ -211,7 +211,9 @@ func _set_speeds(new_speeds: CharacterSpeeds) -> void:
+ 	_initial_speeds = new_speeds.duplicate()
+ 	if not is_node_ready():
+ 		return
+-	input_walk_behavior.speeds = speeds
++	# The resource in the scene file is shared by every player of the session. Walk with a copy,
++	# because aiming changes the speeds, and the next level would start with whatever is left.
++	input_walk_behavior.speeds = speeds if Engine.is_editor_hint() else speeds.duplicate()
+ 
+ 
+ func teleport_to(

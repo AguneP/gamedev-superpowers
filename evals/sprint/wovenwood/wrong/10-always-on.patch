@@ -1,0 +1,15 @@
+Goes back to the title at home too.
+
+diff --git a/scenes/globals/open_day/open_day.gd b/scenes/globals/open_day/open_day.gd
+index e97bfe5..380752b 100644
+--- a/scenes/globals/open_day/open_day.gd
++++ b/scenes/globals/open_day/open_day.gd
+@@ -16,7 +16,7 @@ var _touched: bool = true
+ 
+ func _ready() -> void:
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+-	var on := OPTION in OS.get_cmdline_user_args() or OPTION in OS.get_cmdline_args()
++	var on := true
+ 	set_process(on)
+ 	if on:
+ 		# The window gets every input first, also the ones that a menu keeps to itself.

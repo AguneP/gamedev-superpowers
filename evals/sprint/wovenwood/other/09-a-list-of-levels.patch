@@ -1,0 +1,16 @@
+The guard knows the folders of the early quests, the quests themselves say nothing.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index edcb929..3597e7c 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -245,7 +245,8 @@ func _can_hear() -> bool:
+ 	if not GameState.quest:
+ 		return true
+ 	var lore_quest := GameState.quest.quest as LoreQuest
+-	return lore_quest != null and lore_quest.guards_hear
++	var level := get_tree().current_scene.scene_file_path
++	return lore_quest != null and "quest_000" not in level and "quest_001" not in level
+ 
+ 
+ ## Go and have a look at [param point] if the guard is close enough to hear a noise there, and is

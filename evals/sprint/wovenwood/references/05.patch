@@ -1,0 +1,107 @@
+diff --git a/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd b/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
+index 7c8cf77..4f85742 100644
+--- a/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
++++ b/scenes/game_elements/props/filling_barrel/components/filling_barrel.gd
+@@ -14,6 +14,9 @@ extends StaticBody2D
+ ## Emited when the barrel amount reaches [member needed_amount].
+ signal completed
+ 
++## Emitted as soon as the barrel is full, before the animation that ends with [signal completed].
++signal filled
++
+ const DEFAULT_SPRITE_FRAMES: SpriteFrames = preload("uid://dlsq0ke41s1yh")
+ const FILLING_NAME_ANIMATION: StringName = &"filling"
+ const LOCKED_COLOR := Color(0.5, 0.5, 0.5, 1)
+@@ -122,6 +125,7 @@ func increment(by: int = 1) -> void:
+ 	_amount += by
+ 	animated_sprite_2d.frame = floor(float(_amount) / needed_amount * _total_frames())
+ 	if _amount >= needed_amount:
++		filled.emit()
+ 		_disable_collisions.call_deferred()
+ 		await animation_player.animation_finished
+ 		animation_player.play(&"completed")
+diff --git a/scenes/game_logic/fill_game_logic.gd b/scenes/game_logic/fill_game_logic.gd
+index 615eec9..7c4c796 100644
+--- a/scenes/game_logic/fill_game_logic.gd
++++ b/scenes/game_logic/fill_game_logic.gd
+@@ -16,6 +16,10 @@ extends Node
+ ## Also keep track of the completed [FillingBarrel]s and emit [signal goal_reached]
+ ## when [member barrels_to_win] is reached.
+ 
++## The barrels that are full, in [member PerSceneState.facts]. They stay full when the player comes
++## apart and the scene starts over, and when the game is closed.
++const FULL_BARRELS := "full_barrels"
++
+ ## Emited when [member barrels_completed] reaches [member barrels_to_win].
+ signal goal_reached
+ 
+@@ -44,10 +48,30 @@ func _ready() -> void:
+ 	barrels_to_win = clampi(barrels_to_win, 0, filling_barrels.size())
+ 	for barrel: FillingBarrel in filling_barrels:
+ 		barrel.completed.connect(_on_barrel_completed)
++		if not GameState.is_in_story_quest():
++			barrel.filled.connect(_remember.bind(barrel))
++			if _path_to(barrel) in GameState.scene.facts.get(FULL_BARRELS, []):
++				barrel.queue_free()
++				barrels_completed += 1
++	if barrels_completed > 0:
++		# A cinematic before this node in the tree may have called start() already.
++		_update_allowed_colors()
++		if barrels_completed >= barrels_to_win:
++			_win.call_deferred()
+ 	if autostart:
+ 		start()
+ 
+ 
++func _path_to(barrel: FillingBarrel) -> String:
++	return str(owner.get_path_to(barrel))
++
++
++func _remember(barrel: FillingBarrel) -> void:
++	var full: Array = GameState.scene.facts.get_or_add(FULL_BARRELS, [])
++	full.append(_path_to(barrel))
++	GameState.save()
++
++
+ func _update_allowed_colors() -> void:
+ 	var allowed_labels: Array[String] = []
+ 	var color_per_label: Dictionary[String, Color]
+@@ -68,8 +92,11 @@ func _on_barrel_completed() -> void:
+ 	barrels_completed += 1
+ 	barrels_completed_changed.emit()
+ 	_update_allowed_colors()
+-	if barrels_completed < barrels_to_win:
+-		return
++	if barrels_completed >= barrels_to_win:
++		_win()
++
++
++func _win() -> void:
+ 	get_tree().call_group("throwing_enemy", "remove")
+ 	get_tree().call_group("projectiles", "remove")
+ 	goal_reached.emit()
+diff --git a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+index 0236df1..1f19d7b 100644
+--- a/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
++++ b/scenes/quests/lore_quests/song_sanctuary_3/1_ink_drinker_levels/components/barrel_unlock_sequence.gd
+@@ -15,6 +15,9 @@ func _ready() -> void:
+ 
+ 
+ func start_sequence() -> void:
++	# The barrels that were full when the scene started over are gone.
++	barrels.assign(barrels.filter(func(b: Variant) -> bool: return _is_waiting(b)))
++
+ 	if barrels.is_empty():
+ 		push_warning("BarrelUnlockSequence: No barrels assigned.")
+ 		return
+@@ -32,6 +35,10 @@ func start_sequence() -> void:
+ 	unlock_next_barrel()
+ 
+ 
++func _is_waiting(barrel: Variant) -> bool:
++	return is_instance_valid(barrel) and not barrel.is_queued_for_deletion()
++
++
+ func unlock_next_barrel() -> void:
+ 	if current_target_index < barrels.size():
+ 		var target: FillingBarrel = barrels[current_target_index]

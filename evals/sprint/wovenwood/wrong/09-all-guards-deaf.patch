@@ -1,0 +1,15 @@
+Takes the ears away everywhere, the sanctuary too.
+
+diff --git a/scenes/menus/storybook/components/lore_quest.gd b/scenes/menus/storybook/components/lore_quest.gd
+index 95d815d..951dec6 100644
+--- a/scenes/menus/storybook/components/lore_quest.gd
++++ b/scenes/menus/storybook/components/lore_quest.gd
+@@ -11,7 +11,7 @@ extends Quest
+ 
+ ## Whether the guards in this quest hear somebody running or dodging close by. The early quests
+ ## leave it off, so that new players learn one thing at a time.
+-@export var guards_hear: bool = true
++@export var guards_hear: bool = false
+ 
+ ## Which abilities to award if the quest is skipped
+ @export var skip_abilities: Array[Enums.PlayerAbilities] = []

@@ -1,0 +1,14 @@
+Stops counting while the game is paused.
+
+diff --git a/scenes/globals/open_day/open_day.gd b/scenes/globals/open_day/open_day.gd
+index e97bfe5..4ab2ee2 100644
+--- a/scenes/globals/open_day/open_day.gd
++++ b/scenes/globals/open_day/open_day.gd
+@@ -15,7 +15,6 @@ var _touched: bool = true
+ 
+ 
+ func _ready() -> void:
+-	process_mode = Node.PROCESS_MODE_ALWAYS
+ 	var on := OPTION in OS.get_cmdline_user_args() or OPTION in OS.get_cmdline_args()
+ 	set_process(on)
+ 	if on:

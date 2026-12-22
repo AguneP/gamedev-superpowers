@@ -1,0 +1,32 @@
+A tween carries the dodge: it starts very fast and fades out, so it has no fixed speed and no fixed length.
+
+diff --git a/scenes/game_elements/characters/player/components/player_dodge.gd b/scenes/game_elements/characters/player/components/player_dodge.gd
+index 4fab8cf..70dd42f 100644
+--- a/scenes/game_elements/characters/player/components/player_dodge.gd
++++ b/scenes/game_elements/characters/player/components/player_dodge.gd
+@@ -40,18 +40,20 @@ func dodge() -> void:
+ 	_time_left = duration
+ 	character.input_walk_behavior.set_physics_process(false)
+ 	_leave_ghosts()
++	var burst := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
++	burst.tween_method(_burst, 1.0, 0.0, 0.26)
++	burst.tween_callback(_stop)
+ 	dodged.emit(character.global_position)
+ 
+ 
+ func _physics_process(delta: float) -> void:
+ 	if not is_dodging:
+ 		_rest_left = maxf(_rest_left - delta, 0.0)
+-		return
+-	character.velocity = _direction * speed
++
++
++func _burst(part: float) -> void:
++	character.velocity = _direction * 1300.0 * part
+ 	character.move_and_slide()
+-	_time_left -= delta
+-	if not is_dodging:
+-		_stop()
+ 
+ 
+ func _stop() -> void:
