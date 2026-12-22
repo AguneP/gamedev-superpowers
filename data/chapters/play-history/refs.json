@@ -72,12 +72,7 @@
    "why": "Names the board game and computer games behind Civilization, and the switch to turns that made it work."
   },
   {
-   "kind": "talk",
-   "title": "'Diablo': A Classic Game Postmortem",
-   "by": "David Brevik",
-   "year": 2016,
-   "venue": "GDC",
-   "url": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+   "source": "diablo-a-classic-game-postmortem",
    "where": "from about 23:00 to 28:00",
    "why": "A turn-based dungeon game turned real time by running its turns quickly."
   },
@@ -181,12 +176,7 @@
  ],
  "genre-inventions-and-design-grammar": [
   {
-   "kind": "article",
-   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
-   "by": "Ken Birdwell",
-   "year": 1999,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "source": "the-cabal-valves-design-process-for-creating-half-life",
    "first": true,
    "why": "Valve's own rules for pacing, blame and playtest records."
   },
@@ -307,11 +297,7 @@
    "why": "David Crane's screens computed from numbers inside 4 KB."
   },
   {
-   "kind": "article",
-   "title": "Twisting the system seeds",
-   "by": "bbcelite.com",
-   "venue": "Elite on the 6502",
-   "url": "https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html",
+   "source": "twisting-the-system-seeds",
    "why": "How Elite's source code grows its galaxies from three numbers."
   },
   {
@@ -348,11 +334,7 @@
    "why": "The limit its author still regrets."
   },
   {
-   "kind": "article",
-   "title": "NES / Famicom Architecture",
-   "by": "Rodrigo Copetti",
-   "venue": "copetti.org",
-   "url": "https://www.copetti.org/writings/consoles/nes/",
+   "source": "copetti-nes-architecture",
    "why": "How NES backgrounds are built from shared tiles."
   }
  ]

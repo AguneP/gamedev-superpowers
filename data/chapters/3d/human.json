@@ -304,7 +304,7 @@
      "good": "sharp shadows near the camera over large outdoor views",
      "bad": "visible seams between cascades; shimmering unless snapped to texels",
      "src": {
-      "ref": "Cascaded Shadow Maps"
+      "source": "cascaded-shadow-maps"
      }
     },
     {
@@ -379,12 +379,7 @@
      "good": "large moving shadows that make the sky and weather readable from the ground",
      "bad": "a projected texture does not match the sky unless you drive both from the same data; sun only, and ignores scene geometry",
      "src": {
-      "kind": "docs",
-      "title": "Volumetric Cloud Component in Unreal Engine",
-      "by": "Epic Games",
-      "year": 2026,
-      "venue": "Unreal Engine documentation",
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine"
+      "source": "unreal-volumetric-cloud-component"
      }
     },
     {
@@ -411,12 +406,7 @@
      "good": "consistent high resolution, pairs with dense Nanite geometry",
      "bad": "invalidations from moving lights or geometry are expensive",
      "src": {
-      "kind": "docs",
-      "title": "Virtual Shadow Maps",
-      "by": "Epic Games",
-      "year": 2024,
-      "venue": "Unreal Engine documentation",
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine"
+      "source": "unreal-virtual-shadow-maps"
      }
     },
     {
@@ -427,12 +417,7 @@
      "good": "exact contact hardening, no bias or resolution problems",
      "bad": "needs RT hardware and a denoiser",
      "src": {
-      "kind": "book",
-      "title": "Ray Tracing Gems",
-      "by": "Eric Haines, Tomas Akenine-Möller (eds.)",
-      "year": 2019,
-      "venue": "Apress",
-      "doi": "10.1007/978-1-4842-4427-2"
+      "source": "ray-tracing-gems"
      }
     }
    ]
@@ -536,7 +521,7 @@
      "good": "fixes every kind of aliasing, the reference",
      "bad": "rarely affordable",
      "src": {
-      "ref": "A Survey of Temporal Antialiasing Techniques"
+      "source": "a-survey-of-temporal-antialiasing-techniques"
      }
     },
     {
@@ -585,7 +570,7 @@
      "good": "handles shader and specular aliasing; the base for upscalers",
      "bad": "blur, ghosting on moving and disoccluded pixels, needs motion vectors",
      "src": {
-      "ref": "High Quality Temporal Supersampling"
+      "source": "high-quality-temporal-supersampling"
      }
     },
     {

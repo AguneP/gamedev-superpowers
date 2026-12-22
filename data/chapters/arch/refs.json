@@ -1,22 +1,12 @@
 {
  "untangling-the-update-loop": [
   {
-   "kind": "book",
-   "title": "Game Loop",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "source": "gpp-game-loop",
    "why": "Why a game needs its own loop, and how input, update and render are separated in it.",
    "first": true
   },
   {
-   "kind": "book",
-   "title": "Update Method",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/update-method.html",
+   "source": "gpp-update-method",
    "why": "The per-object update and its traps: objects modified or deleted during iteration, and order-dependent results."
   },
   {
@@ -29,12 +19,7 @@
    "why": "Keeping a 'current' and a 'next' copy of state so everyone in a phase reads the same consistent world."
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "Systems tick in a listed order and components hold only data. For the kill cam, the client feeds recorded network data into a second copy of the game world, so no system knows it is a replay."
   },
   {
@@ -67,12 +52,7 @@
    "why": "First-hand account of moving Tony Hawk-era Neversoft code from a deep hierarchy to components."
   },
   {
-   "kind": "talk",
-   "title": "A Data-Driven Game Object System",
-   "by": "Scott Bilas",
-   "year": 2002,
-   "venue": "GDC 2002",
-   "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+   "source": "a-data-driven-game-object-system",
    "why": "Dungeon Siege's component-based object system, an early shipped example of composition defined in data."
   },
   {
@@ -105,22 +85,12 @@
  ],
  "data-driven-design": [
   {
-   "kind": "book",
-   "title": "Type Object",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/type-object.html",
+   "source": "gpp-type-object",
    "why": "One class plus data records per breed; the core pattern behind data-driven content.",
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "A Data-Driven Game Object System",
-   "by": "Scott Bilas",
-   "year": 2002,
-   "venue": "GDC 2002",
-   "url": "https://www.gamedevs.org/uploads/data-driven-game-object-system.pdf",
+   "source": "a-data-driven-game-object-system",
    "why": "Dungeon Siege's content defined in data templates, with lessons on tools and validation."
   },
   {
@@ -151,12 +121,7 @@
    "why": "Custom Resource classes as typed, saveable data containers."
   },
   {
-   "kind": "video",
-   "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
-   "by": "Ryan Hipple (Unity)",
-   "year": 2017,
-   "venue": "Unite Austin 2017 (YouTube)",
-   "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+   "source": "unite-austin-2017-game-architecture-with-scriptable",
    "why": "Designer-editable variables and data assets in a shipped Unity project."
   }
  ],
@@ -181,21 +146,11 @@
    "why": "Decoupling when an event is processed from when it is sent, plus the feedback-loop and stale-state pitfalls."
   },
   {
-   "kind": "video",
-   "title": "Unite Austin 2017 - Game Architecture with Scriptable Objects",
-   "by": "Ryan Hipple (Unity)",
-   "year": 2017,
-   "venue": "Unite Austin 2017 (YouTube)",
-   "url": "https://www.youtube.com/watch?v=raQ3iHhE_Kk",
+   "source": "unite-austin-2017-game-architecture-with-scriptable",
    "why": "Event channels as ScriptableObject assets so scenes and prefabs never reference each other."
   },
   {
-   "kind": "docs",
-   "title": "Using signals",
-   "by": "Godot Engine contributors",
-   "year": 2024,
-   "venue": "Godot Engine documentation",
-   "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+   "source": "godot-using-signals",
    "why": "Godot's built-in observer: declaring, connecting and emitting signals."
   },
   {
@@ -239,12 +194,7 @@
    "first": true
   },
   {
-   "kind": "article",
-   "title": "Developing Your Own Replay System",
-   "by": "Cyrille Wagner",
-   "year": 2004,
-   "venue": "Gamasutra (Game Developer)",
-   "url": "https://www.gamedeveloper.com/programming/developing-your-own-replay-system",
+   "source": "developing-your-own-replay-system",
    "why": "Recording inputs, delta time and RNG seeds for deterministic replays, versus saving full state."
   },
   {
@@ -287,12 +237,7 @@
  ],
  "game-state-stack": [
   {
-   "kind": "book",
-   "title": "State",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/state.html",
+   "source": "gpp-state",
    "why": "The pushdown automaton section: a stack of states for going back to the previous state, with game examples.",
    "first": true
   },
@@ -315,31 +260,16 @@
  ],
  "update-order-and-tick-groups": [
   {
-   "kind": "book",
-   "title": "Update Method",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/update-method.html",
+   "source": "gpp-update-method",
    "why": "Per-object update, its ordering pitfalls and modifying the object list during update.",
    "first": true
   },
   {
-   "kind": "book",
-   "title": "Game Loop",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "venue": "Game Programming Patterns (web edition)",
-   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "source": "gpp-game-loop",
    "why": "The frame structure that update phases live in, including fixed steps and interpolation."
   },
   {
-   "kind": "docs",
-   "title": "Event function execution order",
-   "by": "Unity Technologies",
-   "year": 2024,
-   "venue": "Unity 6 Manual",
-   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+   "source": "unity-event-function-execution-order",
    "why": "The full Unity frame order: FixedUpdate, Update, animation, LateUpdate, rendering."
   },
   {
@@ -352,12 +282,7 @@
    "why": "Tick groups, tick dependencies and what is safe to read in each group."
   },
   {
-   "kind": "docs",
-   "title": "Idle and Physics Processing",
-   "by": "Godot Engine contributors",
-   "year": 2024,
-   "venue": "Godot Engine documentation",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+   "source": "godot-idle-and-physics-processing",
    "why": "_process vs _physics_process and when each runs."
   },
   {
@@ -379,12 +304,7 @@
    "why": "Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes."
   },
   {
-   "kind": "talk",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford (Blizzard)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "source": "overwatch-architecture-netcode-video",
    "why": "Order in a shipped entity component system: systems ticked in a listed order, large side effects put off to one place in the frame, and the one-frame delays that late entity creation caused.",
    "where": "Minute 2 for the order, 18 to 21 for deferred effects, 45 for entity creation"
   }
@@ -481,21 +401,11 @@
    "why": "A short, early explanation of why object-per-thing code is slow on modern CPUs and how batching by data fixes it."
   },
   {
-   "kind": "talk",
-   "title": "'Overwatch' Gameplay Architecture and Netcode",
-   "by": "Timothy Ford (Blizzard)",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "A shipped ECS: components as pure data, systems as behavior, and how that made the netcode simpler."
   },
   {
-   "kind": "docs",
-   "title": "Entities overview",
-   "by": "Unity Technologies",
-   "year": 2024,
-   "venue": "Unity Entities 1.3 manual",
-   "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html",
+   "source": "unity-entities-overview",
    "why": "Archetypes, chunks, components and systems: a production ECS with a cache-friendly layout you can try right away."
   },
   {
@@ -508,12 +418,7 @@
    "why": "A shipped PC and PS5 game built on DOTS, with subscene baking and tools so non-programmers could work in the ECS codebase."
   },
   {
-   "kind": "article",
-   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "source": "project-orion",
    "why": "Small, readable data-oriented examples inside an actor-based game: thousands of coin pickups stored as plain arrays and drawn with one InstancedStaticMeshComponent (`URoguePickupSubsystem`), and data-oriented projectiles updated in a subsystem tick instead of as actors."
   }
  ],
@@ -529,21 +434,11 @@
    "first": true
   },
   {
-   "kind": "talk",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford",
-   "year": 2017,
-   "venue": "GDC 2017",
-   "url": "https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and",
+   "source": "overwatch-architecture-netcode-gdc-vault",
    "why": "A shipped competitive shooter built on ECS; shows how systems, singleton components and netcode fit together."
   },
   {
-   "kind": "video",
-   "title": "Overwatch Gameplay Architecture and Netcode",
-   "by": "Timothy Ford (GDC)",
-   "year": 2017,
-   "venue": "YouTube (GDC channel)",
-   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "source": "overwatch-architecture-netcode-video",
    "why": "Free recording of the same talk."
   },
   {
@@ -556,12 +451,7 @@
    "why": "How Unity stores entities with the same component set in 16 KiB chunks, and why structural changes cost a move."
   },
   {
-   "kind": "docs",
-   "title": "Overview of Mass Entity in Unreal Engine",
-   "by": "Epic Games",
-   "year": 2024,
-   "venue": "Unreal Engine documentation",
-   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine",
+   "source": "unreal-overview-of-mass-entity",
    "why": "Unreal's archetype-based ECS (fragments, processors) used for crowds and traffic."
   },
   {
@@ -611,12 +501,7 @@
    "why": "A series with complete code for linear, stack, pool and free-list allocators, including alignment."
   },
   {
-   "kind": "talk",
-   "title": "Parallelizing the Naughty Dog Engine Using Fibers",
-   "by": "Christian Gyrling",
-   "year": 2015,
-   "venue": "GDC 2015",
-   "url": "https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine",
+   "source": "parallelizing-the-naughty-dog-engine-using-fibers",
    "why": "Shipped engine memory design: tagged per-frame heaps that are freed in bulk once the frames using them are done."
   },
   {
@@ -631,48 +516,23 @@
  "lockstep-architecture": [
   {
    "first": true,
-   "kind": "article",
-   "title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
-   "by": "Paul Bettner and Mark Terrano",
-   "year": 2001,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond",
+   "source": "1500-archers",
    "why": "The source of this lesson: turns, speed control, latency that players accept, metering and out-of-sync hunting."
   },
   {
-   "kind": "article",
-   "title": "Deterministic Lockstep",
-   "by": "Glenn Fiedler",
-   "year": 2014,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/deterministic_lockstep/",
+   "source": "deterministic-lockstep",
    "why": "The protocol underneath, with inputs resent over UDP and a playout delay buffer."
   },
   {
-   "kind": "article",
-   "title": "Floating Point Determinism",
-   "by": "Glenn Fiedler",
-   "year": 2010,
-   "venue": "Gaffer On Games",
-   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "source": "floating-point-determinism",
    "why": "What it takes for two machines to compute the same numbers, and why it is harder than it sounds."
   },
   {
-   "kind": "paper",
-   "title": "Cheat-Proof Playout for Centralized and Distributed Online Games",
-   "by": "Nathaniel Baughman and Brian Neil Levine",
-   "year": 2001,
-   "venue": "IEEE INFOCOM",
-   "url": "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf",
+   "source": "cheat-proof-playout",
    "why": "How a player can cheat a lockstep-like exchange by waiting to see others' moves, and a commit-then-reveal answer."
   },
   {
-   "kind": "docs",
-   "title": "GGPO Developer Guide",
-   "by": "Tony Cannon and GGPO contributors",
-   "year": 2019,
-   "venue": "GitHub (pond3r/ggpo)",
-   "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+   "source": "ggpo-developer-guide",
    "why": "The same separation of state, input and drawing, with a test that finds non-determinism offline."
   }
  ]

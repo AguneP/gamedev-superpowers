@@ -313,12 +313,7 @@
      "good": "cheap, works everywhere",
      "bad": "no parallax: silhouettes and grazing angles give it away",
      "src": {
-      "kind": "paper",
-      "title": "Simulation of wrinkled surfaces",
-      "by": "James F. Blinn",
-      "year": 1978,
-      "venue": "SIGGRAPH '78",
-      "doi": "10.1145/965139.507101"
+      "source": "simulation-of-wrinkled-surfaces"
      }
     },
     {
@@ -389,12 +384,7 @@
      "good": "huge worlds from compact data; cheap collision against the same grid",
      "bad": "no caves or overhangs without extra meshes; 8-bit maps terrace",
      "src": {
-      "kind": "paper",
-      "title": "Geometry clipmaps: terrain rendering using nested regular grids",
-      "by": "Frank Losasso, Hugues Hoppe",
-      "year": 2004,
-      "venue": "ACM Transactions on Graphics 23(3), SIGGRAPH 2004",
-      "doi": "10.1145/1015706.1015799"
+      "source": "geometry-clipmaps"
      }
     }
    ]

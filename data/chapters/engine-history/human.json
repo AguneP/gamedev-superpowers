@@ -505,7 +505,7 @@
      "good": "tools, platforms and people who already know it",
      "bad": "terms can change; systems may be built for another genre",
      "src": {
-      "ref": "Postmortem: Ion Storm's Deus Ex"
+      "source": "postmortem-ion-storms-deus-ex"
      }
     },
     {
@@ -516,7 +516,7 @@
      "good": "you can read and fix it, and keep the version you have",
      "bad": "a major version can break your project",
      "src": {
-      "ref": "A decade in retrospective and future"
+      "source": "a-decade-in-retrospective-and-future"
      }
     },
     {

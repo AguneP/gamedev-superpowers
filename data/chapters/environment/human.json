@@ -1053,13 +1053,7 @@
      "good": "Real silhouettes and parallax, strong art direction (storms, skull-shaped clouds).",
      "bad": "Shapes are authored, so new cloud types and weather need new content.",
      "src": {
-      "kind": "paper",
-      "title": "The Technical Art of Sea of Thieves",
-      "by": "Nigel Ang, Andrew Catling, Francesco Cifariello Ciardi, Valentine Kozin",
-      "year": 2018,
-      "venue": "SIGGRAPH 2018 Talks",
-      "doi": "10.1145/3214745.3214820",
-      "url": "https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf"
+      "source": "the-technical-art-of-sea-of-thieves"
      }
     },
     {
@@ -1070,7 +1064,7 @@
      "good": "Fully dynamic coverage, type and time of day; 20 MB of memory for the whole sky.",
      "bad": "Needs reprojection and tuning; ghosting and noise are the price.",
      "src": {
-      "ref": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn"
+      "source": "horizon-zero-dawn-cloudscapes"
      }
     },
     {
@@ -1092,7 +1086,7 @@
      "good": "Skies, fly-through clouds and VFX from one lighting model.",
      "bad": "Needs an authoring tool and discipline to keep the profiles consistent.",
      "src": {
-      "ref": "Nubis, Evolved: Real-time Volumetric Clouds for Skies, Environments, and VFX"
+      "source": "nubis-evolved"
      }
     },
     {
@@ -1103,7 +1097,7 @@
      "good": "True 3D shapes, hero clouds that look different from every side.",
      "bad": "Large data and an offline pipeline; not for a whole procedural sky.",
      "src": {
-      "ref": "Nubis³: Methods (and Madness) to Model and Render Immersive Real-Time Voxel-Based Clouds"
+      "source": "nubis-cubed"
      }
     }
    ]
@@ -1243,7 +1237,7 @@
      "good": "cheap to author and fully controllable",
      "bad": "flat, hard edges at geometry",
      "src": {
-      "ref": "Soft Particles"
+      "source": "soft-particles"
      }
     },
     {
@@ -1265,7 +1259,7 @@
      "good": "inner shadow and backlit edges",
      "bad": "still a flat sheet: no real depth",
      "src": {
-      "ref": "Realistic smoke with 6-way lighting in VFX Graph"
+      "source": "unity-6-way-smoke-lighting"
      }
     },
     {

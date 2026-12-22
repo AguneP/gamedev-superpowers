@@ -85,11 +85,7 @@
      "good": "Fast, trivial, fine for robots, armor and low-poly or stylized figures.",
      "bad": "Cracks and kinks at every joint; skin never stretches.",
      "src": {
-      "kind": "paper",
-      "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
-      "by": "Jacobson, Deng, Kavan, Lewis",
-      "year": 2014,
-      "url": "https://skinning.org/"
+      "source": "skinning-real-time-shape-deformation"
      }
     },
     {
@@ -100,11 +96,7 @@
      "good": "Simple, supported everywhere, easy to author and compress.",
      "bad": "Candy-wrapper collapse on twists and lost volume on strong bends.",
      "src": {
-      "kind": "paper",
-      "title": "Skinning: Real-time Shape Deformation (SIGGRAPH 2014 course)",
-      "by": "Jacobson, Deng, Kavan, Lewis",
-      "year": 2014,
-      "url": "https://skinning.org/"
+      "source": "skinning-real-time-shape-deformation"
      }
     },
     {
@@ -115,12 +107,7 @@
      "good": "Artist-controlled muscle bulges and fixed elbows, shoulders and wrists.",
      "bad": "Needs authoring per pose; every extra joint adds a shape set.",
      "src": {
-      "kind": "paper",
-      "title": "Pose space deformation",
-      "by": "J. P. Lewis, Matt Cordner, Nickson Fong",
-      "year": 2000,
-      "venue": "SIGGRAPH 2000",
-      "doi": "10.1145/344779.344862"
+      "source": "pose-space-deformation"
      }
     },
     {
@@ -131,12 +118,7 @@
      "good": "No candy wrapper, volume kept on twists, easy to drop into a vertex shader.",
      "bad": "Bulges near strongly bent joints and cannot carry bone scale or shear.",
      "src": {
-      "kind": "paper",
-      "title": "Skinning with dual quaternions",
-      "by": "Kavan, Collins, Zara, O'Sullivan",
-      "year": 2007,
-      "venue": "I3D 2007",
-      "doi": "10.1145/1230100.1230107"
+      "source": "skinning-with-dual-quaternions"
      }
     },
     {
@@ -147,12 +129,7 @@
      "good": "Removes candy wrapper and most bulging while keeping scale and the usual weights.",
      "bad": "Precompute step, custom shader, little engine support out of the box.",
      "src": {
-      "kind": "paper",
-      "title": "Real-time skeletal skinning with optimized centers of rotation",
-      "by": "Le, Hodgins",
-      "year": 2016,
-      "venue": "SIGGRAPH 2016",
-      "doi": "10.1145/2897824.2925959"
+      "source": "optimized-centers-of-rotation-skinning"
      }
     }
    ]
@@ -220,11 +197,7 @@
      "good": "Instant response and full control of speed, turning and acceleration.",
      "bad": "Feet slide whenever code speed and clip stride disagree.",
      "src": {
-      "kind": "article",
-      "title": "Code vs Data Driven Displacement",
-      "by": "Daniel Holden",
-      "year": 2021,
-      "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement"
+      "source": "code-vs-data-driven-displacement"
      }
     },
     {
@@ -266,11 +239,7 @@
      "good": "Fills gaps in animation coverage and kills most foot sliding without touching input feel.",
      "bad": "Visible stretching if pushed too far; the clips need root motion data to read the speed from.",
      "src": {
-      "kind": "docs",
-      "title": "Pose Warping in Unreal Engine",
-      "by": "Epic Games",
-      "year": 2026,
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine"
+      "source": "unreal-pose-warping"
      }
     },
     {
@@ -281,11 +250,7 @@
      "good": "Keeps responsiveness and avoids snapping; tunable per axis.",
      "bad": "Some foot sliding remains, and the two half-lives need tuning.",
      "src": {
-      "kind": "article",
-      "title": "Code vs Data Driven Displacement",
-      "by": "Daniel Holden",
-      "year": 2021,
-      "url": "https://theorangeduck.com/page/code-vs-data-driven-displacement"
+      "source": "code-vs-data-driven-displacement"
      }
     }
    ]
@@ -361,11 +326,7 @@
      "good": "Removes foot skate cheaply and works in real time.",
      "bad": "Fixes contacts only; does not fix wrong poses.",
      "src": {
-      "kind": "paper",
-      "title": "Footskate Cleanup for Motion Capture Editing",
-      "by": "Lucas Kovar, John Schreiner, Michael Gleicher",
-      "year": 2002,
-      "url": "https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/"
+      "source": "footskate-cleanup-for-motion-capture-editing"
      }
     },
     {
@@ -505,11 +466,7 @@
      "good": "Keeps the animator's pose and fills gaps in animation coverage.",
      "bad": "Limited range; Unreal's Slope Warping is documented as still in development.",
      "src": {
-      "kind": "docs",
-      "title": "Pose Warping in Unreal Engine",
-      "by": "Epic Games",
-      "year": 2026,
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine"
+      "source": "unreal-pose-warping"
      }
     },
     {
@@ -604,11 +561,7 @@
      "good": "Cheapest follow-through; exact at any dt; easy to tune with a half-life.",
      "bad": "One value at a time; no collision and no chain behaviour.",
      "src": {
-      "kind": "article",
-      "title": "Spring-It-On: The Game Developer's Spring-Roll-Call",
-      "by": "Daniel Holden",
-      "year": 2021,
-      "url": "https://theorangeduck.com/page/spring-roll-call"
+      "source": "spring-it-on-the-game-developers-spring-roll-call"
      }
     },
     {
@@ -634,12 +587,7 @@
      "good": "Stable and simple; collisions are projections.",
      "bad": "Stiffness depends on iteration count and step.",
      "src": {
-      "kind": "paper",
-      "title": "Position based dynamics",
-      "by": "Matthias Muller, Bruno Heidelberger, Marcus Hennix, John Ratcliff",
-      "year": 2007,
-      "doi": "10.1016/j.jvcir.2007.01.005",
-      "url": "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
+      "source": "position-based-dynamics"
      }
     },
     {
@@ -650,12 +598,7 @@
      "good": "Same cloth at any step or iteration count; constraint forces available.",
      "bad": "Still needs substeps for big mass ratios and fast collisions.",
      "src": {
-      "kind": "paper",
-      "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
-      "by": "Miles Macklin, Matthias Muller, Nuttapong Chentanez",
-      "year": 2016,
-      "doi": "10.1145/2994258.2994272",
-      "url": "http://mmacklin.com/xpbd.pdf"
+      "source": "xpbd"
      }
     },
     {
@@ -775,11 +718,7 @@
      "good": "Fixes the overlaps of linear blending.",
      "bad": "Authoring effort grows fast with combinations.",
      "src": {
-      "kind": "paper",
-      "title": "Pose Space Deformation: A Unified Approach to Shape Interpolation and Skeleton-Driven Deformation",
-      "by": "J.P. Lewis, Matt Cordner, Nickson Fong",
-      "year": 2000,
-      "doi": "10.1145/344779.344862"
+      "source": "pose-space-deformation"
      }
     },
     {
@@ -916,11 +855,7 @@
      "good": "Falls and tumbles on any surface with no authored clip.",
      "bad": "No control: it goes limp and cannot stand up or hold a pose.",
      "src": {
-      "kind": "paper",
-      "title": "Advanced Character Physics",
-      "by": "Thomas Jakobsen",
-      "year": 2001,
-      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf"
+      "source": "advanced-character-physics"
      }
     },
     {
@@ -931,11 +866,7 @@
      "good": "Cheap hit reactions with real contact and a way back to animation.",
      "bad": "The seam between animated and simulated bones needs tuning.",
      "src": {
-      "kind": "docs",
-      "title": "Ragdoll System (Godot manual)",
-      "by": "Godot Engine contributors",
-      "year": 2026,
-      "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
+      "source": "godot-ragdoll-system"
      }
     },
     {
@@ -946,11 +877,7 @@
      "good": "Body follows the animation and yields to the world; strength is one slider.",
      "bad": "Too stiff and it explodes; too soft and it sags. No balance of its own.",
      "src": {
-      "kind": "docs",
-      "title": "Jolt Physics documentation: constraint motors",
-      "by": "Jorrit Rouwe",
-      "year": 2026,
-      "url": "https://jrouwe.github.io/JoltPhysics/"
+      "source": "jolt-physics-documentation-constraint-motors"
      }
     },
     {
@@ -976,11 +903,7 @@
      "good": "Stiff, accurate pose tracking at normal game time steps.",
      "bad": "Needs an articulated-body or reduced-coordinate solver to get the full benefit.",
      "src": {
-      "kind": "paper",
-      "title": "Stable Proportional-Derivative Controllers",
-      "by": "Jie Tan, Karen Liu, Greg Turk",
-      "year": 2011,
-      "url": "https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf"
+      "source": "stable-proportional-derivative-controllers"
      }
     },
     {
@@ -1331,12 +1254,7 @@
      "good": "Realistic motion from real data with few authored transitions.",
      "bad": "Transitions fixed in advance; slow to react to sudden input.",
      "src": {
-      "kind": "paper",
-      "title": "Motion graphs",
-      "by": "Kovar, Gleicher, Pighin",
-      "year": 2002,
-      "venue": "SIGGRAPH 2002",
-      "doi": "10.1145/566654.566605"
+      "source": "motion-graphs"
      }
     },
     {
@@ -1363,12 +1281,7 @@
      "good": "No transition logic, very responsive, quality grows with data.",
      "bad": "Needs lots of well-covered data; hard to art-direct a single frame.",
      "src": {
-      "kind": "talk",
-      "title": "Motion Matching and The Road to Next-Gen Animation",
-      "by": "Simon Clavet",
-      "year": 2016,
-      "venue": "GDC 2016",
-      "url": "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road"
+      "source": "motion-matching-and-the-road-to-next-gen-animation"
      }
     },
     {
@@ -1379,12 +1292,7 @@
      "good": "Compact and smooth on rough terrain.",
      "bad": "A black box that is hard to edit, and new data means new training.",
      "src": {
-      "kind": "paper",
-      "title": "Phase-functioned neural networks for character control",
-      "by": "Daniel Holden, Taku Komura, Jun Saito",
-      "year": 2017,
-      "venue": "SIGGRAPH 2017",
-      "doi": "10.1145/3072959.3073663"
+      "source": "phase-functioned-neural-networks-for-character-control"
      }
     },
     {
@@ -1395,12 +1303,7 @@
      "good": "Scales to huge databases with the flexibility of motion matching.",
      "bad": "A training pipeline, and a little less exact than the database.",
      "src": {
-      "kind": "paper",
-      "title": "Learned motion matching",
-      "by": "Holden, Kanoun, Perepichka, Popa",
-      "year": 2020,
-      "venue": "SIGGRAPH 2020",
-      "doi": "10.1145/3386569.3392440"
+      "source": "learned-motion-matching"
      }
     }
    ]
@@ -1492,7 +1395,7 @@
      "good": "Plays real frames; easy to direct by editing data.",
      "bad": "Memory grows with the data.",
      "src": {
-      "ref": "Learned Motion Matching"
+      "source": "learned-motion-matching"
      }
     },
     {
@@ -1503,7 +1406,7 @@
      "good": "Small, smooth, adapts to terrain.",
      "bad": "Needs phase labels and cyclic motion.",
      "src": {
-      "ref": "Phase-Functioned Neural Networks for Character Control"
+      "source": "phase-functioned-neural-networks-for-character-control"
      }
     },
     {
@@ -1536,7 +1439,7 @@
      "good": "Keeps motion matching's behavior with less memory.",
      "bad": "Training, and errors with no frame to inspect.",
      "src": {
-      "ref": "Learned Motion Matching"
+      "source": "learned-motion-matching"
      }
     }
    ]

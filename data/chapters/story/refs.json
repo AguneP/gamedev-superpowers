@@ -37,10 +37,7 @@
    "why": "The lead UI designer on how the series arrived at its in-world interface."
   },
   {
-   "kind": "docs",
-   "title": "Xbox Accessibility Guideline 103",
-   "by": "Microsoft",
-   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103",
+   "source": "xbox-accessibility-guideline-103",
    "why": "Why a state the player must notice should not arrive through one sense only."
   }
  ],
@@ -120,18 +117,11 @@
    "why": "The arithmetic of branching, and how delayed consequences through numbers keep choices meaningful."
   },
   {
-   "kind": "article",
-   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
-   "by": "Emily Short",
-   "year": 2016,
-   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "source": "beyond-branching-narrative-structures",
    "why": "What to do when a tree is the wrong tool."
   },
   {
-   "kind": "docs",
-   "title": "Writing with ink",
-   "by": "inkle",
-   "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+   "source": "writing-with-ink",
    "why": "The weave and gather syntax, built so that options separate the paths and gathers bring them back."
   },
   {
@@ -155,12 +145,7 @@
    "why": "What a storylet is, how to try it on index cards, and which older story shapes it can and cannot reproduce."
   },
   {
-   "kind": "paper",
-   "title": "Sketching a Map of the Storylets Design Space",
-   "by": "Max Kreminski, Noah Wardrip-Fruin",
-   "year": 2018,
-   "venue": "ICIDS",
-   "url": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf",
+   "source": "sketching-a-map-of-the-storylets-design-space",
    "why": "Four ways storylet systems differ, with games for each: conditions, repeats, inner structure and selection."
   },
   {
@@ -172,11 +157,7 @@
    "why": "The studio behind Fallen London on qualities that unlock stories and keep their parts in order."
   },
   {
-   "kind": "article",
-   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
-   "by": "Emily Short",
-   "year": 2016,
-   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "source": "beyond-branching-narrative-structures",
    "why": "Quality-based against salience-based selection, and why a game often keeps a written arc beside them."
   },
   {
@@ -187,20 +168,14 @@
    "why": "Storylets as an engine feature: several nodes under one title with conditions."
   },
   {
-   "kind": "docs",
-   "title": "Saliency",
-   "by": "Yarn Spinner",
-   "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency",
+   "source": "yarn-spinner-saliency",
    "why": "Built-in ways to pick one candidate and how to write your own."
   }
  ],
  "dialogue-scripting": [
   {
    "first": true,
-   "kind": "docs",
-   "title": "Writing with ink",
-   "by": "inkle",
-   "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+   "source": "writing-with-ink",
    "why": "The whole language with small examples: choices, knots, diverts, gathers, variables and conditions."
   },
   {
@@ -244,12 +219,7 @@
    "why": "The syntax of the common Godot addon."
   },
   {
-   "kind": "talk",
-   "title": "Do You Copy? Dialog System and Tools in 'Firewatch'",
-   "by": "William Armstrong, Patrick Ewing",
-   "year": 2017,
-   "venue": "GDC",
-   "url": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System",
+   "source": "do-you-copy-dialog-system-and-tools-in-firewatch",
    "why": "A studio's own system for dialogue that can be interrupted, and the tools around it."
   }
  ],
@@ -300,24 +270,14 @@
    "why": "Spec Ops: The Line's lead writer on building story and choices around shooting."
   },
   {
-   "kind": "paper",
-   "title": "MDA: A Formal Approach to Game Design and Game Research",
-   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
-   "year": 2004,
-   "venue": "AAAI Workshop on Challenges in Game AI",
-   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "source": "mda-a-formal-approach-to-game-design-and-game-research",
    "why": "A frame for how rules turn into behavior and feeling, which is where the gap appears."
   }
  ],
  "narrative-pacing-and-framing": [
   {
    "first": true,
-   "kind": "talk",
-   "title": "The AI Systems of Left 4 Dead",
-   "by": "Michael Booth",
-   "year": 2009,
-   "venue": "AIIDE 2009 keynote",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+   "source": "the-ai-systems-of-left-4-dead",
    "why": "The intensity estimate and the four phases, in the section on adaptive dramatic pacing."
   },
   {
@@ -338,21 +298,11 @@
    "why": "What players remember of a session when only the order changes."
   },
   {
-   "kind": "talk",
-   "title": "Valve's Design Process for Creating Half-Life 2",
-   "by": "David Speyrer, Brian Jacobson",
-   "year": 2006,
-   "venue": "GDC",
-   "url": "https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf",
+   "source": "valves-design-process-for-creating-half-life-2",
    "why": "Pacing tuned by watching outside players in small steps without giving them hints."
   },
   {
-   "kind": "article",
-   "title": "How Supergiant weaves narrative rewards into Hades' cycle of perpetual death",
-   "by": "Alissa McAloon",
-   "year": 2020,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+   "source": "hades-narrative-rewards",
    "why": "Greg Kasavin on a story that treats dying as part of it."
   },
   {
@@ -377,36 +327,19 @@
    "why": "The system behind Left 4 Dead's chatter, from the data model to the optimizations and the tools writers used."
   },
   {
-   "kind": "article",
-   "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures",
-   "by": "Emily Short",
-   "year": 2016,
-   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "source": "beyond-branching-narrative-structures",
    "why": "Where picking the most applicable line sits among narrative structures."
   },
   {
-   "kind": "paper",
-   "title": "Sketching a Map of the Storylets Design Space",
-   "by": "Max Kreminski, Noah Wardrip-Fruin",
-   "year": 2018,
-   "venue": "ICIDS",
-   "url": "https://mkremins.github.io/publications/Storylets_SketchingAMap.pdf",
+   "source": "sketching-a-map-of-the-storylets-design-space",
    "why": "Compares salience with other ways to choose content by its conditions."
   },
   {
-   "kind": "docs",
-   "title": "Saliency",
-   "by": "Yarn Spinner",
-   "url": "https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/saliency",
+   "source": "yarn-spinner-saliency",
    "why": "A shipping library's version of scoring candidates, including preferring what was seen least recently."
   },
   {
-   "kind": "talk",
-   "title": "Do You Copy? Dialog System and Tools in 'Firewatch'",
-   "by": "William Armstrong, Patrick Ewing",
-   "year": 2017,
-   "venue": "GDC",
-   "url": "https://gdcvault.com/play/1024000/Do-You-Copy-Dialog-System",
+   "source": "do-you-copy-dialog-system-and-tools-in-firewatch",
    "why": "Another studio's answer to interruptible speech that grew out of barks."
   }
  ]

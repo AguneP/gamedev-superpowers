@@ -240,12 +240,7 @@
   "brain": {
    "fact": "Self-Determination Theory identifies autonomy and competence as core drivers of intrinsic motivation. Systemic play lets players form their own hypotheses and test them freely, turning a puzzle solution into personal agency rather than obedience.",
    "source": {
-    "kind": "paper",
-    "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
-    "by": "Richard M. Ryan, Edward L. Deci",
-    "year": 2000,
-    "venue": "American Psychologist 55(1)",
-    "doi": "10.1037/0003-066x.55.1.68",
+    "source": "self-determination-theory",
     "why": "Foundational paper on why autonomy and felt competence power lasting intrinsic motivation."
    },
    "caveat": "The paper is about motivation in general, not about games. That systemic play feeds autonomy is our reading of it."

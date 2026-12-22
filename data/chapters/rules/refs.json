@@ -11,12 +11,7 @@
    "why": "Readable definition of the classic game: rules, variable outcome, goals, effort. Compares earlier definitions and separates the rules from what stores the state."
   },
   {
-   "kind": "paper",
-   "title": "MDA: A Formal Approach to Game Design and Game Research",
-   "by": "Robin Hunicke, Marc LeBlanc, Robert Zubek",
-   "year": 2004,
-   "venue": "AAAI Workshop on Challenges in Game AI",
-   "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+   "source": "mda-a-formal-approach-to-game-design-and-game-research",
    "why": "Separates the rules and data (mechanics) from the behavior they produce in play (dynamics) and what the player feels."
   },
   {
@@ -53,11 +48,7 @@
    "why": "How a shipped game rebuilds its rule table when the words move, resolves contradicting rules, and was caught out by stacked words."
   },
   {
-   "kind": "book-chapter",
-   "title": "Game Programming Patterns: State",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "url": "https://gameprogrammingpatterns.com/state.html",
+   "source": "gpp-state",
    "why": "Turns states, inputs and transitions into code, starting from the bugs that loose flags cause."
   },
   {
@@ -96,29 +87,15 @@
    "why": "Traces Murray's and Church's ideas and argues agency happens when what players want to do matches what the game's model supports."
   },
   {
-   "kind": "article",
-   "title": "Formal Abstract Design Tools",
-   "by": "Doug Church",
-   "year": 1999,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/formal-abstract-design-tools",
+   "source": "formal-abstract-design-tools",
    "why": "Intention and perceivable consequence, worked through Super Mario 64, role-playing, sports and fighting games."
   },
   {
-   "kind": "article",
-   "title": "GD Column 17: Water Finds a Crack",
-   "by": "Soren Johnson",
-   "year": 2011,
-   "venue": "Designer Notes",
-   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "source": "water-finds-a-crack",
    "why": "How players find the degenerate strategy and repeat it, with Civilization and Morrowind examples and what to do about it."
   },
   {
-   "kind": "article",
-   "title": "How Slay the Spire's devs use data to balance their roguelike deck-builder",
-   "by": "Game Developer",
-   "year": 2018,
-   "url": "https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+   "source": "slay-the-spire-data-balancing",
    "why": "Which choice data a shipped deck-builder records, and how pick rate and win appearances drive card changes."
   }
  ],
@@ -160,28 +137,15 @@
    "why": "Why Mirror's Edge turns usable objects red, how the first static version felt contrived, and what the dynamic version tunes."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative Rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "Silhouette, value and color designed so players identify class and threat at a glance."
   },
   {
-   "kind": "article",
-   "title": "Formal Abstract Design Tools",
-   "by": "Doug Church",
-   "year": 1999,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/formal-abstract-design-tools",
+   "source": "formal-abstract-design-tools",
    "why": "Why a consistent world lets players form plans and understand failure."
   },
   {
-   "kind": "docs",
-   "title": "XBOX Accessibility Guideline 103",
-   "by": "Microsoft",
-   "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues",
+   "source": "xbox-accessibility-guideline-103",
    "why": "Give important cues a second channel, so that color alone never carries them."
   },
   {
@@ -201,12 +165,7 @@
  ],
  "information-uncertainty-and-randomness": [
   {
-   "kind": "article",
-   "title": "Randomness and Game Design",
-   "by": "Keith Burgun",
-   "year": 2014,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/design/randomness-and-game-design",
+   "source": "randomness-and-game-design",
    "first": true,
    "why": "Defines input and output randomness and argues against the second in strategy games, answering the usual objections."
   },
@@ -237,21 +196,11 @@
    "why": "How players read a percentage, how lower difficulties tilt it, and why trimming the worst surprises trims the best ones too."
   },
   {
-   "kind": "article",
-   "title": "GDC: Sid Meier's Lessons On Gamer Psychology",
-   "by": "Kris Graft",
-   "year": 2010,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology",
+   "source": "gdc-sid-meiers-lessons-on-gamer-psychology",
    "why": "Meier on the suspicion that random events raise and the care they need."
   },
   {
-   "kind": "article",
-   "title": "Road to the IGF: Subset Games' Into the Breach",
-   "by": "Joel Couture, with Justin Ma",
-   "year": 2018,
-   "venue": "Game Developer",
-   "url": "https://gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+   "source": "into-the-breach-road-to-the-igf",
    "why": "Why the team cut chance and showed enemy attacks, and what that did to balance."
   },
   {
@@ -264,12 +213,7 @@
    "why": "Enforcing hidden information on a server: relevancy, look-ahead for latency, precomputed visibility and the cost."
   },
   {
-   "kind": "article",
-   "title": "GD Column 17: Water Finds a Crack",
-   "by": "Soren Johnson",
-   "year": 2011,
-   "venue": "Designer Notes",
-   "url": "https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/",
+   "source": "water-finds-a-crack",
    "why": "Civilization III's saved random seed against reloading, and how players took it."
   }
  ],
@@ -293,11 +237,7 @@
    "why": "Actions as objects, speed through energy, and a loop that waits for the player without blocking."
   },
   {
-   "kind": "book-chapter",
-   "title": "Game Programming Patterns: Game Loop",
-   "by": "Robert Nystrom",
-   "year": 2014,
-   "url": "https://gameprogrammingpatterns.com/game-loop.html",
+   "source": "gpp-game-loop",
    "why": "Why even a turn-based game needs a loop that does not block on input."
   },
   {
@@ -335,12 +275,7 @@
    "why": "Larian's reasons for turns over pause in a series known for real time with pause."
   },
   {
-   "kind": "article",
-   "title": "GDC: Sid Meier's Lessons On Gamer Psychology",
-   "by": "Kris Graft",
-   "year": 2010,
-   "venue": "Game Developer",
-   "url": "https://www.gamedeveloper.com/game-platforms/gdc-sid-meier-s-lessons-on-gamer-psychology",
+   "source": "gdc-sid-meiers-lessons-on-gamer-psychology",
    "why": "Why the Civilization prototype moved from real time to turns."
   }
  ]

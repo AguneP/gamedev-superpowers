@@ -44,12 +44,7 @@
    "why": "Dates, eligibility and deadlines for the demo festival."
   },
   {
-   "kind": "talk",
-   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
-   "by": "David Wehle",
-   "year": 2019,
-   "venue": "GDC",
-   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "source": "finishing-the-first-tree",
    "why": "How one small game gathered its wishlists, and what its developer would do earlier."
   },
   {
@@ -122,17 +117,11 @@
    "why": "Data on how often early access games update and how players review them."
   },
   {
-   "kind": "docs",
-   "title": "Steam Playtest (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/features/playtest",
+   "source": "steamworks-steam-playtest",
    "why": "A free way to get players into an unfinished build without selling it."
   },
   {
-   "kind": "docs",
-   "title": "Releasing (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/releasing",
+   "source": "steamworks-release-process",
    "why": "The review and release steps that come before any launch."
   },
   {
@@ -198,11 +187,7 @@
    "why": "Every PEGI age and content descriptor, including purchases, random items and chat."
   },
   {
-   "kind": "article",
-   "title": "PEGI expands age rating criteria with interactive risk categories",
-   "by": "PEGI",
-   "year": 2026,
-   "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+   "source": "pegi-interactive-risk-categories",
    "why": "The 2026 change and what a similar one did to ratings in Germany."
   },
   {

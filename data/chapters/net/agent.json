@@ -187,7 +187,7 @@
     "Prediction runs on a variable time step, so replaying the same inputs gives another result",
     "Correction cost at high ping was never measured"
    ],
-   "source": "It IS Rocket Science! The Physics of 'Rocket League' Detailed"
+   "source": "It IS Rocket Science! The Physics of Rocket League Detailed"
   }
  },
  "tick-rate-bandwidth": {
@@ -597,7 +597,7 @@
     "Migration is only ever tried by quitting cleanly, never by pulling the cable"
    ],
    "cost": "A cloud mission-state process of about 45 MB.",
-   "source": "Shared World Shooter: Destiny's Networked Mission Architecture"
+   "source": "Shared World Shooter: Destiny’s Networked Mission Architecture"
   }
  },
  "state-sync-priority": {
@@ -748,7 +748,7 @@
     "Nobody can say why one object was updated late"
    ],
    "cost": "Halo: Reach reported a 16-player game without perceived lag at 250 kbit/s total, and about 1.8 ms of one Xbox 360 hardware thread for prioritization on the host at maximum bandwidth.",
-   "source": "I Shot You First: Networking the Gameplay of Halo: Reach"
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
   }
  },
  "using-ggpo": {

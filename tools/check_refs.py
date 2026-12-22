@@ -62,24 +62,29 @@ def check_url(url):
 def main():
     lib = json.loads((ROOT / "data/library.json").read_text(encoding="utf-8"))
     jobs = {}
+    # Sources cited by id, {"source": id} in a lesson, are checked from their one record
+    for r in json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8")).values():
+        jobs.setdefault(r.get("doi") or r["url"], r)
     for ch_dir in sorted((ROOT / "data/chapters").iterdir()):
         if not ch_dir.is_dir():
             continue
         for slug, refs in json.loads((ch_dir / "refs.json").read_text(encoding="utf-8")).items():
             for r in refs:
+                if "source" in r:
+                    continue
                 if "book" in r:
                     r = {**lib[r["book"]], **{k: v for k, v in r.items() if k == "url"}}
                 key = r.get("doi") or r.get("url")
                 if key and key not in jobs:
                     jobs[key] = r
         for c in json.loads((ch_dir / "human.json").read_text(encoding="utf-8")):
-            if c.get("brain"):
+            if c.get("brain") and not {"source", "book"} & set(c["brain"]["source"]):
                 src = c["brain"]["source"]
                 jobs.setdefault(src.get("doi") or src["url"], src)
             if c.get("family"):
                 for row in c["family"]["rows"]:
                     src = row.get("src")
-                    if src and "ref" not in src:
+                    if src and not {"ref", "source", "book"} & set(src):
                         jobs.setdefault(src.get("doi") or src["url"], src)
     cp = ROOT / "data/cases.json"
     for k in (json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else []):

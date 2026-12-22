@@ -23,12 +23,7 @@
    "why": "Guidelines written for design and test teams, with examples from shipped games. They say themselves that they are not a compliance checklist."
   },
   {
-   "kind": "article",
-   "title": "The Last of Us Part II: Accessibility features detailed",
-   "by": "Naughty Dog",
-   "year": 2020,
-   "venue": "PlayStation.Blog",
-   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "source": "the-last-of-us-part-ii-accessibility",
    "why": "A full list of what one large game shipped, grouped into presets. Read it as a menu of ideas, not a minimum."
   },
   {
@@ -55,10 +50,7 @@
    "why": "Accessibility for a team with little money. The public page has only the summary."
   },
   {
-   "kind": "article",
-   "title": "Full list",
-   "by": "Game Accessibility Guidelines",
-   "url": "https://gameaccessibilityguidelines.com/full-list/",
+   "source": "game-accessibility-guidelines-full-list",
    "why": "A checklist sorted by motor, cognitive, vision, hearing and speech needs, from easy and wide reaching to complex."
   },
   {
@@ -100,10 +92,7 @@
    "why": "Why text should grow to 200% without losing content, the test a size slider has to pass."
   },
   {
-   "kind": "docs",
-   "title": "Steam Deck and Steam Machine Compatibility Review",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+   "source": "steamworks-steam-deck-compatibility-review",
    "why": "The text size a handheld is reviewed against, in pixels at its own resolution."
   },
   {
@@ -153,12 +142,7 @@
    "why": "The same questions asked for games, with contrast, line length and timing side by side."
   },
   {
-   "kind": "article",
-   "title": "The Last of Us Part II: Accessibility features detailed",
-   "by": "Naughty Dog",
-   "year": 2020,
-   "venue": "PlayStation.Blog",
-   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "source": "the-last-of-us-part-ii-accessibility",
    "why": "The subtitle options one game shipped, in a table."
   },
   {
@@ -192,20 +176,14 @@
    "why": "A short summary of what makes game subtitles readable."
   },
   {
-   "kind": "article",
-   "title": "Ensure no essential information is conveyed by sounds alone",
-   "by": "Game Accessibility Guidelines",
-   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "source": "gag-no-information-by-sound-alone",
    "why": "The simplest test: let someone play for the first time with the sound muted."
   }
  ],
  "more-than-one-cue": [
   {
    "first": true,
-   "kind": "docs",
-   "title": "XBOX Accessibility Guideline 103: Additional channels for visual and audio cues",
-   "by": "Microsoft",
-   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103",
+   "source": "xbox-accessibility-guideline-103",
    "why": "The rule of a second channel for color, sight and sound, shown on shipped games."
   },
   {
@@ -245,12 +223,7 @@
    "why": "What the deficiencies are and how common they are."
   },
   {
-   "kind": "article",
-   "title": "The Last of Us Part II: Accessibility features detailed",
-   "by": "Naughty Dog",
-   "year": 2020,
-   "venue": "PlayStation.Blog",
-   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "source": "the-last-of-us-part-ii-accessibility",
    "why": "Indicators, vibration and audio cues and color options working together in one game."
   },
   {
@@ -277,10 +250,7 @@
    "why": "How common red and green confusion is, why free color choice beats presets, and why whole-screen filters are a blunt tool."
   },
   {
-   "kind": "article",
-   "title": "Ensure no essential information is conveyed by sounds alone",
-   "by": "Game Accessibility Guidelines",
-   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "source": "gag-no-information-by-sound-alone",
    "why": "The same rule for sound, with the mute test."
   }
  ],
@@ -294,12 +264,7 @@
    "why": "A checklist for remapping, holds, rapid and simultaneous presses, sensitivity and touch targets."
   },
   {
-   "kind": "article",
-   "title": "The Last of Us Part II: Accessibility features detailed",
-   "by": "Naughty Dog",
-   "year": 2020,
-   "venue": "PlayStation.Blog",
-   "url": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed",
+   "source": "the-last-of-us-part-ii-accessibility",
    "why": "Remapping, hold to toggle and one-handed schemes as one shipped game offers them."
   },
   {
@@ -324,10 +289,7 @@
    "why": "Unreal's store for player key mappings and input settings."
   },
   {
-   "kind": "docs",
-   "title": "InputMap",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html",
+   "source": "godot-inputmap",
    "why": "How to change the events behind an action at run time."
   },
   {
@@ -385,10 +347,7 @@
    "why": "Luminance, red and pattern failures written for games, and what to change for each."
   },
   {
-   "kind": "docs",
-   "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
-   "by": "W3C",
-   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "source": "wcag-three-flashes",
    "why": "The exact definitions of a general flash and a red flash, and how area is worked out from the visual field."
   },
   {
@@ -446,10 +405,7 @@
  "localization-ready-text": [
   {
    "first": true,
-   "kind": "article",
-   "title": "Text size in translation",
-   "by": "W3C Internationalization",
-   "url": "https://www.w3.org/International/articles/article-text-size",
+   "source": "text-size-in-translation",
    "why": "How much text grows by length, with examples, and why short labels are the hard case."
   },
   {
@@ -572,10 +528,7 @@
    "why": "A studio's notes on the workflow, including Unreal's leetspeak test switch."
   },
   {
-   "kind": "article",
-   "title": "Text size in translation",
-   "by": "W3C Internationalization",
-   "url": "https://www.w3.org/International/articles/article-text-size",
+   "source": "text-size-in-translation",
    "why": "How much short and long English text grows in other languages."
   }
  ]

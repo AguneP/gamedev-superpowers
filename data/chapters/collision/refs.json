@@ -10,11 +10,7 @@
    "why": "The Street Fighter team defines hurtboxes, hitboxes and collision (push) boxes and how they interact each frame. Archived copy, because the live site blocks automated access."
   },
   {
-   "kind": "article",
-   "title": "SF Seminar, Hour 9: The Basics of Attacking — Attack Composition",
-   "by": "Capcom (Shadaloo C.R.I.)",
-   "year": 2019,
-   "url": "https://web.archive.org/web/20250315143813/https://game.capcom.com/cfn/sfv/column/131432?lang=en",
+   "source": "capcom-sf-seminar-attack-composition",
    "why": "How an attack is built from startup, active and recovery frames, which decide when a hitbox exists. From the Street Fighter team."
   },
   {
@@ -44,22 +40,12 @@
    "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
   },
   {
-   "kind": "talk",
-   "title": "Dreamscaper: Killer Combat on an Indie Budget",
-   "by": "Ian Cofino (Afterburner Studios)",
-   "year": 2022,
-   "venue": "GDC 2022",
-   "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+   "source": "dreamscaper-killer-combat-on-an-indie-budget",
    "why": "Boxes bent for feel in an action game: generous for the player's attacks, precise for the enemies', and a separate one per target type, so a projectile lands easily without catching on scenery.",
    "where": "Minutes 34 to 36"
   },
   {
-   "kind": "talk",
-   "title": "Forgiveness Mechanics: Reading Minds for Responsive Gameplay",
-   "by": "Seth Coster (Butterscotch Shenanigans)",
-   "year": 2020,
-   "venue": "GDC 2020",
-   "url": "https://www.youtube.com/watch?v=HCnZhs-92j0",
+   "source": "forgiveness-mechanics",
    "why": "Shaping boxes in the player's favor: hazards smaller than their art, the area that counts for a stomp larger than the enemy, and a pinched movement box that does not snag on ledges.",
    "where": "Minutes 16 to 26"
   }
@@ -98,12 +84,7 @@
    "why": "Origin of the slab method for ray vs bounding box."
   },
   {
-   "kind": "article",
-   "title": "Project Orion: C++ Co-op Action Roguelike in Unreal Engine 5",
-   "by": "Tom Looman",
-   "year": 2026,
-   "venue": "tomlooman.com",
-   "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/",
+   "source": "project-orion",
    "why": "Shows asynchronous traces: `ARoguePlayerCharacter::FindCrosshairTarget()` uses `AsyncSweepByChannel` so the query runs on a worker thread and the result is read next frame. Notes the trade-off: one frame of extra latency."
   },
   {
@@ -144,22 +125,14 @@
    "first": true
   },
   {
-   "title": "Collision",
-   "by": "Box2D",
-   "why": "Compare shape casts, distance queries, manifolds and time of impact.",
-   "kind": "docs",
-   "url": "https://box2d.org/documentation/md_collision.html"
+   "source": "box2d-collision-docs",
+   "why": "Compare shape casts, distance queries, manifolds and time of impact."
   }
  ],
  "tunneling": [
   {
    "first": true,
-   "kind": "slides",
-   "title": "Continuous Collision",
-   "by": "Erin Catto (Box2D)",
-   "year": 2013,
-   "venue": "GDC 2013 Physics Tutorial",
-   "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf",
+   "source": "catto-continuous-collision",
    "why": "The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).",
    "facts": [
     "Discrete overlap checks tunnel whenever displacement per step v * dt exceeds object thickness + barrier thickness; raising solver iterations does not fix missing contacts.",
@@ -180,18 +153,12 @@
    "why": "Explains the difference between sweep-based and speculative CCD in PhysX and which body types each covers."
   },
   {
-   "title": "Box2D distance.c",
-   "by": "Box2D",
-   "why": "Trace support vertices, simplex caching and time-of-impact iterations.",
-   "kind": "code",
-   "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
+   "source": "box2d-distance-c",
+   "why": "Trace support vertices, simplex caching and time-of-impact iterations."
   },
   {
-   "title": "Advanced Collision Detection",
-   "by": "NVIDIA PhysX",
-   "why": "Review CCD passes, thresholds and remaining-time behavior.",
-   "kind": "docs",
-   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
+   "source": "advanced-collision-detection",
+   "why": "Review CCD passes, thresholds and remaining-time behavior."
   }
  ],
  "spatial-partitioning": [
@@ -225,13 +192,7 @@
    "why": "Short video plus source for a dense-array spatial hash (no linked lists), fast enough for thousands of particles."
   },
   {
-   "kind": "paper",
-   "title": "On visible surface generation by a priori tree structures",
-   "by": "Henry Fuchs, Zvi M. Kedem, Bruce F. Naylor",
-   "year": 1980,
-   "venue": "ACM SIGGRAPH Computer Graphics (SIGGRAPH '80)",
-   "url": "https://doi.org/10.1145/965105.807481",
-   "doi": "10.1145/965105.807481",
+   "source": "bsp-visible-surface-generation",
    "why": "The original BSP-tree paper: split space by planes once, offline, so any viewpoint can get a correct back-to-front (or front-to-back) order cheaply."
   },
   {
@@ -247,12 +208,7 @@
    "why": "How a BSP tree is built offline: choosing splitting planes and the trade-off between tree balance and number of splits."
   },
   {
-   "kind": "code",
-   "title": "DOOM source: r_bsp.c — BSP walk and solidsegs",
-   "by": "id Software",
-   "year": 1997,
-   "venue": "GitHub (id-Software/DOOM)",
-   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/r_bsp.c",
+   "source": "doom-source-r-bsp-c-bsp-walk-and-solidsegs",
    "why": "R_RenderBSPNode walks the tree front to back; the solidsegs array records screen columns already covered so hidden walls are skipped."
   },
   {
@@ -270,20 +226,14 @@
    "why": "How a precomputed BSP tree gives front-to-back wall order with no depth buffer."
   },
   {
-   "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
-   "by": "NVIDIA",
-   "why": "Compare sort and sweep with a parallel spatial subdivision.",
-   "kind": "docs",
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
+   "source": "chapter-32-broad-phase-collision-detection-with-cuda",
+   "why": "Compare sort and sweep with a parallel spatial subdivision."
   }
  ],
  "sweep-and-prune": [
   {
-   "title": "Chapter 32. Broad-Phase Collision Detection with CUDA",
-   "by": "NVIDIA",
+   "source": "chapter-32-broad-phase-collision-detection-with-cuda",
    "why": "Compare sort and sweep with a parallel spatial subdivision.",
-   "kind": "docs",
-   "url": "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda",
    "first": true
   },
   {
@@ -294,11 +244,8 @@
    "url": "https://github.com/bulletphysics/bullet3/blob/master/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h"
   },
   {
-   "title": "Rigid Body Collision",
-   "by": "NVIDIA PhysX",
-   "why": "Compare broad phases and inspect the material rules for friction and bounce.",
-   "kind": "docs",
-   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/RigidBodyCollision.html"
+   "source": "rigid-body-collision",
+   "why": "Compare broad phases and inspect the material rules for friction and bounce."
   },
   {
    "kind": "paper",
@@ -328,11 +275,8 @@
    "first": true
   },
   {
-   "title": "Collision",
-   "by": "Box2D",
-   "why": "Compare shape casts, distance queries, manifolds and time of impact.",
-   "kind": "docs",
-   "url": "https://box2d.org/documentation/md_collision.html"
+   "source": "box2d-collision-docs",
+   "why": "Compare shape casts, distance queries, manifolds and time of impact."
   },
   {
    "kind": "talk",
@@ -381,34 +325,21 @@
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "CharacterBody2D",
-   "by": "Godot Engine",
-   "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+   "source": "godot-characterbody2d",
    "why": "What Godot's controller already does about moving platforms, before you write your own.",
    "facts": [
     "platform_floor_layers selects the floor bodies that act as moving platforms and propagate their velocity (all by default); platform_on_leave chooses between adding the platform's velocity on leaving, adding it without downward motion, or doing nothing."
    ]
   },
   {
-   "kind": "talk",
-   "title": "Understanding Constraints",
-   "by": "Erin Catto (Blizzard)",
-   "year": 2014,
-   "venue": "GDC 2014",
-   "url": "https://box2d.org/files/ErinCatto_UnderstandingConstraints_GDC2014.pdf",
+   "source": "understanding-constraints",
    "why": "Two ways to move a character against several surfaces: clipping velocity, which suffers from precision error, and solving for position against planes collected with shape casts, with the sharp corner where that converges slowly.",
    "where": "Slides 57 to 62"
   }
  ],
  "conservative-advancement": [
   {
-   "kind": "slides",
-   "title": "Continuous Collision",
-   "by": "Erin Catto (Box2D)",
-   "year": 2013,
-   "venue": "GDC 2013 Physics Tutorial",
-   "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf",
+   "source": "catto-continuous-collision",
    "why": "The practical view from the Box2D author: time of impact (TOI), conservative advancement, sub-stepping, and the trade-offs each made in shipped games (Diablo 3).",
    "facts": [
     "Discrete overlap checks tunnel whenever displacement per step v * dt exceeds object thickness + barrier thickness; raising solver iterations does not fix missing contacts.",
@@ -417,26 +348,16 @@
    "first": true
   },
   {
-   "title": "Box2D distance.c",
-   "by": "Box2D",
-   "why": "Trace support vertices, simplex caching and time-of-impact iterations.",
-   "kind": "code",
-   "url": "https://raw.githubusercontent.com/erincatto/box2d/main/src/distance.c"
+   "source": "box2d-distance-c",
+   "why": "Trace support vertices, simplex caching and time-of-impact iterations."
   },
   {
-   "title": "Advanced Collision Detection",
-   "by": "NVIDIA PhysX",
-   "why": "Review CCD passes, thresholds and remaining-time behavior.",
-   "kind": "docs",
-   "url": "https://docs.nvidia.com/gameworks/content/gameworkslibrary/physx/guide/Manual/AdvancedCollisionDetection.html"
+   "source": "advanced-collision-detection",
+   "why": "Review CCD passes, thresholds and remaining-time behavior."
   },
   {
-   "title": "Computing Distance",
-   "by": "Erin Catto",
-   "why": "Follow the closest point on each simplex in a GJK distance query.",
-   "kind": "talk",
-   "url": "https://box2d.org/files/ErinCatto_GJK_GDC2010.pdf",
-   "year": 2010
+   "source": "catto-computing-distance",
+   "why": "Follow the closest point on each simplex in a GJK distance query."
   }
  ],
  "gjk-epa": [
@@ -464,12 +385,8 @@
    "url": "https://github.com/bulletphysics/bullet3/blob/master/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2.cpp"
   },
   {
-   "title": "Computing Distance",
-   "by": "Erin Catto",
-   "why": "Follow the closest point on each simplex in a GJK distance query.",
-   "kind": "talk",
-   "url": "https://box2d.org/files/ErinCatto_GJK_GDC2010.pdf",
-   "year": 2010
+   "source": "catto-computing-distance",
+   "why": "Follow the closest point on each simplex in a GJK distance query."
   }
  ]
 }

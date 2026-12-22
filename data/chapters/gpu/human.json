@@ -432,11 +432,7 @@
      "good": "Removes 20 to 40% of triangles in Assassin's Creed Unity.",
      "bad": "Meshes must be split into clusters offline.",
      "src": {
-      "kind": "talk",
-      "title": "GPU-Driven Rendering Pipelines",
-      "by": "Ulrich Haar, Sebastian Aaltonen",
-      "year": 2015,
-      "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+      "source": "gpu-driven-rendering-pipelines"
      }
     },
     {
@@ -447,11 +443,7 @@
      "good": "No occluder authoring, and it works on moving geometry.",
      "bad": "Sudden camera cuts make the first phase poor.",
      "src": {
-      "kind": "talk",
-      "title": "GPU-Driven Rendering Pipelines",
-      "by": "Ulrich Haar, Sebastian Aaltonen",
-      "year": 2015,
-      "url": "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+      "source": "gpu-driven-rendering-pipelines"
      }
     },
     {
@@ -462,11 +454,7 @@
      "good": "About 70% of submitted triangles removed in DOOM Eternal, up to 5 ms saved.",
      "bad": "Requires few shader variants.",
      "src": {
-      "kind": "talk",
-      "title": "Rendering the Hellscape of Doom Eternal",
-      "by": "Jean Geffroy et al.",
-      "year": 2020,
-      "url": "https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf"
+      "source": "rendering-the-hellscape-of-doom-eternal"
      }
     },
     {
@@ -477,11 +465,7 @@
      "good": "Culling without an extra buffer round trip.",
      "bad": "Not available on older GPUs and most phones.",
      "src": {
-      "kind": "article",
-      "title": "Introduction to Turing Mesh Shaders",
-      "by": "Christoph Kubisch",
-      "year": 2018,
-      "url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/"
+      "source": "introduction-to-turing-mesh-shaders"
      }
     },
     {
@@ -492,11 +476,7 @@
      "good": "Cost follows screen pixels, not scene complexity.",
      "bad": "Limits on materials and deformation; not a fit for every platform.",
      "src": {
-      "kind": "talk",
-      "title": "A Deep Dive into Nanite Virtualized Geometry",
-      "by": "Brian Karis et al.",
-      "year": 2021,
-      "url": "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf"
+      "source": "nanite-a-deep-dive"
      }
     }
    ]

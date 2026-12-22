@@ -18,12 +18,8 @@
    "url": "https://waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf"
   },
   {
-   "kind": "article",
-   "title": "Clarity in League",
-   "by": "Riot Games",
-   "year": "dev blog",
-   "why": "Silhouette and ability clarity as the first test of a champion design.",
-   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+   "source": "clarity-in-league",
+   "why": "Silhouette and ability clarity as the first test of a champion design."
   },
   {
    "book": "illusion",
@@ -33,23 +29,13 @@
  ],
  "silhouette-readability": [
   {
-   "kind": "docs",
-   "title": "Dota 2 Workshop — Character Art Guide",
-   "by": "Valve",
-   "year": "",
-   "venue": "Steam Support",
-   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "source": "dota-2-workshop-character-art-guide",
    "where": "Silhouette",
    "why": "See how large shapes distinguish characters at game scale.",
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR / SIGGRAPH 2007",
-   "doi": "10.1145/1281500.1281666",
+   "source": "team-fortress-2-illustrative-rendering",
    "where": "Section 4.1, Character Modeling",
    "why": "How Valve designed every class silhouette to read instantly across the map before color or detail."
   },
@@ -64,12 +50,8 @@
    "why": "Practical breakdowns showing how pulling limbs clear of the torso turns muddy poses into readable action."
   },
   {
-   "kind": "article",
-   "title": "Clarity in League",
-   "by": "Riot Games",
-   "year": "dev blog",
-   "why": "Silhouettes as the first test of champion readability in a fast game.",
-   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+   "source": "clarity-in-league",
+   "why": "Silhouettes as the first test of champion readability in a fast game."
   }
  ],
  "squash-and-stretch": [
@@ -80,21 +62,11 @@
    "why": "Where the principle comes from: volume is preserved while the shape deforms with speed and impact."
   },
   {
-   "kind": "paper",
-   "title": "Principles of Traditional Animation Applied to 3D Computer Animation",
-   "by": "John Lasseter",
-   "year": 1987,
-   "venue": "SIGGRAPH 1987",
-   "doi": "10.1145/37402.37407",
+   "source": "lasseter-principles-of-animation",
    "why": "Shows how the 12 principles carry over to computer animation, with Luxo Jr. examples."
   },
   {
-   "kind": "talk",
-   "title": "Juice It or Lose It",
-   "by": "Martin Jonasson, Petri Purho",
-   "year": 2012,
-   "venue": "GDC Europe / Nordic Game",
-   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg",
+   "source": "juice-it-or-lose-it-video",
    "why": "Squash and stretch applied procedurally to game objects with tweens."
   },
   {
@@ -105,12 +77,7 @@
  ],
  "value-grouping": [
   {
-   "kind": "docs",
-   "title": "Dota 2 Workshop — Character Art Guide",
-   "by": "Valve",
-   "year": "",
-   "venue": "Steam Support",
-   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "source": "dota-2-workshop-character-art-guide",
    "where": "Value gradient; Value patterning",
    "why": "Compare large value groups and areas of emphasis.",
    "first": true
@@ -121,12 +88,7 @@
    "why": "James Gurney's classic demonstration that clear light/dark value masses carry readability before color."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR / SIGGRAPH 2007",
-   "doi": "10.1145/1281500.1281666",
+   "source": "team-fortress-2-illustrative-rendering",
    "where": "Section 4.3, Texture Painting",
    "why": "Explains why the world uses mostly muted colors and little fine detail: so that lightness can lead the eye to what matters."
   },
@@ -143,12 +105,7 @@
  ],
  "color-harmony-and-saturation-budgets": [
   {
-   "kind": "docs",
-   "title": "Dota 2 Workshop — Character Art Guide",
-   "by": "Valve",
-   "year": "",
-   "venue": "Steam Support",
-   "url": "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+   "source": "dota-2-workshop-character-art-guide",
    "where": "Color and saturation: less is more; Color schemes",
    "why": "A shipped game's own rules: choose a primary color, keep the highest saturation in small areas and check the result in grayscale.",
    "first": true
@@ -177,21 +134,11 @@
    "why": "Turns harmony into an algorithm: fit a hue template to an image, then shift its hues to match."
   },
   {
-   "kind": "paper",
-   "title": "A non-photorealistic lighting model for automatic technical illustration",
-   "by": "Amy Gooch, Bruce Gooch, Peter Shirley, Elaine Cohen",
-   "year": 1998,
-   "venue": "SIGGRAPH 1998",
-   "doi": "10.1145/280814.280950",
+   "source": "gooch-technical-illustration-lighting",
    "why": "Uses a warm-to-cool shift to show which way a surface faces, leaving the lightness extremes for edges and highlights."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR / SIGGRAPH 2007",
-   "doi": "10.1145/1281500.1281666",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "How one shipped style ties its palette and warm-to-cool shading to gameplay readability."
   },
   {
@@ -205,12 +152,8 @@
  ],
  "timing-and-spacing": [
   {
-   "kind": "paper",
-   "title": "Principles of Traditional Animation Applied to 3D Computer Animation",
-   "by": "John Lasseter",
-   "year": "1987",
+   "source": "lasseter-principles-of-animation",
    "why": "The twelve principles, including timing and slow in and slow out, restated for computer animation.",
-   "doi": "10.1145/37402.37407",
    "first": true
   },
   {
@@ -224,12 +167,8 @@
    "why": "Charts showing how spacing, not frame count, sets the feel of a move."
   },
   {
-   "kind": "talk",
-   "title": "Juice It or Lose It",
-   "by": "Martin Jonasson, Petri Purho",
-   "year": "2012",
-   "why": "Easing and tweening applied to a simple game, before and after.",
-   "url": "https://www.youtube.com/watch?v=Fy0aCDmgnxg"
+   "source": "juice-it-or-lose-it-video",
+   "why": "Easing and tweening applied to a simple game, before and after."
   },
   {
    "kind": "docs",
@@ -242,12 +181,8 @@
  ],
  "color-value-hierarchy": [
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Mitchell, Francke, Eng",
-   "year": "2007",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "Value, saturation and rim light used to pull characters out of muted environments.",
-   "doi": "10.1145/1281500.1281666",
    "first": true
   },
   {
@@ -259,12 +194,8 @@
    "url": "https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles"
   },
   {
-   "kind": "article",
-   "title": "Clarity in League",
-   "by": "Riot Games",
-   "year": "dev blog",
-   "why": "Why gameplay information must win over decoration on screen.",
-   "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/"
+   "source": "clarity-in-league",
+   "why": "Why gameplay information must win over decoration on screen."
   },
   {
    "book": "colorandlight",
@@ -274,11 +205,7 @@
  ],
  "composition-and-focal-point": [
   {
-   "kind": "slides",
-   "title": "Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood (Director's Cut)",
-   "by": "David Shaver (Naughty Dog)",
-   "year": 2018,
-   "url": "http://www.davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf",
+   "source": "invisible-intuition",
    "why": "Leading lines, pinching, framing and breadcrumbs, each shown in shipped Naughty Dog levels and in blockmesh.",
    "first": true
   },
@@ -291,11 +218,7 @@
    "why": "The talk that pairs layout and lighting as ways to guide players without telling them."
   },
   {
-   "kind": "article",
-   "title": "Wayfinding",
-   "by": "The Level Design Book",
-   "year": "online book",
-   "url": "https://book.leveldesignbook.com/process/blockout/wayfinding",
+   "source": "level-design-book-wayfinding",
    "why": "What players actually look at, which landmarks and framing help them, and why it has to be playtested."
   },
   {
@@ -335,12 +258,7 @@
    "first": true
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR 2007",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "How a whole game held texture and geometric detail back so that characters stay readable."
   },
   {
@@ -360,11 +278,7 @@
    "why": "Broad clean spaces around the characters, value ratios and checking a scene with a squint."
   },
   {
-   "kind": "article",
-   "title": "VALORANT Shaders and Gameplay Clarity",
-   "by": "Brandon Wang, Riot Games",
-   "year": "tech blog",
-   "url": "https://technology.riotgames.com/news/valorant-shaders-and-gameplay-clarity",
+   "source": "valorant-shaders-and-gameplay-clarity",
    "why": "A competitive game that keeps environment shading simple and gives the extra treatment to characters."
   },
   {
@@ -396,12 +310,7 @@
    "why": "The same accident in photographs, fixed by moving the viewpoint or the objects."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR 2007",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "Rim highlights and restrained backgrounds that keep character edges distinct."
   },
   {
@@ -423,11 +332,7 @@
    "why": "A post process that uses the depth buffer to find depth steps and adds local contrast there."
   },
   {
-   "kind": "docs",
-   "title": "Environment and post-processing",
-   "by": "Godot Engine",
-   "year": "docs",
-   "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+   "source": "godot-environment-and-post-processing",
    "why": "Engine controls for depth fog, aerial perspective and depth of field."
   },
   {
@@ -441,11 +346,7 @@
  ],
  "scale-proportion-and-consistency": [
   {
-   "kind": "article",
-   "title": "Metrics",
-   "by": "The Level Design Book",
-   "year": "online book",
-   "url": "https://book.leveldesignbook.com/process/blockout/metrics",
+   "source": "level-design-book-metrics",
    "why": "Player and building metrics, why game spaces are exaggerated, the camera's part and building a metrics test map.",
    "first": true
   },
@@ -466,12 +367,7 @@
    "why": "Concrete starting sizes for characters, doors and walls in Unreal units."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR 2007",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "Character proportions, gear and clothing designed so that each class reads by silhouette."
   },
   {
@@ -501,37 +397,20 @@
  ],
  "lighting-for-readability-and-mood": [
   {
-   "kind": "article",
-   "title": "Lighting",
-   "by": "The Level Design Book",
-   "year": "online book",
-   "url": "https://book.leveldesignbook.com/process/lighting",
+   "source": "level-design-book-lighting",
    "why": "Light types, three-point lighting, motivated light and a four-pass way to light a level for play.",
    "first": true
   },
   {
-   "kind": "article",
-   "title": "GDC 2018: How To Light A Level, slides and transcript",
-   "by": "Robert Yang",
-   "year": 2018,
-   "url": "https://www.blog.radiator.debacle.us/2018/03/gdc-2018-how-to-light-level-slides-and.html",
+   "source": "gdc-2018-how-to-light-a-level-slides-and-transcript",
    "why": "Why three-point lighting breaks when the player holds the camera, and how to light routes and encounters anyway."
   },
   {
-   "kind": "paper",
-   "title": "Illustrative rendering in Team Fortress 2",
-   "by": "Jason Mitchell, Moby Francke, Dhabih Eng",
-   "year": 2007,
-   "venue": "NPAR 2007",
-   "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+   "source": "team-fortress-2-illustrative-rendering",
    "why": "Warm-to-cool shading, rim highlights and ambient light chosen to keep characters readable and grounded."
   },
   {
-   "kind": "article",
-   "title": "VALORANT Shaders and Gameplay Clarity",
-   "by": "Brandon Wang, Riot Games",
-   "year": "tech blog",
-   "url": "https://technology.riotgames.com/news/valorant-shaders-and-gameplay-clarity",
+   "source": "valorant-shaders-and-gameplay-clarity",
    "why": "One directional light, stylized shading, clamps per area and edge light in a competitive game."
   },
   {

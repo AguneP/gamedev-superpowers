@@ -29,12 +29,7 @@
    "why": "Logarithmic vs linear rolloff, min/max distance and spread."
   },
   {
-   "kind": "paper",
-   "title": "The CIPIC HRTF Database",
-   "by": "V. Ralph Algazi, Richard O. Duda, Dennis M. Thompson, Carlos Avendano",
-   "year": 2001,
-   "venue": "IEEE WASPAA 2001",
-   "doi": "10.1109/ASPAA.2001.969552",
+   "source": "the-cipic-hrtf-database",
    "why": "The measured head-related transfer functions behind many spatialisers, and why HRTFs vary per listener."
   }
  ],
@@ -134,12 +129,7 @@
    "why": "Bus structure and priority in game mixes."
   },
   {
-   "kind": "talk",
-   "title": "Overwatch: The Elusive Goal: Play by Sound",
-   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "source": "overwatch-the-elusive-goal-play-by-sound",
    "why": "How a team shooter replaces loudest-wins mixing with a threat ranking that sets gain and filters for each enemy."
   }
  ],
@@ -155,12 +145,7 @@
    "first": true
   },
   {
-   "kind": "docs",
-   "title": "Steam Audio",
-   "by": "Valve",
-   "year": 2024,
-   "venue": "Steam Audio documentation",
-   "url": "https://valvesoftware.github.io/steam-audio/",
+   "source": "steam-audio",
    "why": "Free, open-source raycast occlusion, transmission through materials, reflections and pathing, with Unity, Unreal, FMOD and Wwise plugins."
   },
   {
@@ -205,12 +190,7 @@
    "why": "Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines."
   },
   {
-   "kind": "talk",
-   "title": "Overwatch: The Elusive Goal: Play by Sound",
-   "by": "Scott Lawlor, Tomas Neumann (Blizzard Entertainment)",
-   "year": 2016,
-   "venue": "GDC 2016",
-   "url": "https://www.youtube.com/watch?v=zF_jcrTCMsA",
+   "source": "overwatch-the-elusive-goal-play-by-sound",
    "why": "A shipped shooter's answer to on-off ray occlusion: muffle by how much longer the walkable path is, with a curve per sound category."
   }
  ],
@@ -350,12 +330,8 @@
    "why": "Explains in plain words how two ears find a sound (level, delay and the shape of the ear) and how panning, soundfields and binaural audio use that."
   },
   {
-   "kind": "paper",
-   "title": "The CIPIC HRTF Database",
-   "by": "Algazi, Duda, Thompson, Avendano",
-   "year": "2001",
-   "why": "Measured HRTFs of 45 subjects, showing how much ears differ.",
-   "doi": "10.1109/ASPAA.2001.969552"
+   "source": "the-cipic-hrtf-database",
+   "why": "Measured HRTFs of 45 subjects, showing how much ears differ."
   },
   {
    "kind": "docs",
@@ -366,12 +342,8 @@
    "url": "https://sound.media.mit.edu/resources/KEMAR.html"
   },
   {
-   "kind": "docs",
-   "title": "Steam Audio",
-   "by": "Valve",
-   "year": "SDK",
-   "why": "HRTF binaural rendering, occlusion and propagation for games.",
-   "url": "https://valvesoftware.github.io/steam-audio/"
+   "source": "steam-audio",
+   "why": "HRTF binaural rendering, occlusion and propagation for games."
   },
   {
    "kind": "talk",

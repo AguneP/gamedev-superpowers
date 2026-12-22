@@ -146,11 +146,7 @@
      "good": "One pass, no box overdraw, MSAA friendly, works for forward renderers.",
      "bad": "Branching and register pressure in the material shader; hard limits per cluster.",
      "src": {
-      "kind": "article",
-      "title": "DOOM (2016) - Graphics Study",
-      "by": "Adrian Courrèges",
-      "year": 2016,
-      "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/"
+      "source": "doom-2016-graphics-study"
      }
     },
     {
@@ -161,11 +157,7 @@
      "good": "Runtime cost does not depend on decal count; fits landscapes.",
      "bad": "Limited by texture resolution and by landscape coverage; setup is heavier.",
      "src": {
-      "kind": "docs",
-      "title": "Runtime Virtual Texturing",
-      "by": "Epic Games",
-      "year": 2026,
-      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine"
+      "source": "unreal-runtime-virtual-texturing"
      }
     }
    ]
@@ -245,11 +237,7 @@
      "good": "Full art control, cheap, works on any hardware.",
      "bad": "Hand work for each asset and level; static.",
      "src": {
-      "kind": "article",
-      "title": "Water drop 2b - Dynamic rain and its effects",
-      "by": "Sébastien Lagarde",
-      "year": 2013,
-      "url": "https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/"
+      "source": "water-drop-2b-dynamic-rain-and-its-effects"
      }
     },
     {
@@ -433,11 +421,7 @@
      "good": "The cheapest of all, and it stays correct on average.",
      "bad": "Noisy in a single frame, so it needs TAA or DLSS-style accumulation and a good noise source such as blue noise.",
      "src": {
-      "kind": "paper",
-      "title": "Stochastic Texture Filtering",
-      "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
-      "year": 2023,
-      "url": "https://arxiv.org/abs/2305.05810"
+      "source": "stochastic-texture-filtering"
      }
     }
    ]
@@ -924,11 +908,7 @@
      "good": "Limits extreme values under punctual lights.",
      "bad": "Does nothing for normal-map variance and caps how mirror-like a surface can look.",
      "src": {
-      "kind": "docs",
-      "title": "Physically Based Rendering in Filament",
-      "by": "Romain Guy, Mathias Agopian",
-      "year": 2018,
-      "url": "https://google.github.io/filament/Filament.md.html"
+      "source": "physically-based-rendering-in-filament"
      }
     },
     {
@@ -1086,11 +1066,7 @@
      "good": "Matches how a coated dielectric darkens and loses contrast.",
      "bad": "Leaves out the roughening of the base seen through the coat, which Filament notes it skips.",
      "src": {
-      "kind": "docs",
-      "title": "Physically Based Rendering in Filament",
-      "by": "Romain Guy, Mathias Agopian",
-      "year": 2018,
-      "url": "https://google.github.io/filament/Filament.md.html"
+      "source": "physically-based-rendering-in-filament"
      }
     },
     {
