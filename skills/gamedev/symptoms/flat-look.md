@@ -43,6 +43,11 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - A hanging sign swings through its angular stop: [Joints and limits](../lessons/physics-joints.md)
 - my jelly collapses flat and does not come back: [Soft bodies and volume](../lessons/soft-bodies.md)
 
+## Cars and driving
+
+- drifting feels fake: [Tire grip and slides](../lessons/tire-grip.md)
+- car looks like plastic; the doors look painted on; the generated car looks fake: [Modeling a car body](../lessons/car-body-modeling.md)
+
 ## Gameplay systems
 
 - effects look uniform and fake: [Particle system](../lessons/particle-system.md)

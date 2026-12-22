@@ -1,0 +1,162 @@
+{
+ "car-weight-transfer": {
+  "question": "A car brakes at the same rate twice. The second time its springs are half as stiff. What changes?",
+  "answers": [
+   "The nose dips further and later, but the same weight ends up on the front wheels",
+   "Twice as much weight ends up on the front wheels, because the nose dips further",
+   "Less weight reaches the front wheels, because the soft springs absorb part of it"
+  ],
+  "why": "The amount depends on the deceleration, the height of the center of mass and the wheelbase. Springs only decide how far the body moves and how long that takes.",
+  "practice": [
+   {
+    "question": "A 1000 kg car has its center of mass 0.5 m up and 2.5 m between the axles. How much weight moves forward when it brakes at 1 g?",
+    "answers": [
+     "200 kg, because 0.5 / 2.5 of the weight moves for each g",
+     "500 kg, because half of the weight moves for each g",
+     "50 kg, because weight moves by the height in tenths of a meter"
+    ],
+    "why": "The share is height divided by wheelbase: 0.5 / 2.5 = 0.2, and 0.2 times 1000 kg is 200 kg."
+   }
+  ]
+ },
+ "car-suspension": {
+  "question": "A car keeps bouncing long after a speed bump. Its ride height and its lean in corners are fine. What do you change?",
+  "answers": [
+   "Raise the damping ratio, because the damper is what ends the movement",
+   "Raise the spring stiffness, because a harder spring stops moving sooner",
+   "Lower the center of mass, because a high body keeps swinging for longer"
+  ],
+  "why": "A spring stores the energy and gives it back. Only the damper removes it. A stiffer spring would bounce faster, and it would change the ride height and the lean that were already right.",
+  "practice": [
+   {
+    "question": "You tuned a small car at 1.3 Hz. A truck carries four times the mass on each wheel and should ride the same. What spring does it need?",
+    "answers": [
+     "Four times as stiff, which keeps the frequency at 1.3 Hz",
+     "The same spring, which keeps the frequency at 1.3 Hz",
+     "Sixteen times as stiff, since the mass counts twice"
+    ],
+    "why": "k = m * (2 * pi * f)^2, so at the same frequency the stiffness grows in step with the mass."
+   }
+  ]
+ },
+ "tire-grip": {
+  "question": "Players say a car feels vague: it drifts a little in every corner but never breaks loose. The tire force rises with slip and then stays flat. What do you change first?",
+  "answers": [
+   "Make the force fall after its peak, so there is a limit to go past",
+   "Raise the grip at all four wheels, so the car stops drifting",
+   "Lower the speed of the steering, so the slip builds up slowly"
+  ],
+  "why": "A flat curve gives the same force at a small slide and at a large one, so nothing tells the player where the limit is. BeamNG describes the same fault in its old tire: no peak, and vague handling.",
+  "practice": [
+   {
+    "question": "A rear-wheel-drive car takes a corner at the limit. The player floors the gas and the tail swings out. Why?",
+    "answers": [
+     "The rear tires spend their grip on pushing and have too little left for the corner",
+     "The rear tires carry less weight when the car speeds up, so they lose their grip",
+     "The front tires gain grip when the car speeds up, so they pull the nose inward"
+    ],
+    "why": "A tire has one budget for both directions. Speeding up puts more weight on the rear, so the load is not the cause; the wheelspin is."
+   }
+  ]
+ },
+ "car-drivetrain": {
+  "question": "A car reaches 150 km/h on the flat and gets no faster. The engine is not at its limit. What sets that speed?",
+  "answers": [
+   "The pull at the wheels has become equal to the drag and rolling resistance",
+   "The gearbox has reached its last gear, which has a top speed of its own",
+   "The tires have reached the most grip they can give in a straight line"
+  ],
+  "why": "Drag grows with the square of speed and the pull drops with every gear. Where they meet nothing is left to speed up with.",
+  "practice": [
+   {
+    "question": "An automatic gearbox flips between third and fourth on a gentle hill. What fixes it?",
+    "answers": [
+     "Ask for a clear gain before changing down, so the two limits differ",
+     "Make the gear change faster, so the car loses less speed each time",
+     "Add torque in fourth, so the car can hold that gear on every hill"
+    ],
+    "why": "With one shared limit, each change creates the condition for the next. A margin between the up and the down rule breaks the loop at any slope."
+   }
+  ]
+ },
+ "engine-sound": {
+  "question": "You pitch one engine loop from 1500 to 6000 rpm and it sounds like a toy. Why?",
+  "answers": [
+   "The resonances of the exhaust move up with the note, as if the pipe had shrunk",
+   "The loop loses its low notes at that rate, because the speakers cannot follow",
+   "The number of explosions per second is wrong once a loop plays four times faster"
+  ],
+  "why": "The firing rate comes out right. What is wrong is that everything else in the recording was sped up too, and a real exhaust keeps its resonances in place.",
+  "practice": [
+   {
+    "question": "A six-cylinder four-stroke engine idles at 800 rpm. How many times a second does it fire?",
+    "answers": [
+     "40, because each cylinder fires once every two turns",
+     "80, because each cylinder fires once every single turn",
+     "13, because the whole engine fires once every single turn"
+    ],
+    "why": "800 / 60 = 13.3 turns a second, times 6 / 2 = 3 firings per turn, is 40."
+   }
+  ]
+ },
+ "car-body-modeling": {
+  "question": "The stripes on a finished car body pinch around each door. The gray render looks fine. What went wrong?",
+  "answers": [
+   "The doors were cut before the shell was smooth, so the new edges pulled the surface",
+   "The stripes are too narrow for the size of the doors, so they show a false error",
+   "The paint is too glossy, so it shows waves that a normal car would show as well"
+  ],
+  "why": "Reflections react to the direction of the surface, so they show errors that gray light hides. Finishing the shell first and keeping its normals when you cut removes the pinch.",
+  "practice": [
+   {
+    "question": "You find one small wave in a fender. What do you try first?",
+    "answers": [
+     "Remove points around it and let the surface smooth itself",
+     "Add points around it so that you can push the wave flat",
+     "Raise the roughness of the paint so that the wave blurs out"
+    ],
+    "why": "Each extra point is one more place for the surface to go wrong. Fewer points give a smoother curve, and the paint only shows what the mesh does."
+   }
+  ]
+ },
+ "rust-growth": {
+  "question": "You store for each spot the year when rust gets there. What does the game do each frame to age the car?",
+  "answers": [
+   "Compare the car's age with the stored year, and show rust where the age is higher",
+   "Spread the rust from its edge by one step, and store the new picture for next time",
+   "Blend from a clean texture to a rusty one, and raise the blend with every year"
+  ],
+  "why": "The growth was simulated once. A comparison gives a sharp edge that moves outward, while blending two pictures makes the whole car slowly brown.",
+  "practice": [
+   {
+    "question": "Your rust grows in neat circles around each start. What is missing?",
+    "answers": [
+     "A random wait at every step, so some paths run ahead of others",
+     "A larger number of starts, so the circles overlap and break up",
+     "A stronger noise in the rust color, so the round edge is hidden"
+    ],
+    "why": "With equal waits the front moves at the same speed in all directions. Random waits let it run ahead in places, and that makes the ragged edge."
+   }
+  ]
+ },
+ "traffic-following": {
+  "question": "Your ring of cars never jams, whatever you do with the brake. You want jams like in the real experiment. What do you change?",
+  "answers": [
+   "Add cars or make drivers pull away more slowly, so gaps cannot recover",
+   "Add a random stop every minute, so the cars have something to queue for",
+   "Raise the speed that drivers want, so they reach the car ahead sooner"
+  ],
+  "why": "Below a certain density a disturbance fades. With more cars, or lazier ones, each driver brakes a little more than the one ahead and the wave grows by itself.",
+  "practice": [
+   {
+    "question": "A jam moves backward along the road while every car in it moves forward. How?",
+    "answers": [
+     "Cars leave at the front while new ones stop at the back, so the place moves",
+     "Cars inside the jam roll back a little each time that the one ahead stops",
+     "The drivers at the back brake earlier, and that pushes the others backward"
+    ],
+    "why": "The jam is a pattern and not a group of cars. The members change all the time, like the people in a queue."
+   }
+  ]
+ }
+}

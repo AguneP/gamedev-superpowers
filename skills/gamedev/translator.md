@@ -190,6 +190,17 @@ A named fix ("add ECS", "raise the buffer", "more solver iterations") is a guess
 - It behaves differently at different frame rates: `lessons/fixed-timestep.md`, `lessons/delta-time.md`
 - Ragdolls jitter, stretch or bend knees backward: `lessons/ragdolls.md`
 
+### The car feels bad, floaty, glued down or fake
+
+- It handles the same while braking, turning or speeding up: `lessons/car-weight-transfer.md`
+- It never lets go, or slides all the time: `lessons/tire-grip.md`
+- It bounces, jumps on small bumps or shakes when parked: `lessons/car-suspension.md`, `lessons/tire-grip.md`
+- It pulls the same at every speed or keeps changing gear: `lessons/car-drivetrain.md`
+- The engine sounds like a toy or ignores the gas: `lessons/engine-sound.md`
+- The body looks like plastic or its reflections wobble: `lessons/car-body-modeling.md`, `lessons/material-lobes.md`
+- Every car looks new, or the rust looks painted on: `lessons/rust-growth.md`
+- Traffic crashes, moves like a train or never queues: `lessons/traffic-following.md`
+
 ### Generated levels or worlds look bad or samey
 
 - Rooms are disconnected, unreachable or have no purpose: `lessons/dungeon-generation.md`

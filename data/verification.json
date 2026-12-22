@@ -11745,5 +11745,172 @@
   "final": "https://github.com/Raikiri/RadianceCascadesPaper",
   "blocked": false,
   "page_title": "GitHub - Raikiri/RadianceCascadesPaper · GitHub"
+ },
+ "http://downloads.optimumg.com/Technical_Papers/Springs&Dampers_Tech_Tip_1.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://downloads.optimumg.com/Technical_Papers/Springs&Dampers_Tech_Tip_1.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/abs/0912.3613": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/0912.3613",
+  "blocked": false,
+  "page_title": "[0912.3613] Enhanced Intelligent Driver Model to Access the Impact of Driving Strategies on Traffic Capacity"
+ },
+ "https://arxiv.org/abs/cond-mat/0002177": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/abs/cond-mat/0002177",
+  "blocked": false,
+  "page_title": "[cond-mat/0002177] Congested Traffic States in Empirical Observations and Microscopic Simulations"
+ },
+ "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html",
+  "blocked": false,
+  "page_title": "Verificação · asawicki.info"
+ },
+ "https://designingsound.org/2014/08/11/vehicle-engine-design-project-cars-forza-motorsport-5-and-rev/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://designingsound.org/2014/08/11/vehicle-engine-design-project-cars-forza-motorsport-5-and-rev/",
+  "blocked": false,
+  "page_title": "Vehicle Engine design &#8211; Project CARS, Forza Motorsport 5 and REV"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html",
+  "blocked": false,
+  "page_title": "VehicleWheel3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/collision-section/collider-shapes/wheel-colliders/friction": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/collision-section/collider-shapes/wheel-colliders/friction",
+  "blocked": false,
+  "page_title": "Wheel collider friction • Wheel colliders • 6000.0 • Unity Editor"
+ },
+ "https://gdcvault.com/play/1026468/Vehicle-Physics-and-Tire-Dynamics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1026468/Vehicle-Physics-and-Tire-Dynamics",
+  "blocked": false,
+  "page_title": "GDC Vault - Vehicle Physics and Tire Dynamics in 'Just Cause 4'"
+ },
+ "https://graphicsinterface.org/wp-content/uploads/gi2001-20.pdf": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://graphicsinterface.org/wp-content/uploads/gi2001-20.pdf",
+  "blocked": true
+ },
+ "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+  "blocked": false,
+  "page_title": "Traffic jams without bottlenecks—experimental evidence for the physical mechanism of the formation of a jam - IOPscience"
+ },
+ "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Vehicles.html",
+  "blocked": false,
+  "page_title": "Vehicles &mdash; physx 5.4.1 documentation"
+ },
+ "https://sunstrikestudios.com/en/blog/car_modeling_for_games/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sunstrikestudios.com/en/blog/car_modeling_for_games/",
+  "blocked": false,
+  "page_title": "3D Car Models for Games: Modeling Workflow, Topology &amp; PBR Guide"
+ },
+ "https://traffic-simulation.de/info/info_IDM.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://traffic-simulation.de/info/info_IDM.html",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://web.dev/case-studies/racer-sound": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.dev/case-studies/racer-sound",
+  "blocked": false,
+  "page_title": "Case Study - The Sounds of Racer &nbsp;|&nbsp; web.dev"
+ },
+ "https://www.beamng.com/game/news/blog/a-look-at-tire-development-in-beamng-part-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.beamng.com/game/news/blog/a-look-at-tire-development-in-beamng-part-2/",
+  "blocked": false,
+  "page_title": "A look at tire development in BeamNG (Part 2) - BeamNG.drive"
+ },
+ "https://www.beamng.com/game/news/blog/a-look-at-vehicle-workflow-part-1/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.beamng.com/game/news/blog/a-look-at-vehicle-workflow-part-1/",
+  "blocked": false,
+  "page_title": "A look at vehicle workflow: Part 1 - BeamNG.drive"
+ },
+ "https://www.cg.tuwien.ac.at/courses/Seminar/SS2007/Imperfections-Schwaerzler.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cg.tuwien.ac.at/courses/Seminar/SS2007/Imperfections-Schwaerzler.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.diva-portal.org/smash/get/diva2:1557027/FULLTEXT01.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.diva-portal.org/smash/get/diva2:1557027/FULLTEXT01.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.edy.es/dev/2011/10/the-stabilizer-bars-creating-physically-realistic-stable-vehicles/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.edy.es/dev/2011/10/the-stabilizer-bars-creating-physically-realistic-stable-vehicles/",
+  "blocked": false,
+  "page_title": "The stabilizer bars: creating physically realistic, stable vehicles &#8211; Edy&#039;s Projects"
+ },
+ "https://www.gdcvault.com/play/1024972/It-IS-Rocket-Science-The": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1024972/It-IS-Rocket-Science-The",
+  "blocked": false,
+  "page_title": "GDC Vault - It IS Rocket Science! The Physics of 'Rocket League' Detailed"
+ },
+ "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.sci.utah.edu/~wald/Publications/2005/CarPaint/carpaint.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
