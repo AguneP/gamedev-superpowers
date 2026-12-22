@@ -1405,7 +1405,7 @@
         },
         {
           "slug": "asset-pipeline-at-scale",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Content tools at scale",
           "chapter": "tools",

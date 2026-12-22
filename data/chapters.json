@@ -443,7 +443,8 @@
      "telemetry-heatmaps",
      "automated-playtest-bots",
      "replay-systems",
-     "crash-reporting"
+     "crash-reporting",
+     "asset-pipeline-at-scale"
     ]
    }
   }

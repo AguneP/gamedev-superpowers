@@ -257,5 +257,45 @@
    ],
    "source": "Crashpad Overview Design"
   }
+ },
+ "asset-pipeline-at-scale": {
+  "prompt": "Measure before changing: time a one-asset edit until it is visible in the running game, a no-change build and a clean build, and log for every rebuilt step which input changed and how long it took. Sort by fan-out: the inputs whose change rebuilds the most. Cut or split those (shared headers of data, giant atlases, one manifest that every asset reads), or resolve the reference at load time in development. Share derived results with the engine's cache before writing one. Separate fast local iteration from the shipping build and keep their outputs comparable in CI. Emit a queryable table from each build with asset, location, cost fields and last author; add the team's budgets as saved queries and report counts over time.",
+  "symptoms": [
+   "changing one texture rebuilds half the game",
+   "everyone recompiles the same shaders",
+   "nobody knows which asset made the level slow",
+   "broken content is found weeks after it was added",
+   "a fresh checkout takes hours to open",
+   "merging two branches breaks content"
+  ],
+  "engines": {
+   "unity": "Unity Accelerator caches imported assets, compiled shader variants and texture compression for a team. Addressables control what each bundle depends on; check for duplicated dependencies between groups.",
+   "unreal": "Share the Derived Data Cache through Zen Storage Server, and use the Reference Viewer and Size Map to find hard references that pull in large parts of the game; soft references and Primary Assets cut them.",
+   "godot": "Imports are cached under res://.godot/imported/ for each checkout. Keep .import files in version control, cache that folder in CI and write content checks as an editor script over the scenes."
+  },
+  "vr": "Put the headset budgets (triangles per view, texture memory, draw calls) into the saved queries, so a PC-only asset is caught when it is added and not at certification.",
+  "avoid": "Do not write your own build graph, cache server or asset database for a team that fits in one room until the engine's has been measured and found short. Do not block commits on budget rules that have many honest exceptions; report them.",
+  "verify": "Change one leaf texture and assert that the rebuilt list holds only what uses it. Build twice with no change: nothing rebuilds. On a second clean machine with the shared cache, record the time and hit rate. Plant an over-budget mesh and check that the next report names it, its map and its position.",
+  "terms": [
+   "dependency graph",
+   "incremental build",
+   "cache hit rate",
+   "derived data cache",
+   "asset audit",
+   "content budget",
+   "burndown",
+   "local iteration",
+   "hard reference",
+   "fan-out"
+  ],
+  "levers": [
+   "Edges in the dependency graph: how much one change rebuilds",
+   "Granularity of outputs: rebuild cost against file count",
+   "Shared cache: work done once per team",
+   "Deferring work to load time in development: iteration against fidelity",
+   "Where checks run: at export, on commit or on the built world",
+   "Who sees the report: whether problems get fixed",
+   "Branch strategy: isolation against merge pain"
+  ]
  }
 }

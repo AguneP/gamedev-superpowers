@@ -422,5 +422,45 @@
     "Telemetry and heatmaps"
    ]
   ]
+ },
+ {
+  "slug": "asset-pipeline-at-scale",
+  "num": "513",
+  "name": "Content tools at scale",
+  "level": "deep",
+  "tagline": "When hundreds of people feed one build, the pipeline has to say what it did and why",
+  "text": "A small project can rebuild everything over lunch. With hundreds of people adding content every day, one careless link between two assets can make thousands of others rebuild, and a broken mesh can sit underground for a year before anyone notices. The lesson on asset pipelines covers cooking, content hashes and caches. This one is about what goes wrong when the pile and the team grow.\n\nThe first problem is the ==dependency graph==: what has to be rebuilt when something changes. Bungie built Destiny's pipeline around one, used by hundreds of content creators, and its engineering director's account of it dwells on the cost of letting anything depend on anything: harmless-looking links, assets gathered into one collection that must be rebuilt whole, and changes that mark far more work as stale than they need to. For Destiny 2 the team even bent the usual rules of such a graph to make local iteration faster.\n\nThe second is waste between people. A derived result that one machine has made should not be made again on the next, so teams share a ==cache==: Unreal's derived data cache, or Unity Accelerator.\n\nThe third is knowing what is in the build at all. For The Witcher 3, with about 500,000 placed entities, a script wrote the properties of everything into a database that anyone could query. It found a shadow-casting light 4,000 m across, underground, and over 200 meshes with 2,000 triangles and no LOD. Hits showed as dots on the map, and a weekly run drew the burndown.",
+  "sections": [
+   [
+    "When to use it",
+    "Use these when waiting on builds or imports shows up in how people work, when more than a handful of people add content, or when you cannot say which asset made a level slow. A content report over the build is cheap and useful even for a small team. A custom dependency graph, a shared cache service or branch tooling is not: take what the engine gives first."
+   ],
+   [
+    "Implementation example",
+    "```\n// after each nightly build: one row per asset and per placed object\nfor obj in built_world:\n    db.insert(build, obj.asset, obj.map, obj.position, obj.triangles,\n              obj.lods, obj.texture_bytes, obj.shadow_radius, obj.owner)\n\n// rules the team agreed on, run as queries\nSELECT asset, map, position FROM objects\n WHERE triangles > 2000 AND lods = 0;\nSELECT * FROM objects WHERE shadow_radius > 100;\n\n// and for the graph, from the build log\nfor step in rebuilt:\n    log(step.asset, step.seconds, because = step.changed_input)\n// a change that rebuilds far more than it touched is a dependency to cut\n```"
+   ],
+   [
+    "Common mistakes",
+    "Letting one shared file, atlas or collection become an input of most of the game. Adding a dependency because it is convenient and never asking what it will dirty. Caching by file name or time across machines. Checking budgets only at export, which misses what is wrong once assets are placed. Reports that name no asset, place or owner. Building a clever pipeline that only its author understands."
+   ]
+  ],
+  "related": [
+   [
+    "asset-pipeline",
+    "Asset pipelines and baking"
+   ],
+   [
+    "build-automation",
+    "Build automation"
+   ],
+   [
+    "version-control-for-games",
+    "Version control for games"
+   ],
+   [
+    "level-of-detail",
+    "Level of detail"
+   ]
+  ]
  }
 ]

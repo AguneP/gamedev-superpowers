@@ -469,5 +469,62 @@
    "url": "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway",
    "why": "Crash reports from Guild Wars players, compiler surprises and the hardware failures hiding among them."
   }
+ ],
+ "asset-pipeline-at-scale": [
+  {
+   "first": true,
+   "kind": "talk",
+   "title": "The Witcher 3: Optimizing Content Pipelines for Open-World Games",
+   "by": "Martin Thorzen",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=p8CMYD_5gE8",
+   "why": "A content database over the built world: how it was made, what it found and what the author would change."
+  },
+  {
+   "kind": "talk",
+   "title": "Tools Tutorial Day: Bungie's Asset Pipeline: 'Destiny 2' and Beyond",
+   "by": "Brandon Moro",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://gdcvault.com/play/1025285/Tools-Tutorial-Day-Bungie-s",
+   "why": "A dependency-graph pipeline for several studios, and where it bends the rules for iteration. The page gives a summary."
+  },
+  {
+   "kind": "talk",
+   "title": "Asset Systems and Scalability",
+   "by": "Chris Butcher",
+   "year": 2016,
+   "venue": "HandmadeCon 2016",
+   "url": "https://guide.handmadehero.org/hmcon/2016/03/",
+   "why": "How and why the Destiny 1 pipeline was built. The timestamped episode guide shows where each problem is discussed."
+  },
+  {
+   "kind": "talk",
+   "title": "Pipeline Support for Feature Branches in 'Destiny'",
+   "by": "Pete Kugler",
+   "year": 2019,
+   "venue": "GDC 2019",
+   "url": "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches",
+   "why": "What branches ask of build and data caching and of content merging. The page gives a summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Using Derived Data Cache in Unreal Engine",
+   "by": "Epic Games",
+   "year": "UE 5",
+   "venue": "Unreal Engine Documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-derived-data-cache-in-unreal-engine",
+   "why": "A hierarchy of caches from local to shared, and why derived data stays out of source control."
+  },
+  {
+   "kind": "docs",
+   "title": "Introduction to Unity Accelerator",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "Unity Manual",
+   "url": "https://docs.unity3d.com/Manual/UnityAccelerator.html",
+   "why": "A team cache for imports, shader variants and texture compression."
+  }
  ]
 }

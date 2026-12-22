@@ -143,5 +143,34 @@
     "why": "Some failures kill the process without dispatching an exception. An outside watcher or the system's own dump collection catches more of them; consent only controls upload."
    }
   ]
+ },
+ "asset-pipeline-at-scale": {
+  "question": "Saving one small icon now rebuilds two thousand assets. The cache works and the machines are fast. What do you look at?",
+  "answers": [
+   "Which inputs those assets declare, to find the shared file the icon feeds into",
+   "How many build machines there are, to split the two thousand jobs between them",
+   "Whether the cache is large enough, so that fewer of the outputs get evicted"
+  ],
+  "why": "The problem is the amount of work marked as stale, not the speed of doing it. Some shared atlas, list or table ties everything to the icon.",
+  "practice": [
+   {
+    "question": "Export checks pass, yet one area of the open world runs badly. Which tool finds the cause?",
+    "answers": [
+     "A table of everything placed in the build, queried by cost and position",
+     "A stricter triangle limit at export, applied to every new mesh from now on",
+     "A longer playtest of that area, with testers reporting where it stutters"
+    ],
+    "why": "The cost comes from what is placed together and how, which export never sees. Testers can say where, and the table says which objects."
+   },
+   {
+    "question": "A team of five wants a custom shared cache server because imports feel slow. What first?",
+    "answers": [
+     "Turn on the engine's own shared cache and measure hits and times again",
+     "Design the server around content hashes so that it can grow with the team",
+     "Ask everyone to work in separate folders so that they import fewer assets"
+    ],
+    "why": "Engines ship a team cache. Measuring it costs an afternoon; a custom server is a second product to maintain."
+   }
+  ]
  }
 }
