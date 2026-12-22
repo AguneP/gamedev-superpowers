@@ -130,11 +130,13 @@
      "feedback-loops",
      "progression-curves",
      "economy-sinks-and-faucets",
+     "value-chains",
      "resource-flow-diagrams",
      "loot-tables-and-pity",
      "damage-formulas",
      "stat-modifiers",
-     "balancing-with-simulation"
+     "balancing-with-simulation",
+     "systemic-feedback"
     ]
    },
    "levels": {
