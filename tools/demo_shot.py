@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--big", action="store_true", help="capture frames at full 640 px width")
     options = parser.parse_args()
     with sync_playwright() as playwright:
-        args = ["--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+        args = ["--allow-file-access-from-files", "--enable-gpu", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
         try:
             browser = playwright.chromium.launch(channel="msedge" if sys.platform == "win32" else None, args=args)
         except Exception:

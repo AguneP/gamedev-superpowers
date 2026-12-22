@@ -60,9 +60,9 @@ def main():
     overflow = []
     with sync_playwright() as playwright:
         try:
-            browser = playwright.chromium.launch(channel="msedge" if sys.platform == "win32" else None)
+            browser = playwright.chromium.launch(channel="msedge" if sys.platform == "win32" else None, args=["--enable-gpu"])
         except Exception:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(args=["--enable-gpu"])
         for theme in options.themes.split(","):
             for label, (width, height) in WIDTHS.items():
                 context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
