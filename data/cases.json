@@ -1425,5 +1425,203 @@
   "problem": "Fine geometry, stacked transparent layers and a camera that never quite stops made the image crawl. Reusing past frames calms it, but history can be wrong, and the transparent layers have no motion vectors.",
   "takeaway": "Reproject with a velocity buffer, taking the velocity of the closest sample in a 3×3 neighborhood so that edges move with the object in front. Clip the history color to the colors around the current pixel, and jitter with 16 samples of a Halton (2,3) sequence.",
   "tradeoff": "Clipping could drop history for a frame on fast motion at low resolution or frame rate, which they hid with motion blur that fades in from a velocity of 2 to full at 15. The pass cost about 1.7 ms on Xbox One, with room left to optimize."
+ },
+ {
+  "game": "Dead Cells",
+  "studio": "Motion Twin",
+  "title": "Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells",
+  "by": "Thomas Vasseur",
+  "venue": "Game Developer",
+  "year": 2018,
+  "url": "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-",
+  "concepts": [
+   "sprite-sheet-animation"
+  ],
+  "problem": "For a year one artist made all of the game's art and could not redraw animations by hand each time the design changed.",
+  "takeaway": "Model the character roughly in 3D, animate it from key poses, and let a small in-house tool render it at about 50 pixels tall without antialiasing, exporting each frame as a PNG with a normal map for a toon shader. Retiming an attack means moving keys, and new monsters reuse old parts.",
+  "tradeoff": "Pixels flicker, which the team had not solved, and there is less detail than in hand-drawn art. They chose movement over detail."
+ },
+ {
+  "game": "Return of the Obra Dinn",
+  "studio": "Lucas Pope",
+  "title": "Return of the Obra Dinn devlog: dithering",
+  "by": "Lucas Pope",
+  "venue": "TIGSource devlog",
+  "year": 2017,
+  "url": "https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742",
+  "concepts": [
+   "ordered-dithering"
+  ],
+  "problem": "The game renders in 8-bit grayscale and thresholds to 1-bit. With the pattern fixed to the screen, anything that moved dissolved into swimming pixels, which was uncomfortable at full screen.",
+  "takeaway": "Map the dither pattern onto a sphere around the camera so that it stays on the scene as the view turns, then threshold at twice the resolution and downsample to control the aliasing. An 8×8 Bayer matrix and 128×128 blue noise serve different surfaces.",
+  "tradeoff": "The pattern holds when the camera turns, not when it moves. Dots grow toward the screen edges and the downsampled image is no longer strictly 1-bit. Pope put about 100 hours into it."
+ },
+ {
+  "game": "Micro Mages",
+  "studio": "Morphcat Games",
+  "title": "How we fit an NES game into 40 Kilobytes",
+  "by": "Morphcat Games",
+  "venue": "Morphcat Games on YouTube",
+  "year": 2018,
+  "url": "https://www.youtube.com/watch?v=ZWQ0591PAxM",
+  "concepts": [
+   "tiles-and-sprites",
+   "tile-reuse"
+  ],
+  "problem": "A four-player climbing platformer with large bosses had to fit the 40 KB an NES sees without bank switching, 8 KB of it graphics, and the console draws at most eight sprites on a line.",
+  "takeaway": "Small player sprites stay under the line limit and leave tile space. A boss is split into parts that reuse and flip tiles, taking its top from 16 tiles to 4. Levels are tiles built of smaller tiles, 60 bytes a screen instead of 960, and mirroring halves that to 30.",
+  "tradeoff": "Plain mirroring made levels bland, so spare bits shift the mirror axis row by row. Hard mode changes palettes and a few key tiles, about 7 bytes a screen, because new levels would not fit."
+ },
+ {
+  "game": "Diablo",
+  "studio": "Blizzard North",
+  "title": "'Diablo': A Classic Game Postmortem",
+  "by": "David Brevik",
+  "venue": "GDC",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+  "concepts": [
+   "prerendered-views",
+   "palette-tricks"
+  ],
+  "problem": "Art modeled in 3D had to be drawn as 2D sprites in 256 colors, and dungeons had to be lit square by square.",
+  "takeaway": "Render the models into sprite sheets and map them onto a fixed palette: 128 colors for backgrounds and 128 for everything else, arranged in 16-color ramps from dark to light. Lighting becomes a byte lookup, with up to 16 light levels and the upper half of a color's index giving its hue.",
+  "tradeoff": "Brevik thinks the even split was probably unbalanced, and that something like 64 colors for backgrounds would have left more for the characters and effects."
+ },
+ {
+  "game": "Another World",
+  "studio": "Éric Chahi / Delphine Software",
+  "title": "Classic Game Postmortem - Another World",
+  "by": "Eric Chahi",
+  "venue": "GDC",
+  "year": 2011,
+  "url": "https://www.youtube.com/watch?v=JFaOYYSxSEA",
+  "concepts": [
+   "palette-tricks"
+  ],
+  "problem": "Chahi wanted large cinematic pictures from little memory, with only 16 colors on screen.",
+  "takeaway": "Draw with polygons, which cover much of the screen with little data, and treat the palette as design work: the first one took a full week, colors serve both scenery and characters (the hero's skin tone is also the sunset), and a special transparency color produces light effects.",
+  "tradeoff": "Sixteen colors are very restrictive, so each has to be used to the full."
+ },
+ {
+  "game": "Shovel Knight",
+  "studio": "Yacht Club Games",
+  "title": "Breaking the NES for Shovel Knight",
+  "by": "David D'Angelo",
+  "venue": "Game Developer",
+  "year": 2014,
+  "url": "https://www.gamedeveloper.com/design/breaking-the-nes-for-shovel-knight",
+  "concepts": [
+   "parallax-layers"
+  ],
+  "problem": "The team wanted an NES look with modern play. On the real console, scrolling backgrounds at different speeds took tricks such as bands that never overlap or animated tiles.",
+  "takeaway": "Break the rule on purpose: an average of five to six background layers. The depth made the gameplay layer easier to read and gave the 3DS version's stereoscopic screen more to show.",
+  "tradeoff": "This is more than an NES did. The team accepted it because it felt like the next step the console would have taken."
+ },
+ {
+  "game": "F-Zero",
+  "studio": "Nintendo",
+  "title": "Nintendo Classic Mini: SNES developer interview – Volume 2: F-ZERO",
+  "by": "Kazunobu Shimizu, Yasunari Nishida and Takaya Imamura",
+  "venue": "Nintendo UK",
+  "year": 2017,
+  "url": "https://www.nintendo.co.uk/News/2017/September/Nintendo-Classic-Mini-SNES-developer-interview-Volume-2-F-ZERO-1277331.html",
+  "concepts": [
+   "mode-7"
+  ],
+  "problem": "A new console could rotate and scale a background, but the team could not render 3D buildings or polygon vehicles for a futuristic racer.",
+  "takeaway": "Rotate the Mode 7 track in the bottom four-fifths of the screen and show distant scenery in the top fifth. Design around what is missing: a course floating above a city needs no building shadows, and round guard beams look the same from every angle.",
+  "tradeoff": "Each vehicle was drawn by hand from many angles. Turning tyres would have multiplied the frames, so the machines lost their tyres and hover."
+ },
+ {
+  "game": "Halo 2600",
+  "studio": "Ed Fries (homebrew)",
+  "title": "Interview: Ed Fries reveals Halo 2600",
+  "by": "Ed Fries",
+  "venue": "Video Games Daily",
+  "year": 2010,
+  "url": "https://vgd.kikizo.com/news/201008/interview-ed-fries-reveals-halo-2600/2",
+  "concepts": [
+   "racing-the-beam"
+  ],
+  "problem": "The Atari 2600 has 128 bytes of RAM and no picture in memory: code sets graphics registers as each line is drawn, with 76 CPU cycles a line. The whole game had about 4 KB.",
+  "takeaway": "Most rooms use a two-line kernel. The boss room switches to a one-line kernel, which halves the hero's height and makes the room feel big. Three boss missiles share one hardware missile by taking turns over three frames, and writing HMOVE at cycle 74 removes the black marks at the left edge.",
+  "tradeoff": "The one-line kernel has to do its work in 76 cycles instead of two lines' worth, and the shared missiles flicker. The game filled its space, so each fix meant rewriting code to be smaller."
+ },
+ {
+  "game": "Pong",
+  "studio": "Atari",
+  "title": "Transcript of an interview with Allan E. Alcorn",
+  "by": "Allan Alcorn",
+  "venue": "Smithsonian Lemelson Center",
+  "year": 2018,
+  "url": "https://www.si.edu/media/NMAH/NMAH-AC1498_Transcript_AllanAlcorn.pdf",
+  "concepts": [
+   "arcade-hardware"
+  ],
+  "problem": "Paddles, net, score and a bouncing ball, as first specified, were no fun: a slow ball was boring and a faster one could not be started.",
+  "takeaway": "A circuit counts paddle hits and raises the ball's horizontal speed in three steps. For sound, Alcorn gated out tones that already existed in the circuit that generates the television sync signal.",
+  "tradeoff": "A quirk of how a 555 timer was used stopped the paddles short of the top of the screen. Alcorn knew the fix and left the gap in, because without it two good players could play forever and hold the machine."
+ },
+ {
+  "game": "Crash Bandicoot",
+  "studio": "Naughty Dog",
+  "title": "Making Crash Bandicoot – part 3",
+  "by": "Andy Gavin",
+  "venue": "All Things Andy Gavin",
+  "year": 2011,
+  "url": "https://all-things-andy-gavin.com/2011/02/04/making-crash-bandicoot-part-3/",
+  "concepts": [
+   "hardware-generations"
+  ],
+  "problem": "Artists built levels of 8 to 16 MB for a console with 2 MB of RAM, and the sharp 512×240 video mode the team chose left little memory for textures.",
+  "takeaway": "A virtual memory system fitted the levels into RAM, compressors of about 10:1 helped bring 128 MB of level data down to 12, and a custom packer arranged the textures. Characters were mostly shaded polygons without textures, which looked better at their size.",
+  "tradeoff": "The machinery was complex and slow to work with: levels often took several hours to process on a farm of five to eight machines."
+ },
+ {
+  "game": "Tennis for Two",
+  "studio": "Brookhaven National Laboratory",
+  "title": "The First Video Game?",
+  "by": "Brookhaven National Laboratory, quoting William Higinbotham",
+  "venue": "Brookhaven National Laboratory",
+  "year": 2008,
+  "url": "https://www.bnl.gov/about/history/firstvideo.php",
+  "concepts": [
+   "first-video-games"
+  ],
+  "problem": "Higinbotham saw that most science exhibits just sat there, and wanted something visitors could play with at the lab's 1958 open day.",
+  "takeaway": "An analog computer whose manual showed how to plot a bouncing ball did the physics. Four amplifiers moved the ball, six detected the ground and net and passed control to the other player, and transistors switched court, net and ball on an oscilloscope at 36 Hz so that they looked like one picture.",
+  "tradeoff": "The three parts of the picture had to take turns on the scope. The design took about two hours to lay out and the machine about three weeks to build."
+ },
+ {
+  "game": "Spacewar!",
+  "studio": "MIT",
+  "title": "The Origin of Spacewar",
+  "by": "J. M. Graetz",
+  "venue": "Creative Computing",
+  "year": 1981,
+  "url": "https://www.masswerk.at/spacewar/SpacewarOrigin.html",
+  "concepts": [
+   "spacewar-gravity"
+  ],
+  "problem": "A star with gravity gave the game strategy, but the calculation pushed the computer past a flicker-free display.",
+  "takeaway": "Dan Edwards bought the time back by compiling each ship's outline into a short program at the start of a game, in place of reading the outline table every frame. Only as much gravity as the machine could afford went in: the pull on two ships.",
+  "tradeoff": "Torpedoes ignore the star, so a shot passes straight through it. Whipping around the star also gave a ship more energy than physics allows, and it stayed because it made the game more interesting."
+ },
+ {
+  "game": "Streets of Rage 2",
+  "studio": "Ancient",
+  "title": "3Dベア・ナックルＩＩ配信記念特別企画【パート１】",
+  "by": "Ancient",
+  "venue": "Ancient company blog (Japanese)",
+  "year": 2015,
+  "url": "http://ancgames.blog28.fc2.com/blog-entry-55.html",
+  "concepts": [
+   "crt-blending",
+   "pixel-aspect-ratio"
+  ],
+  "problem": "The Mega Drive allowed four palettes of 16 colors and no translucency, its pixels at 320×224 are slightly tall, and the art would be seen on televisions that blur.",
+  "takeaway": "The design documents told artists to draw 107×100 pixels to get a square. Spotlights are a checkerboard of solid and clear pixels that a television blends into a see-through beam, and bold colors plus that bleed gave the picture contrast.",
+  "tradeoff": "On a sharp modern screen the checkerboard no longer blends and looks dirty."
  }
 ]
