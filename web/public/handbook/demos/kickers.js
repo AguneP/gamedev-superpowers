@@ -204,11 +204,14 @@
   // Brings the stack up to date with the machine it shows: new sheets in front, thrown sheets into the air.
   function follow(S) {
     if (stage.owner !== S) { [...stage.list, ...stage.flying].forEach(drop); stage.list = []; stage.flying = []; stage.owner = S; S.seen = null; }
-    for (const e of S.events.splice(0)) {
+    // A hidden page can skip many frames. Only the last of them are still in the stack.
+    const news = S.events.splice(0).slice(-16);
+    for (const e of news) {
+      if (news.length > 8) stage.flying.splice(0).forEach(drop);
       if (e.kind === 'roll') { const old = stage.list.filter((q) => q.frame > e.from); stage.list = stage.list.filter((q) => q.frame <= e.from); old.forEach((q, k) => { q.gone = -k * 0.03 - (e.slow ? 0.55 : 0); q.lane = q.frame; stage.flying.push(q); }); e.fresh.forEach((state, k) => { const frame = e.from + 1 + k; if (frame < e.to - AHEAD - 1) return; const made = sheet(frame, state, e.slow ? 0.95 + k * 0.13 : k * 0.02); if (made) { made.redrawn = 1; stage.list.push(made); } }); }
       else { const made = sheet(e.frame, e.state, 0); if (made) { made.born = 1; stage.list.push(made); } }
+      while (stage.list.length > AHEAD + 2) drop(stage.list.shift());
     }
-    while (stage.list.length > AHEAD + 2) drop(stage.list.shift());
   }
   const raw = (hex) => new T.Color().setRGB(...[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255));
   const TINT = T && { rose: raw('#f0407a'), sun: raw('#ffc21f'), leaf: raw('#19c48a') };
@@ -279,7 +282,7 @@
     play: { controls: 'jump, then kick in the air', tap: 'Pad' },
     init() { const S = { wall: 0, chance: U.rng(5), rules: { ...BASE }, slow: true, pad: 0, hover: null, drag: null, step: 0, left: TOUR[0].long, mine: false, gather: 0, sums: { 0: { n: 0, px: 0 }, 4: { n: 0, px: 0 } } }; begin(S); for (let k = 0; k < 9; k++) tick(S, { auto: true }); return S; },
     update(S, dt, P, I) {
-      const m = I.mouse; S.wall += dt; S.dt = dt;
+      const m = I.mouse; S.wall += dt; S.dt = (S.dt || 0) + dt; if (S.events.length > 40) S.events.splice(0, 20);
       const spot = !m.inside ? null : inside(PADS[0], m) ? 'jump' : inside(PADS[1], m) ? 'kick' : inside(PACE, m) ? 'pace' : SWITCHES.find((_, k) => inside(SWITCH[k], m))?.[0] ?? null; S.hover = spot;
       const change = (key, value) => { if (S.rules[key] === value) return; S.rules = { ...S.rules, [key]: value }; S.mine = true; begin(S); };
       if (!I.auto) {
