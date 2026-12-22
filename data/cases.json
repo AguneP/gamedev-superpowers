@@ -1469,5 +1469,203 @@
   "problem": "The engine had to stream height maps larger than 16,384 samples on a side, with less than 0.5 m between vertices.",
   "takeaway": "Height, control and colour data stream into clipmaps held as texture arrays. The working setup for Novigrad covers about 74 km² with five levels of 1024×1024 windows, and takes about 53 MB plus the material textures.",
   "tradeoff": "Cave entrances need holes, and a discard turns off early depth rejection. Only the tessellation blocks that contain a hole use it, in a separate draw call, and the rest of the terrain keeps the faster path."
+ },
+ {
+  "game": "Battlefield V",
+  "studio": "EA DICE",
+  "title": "It Just Works: Ray-Traced Reflections in Battlefield V",
+  "by": "Johannes Deligiannis and Jan Schmid",
+  "venue": "GDC 2019",
+  "year": 2019,
+  "url": "https://www.youtube.com/watch?v=ncUNLDQZMzQ",
+  "concepts": [
+   "ray-tracing",
+   "bvh-construction"
+  ],
+  "problem": "Ray-traced reflections went in over about ten months, in the middle of production. The first version was noisy and slow, and keeping every object of one level in the acceleration structure took 64 ms of GPU time to build.",
+  "takeaway": "Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut bottom-level rebuilds from 5,000 to 400 a frame. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms.",
+  "tradeoff": "The culling causes occasional popping and missing objects. Alpha-tested trees remained by far the slowest thing to trace."
+ },
+ {
+  "game": "Cyberpunk 2077",
+  "studio": "CD Projekt Red",
+  "title": "Cyberpunk 2077 Ray Tracing: Overdrive Mode - CD PROJEKT RED, RTX Inside The Game Interview",
+  "by": "Jakub Knapik, interviewed by NVIDIA",
+  "venue": "NVIDIA GeForce News",
+  "year": 2023,
+  "url": "https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-mode-interview/",
+  "concepts": [
+   "path-tracing"
+  ],
+  "problem": "The earlier global illumination used probes, mostly 1.5 to 4 m apart, and only a chosen few lights could cast shadows, so other light passed through walls and characters.",
+  "takeaway": "Path tracing lets every light, sometimes hundreds, cast shadows with NVIDIA's RTXDI, and adds indirect diffuse and specular light without a probe grid. Two bounces were chosen as the balance between quality and performance.",
+  "tradeoff": "It began as an idea for Photo Mode until newer NVIDIA technology made real-time play look possible. It needs very powerful hardware and was released as a technology preview."
+ },
+ {
+  "game": "Killzone Shadow Fall",
+  "studio": "Guerrilla Games",
+  "title": "Lighting Killzone: Shadow Fall",
+  "by": "Michal Drobot",
+  "venue": "Digital Dragons 2013",
+  "year": 2013,
+  "url": "https://d3d3g8mu99pzk9.cloudfront.net/MichalDrobot/drobotlightingofkillzoneshadowfall.pdf",
+  "concepts": [
+   "area-lights"
+  ],
+  "problem": "A PlayStation 4 launch game moved to physically based lighting, where every light source has a size and a shape that a point light cannot show.",
+  "takeaway": "Give every light a shape: spheres, discs, rectangles and textured rectangles, each integrated over its area for highlights. Guerrilla reported an easier workflow and high-quality results, and said it was time to say goodbye to point lights.",
+  "tradeoff": "The move to physically based lighting was a big step for the studio: artists had to adapt, with training and workshops."
+ },
+ {
+  "game": "Far Cry 5",
+  "studio": "Ubisoft Montreal",
+  "title": "The Challenges of Rendering an Open World in Far Cry 5",
+  "by": "Stephen McAuley",
+  "venue": "SIGGRAPH 2018",
+  "year": 2018,
+  "url": "https://advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf",
+  "concepts": [
+   "light-units"
+  ],
+  "problem": "Physical light values gave so much contrast that some areas were nearly unplayable, and artists moved lights out of their fixtures and made them too dim.",
+  "takeaway": "Find the cause instead of darkening the sun. Real values show it: a full moon is barely brighter than a 500-lumen bulb 100 m away. Ubisoft made the moon brighter, and used local tone mapping driven by average indirect light to tame the gap between interiors and outdoors.",
+  "tradeoff": "Darkening the sun would also have darkened the sky and the bounce light. The 13 stops available in SDR could not hold the whole range at night, and HDR output helped."
+ },
+ {
+  "game": "The Witness",
+  "studio": "Thekla",
+  "title": "Lightmap Optimizations for iOS",
+  "by": "Ignacio Castaño",
+  "venue": "Ludicon blog",
+  "year": 2017,
+  "url": "https://www.ludicon.com/castano/blog/2017/10/lightmap-optimizations-ios/",
+  "concepts": [
+   "lightmaps"
+  ],
+  "problem": "The PC lightmaps did not fit in the memory budget for iOS.",
+  "takeaway": "Encode them as ETC2 with RGBM, lower the resolution, pack tighter and bake per-vertex light by least squares for small meshes used many times, such as pebbles. At the most expensive location lightmap memory fell from 234 MB to 60 MB, and in the package from 1781 MB to 304 MB.",
+  "tradeoff": "Per-vertex baking exposed bad samples that had stayed hidden before. A stricter threshold caused new artifacts from sloppy geometry, which cost artists time to clean up."
+ },
+ {
+  "game": "Crysis",
+  "studio": "Crytek",
+  "title": "Finding Next Gen: CryEngine 2",
+  "by": "Martin Mittring",
+  "venue": "SIGGRAPH 2007",
+  "year": 2007,
+  "url": "https://advances.realtimerendering.com/s2007/Mittring-Finding_NextGen_CryEngine2(Siggraph07%20Course%20Notes).pdf",
+  "concepts": [
+   "ambient-occlusion"
+  ],
+  "problem": "Precomputed ambient occlusion worked but had trouble with dynamic situations.",
+  "takeaway": "Estimate occlusion from the depth already in a texture, in one full-screen pass. All opaque objects are handled alike in constant time and memory, and reflecting the samples about a random plane at each pixel keeps their number low.",
+  "tradeoff": "It only picks up nearby occluders, and it worked best applied to ambient light alone, because darkening diffuse and specular light changed the look."
+ },
+ {
+  "game": "Ghost of Tsushima",
+  "studio": "Sucker Punch Productions",
+  "title": "Real-Time Samurai Cinema: Lighting, Atmosphere, and Tonemapping in Ghost of Tsushima",
+  "by": "Jasmin Patry",
+  "venue": "SIGGRAPH 2021",
+  "year": 2021,
+  "url": "https://advances.realtimerendering.com/s2021/jpatry_advances2021.pdf",
+  "concepts": [
+   "image-based-lighting"
+  ],
+  "problem": "Infamous: Second Son's 230 static reflection probes already pushed memory, and Tsushima needed 235 that could be relit as the sky changes.",
+  "takeaway": "Capture albedo, normals and depth cubes offline, then relight one probe a frame in async compute. Far shadow maps could not shadow interiors, so the depth cube is traced for occlusion with 4×4 filtering, which the talk calls crude but cheap.",
+  "tradeoff": "Relighting data is 1.5 times the size of a compressed lit probe, so probes are streamed and at most 128 are relit at a time."
+ },
+ {
+  "engine": "unreal",
+  "game": "Fortnite Battle Royale",
+  "studio": "Epic Games",
+  "title": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4",
+  "by": "Andrew Lauritzen and Ola Olsson",
+  "venue": "Unreal Engine tech blog",
+  "year": 2023,
+  "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4",
+  "concepts": [
+   "shadow-resolution"
+  ],
+  "problem": "A mix of cascades, distance field shadows and a far cascade left distant shadows blurry, with visible transitions.",
+  "takeaway": "Virtual Shadow Maps replaced the whole mix with one path, paired with Nanite. Epic converted most geometry to Nanite, and kept shadow proxy meshes for trees, which still typically have over 60,000 triangles.",
+  "tradeoff": "Caching sun shadows could not always work, so to hold 60 fps they render uncached at about half the resolution target of earlier demos. Epic notes that other games may choose differently."
+ },
+ {
+  "game": "Call of Duty: Black Ops Cold War",
+  "studio": "Treyarch",
+  "title": "Shadows of Cold War: A Scalable Approach to Shadowing",
+  "by": "Kevin Myers",
+  "venue": "GDC 2021",
+  "year": 2021,
+  "url": "https://research.activision.com/publications/2021/10/shadows-of-cold-war--a-scalable-approach-to-shadowing",
+  "concepts": [
+   "soft-shadows"
+  ],
+  "problem": "The game launched across several generations of hardware, from the original Xbox One and PS4 to newer consoles and PC.",
+  "takeaway": "Scale shadow quality automatically: true ray-traced shadows at the high end, falling back to dynamic-resolution shadow maps that support plausible contact hardening.",
+  "tradeoff": "The shadow map path works within a fixed memory budget and performance target, so resolution goes where it is needed across any number of lights."
+ },
+ {
+  "game": "Tom Clancy's The Division",
+  "studio": "Ubisoft Massive",
+  "title": "Global Illumination in Tom Clancy's The Division",
+  "by": "Nikolay Stefanov",
+  "venue": "GDC 2016",
+  "year": 2016,
+  "url": "https://www.youtube.com/watch?v=04YUZ3bWAyg",
+  "concepts": [
+   "light-probes"
+  ],
+  "problem": "An open Manhattan of more than 6 km², full of instanced objects, made lightmaps unfeasible, and the day and night cycle needed indirect light that follows the sun.",
+  "takeaway": "Probes store precomputed radiance transfer: which surfaces each one sees and how much sky. The GPU relights them from the current sun, sky and local lights, in about 1 ms on Xbox One, so lights change with no rebake.",
+  "tradeoff": "Only one bounce is precomputed, with further bounces approximated from the previous frame. Light leaked through walls until indoor and outdoor volumes were separated."
+ },
+ {
+  "engine": "unreal",
+  "game": "Fortnite Battle Royale",
+  "studio": "Epic Games",
+  "title": "Lumen brings real-time global illumination to Fortnite Battle Royale Chapter 4",
+  "by": "Daniel Wright and Krzysztof Narkowicz",
+  "venue": "Unreal Engine tech blog",
+  "year": 2023,
+  "url": "https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4",
+  "concepts": [
+   "dynamic-gi"
+  ],
+  "problem": "On new consoles the only ambient lighting technique was distance field ambient occlusion, so blue skylight leaked into buildings.",
+  "takeaway": "Lumen computes global illumination and reflections in real time, within an average budget of 4 ms at 60 fps on next-generation consoles, at an average internal resolution of 55 to 60% of 4K.",
+  "tradeoff": "Scaled down to 1/16 of a ray per pixel, indirect light is less stable and noisier in dark areas. A little skylight is deliberately leaked back indoors to hide the noise and limit the exposure range, alongside automatic and local exposure."
+ },
+ {
+  "game": "Cyberpunk 2077",
+  "studio": "CD Projekt Red",
+  "title": "Cyberpunk 2077 – Ray Tracing: Overdrive, ReSTIR Integration",
+  "by": "Pawel Kozlowski and Giovanni De Francesco",
+  "venue": "SIGGRAPH 2023",
+  "year": 2023,
+  "url": "https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Cyberpunk_2077_Integration.pdf",
+  "concepts": [
+   "restir"
+  ],
+  "problem": "Adding ReSTIR through RTXDI met engine limits: light indices changed between frames, and the streamer did not load every light.",
+  "takeaway": "A translation pass maps light indices from one frame to the next. Primitive lights go through ReSTIR with uniform sampling, emissive surfaces and the sky use BRDF sampling, and spatial samples are not fed back into the temporal loop.",
+  "tradeoff": "Fixing the streamer was prohibitively expensive. ReSTIR's denser output let the denoiser skip its pre-blur and keep a shorter history, but rewiring that took many code changes."
+ },
+ {
+  "game": "Metro Exodus",
+  "studio": "4A Games",
+  "title": "Exploring Raytraced Future in Metro Exodus",
+  "by": "Oles Shyshkovtsov, Sergei Karmalsky, Benjamin Archard and Dmitry Zhdan",
+  "venue": "GTC 2019",
+  "year": 2019,
+  "url": "https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9985-exploring-ray-traced-future-in-metro-exodus.pdf",
+  "concepts": [
+   "denoising"
+  ],
+  "problem": "Global illumination traced with as few rays as possible is very noisy, so the look depends on the denoiser.",
+  "takeaway": "Accumulate over time before filtering, then run two spatial passes whose radius shrinks with distance, low variance and dark corners. The wider first pass ignores normals and the second uses them, and each output is mixed with its noisy input to keep small details.",
+  "tradeoff": "The tuning is fragile: a small change can ruin image quality. On an RTX 2080 at 1440p, denoising the global illumination took about 1.6 ms on High and 2.1 ms on Ultra."
  }
 ]
