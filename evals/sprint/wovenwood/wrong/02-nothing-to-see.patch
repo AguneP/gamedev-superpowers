@@ -1,0 +1,14 @@
+The hits are counted and never shown.
+
+diff --git a/scenes/ui_elements/hud/components/hud.gd b/scenes/ui_elements/hud/components/hud.gd
+index 189849a..fb8b387 100644
+--- a/scenes/ui_elements/hud/components/hud.gd
++++ b/scenes/ui_elements/hud/components/hud.gd
+@@ -39,7 +39,6 @@ func _on_scene_changed() -> void:
+ 	story_quest_progress.player = player
+ 	story_quest_progress.sokoban_ruleset = sokoban_ruleset
+ 	story_quest_progress.update_visibility()
+-	ink_health.follow(player as Player)
+ 	touch_controls.player = player
+ 	touch_controls.sokoban_ruleset = sokoban_ruleset
+ 	touch_controls.update_visibility()

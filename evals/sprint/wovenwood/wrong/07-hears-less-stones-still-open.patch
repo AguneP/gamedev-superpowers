@@ -1,0 +1,26 @@
+Believes the card: the guards hear less. The stones still hide nobody.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index 76e3207..7e35bdc 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -64,7 +64,7 @@ const DEFAULT_SPRITE_FRAMES = preload("uid://ovu5wqo15s5g")
+ @export_range(0.1, 5, 0.1, "or_greater", "or_less") var detection_area_scale: float = 1.0:
+ 	set = _set_detection_area_scale
+ ## How far the guard hears somebody running or dodging. Zero means that the guard is deaf.
+-@export_range(0, 1000, 10, "or_greater", "suffix:px") var hearing_distance: float = 260.0
++@export_range(0, 1000, 10, "or_greater", "suffix:px") var hearing_distance: float = 180.0
+ 
+ @export_category("Debug")
+ ## Enables movement in the editor for debugging.
+@@ -203,7 +203,9 @@ func _process_state() -> void:
+ ## Changes how PlayerAwareness looks to reflect how close is the player to
+ ## being detected
+ func _update_player_awareness(delta: float) -> void:
+-	var player_in_sight := _player and not _is_sight_to_point_blocked(_player.global_position)
++	# _player is only set while somebody is in the detection area. No need to cast the ray again on
++	# every frame, with a dozen guards in a level.
++	var player_in_sight := _player != null
+ 
+ 	player_awareness.value = move_toward(
+ 		player_awareness.value,

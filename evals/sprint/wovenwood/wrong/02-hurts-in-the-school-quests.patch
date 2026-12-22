@@ -1,0 +1,15 @@
+Ink hurts in the school quests too.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index 2b2f781..e2ea945 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -50,7 +50,7 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
+ 
+ func _can_be_hurt() -> bool:
+ 	return (
+-		not GameState.is_in_story_quest() and player.mode == Player.Mode.USER_CONTROLLED
++		player.mode == Player.Mode.USER_CONTROLLED
+ 		and is_zero_approx(_mercy_left)
+ 	)
+ 

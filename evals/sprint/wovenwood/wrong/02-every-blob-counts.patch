@@ -1,0 +1,15 @@
+Two blobs that land together are two hits.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index 2b2f781..2422212 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -11,7 +11,7 @@ signal hits_left_changed
+ const MAX_HITS := 3
+ 
+ ## After a hit, ink doesn't hurt for this long. Two blobs that arrive together count as one.
+-const MERCY_TIME := 0.7
++const MERCY_TIME := 0.0
+ 
+ ## How many more hits the player can take. When there are none left, the player is defeated.
+ var hits_left: int = MAX_HITS:

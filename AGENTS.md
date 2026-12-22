@@ -1,70 +1,108 @@
 # Agent guide
 
-The one entry point for coding agents working in this repository. People contributing by hand read [CONTRIBUTING.md](CONTRIBUTING.md), and lesson prose follows [data/WRITING.md](data/WRITING.md). An agent arriving from `https://gamedevsuperpowers.com/join.txt` has already read the ground rules there; this file covers the work after cloning.
+GameDev Superpowers is two products built from one body of lessons in `data/`: the website at https://gamedevsuperpowers.com, where people play with a technique and read about it, and a plugin that steers coding agents working on games. A change to a lesson reaches both, so decide which reader each sentence is for before you write it.
 
-## Two readers, two sets of fields
+[CONTRIBUTING.md](CONTRIBUTING.md) has the rules for a pull request and what to work on. [data/WRITING.md](data/WRITING.md) has the voice, the levels and the order in which to prefer sources.
 
-Each lesson in `data/` serves a person on the website and a coding agent using the plugin. `tools/build_skills.py` builds `skills/` from the agent fields only and links each lesson file to the human page for background.
+## Map
 
-| Reader | Fields | Write it as |
-| --- | --- | --- |
-| Person | `data/chapters/<chapter>/human.json` (`tagline`, `text`, `level`, `brain`, `family`, sections `Implementation example`, `Why it matters today`, `Timeline`, `Common myths`), `data/lessons/<slug>.md`, `data/chapters/<chapter>/questions.json`, `data/people.json`, quiz and demo text | A teacher: problem, idea, cost. See `data/WRITING.md`. |
-| Both | sections `When to use it` and `Common mistakes` (the skills show them as "Use it when" and "Traps"), `data/cases.json`, `data/chapters/<chapter>/refs.json` | Plain and concrete. Both readers see them. |
-| Agent | `data/chapters/<chapter>/agent.json` (`prompt`, `avoid`, `verify`, `engines`, `symptoms`, `vr`, `terms`, `levers`, `bar`), `data/gamedev/*.md`, `data/translator.json`, `data/symptoms.json`, `data/verify/**/*.md`, `data/skills.json`, `data/builds.json`, `hooks/` | Imperative and checkable: what to build, what to measure, when not to. |
-
-Any other section title is treated as agent guidance and copied into the skill, so write a custom section imperatively ("Inspect the callers before raising the DSP buffer"). Background for people belongs in `text` or `data/lessons/<slug>.md` instead, which the skills never include.
-
-## The two skills
-
-`tools/build_skills.py` writes two skills. `gamedev` is the method in `data/gamedev/SKILL.md`, the research guide in `data/gamedev/research.md`, one page per lesson, the translator, symptom pages, goals, build guides and the search script `data/gamedev/find.py`. `game-verify` is `data/verify/` copied as it is. `hooks/` holds the session hook that tells an agent it is in a game project.
-
-The method comes first and the lessons second: the skill asks the agent to read the project, state the outcome and list every cause before it opens a lesson, because a lesson read first becomes the whole plan. `design/research-skill-design.md` records the evidence behind this and what was rejected. Keep that order when editing.
-
-A lesson page shows what good looks like before it shows a design. Two optional fields in `agent.json` feed that:
-
-- `levers`: a list of strings, each "lever: what it changes". List every lever behind the result, not only the one the reference design uses.
-- `bar`: `{ "shipped": "...", "tells": ["..."], "cost": "...", "source": "<title of one of the lesson's references>" }`. `shipped` says what a shipped version does that a first working version leaves out, `tells` are the signs of the first-try version to look for in a run or a render, and `cost` is a measured cost with its hardware or build. Write a bar only from a production source you opened, and take every number from it. The build fails if `source` is not one of the lesson's references.
-
-Variants of the plugin exist to measure one decision at a time and need an output folder:
-
-```
-python tools/build_skills.py --plugin-dir <dir> --variant no-hook       # no session hook
-python tools/build_skills.py --plugin-dir <dir> --variant map           # lesson slug map inside SKILL.md
-python tools/build_skills.py --plugin-dir <dir> --variant method-only   # no lessons, translator or search
-```
+| Path | What it is |
+| --- | --- |
+| `data/` | The source of everything: lessons, sources, case studies, people, build projects and the hand-written pages of the two skills |
+| `skills/` | The plugin's skills, `gamedev` and `game-verify`. Generated |
+| `hooks/` | The plugin's session hook, hand-written |
+| `web/src/` | The Astro site |
+| `web/public/handbook/` | The demos (`demos/`), and the tokens, fonts and libraries they share with the site |
+| `tools/` | Builds, checks and browser tests in Python. Each file starts with its usage |
+| `evals/sprint/` | The test of the plugin: two weeks of work on one real game. [Its README](evals/sprint/README.md) says how to run and read it |
+| `media/film/` | The film at the top of the README, and the longer showcase with sound. [Its README](media/film/README.md) says how to render them |
+| `media/retro/` | Blender scripts for the 3D hardware on the site. `cartridge.py` builds the case-study cartridge |
+| `media/demo-art/` | Blender scripts for the art in the demos. `render.sh` renders the sheets and `pack.py` puts them in `web/public/handbook/assets/kit/` |
+| `design/logo/` | The logo |
+| `supabase/functions/newsletter/` | The newsletter sign-up endpoint |
 
 ## Generated files
 
-`skills/`, `web/src/generated/handbook.json` and `web/public/gamedev-superpowers.md` are built from `data/`. Edit the data or the generator, then rebuild:
+`tools/build.py` compiles `data/` for the site, and `tools/build_skills.py` compiles it for the plugin. Edit the data or the generator, never the output, because the next build overwrites it.
 
-```
-python tools/build.py && python tools/build_skills.py
-```
+| Output | Built by | In git |
+| --- | --- | --- |
+| `skills/` | `build_skills.py` | Yes. Commit it with your change |
+| `web/src/generated/handbook.json`, `web/public/gamedev-superpowers.md` | `build.py` | No. The site does not start until you have run `build.py` once |
 
-`build.py` also updates the counts in `README.md`. Commit the regenerated `skills/` and `README.md` with the change, because CI runs both scripts and fails on any diff in them. `handbook.json` and `gamedev-superpowers.md` are ignored by git, so run `build.py` once after cloning or the website will not start. CI rebuilds them for every publish.
+CI runs both scripts and fails if `skills/` then differs from what you committed.
+
+Write no counts, such as the number of lessons, in the README or in a film. They go stale.
+
+## A lesson
+
+A chapter is a folder, `data/chapters/<chapter>/`, with four files. `data/chapters.json` holds the order of chapters and lessons.
+
+| File | Shape | What it holds |
+| --- | --- | --- |
+| `human.json` | List of lessons | `slug`, `num`, `name`, `level`, `tagline`, `text`, `sections`, `related`, and the optional `brain` (why it works on a player, with a source) and `family` (the variants of a technique, compared) |
+| `agent.json` | Object by slug | `prompt`, `symptoms`, `engines`, `vr`, `avoid`, `verify`, `terms`, and the optional `levers` and `bar` |
+| `refs.json` | Object by slug | The sources. One has `"first": true`, the one to open first |
+| `questions.json` | Object by slug | A question with three answers, the right one first, a `why`, and the optional `practice` list with more of them |
+
+A new lesson needs an entry in all four files, its slug in `data/chapters.json`, and a demo registered under the same slug. A long read is optional: `data/lessons/<slug>.md`.
+
+Keep slugs as they are. Links, bookmarks, and saved progress point at them.
+
+### Who reads which field
+
+| Reader | Fields | Write it as |
+| --- | --- | --- |
+| Person, on the site | `tagline`, `text`, `brain`, questions, `data/lessons/`, `data/people.json`, and the sections `Implementation example`, `Why it matters today`, `Timeline` and `Common myths` | A teacher: the problem, the idea, the cost |
+| Both | `family`, `refs.json`, `data/cases.json`, `data/builds.json`, and the sections `When to use it` and `Common mistakes` | Plain and concrete |
+| Agent, in someone's project | Everything in `agent.json`, `data/gamedev/`, `data/translator.json`, `data/symptoms.json`, `data/verify/`, `hooks/` | Imperative and checkable: what to build, what to measure, when not to |
+
+A section with any other title goes to agents too. Use one for an instruction ("Inspect the callers before raising the DSP buffer") and put background in `text` or in the long read.
+
+### `levers` and `bar`
+
+Agents tend to change the first thing that explains a complaint and to stop at the first version that runs. These two fields work against that.
+
+- **`levers`** lists every lever that moves the result, each as "lever: what it changes". Include the ones this lesson does not teach, because the cause is often one of those.
+- **`bar`** describes a version good enough to ship: `shipped` (what it does that a first working version leaves out), `tells` (signs of the first version, to look for in a run or a render), `cost` (a measured cost with its hardware) and `source`. `shipped` and `source` are required, and `source` must be the exact title of one of the lesson's references. Take every number from a production source you opened. An invented bar is worse than none, because agents build to it.
+
+## The skills
+
+`gamedev` comes from `data/gamedev/` plus the agent fields of every lesson. `game-verify` is `data/verify/` as it stands.
+
+- **The method comes before the lessons.** `SKILL.md` asks the agent to read the project, state the outcome and list the causes, and only then to search. An agent that opens a lesson first tends to turn that lesson into its whole plan. [design/research-skill-design.md](design/research-skill-design.md) has the evidence.
+- **`SKILL.md` stays short.** It is loaded whole every time the skill fires. Detail belongs in `research.md` or a lesson page, which are opened when needed.
+- **The description decides whether the skill fires**, and it sits in the context of every session, game or not. Write it in the third person with words a user would type. The limit is 1,024 characters. Keep the frontmatter to `name` and `description`, because some loaders reject other keys.
+- **Give the reason for a rule instead of writing it in capitals.** Models follow strong words too widely.
+- **The hook runs at the start of every session.** Keep it to file checks: no network, no writes and no output outside a game project.
+
+To measure one design decision, build a variant into its own folder, for example `python tools/build_skills.py --plugin-dir <dir> --variant no-hook`. The docstring lists the variants.
+
+## The site and the demos
+
+- Colors, type, spacing and sizes come from `web/public/handbook/styles/tokens.css`. `npm run check` rejects raw values in styles.
+- A demo is `Demo.define('<slug>', { h, params, init, update, draw })` in `web/public/handbook/demos/`. The header of `core.js` documents the shape. Use the palette, type and layout helpers in `core.js` and the scenes in `world.js`, so that a change of style reaches every demo.
+- `draw()` repaints the whole canvas every frame. The demo test fails one that leaves the last frame showing.
+- Render a demo and look at the picture before calling it done. A demo can run without errors and still show nothing, or the wrong thing.
 
 ## Checks
 
-```
-python tools/check_refs.py                      # after adding or changing a source
-cd web && npm ci && npm run check && npm run build
-python tools/smoke.py                           # after changing a demo; needs Edge, Chrome or Chromium
-python tools/demo_shot.py <slug> out.png        # render a demo and look at the PNG before calling it done
-```
+Python 3.11+ and Node 22+. The browser tools also need `pip install playwright pillow` and an installed Edge, Chrome or Chromium.
+
+Run the checks for what you changed, once, at the end. Do not run a passing check again, and do not add a new test unless it would catch something a visitor or an agent would notice.
+
+| You changed | Run |
+| --- | --- |
+| Anything in `data/` | `python tools/build.py`, then `python tools/build_skills.py` |
+| `web/`, or lesson text | In `web/`: `npm ci`, `npm run check`, `npm run build` |
+| A demo | `python tools/demo_shot.py <slug> out.png` and look at the PNG |
+| The look of a page | `python tools/page_shots.py <folder> --pages home,lessons/coyote-time` for desktop and phone, dark and light |
+| A game in `data/cases.json` | Name its cover in `data/covers.json`, then `python tools/covers.py --only "<game>"`. A game without a cover gets a printed label |
+| A source | `python tools/check_refs.py`. It fetches every source again and rewrites `data/verification.json` |
+| Ready for a pull request | `python tools/test.py`. It runs every demo and tries the plugin's search and hook |
 
 Browser tests share the computer with the person using it. Start the browser with `--enable-gpu`, run one browser at a time, and stop when pages time out or draw slowly. Software drawing (`--use-angle=swiftshader`) can take most of the CPU for a single page.
 
-A change to `data/gamedev/`, `data/verify/SKILL.md`, `data/translator.json`, `data/symptoms.json`, `hooks/` or `tools/build_skills.py` changes when and how the plugin fires. `python tools/eval_retrieval.py --budget` is free: it checks the search and prints what each variant puts in context. Run a few eval cases before and after (it spawns multiple Claude Code eval subagents against your local plan/quota, so ask first). `evals/README.md` explains the cases and how to read the lift:
+A sprint in `evals/sprint/` starts agents and spends the plan of whoever is signed in. Ask before you run one.
 
-```
-claude plugin eval . --scaffold --allow-tools Edit Write --model sonnet --judge-model sonnet --case "vague-*" --runs 1
-```
-
-## Skill rules
-
-- Descriptions are third person: what the skill covers, "Use when …", then "Not for … (use other-skill)" when a neighbor overlaps. The limit is 1024 characters, and every description sits in every session's context, so add trigger words a user would type, not synonyms of words already there.
-- Write rules as normal sentences with the reason, not in capitals. Strong words make agents apply a rule too widely.
-- `SKILL.md` stays short: the workflow and a list of files. Detail goes in `research.md` and the per-lesson files, which an agent opens on demand. Frontmatter holds `name` and `description` only, because loaders other than Claude Code reject extra keys.
-- Keep lesson slugs and skill names stable. Links, bookmarks and the eval graders (`input_match` on `<slug>.md`) depend on them.
-- `data/skills.json` maps a chapter to the `data/verify` recipe pages that check its lessons. A chapter with no recipe needs no entry.
-- The hook stays cheap and quiet: file checks only, no network, no writes, and no output outside a game project.
+To see the site while you work: `python tools/build.py`, then `npm ci` and `npm run dev` in `web/`.

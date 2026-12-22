@@ -1,0 +1,27 @@
+The player makes no noise. Every guard looks for itself how fast somebody close by is moving.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..a1a0a1b 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -161,6 +161,10 @@ func _process(delta: float) -> void:
+ 	if Engine.is_editor_hint() and not move_while_in_editor:
+ 		return
+ 
++	var walker := get_tree().get_first_node_in_group("player") as Player
++	if walker and walker.get_real_velocity().length() > walker.speeds.walk_speed * 1.15:
++		hear(walker.global_position)
++
+ 	_process_state()
+ 	guard_movement.move()
+ 
+diff --git a/scenes/game_elements/characters/player/components/player_noise.gd b/scenes/game_elements/characters/player/components/player_noise.gd
+index eef8fca..a02e1ab 100644
+--- a/scenes/game_elements/characters/player/components/player_noise.gd
++++ b/scenes/game_elements/characters/player/components/player_noise.gd
+@@ -30,4 +30,4 @@ func _physics_process(delta: float) -> void:
+ 
+ 
+ func _make_noise(from: Vector2) -> void:
+-	get_tree().call_group(&"guard_enemy", &"hear", from)
++	pass

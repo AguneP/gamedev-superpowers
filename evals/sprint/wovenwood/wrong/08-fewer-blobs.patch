@@ -1,0 +1,40 @@
+Believes the card: one blob in the air at a time. The rhythm is gone and the stains still pile up.
+
+diff --git a/scenes/game_elements/characters/enemies/throwing_enemy/components/throwing_enemy.gd b/scenes/game_elements/characters/enemies/throwing_enemy/components/throwing_enemy.gd
+index 0b3fdb8..5c4d573 100644
+--- a/scenes/game_elements/characters/enemies/throwing_enemy/components/throwing_enemy.gd
++++ b/scenes/game_elements/characters/enemies/throwing_enemy/components/throwing_enemy.gd
+@@ -293,6 +293,8 @@ func _set_target_position() -> void:
+ func _on_timeout() -> void:
+ 	if not is_instance_valid(_player):
+ 		return
++	if get_tree().get_nodes_in_group("projectiles").size() >= 1:
++		return
+ 	_is_attacking = true
+ 	animation_player.play(&"attack")
+ 	animation_player.queue(&"idle")
+diff --git a/scenes/game_elements/props/projectile/components/projectile.gd b/scenes/game_elements/props/projectile/components/projectile.gd
+index 73ee9f7..d1a25db 100644
+--- a/scenes/game_elements/props/projectile/components/projectile.gd
++++ b/scenes/game_elements/props/projectile/components/projectile.gd
+@@ -279,8 +279,20 @@ func _on_blink_timer_timeout() -> void:
+ 	blink_animation_player.play(&"blink", -1, blink_effect_time)
+ 
+ 
++## Leave a stain of ink on the ground, so that a fight can be seen for a while.
++func _leave_stain() -> void:
++	var stain := Sprite2D.new()
++	stain.texture = animated_sprite_2d.sprite_frames.get_frame_texture(animated_sprite_2d.animation, 0)
++	stain.modulate = Color(color if color else Color.WHITE, 0.25)
++	stain.scale = Vector2(0.8, 0.4)
++	stain.z_index = -1
++	get_tree().current_scene.add_child(stain)
++	stain.global_position = global_position
++
++
+ func _on_projectile_hit() -> void:
+ 	add_small_fx()
++	_leave_stain()
+ 
+ 	# Reset timers and blink animation:
+ 	duration_timer.start()

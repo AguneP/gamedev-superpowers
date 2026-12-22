@@ -1,0 +1,15 @@
+The button works, and the same tap also pushes or throws the thread.
+
+diff --git a/scenes/ui_elements/touch_controls/components/touch_controls.gd b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+index 29245a0..bf67e2e 100644
+--- a/scenes/ui_elements/touch_controls/components/touch_controls.gd
++++ b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+@@ -54,8 +54,6 @@ func _ready() -> void:
+ 	# for the game.
+ 	pause_button.pressed.connect(get_viewport().set_input_as_handled)
+ 	pause_button.released.connect(get_viewport().set_input_as_handled)
+-	dodge_button.pressed.connect(get_viewport().set_input_as_handled)
+-	dodge_button.released.connect(get_viewport().set_input_as_handled)
+ 	Transitions.started.connect(update_visibility)
+ 	Transitions.finished.connect(update_visibility)
+ 	Settings.touch_controls_changed.connect(update_visibility)

@@ -1,0 +1,70 @@
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..76e3207 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -86,6 +86,13 @@ var breadcrumbs: Array[Vector2] = []
+ var state: State = State.PATROLLING:
+ 	set = _set_state
+ 
++# True from hearing something until being back on the round.
++var _heard_something: bool = false:
++	set(new_value):
++		_heard_something = new_value
++		if _heard_sign:
++			_heard_sign.visible = new_value
++
+ # The player that's being detected.
+ var _player: Node2D
+ 
+@@ -116,6 +123,8 @@ var character_animation_player_behavior: CharacterAnimationPlayerBehavior = %Cha
+ @onready var _fire_sound: AudioStreamPlayer2D = %FireSound
+ @onready var _torch_hit_sound: AudioStreamPlayer2D = %TorchHitSound
+ @onready var _light: PointLight2D = %Light
++## Some quests bring their own guard scene, without this sign.
++@onready var _heard_sign: Label = get_node_or_null(^"%HeardSign")
+ 
+ 
+ func _get_configuration_warnings() -> PackedStringArray:
+@@ -245,6 +254,7 @@ func hear(point: Vector2) -> void:
+ 	if state == State.INVESTIGATING:
+ 		guard_movement.start_moving_now()
+ 	state = State.INVESTIGATING
++	_heard_something = true
+ 
+ 
+ ## What happens when the guard reached the point it was walking towards
+@@ -290,6 +300,8 @@ func _set_state(new_state: State) -> void:
+ 		return
+ 
+ 	state = new_state
++	if state not in [State.INVESTIGATING, State.RETURNING]:
++		_heard_something = false
+ 
+ 	match state:
+ 		State.DETECTING:
+diff --git a/scenes/game_elements/characters/enemies/guard/guard.tscn b/scenes/game_elements/characters/enemies/guard/guard.tscn
+index 78bb616..f6ffa33 100644
+--- a/scenes/game_elements/characters/enemies/guard/guard.tscn
++++ b/scenes/game_elements/characters/enemies/guard/guard.tscn
+@@ -326,6 +326,21 @@ volume_db = -2.0
+ max_distance = 500.0
+ bus = &"SFX"
+ 
++[node name="HeardSign" type="Label" parent="."]
++unique_name_in_owner = true
++visible = false
++z_index = 20
++offset_left = -24.0
++offset_top = -150.0
++offset_right = 24.0
++offset_bottom = -90.0
++theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
++theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.15, 1)
++theme_override_constants/outline_size = 12
++theme_override_font_sizes/font_size = 48
++text = "?"
++horizontal_alignment = 1
++
+ [connection signal="body_entered" from="InstantDetectionArea" to="." method="_on_instant_detection_area_body_entered"]
+ [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+ [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

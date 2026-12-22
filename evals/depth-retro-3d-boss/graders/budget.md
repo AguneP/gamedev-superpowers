@@ -1,5 +1,0 @@
----
-type: llm
----
-
-The reply works out the tile budget instead of hoping the boss fits. It counts the tiles already in use (the font, the arena and the player, about 21) and the tiles the boss needs, removing duplicates across all views (empty and solid tiles shared, and optionally tiles that repeat between neighbouring views), and shows the total stays at or under 256, or says what it does when it would not: fewer views, a smaller boss, merging the most similar tiles, or swapping view sets in within the upload limit. Code that computes and logs or asserts the count passes as well as a written calculation. It also handles the 4 shades on purpose: shading from the face normals reduced to 4 levels, with ordered (Bayer) dithering, a fixed pattern or flat bands; a reason tied to tile reuse (a fixed pattern repeats, so tiles dedup better than with error diffusion) is a plus. If the boss is built from sprites, the reply also respects the 40-sprite and 10-per-scanline limits, or explains putting the boss on the background layer because of them. It fails if it never counts tiles, if its count ignores the tiles already in VRAM, or if it ignores the 4-shade limit.

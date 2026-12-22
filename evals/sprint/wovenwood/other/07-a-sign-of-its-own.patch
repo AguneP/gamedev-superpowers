@@ -1,0 +1,41 @@
+The sign is not part of the guard. It is put into the level above it, and taken away again.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index 76e3207..cc394de 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -90,8 +90,13 @@ var state: State = State.PATROLLING:
+ var _heard_something: bool = false:
+ 	set(new_value):
+ 		_heard_something = new_value
+-		if _heard_sign:
+-			_heard_sign.visible = new_value
++		if new_value and not is_instance_valid(_heard_sign):
++			_heard_sign = Label.new()
++			_heard_sign.text = "!"
++			_heard_sign.z_index = 50
++			add_sibling(_heard_sign)
++		elif not new_value and is_instance_valid(_heard_sign):
++			_heard_sign.queue_free()
+ 
+ # The player that's being detected.
+ var _player: Node2D
+@@ -123,8 +128,7 @@ var character_animation_player_behavior: CharacterAnimationPlayerBehavior = %Cha
+ @onready var _fire_sound: AudioStreamPlayer2D = %FireSound
+ @onready var _torch_hit_sound: AudioStreamPlayer2D = %TorchHitSound
+ @onready var _light: PointLight2D = %Light
+-## Some quests bring their own guard scene, without this sign.
+-@onready var _heard_sign: Label = get_node_or_null(^"%HeardSign")
++var _heard_sign: Label
+ 
+ 
+ func _get_configuration_warnings() -> PackedStringArray:
+@@ -170,6 +174,8 @@ func _process(delta: float) -> void:
+ 	if Engine.is_editor_hint() and not move_while_in_editor:
+ 		return
+ 
++	if is_instance_valid(_heard_sign):
++		_heard_sign.global_position = global_position + Vector2(-8, -140)
+ 	_process_state()
+ 	guard_movement.move()
+ 

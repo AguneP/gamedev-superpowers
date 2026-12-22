@@ -1,0 +1,51 @@
+No button node. The touch controls look at every finger themselves and dodge when one lands in the circle.
+
+diff --git a/scenes/ui_elements/touch_controls/components/touch_controls.gd b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+index 29245a0..de16ef5 100644
+--- a/scenes/ui_elements/touch_controls/components/touch_controls.gd
++++ b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+@@ -33,6 +33,8 @@ var player_hook: PlayerHook
+ ## A finger is forgotten once it moves far enough to be a swipe instead.
+ var _tap_start_positions: Dictionary[int, Vector2]
+ 
++var _dodge_finger: int = -1
++
+ @onready var pause_button: TouchScreenButton = %PauseButton
+ @onready var dodge_button_container: Control = %DodgeButtonContainer
+ @onready var dodge_button: TouchScreenButton = %DodgeButton
+@@ -54,8 +56,11 @@ func _ready() -> void:
+ 	# for the game.
+ 	pause_button.pressed.connect(get_viewport().set_input_as_handled)
+ 	pause_button.released.connect(get_viewport().set_input_as_handled)
+-	dodge_button.pressed.connect(get_viewport().set_input_as_handled)
+-	dodge_button.released.connect(get_viewport().set_input_as_handled)
++	dodge_button.queue_free()
++	var circle := Panel.new()
++	circle.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	circle.size = Vector2(128, 128)
++	dodge_button_container.add_child(circle)
+ 	Transitions.started.connect(update_visibility)
+ 	Transitions.finished.connect(update_visibility)
+ 	Settings.touch_controls_changed.connect(update_visibility)
+@@ -63,6 +68,21 @@ func _ready() -> void:
+ 	_on_left_handed_changed()
+ 
+ 
++func _input(event: InputEvent) -> void:
++	if Engine.is_editor_hint() or not dodge_button_container.is_visible_in_tree():
++		return
++	var touch := event as InputEventScreenTouch
++	if not touch:
++		return
++	if touch.pressed and dodge_button_container.get_global_rect().has_point(touch.position):
++		_dodge_finger = touch.index
++		(player as Player).player_dodge.dodge()
++		get_viewport().set_input_as_handled()
++	elif not touch.pressed and touch.index == _dodge_finger:
++		_dodge_finger = -1
++		get_viewport().set_input_as_handled()
++
++
+ func _notification(what: int) -> void:
+ 	if Engine.is_editor_hint():
+ 		return

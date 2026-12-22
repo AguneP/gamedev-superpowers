@@ -1,0 +1,34 @@
+The hits are hearts over the head of the player, nothing in the corner of the screen.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index 2b2f781..071eab5 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -30,6 +30,15 @@ var _mercy_left: float = 0.0
+ @onready var got_hit_animation: AnimationPlayer = %GotHitAnimation
+ 
+ 
++func _ready() -> void:
++	var hearts := Label.new()
++	hearts.position = Vector2(-40, -150)
++	hearts.visible = not GameState.is_in_story_quest()
++	add_child(hearts)
++	hits_left_changed.connect(func() -> void: hearts.text = "♥".repeat(maxi(hits_left, 0)))
++	hearts.text = "♥".repeat(hits_left)
++
++
+ func _physics_process(delta: float) -> void:
+ 	_mercy_left = maxf(_mercy_left - delta, 0.0)
+ 
+diff --git a/scenes/ui_elements/hud/components/hud.gd b/scenes/ui_elements/hud/components/hud.gd
+index 189849a..fb8b387 100644
+--- a/scenes/ui_elements/hud/components/hud.gd
++++ b/scenes/ui_elements/hud/components/hud.gd
+@@ -39,7 +39,6 @@ func _on_scene_changed() -> void:
+ 	story_quest_progress.player = player
+ 	story_quest_progress.sokoban_ruleset = sokoban_ruleset
+ 	story_quest_progress.update_visibility()
+-	ink_health.follow(player as Player)
+ 	touch_controls.player = player
+ 	touch_controls.sokoban_ruleset = sokoban_ruleset
+ 	touch_controls.update_visibility()

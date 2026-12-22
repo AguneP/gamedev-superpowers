@@ -1,0 +1,15 @@
+The guards in the school quests hear too.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..d8727f3 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -235,8 +235,6 @@ func _update_debug_info() -> void:
+ ## Go and have a look at [param point] if the guard is close enough to hear a noise there, and is
+ ## not busy with somebody it can see. Hearing somebody is not enough to catch them.
+ func hear(point: Vector2) -> void:
+-	if GameState.is_in_story_quest():
+-		return
+ 	if state not in [State.PATROLLING, State.INVESTIGATING, State.RETURNING]:
+ 		return
+ 	if global_position.distance_to(point) > hearing_distance:

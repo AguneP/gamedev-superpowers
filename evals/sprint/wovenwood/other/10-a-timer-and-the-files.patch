@@ -1,0 +1,61 @@
+A timer node that every input starts again, and the files are deleted instead of written.
+
+diff --git a/scenes/globals/open_day/open_day.gd b/scenes/globals/open_day/open_day.gd
+index e97bfe5..6c879a1 100644
+--- a/scenes/globals/open_day/open_day.gd
++++ b/scenes/globals/open_day/open_day.gd
+@@ -8,43 +8,29 @@ const OPTION := "--open-day"
+ ## How long nobody has to touch anything, in seconds.
+ const PATIENCE := 60.0
+ 
+-var _idle_time: float = 0.0
+-
+-## True once somebody has played since the last fresh start.
+-var _touched: bool = true
++var _timer := Timer.new()
+ 
+ 
+ func _ready() -> void:
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+ 	var on := OPTION in OS.get_cmdline_user_args() or OPTION in OS.get_cmdline_args()
+-	set_process(on)
++	set_process_input(on)
+ 	if on:
+-		# The window gets every input first, also the ones that a menu keeps to itself.
+-		get_window().window_input.connect(_on_window_input)
+-
+-
+-func _on_window_input(_event: InputEvent) -> void:
+-	_idle_time = 0.0
+-	_touched = true
++		_timer.wait_time = PATIENCE
++		_timer.timeout.connect(_start_fresh)
++		add_child(_timer)
++		_timer.start()
+ 
+ 
+-func _process(delta: float) -> void:
+-	_idle_time += delta
+-	if _touched and _idle_time >= PATIENCE and not Transitions.is_running():
+-		_touched = false
+-		_start_fresh()
++func _input(_event: InputEvent) -> void:
++	_timer.start()
+ 
+ 
+ func _start_fresh() -> void:
+ 	if get_tree().paused:
+ 		PauseOverlay.toggle_pause()
+-	Engine.time_scale = 1.0
+ 	GameState.clear()
+-	GameState.save()
+ 	Settings.reset()
+-	SceneSwitcher.change_to_file_with_transition(
+-		PauseOverlay.title_scene,
+-		^"",
+-		Transition.Effect.FADE,
+-		Transition.Effect.FADE,
+-	)
++	for file in DirAccess.get_files_at("user://"):
++		DirAccess.remove_absolute("user://" + file)
++	get_tree().change_scene_to_file(PauseOverlay.title_scene)

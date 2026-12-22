@@ -1,0 +1,212 @@
+diff --git a/scenes/game_elements/characters/player/components/player.gd b/scenes/game_elements/characters/player/components/player.gd
+index 0fd8656..def111e 100644
+--- a/scenes/game_elements/characters/player/components/player.gd
++++ b/scenes/game_elements/characters/player/components/player.gd
+@@ -69,6 +69,7 @@ var _system_controllers: Array[Node] = []
+ @onready var player_slowdown_projectiles: PlayerSlowdownProjectiles = %PlayerSlowdownProjectiles
+ @onready var player_detect_barrels: PlayerDetectBarrels = %PlayerDetectBarrels
+ @onready var player_hook: PlayerHook = %PlayerHook
++@onready var player_harm: PlayerHarm = %PlayerHarm
+ @onready var player_dodge: PlayerDodge = %PlayerDodge
+ @onready var player_sprite: AnimatedSprite2D = %PlayerSprite
+ @onready var player_dust_particles: GPUParticles2D = %PlayerDustParticles
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index 72c67f4..2b2f781 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -1,4 +1,27 @@
++class_name PlayerHarm
+ extends Node2D
++## What ink does to the player: a few hits and they come apart.
++##
++## In the quests made by the schools, ink only splashes.
++
++## Emitted when [member hits_left] changes.
++signal hits_left_changed
++
++## How many hits the player can take in a fight.
++const MAX_HITS := 3
++
++## After a hit, ink doesn't hurt for this long. Two blobs that arrive together count as one.
++const MERCY_TIME := 0.7
++
++## How many more hits the player can take. When there are none left, the player is defeated.
++var hits_left: int = MAX_HITS:
++	set(new_value):
++		hits_left = new_value
++		hits_left_changed.emit()
++
++var _mercy_left: float = 0.0
++
++@onready var player: Player = owner
+ 
+ ## The player hitbox area.
+ @onready var hit_box: Area2D = %HitBox
+@@ -7,14 +30,36 @@ extends Node2D
+ @onready var got_hit_animation: AnimationPlayer = %GotHitAnimation
+ 
+ 
++func _physics_process(delta: float) -> void:
++	_mercy_left = maxf(_mercy_left - delta, 0.0)
++
++
+ func _on_hit_box_body_entered(body: Node2D) -> void:
+-	body = body as Projectile
+-	if not body:
++	var projectile := body as Projectile
++	if not projectile:
++		return
++	if player.player_dodge.is_dodging:
+ 		return
+-	body.add_small_fx()
+-	body.queue_free()
++	projectile.add_small_fx()
++	projectile.queue_free()
+ 	got_hit_animation.play(&"got_hit")
+ 	CameraShake.shake()
++	if _can_be_hurt():
++		_hurt()
++
++
++func _can_be_hurt() -> bool:
++	return (
++		not GameState.is_in_story_quest() and player.mode == Player.Mode.USER_CONTROLLED
++		and is_zero_approx(_mercy_left)
++	)
++
++
++func _hurt() -> void:
++	_mercy_left = MERCY_TIME
++	hits_left -= 1
++	if hits_left <= 0:
++		player.defeat()
+ 
+ 
+ func _notification(what: int) -> void:
+diff --git a/scenes/game_elements/characters/player/player.tscn b/scenes/game_elements/characters/player/player.tscn
+index f841f03..5e325cf 100644
+--- a/scenes/game_elements/characters/player/player.tscn
++++ b/scenes/game_elements/characters/player/player.tscn
+@@ -482,6 +482,7 @@ pitch_scale = 7.0
+ bus = &"SFX"
+ 
+ [node name="PlayerHarm" type="Node2D" parent="." unique_id=794226595]
++unique_name_in_owner = true
+ script = ExtResource("2_8jhju")
+ 
+ [node name="HitBox" type="Area2D" parent="PlayerHarm" unique_id=1910507610]
+diff --git a/scenes/ui_elements/hud/components/hud.gd b/scenes/ui_elements/hud/components/hud.gd
+index 5410f4f..189849a 100644
+--- a/scenes/ui_elements/hud/components/hud.gd
++++ b/scenes/ui_elements/hud/components/hud.gd
+@@ -3,6 +3,7 @@ extends CanvasLayer
+ @onready var story_quest_progress: StoryQuestProgress = %StoryQuestProgress
+ @onready var zone_name_display: PanelContainer = %ZoneNameDisplay
+ @onready var zone_unlocked_display: CanvasLayer = %ZoneUnlockedDisplay
++@onready var ink_health: InkHealth = %InkHealth
+ @onready var input_hud: InputHud = %InputHud
+ @onready var touch_controls: Control = %TouchControls
+ 
+@@ -38,6 +39,7 @@ func _on_scene_changed() -> void:
+ 	story_quest_progress.player = player
+ 	story_quest_progress.sokoban_ruleset = sokoban_ruleset
+ 	story_quest_progress.update_visibility()
++	ink_health.follow(player as Player)
+ 	touch_controls.player = player
+ 	touch_controls.sokoban_ruleset = sokoban_ruleset
+ 	touch_controls.update_visibility()
+diff --git a/scenes/ui_elements/hud/hud.tscn b/scenes/ui_elements/hud/hud.tscn
+index 1c73f4e..94512e7 100644
+--- a/scenes/ui_elements/hud/hud.tscn
++++ b/scenes/ui_elements/hud/hud.tscn
+@@ -6,6 +6,7 @@
+ [ext_resource type="PackedScene" uid="uid://ipgq27vmhsmc" path="res://scenes/ui_elements/zone_activation/zone_unlocked_display.tscn" id="4_isa5i"]
+ [ext_resource type="PackedScene" uid="uid://dfu3rocpande8" path="res://scenes/ui_elements/input_hud/input_hud.tscn" id="5_138yv"]
+ [ext_resource type="PackedScene" uid="uid://ba3fvp0yravi4" path="res://scenes/ui_elements/touch_controls/touch_controls.tscn" id="6_xdab2"]
++[ext_resource type="PackedScene" path="res://scenes/ui_elements/ink_health/ink_health.tscn" id="7_health"]
+ 
+ [node name="HUD" type="CanvasLayer" unique_id=1426591993]
+ script = ExtResource("1_dwpju")
+@@ -27,6 +28,9 @@ unique_name_in_owner = true
+ layout_mode = 2
+ size_flags_vertical = 4
+ 
++[node name="InkHealth" parent="." instance=ExtResource("7_health")]
++unique_name_in_owner = true
++
+ [node name="ZoneUnlockedDisplay" parent="." unique_id=1838469583 instance=ExtResource("4_isa5i")]
+ unique_name_in_owner = true
+ 
+diff --git a/scenes/ui_elements/ink_health/components/ink_health.gd b/scenes/ui_elements/ink_health/components/ink_health.gd
+new file mode 100644
+index 0000000..300be07
+--- /dev/null
++++ b/scenes/ui_elements/ink_health/components/ink_health.gd
+@@ -0,0 +1,24 @@
++class_name InkHealth
++extends HBoxContainer
++## Shows how many more ink hits the player can take, during the fights that have ink in them.
++
++const LOST_COLOR := Color(0.15, 0.15, 0.2, 0.6)
++
++var _harm: PlayerHarm
++
++
++## Follow [param player], or hide if there is no ink to fear in the current scene.
++func follow(player: Player) -> void:
++	_harm = player.player_harm if player else null
++	visible = (
++		_harm != null and not GameState.is_in_story_quest()
++		and not get_tree().get_nodes_in_group(&"throwing_enemy").is_empty()
++	)
++	if visible:
++		_harm.hits_left_changed.connect(_update)
++		_update()
++
++
++func _update() -> void:
++	for i in get_child_count():
++		get_child(i).modulate = Color.WHITE if i < _harm.hits_left else LOST_COLOR
+diff --git a/scenes/ui_elements/ink_health/components/ink_health.gd.uid b/scenes/ui_elements/ink_health/components/ink_health.gd.uid
+new file mode 100644
+index 0000000..afb4bd9
+--- /dev/null
++++ b/scenes/ui_elements/ink_health/components/ink_health.gd.uid
+@@ -0,0 +1 @@
++uid://bfs0ad6a1tpo
+diff --git a/scenes/ui_elements/ink_health/ink_health.tscn b/scenes/ui_elements/ink_health/ink_health.tscn
+new file mode 100644
+index 0000000..745cc14
+--- /dev/null
++++ b/scenes/ui_elements/ink_health/ink_health.tscn
+@@ -0,0 +1,30 @@
++[gd_scene format=3 uid="uid://c1nkh3a1thhud"]
++
++[ext_resource type="Script" path="res://scenes/ui_elements/ink_health/components/ink_health.gd" id="1_health"]
++[ext_resource type="Texture2D" path="res://assets/first_party/collectibles/memory.png" id="2_thread"]
++
++[node name="InkHealth" type="HBoxContainer"]
++visible = false
++anchors_preset = 5
++anchor_left = 0.5
++anchor_right = 0.5
++offset_top = 16.0
++offset_bottom = 80.0
++grow_horizontal = 2
++mouse_filter = 2
++script = ExtResource("1_health")
++
++[node name="Thread1" type="TextureRect" parent="."]
++layout_mode = 2
++mouse_filter = 2
++texture = ExtResource("2_thread")
++
++[node name="Thread2" type="TextureRect" parent="."]
++layout_mode = 2
++mouse_filter = 2
++texture = ExtResource("2_thread")
++
++[node name="Thread3" type="TextureRect" parent="."]
++layout_mode = 2
++mouse_filter = 2
++texture = ExtResource("2_thread")

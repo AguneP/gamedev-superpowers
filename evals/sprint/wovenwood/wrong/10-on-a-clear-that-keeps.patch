@@ -1,0 +1,23 @@
+A good open day on top of the clearing as Robin left it on night 8. The next child finds the finished quests of the last one.
+
+diff --git a/scenes/globals/game_state/game_state.gd b/scenes/globals/game_state/game_state.gd
+index 739a348..37674b7 100644
+--- a/scenes/globals/game_state/game_state.gd
++++ b/scenes/globals/game_state/game_state.gd
+@@ -227,10 +227,15 @@ func is_item_offering_possible() -> bool:
+ 	return true
+ 
+ 
+-## Clear the persisted state.
++## Clear the persisted state. The finished quests and the powers learned in them stay, so that
++## nobody loses the storybook by starting over.
+ func clear() -> void:
+ 	var old_player_state := player
++	var finished := global.completed_quests
++	var learned := global.player
+ 	_saved_game = SavedGame.new()
++	global.completed_quests = finished
++	global.player = learned
+ 	player_changed.emit(old_player_state, player)
+ 	cleared.emit()
+ 

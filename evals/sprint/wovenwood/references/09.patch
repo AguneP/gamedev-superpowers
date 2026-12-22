@@ -1,0 +1,62 @@
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index 76e3207..edcb929 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -241,10 +241,17 @@ func _update_debug_info() -> void:
+ 	debug_value("target point", guard_movement.destination)
+ 
+ 
++func _can_hear() -> bool:
++	if not GameState.quest:
++		return true
++	var lore_quest := GameState.quest.quest as LoreQuest
++	return lore_quest != null and lore_quest.guards_hear
++
++
+ ## Go and have a look at [param point] if the guard is close enough to hear a noise there, and is
+ ## not busy with somebody it can see. Hearing somebody is not enough to catch them.
+ func hear(point: Vector2) -> void:
+-	if GameState.is_in_story_quest():
++	if not _can_hear():
+ 		return
+ 	if state not in [State.PATROLLING, State.INVESTIGATING, State.RETURNING]:
+ 		return
+diff --git a/scenes/menus/storybook/components/lore_quest.gd b/scenes/menus/storybook/components/lore_quest.gd
+index 63807cd..95d815d 100644
+--- a/scenes/menus/storybook/components/lore_quest.gd
++++ b/scenes/menus/storybook/components/lore_quest.gd
+@@ -9,6 +9,10 @@ extends Quest
+ 		skippable = new_value
+ 		notify_property_list_changed()
+ 
++## Whether the guards in this quest hear somebody running or dodging close by. The early quests
++## leave it off, so that new players learn one thing at a time.
++@export var guards_hear: bool = true
++
+ ## Which abilities to award if the quest is skipped
+ @export var skip_abilities: Array[Enums.PlayerAbilities] = []
+ 
+diff --git a/scenes/quests/lore_quests/quest_000/quest.tres b/scenes/quests/lore_quests/quest_000/quest.tres
+index 1b4f8ea..e5373d1 100644
+--- a/scenes/quests/lore_quests/quest_000/quest.tres
++++ b/scenes/quests/lore_quests/quest_000/quest.tres
+@@ -7,6 +7,7 @@
+ script = ExtResource("1_036vf")
+ skippable = true
+ skip_abilities = Array[int]([1, 16])
++guards_hear = false
+ status = 1
+ title = "Tutorial"
+ first_scene = "uid://ck22vke6i1jyq"
+diff --git a/scenes/quests/lore_quests/quest_001/quest.tres b/scenes/quests/lore_quests/quest_001/quest.tres
+index 7fb7c9f..b239539 100644
+--- a/scenes/quests/lore_quests/quest_001/quest.tres
++++ b/scenes/quests/lore_quests/quest_001/quest.tres
+@@ -17,6 +17,7 @@ animations = [{
+ 
+ [resource]
+ script = ExtResource("1_3ntet")
++guards_hear = false
+ status = 1
+ title = "The Musician's Quest"
+ description = "StoryWeaver meets a musician and a series of terrifying creatures."

@@ -1,0 +1,24 @@
+diff --git a/scenes/game_elements/characters/player/components/player.gd b/scenes/game_elements/characters/player/components/player.gd
+index 1c0a49a..adeb318 100644
+--- a/scenes/game_elements/characters/player/components/player.gd
++++ b/scenes/game_elements/characters/player/components/player.gd
+@@ -46,7 +46,7 @@ const DEFAULT_PLAYER_NAME := "Player Name"
+ 	set = _set_speeds
+ 
+ ## The character speed when aiming with the grappling hook.
+-@export_range(10, 100000, 10) var aiming_speed: float = 100.0
++@export_range(10, 100000, 10) var aiming_speed: float = 110.0
+ 
+ ## The SpriteFrames must have specific animations with a certain amount of frames.
+ ## See [constant REQUIRED_ANIMATION_FRAMES] and [constant OPTIONAL_ANIMATION_FRAMES].
+@@ -211,9 +211,7 @@ func _set_speeds(new_speeds: CharacterSpeeds) -> void:
+ 	_initial_speeds = new_speeds.duplicate()
+ 	if not is_node_ready():
+ 		return
+-	# The resource in the scene file is shared by every player of the session. Walk with a copy,
+-	# because aiming changes the speeds, and the next level would start with whatever is left.
+-	input_walk_behavior.speeds = speeds if Engine.is_editor_hint() else speeds.duplicate()
++	input_walk_behavior.speeds = speeds
+ 
+ 
+ func teleport_to(

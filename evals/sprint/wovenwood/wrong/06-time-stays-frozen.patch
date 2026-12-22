@@ -1,0 +1,15 @@
+The timer that ends the freeze runs on the time that the freeze stops.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index bbe3f7b..8bb9ad6 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -81,7 +81,7 @@ func _hurt(direction: Vector2) -> void:
+ func _freeze() -> void:
+ 	Engine.time_scale = 0.0
+ 	# The timer belongs to the tree, so the game goes on even if this scene is gone by then.
+-	var timer := get_tree().create_timer(FREEZE_TIME, true, false, true)
++	var timer := get_tree().create_timer(FREEZE_TIME)
+ 	timer.timeout.connect(Engine.set_time_scale.bind(1.0))
+ 
+ 

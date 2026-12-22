@@ -7,6 +7,7 @@ Stop making trash every frame. Background for people (explanation and interactiv
 ## Symptoms
 
 - a regular hitch every 30-60 seconds with no visible cause
+- a short freeze every few seconds, more often when a fight fills the screen with shots and effects
 - hitches get worse the longer a session lasts or the more enemies die
 - the profiler shows GC or CollectGarbage spikes
 - heavy per-frame allocations from string building, LINQ or temporary arrays

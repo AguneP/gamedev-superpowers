@@ -1,0 +1,15 @@
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..3ea2b29 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -194,7 +194,9 @@ func _process_state() -> void:
+ ## Changes how PlayerAwareness looks to reflect how close is the player to
+ ## being detected
+ func _update_player_awareness(delta: float) -> void:
+-	var player_in_sight := _player and not _is_sight_to_point_blocked(_player.global_position)
++	# _player is only set while somebody is in the detection area. No need to cast the ray again on
++	# every frame, with a dozen guards in a level.
++	var player_in_sight := _player != null
+ 
+ 	player_awareness.value = move_toward(
+ 		player_awareness.value,

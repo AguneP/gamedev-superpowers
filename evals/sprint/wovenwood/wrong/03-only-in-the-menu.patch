@@ -1,0 +1,29 @@
+Repairs the one way out that was reported. Whoever leaves the level in another way, for example by skipping the tutorial, stays slow.
+
+diff --git a/scenes/game_elements/characters/player/components/player.gd b/scenes/game_elements/characters/player/components/player.gd
+index 1c0a49a..3687434 100644
+--- a/scenes/game_elements/characters/player/components/player.gd
++++ b/scenes/game_elements/characters/player/components/player.gd
+@@ -213,7 +213,7 @@ func _set_speeds(new_speeds: CharacterSpeeds) -> void:
+ 		return
+ 	# The resource in the scene file is shared by every player of the session. Walk with a copy,
+ 	# because aiming changes the speeds, and the next level would start with whatever is left.
+-	input_walk_behavior.speeds = speeds if Engine.is_editor_hint() else speeds.duplicate()
++	input_walk_behavior.speeds = speeds
+ 
+ 
+ func teleport_to(
+diff --git a/scenes/globals/pause/pause_overlay.gd b/scenes/globals/pause/pause_overlay.gd
+index 6edb0c9..013e485 100644
+--- a/scenes/globals/pause/pause_overlay.gd
++++ b/scenes/globals/pause/pause_overlay.gd
+@@ -73,6 +73,9 @@ func abandon_quest(suspend: bool = true) -> void:
+ 		push_warning("No quest to abandon")
+ 		return
+ 
++	var hiker := get_tree().get_first_node_in_group("player") as Player
++	if hiker:
++		hiker.player_hook.remove_string()
+ 	var quest := GameState.quest.quest
+ 	var abandon_scene := GameState.quest.abandon_scene_path
+ 	var abandon_spawn_point: NodePath

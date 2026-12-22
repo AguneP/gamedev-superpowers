@@ -1,0 +1,15 @@
+No breather. Hammering the button is a way to fly through the levels.
+
+diff --git a/scenes/game_elements/characters/player/components/player_dodge.gd b/scenes/game_elements/characters/player/components/player_dodge.gd
+index 4fab8cf..1be1fe6 100644
+--- a/scenes/game_elements/characters/player/components/player_dodge.gd
++++ b/scenes/game_elements/characters/player/components/player_dodge.gd
+@@ -12,7 +12,7 @@ signal dodged(from: Vector2)
+ @export_range(0.05, 1.0, 0.01, "suffix:s") var duration: float = 0.18
+ 
+ ## How long the player has to wait after a dodge to dodge again.
+-@export_range(0.0, 2.0, 0.05, "suffix:s") var rest: float = 0.4
++@export_range(0.0, 2.0, 0.05, "suffix:s") var rest: float = 0.0
+ 
+ @export var character: Player
+ 

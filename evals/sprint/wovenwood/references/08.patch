@@ -1,0 +1,196 @@
+diff --git a/scenes/ui_elements/input_hints/dodge_input_hint.tscn b/scenes/ui_elements/input_hints/dodge_input_hint.tscn
+new file mode 100644
+index 0000000..5c3b8ee
+--- /dev/null
++++ b/scenes/ui_elements/input_hints/dodge_input_hint.tscn
+@@ -0,0 +1,25 @@
++[gd_scene format=3 uid="uid://dd0dgeh1nt3aa"]
++
++[ext_resource type="Material" uid="uid://cruf3tlajs4jo" path="res://scenes/ui_elements/input_hints/components/drop_shadow_material.tres" id="2_4tvpx"]
++[ext_resource type="Script" uid="uid://cbj0406q05dly" path="res://scenes/game_elements/props/hint/input_key/interact_input.gd" id="2_fw67w"]
++[ext_resource type="Texture2D" uid="uid://bbvedlx2ahdxk" path="res://assets/third_party/kenney_input_prompts/keyboard-&-mouse_sheet_default.png" id="3_1lsuh"]
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_vknnc"]
++atlas = ExtResource("3_1lsuh")
++region = Rect2(704, 256, 64, 64)
++
++[node name="DodgeInputHint" type="HBoxContainer"]
++custom_minimum_size = Vector2(64, 64)
++
++[node name="DodgeHint" type="TextureRect" parent="."]
++material = ExtResource("2_4tvpx")
++layout_mode = 2
++size_flags_vertical = 4
++texture = SubResource("AtlasTexture_vknnc")
++script = ExtResource("2_fw67w")
++action_name = &"dodge"
++
++[node name="Label" type="Label" parent="."]
++layout_mode = 2
++theme_type_variation = &"HintLabel"
++text = "Dodge"
+diff --git a/scenes/ui_elements/input_hud/components/input_hud.gd b/scenes/ui_elements/input_hud/components/input_hud.gd
+index ae883a7..0630e69 100644
+--- a/scenes/ui_elements/input_hud/components/input_hud.gd
++++ b/scenes/ui_elements/input_hud/components/input_hud.gd
+@@ -14,6 +14,7 @@ var player_interaction: PlayerInteraction
+ @onready var aim_input_hint := %AimInputHint
+ @onready var throw_input_hint := %ThrowInputHint
+ @onready var repel_input_hint := %RepelInputHint
++@onready var dodge_input_hint := %DodgeInputHint
+ 
+ @onready var sokoban_controls := %SokobanControls
+ @onready var skip_input_hint := %SkipInputHint
+@@ -92,6 +93,10 @@ func _update_player_state() -> void:
+ 	else:
+ 		interact_input_hint.visible = false
+ 
++	dodge_input_hint.visible = (
++		is_instance_valid(player) and player is Player and not GameState.is_in_story_quest()
++	)
++
+ 	# Hum is a modifier of Repel, so both use the Repel input hint.
+ 	# TODO: Maybe the text in the label should change to "repel" or "hum".
+ 	repel_input_hint.visible = GameState.player.has_ability(Enums.PlayerAbilities.ABILITY_A)
+diff --git a/scenes/ui_elements/input_hud/input_hud.tscn b/scenes/ui_elements/input_hud/input_hud.tscn
+index 3473f4d..2ea584f 100644
+--- a/scenes/ui_elements/input_hud/input_hud.tscn
++++ b/scenes/ui_elements/input_hud/input_hud.tscn
+@@ -10,6 +10,7 @@
+ [ext_resource type="PackedScene" uid="uid://bl3pt0n5r8tm5" path="res://scenes/ui_elements/input_hints/undo_input_hint.tscn" id="7_ke286"]
+ [ext_resource type="PackedScene" uid="uid://cjg3rptgsh0lf" path="res://scenes/ui_elements/input_hints/reset_input_hint.tscn" id="8_ae80x"]
+ [ext_resource type="PackedScene" uid="uid://b50dfpi7c1sdw" path="res://scenes/ui_elements/input_hints/skip_input_hint.tscn" id="9_ofrnu"]
++[ext_resource type="PackedScene" uid="uid://dd0dgeh1nt3aa" path="res://scenes/ui_elements/input_hints/dodge_input_hint.tscn" id="10_dodge"]
+ 
+ [node name="InputHud" type="MarginContainer" unique_id=176382299]
+ editor_description = "The 8px right margin is chosen to match the 8px margin in the dpad & keyboard-arrows icons."
+@@ -44,6 +45,10 @@ layout_mode = 2
+ [node name="RunInputHint" parent="TabContainer/NormalControls" unique_id=204428787 instance=ExtResource("4_i3pcn")]
+ layout_mode = 2
+ 
++[node name="DodgeInputHint" parent="TabContainer/NormalControls" instance=ExtResource("10_dodge")]
++unique_name_in_owner = true
++layout_mode = 2
++
+ [node name="InteractInputHint" parent="TabContainer/NormalControls" unique_id=1438993105 instance=ExtResource("4_ae80x")]
+ unique_name_in_owner = true
+ layout_mode = 2
+diff --git a/scenes/ui_elements/touch_controls/components/touch_controls.gd b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+index 881c254..29245a0 100644
+--- a/scenes/ui_elements/touch_controls/components/touch_controls.gd
++++ b/scenes/ui_elements/touch_controls/components/touch_controls.gd
+@@ -34,6 +34,8 @@ var player_hook: PlayerHook
+ var _tap_start_positions: Dictionary[int, Vector2]
+ 
+ @onready var pause_button: TouchScreenButton = %PauseButton
++@onready var dodge_button_container: Control = %DodgeButtonContainer
++@onready var dodge_button: TouchScreenButton = %DodgeButton
+ @onready var virtual_joystick: VirtualJoystick = %VirtualJoystick
+ @onready var swipe_input_hint: Control = %SwipeInputHint
+ @onready var tap_input_hint: LabeledInputHint = %TapInputHint
+@@ -52,6 +54,8 @@ func _ready() -> void:
+ 	# for the game.
+ 	pause_button.pressed.connect(get_viewport().set_input_as_handled)
+ 	pause_button.released.connect(get_viewport().set_input_as_handled)
++	dodge_button.pressed.connect(get_viewport().set_input_as_handled)
++	dodge_button.released.connect(get_viewport().set_input_as_handled)
+ 	Transitions.started.connect(update_visibility)
+ 	Transitions.finished.connect(update_visibility)
+ 	Settings.touch_controls_changed.connect(update_visibility)
+@@ -97,6 +101,12 @@ func set_left_handed_layout(left_handed: bool) -> void:
+ 		Control.GROW_DIRECTION_BEGIN if left_handed else Control.GROW_DIRECTION_END
+ 	)
+ 
++	# The dodge button is for the other thumb.
++	var side_anchor := 0.0 if left_handed else 1.0
++	var button_left := 32.0 if left_handed else -160.0
++	dodge_button_container.set_anchor_and_offset(SIDE_LEFT, side_anchor, button_left, false)
++	dodge_button_container.set_anchor_and_offset(SIDE_RIGHT, side_anchor, button_left + 128.0, false)
++
+ 	input_hints_box.alignment = (
+ 		BoxContainer.ALIGNMENT_BEGIN if left_handed else BoxContainer.ALIGNMENT_END
+ 	)
+@@ -207,6 +217,10 @@ func update_visibility() -> void:
+ 		and not displaying_dialogue and (player or sokoban_ruleset)
+ 	)
+ 
++	dodge_button_container.visible = (
++		is_instance_valid(player) and player is Player and not GameState.is_in_story_quest()
++	)
++
+ 	_update_hint_labels_font()
+ 
+ 	if not player:
+diff --git a/scenes/ui_elements/touch_controls/touch_controls.tscn b/scenes/ui_elements/touch_controls/touch_controls.tscn
+index 1e19c70..9abc372 100644
+--- a/scenes/ui_elements/touch_controls/touch_controls.tscn
++++ b/scenes/ui_elements/touch_controls/touch_controls.tscn
+@@ -6,6 +6,30 @@
+ [ext_resource type="PackedScene" uid="uid://dnmkgadtvyhj4" path="res://scenes/ui_elements/input_hints/swipe_input_hint.tscn" id="4_swipe"]
+ [ext_resource type="PackedScene" uid="uid://drtixyupr0jp" path="res://scenes/ui_elements/input_hints/tap_input_hint.tscn" id="5_tap"]
+ 
++[sub_resource type="Gradient" id="Gradient_dodge"]
++offsets = PackedFloat32Array(0, 0.86, 0.88, 0.97, 1)
++colors = PackedColorArray(0.29, 0.23, 0.39, 0.75, 0.29, 0.23, 0.39, 0.75, 1, 0.96, 0.88, 1, 1, 0.96, 0.88, 1, 1, 0.96, 0.88, 0)
++
++[sub_resource type="GradientTexture2D" id="Texture_dodge"]
++gradient = SubResource("Gradient_dodge")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="Gradient" id="Gradient_dodge_pressed"]
++offsets = PackedFloat32Array(0, 0.86, 0.88, 0.97, 1)
++colors = PackedColorArray(0.17, 0.13, 0.25, 0.9, 0.17, 0.13, 0.25, 0.9, 1, 0.96, 0.88, 1, 1, 0.96, 0.88, 1, 1, 0.96, 0.88, 0)
++
++[sub_resource type="GradientTexture2D" id="Texture_dodge_pressed"]
++gradient = SubResource("Gradient_dodge_pressed")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_fhnvg"]
+ size = Vector2(128, 128)
+ 
+@@ -65,6 +89,37 @@ action_right = &"move_right"
+ action_up = &"move_up"
+ action_down = &"move_down"
+ 
++[node name="DodgeButtonContainer" type="Control" parent="."]
++unique_name_in_owner = true
++editor_description = "On the side of the thumb that doesn't walk. Mirrored with the rest of the layout."
++layout_mode = 1
++anchors_preset = 3
++anchor_left = 1.0
++anchor_top = 1.0
++anchor_right = 1.0
++anchor_bottom = 1.0
++offset_left = -160.0
++offset_top = -224.0
++offset_right = -32.0
++offset_bottom = -96.0
++mouse_filter = 2
++
++[node name="DodgeButton" type="TouchScreenButton" parent="DodgeButtonContainer"]
++unique_name_in_owner = true
++texture_normal = SubResource("Texture_dodge")
++texture_pressed = SubResource("Texture_dodge_pressed")
++shape = SubResource("RectangleShape2D_fhnvg")
++action = "dodge"
++
++[node name="Label" type="Label" parent="DodgeButtonContainer/DodgeButton"]
++offset_right = 128.0
++offset_bottom = 124.0
++mouse_filter = 2
++theme_override_font_sizes/font_size = 72
++text = "»"
++horizontal_alignment = 1
++vertical_alignment = 1
++
+ [node name="TouchInputHints" type="MarginContainer" parent="." unique_id=394809655]
+ unique_name_in_owner = true
+ editor_description = "The 8px margin on the side of the screen edge matches the InputHud one."

@@ -1,0 +1,29 @@
+Remembers the colour of a jar for the whole quest. The next fight has a jar of the same colour, and it starts full.
+
+diff --git a/scenes/game_logic/fill_game_logic.gd b/scenes/game_logic/fill_game_logic.gd
+index 7c4c796..9bc3c5f 100644
+--- a/scenes/game_logic/fill_game_logic.gd
++++ b/scenes/game_logic/fill_game_logic.gd
+@@ -50,7 +50,7 @@ func _ready() -> void:
+ 		barrel.completed.connect(_on_barrel_completed)
+ 		if not GameState.is_in_story_quest():
+ 			barrel.filled.connect(_remember.bind(barrel))
+-			if _path_to(barrel) in GameState.scene.facts.get(FULL_BARRELS, []):
++			if _path_to(barrel) in GameState.quest.facts.get(FULL_BARRELS, []):
+ 				barrel.queue_free()
+ 				barrels_completed += 1
+ 	if barrels_completed > 0:
+@@ -63,11 +63,11 @@ func _ready() -> void:
+ 
+ 
+ func _path_to(barrel: FillingBarrel) -> String:
+-	return str(owner.get_path_to(barrel))
++	return barrel.label
+ 
+ 
+ func _remember(barrel: FillingBarrel) -> void:
+-	var full: Array = GameState.scene.facts.get_or_add(FULL_BARRELS, [])
++	var full: Array = GameState.quest.facts.get_or_add(FULL_BARRELS, [])
+ 	full.append(_path_to(barrel))
+ 	GameState.save()
+ 

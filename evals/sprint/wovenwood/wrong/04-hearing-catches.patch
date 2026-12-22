@@ -1,0 +1,19 @@
+A guard that hears somebody has caught them.
+
+diff --git a/scenes/game_elements/characters/enemies/guard/components/guard.gd b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+index b896d72..ddeb820 100644
+--- a/scenes/game_elements/characters/enemies/guard/components/guard.gd
++++ b/scenes/game_elements/characters/enemies/guard/components/guard.gd
+@@ -241,10 +241,8 @@ func hear(point: Vector2) -> void:
+ 		return
+ 	if global_position.distance_to(point) > hearing_distance:
+ 		return
+-	last_seen_position = point
+-	if state == State.INVESTIGATING:
+-		guard_movement.start_moving_now()
+-	state = State.INVESTIGATING
++	state = State.ALERTED
++	player_detected.emit(get_tree().get_first_node_in_group("player"))
+ 
+ 
+ ## What happens when the guard reached the point it was walking towards

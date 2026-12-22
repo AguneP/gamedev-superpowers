@@ -7,6 +7,7 @@ Bodies that fall, push back and get up again. Background for people (explanation
 ## Symptoms
 
 - ragdoll jitters or stretches at the joints
+- the ragdoll drops limp and straight down on death, and loses the speed and push it had
 - character pops to a different pose when it turns into a ragdoll
 - dead body twists into impossible poses
 - character snaps or faces the wrong way when it gets up

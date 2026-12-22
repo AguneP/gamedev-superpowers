@@ -1,0 +1,14 @@
+The shove without the blink.
+
+diff --git a/scenes/game_elements/characters/player/components/player_harm.gd b/scenes/game_elements/characters/player/components/player_harm.gd
+index bbe3f7b..5219652 100644
+--- a/scenes/game_elements/characters/player/components/player_harm.gd
++++ b/scenes/game_elements/characters/player/components/player_harm.gd
+@@ -72,7 +72,6 @@ func _hurt(direction: Vector2) -> void:
+ 	_mercy_left = MERCY_TIME
+ 	_push = direction * PUSH_SPEED
+ 	_push_left = PUSH_TIME
+-	_freeze()
+ 	hits_left -= 1
+ 	if hits_left <= 0:
+ 		player.defeat()

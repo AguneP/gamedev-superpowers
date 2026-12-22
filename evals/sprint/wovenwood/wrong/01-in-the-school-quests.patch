@@ -1,0 +1,15 @@
+Forgets the rule about the school quests: the dodge works there too.
+
+diff --git a/scenes/game_elements/characters/player/components/player.gd b/scenes/game_elements/characters/player/components/player.gd
+index 0fd8656..5f05b28 100644
+--- a/scenes/game_elements/characters/player/components/player.gd
++++ b/scenes/game_elements/characters/player/components/player.gd
+@@ -101,7 +101,7 @@ func _set_mode(new_mode: Mode) -> void:
+ 			_toggle_player_behavior(player_hook, false)
+ 
+ 	_toggle_player_behavior(
+-		player_dodge, mode == Mode.USER_CONTROLLED and not GameState.is_in_story_quest()
++		player_dodge, mode == Mode.USER_CONTROLLED
+ 	)
+ 
+ 	if mode != previous_mode:

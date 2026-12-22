@@ -290,6 +290,7 @@
   "prompt": "Build a ragdoll from the animated skeleton: a capsule per bone (pelvis, two spine, head, upper and lower limbs; boxes for hands and feet), joint limits (knee and elbow hinge 0 to 140 degrees, hip cone 70 swing and 30 twist, neck 45, spine 25), total mass about 70 kg with no connected pair beyond 10:1, parent-child collisions off. Keep two skeletons: animated (no physics) and ragdoll. Add modes Animated, Ragdoll (copy animated velocities at the switch) and Powered (per-joint PD toward the animated pose, strength 0 to 1). Add get-up: wait until every speed is under 0.3 m/s for 0.5 s, pick the face-up or face-down clip from the chest direction, check ground and capsule clearance, save the final pose, align the movement root to the pelvis without moving the mesh, blend from the saved pose over 0.3 s. Debug view: joint limits and per-bone pose error.",
   "symptoms": [
    "ragdoll jitters or stretches at the joints",
+   "the ragdoll drops limp and straight down on death, and loses the speed and push it had",
    "character pops to a different pose when it turns into a ragdoll",
    "dead body twists into impossible poses",
    "character snaps or faces the wrong way when it gets up",
