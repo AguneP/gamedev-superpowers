@@ -399,7 +399,15 @@
     "Foam that is a fixed texture or sits only at the shore, instead of forming at wave peaks and fading"
    ],
    "source": "The Technical Art of Sea of Thieves"
-  }
+  },
+  "levers": [
+   "wave spectrum and wind: the character of the sea",
+   "number of cascades and FFT size: repetition and detail against cost",
+   "horizontal displacement: sharp crests against rounded swell",
+   "foam from folding: where whitecaps form and how long they stay",
+   "shading, Fresnel, reflection and subsurface: whether it reads as water",
+   "mesh density and level of detail: silhouette near and aliasing far"
+  ]
  },
  "volumetric-clouds": {
   "prompt": "Build a cloud pass between 1,500 m and 4,000 m. Textures: 128³ base noise (Perlin-Worley in R, Worley octaves in GBA), 32³ Worley detail, 512² weather map (R coverage, G rain, B type). Per sample: density = base × height gradient(type, h) × coverage, minus detail erosion. Step 3 m + 60 m × distance / 16,384, twice as long until the first hit, stop at transmittance 0.02. Light with 6 samples toward the sun: dual Beer exp(-d) and 0.7·exp(-0.25 d), two Henyey-Greenstein lobes (g 0.6, and 0.89 weighted 0.5), powder 1 - exp(-2d). Trace 1 pixel of every 4×4 block per frame in Bayer order (start at full output resolution, and drop to half if the budget needs it), reproject, clamp history to the 3×3 neighborhood. Debug views: coverage, density, steps per pixel, light only, history off.",
@@ -438,7 +446,15 @@
    ],
    "cost": "About 20 ms before the reprojection scheme and about 2 ms with it, in 20 MB of memory, for the build shown in the talk.",
    "source": "The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn"
-  }
+  },
+  "levers": [
+   "weather map and coverage: where clouds form",
+   "density noise and erosion: shape and edge detail",
+   "step counts and ray length: banding against cost",
+   "light samples and phase function: silver edges and dark cores",
+   "render resolution and reprojection: cost against ghosting",
+   "composition with sky and aerial perspective: whether they sit at a distance"
+  ]
  },
  "terrain-clipmaps": {
   "prompt": "Render heightmap terrain with geometry clipmaps: L levels (6-10) of an n x n vertex grid (n = 2^k - 1, e.g. 255), spacing doubling per level. Center each level on the camera, rounded to the nearest multiple of twice its own spacing so its outline lies on the next coarser level's vertices; draw the finest level whole and each coarser level as a ring that skips the area covered by the level inside (build from a few reusable blocks: m x m footprints, fix-up strips and the L-shaped interior trim, drawn instanced). Sample height in the vertex shader from a per-level toroidal heightmap texture updated incrementally as the level moves. Blend heights and normals toward the coarse level over a transition width of n/10 at each ring's outer edge: alpha = clamp((max(|dx|,|dz|) - ((n-1)/2 - w - 1)) / w, 0, 1), with dx and dz in cells of this level. Check that alpha is exactly 1 on the whole outer edge. Frustum cull the blocks. Expose a debug view that tints each level.",

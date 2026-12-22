@@ -350,5 +350,63 @@
     "why": "The weights depend on the signal's own variance, so the filter is not linear. A sharp reflection and a soft bounce need different widths, and summing noisy signals adds their variances."
    }
   ]
+ },
+ "ltc-area-lights": {
+  "question": "Your LTC rect light looks right on a rough wall, but a polished floor shows rings once an artist raises the light's intensity. What do you check first?",
+  "answers": [
+   "The precision of the angle term in the edge integral, since a standard acos approximation is too coarse here",
+   "The size of the lookup textures, since 64 texels per side cannot hold a sharp lobe at low roughness",
+   "The horizon clip, since a floor under the light receives from vertices below its tangent plane"
+  ],
+  "why": "Hill and Heitz traced rings under bright light on smooth receivers to acos and fixed them with a rational fit of theta over sin(theta). A missing clip darkens near the light and does not ring.",
+  "practice": [
+   {
+    "question": "A designer wants a neon sign shaped like a 40-sided outline to light a wet street. Which plan is sensible?",
+    "answers": [
+     "A few rectangles that approximate the sign, with the fine shape left to the emissive mesh and reflections",
+     "One 40-vertex LTC polygon per tube, because the method integrates any polygon exactly",
+     "A single point light at the center of the sign, since the outline cannot be integrated in real time"
+    ],
+    "why": "The integral does handle polygons, but each edge adds work in every lit pixel. A few rectangles give the streak on the street, which is what a viewer reads."
+   },
+   {
+    "question": "Your custom rect light lights the floor correctly, but boxes under it look like they float. What is missing?",
+    "answers": [
+     "A shadow method, because the integral assumes the whole polygon is visible",
+     "Two-sided evaluation, because the boxes occlude the back face of the light",
+     "The Fresnel table, because without it surfaces under the box stay too bright"
+    ],
+    "why": "LTC integrates the light as if nothing were in the way. Visibility is a separate problem that needs shadow maps, ray tracing or a baked term."
+   }
+  ]
+ },
+ "virtual-shadow-maps": {
+  "question": "A forest level runs well with virtual shadow maps in a still test. When the wind starts, shadow depth time climbs sharply. What do you try first?",
+  "answers": [
+   "Stop wind deformation beyond the distance where it shows, so far pages stay cached",
+   "Enlarge the physical page pool, so that more of the forest's shadow pages stay resident",
+   "Lower the ray and sample counts, so each shadow lookup costs less in the projection pass"
+  ],
+  "why": "Deforming casters invalidate the pages under their bounds every frame, and redrawing them is depth pass work. A bigger pool cannot keep a dirty page valid, and ray counts change the projection pass.",
+  "practice": [
+   {
+    "question": "A small indoor game with simple meshes, no Nanite and three lights wants sharper shadows. What would you advise?",
+    "answers": [
+     "Keep ordinary shadow maps and spend the effort on their resolution and fit",
+     "Switch to virtual shadow maps, since a 16k virtual map is sharper than any cascade",
+     "Switch to virtual shadow maps and turn caching off so the results are stable"
+    ],
+    "why": "Epic says a project without Nanite is likely not a good fit. Three lights in a small room do not need page bookkeeping to reach a sharp result."
+   },
+   {
+    "question": "In a heavy view, shadows turn into corrupt blocks. The stats show allocated pages at the pool limit. What is the sensible response?",
+    "answers": [
+     "Reduce pages requested or enlarge the pool: resolution bias, light extents or casters",
+     "Raise the shadow normal bias, because blocks at this size are self shadowing acne",
+     "Turn on more rays per pixel, because the filter is reading too few texels per page"
+    ],
+    "why": "Unreal warns that requesting more pages than the pool holds can corrupt shadows. Bias and ray counts do not create the missing pages."
+   }
+  ]
  }
 }

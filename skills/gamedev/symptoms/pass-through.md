@@ -8,7 +8,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Engines that changed games
 
+- Sprites show through walls in a grid renderer: [Before Wolfenstein: Hovertank and Catacomb 3-D](../lessons/first-raycasters.md)
 - Ceiling leaks through a doorway: [Inside the DOOM renderer](../lessons/doom-renderer.md)
+- The bake reports a leak: [Building Quake's PVS](../lessons/quake-pvs-build.md)
+- Seams or bleeding between lightmapped walls: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
 
 ## What a game is made of
 

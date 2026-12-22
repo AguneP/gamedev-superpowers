@@ -20,6 +20,29 @@ Use it when many things share one drawing and differ only in color (enemy tiers,
 
 Do not build a palette pipeline for a game that only needs a tint or a few recolors: multiply by a color or rotate hue in the shader and keep ordinary full-color textures. Indexed art costs you filtering (you cannot mipmap, compress or smooth the index texture), pushes every color decision through the palette, and cycling needs art drawn for it. If the request is only 'make it look like an NES game', a post-process pass that quantizes to N colors gives the look without converting any asset.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- How colors are ordered: ramps by hue decide what an index shift does
+- Which ranges are reserved for swapping, cycling and interface
+- The lookup table for light, fog, damage and team colors
+- Where the swap happens: hardware palette or a shader on indexed textures
+- The art pipeline that keeps every asset on the palette
+- Filtering: an index texture must be sampled without blending
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Diablo lights a 256-color screen through the palette. Half of it (128) is for backgrounds and half for everything else, arranged in runs of 16 from dark to light, one run per hue; each map square has a light level, and a lookup table turns a color and a light level into the darker or lighter index. Sprites rendered from 3D models were mapped into the right half of the palette by a conversion step in the art pipeline.
+
+Signs of the first-try version, to look for in a render or a run:
+- Darkening by multiplying RGB creates colors that are not in the palette, or turns hues muddy
+- Art arrives with arbitrary colors and breaks when a palette is swapped
+- One index is used by unrelated things, so changing it recolors both
+- Every lit variant of a sprite is stored as a separate image
+
+From ['Diablo': A Classic Game Postmortem](https://www.youtube.com/watch?v=VscdPA6sUkc).
+
 ## Targets and checks
 
 Render one sprite with two palettes and assert the index image is byte-identical (hash it) while the outputs differ. For cycling, render frame 0 and frame N where N is one full cycle length and assert the two frames match exactly. Print the count of distinct palette entries used per frame and assert it stays under your limit (256, or for an NES-style scene 13 in the background and 25 with sprites). On the GPU path, dump the index texture to PNG and diff it with the source: any difference means filtering or compression touched it. Runnable recipes: [visual](../../game-verify/visual.md).
@@ -64,6 +87,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [MMC5](https://www.nesdev.org/wiki/MMC5) (NESdev Wiki contributors, Extended attribute mode (ExRAM mode 1)). The mapper BX3D relies on: in extended attribute mode every 8x8 background tile carries its own palette choice and its own 4 KB CHR bank number.
 - [Palette Swapping With Shaders](https://pvigier.github.io/2019/10/06/palette-swapping-with-shaders.html) (Pierre Vigier, 2019). A working shader version: prepare a grayscale index image, store palettes as rows of a texture and swap them at runtime.
 - [BX3D Engine for NES](https://www.bxfoundry.com/bx3d/) (Benj Edwards, 2026, How BX3D draws River Fork). A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes.
+- ['Diablo': A Classic Game Postmortem](https://www.youtube.com/watch?v=VscdPA6sUkc) (David Brevik, 2016). A shipped game that lights its world with palette lookups: ramps by hue and a light level per tile.
 
 Shipped games:
 

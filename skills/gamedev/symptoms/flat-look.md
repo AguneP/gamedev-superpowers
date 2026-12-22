@@ -11,6 +11,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - A rotated track still looks like a flat map: [Mode 7 and the road to the horizon](../lessons/mode-7.md)
 - A floor or road in a 2D game looks flat: [Line and column scroll on the Mega Drive](../lessons/line-and-column-scroll.md)
 
+## Engines that changed games
+
+- Curved walls look faceted up close: [Quake III shader scripts and Bézier patches](../lessons/quake3-shaders-patches.md)
+
 ## Story & dialogue
 
 - interface feels pasted on top of the world: [Diegetic and non-diegetic cues](../lessons/diegetic-and-non-diegetic.md)

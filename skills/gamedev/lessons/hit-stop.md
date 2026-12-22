@@ -29,6 +29,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Camera: a shake or short push scaled with the hit.
 - Contact pause: its length per attack weight, and whether the attacker, the target or both hold.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Dreamscaper stops only for the player's own attacks and holds only the attacker and the character hit, for about 115 ms (around seven frames at 60 fps), while effects and camera keep moving. An authored curve eases into the stop and out of it, which the team found less disruptive than halting dead. The same system also slows time for attack anticipation, dodges and hit effects.
+
+Signs of the first-try version, to look for in a render or a run:
+- The whole screen freezes, particles and camera included
+- Speed drops to zero and back in one frame, which reads as a dropped frame
+- Taking damage stops the game exactly like landing a blow
+- The pause lands on a frame where the attack's pose does not read as a strike
+
+From [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4).
+
 ## Targets and checks
 
 Log the real duration of each freeze in milliseconds: light hits 50-70 ms, heavy hits 100-120 ms, and a hard cap around 150 ms for ordinary hits, even when they overlap. Run it at 30, 60 and 144 fps and assert the duration is the same within one frame. Assert that a button pressed during the freeze is performed right after it, and that particles, audio and UI still advance during it. Capture frames around contact with the freeze on and off and compare. Runnable recipes: [feel](../../game-verify/feel.md).
@@ -60,6 +72,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg) (Martin Jonasson, Petri Purho, 2012). Live demo adding hit pause, shake and particles one by one to a Breakout clone, so you see each effect's contribution.
 - [Secrets of Game Feel and Juice](https://www.youtube.com/watch?v=216_5nu4aVQ) (Mark Brown (Game Maker's Toolkit), 2015). Short, well-chosen examples of freeze frames and related feedback in shipped games.
 - [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) (Steve Swink, 2008, Polish metrics chapter (effects that sell impacts)). Frames hit stop as 'polish' that changes perceived physicality without changing the simulation.
+- [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4) (Ian Cofino (Afterburner Studios), 2022). A shipped action game's numbers: a stop of about 115 ms on the attacker and target only, eased by a curve while effects and camera keep going.
 
 Shipped games:
 

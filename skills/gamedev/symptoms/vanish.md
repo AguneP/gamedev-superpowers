@@ -9,11 +9,15 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Origins
 
 - Sprites vanish on crowded lines: [NES tiles and the missing ninth sprite](../lessons/tiles-and-sprites.md)
+- A new column pops in at the screen edge: [Smooth scrolling on EGA PCs](../lessons/ega-smooth-scrolling.md)
 
 ## Engines that changed games
 
+- Walls vanish when the camera stands against a corner: [Before Wolfenstein: Hovertank and Catacomb 3-D](../lessons/first-raycasters.md)
 - A room disappears at the edge of a doorway: [Build and the view through a door](../lessons/build-portals.md)
 - Polygons pop through each other: [Why PlayStation textures wobble](../lessons/playstation-polygons.md)
+- Rooms vanish when seen through two doorways; An object disappears as it crosses between rooms: [Descent's six-axis portal engine](../lessons/descent-portals.md)
+- Walls disappear at one spot after baking: [Building Quake's PVS](../lessons/quake-pvs-build.md)
 
 ## Where engines come from
 
@@ -58,6 +62,10 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## 3D graphics
 
 - mesh disappears at the edge of the screen while part of it should still show: [From triangle to pixel](../lessons/triangle-to-pixel.md)
+
+## Textures & materials
+
+- glints and surface detail disappear on distant normal-mapped surfaces: [Stochastic texture filtering](../lessons/stochastic-texture-filtering.md)
 
 ## Materials & surfaces
 

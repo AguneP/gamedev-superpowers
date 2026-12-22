@@ -462,6 +462,15 @@
    "book": "gamefeel",
    "where": "Polish metrics chapter (effects that sell impacts)",
    "why": "Frames hit stop as 'polish' that changes perceived physicality without changing the simulation."
+  },
+  {
+   "kind": "talk",
+   "title": "Dreamscaper: Killer Combat on an Indie Budget",
+   "by": "Ian Cofino (Afterburner Studios)",
+   "year": 2022,
+   "venue": "GDC 2022",
+   "url": "https://www.youtube.com/watch?v=3Omb5exWpd4",
+   "why": "A shipped action game's numbers: a stop of about 115 ms on the attacker and target only, eased by a curve while effects and camera keep going."
   }
  ],
  "forgiveness-mechanics": [

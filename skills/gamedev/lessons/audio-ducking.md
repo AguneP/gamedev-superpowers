@@ -19,6 +19,30 @@ In every game with dialogue over music or busy combat. Also duck ambience under 
 
 Do not duck music in rhythm or music games, or under sounds that are part of the score. Do not duck the player's own feedback sounds (hits, low health) under dialogue during combat.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Which sounds win: fixed bus priorities, loudness, or a rank built from game state
+- What sets the rank: distance, aim, damage, role in the scene
+- How many sit at the top; boosting everyone boosts no one
+- What the rank changes: gain, filters, pitch, or ducking of other buses
+- Attack and release of each duck, which decide whether the mix pumps
+- Voice limits, which remove sounds before the mix sees them
+- The assets: two sounds in the same frequency band mask each other at any level
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Overwatch first tried HDR mixing, where the loudest sound wins, and lost the footsteps of an enemy walking up behind. It ranks threats from game state instead (distance, who is aiming at you, who is shooting or damaging you) and drops them into a few buckets: one enemy in the top one, about two in the next, the rest lower and the overflow culled. The bucket drives gain, pitch and low and high-pass filters per sound category, so the mix follows who matters and not who is loud.
+
+Signs of the first-try version, to look for in a render or a run:
+- Gunfire and explosions hide the footsteps of an enemy close behind the player
+- A teammate's sound is as loud as the same sound from an enemy
+- With several enemies attacking, all of them are boosted and none stands out
+- The only rule is that dialog ducks music
+
+From [Overwatch: The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA).
+
 ## Targets and checks
 
 Record the mix during a dialogue line with music and combat and measure the dialogue bus against the rest with a loudness meter (short-term LUFS); dialogue should lead by the target margin (for example 6–10 dB). Listen on TV speakers and a phone. Plot the music bus gain over a line and check there is no pumping between words.
@@ -51,3 +75,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Audio Mixer](https://docs.unity3d.com/Manual/AudioMixer.html) (Unity, manual). Groups, snapshots and the Duck Volume effect.
 - [AudioEffectCompressor](https://docs.godotengine.org/en/stable/classes/class_audioeffectcompressor.html) (Godot Engine, stable). Compressor with a sidechain input from another bus.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Mixing). Bus structure and priority in game mixes.
+- [Overwatch: The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA) (Scott Lawlor, Tomas Neumann (Blizzard Entertainment), 2016). How a team shooter replaces loudest-wins mixing with a threat ranking that sets gain and filters for each enemy.

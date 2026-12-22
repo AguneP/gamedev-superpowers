@@ -293,6 +293,15 @@
    "venue": "DirectX Developer Blog",
    "url": "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/",
    "why": "The VRS tiers explained: per-draw, per-primitive and screen-space shading-rate images, the hardware feature behind fixed and eye-tracked foveation."
+  },
+  {
+   "kind": "slides",
+   "title": "Advanced VR Rendering Performance",
+   "by": "Alex Vlachos (Valve)",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf",
+   "why": "A shipped case of fixed foveation without eye tracking: skip checkerboard blocks at the edge, reconstruct them, and measure the saving."
   }
  ],
  "reprojection": [

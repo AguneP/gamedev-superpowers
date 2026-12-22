@@ -19366,5 +19366,764 @@
   "final": "https://www.sirlin.net/articles/slippery-slope-and-perpetual-comeback",
   "blocked": false,
   "page_title": "Slippery Slope and Perpetual Comeback &mdash; Sirlin.Net &mdash; Game Design"
+ },
+ "https://en.wikipedia.org/wiki/Catacomb_3-D": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Catacomb_3-D",
+  "blocked": false,
+  "page_title": "Catacomb 3-D - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Hovertank_3D": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Hovertank_3D",
+  "blocked": false,
+  "page_title": "Hovertank One - Wikipedia"
+ },
+ "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVDRAW.C",
+  "blocked": false,
+  "page_title": "Hovertank3D/HOVDRAW.C at master · FlatRockSoft/Hovertank3D · GitHub"
+ },
+ "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/wolf3d/blob/master/WOLFSRC/WL_DR_A.ASM",
+  "blocked": false,
+  "page_title": "wolf3d/WOLFSRC/WL_DR_A.ASM at master · id-Software/wolf3d · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/FlatRockSoft/Hovertank3D/blob/master/HOVTRACE.C",
+  "blocked": false,
+  "page_title": "Hovertank3D/HOVTRACE.C at master · FlatRockSoft/Hovertank3D · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_DRAW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/CatacombGames/Catacomb3D/blob/master/C3_DRAW.C",
+  "blocked": false,
+  "page_title": "Catacomb3D/C3_DRAW.C at master · CatacombGames/Catacomb3D · GitHub"
+ },
+ "https://github.com/FlatRockSoft/Catacomb3D/blob/master/C3_SCALE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/CatacombGames/Catacomb3D/blob/master/C3_SCALE.C",
+  "blocked": false,
+  "page_title": "Catacomb3D/C3_SCALE.C at master · CatacombGames/Catacomb3D · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Enhanced_Graphics_Adapter": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Enhanced_Graphics_Adapter",
+  "blocked": false,
+  "page_title": "Enhanced Graphics Adapter - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Adaptive_tile_refresh": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Adaptive_tile_refresh",
+  "blocked": false,
+  "page_title": "Adaptive tile refresh - Wikipedia"
+ },
+ "https://www.youtube.com/watch?v=E2MIpi8pIvY": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=E2MIpi8pIvY",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/keendreams/keen/blob/master/id_vw_ae.asm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_vw_ae.asm",
+  "blocked": false,
+  "page_title": "keen/id_vw_ae.asm at master · keendreams/keen · GitHub"
+ },
+ "https://cosmodoc.org/topics/assembly-drawing-functions/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cosmodoc.org/topics/assembly-drawing-functions/",
+  "blocked": false,
+  "page_title": "Assembly Drawing Functions | Cosmodoc"
+ },
+ "https://fabiensanglard.net/ega/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/ega/",
+  "blocked": false,
+  "page_title": "Commander Keen's Adaptive Tile Refresh"
+ },
+ "https://github.com/keendreams/keen/blob/master/id_rf_a.asm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_rf_a.asm",
+  "blocked": false,
+  "page_title": "keen/id_rf_a.asm at master · keendreams/keen · GitHub"
+ },
+ "https://github.com/keendreams/keen/blob/master/id_rf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/keendreams/keen/blob/master/id_rf.c",
+  "blocked": false,
+  "page_title": "keen/id_rf.c at master · keendreams/keen · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Elite_(video_game)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Elite_(video_game)",
+  "blocked": false,
+  "page_title": "Elite (video game) - Wikipedia"
+ },
+ "https://github.com/markmoxon/elite-source-code-bbc-micro-cassette/blob/main/1-source-files/main-sources/elite-source.asm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/markmoxon/elite-source-code-bbc-micro-cassette/blob/main/1-source-files/main-sources/elite-source.asm",
+  "blocked": false,
+  "page_title": "elite-source-code-bbc-micro-cassette/1-source-files/main-sources/elite-source.asm at main · markmoxon/elite-source-code-"
+ },
+ "https://elite.bbcelite.com/deep_dives/generating_system_names.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://elite.bbcelite.com/deep_dives/generating_system_names.html",
+  "blocked": false,
+  "page_title": "Generating system names - Elite on the 6502"
+ },
+ "https://elite.bbcelite.com/deep_dives/generating_system_data.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://elite.bbcelite.com/deep_dives/generating_system_data.html",
+  "blocked": false,
+  "page_title": "Generating system data - Elite on the 6502"
+ },
+ "https://elite.bbcelite.com/deep_dives/the_elite_memory_map.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://elite.bbcelite.com/deep_dives/the_elite_memory_map.html",
+  "blocked": false,
+  "page_title": "BBC Micro cassette Elite memory map - Elite on the 6502"
+ },
+ "https://elite.bbcelite.com/deep_dives/galaxy_and_system_seeds.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://elite.bbcelite.com/deep_dives/galaxy_and_system_seeds.html",
+  "blocked": false,
+  "page_title": "Galaxy and system seeds - Elite on the 6502"
+ },
+ "https://en.wikipedia.org/wiki/Descent_(video_game)": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Descent_(video_game)",
+  "blocked": false,
+  "page_title": "Descent (video game) - Wikipedia"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/SEGMENT.H",
+  "blocked": false,
+  "page_title": "descent/MAIN/SEGMENT.H at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/GAMESEG.C",
+  "blocked": false,
+  "page_title": "descent/MAIN/GAMESEG.C at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C",
+  "blocked": false,
+  "page_title": "descent/MAIN/RENDER.C at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c",
+  "blocked": false,
+  "page_title": "Quake/WinQuake/sv_main.c at master · id-Software/Quake · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/VIS/FLOW.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/QBSP/OUTSIDE.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/QBSP/QBSP.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/VIS/VIS.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
+  "blocked": false,
+  "page_title": "Quake/WinQuake/model.c at master · id-Software/Quake · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Quake_II": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Quake_II",
+  "blocked": false,
+  "page_title": "Quake II - Wikipedia"
+ },
+ "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake2/quake2_opengl_renderer.php",
+  "blocked": false,
+  "page_title": "Quake 2 Source Code Review"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_rsurf.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_gl/gl_rsurf.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_light.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_gl/gl_light.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-2/blob/master/ref_soft/r_surf.c",
+  "blocked": false,
+  "page_title": "Quake-2/ref_soft/r_surf.c at master · id-Software/Quake-2 · GitHub"
+ },
+ "https://fabiensanglard.net/quake3/renderer.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/quake3/renderer.php",
+  "blocked": false,
+  "page_title": "Quake 3 Source Code Review: Renderer"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_curve.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_curve.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_bsp.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_bsp.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://q3map2.robotrenegade.com/docs/shader_manual/stage-directives.html",
+  "blocked": false,
+  "page_title": "Q3Map2 Shader Manual"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shader.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_shader.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_surface.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_surface.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/renderer/tr_shade.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/renderer/tr_shade.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/qcommon/cm_patch.c",
+  "blocked": false,
+  "page_title": "Quake-III-Arena/code/qcommon/cm_patch.c at master · id-Software/Quake-III-Arena · GitHub"
+ },
+ "https://en.wikipedia.org/wiki/Quake_III_Arena": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Quake_III_Arena",
+  "blocked": false,
+  "page_title": "Quake III Arena - Wikipedia"
+ },
+ "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html",
+  "blocked": false,
+  "page_title": "AreaLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://hal.science/hal-01458129": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hal.science/hal-01458129",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://ktstephano.github.io/rendering/stratusgfx/svsm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ktstephano.github.io/rendering/stratusgfx/svsm",
+  "blocked": false,
+  "page_title": "Sparse Virtual Shadow Maps | J Stephano"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html",
+  "blocked": false,
+  "page_title": "DirectionalLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/",
+  "blocked": false,
+  "page_title": "Fitted Virtual Shadow Maps | TU Wien &ndash; Research Unit of Computer Graphics"
+ },
+ "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines-feature-comparison.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/feature-comparison",
+  "blocked": false,
+  "page_title": "Render pipeline feature comparison • Choosing a render pipeline • 6000.0 • Unity Editor"
+ },
+ "https://arxiv.org/pdf/2305.05810": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.05810",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2504.05562": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2504.05562",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/",
+  "blocked": false,
+  "page_title": "Filtering After Shading with Stochastic Texture Filtering | NVIDIA Real-Time Graphics Research"
+ },
+ "https://github.com/NVIDIA-RTX/RTXTF": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXTF",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXTF: NVIDIA RTX Texture Filtering SDK · GitHub"
+ },
+ "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks",
+  "blocked": false,
+  "page_title": "Spatiotemporal Blue Noise Masks | Research"
+ },
+ "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
+  "blocked": false,
+  "page_title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1 | NVIDIA Technical Blog"
+ },
+ "https://arxiv.org/pdf/2305.17105": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.17105",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2506.06040": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2506.06040",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2407.09543": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2407.09543",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/neural_texture_compression/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/neural_texture_compression/",
+  "blocked": false,
+  "page_title": "Random-Access Neural Compression of Material Textures"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC-Library": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC-Library: Runtime library for the NVIDIA RTXNTC SDK · GitHub"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC: NVIDIA Neural Texture Compression SDK · GitHub"
+ },
+ "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials",
+  "blocked": true
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad",
+  "blocked": false,
+  "page_title": "SampleGrad (DirectX HLSL Texture Object) - Win32 apps | Microsoft Learn"
+ },
+ "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html",
+  "blocked": false,
+  "page_title": "Diary of a Graphics Programmer: Triangle Visibility Buffer"
+ },
+ "http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/",
+  "blocked": false,
+  "page_title": "Visibility Buffer Rendering with Material Graphs &#8211; Filmic Worlds"
+ },
+ "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/pond3r/ggpo/master/src/include/ggponet.h",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://valvesoftware.github.io/steam-audio/doc/unity/guide.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/doc/unity/guide.html",
+  "blocked": false,
+  "page_title": "User’s Guide &mdash; Steam Audio Unity Integration  documentation"
+ },
+ "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+  "blocked": false,
+  "page_title": "Programmer’s Guide &mdash; Steam Audio C API  documentation"
+ },
+ "https://www.youtube.com/watch?v=mN56EauPhPQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=mN56EauPhPQ",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=qCUEGvIgco8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=qCUEGvIgco8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_area3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_area3d.html",
+  "blocked": false,
+  "page_title": "Area3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html",
+  "blocked": false,
+  "page_title": "Introduction to prediction | Netcode for Entities | 1.5.1"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/convolution-reverb-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/convolution-reverb-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Convolution Reverb in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://docs.sentry.io/platforms/godot/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.sentry.io/platforms/godot/",
+  "blocked": false,
+  "page_title": "Godot Engine | Sentry for Godot Engine"
+ },
+ "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+  "blocked": false,
+  "page_title": "ggpo/doc/DeveloperGuide.md at master · pond3r/ggpo · GitHub"
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump",
+  "blocked": false,
+  "page_title": "MiniDumpWriteDump function (minidumpapiset.h) - Win32 apps | Microsoft Learn"
+ },
+ "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-stores-and-symbol-servers",
+  "blocked": false,
+  "page_title": "Custom Symbol Stores and Symbol Servers - Windows drivers | Microsoft Learn"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/crash-reporting-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Crash Reporting in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community"
+ },
+ "https://github.com/foxssake/netfox": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/foxssake/netfox",
+  "blocked": false,
+  "page_title": "GitHub - foxssake/netfox: Addons for building multiplayer games with Godot · GitHub"
+ },
+ "https://www.youtube.com/watch?v=p8CMYD_5gE8": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=p8CMYD_5gE8",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/prediction.html",
+  "blocked": false,
+  "page_title": "Prediction | Netcode for Entities | 1.5.1"
+ },
+ "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.codeofhonor.com/blog/whose-bug-is-this-anyway/",
+  "blocked": false,
+  "page_title": "Whose bug is this anyway?!? | Code of Honor"
+ },
+ "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/getting_started_with_breakpad.md",
+  "blocked": false,
+  "page_title": "Introduction"
+ },
+ "https://words.infil.net/w02-netcode-p6.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://words.infil.net/w02-netcode-p6.html",
+  "blocked": false,
+  "page_title": "Netcode [p6]: Fightin' Words"
+ },
+ "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md",
+  "blocked": false,
+  "page_title": "Crashpad - Crashpad Overview Design"
+ },
+ "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gdcvault.com/play/1025992/Pipeline-Support-for-Feature-Branches",
+  "blocked": false,
+  "page_title": "GDC Vault - Pipeline Support for Feature Branches in 'Destiny'"
+ },
+ "https://docs.unity3d.com/Manual/UnityAccelerator.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/importing-caching-assets/unity-accelerator",
+  "blocked": false,
+  "page_title": "Introduction to Unity Accelerator • Caching assets • 6000.7 • Unity Editor"
+ },
+ "https://docs.unity3d.com/Manual/class-AudioReverbZone.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/audio/reference/class-audio-reverb-zone",
+  "blocked": false,
+  "page_title": "Reverb Zones • Audio Reference • 6000.7 • Unity Editor"
+ },
+ "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }

@@ -20,6 +20,29 @@ Use an HTN when designers want to author what a character does in which situatio
 
 Do not use an HTN when a character needs one-step reactions that a state machine or behavior tree covers more simply, or when you want sequences nobody wrote, which is what GOAP is for. Do not plan every frame, and do not make a plan depend on the order of two tasks whose effects trigger a re-plan. Do not ship without a catch-all method at the end of each compound task.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- method order: which behavior wins when several are valid
+- world state facts and sensors: what the planner can tell apart
+- expected effects: how far past a sensor result a plan can reach
+- replan triggers: how fast a character reacts and whether it thrashes
+- preconditions on primitive tasks: when a running plan is abandoned
+- domain depth and partial plans: planning time
+- operators: how each step looks on screen
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: ['Primitive tasks carry expected effects, applied only while planning and validating, so the plan can continue past a result that only running the task will produce, such as seeing the enemy again after moving.', 'The plan runner keeps checking the conditions of the current and remaining tasks and replans when one stops holding or an operator fails.', "A change made by a finished task's own effects does not start a new plan.", 'A higher-priority behavior can take over: the planner records which method it chose in each compound task and compares a new plan with the running one by that record.']
+
+Signs of the first-try version, to look for in a render or a run:
+- A character drops a follow-up action, such as the recovery after an attack, because its own effects made it replan.
+- A step that the plan assumes will help (move there, then see the enemy) can never be planned, because nothing in the domain states the expected result.
+- A character keeps patrolling or repeating a low-priority plan while a higher-priority method has become valid.
+
+From [Exploring HTN Planners through Example](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf).
+
 ## Targets and checks
 
 Write unit tests that give the planner a world and assert the exact plan: for example, with an enemy visible, ammo and cover, assert [TakeCover, FireBurst, Reload]; with an enemy visible, ammo and no cover, assert [Charge, MeleeHit] and exactly one rollback. Assert that a rollback restores the working world and the stack by planning twice from the same inputs and comparing the plans. Enumerate every combination of the world's boolean facts and assert that each either returns a plan or the documented failure, with an empty stack on success. Log planning time and steps per plan and keep them under the budget, count re-plans per character per minute and look for thrashing, and check that a character with no matching condition follows the catch-all method. Runnable recipes: [performance](../../game-verify/performance.md).

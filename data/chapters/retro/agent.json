@@ -76,7 +76,25 @@
    "NES palette",
    "limited palette",
    "sprite recolor shader"
-  ]
+  ],
+  "levers": [
+   "How colors are ordered: ramps by hue decide what an index shift does",
+   "Which ranges are reserved for swapping, cycling and interface",
+   "The lookup table for light, fog, damage and team colors",
+   "Where the swap happens: hardware palette or a shader on indexed textures",
+   "The art pipeline that keeps every asset on the palette",
+   "Filtering: an index texture must be sampled without blending"
+  ],
+  "bar": {
+   "shipped": "Diablo lights a 256-color screen through the palette. Half of it (128) is for backgrounds and half for everything else, arranged in runs of 16 from dark to light, one run per hue; each map square has a light level, and a lookup table turns a color and a light level into the darker or lighter index. Sprites rendered from 3D models were mapped into the right half of the palette by a conversion step in the art pipeline.",
+   "tells": [
+    "Darkening by multiplying RGB creates colors that are not in the palette, or turns hues muddy",
+    "Art arrives with arbitrary colors and breaks when a palette is swapped",
+    "One index is used by unrelated things, so changing it recolors both",
+    "Every lit variant of a sprite is stored as a separate image"
+   ],
+   "source": "'Diablo': A Classic Game Postmortem"
+  }
  },
  "ordered-dithering": {
   "prompt": "Write a dither post-process with a mode switch: off, Bayer 4x4, Bayer 8x8, blue noise (a tileable 64x64 or 128x128 texture) and, for stills only, Floyd-Steinberg. Input is a float image in 0..1, output is quantized to N levels per channel (N from 2 to 16). Ordered form: out = floor(v * (N - 1) + threshold[x mod S, y mod S]) / (N - 1), with the threshold map in 0..1. Add a toggle that anchors the map to screen pixels or offsets it by an object or world coordinate. Add two debug views: the quantization error, and the difference between two frames with the camera moved by one pixel.",
@@ -108,7 +126,26 @@
    "color banding",
    "debanding",
    "Return of the Obra Dinn"
-  ]
+  ],
+  "levers": [
+   "Where the pattern lives: screen, texture, or a surface around the camera",
+   "Matrix or noise, and its size",
+   "Output resolution and how it is scaled up",
+   "Number of output levels and the palette",
+   "Contrast and detail of the source image before thresholding",
+   "Camera speed, which sets how visible the crawl is",
+   "Supersampling before the threshold or the downsample"
+  ],
+  "bar": {
+   "shipped": "Return of the Obra Dinn renders in 8-bit gray and thresholds to 1 bit in a post pass, with an 8x8 Bayer matrix where shades should be smooth and a 128x128 blue noise field where they should be less ordered. A screen-fixed pattern made moving scenes crawl, so the pattern is moved with the camera's rotation: offset one screen per field of view in one mode, or mapped on a sphere around the camera, thresholded at twice the resolution and filtered down, in the fullscreen mode. It stays pinned under rotation, not translation.",
+   "tells": [
+    "Shading wriggles and swims as the camera turns, worse when the picture is scaled up",
+    "The pattern stays glued to the screen while surfaces slide under it",
+    "Pattern dots and screen pixels differ slightly in size and make moire",
+    "Each object carries the pattern in texture space, so dot sizes differ and alias with distance"
+   ],
+   "source": "Return of the Obra Dinn devlog: dithering"
+  }
  },
  "tile-reuse": {
   "prompt": "Write a tile packer. Input is an RGBA image, a tile size T (default 8) and a budget B (default 256). Quantize to the target palette first. Cut into T x T tiles. For each tile, test the flips the target can draw (4 on many machines, only the tile itself for NES backgrounds) against a hash map of the library; on a hit store {index, flipX, flipY}, otherwise append it to the library. While the library is larger than B, merge the two most similar tiles (sum of squared pixel difference, weighted by how often each is used) into the more frequent one and remap the tilemap. Output the tilemap, the library, and a debug image that colors tiles by use count and outlines merged ones. Print tiles before dedup, after exact dedup, after flips, after merging, and PSNR against the input.",
@@ -139,7 +176,26 @@
    "vector quantization",
    "flip-aware tiles",
    "shared tile library"
-  ]
+  ],
+  "levers": [
+   "Tile size and the levels of grouping above it",
+   "Mirroring, flipping and rotation of pieces",
+   "Palette swaps for variants",
+   "What varies per instance, so repeats do not show",
+   "Whether the limit is memory, draw calls or authoring time",
+   "Decode cost and random access to the map"
+  ],
+  "bar": {
+   "shipped": "Morphcat's Micro Mages builds a screen from 8x8 tiles grouped into metatiles and those into larger metatiles, taking a screen from 960 bytes to 60, then mirrors each half for 30 and uses spare bits to shift the mirror axis row by row, because plain symmetry was dull to play. A boss is split into parts animated apart, keeps one copy of each repeated tile and flips tiles in hardware, and a hard mode changes palettes and a few key tiles for about 7 bytes a screen.",
+   "tells": [
+    "A screen is stored as one byte per tile",
+    "Large sprites store every animation frame whole, with identical and mirrored tiles repeated",
+    "Mirrored levels read as obviously symmetric",
+    "A second difficulty or variant stores full copies of the maps"
+   ],
+   "cost": "40 KB cartridge: about 30 bytes of level map per screen.",
+   "source": "How we fit an NES game into 40 Kilobytes"
+  }
  },
  "prerendered-views": {
   "prompt": "Build a view-based impostor. Offline: render an object from N x N directions on an octahedral grid (start with 8 x 8 = 64 frames), saving color, alpha, normal and depth for each frame into one atlas. Runtime: map the camera direction in object space onto the grid (in the folding step use a sign that is never 0, or straight down shows the top view), pick the three nearest frames, blend them by barycentric weights, and shift each by its depth to reduce ghosting. Add a slider for N from 2 to 16 and an overlay that colors the frames being blended. Add a lighting mode that uses the stored normals with a runtime light. Print atlas bytes, frames per object, and the largest angle between any direction and its nearest frame.",

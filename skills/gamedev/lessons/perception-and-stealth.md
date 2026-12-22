@@ -32,6 +32,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Collision layers: a guard that sees through one wall and not another is hitting a wrong layer or a missing collider.
 - Feedback: a cone, a meter or a sound. Fair detection still feels random when the player cannot see it building.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Splinter Cell: Blacklist casts rays to eight bones of the player and needs a number of them visible, set by stance, before detection starts. A timer then runs, scaled by distance, light and the guard's state, and the HUD shows it so there is time to break line of sight. Far vision is a coffin-shaped box that widens and then narrows instead of an ever-widening cone. Sound distance is measured through the chain of doors and windows between rooms, so walls do not leak it, and guards react to changes such as a door left open, with a bark that says why.
+
+Signs of the first-try version, to look for in a render or a run:
+- A guard detects the player on the first frame a single ray touches them
+- The player cannot tell they are being noticed until the alarm
+- Guards far down a wide cone spot the player well off their line of sight
+- A step on the other side of a wall is heard as if the wall were not there
+- A guard the player never saw reacts and nothing shows what they heard or where they were
+
+From [Modeling Perception and Awareness in Tom Clancy's Splinter Cell Blacklist](http://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy's_Splinter_Cell_Blacklist.pdf).
+
 ## Targets and checks
 
 Count raycasts per second at peak guard count and keep under budget. Write test scenes: player behind full wall (never detected), behind half wall crouching (never), standing (detected within designed time), in the dark at range (slower, measure seconds). Check sound through a wall with a long path around is not heard. Runnable recipes: [performance](../../game-verify/performance.md).

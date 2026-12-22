@@ -13,6 +13,9 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 ## Engines that changed games
 
 - Rooms behind walls still cost draw calls; Indoor level is slow although I only see one room: [Build and the view through a door](../lessons/build-portals.md)
+- Frame rate drops in one room that can see the whole level: [Building Quake's PVS](../lessons/quake-pvs-build.md)
+- Frame rate drops when a light flickers; Too many draw calls in a baked level: [Quake II: from surface cache to GPU lightmaps](../lessons/quake2-hardware-lightmaps.md)
+- A material with many layers is slow: [Quake III shader scripts and Bézier patches](../lessons/quake3-shaders-patches.md)
 
 ## How play was invented
 
@@ -86,6 +89,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - hundreds of draw calls for sprites or UI: [Texture atlas](../lessons/texture-atlas.md)
 - terrain uses too much memory or too many triangles in the distance: [Height maps](../lessons/height-maps.md)
+- material pass became much slower after switching texture format: [Neural texture compression](../lessons/neural-texture-compression.md)
 
 ## Materials & surfaces
 
@@ -127,6 +131,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - pixel shading cost dominates the GPU frame; 4K output is too expensive: [Variable rate shading](../lessons/variable-rate-shading.md)
 - GPU-driven culling is per object and too coarse; need to generate geometry on the GPU: [Meshlets and mesh shaders](../lessons/mesh-shaders.md)
 - tiny triangles make the GPU slow: [Virtualized geometry (Nanite)](../lessons/virtualized-geometry.md)
+- visibility path is slower than deferred on simple scenes: [Visibility buffer material resolve](../lessons/visibility-buffer-materials.md)
 
 ## GPU programming
 

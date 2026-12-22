@@ -31,6 +31,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Correction smoothing time and snap distance: how visible a correction is, not how often it happens.
 - Server rewind (lag compensation): 'I shot them and it did not count' is decided there, not in prediction.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Rocket League steps physics at a fixed 120 Hz and has each client predict everything: its car, the other cars and the ball. The client records each frame; when the server's state for a frame differs, it rewinds the whole physics scene and reruns it, about 24 steps at 200 ms of ping. The server pulls inputs from a small buffer and consumes zero, one or two per step to keep it from running dry or growing, and it does no lag compensation.
+
+Signs of the first-try version, to look for in a render or a run:
+- Only the player's own body is predicted, so touching a moving object happens late or rubber-bands
+- A correction moves one object while what touches it stays where it was
+- Jittery inputs reach the server simulation raw and starve it
+- Prediction runs on a variable time step, so replaying the same inputs gives another result
+- Correction cost at high ping was never measured
+
+From [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE).
+
 ## Targets and checks
 
 Run client and server with simulated latency of 50, 100 and 200 ms and about 2% packet loss, using the transport's network simulator or Unreal's `NetEmulation.PktLag` and `NetEmulation.PktLoss` console commands. Log the difference between predicted and server position at every acknowledgement: with identical code it should be near zero on open ground, and corrections per minute should be rare. Assert the same input sequence gives identical state on client and server. Check the smoothing: no single-frame position jump over about 5 cm at 60 fps, and press-to-motion delay of one frame at every ping. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
@@ -71,6 +84,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [8 Frames in 16ms: Rollback Networking in 'Mortal Kombat' and 'Injustice 2'](https://www.gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback) (Michael Stallone (NetherRealm Studios), 2018). Moving a shipped engine from lockstep to rollback: what had to change to resimulate up to 8 frames inside one 16 ms frame.
   - Verified fact: Decouple simulation state from rendering/audio so resimulating N rollback frames skips draw/audio submission until the final confirmed frame.
   - Verified fact: Keep a fixed-size ring buffer of full serializable simulation snapshots (at least max_rollback_frames + 1) and deterministic integer/fixed-point or identical-order stepping with per-frame state checksums.
+- [It IS Rocket Science! The Physics of 'Rocket League' Detailed](https://www.youtube.com/watch?v=ueEmiDM94IE) (Jared Cone (Psyonix), 2018). A shipped physics game predicts every car and the ball on the client, buffers input on the server and reruns the whole scene on correction.
 
 Shipped games:
 

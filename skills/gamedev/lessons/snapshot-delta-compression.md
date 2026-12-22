@@ -19,6 +19,31 @@ Whenever snapshots carry many entities whose state often repeats: physics props 
 
 Do not build custom delta encoding when the engine's replication already sends only changed properties and fits the budget. For tiny games with a few entities, quantization alone is enough.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- field precision: bits per value against visible jitter
+- changed-field granularity: what a small change costs
+- baseline and loss handling: what is sent again
+- relevance scope: how many objects each client pays for
+- priority order: what waits when the packet is full
+- send rate and packet size: latency against bandwidth
+- client interpolation buffer: how loss looks on screen
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: ["Each client's copy of an object has its own mask of changed state, and an update carries what that mask marks, not the whole object.", 'The sender keeps a record of what went into each packet and is told whether it arrived, so lost state is handled from that record and only the latest value matters.', 'Each client has a scope of objects it can care about, updated in order of priority until the packet is full.', "The packet rate and size follow the client's connection, and player input is written into three consecutive packets."]
+
+Signs of the first-try version, to look for in a render or a run:
+- Bytes per second stay the same when nothing on screen changes.
+- After a dropped packet an old value overwrites a newer one, or a changed field never arrives.
+- Traffic to one client grows with every object in the world, seen or not.
+
+Measured cost: At 10 packets per second of 200 bytes, about 2 KB per second to a client on a 28.8 kbps modem.
+
+From [The TRIBES Engine Networking Model](https://www.gamedevs.org/uploads/tribes-networking-model.pdf).
+
 ## Targets and checks
 
 Log bytes per snapshot and baseline age per client over a match. Run with simulated loss of 0%, 5% and 20% and check the client's decoded state equals the server's quantized state every tick (hash both). Compare average size against raw floats; aim for at least a 5× reduction in typical scenes. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

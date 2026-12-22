@@ -19,6 +19,30 @@ From the first VR prototype, on the weakest target headset. Re-check whenever yo
 
 Do not chase higher refresh rates (120 Hz) if the content cannot hold them; a stable 72 or 90 Hz is better than a 120 Hz that reprojects.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Frame time of CPU and of GPU, measured apart
+- Resolution scale and MSAA level
+- Thresholds and waiting time of the adaptive controller
+- Pixel savings: hidden-area mesh, radial density masking, foveation
+- Shader and overdraw cost in the worst view
+- Safety net: reprojection, which hides a miss at a cost in judder
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Valve's Aperture Robot Repair changes quality from GPU timings instead of fixing it for one card. It aims for 70 to 90% of the 11.1 ms frame: past 90% it drops two levels at once, it raises one level only after three frames under 70%, and it predicts a spike from the last two frames. The levels trade MSAA, resolution scale from 1.4 down to 0.65 and radial density masking, so a low-end card holds frame rate and a strong one gets a sharper picture.
+
+Signs of the first-try version, to look for in a render or a run:
+- The frame rate is met on the development GPU only, with one fixed quality
+- A heavy view drops frames for as long as the player looks at it
+- Quality jumps up and down every few frames
+- Text becomes unreadable when the resolution scales down
+- Reprojection is what keeps the game at frame rate on supported hardware
+
+From [Advanced VR Rendering Performance](https://media.steampowered.com/apps/valve/2016/Alex_Vlachos_Advanced_VR_Rendering_Performance_GDC2016.pdf).
+
 ## Targets and checks
 
 Run a scripted worst-case path on the target headset for 10 minutes and log CPU time, GPU time, stale frames and render scale per second; stale frames should be zero outside loading. Confirm GPU time stays under about 85% of budget at the chosen settings, and that adaptive resolution recovers within a second after a spike. Runnable recipes: [performance](../../game-verify/performance.md).

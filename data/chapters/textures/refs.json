@@ -503,5 +503,120 @@
    "why": "Inspect feedback latency, tile borders and the page table.",
    "kind": "docs"
   }
+ ],
+ "stochastic-texture-filtering": [
+  {
+   "kind": "paper",
+   "title": "Stochastic Texture Filtering",
+   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+   "year": 2023,
+   "venue": "arXiv 2305.05810",
+   "url": "https://arxiv.org/pdf/2305.05810",
+   "why": "Filtering after shading, the sampling estimators, anisotropy and bicubic filters, and the measured costs.",
+   "first": true
+  },
+  {
+   "kind": "paper",
+   "title": "Filtering After Shading with Stochastic Texture Filtering",
+   "by": "Matt Pharr, Bartlomiej Wronski, Marco Salvi, Marcos Fajardo",
+   "year": 2024,
+   "venue": "I3D 2024",
+   "url": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/",
+   "why": "The published version and its summary."
+  },
+  {
+   "kind": "paper",
+   "title": "Improved Stochastic Texture Filtering Through Sample Reuse",
+   "by": "Bartlomiej Wronski, Matt Pharr, Tomas Akenine-Möller",
+   "year": 2025,
+   "venue": "Proc. ACM Comput. Graph. Interact. Tech. 8(1)",
+   "url": "https://arxiv.org/pdf/2504.05562",
+   "why": "Why magnification aliases and how sharing texels between pixels reduces it."
+  },
+  {
+   "kind": "code",
+   "title": "NVIDIA RTX Texture Filtering SDK",
+   "by": "NVIDIA",
+   "year": 2025,
+   "url": "https://github.com/NVIDIA-RTX/RTXTF",
+   "why": "A working implementation with its known issues: alpha test, off-screen targets and the need for a resolve."
+  },
+  {
+   "kind": "paper",
+   "title": "Spatiotemporal Blue Noise Masks",
+   "by": "NVIDIA Research",
+   "year": 2022,
+   "url": "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks",
+   "why": "The noise that makes a one-sample estimate converge well over time."
+  },
+  {
+   "kind": "article",
+   "title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1",
+   "by": "NVIDIA",
+   "venue": "NVIDIA Technical Blog",
+   "url": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
+   "why": "How to use the textures, and where motion under TAA takes their benefit away."
+  }
+ ],
+ "neural-texture-compression": [
+  {
+   "kind": "paper",
+   "title": "Random-Access Neural Compression of Material Textures",
+   "by": "Karthik Vaidyanathan, Marco Salvi, Bartlomiej Wronski, Tomas Akenine-Möller, Pontus Ebelin, Aaron Lefohn",
+   "year": 2023,
+   "venue": "SIGGRAPH 2023",
+   "url": "https://arxiv.org/pdf/2305.17105",
+   "why": "The method, quality against block formats, compression and decompression times, and failure cases.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Random-Access Neural Compression of Material Textures (project page)",
+   "by": "NVIDIA Research",
+   "year": 2023,
+   "url": "https://research.nvidia.com/labs/rtr/neural_texture_compression/",
+   "why": "Summary and image comparisons against other formats."
+  },
+  {
+   "kind": "code",
+   "title": "NVIDIA RTX Neural Texture Compression SDK",
+   "by": "NVIDIA",
+   "url": "https://github.com/NVIDIA-RTX/RTXNTC",
+   "why": "The three decode modes, the size table, hardware requirements and what is not ready to ship."
+  },
+  {
+   "kind": "code",
+   "title": "LibNTC",
+   "by": "NVIDIA",
+   "url": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
+   "why": "The library and the knobs for the decoder network."
+  },
+  {
+   "kind": "paper",
+   "title": "Hardware Accelerated Neural Block Texture Compression with Cooperative Vectors",
+   "by": "Laurent Belcour, Anis Benyoub",
+   "year": 2025,
+   "venue": "High-Performance Graphics 2025",
+   "url": "https://arxiv.org/pdf/2506.06040",
+   "why": "A variant that keeps latents in block-compressed textures so the hardware still filters."
+  },
+  {
+   "kind": "paper",
+   "title": "Neural Texture Block Compression",
+   "by": "Shin Fujieda, Takahiro Harada",
+   "year": 2024,
+   "venue": "arXiv 2407.09543",
+   "url": "https://arxiv.org/pdf/2407.09543",
+   "why": "The disk-only route: a network that outputs block-compressed data at load time."
+  },
+  {
+   "kind": "paper",
+   "title": "Stochastic Texture Filtering",
+   "by": "Marcos Fajardo, Bartlomiej Wronski, Marco Salvi, Matt Pharr",
+   "year": 2023,
+   "venue": "arXiv 2305.05810",
+   "url": "https://arxiv.org/pdf/2305.05810",
+   "why": "How to filter a format that yields one texel per decode."
+  }
  ]
 }

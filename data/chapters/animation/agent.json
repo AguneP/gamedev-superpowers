@@ -71,7 +71,26 @@
    "Animation Compression Library",
    "keyframe reduction",
    "animation compression"
-  ]
+  ],
+  "levers": [
+   "Where skinning runs: CPU, vertex shader, compute or baked textures",
+   "Bones per character and influences per vertex",
+   "Animation storage: sample rate and encoding",
+   "Instancing: what differs per character",
+   "Blending between clips and its extra reads",
+   "Which characters update less often by distance"
+  ],
+  "bar": {
+   "shipped": "Spellsouls, on phones, had CPU skinning taking two full cores and mesh uploads every frame with 40 units on screen. It moved to GPU skinning from textures: bones are sampled at intervals and baked as dual quaternions into two textures, an instance carries only its animation time, bilinear filtering does the interpolation, and a sampling rate of 15 per second looked good enough. Blending two animations costs double the texture reads.",
+   "tells": [
+    "Frame time rises with the number of animated characters and sits on the CPU",
+    "Vertex buffers are uploaded every frame",
+    "Identical characters cannot be drawn instanced",
+    "Each vertex rebuilds and interpolates full matrices with six texture reads per bone"
+   ],
+   "cost": "On their mobile target, CPU skinning of a 40-unit endgame took two full cores (slide 29).",
+   "source": "Shading of 'Spellsouls': Achieving AAA Quality on Mobile"
+  }
  },
  "root-motion": {
   "prompt": "Put two characters side by side playing the same walk. One is in-place with code-driven speed, the other uses root motion. Extract the root delta each frame as inverse(rootPrev) * rootNow, in the root's local space, handle the loop wrap (end - prev, then first - start), and zero the root bone so the mesh stays on the capsule. Feed delta / dt to the character mover as a desired velocity so collision and slopes still apply. Add motion warping: a clip window [t0, t1] with a named target, and, before the character moves, turn and scale the root delta so that what is left of the clip ends on the target (scale = distance left / clip travel left, both measured before this step, clamped to 0.5 to 1.5), with the yaw spread over the window. Debug view: capsule path, root bone path, planted-foot speed, and the warp scale over time.",
@@ -193,7 +212,28 @@
    "spring bones",
    "critically damped spring",
    "second-order dynamics"
-  ]
+  ],
+  "levers": [
+   "Gameplay body: acceleration and collision decide the motion; the pose follows and never changes it",
+   "Phase: advance the cycle by distance moved, with stride length per speed",
+   "Key poses: which extremes are authored, and the curve between them",
+   "Transitions: a spring's stiffness and damping, or a timed blend",
+   "Body response: tilt into acceleration, facing toward real velocity, bounce per step",
+   "Contacts: IK targets for feet, hands and gaze, and when a foot is allowed to move",
+   "Secondary motion: softness per bone and on attachments",
+   "The clips underneath: poor key poses stay poor however they are blended"
+  ],
+  "bar": {
+   "shipped": "Wolfire's Overgrowth builds locomotion from a handful of key poses (13 cover its moves) and lets code do the rest. Physics moves the character first and the pose follows: it faces its real velocity, tilts into acceleration and advances the walk by distance covered, blending walk and run with their stride lengths. Keys are joined by bicubic curves, so joints keep their speed through a key, poses change through a spring with stiffness and damping, a landing is a downward push on the crouch spring instead of a clip, and each bone has a softness for follow-through.",
+   "tells": [
+    "Feet slide because the cycle plays on a timer instead of distance moved",
+    "A visible jerk at each key pose, where linear blending reverses a limb at once",
+    "The character faces the stick while sliding along a wall, or runs on the spot into it",
+    "The body stays upright while speeding up, braking and turning",
+    "Crouch and stand, or landing, switch with no ease and no settle"
+   ],
+   "source": "Animation Bootcamp: An Indie Approach to Procedural Animation"
+  }
  },
  "secondary-motion": {
   "prompt": "Add a SpringChain component to a bone chain of 3 to 6 bones. Per joint keep tail and previous tail. Run it in a fixed 60 Hz loop. For each joint, root to tip: inertia = (tail - prev) x (1 - drag); pull = parent rotation x rest direction x stiffness x dt; external = gravity x dt + wind x dt; next = tail + inertia + pull + external; restore the bone length from the head; push out of sphere and capsule colliders on head, neck, shoulders and torso, then fix the length again; aim the bone at the tail. Starting values: drag 0.4, stiffness 1.0, gravity 0.2. Add a half-life damper for single values. Debug view: tails, colliders, length error. Reset after teleports.",
@@ -324,7 +364,27 @@
    "Ragdoll Wizard",
    "ConfigurableJoint",
    "PD controller"
-  ]
+  ],
+  "levers": [
+   "Handover: which frame it starts on and the velocities the bodies inherit",
+   "Start position: overlap with the world removed before the first step",
+   "Impulse: direction, point of application and size, timed to the contact",
+   "Body and joint design: which bones have bodies, shape thickness, mass spread, angle limits",
+   "Collision filtering between parts of the same body and between corpses",
+   "Solver: step size, iterations and sleep",
+   "What animation still drives: leaf bones, dismemberment, a delay before going limp"
+  ],
+  "bar": {
+   "shipped": "Diablo III spawns the bodies where the bones are and gives them the linear and angular velocity of the death animation, taken from two frames. Before simulating, it casts rays along the bones from the pelvis and shifts the whole ragdoll out of the terrain. It drops hand and foot collision, overlaps and fattens shapes, keeps heavy parts off light ones, and fires a directed explosion on the attack's contact frame, applied at the closest point of each shape so the body spins. The culling sphere is rebuilt from the bones, and animation triggers choose when the ragdoll starts and which joints break for dismemberment.",
+   "tells": [
+    "The body stops dead or snaps as it turns into a ragdoll, losing the motion it had",
+    "A corpse twitches or crawls on the ground with a limb caught under the terrain",
+    "Every death falls the same way, whatever hit it and from where",
+    "The corpse vanishes or loses its lighting when it is thrown far from where it died",
+    "A ragdoll with thin or tiny parts jitters, spins and never sleeps"
+   ],
+   "source": "Diablo 3 Ragdolls"
+  }
  },
  "active-ragdolls": {
   "prompt": "Keep an animation target separate from the simulated rig. At each fixed step compute the shortest rotation error in the joint frame and the difference between desired and measured relative angular velocities. Apply bounded equal and opposite torques. Set the gains from a frequency and a damping ratio rather than by hand: kp = I * (2πf)² and kd = 2 * ζ * I * 2πf, with I the inertia the joint has to turn. Start at f = 8 Hz and ζ = 1 for a body that yields. At 60 steps per second 20 Hz is already stiff, and above half the step rate the motor is unstable. Lower the inertia ratio between linked bodies before you raise the gains. Expose strength and damping. Show the target skeleton and average angle error. Make any pelvis support independently switchable.",
@@ -541,7 +601,18 @@
    "Source of x and v: the shown pose, not the clip, or the second transition pops",
    "Order in the frame: before foot IK, or the feet slide",
    "Pops that remain with this on: root motion, a level of detail change or an IK weight that switches in one frame"
-  ]
+  ],
+  "bar": {
+   "shipped": "The Coalition dropped crossfades for a post-process in Gears of War: only the new animation is evaluated, so a frame costs the same whether or not anyone is changing state, and the old pose's offset and speed decay on a fifth-order curve. A speed that points away from the target is set to zero, and the blend is shortened when the offset would otherwise overshoot. Offsets are taken from the poses last shown, so a transition can interrupt another. The same request also hides root snaps, such as turning the character at once when a sprint starts.",
+   "tells": [
+    "A one-frame pose pop on a transition, or on the second of two quick transitions",
+    "The motion slows to a near stop and starts again at the change, a kink in the joint curve",
+    "A hand or weapon dips well past the new pose before coming back",
+    "A periodic motion bleeds through the next clip while the two are mixed",
+    "Animation cost rises when many characters change state on the same frame"
+   ],
+   "source": "Inertialization: High-Performance Animation Transitions in 'Gears of War'"
+  }
  },
  "motion-matching": {
   "prompt": "Implement motion matching on a mocap database sampled at 30 to 60 fps. Per frame store a feature vector in character space: left and right foot position, foot velocity, hip velocity, and future root position and facing (2D) at +0.33, +0.67 and +1.0 s. Normalize each feature group by its standard deviation, then scale by a weight (start: foot position 0.75, foot velocity 1, hip velocity 1, trajectory position 1, trajectory direction 1.5). Every 0.1 s build the query from the current pose and a predicted trajectory (spring-smoothed stick input), find the nearest frame (brute force first, bounding boxes or a KD-tree after profiling), skip it if within 0.2 s of the playing frame, else transition with inertialization (half-life 0.1 s). Draw the query trajectory and the matched one.",

@@ -146,6 +146,15 @@
    "url": "https://www.bxfoundry.com/bx3d/",
    "where": "How BX3D draws River Fork",
    "why": "A 3D island on an unmodified NES: 32 pre-rendered views, one shared library of dithered 8x8 tiles, MMC5 per-tile palettes, and a sprite stored in 16 sizes."
+  },
+  {
+   "kind": "talk",
+   "title": "'Diablo': A Classic Game Postmortem",
+   "by": "David Brevik",
+   "year": 2016,
+   "venue": "GDC 2016",
+   "url": "https://www.youtube.com/watch?v=VscdPA6sUkc",
+   "why": "A shipped game that lights its world with palette lookups: ramps by hue and a light level per tile."
   }
  ],
  "ordered-dithering": [
@@ -311,6 +320,14 @@
    "venue": "Unreal Engine documentation",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
    "why": "How Streaming and Runtime Virtual Textures are enabled and used in a shipping engine."
+  },
+  {
+   "kind": "video",
+   "title": "How we fit an NES game into 40 Kilobytes",
+   "by": "Morphcat Games",
+   "year": 2018,
+   "url": "https://www.youtube.com/watch?v=ZWQ0591PAxM",
+   "why": "A shipped NES game shows every level of its tile reuse with byte counts."
   }
  ],
  "prerendered-views": [

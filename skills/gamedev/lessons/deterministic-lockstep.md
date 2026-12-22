@@ -20,6 +20,30 @@ RTS and other games with many units and few players, fighting games (with rollba
 
 Don't use lockstep for games with many players, join-in-progress, hidden information that clients must not see, or physics and animation you can't make deterministic (built-in PhysX, Chaos, Unity's Animator). With few players and moderate state, server-authoritative sync plus client prediction is much easier. Don't use floats in the simulation and hope for the best: use fixed-point or restrict to one build and one CPU type. Adding determinism to an existing game with a built-in physics engine is a rewrite, not a patch.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Input delay: turns ahead and turn length, fixed or adapted
+- How fast the delay rises and falls
+- What goes over the wire: commands only, plus how they are resent
+- Determinism: math, random streams, iteration order, anything local read by the simulation
+- Divergence detection: what is hashed and how often
+- Local response to a click before the command executes
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Age of Empires sends only commands and schedules each two communication turns ahead, typically 200 ms per turn, so the game keeps simulating while messages travel. The turn length follows the slowest machine and the longest ping, rising quickly on a spike and settling back slowly, because players accepted a steady delay far better than one that jumped: they did not notice 250 ms of command latency in an RTS, found 250 to 500 ms very playable, and a constant 500 ms felt better than one swinging between 80 and 500. Checksums over world, objects, pathfinding and targeting caught divergence, which ends the game.
+
+Signs of the first-try version, to look for in a render or a run:
+- The game stops and starts while it waits for each turn's messages
+- Command delay swings from short to long from one click to the next
+- No checksum is compared, so two machines drift apart unnoticed
+- A single extra random call for a sound or an effect changes the simulation on one machine
+- One slow machine or one lost packet freezes everyone with no adjustment of the turn
+
+From [1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond).
+
 ## Targets and checks
 
 Run two instances with the same seed and inputs, checksum the full game state every tick (or every 10 ticks), and stop on the first mismatching tick with a state dump. Run it for 100,000 ticks, then across debug and release builds, different machines and different CPUs. Replay a recorded input log in a fresh process and compare the final hash with the live run. Fuzz it: random inputs with random frame stalls on one client must still give matching hashes. Search the simulation code for banned APIs: delta time, system time, unseeded random, hash-map iteration, float maths. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

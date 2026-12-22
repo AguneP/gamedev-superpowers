@@ -18,6 +18,29 @@ Use it for jumps before landing, attacks pressed near the end of the previous sw
 
 Don't buffer actions that cannot be undone, such as spending a rare item or confirming a purchase, and don't use one long window for every action. If the real problem is input lag, measure that first; a buffer hides it but doesn't fix it. Turn-based games and menus don't need it.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Window length: how early a press still counts
+- What consumes it: the exact state change that fires the action, such as landing or the end of a recovery
+- Held or tapped: whether the button must still be down when the action fires
+- What clears it: damage, death, menus and newer presses
+- Order in the frame: read input before the state update, or the action is one frame late
+- Neighboring windows: coyote time and corner correction cover the other near misses
+- Latency of the chain from button to picture, which no buffer hides
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Celeste lets a jump pressed shortly before landing, and still held, fire on the exact frame of landing. It is one of a set of windows that all lean the player's way, next to coyote time, a lighter gravity at the top of the jump and nudging the character around corners.
+
+Signs of the first-try version, to look for in a render or a run:
+- Pressing jump a few frames before the feet touch does nothing and the player has to press again
+- The buffered action fires a frame or more after the landing instead of on it
+- Jump is buffered but every other forgiveness window is strict, so near misses still feel ignored
+
+From [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html).
+
 ## Targets and checks
 
 Test with presses at 0, 50 and 150 ms before landing: those within the window (0.1 s) must fire on landing and later ones must not, at 30, 60 and 144 fps. Assert a buffered press fires exactly once, that holding the button does not repeat the action, and that the buffer is empty after a stun, death or opening a menu. Log the delay between each press and its action. Runnable recipes: [feel](../../game-verify/feel.md).

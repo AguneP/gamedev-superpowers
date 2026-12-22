@@ -30,6 +30,21 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Hitbox pose on the server against the animation on the client: hits that fail on one body part or during one animation.
 - Hit marker shown before the server confirms: a marker with no damage is a feedback bug, not a rewind bug.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: VALORANT rewinds the world to what the shooter saw: client and server share one timeline of 128 Hz moves, so a shot carries the simulation time it was aimed at. The rewind has a tuned limit, so a player on a very slow link cannot kill someone well after they reached cover. Riot also attacks the advantage of the player who peeks, with shorter buffering, higher tick rate and client frame rate and its own network routing, and backs it with level design and weapon rules that favor the defender.
+
+Signs of the first-try version, to look for in a render or a run:
+- A player has to lead a moving target by an amount that depends on their ping
+- There is no cap on the rewind, and a player dies long after getting behind cover
+- The rewind time is estimated from ping alone, not the time the shooter's screen showed
+- Hits that look right on the shooter's screen are rejected under normal network conditions
+- The peeker's lead in milliseconds has never been added up
+
+Measured cost: With 35 ms round trip, 128 ticks and a 60 FPS client, Riot puts its changes at about 40 ms (28%) off the peeker's lead.
+
+From [Peeking into VALORANT's Netcode](https://technology.riotgames.com/news/peeking-valorants-netcode).
+
 ## Targets and checks
 
 Test with a moving target: a bot strafes at constant speed on the server, and a client with simulated 50, 100 and 150 ms ping shoots at what it sees; aimed shots at the visible centre should register at about 95% or better at every ping inside the cap. Log the rewind for every shot: it should be close to the round trip plus the interpolation delay, and never above MAX_REWIND. Draw rewound and current hitboxes in a debug overlay and compare with the client's rendered pose at the stamped time. Confirm a 500 ms client is clamped, and that positions are restored after every shot (compare before and after). Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).

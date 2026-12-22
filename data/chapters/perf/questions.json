@@ -390,5 +390,34 @@
     "why": "A tiler can only keep an image local while the same pass goes on. Reading it elsewhere sends it through main memory."
    }
   ]
+ },
+ "visibility-buffer-materials": {
+  "question": "After moving materials to a compute resolve, one material that warps its UVs with a noise texture looks sharp and noisy while the others match. What is wrong?",
+  "answers": [
+   "The warp changes the coordinate but its derivatives were not carried through to the sample",
+   "The material's pixel list was written without atomics, so some pixels are shaded twice",
+   "The visibility buffer lacks bits for the triangle ID of the mesh that uses this material"
+  ],
+  "why": "Every operation on a texture coordinate, including an offset read from another texture, has to apply to the derivatives too, or the mip is chosen for the unwarped surface.",
+  "practice": [
+   {
+    "question": "A game has large flat architecture, short materials and a deferred renderer. A programmer proposes a visibility buffer to speed up the material pass. What do you expect?",
+    "answers": [
+     "Little gain or a loss, since quads are already well used and the new passes add fixed cost",
+     "A large gain, since each material then runs exactly once per pixel instead of four times",
+     "A large gain, since the G-buffer disappears and lighting reads the vertices directly"
+    ],
+    "why": "Helper pixels are few with large triangles. In Hable's large triangle test the visibility path was slower than deferred."
+   },
+   {
+    "question": "With 300 materials, the resolve spends its time in dispatches that shade almost nothing. What is the first fix?",
+    "answers": [
+     "Dispatch indirectly over each material's own pixels or tiles and skip the empty ones",
+     "Merge all materials into one large shader that branches on the material ID per pixel",
+     "Sort the triangles by material before the visibility pass is rasterized"
+    ],
+    "why": "The point of classification is that work is sized by the pixels a material covers. A single branching shader brings back divergence and worst-case register use."
+   }
+  ]
  }
 }

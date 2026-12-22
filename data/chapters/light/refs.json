@@ -1146,5 +1146,141 @@
    "url": "https://github.com/NVIDIA/Q2RTX",
    "why": "A complete game whose path tracer is denoised by a descendant of this filter."
   }
+ ],
+ "ltc-area-lights": [
+  {
+   "kind": "paper",
+   "title": "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines",
+   "by": "Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt",
+   "year": 2016,
+   "venue": "ACM SIGGRAPH 2016",
+   "url": "https://eheitzresearch.wordpress.com/415-2/",
+   "why": "The idea itself: transform a clamped cosine to approximate the BRDF, and integrate over the inverse-transformed polygon.",
+   "first": true
+  },
+  {
+   "kind": "talk",
+   "title": "Real-Time Area Lighting: a Journey from Research to Production",
+   "by": "Stephen Hill, Eric Heitz",
+   "year": 2016,
+   "venue": "SIGGRAPH 2016 Advances in Real-Time Rendering",
+   "url": "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf",
+   "why": "What broke on the way to production: acos precision, table storage, horizon clipping and textured lights, with a PS4 cost."
+  },
+  {
+   "kind": "code",
+   "title": "ltc_code: LTC reference implementation and WebGL demos",
+   "by": "Stephen Hill and co-authors",
+   "year": 2016,
+   "url": "https://github.com/selfshadow/ltc_code",
+   "why": "Fitting code, tables and shaders. Its tables are parameterized and stored differently from the paper."
+  },
+  {
+   "kind": "paper",
+   "title": "LTC Fresnel Approximation",
+   "by": "Stephen Hill",
+   "year": 2016,
+   "url": "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf",
+   "why": "Why the norm and a second Fresnel term are stored beside the matrix."
+  },
+  {
+   "kind": "paper",
+   "title": "Geometric Derivation of the Irradiance of Polygonal Lights",
+   "by": "Eric Heitz",
+   "year": 2017,
+   "venue": "Unity Technologies research report",
+   "url": "https://hal.science/hal-01458129",
+   "why": "Why summing one term per edge gives the irradiance of a polygon."
+  },
+  {
+   "kind": "docs",
+   "title": "AreaLight3D",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html",
+   "why": "Size, texture, range and shadow settings of Godot's rect light and its renderer limits."
+  },
+  {
+   "kind": "code",
+   "title": "Godot area light shader (scene_forward_lights_inc.glsl)",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "url": "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl",
+   "why": "A shipping engine's LTC diffuse, specular and textured light evaluation."
+  },
+  {
+   "kind": "docs",
+   "title": "Rectangular Area Lights in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/rectangular-area-lights-in-unreal-engine",
+   "why": "Rect Light properties, mobility costs and how shadows are computed."
+  }
+ ],
+ "virtual-shadow-maps": [
+  {
+   "kind": "docs",
+   "title": "Virtual Shadow Maps in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2026,
+   "venue": "Unreal Engine documentation",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
+   "why": "Pages, clipmaps, caching and invalidation, ray traced filtering, statistics and limits.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4",
+   "by": "Andrew Lauritzen, Ola Olsson",
+   "year": 2023,
+   "venue": "Unreal Engine tech blog",
+   "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4",
+   "why": "What a shipping game had to change, including giving up sun shadow caching at 60 fps."
+  },
+  {
+   "kind": "article",
+   "title": "Sparse Virtual Shadow Maps",
+   "by": "J Stephano",
+   "year": 2023,
+   "url": "https://ktstephano.github.io/rendering/stratusgfx/svsm",
+   "why": "Page tables, page faults, clipmaps and caching built from scratch for a small engine."
+  },
+  {
+   "kind": "paper",
+   "title": "Efficient Virtual Shadow Maps for Many Lights",
+   "by": "Ola Olsson, Erik Sintorn, Viktor Kämpe, Markus Billeter, Ulf Assarsson",
+   "year": 2014,
+   "url": "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf",
+   "why": "Virtual cube shadow maps for hundreds of lights inside a bounded memory budget."
+  },
+  {
+   "kind": "paper",
+   "title": "Fitted Virtual Shadow Maps",
+   "by": "Markus Giegl, Michael Wimmer",
+   "year": 2007,
+   "venue": "Graphics Interface 2007",
+   "url": "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/",
+   "why": "An earlier form of the idea: sample the view to find where shadow resolution is needed, then render tiles there."
+  },
+  {
+   "kind": "docs",
+   "title": "DirectionalLight3D",
+   "by": "Godot Engine contributors",
+   "year": 2026,
+   "venue": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html",
+   "why": "The cascade settings to tune where there are no virtual shadow maps."
+  },
+  {
+   "kind": "docs",
+   "title": "Render pipeline feature comparison",
+   "by": "Unity Technologies",
+   "year": 2026,
+   "venue": "Unity 6 Manual",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines-feature-comparison.html",
+   "why": "What URP and HDRP offer for cascades and shadow caching."
+  }
  ]
 }

@@ -241,5 +241,92 @@
     "why": "The bank grows ten times faster for every object, which is the same as running the same scheduler ten times slower in virtual time: the ranking and the long-run share w_i / Σw are unchanged."
    }
   ]
+ },
+ "ecs-netcode": {
+  "question": "Your predicted game plays an ability's impact sound three times when the connection is bad. Where is the fix?",
+  "answers": [
+   "Have predicted code record the impact, and let one system after simulation play each record once",
+   "Skip resimulation for abilities, so a correction only replays the character's movement",
+   "Send a sound event from the server, and stop the client from playing anything it predicts"
+  ],
+  "why": "Replaying frames runs their code again. A queued record keyed by tick and source can be checked against what already played, while skipping replay leaves wrong state and waiting for the server adds a round trip.",
+  "practice": [
+   {
+    "question": "A correction replays ten frames and ends somewhere different from the server, with the same inputs. What do you check first?",
+    "answers": [
+     "State the step reads that is not restored, such as a field kept inside a system",
+     "The order of packets on the wire, which may have delivered inputs out of turn",
+     "The size of the correction smoothing, which may be hiding the final position"
+    ],
+    "why": "The same inputs on the same state should give the same result. A field outside the restored components still holds its value from the present."
+   },
+   {
+    "question": "The server often runs out of a player's inputs on a lossy connection. What does Overwatch do about it?",
+    "answers": [
+     "It tells the client, which simulates a little faster so more inputs arrive ahead of need",
+     "It delays the whole server tick until the missing input has been sent again",
+     "It lets the client decide the result of those frames and accepts its position"
+    ],
+    "why": "The server repeats the last input for that frame and asks the client to run slightly ahead, then slow down again when the line is healthy. Every packet also carries the inputs not yet acknowledged."
+   }
+  ]
+ },
+ "who-shot-first": {
+  "question": "A parry must feel exact to the player who presses it, on a host-authoritative game with 150 ms round trips. Which design hides the delay best?",
+  "answers": [
+   "Start the swing at once, and have the host open the parry window earlier by that player's round trip",
+   "Start the swing when the host confirms it, so the animation and the window always agree",
+   "Let the parrying client decide whether the parry worked, and have the host accept the result"
+  ],
+  "why": "The player sees the window where they expect it and the host still decides. Waiting makes the button feel dead, and trusting the client hands a cheater the result.",
+  "practice": [
+   {
+    "question": "A grenade throw starts instantly on the client and no step ever waits for the host. What should you expect?",
+    "answers": [
+     "The delay was not removed, so the two machines will disagree and something will warp",
+     "The throw is now free of latency, so only the bandwidth of the grenade is left",
+     "The host will run behind by one frame, which interpolation covers for everyone"
+    ],
+    "why": "If nothing paid the round trip, the client's grenade left before the host's did. That gap has to be reconciled later."
+   },
+   {
+    "question": "Testers say a match felt laggy, but the logs show free bandwidth. What did Bungie find behind some of these reports?",
+    "answers": [
+     "Rules that confused players, such as dying to one grenade from full health",
+     "A host whose frame rate fell, which no network tool can show on a graph",
+     "Reliable messages that filled the queue without appearing in the byte counts"
+    ],
+    "why": "Players pressed the lag button at moments with no network fault. The recordings showed it, and the fix was for designers, not for the network code."
+   }
+  ]
+ },
+ "using-ggpo": {
+  "question": "Your GGPO game plays fine offline, but two machines drift apart after a minute. What finds the cause fastest?",
+  "answers": [
+   "Run the sync test session, which rolls back each frame on one machine and stops at a difference",
+   "Raise the frame delay, so that fewer predictions are made and fewer rollbacks can go wrong",
+   "Send the full game state from one player each second and overwrite the other player's copy"
+  ],
+  "why": "A desync is a step that does not repeat. The sync test reproduces that alone and at once; more delay only makes it rarer, and copying state hides it.",
+  "practice": [
+   {
+    "question": "ggpo_synchronize_input returns an error for this frame. What should the game do?",
+    "answers": [
+     "Skip stepping the simulation this frame, keep calling idle and draw the current state",
+     "Step with the last inputs it has, so the animation does not freeze on screen",
+     "Step with the local pad and an empty remote pad, and let rollback fix it later"
+    ],
+    "why": "The library has usually hit its prediction limit. Advancing past it makes frames that can no longer be rolled back."
+   },
+   {
+    "question": "Online, fast moves seem to teleport when they are corrected, though no desync occurs. Which change helps most?",
+    "answers": [
+     "Give those moves a few frames of start-up, so a correction cuts off less that is visible",
+     "Predict the opponent as doing nothing, so that no wrong move is ever shown on screen",
+     "Save the state every second frame, which halves the length of each rollback"
+    ],
+    "why": "A rollback hides the first frames of the opponent's action. If nothing big happens in them, little is missed. Divekick's designer named its instant jumps as the reason for this."
+   }
+  ]
  }
 }

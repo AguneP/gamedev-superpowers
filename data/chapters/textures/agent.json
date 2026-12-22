@@ -450,5 +450,75 @@
    "tells": "Seams or bleeding lines at page borders; surfaces snap from blurry to sharp; holes or flat colors while pages load; the same pages load and drop over and over when the view is complex.",
    "source": "id Tech 5 Challenges: From Texture Virtualization to Massive Parallelization"
   }
+ },
+ "stochastic-texture-filtering": {
+  "prompt": "Add it as an option beside hardware filtering, never as a blind replacement. In the material shader, pick one texel per lookup with probability equal to the filter weight (bilinear: offset by one when a per pixel, per frame random value is below the fractional coordinate; trilinear: pick the mip with the same rule), use the same choice for all maps that share UVs, and shade once. Drive the random value from a spatiotemporal blue noise texture and keep the camera jitter of TAA or the upscaler on. Order the passes so the temporal resolve runs after it. Keep alpha test, shadow passes, lookup tables, UI and data textures on hardware filtering. First measure what the hardware sampler costs: with ordinary block-compressed textures it is close to free, and stochastic filtering only adds noise.",
+  "symptoms": [
+   "grain or sparkle on textured surfaces that was not there with ordinary sampling",
+   "glints and surface detail disappear on distant normal-mapped surfaces",
+   "material decompression in the shader costs several samples per pixel",
+   "textures look noisy while the camera moves but clean when still",
+   "cutout foliage flickers after a sampling change"
+  ],
+  "engines": {
+   "unity": "No built-in switch is assumed. A Shader Graph Custom Function node can do the texel choice; pair it with TAA or an upscaler.",
+   "unreal": "A Custom material expression can do the texel choice; it relies on TSR, TAA or DLSS to resolve. Check the engine version's own options before writing one.",
+   "godot": "In a spatial shader, texelFetch with your own texel choice does it. It needs TAA or a temporal upscaler enabled, or the noise stays."
+  },
+  "vr": "Each eye gets its own noise, and grain that differs between eyes is hard to fuse. Low-resolution temporal resolves also ghost under head motion. Try it only where texel decode cost forces it, and judge it in the headset with head movement.",
+  "avoid": "Don't use it without a temporal resolve or high sample count. Don't use it for ordinary hardware-filtered textures to save time. Don't apply it to alpha test, shadow maps, cube maps rendered off screen, decals or lookup tables without testing each.",
+  "verify": "Compare against a reference made by averaging many stochastic frames, or supersampling, of the shaded result, not against the hardware-filtered image: they are meant to differ where shading is nonlinear. Check a still view, a slow pan and a fast pan with the real temporal pass at the shipping resolution scale. Zoom into a magnified high contrast texture and look for crawl. Time the material pass before and after.",
+  "terms": [
+   "stochastic texture filtering",
+   "filtering after shading",
+   "filter importance sampling",
+   "spatiotemporal blue noise",
+   "minification",
+   "magnification",
+   "temporal accumulation"
+  ],
+  "levers": [
+   "Noise source: white noise or spatiotemporal blue noise changes how visible the grain is.",
+   "Temporal resolve: TAA, DLAA or an upscaler with a low internal resolution average very differently.",
+   "Filter footprint: bilinear, bicubic or Gaussian changes sharpness and noise at no extra reads.",
+   "Sharing texels between neighboring pixels reduces magnification noise for a little more shader work.",
+   "Which textures take it: the gain is in expensive or nonlinear ones."
+  ]
+ },
+ "neural-texture-compression": {
+  "prompt": "Start from the constraint: disk and download, or video memory. If disk, use NTC (or a similar encoder) with decode on load and transcode to BC or ASTC, keeping the shaders unchanged. If video memory, prototype decode on sample on one material behind a material switch: integrate the SDK's decoder, use stochastic filtering with blue noise and a temporal resolve, batch work by material so the same weights are used together, and provide a block-compressed fallback for unsupported GPUs. Group only maps that share resolution and alignment, and compress opacity or displacement separately if other passes read them alone. Do not adopt it before measuring how much of the memory budget is material textures at all.",
+  "symptoms": [
+   "material textures dominate download size or video memory",
+   "compressed materials show color shifts or detail leaking between maps",
+   "material pass became much slower after switching texture format",
+   "textures shimmer when decoded in the shader",
+   "surfaces seen at grazing angles look blurrier than with block compression"
+  ],
+  "engines": {
+   "unity": "No built-in path is assumed. It needs a native plugin around the decoder or a custom compute or shader implementation.",
+   "unreal": "No built-in path is assumed. Integrating RTXNTC means engine source or a plugin, plus a cooking step for compression.",
+   "godot": "No built-in path is assumed. Load-time decode to the formats Godot already uploads is the smallest experiment."
+  },
+  "vr": "Shader decode is paid per pixel in both eyes and at high frame rates, and stochastic filtering noise differs between eyes. Prefer load-time transcoding for headsets and keep ordinary sampling at runtime.",
+  "avoid": "Don't use it for single textures, UI, pixel art or lookup data. Don't use decode on sample on hardware the SDK lists only as functional but very slow. Don't ship the preview Direct3D 12 path. Don't claim memory savings from the load-time mode.",
+  "verify": "Compare decoded materials against the uncompressed source in a lit render at the closest camera distance, plus a difference image for each channel: check normals, color shifts and fine noise. Report disk size, resident video memory and the material pass GPU time against the block-compressed baseline on the minimum GPU. Record compression time per material for the content pipeline.",
+  "terms": [
+   "neural texture compression",
+   "latent",
+   "multi-layer perceptron",
+   "random access",
+   "inference on load",
+   "inference on sample",
+   "cooperative vectors",
+   "bits per texel"
+  ],
+  "levers": [
+   "Latent size and bit rate: quality against storage, per material.",
+   "Where decoding runs: at load, on feedback or on sample decides whether memory, shader time or neither changes.",
+   "Network size: larger layers raise quality and shader cost.",
+   "Hardware matrix support: cooperative vectors change inference cost several times over.",
+   "Channel grouping and authoring: aligned, correlated maps compress well.",
+   "Alternatives: a lower mip bias, texture streaming or virtual texturing may reach the memory target without a new format."
+  ]
  }
 }

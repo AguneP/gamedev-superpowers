@@ -8,6 +8,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 ## Origins
 
+- Scrolling stutters in steps of one tile: [Smooth scrolling on EGA PCs](../lessons/ega-smooth-scrolling.md)
 - My Atari 2600 kernel jitters or rolls the screen: [Racing the Atari 2600 beam](../lessons/racing-the-beam.md)
 
 ## Engines that changed games
@@ -59,6 +60,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 
 - the camera jitters when following the player: [Untangling the update loop](../lessons/untangling-the-update-loop.md)
 - camera or held object jitters while moving even at high frame rate; a weapon visibly lags one frame behind the hand; physics objects stutter against a smoothly moving camera: [Update order and tick groups](../lessons/update-order-and-tick-groups.md)
+- one slow player makes everyone stutter: [A simulation built for the network](../lessons/lockstep-architecture.md)
 
 ## Textures & materials
 
@@ -75,6 +77,7 @@ Then match what the user sees to the lines below. More than one can apply. Skip 
 - other players jitter or teleport; characters slide past corners and snap back; movement is choppy at 20 Hz send rate: [Interpolation and extrapolation (netcode)](../lessons/network-interpolation.md)
 - you snap back or rubber-band when the server corrects you: [Client-side prediction and reconciliation](../lessons/client-prediction.md)
 - resting props never snap back to where the server has them: [State sync with a priority accumulator](../lessons/state-sync-priority.md)
+- only one player sees constant teleporting: [Using a rollback library: GGPO](../lessons/using-ggpo.md)
 - objects jitter by a millimeter: [Snapshot compression and delta encoding](../lessons/snapshot-delta-compression.md)
 - the whole game stutters when one player's connection hiccups: [Deterministic lockstep and input replays](../lessons/deterministic-lockstep.md)
 - opponent teleports during online matches: [Rollback netcode](../lessons/rollback-netcode.md)

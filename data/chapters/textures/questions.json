@@ -194,5 +194,63 @@
    "Switch feedback to a coarser mip while retaining the same mappings"
   ],
   "why": "A stale address can point to perfectly valid bytes belonging to a different page. Parent fallback is safe while a new upload runs."
+ },
+ "stochastic-texture-filtering": {
+  "question": "A renderer switches a normal-mapped floor to stochastic filtering. After many frames the glint at a distance looks different from hardware filtering. What does that most likely mean?",
+  "answers": [
+   "It is expected: shading is nonlinear in the normal, so averaging lit results differs from lighting an average normal",
+   "The estimator is biased, so the random choice should be weighted by the value of each normal texel",
+   "The history is too short, since an unbiased one-sample filter must converge to the hardware result"
+  ],
+  "why": "The texel choice is unbiased for the filtered texture value, but shading runs before the average. The two only agree where the texture enters shading linearly.",
+  "practice": [
+   {
+    "question": "A 2D game with pixel art and a UI wants sharper scaling, and someone proposes stochastic bicubic filtering. What do you say?",
+    "answers": [
+     "Keep hardware sampling and fix scaling, since nothing expensive is filtered and noise would show on flat art",
+     "Adopt it, since a bicubic filter for one read is a free improvement on any texture",
+     "Adopt it with white noise, since blue noise textures are only meant for 3D surfaces"
+    ],
+    "why": "The gain comes with a temporal resolve and expensive or nonlinear textures. Flat art has neither and shows grain plainly."
+   },
+   {
+    "question": "After enabling it, foliage edges crawl and shadows from leaves boil. Which change do you make first?",
+    "answers": [
+     "Return alpha test and shadow passes to ordinary sampling",
+     "Raise the noise texture resolution so each leaf gets more distinct values",
+     "Sharpen the upscaler output to bring the edges back into focus"
+    ],
+    "why": "Cutout coverage is a threshold, so a random texel flips it on and off, and a shadow map is not averaged by the temporal pass. The SDK leaves alpha test off for this reason."
+   }
+  ]
+ },
+ "neural-texture-compression": {
+  "question": "A studio's download is too large, but video memory is fine and the frame budget is full. Which way of adopting neural texture compression fits?",
+  "answers": [
+   "Ship the compressed sets and decode them into block formats when a level loads",
+   "Ship the compressed sets and decode them in the material shader on every sample",
+   "Ship block formats and add a network that sharpens their lowest mips at runtime"
+  ],
+  "why": "Load-time transcoding shrinks what is stored and downloaded and leaves shaders and frame time alone. Decoding per sample spends shader time to save memory that is not short.",
+  "practice": [
+   {
+    "question": "A compressed rock material shows normal map detail printed faintly in its roughness. What do you check first?",
+    "answers": [
+     "Whether the source maps are aligned and at the same resolution",
+     "Whether the material pass runs with anisotropic filtering enabled",
+     "Whether the latents were quantized to fewer bits than the network weights"
+    ],
+    "why": "The paper lists misaligned channels as a cause of features leaking between textures, since the method leans on the channels sharing structure."
+   },
+   {
+    "question": "A team wants to use it for a set of standalone UI icons to save memory. What is the sound advice?",
+    "answers": [
+     "Keep ordinary formats, since single color images gain little and add decode cost",
+     "Use it, since a higher channel count can be faked by stacking unrelated icons",
+     "Use it at the lowest bit rate, since icons are small and decode quickly"
+    ],
+    "why": "The gain comes from correlated channels of one material. Unrelated icons share nothing, and the paper's failure cases are exactly fine sharp detail at low bit rates."
+   }
+  ]
  }
 }

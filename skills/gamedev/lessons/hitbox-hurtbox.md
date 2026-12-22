@@ -29,6 +29,18 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Sweep from the last position: the fix when fast swings pass through
 - Layers and teams: a hitbox that finds nothing is often on the wrong mask
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Dreamscaper is not symmetric: the player's attacks get very generous hitboxes and enemies get precise ones, so a near miss by the player can still count. One attack can carry several shapes; a projectile tests enemies, the environment and breakables with separate ones, so it is kind to enemies without catching on the scenery.
+
+Signs of the first-try version, to look for in a render or a run:
+- An attack that visibly grazes the target does nothing
+- The player is damaged by a swing that visibly passed beside them
+- A projectile made easy to land explodes on walls and props it only passed near
+- Player and enemy attacks use the same box sizes
+
+From [Dreamscaper: Killer Combat on an Indie Budget](https://www.youtube.com/watch?v=3Omb5exWpd4).
+
 ## Targets and checks
 
 Add a debug toggle that draws all hitboxes and hurtboxes, and keep it. Then write a test that swings at a dummy 100 times and asserts exactly one hit per target per swing, and that damage is only dealt on frames inside the active window (for example frames startup+1 to startup+active). Interrupt a swing on every frame of its animation and assert the hitbox is off by the next frame. Log the frame of each hit so you can compare the real active window with the design. Runnable recipes: [determinism](../../game-verify/determinism.md), [performance](../../game-verify/performance.md).

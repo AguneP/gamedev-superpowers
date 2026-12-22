@@ -539,5 +539,93 @@
     "Mipmaps"
    ]
   ]
+ },
+ {
+  "slug": "stochastic-texture-filtering",
+  "num": "529",
+  "name": "Stochastic texture filtering",
+  "level": "deep",
+  "tagline": "read one texel, shade it, and let the frames average the result",
+  "text": "A normal map on a far wall is averaged by the sampler before the shader ever sees it. Many bumps that each caught the light differently become one flat normal, and the glints they made are gone. Ordinary filtering blends the ==inputs== of shading. What you wanted was the blend of the ==outputs==.\n\n==Stochastic texture filtering== gets closer to that by choosing. A bilinear filter is four texels with four weights that add to one. Instead of blending them, pick one at random with its weight as the probability, and shade with that texel alone. On average you get the filtered answer, and because you choose before shading, what averages over pixels and frames is the lit result. Where the shader uses a texture value linearly, such as a diffuse color, nothing changes. Where it does not, such as normals and roughness, the two differ.\n\nOne texel per lookup also makes expensive things affordable: bicubic and Gaussian filters, or textures the GPU cannot filter itself. In Pharr and coauthors' test with a DCT-compressed set of textures at 4K on an RTX 4090, filtering time fell from 1.66 ms to 0.57 ms.\n\nThe price is ==noise==. Something must average it, usually temporal anti-aliasing or an upscaler, fed with a ==blue noise== sequence. Under strong magnification neighboring pixels show different texels and can alias, and some flicker and ghosting remain on high contrast detail.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when texels are expensive to read, as with neural or other shader-decoded compression, when you want a better filter than bilinear without paying 16 reads, or when filtering after shading fixes a visible error. It needs a temporal resolve or many samples per pixel, so it suits path tracers and renderers that already run TAA or an upscaler. Keep hardware filtering for UI, pixel art, lookup tables and data textures, for passes the resolve never sees, such as shadow maps and cube maps, and for forward renderers that rely on MSAA alone."
+   ],
+   [
+    "Implementation example",
+    "```\n// one-sample bilinear, filtering after shading. u is a per pixel,\n// per frame blue noise value in [0,1)\nvec2  p  = uv * texSize - 0.5;\nivec2 i  = ivec2(floor(p));\nvec2  f  = fract(p);\nif (u.x < f.x) i.x += 1;          // chance f.x of the right texel\nif (u.y < f.y) i.y += 1;          // chance f.y of the upper texel\n\n// every map of the material is read at the same texel, then shaded once\nvec3 albedo = texelFetch(albedoTex, wrap(i), mip).rgb;\nvec3 normal = decode(texelFetch(normalTex, wrap(i), mip).xy);\ncolor = shade(albedo, normal, ...);   // TAA or an upscaler averages this\n```"
+   ],
+   [
+    "Common mistakes",
+    "Judging it on a still frame before the temporal pass, or running it after the pass that would have averaged it. Using white noise or a hash where a spatiotemporal blue noise texture gives far less visible grain. Applying it to alpha-tested cutouts, whose coverage then flickers, or to lookup tables. Expecting the same picture as before: results differ wherever shading is not linear in the texture, so existing materials may need an art review. Testing only at rest, when history rejection under motion leaves the noise bare."
+   ]
+  ],
+  "related": [
+   [
+    "texture-filtering",
+    "Texture filtering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "texture-compression",
+    "Texture block compression"
+   ],
+   [
+    "temporal-reprojection",
+    "Temporal reprojection and motion vectors"
+   ],
+   [
+    "upscaling",
+    "Upscaling: spatial and temporal"
+   ]
+  ]
+ },
+ {
+  "slug": "neural-texture-compression",
+  "num": "530",
+  "name": "Neural texture compression",
+  "level": "deep",
+  "tagline": "squeeze a material's maps together and let a tiny network unpack one texel at a time",
+  "text": "One rock has a color map, a normal map, roughness, metalness and occlusion, all describing the same cracks. Block compression stores each on its own, so the crack is paid for several times, at a fixed number of bits per texel.\n\n==Neural texture compression== stores the whole set as one thing: a few low-resolution grids of learned features, the ==latents==, and a very small neural network trained for that material alone. To get a texel, the shader samples the latents at that spot and runs the network, which returns every channel at once. It keeps ==random access==, the property that lets a GPU read one texel anywhere without unpacking the file. Vaidyanathan and coauthors showed 4096-wide textures in less memory than the same set block compressed at 1024.\n\nThe bill comes due in three places. Compression is training: 1 to 15 minutes for a 9-channel 4k set on an RTX 4090 in their paper. Decoding costs shader time: 1.15 to 1.92 ms for a full 4k screen on the same card, against 0.49 ms for ordinary filtered BC7. And the decoder returns unfiltered texels, so filtering has to be rebuilt, usually with stochastic filtering.\n\nA softer route avoids most of that. NVIDIA's SDK can decode at load time and turn the result back into ordinary block-compressed textures. You save disk space and download, not video memory.",
+  "sections": [
+   [
+    "When to use it",
+    "Look at it when a game is bound by texture size on disk or in memory and materials have many correlated channels. Decode at load for wide hardware support and no shader cost; decode at sample time only on recent GPUs with room in the material pass, and only when video memory is what you lack. It does little for a single color texture, for channels that do not line up with each other, or for surfaces always seen far away, where the extra sharp mips are never read. Treat it as young technology: NVIDIA's SDK is a beta and marks its Direct3D 12 acceleration path as not for shipping."
+   ],
+   [
+    "Implementation example",
+    "```\n// inference on sample, one material\nTexel decode(vec2 uv, int mip):\n    f0 = load(latentGridHigh, uv, level(mip))   // learned features\n    f1 = sample(latentGridLow, uv, level(mip))\n    x  = concat(f0, f1, positionalEncoding(uv), mip)\n    return mlp(materialWeights, x)              // all channels at once\n\n// filtering: decode only one texel, chosen by the filter weights\nvec2 p = stochasticTexel(uv, footprint, blueNoise)\nTexel t = decode(p, mip)                        // TAA or an upscaler averages\n```"
+   ],
+   [
+    "Common mistakes",
+    "Compressing a set whose maps are misaligned, or where one channel has banding the others lack: the shared representation leaks and shifts colors. Expecting the load-time mode to lower video memory, when it ends as the same block-compressed data. Filtering by decoding eight texels, which the paper measured as eight times slower. Losing anisotropic filtering without a plan. Keeping opacity in the same set when a depth pass needs only opacity, since every channel is decoded together."
+   ]
+  ],
+  "related": [
+   [
+    "texture-compression",
+    "Texture block compression"
+   ],
+   [
+    "stochastic-texture-filtering",
+    "Stochastic texture filtering"
+   ],
+   [
+    "virtual-texturing",
+    "Virtual texturing"
+   ],
+   [
+    "texture-streaming",
+    "Texture streaming"
+   ],
+   [
+    "pbr-maps",
+    "PBR maps"
+   ]
+  ]
  }
 ]

@@ -13,6 +13,8 @@
      "tiles-and-sprites",
      "mode-7",
      "line-and-column-scroll",
+     "ega-smooth-scrolling",
+     "elite-procedural-galaxy",
      "racing-the-beam"
     ]
    },
@@ -21,12 +23,17 @@
     "description": "Walk a grid maze, open a sightline through several rooms and step through a software renderer one wall at a time.",
     "lessons": [
      "raycast-rendering",
+     "first-raycasters",
      "build-portals",
      "playstation-polygons",
      "saturn-quads",
      "n64-rdp",
      "doom-renderer",
-     "quake-surface-cache"
+     "quake-surface-cache",
+     "descent-portals",
+     "quake-pvs-build",
+     "quake2-hardware-lightmaps",
+     "quake3-shaders-patches"
     ]
    },
    "engine-history": {
@@ -254,6 +261,7 @@
      "voice-limiting",
      "adaptive-music",
      "hrtf-spatial-audio",
+     "baked-reverb",
      "audio-latency"
     ]
    }
@@ -427,7 +435,8 @@
      "service-locator-and-dependency-injection",
      "data-oriented-design",
      "entity-component-system",
-     "memory-arenas-and-pools"
+     "memory-arenas-and-pools",
+     "lockstep-architecture"
     ]
    },
    "tools": {
@@ -440,7 +449,9 @@
      "asset-pipeline",
      "telemetry-heatmaps",
      "automated-playtest-bots",
-     "replay-systems"
+     "replay-systems",
+     "crash-reporting",
+     "asset-pipeline-at-scale"
     ]
    }
   }
@@ -481,7 +492,9 @@
      "texture-compression",
      "texture-streaming",
      "signed-distance-fields",
-     "virtual-texturing"
+     "virtual-texturing",
+     "stochastic-texture-filtering",
+     "neural-texture-compression"
     ]
    },
    "materials": {
@@ -518,6 +531,8 @@
      "shadow-resolution",
      "ray-tracing",
      "soft-shadows",
+     "ltc-area-lights",
+     "virtual-shadow-maps",
      "light-probes",
      "dynamic-gi",
      "radiance-cascades",
@@ -592,7 +607,8 @@
      "frame-generation",
      "variable-rate-shading",
      "mesh-shaders",
-     "virtualized-geometry"
+     "virtualized-geometry",
+     "visibility-buffer-materials"
     ]
    },
    "gpu": {
@@ -629,9 +645,12 @@
      "state-sync-priority",
      "lag-compensation",
      "nat-traversal",
+     "using-ggpo",
      "snapshot-delta-compression",
      "deterministic-lockstep",
      "rollback-netcode",
+     "ecs-netcode",
+     "who-shot-first",
      "server-transfer",
      "host-migration"
     ]

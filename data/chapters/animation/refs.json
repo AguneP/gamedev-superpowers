@@ -104,6 +104,15 @@
    "book": "gea3",
    "where": "Ch. 12 Animation Systems",
    "why": "Local versus model space, clip sampling, blending, skinning matrices and compression as one engine pipeline, written by a studio programmer."
+  },
+  {
+   "kind": "slides",
+   "title": "Shading of 'Spellsouls': Achieving AAA Quality on Mobile",
+   "by": "Srdja Stetic-Kozic",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://media.gdcvault.com/gdc2018/presentations/Stetic-Kozic_Srdja_Shading%20of%20Spellsouls.pdf",
+   "why": "A shipped mobile game moves skinning to the GPU with baked dual quaternion textures and instancing."
   }
  ],
  "root-motion": [

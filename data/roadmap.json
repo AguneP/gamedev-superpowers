@@ -922,7 +922,7 @@
         },
         {
           "slug": "baked-reverb",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Room acoustics and baked reverb",
           "chapter": "audio",
@@ -937,7 +937,7 @@
         },
         {
           "slug": "ecs-netcode",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "ECS netcode: Overwatch",
           "chapter": "net",
@@ -952,7 +952,7 @@
         },
         {
           "slug": "who-shot-first",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Who shot first: Halo: Reach networking",
           "chapter": "net",
@@ -982,7 +982,7 @@
         },
         {
           "slug": "using-ggpo",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Using a rollback library",
           "chapter": "net",
@@ -1019,7 +1019,7 @@
       "items": [
         {
           "slug": "first-raycasters",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Before Wolfenstein: Hovertank 3-D and Catacomb 3-D",
           "chapter": "landmark-engines",
@@ -1038,7 +1038,7 @@
         },
         {
           "slug": "ega-smooth-scrolling",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Smooth scrolling on EGA PCs",
           "chapter": "history",
@@ -1053,7 +1053,7 @@
         },
         {
           "slug": "elite-procedural-galaxy",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Elite's galaxy in 32 KB",
           "chapter": "history",
@@ -1113,7 +1113,7 @@
         },
         {
           "slug": "descent-portals",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Descent's six-axis portal engine",
           "chapter": "landmark-engines",
@@ -1128,7 +1128,7 @@
         },
         {
           "slug": "quake-pvs-build",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Building Quake's PVS",
           "chapter": "landmark-engines",
@@ -1143,7 +1143,7 @@
         },
         {
           "slug": "quake2-hardware-lightmaps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake II: from surface cache to GPU lightmaps",
           "chapter": "landmark-engines",
@@ -1158,7 +1158,7 @@
         },
         {
           "slug": "quake3-shaders-patches",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Quake III shader scripts and Bézier patches",
           "chapter": "landmark-engines",
@@ -1375,7 +1375,7 @@
         },
         {
           "slug": "lockstep-architecture",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Network-friendly simulation architecture",
           "chapter": "arch",
@@ -1390,7 +1390,7 @@
         },
         {
           "slug": "crash-reporting",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Crash reporting and minidumps",
           "chapter": "tools",
@@ -1405,7 +1405,7 @@
         },
         {
           "slug": "asset-pipeline-at-scale",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Content tools at scale",
           "chapter": "tools",
@@ -1442,7 +1442,7 @@
         },
         {
           "slug": "ltc-area-lights",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Area lights with linearly transformed cosines",
           "chapter": "light",
@@ -1457,7 +1457,7 @@
         },
         {
           "slug": "virtual-shadow-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Virtual shadow maps",
           "chapter": "light",
@@ -1472,7 +1472,7 @@
         },
         {
           "slug": "stochastic-texture-filtering",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stochastic texture filtering",
           "chapter": "textures",
@@ -1487,7 +1487,7 @@
         },
         {
           "slug": "neural-texture-compression",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Neural texture compression",
           "chapter": "textures",
@@ -1547,7 +1547,7 @@
         },
         {
           "slug": "visibility-buffer-materials",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Visibility buffer material resolve",
           "chapter": "perf",

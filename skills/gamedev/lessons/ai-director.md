@@ -31,6 +31,19 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Items: health and ammo placed for the team's state soften a run without touching the enemies.
 - Base difficulty: weak players overwhelmed in every phase need a different difficulty, not a different rhythm.
 
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Left 4 Dead tracks an intensity value for each survivor, raised by damage taken in proportion, by being incapacitated or dragged off a ledge and by infected dying nearby, and decaying only while nothing is engaging them. The director fills the world until the highest value crosses a peak, holds 3 to 5 seconds more, lets the fight in progress end, then keeps threats minimal for 30 to 45 seconds or until the team has moved on. Spawns come from the navigation mesh around the survivors, out of their sight, and are removed behind them, so a few reused bodies feel like hundreds.
+
+Signs of the first-try version, to look for in a render or a run:
+- Waves arrive on a fixed timer whether the team is crushed or untouched
+- A rest starts in the middle of a fight, or the next wave starts seconds after one ends
+- An enemy appears where a player can see it spawn
+- Intensity falls while enemies are still attacking
+- Two runs put the same enemies in the same places
+
+From [The AI Systems of Left 4 Dead](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf).
+
 ## Targets and checks
 
 Log per session: time in each phase, intensity curve, deaths, and time spent 'bored' (no enemies, low intensity) and 'overwhelmed' (intensity near 1). Compare strong and weak player sessions; both should show peaks and valleys. Check no spawn ever happens inside the view frustum. Runnable recipes: [performance](../../game-verify/performance.md).

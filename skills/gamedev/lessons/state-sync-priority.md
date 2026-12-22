@@ -20,6 +20,30 @@ Use it inside state synchronization when a client has more moving objects than f
 
 Do not add a priority bank when every relevant object already fits in each packet: send all of them, send on change, or use delta compression. It does not replace interest management (filter to the relevant set first) and it does not fit deterministic lockstep or rollback games, which send inputs rather than state. If your objects rarely change, an on-change or event path costs less than a tick scheduler.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- The score: distance, view direction, threat, recent interaction, ownership
+- Accumulation, so a low score is still sent in the end
+- Bytes per packet and packets per second
+- Size of each object's update: precision and which fields
+- Which objects are considered at all: interest management comes first
+- How the receiver smooths the gaps between updates
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Bungie scores every object for every client, on relevance and on how much it matters to that player: how close it is, whether they are looking at it, whether it can hurt them, whether they damaged it recently. A packet is filled from the top of that list. A body they just dropped is updated as often as possible for the few seconds they watch it fall, a falling gun right in front of them gets little, and special cases were added from player reports, such as their own thrown grenade.
+
+Signs of the first-try version, to look for in a render or a run:
+- Every object is sent at the same rate whatever the camera sees
+- An enemy aiming at the player updates no faster than a box across the map
+- A ragdoll or grenade the player is watching stutters while unseen objects use the bandwidth
+- Raising the object count makes all of them lag together
+- The priority cannot be inspected: there is no view of why an object was or was not sent
+
+From [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc).
+
 ## Targets and checks
 
 Run at least 60 s with more high-priority objects than packet slots and log, per object, the time since its last sent or received update and its extrapolation error against server truth. Assert the oldest age stays bounded: for a background object that is roughly the relevant object count divided by the background share of updates per tick, times the tick period. Compare with a top-priority-only scheduler and confirm no object waits forever. Assert every packet stays within the byte budget and contains at most the k highest banks. Then run with 5% loss and check that a recently rested object keeps elevated priority until an acknowledgement arrives. Runnable recipes: [network](../../game-verify/network.md), [determinism](../../game-verify/determinism.md).
@@ -51,3 +75,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Actor Priority in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-priority-in-unreal-engine) (Epic Games, UE 5). How Unreal shares a saturated connection: NetPriority is only a ratio, and GetNetPriority folds in distance, view and time since the actor was last replicated.
 - [NetworkTransform](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13/manual/components/helper/networktransform.html) (Unity Technologies, 2025). Unity's built-in transform sync: threshold-gated delta updates, interpolation, and rolling tick slots that spread a full axis sync over one second.
 - [MultiplayerSynchronizer](https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html) (Godot Engine contributors, Godot 4). The replication_interval and delta_interval properties plus visibility filters: what Godot schedules for you and what it leaves to your own script.
+- [I Shot You First: Networking the Gameplay of HALO: REACH](https://www.youtube.com/watch?v=h47zZrqjgLc) (David Aldridge (Bungie), 2011). A shipped shooter's priority system: what raises an object's score for each client, and the special cases players forced.

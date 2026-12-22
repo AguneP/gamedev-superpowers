@@ -20,6 +20,30 @@ Use it for hard color limits (1-bit, 4-bit, CGA or Game Boy looks), to hide band
 
 Do not dither to get smooth shading on a modern display: it adds a pattern that shimmers when the camera moves and fights temporal anti-aliasing. If the goal is only to hide banding, add blue or triangular noise of about one step before the final 8-bit rounding, or render in higher precision. If the goal is transparency, try alpha blending with a sort or order-independent technique first. Choose visible dithering only when it is part of the art direction, such as a 1-bit or retro look, and budget time for making it stable.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Where the pattern lives: screen, texture, or a surface around the camera
+- Matrix or noise, and its size
+- Output resolution and how it is scaled up
+- Number of output levels and the palette
+- Contrast and detail of the source image before thresholding
+- Camera speed, which sets how visible the crawl is
+- Supersampling before the threshold or the downsample
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Return of the Obra Dinn renders in 8-bit gray and thresholds to 1 bit in a post pass, with an 8x8 Bayer matrix where shades should be smooth and a 128x128 blue noise field where they should be less ordered. A screen-fixed pattern made moving scenes crawl, so the pattern is moved with the camera's rotation: offset one screen per field of view in one mode, or mapped on a sphere around the camera, thresholded at twice the resolution and filtered down, in the fullscreen mode. It stays pinned under rotation, not translation.
+
+Signs of the first-try version, to look for in a render or a run:
+- Shading wriggles and swims as the camera turns, worse when the picture is scaled up
+- The pattern stays glued to the screen while surfaces slide under it
+- Pattern dots and screen pixels differ slightly in size and make moire
+- Each object carries the pattern in texture space, so dot sizes differ and alias with distance
+
+From [Return of the Obra Dinn devlog: dithering](https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742).
+
 ## Targets and checks
 
 Render two frames with the camera panned by one pixel and count the output pixels that changed. For an anchored pattern on a flat shaded wall, the changed fraction should be near the fraction of source pixels that changed; a swimming pattern changes most of the dithered pixels (log the fraction, and treat under 5% on a flat wall as a pass). To check banding, render a dark gradient that climbs only 8 of the 255 steps across 1024 pixels, with and without triangular noise of plus or minus one step, and print the longest run of identical values: about 128 without noise, under 40 with it. Average a 64x64 dithered gray patch and assert it is within 1% of the input value. Runnable recipes: [visual](../../game-verify/visual.md).

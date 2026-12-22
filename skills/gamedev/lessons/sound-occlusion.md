@@ -20,6 +20,30 @@ Any 3D game where sounds come from behind walls: shooters (footsteps through flo
 
 Don't add ray-based occlusion to 2D games, to non-diegetic sound (music, UI), or to open outdoor levels with few walls: distance attenuation is enough. In a small game with a few rooms, authored reverb zones and trigger volumes that apply a low-pass can be simpler than raycasts per voice. Only cast for voices that are audible and close enough to matter. If the project already uses Wwise or FMOD with a spatial audio package, use its occlusion rather than writing your own.
 
+## Levers
+
+Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
+
+- Blocked test: rays, rooms and portals, or the length of the path around
+- Range of the value: a yes or no, or a smooth amount
+- Curve per sound category: volume and filter cutoff for steps, voices and weapons
+- Sends: how much reverb and echo an occluded sound keeps
+- Smoothing and update rate of the value
+- Distance attenuation, which stacks with occlusion and may already hide the sound
+- What else is in the mix: a masked sound cannot tell the player anything
+
+## Shipping bar
+
+What a shipped version does that a first working version leaves out: Overwatch found ray occlusion too close to on or off to say who was dangerous, so it measures how much longer the walkable path to a sound is than the straight line, using the voxel paths its flying AI already had: a short detour muffles a little and about 20 m of detour is fully occluded. Each sound category has its own curve, so footsteps behind a wall drop away much harder than gunfire, and the value drives volume, filters and the sends to reverb and delay.
+
+Signs of the first-try version, to look for in a render or a run:
+- A source snaps between clear and muffled as a ray crosses a corner
+- An enemy a floor above, a few meters away but far to reach, sounds as close as one in the room
+- Every kind of sound is muffled by the same curve
+- An occluded sound gets quieter and darker but keeps its full reverb and echo sends
+
+From [Overwatch: The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA).
+
 ## Targets and checks
 
 Place a source behind a wall, walk the listener from open sight to behind the wall, and log the occlusion value over time. It should change smoothly over about 100 to 200 ms with no flicker as a ray grazes a corner. Record the output and check that at full occlusion the energy above about 1 kHz drops and the level falls by the amount you set (for example 10 to 20 dB). With 100 voices, check in the profiler that ray casts per frame stay low because each voice casts a few times a second. Test a pillar: the direct sound should be muffled while the reverb stays.
@@ -53,9 +77,11 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman) (Stepan Boev (IO Interactive), 2016). A shipped portal-based propagation system that routes sounds through openings across large sandbox levels.
 - [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in) (Jonathan Lanier (Naughty Dog), 2014). How obstruction and occlusion were handled while keeping important dialogue audible, plus a mix that changes with game state.
 - [Game Audio Programming: Principles and Practices](https://www.routledge.com/Game-Audio-Programming-Principles-and-Practices/Somberg/p/book/9781498746731) (Guy Somberg (ed.), 2016, Chapters on Geometry Occlusion & Obstruction). Practical C++ raycast, portal and low-pass filtering setups for shipped 3D audio engines.
+- [Overwatch: The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA) (Scott Lawlor, Tomas Neumann (Blizzard Entertainment), 2016). A shipped shooter's answer to on-off ray occlusion: muffle by how much longer the walkable path is, with a curve per sound category.
 
 Shipped games:
 
 - **The Last of Us**: Obstruction and occlusion, a mix that changes with game state, and protected dialogue kept the soundscape both realistic and readable. [Aural Immersion: Audio Technology in The Last of Us](https://www.gdcvault.com/play/1020444/Aural-Immersion-Audio-Technology-in)
 - **Hitman (2016)**: Routing sound through a graph of rooms and openings lets the player hear events from the right direction across big sandbox levels. [Sound Propagation in Hitman](https://www.gdcvault.com/play/1022774/Sound-Propagation-in-Hitman)
 - **Overwatch**: Using the path data built for flying AI, the game compares the walkable route to a sound with the straight line and muffles by the length of the detour: 6 m counts as 30% and 20 m as fully occluded. For direction on headphones it added Dolby Atmos, so players can pick out an enemy above them. [Overwatch - The Elusive Goal: Play by Sound](https://www.youtube.com/watch?v=zF_jcrTCMsA)
+- **Gears of War 4**: Triton simulates waves offline from probes on the navigation mesh and stores a few perceptual numbers per source and listener pair, such as occlusion and decay time, which drive a small set of ordinary reverbs. Sound designers can then reshape those numbers. [Gears of War 4, Project Triton: Pre-Computed Environmental Wave Acoustics](https://www.youtube.com/watch?v=qCUEGvIgco8)
