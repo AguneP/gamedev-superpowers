@@ -1128,7 +1128,7 @@
         },
         {
           "slug": "quake-pvs-build",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Building Quake's PVS",
           "chapter": "landmark-engines",

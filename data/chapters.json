@@ -30,7 +30,8 @@
      "n64-rdp",
      "doom-renderer",
      "quake-surface-cache",
-     "descent-portals"
+     "descent-portals",
+     "quake-pvs-build"
     ]
    },
    "engine-history": {

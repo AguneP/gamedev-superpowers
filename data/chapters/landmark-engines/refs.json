@@ -491,5 +491,78 @@
    "where": "Portals",
    "why": "Where portal clipping sat among the options id weighed for Quake."
   }
+ ],
+ "quake-pvs-build": [
+  {
+   "kind": "code",
+   "title": "FLOW.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C",
+   "where": "RecursiveLeafFlow, ClipToSeperators and BasePortalVis",
+   "why": "The heart of the bake: rough pass, then clipping through chains of portals.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "VIS.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C",
+   "where": "GetNextPortal, CompressRow and LeafFlow",
+   "why": "Work order, the fast option, merging and compression."
+  },
+  {
+   "kind": "code",
+   "title": "QBSP.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C",
+   "where": "ProcessEntity",
+   "why": "The order of the two tree builds, portals, the outside fill and the portal file."
+  },
+  {
+   "kind": "code",
+   "title": "OUTSIDE.C",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C",
+   "where": "FillOutside",
+   "why": "How a leak is found and traced."
+  },
+  {
+   "kind": "code",
+   "title": "model.c",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
+   "where": "Mod_DecompressVis and Mod_LeafPVS",
+   "why": "Reading a compressed row at run time."
+  },
+  {
+   "kind": "code",
+   "title": "sv_main.c",
+   "by": "id Software",
+   "year": 1996,
+   "venue": "github.com",
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c",
+   "where": "SV_FatPVS and SV_WriteEntitiesToClient",
+   "why": "The server uses the same data to pick entities to send."
+  },
+  {
+   "kind": "article",
+   "title": "Visible-Surface Determination",
+   "by": "Michael Abrash",
+   "year": "",
+   "venue": "valvedev.info",
+   "url": "https://valvedev.info/archives/abrash/chap64.html",
+   "where": "Precalculating potential visibility",
+   "why": "Why id chose a precomputed set, its size and its overdraw."
+  }
  ]
 }

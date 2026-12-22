@@ -406,5 +406,53 @@
     "Building Quake's PVS"
    ]
   ]
+ },
+ {
+  "slug": "quake-pvs-build",
+  "num": "489",
+  "name": "Building Quake's PVS",
+  "level": "deep",
+  "tagline": "Two tools turn a pile of brushes into a list of what each room might see.",
+  "text": "Quake knows, for every small region of a level, which other regions could ever be seen from it. The game only reads that list. The work of making it happens before shipping, in two tools whose source id released: ==qbsp== and ==vis==.\n\nqbsp cuts the level with a BSP tree into convex ==leaves== and finds the ==portals==, the open polygons where one leaf meets the next. It then floods inward from outside the level. If the flood reaches a player or a monster, there is a hole somewhere: it writes a file tracing the ==leak==, and vis has nothing to work on until the level is sealed.\n\nvis follows chains of portals. Standing at one portal, it looks through the next, then through the next, narrowing the opening each time until nothing is left. Every leaf reached goes on the list.\n\nMichael Abrash, who worked on the engine, reports that the raw lists ran to several megabytes and came down to about 20 KB for a good-size level. Each leaf stores one bit per leaf, with runs of zeros squeezed out. The price is a build step, and a map that must be rebuilt when its walls move.",
+  "sections": [
+   [
+    "When to use it",
+    "Build one when a level is static, made of enclosed spaces, and the target cannot afford to work out occlusion every frame. The build time is paid on your machines, the lookup on the player's."
+   ],
+   [
+    "Implementation example",
+    "Take leaves numbered 0 to 23. Leaf 0 sees leaves 1, 2 and 17. As bits that is three bytes: 00000110, 00000000, 00000010. Quake keeps each nonzero byte and replaces a run of zero bytes with a zero and the length of the run, so the middle byte becomes two. In a short row that saves nothing. In a level with thousands of leaves, most bytes of a row are zero."
+   ],
+   [
+    "Why it matters today",
+    "Precomputed visibility is still offered for low-end targets, and the same offline habit of cells, portals, a conservative test and a compact table serves audio and network relevance. Quake itself used the list on the server to decide which entities to send."
+   ],
+   [
+    "Timeline",
+    "1996|Quake ships with visibility precomputed for its levels.\n1997|Michael Abrash's account of the design is collected in his Graphics Programming Black Book."
+   ],
+   [
+    "Common myths",
+    "\"The PVS removes everything hidden.\" It lists what might be seen from anywhere in the leaf. Abrash puts the typical overdraw that remains at about 50%, sometimes 150%."
+   ]
+  ],
+  "related": [
+   [
+    "potentially-visible-sets",
+    "Potentially visible sets (PVS)"
+   ],
+   [
+    "bsp-trees",
+    "BSP trees"
+   ],
+   [
+    "quake-surface-cache",
+    "Quake and the cost of lighting a wall"
+   ],
+   [
+    "descent-portals",
+    "Descent's six-axis portal engine"
+   ]
+  ]
  }
 ]

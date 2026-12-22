@@ -223,5 +223,34 @@
     "why": "Walking the crossed faces is local and correct even over several cells. A full search costs more and drawing everything hides the fault."
    }
   ]
+ },
+ "quake-pvs-build": {
+  "question": "A new level compiles, but vis cannot run and the compiler wrote a trail of points. What does the trail lead to?",
+  "answers": [
+   "An opening between the outside and an entity",
+   "A leaf that can see more than the list can hold",
+   "A portal whose clipping planes have no area"
+  ],
+  "why": "The outside flood reached something inside, so the level is not sealed. Follow the trail to the gap.",
+  "practice": [
+   {
+    "question": "A courtyard leaf sees almost the whole level and runs slowly. Which change helps most?",
+    "answers": [
+     "Add bends or walls that block the long views",
+     "Split the courtyard into many smaller leaves",
+     "Run vis again with its strictest test level"
+    ],
+    "why": "The list is right: the views exist. Changing what can be seen changes the list, while finer cells or tighter math mostly do not."
+   },
+   {
+    "question": "Designers wait hours for full bakes while adjusting monster placement. What should you set up?",
+    "answers": [
+     "A fast rough bake for daily work, full for release",
+     "A runtime occlusion test that replaces the bake",
+     "A larger leaf size for both testing and release"
+    ],
+    "why": "The rough set is a safe superset, so the game stays correct while drawing more."
+   }
+  ]
  }
 }

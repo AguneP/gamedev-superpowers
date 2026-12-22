@@ -19566,5 +19566,53 @@
   "final": "https://github.com/videogamepreservation/descent/blob/master/MAIN/RENDER.C",
   "blocked": false,
   "page_title": "descent/MAIN/RENDER.C at master · videogamepreservation/descent · GitHub"
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_main.c",
+  "blocked": false,
+  "page_title": "Quake/WinQuake/sv_main.c at master · id-Software/Quake · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/FLOW.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/VIS/FLOW.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/OUTSIDE.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/QBSP/OUTSIDE.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/QBSP/QBSP.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/QBSP/QBSP.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake-Tools/blob/master/qutils/VIS/VIS.C",
+  "blocked": false,
+  "page_title": "Quake-Tools/qutils/VIS/VIS.C at master · id-Software/Quake-Tools · GitHub"
+ },
+ "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
+  "blocked": false,
+  "page_title": "Quake/WinQuake/model.c at master · id-Software/Quake · GitHub"
  }
 }

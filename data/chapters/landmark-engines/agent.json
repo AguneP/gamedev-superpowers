@@ -281,5 +281,40 @@
    "Draw order: far to near needs no depth buffer and repeats pixels",
    "Where the camera's cell comes from: a stale index draws the wrong world"
   ]
+ },
+ "quake-pvs-build": {
+  "prompt": "When a project needs its own visibility bake, build it in stages that can each be checked. First split static level geometry into convex cells and record every opening as a polygon with the cells on both sides. Flood from outside; if the flood reaches a gameplay entity, stop and output the path of openings it took. Then, for each opening, make a cheap set of what lies in front of it, and refine by walking opening to opening, clipping the far one against planes built from the edges of the earlier two, and stopping when it is clipped away or nothing new can be found. Process openings with the smallest rough set first so later walks can reuse finished results. Store one bit row per cell, compress zero runs, and provide a fast mode that stops after the rough pass. At run time decompress the camera cell's row only when the camera changes cell, and treat a cell with no data as seeing everything.",
+  "symptoms": [
+   "The visibility bake takes hours",
+   "Frame rate drops in one room that can see the whole level",
+   "The bake reports a leak",
+   "Walls disappear at one spot after baking",
+   "A level compiles but everything is always drawn"
+  ],
+  "engines": {
+   "unity": "Use baked occlusion culling: mark static occluders and bake in the Occlusion Culling window. Add OcclusionPortal to doors.",
+   "unreal": "Place Precomputed Visibility Volumes where the camera can go and rebuild lighting; check the result with the visualization of visibility cells.",
+   "godot": "Godot has no baked PVS. Bake OccluderInstance3D occluders, which are tested at run time."
+  },
+  "vr": "The camera can be anywhere in the cell and the eyes are apart, so take the cell of both eyes and combine the rows if they differ.",
+  "avoid": "Do not write a PVS compiler when the engine's occlusion culling meets the budget, or for levels built at run time, destructible walls or open landscapes.",
+  "verify": "From many random points in each cell, cast rays in all directions and confirm every cell hit is in that cell's row. Compare bits against the fast rough set, which must contain them. Track row density and bake time per level.",
+  "terms": [
+   "PVS",
+   "qbsp",
+   "vis",
+   "BSP leaf",
+   "portal flow",
+   "leak",
+   "Quake"
+  ],
+  "levers": [
+   "Cell size: fewer, larger cells bake faster and cull less",
+   "Detail geometry kept out of the splitting: fewer cells and openings",
+   "Sight lines in the level design: bends and doors shorten them",
+   "Clipping effort: more tests give tighter rows and longer bakes",
+   "Sealing: an unsealed level blocks the bake",
+   "Compression: table size against lookup work"
+  ]
  }
 }
