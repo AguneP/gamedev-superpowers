@@ -56,6 +56,16 @@
     "by": "Computer History Museum"
    },
    {
+    "title": "Television Digest, 1972 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1972%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1972"
+   },
+   {
+    "title": "Early Home Video Game History: Making Television Play",
+    "url": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en",
+    "by": "The Strong National Museum of Play"
+   },
+   {
     "title": "Magnavox Odyssey",
     "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey",
     "by": "Wikipedia"
@@ -76,6 +86,7 @@
     "date": "1975-10"
    }
   ],
+  "price": "$99",
   "specs": {
    "cpu": "None. One custom Pong chip",
    "graphics": "Fixed ball, paddles and score",
@@ -99,6 +110,11 @@
     "title": "Early Home Video Game History: Making Television Play",
     "url": "https://artsandculture.google.com/story/early-home-video-game-history-making-television-play-the-strong/EQURMn3lzjV8JQ?hl=en",
     "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Television Digest, 1975 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1975%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1975"
    },
    {
     "title": "Pong",
@@ -161,6 +177,16 @@
     "by": "veswiki"
    },
    {
+    "title": "Television Digest, 1976 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1976%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1976"
+   },
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
     "title": "Fairchild Channel F",
     "url": "https://en.wikipedia.org/wiki/Fairchild_Channel_F",
     "by": "Wikipedia"
@@ -217,6 +243,16 @@
     "by": "Hagley Museum and Library"
    },
    {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
+    "title": "Television Digest, 1978 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1978"
+   },
+   {
     "title": "RCA Studio II",
     "url": "https://en.wikipedia.org/wiki/RCA_Studio_II",
     "by": "Wikipedia"
@@ -234,7 +270,7 @@
   "released": [
    {
     "region": "Japan",
-    "date": "1977-06-01"
+    "date": "1977"
    }
   ],
   "discontinued": "1983",
@@ -284,6 +320,11 @@
     "title": "Color TV Game 6",
     "url": "https://www.computinghistory.org.uk/det/20732/Color-TV-Game-6/",
     "by": "The Centre for Computing History"
+   },
+   {
+    "title": "熾烈なゲームハード競争においてバンダイはどう挑戦してきたのか？",
+    "url": "https://dengekionline.com/article/202411/24004",
+    "by": "Dengeki Online"
    },
    {
     "title": "Color TV-Game",
@@ -348,6 +389,11 @@
     "title": "Stella Programmer's Guide",
     "url": "https://www.qotile.net/minidig/docs/stella.pdf",
     "by": "Steve Wright, Atari"
+   },
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
    },
    {
     "title": "Atari 2600",
@@ -470,6 +516,11 @@
     "by": "Daniel Boris"
    },
    {
+    "title": "Television Digest, 1978 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1978"
+   },
+   {
     "title": "Magnavox Odyssey 2",
     "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey_2",
     "by": "Wikipedia"
@@ -501,8 +552,8 @@
   "discontinued": "1990",
   "price": "$275",
   "sold": {
-   "millions": 3.75,
-   "note": "1980 to 1983"
+   "millions": 3,
+   "note": "an estimate from January 1984"
   },
   "specs": {
    "cpu": "General Instrument CP1610",
@@ -541,6 +592,16 @@
     "title": "STIC",
     "url": "https://wiki.intellivision.us/index.php/STIC",
     "by": "Intellivision Wiki"
+   },
+   {
+    "title": "Television Digest, 1984 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1984%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1984"
+   },
+   {
+    "title": "Intellivision and the video game boom",
+    "url": "https://www.csmonitor.com/1982/0524/052434.html",
+    "by": "The Christian Science Monitor, 1982"
    },
    {
     "title": "Intellivision",
@@ -587,6 +648,16 @@
     "title": "Microvision Programmable Electronic Game System",
     "url": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en",
     "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Television Digest, 1979 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1979%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1979"
+   },
+   {
+    "title": "Radio-Electronics, May 1979",
+    "url": "https://archive.org/details/radioelectronics50unse_3",
+    "by": "Radio-Electronics, 1979"
    },
    {
     "title": "Microvision",
@@ -655,6 +726,11 @@
     "title": "Game & Watch Ball Reward",
     "url": "https://iwataasks.nintendo.com/interviews/clubn/game-and-watch-ball-reward/0/4",
     "by": "Iwata Asks"
+   },
+   {
+    "title": "ニッポンのゲーム37年史を学ぼう！",
+    "url": "https://www.nippon.com/ja/views/b00108/?pnum=2",
+    "by": "nippon.com"
    }
   ],
   "games": [
@@ -715,6 +791,11 @@
     "by": "Ward Shrake"
    },
    {
+    "title": "Television Digest, 1982 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1982"
+   },
+   {
     "title": "Arcadia 2001",
     "url": "https://en.wikipedia.org/wiki/Arcadia_2001",
     "by": "Wikipedia"
@@ -740,6 +821,7 @@
    }
   ],
   "discontinued": "1985",
+  "price": "About $200 in shops",
   "sold": {
    "millions": 2,
    "note": "1982 to 1983"
@@ -766,6 +848,16 @@
     "by": "Coleco"
    },
    {
+    "title": "Television Digest, 1982 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1982"
+   },
+   {
+    "title": "Video game business revives Rug City",
+    "url": "https://www.upi.com/Archives/1983/02/01/Video-game-business-revives-Rug-City/4279412923600/",
+    "by": "UPI, 1983"
+   },
+   {
     "title": "ColecoVision",
     "url": "https://en.wikipedia.org/wiki/ColecoVision",
     "by": "Wikipedia"
@@ -787,7 +879,7 @@
    }
   ],
   "discontinued": "1984",
-  "price": "$299.95",
+  "price": "$250 list, about $200 in shops",
   "sold": {
    "millions": 1
   },
@@ -809,6 +901,11 @@
     "title": "Atari 5200 Field Service Manual",
     "url": "https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf",
     "by": "Atari"
+   },
+   {
+    "title": "Television Digest, 1982 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1982"
    },
    {
     "title": "Atari 5200",
@@ -839,7 +936,7 @@
     "date": "1983"
    }
   ],
-  "discontinued": "1984",
+  "discontinued": "1983",
   "price": "$199",
   "specs": {
    "cpu": "Motorola 68A09 at 1.5 MHz",
@@ -865,6 +962,16 @@
     "title": "The Vectrex Turns 30",
     "url": "https://www.museumofplay.org/blog/the-vectrex-turns-30/",
     "by": "The Strong National Museum of Play"
+   },
+   {
+    "title": "Television Digest, 1982 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1982"
+   },
+   {
+    "title": "Television Digest, 1984 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1984%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1984"
    },
    {
     "title": "Vectrex",
@@ -933,6 +1040,11 @@
    {
     "title": "Sega company history",
     "url": "https://www.sega.co.jp/en/company/history/",
+    "by": "Sega"
+   },
+   {
+    "title": "SG-1000",
+    "url": "https://sega.jp/history/hard/sg1000/index.html",
     "by": "Sega"
    },
    {
@@ -1007,6 +1119,21 @@
     "title": "NES / Famicom Architecture",
     "url": "https://www.copetti.org/writings/consoles/nes/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "ファミリーコンピュータ40周年",
+    "url": "https://www.famitsu.com/news/202307/15309235.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "Television Digest, 1986 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1986%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1986"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
    },
    {
     "title": "Nintendo Entertainment System",
@@ -1112,7 +1239,7 @@
    },
    {
     "region": "North America",
-    "date": "1986-09"
+    "date": "1986-08"
    },
    {
     "region": "Europe",
@@ -1120,7 +1247,7 @@
    }
   ],
   "discontinued": "1996",
-  "price": "¥16,800 / $200",
+  "price": "¥15,000 / $150 with a light gun",
   "sold": {
    "millions": 13,
    "note": "Sega's own. Tectoy adds about 8 million"
@@ -1162,6 +1289,21 @@
     "by": "Rodrigo Copetti"
    },
    {
+    "title": "Sega Mark III",
+    "url": "https://sega.jp/history/hard/segamark3/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Master System",
+    "url": "https://sega.jp/history/hard/mastersystem/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Television Digest, 1986 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1986%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1986"
+   },
+   {
     "title": "Master System",
     "url": "https://en.wikipedia.org/wiki/Master_System",
     "by": "Wikipedia"
@@ -1187,7 +1329,7 @@
    }
   ],
   "discontinued": "1992",
-  "price": "$140",
+  "price": "Under $100 in shops",
   "sold": {
    "millions": 1,
    "note": "by June 1988"
@@ -1211,6 +1353,16 @@
     "title": "Atari 2600/7800 technical document",
     "url": "https://www.atariage.com/7800/archives/tech_doc.txt",
     "by": "AtariAge archive"
+   },
+   {
+    "title": "Atari Corporation prospectus, September 1986",
+    "url": "https://archive.org/details/atari-corp",
+    "by": "Atari Corporation"
+   },
+   {
+    "title": "Television Digest, 1984 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1984%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1984"
    },
    {
     "title": "Atari 7800",
@@ -1243,6 +1395,7 @@
    }
   ],
   "discontinued": "1994",
+  "price": "¥24,800 / $199",
   "sold": {
    "millions": 10,
    "note": "card models. CD models add 1.92 million"
@@ -1287,6 +1440,21 @@
     "title": "PC Engine / TurboGrafx-16 Architecture",
     "url": "https://www.copetti.org/writings/consoles/pc-engine/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "「PCエンジン」生誕37周年！",
+    "url": "https://game.watch.impress.co.jp/docs/kikaku/1634927.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "Television Digest, 1989 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1989"
+   },
+   {
+    "title": "Television Digest, 1990 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1990%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1990"
    },
    {
     "title": "TurboGrafx-16",
@@ -1355,22 +1523,10 @@
     "photo": "mega-drive"
    },
    {
-    "name": "Sega CD add-on",
-    "year": 1991,
-    "note": "Adds a CD drive, a second 68000 at 12.5 MHz and 6.5 Mbit of RAM.",
-    "photo": "sega-cd"
-   },
-   {
     "name": "Genesis Model 2",
     "year": 1993,
     "note": "No headphone jack, the only stereo output of the first model. Stereo moved to the video port on the back.",
     "photo": "genesis-model-2"
-   },
-   {
-    "name": "32X add-on",
-    "year": 1994,
-    "note": "Adds two 32-bit SH-2 processors.",
-    "photo": "32x"
    }
   ],
   "lessons": [
@@ -1385,6 +1541,21 @@
     "title": "Mega Drive / Genesis Architecture",
     "url": "https://www.copetti.org/writings/consoles/mega-drive-genesis/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Mega Drive",
+    "url": "https://sega.jp/history/hard/megadrive/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Television Digest, 1989 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1989"
+   },
+   {
+    "title": "Television Digest, 1990 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1990%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1990"
    },
    {
     "title": "Sega Genesis",
@@ -1537,6 +1708,21 @@
     "by": "Rodrigo Copetti"
    },
    {
+    "title": "ゲームボーイ発売35周年",
+    "url": "https://game.watch.impress.co.jp/docs/kikaku/1585845.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "Television Digest, 1989 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1989"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
+   },
+   {
     "title": "Game Boy",
     "url": "https://en.wikipedia.org/wiki/Game_Boy",
     "by": "Wikipedia"
@@ -1589,6 +1775,16 @@
     "title": "Lynx documentation: Hardware Overview",
     "url": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
     "by": "Epyx"
+   },
+   {
+    "title": "Television Digest, 1989 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1989"
+   },
+   {
+    "title": "Atari Corporation annual report 1991",
+    "url": "https://archive.org/details/AtariCorporationAnnualReport1991",
+    "by": "Atari Corporation"
    },
    {
     "title": "Atari Lynx",
@@ -1654,6 +1850,16 @@
     "title": "Neo Geo Architecture",
     "url": "https://www.copetti.org/writings/consoles/neogeo/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Digital Press, issue 1",
+    "url": "https://archive.org/details/Digital_Press_Issue_01_1991-09_Santulli_Joe_US",
+    "by": "Digital Press, 1991"
+   },
+   {
+    "title": "ネオジオ、7月1日を「発売日」でなく「一般販売が開始した日」とされる理由",
+    "url": "https://famicoms.net/blog-entry-4408.html",
+    "by": "ファミコンのネタ!!"
    },
    {
     "title": "Neo Geo",
@@ -1723,6 +1929,16 @@
    },
    {
     "title": "Game Gear",
+    "url": "https://sega.jp/history/hard/gamegear/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Computer games: complex and brightly colored",
+    "url": "https://www.upi.com/Archives/1991/12/02/Computer-games-complex-and-brightly-colored/6508691650000/",
+    "by": "UPI, 1991"
+   },
+   {
+    "title": "Game Gear",
     "url": "https://en.wikipedia.org/wiki/Game_Gear",
     "by": "Wikipedia"
    },
@@ -1757,7 +1973,7 @@
    }
   ],
   "discontinued": "2003",
-  "price": "¥25,000 / $199",
+  "price": "¥25,000 / $199.95",
   "sold": {
    "millions": 49.1
   },
@@ -1792,6 +2008,26 @@
     "title": "Super Nintendo / Famicom Architecture",
     "url": "https://www.copetti.org/writings/consoles/super-nintendo/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo joined the chase for the more sophisticated video game market",
+    "url": "https://www.upi.com/Archives/1991/06/03/Nintendo-joined-the-chase-for-the-more-sophisticated-video/2372675921600/",
+    "by": "UPI, 1991"
+   },
+   {
+    "title": "スーパーファミコンが発売された日",
+    "url": "https://www.famitsu.com/article/202611/94190",
+    "by": "Famitsu"
+   },
+   {
+    "title": "俺の電子遊戯 第11回",
+    "url": "https://www.inside-games.jp/article/2015/03/08/85682.html",
+    "by": "Inside Games"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
    },
    {
     "title": "Super Nintendo Entertainment System",
@@ -1921,6 +2157,16 @@
     "by": "The New International CD-i Association"
    },
    {
+    "title": "'Interactive' video expands scope",
+    "url": "https://www.csmonitor.com/1992/0218/18121.html",
+    "by": "The Christian Science Monitor, 1992"
+   },
+   {
+    "title": "Philips CD-i",
+    "url": "https://interfacemuseum.com/exhibits/philips-cdi/",
+    "by": "HCI Museum"
+   },
+   {
     "title": "CD-i",
     "url": "https://en.wikipedia.org/wiki/CD-i",
     "by": "Wikipedia"
@@ -1942,6 +2188,7 @@
    }
   ],
   "discontinued": "1994",
+  "price": "£299",
   "sold": {
    "millions": 0.1,
    "note": "in Europe"
@@ -1970,6 +2217,16 @@
     "title": "Amiga CD32 Engineering Change Release, 20 July 1993",
     "url": "https://amiga.net.au/files/Tech_Amiga/Commodore_AmigaCD32_Engineering_Change_Release_1993-07-20_ocr.pdf",
     "by": "Commodore"
+   },
+   {
+    "title": "Amiga Notes, Sound On Sound, September 1993",
+    "url": "https://www.muzines.co.uk/articles/amiga-notes/10728",
+    "by": "Sound On Sound, 1993"
+   },
+   {
+    "title": "Commodore announces the Amiga CD32 game console",
+    "url": "https://www.computinghistory.org.uk/det/15585/Commodore-announces-the-Amiga-CD32-game-console/",
+    "by": "The Centre for Computing History"
    },
    {
     "title": "Amiga CD32",
@@ -2032,6 +2289,16 @@
     "by": "The Visual Archive of the 3DO"
    },
    {
+    "title": "Most expensive videogame console (inflation-adjusted)",
+    "url": "https://www.guinnessworldrecords.com/world-records/496539-most-expensive-videogame-console-inflation-adjusted",
+    "by": "Guinness World Records"
+   },
+   {
+    "title": "3DO cuts price on multiplayer",
+    "url": "https://www.upi.com/Archives/1994/02/22/DO-cuts-price-on-multiplayer/1162761893200/",
+    "by": "UPI, 1994"
+   },
+   {
     "title": "3DO",
     "url": "https://en.wikipedia.org/wiki/3DO",
     "by": "Wikipedia"
@@ -2061,9 +2328,10 @@
    }
   ],
   "discontinued": "1996",
-  "price": "$249.95",
+  "price": "$249.99",
   "sold": {
-   "millions": 0.25
+   "millions": 0.125,
+   "note": "through 1995"
   },
   "specs": {
    "cpu": "Motorola 68000 at 13.3 MHz, and 2 RISC processors at 26.6 MHz",
@@ -2096,6 +2364,16 @@
     "title": "The Polygons of Another World: Atari Jaguar",
     "url": "https://fabiensanglard.net/another_world_polygons_Jaguar/",
     "by": "Fabien Sanglard"
+   },
+   {
+    "title": "Atari Corporation annual report for 1994, Form 10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/802019/0000802019-95-000003.txt",
+    "by": "Atari Corporation"
+   },
+   {
+    "title": "Atari Corporation annual report for 1995, Form 10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/802019/0000891618-96-000213.txt",
+    "by": "Atari Corporation"
    },
    {
     "title": "Atari Jaguar",
@@ -2158,6 +2436,16 @@
     "title": "Sega Saturn Architecture",
     "url": "https://www.copetti.org/writings/consoles/sega-saturn/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Sega Saturn",
+    "url": "https://sega.jp/history/hard/segasaturn/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Sega cuts Saturn price",
+    "url": "https://www.upi.com/Archives/1995/10/02/Sega-cuts-Saturn-price/9344812606400/",
+    "by": "UPI, 1995"
    },
    {
     "title": "Sega Saturn",
@@ -2239,6 +2527,16 @@
    {
     "title": "Sony Interactive Entertainment: business data and sales",
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation hardware launch dates and prices",
+    "url": "https://dengekionline.com/articles/56407/",
+    "by": "Dengeki Online"
+   },
+   {
+    "title": "Sony PlayStation sales reach 300,000",
+    "url": "https://www.upi.com/Archives/1995/10/30/Sony-PlayStation-sales-reach-300000/9048815029200",
+    "by": "UPI, 1995"
    },
    {
     "title": "PlayStation (console)",
@@ -2372,6 +2670,11 @@
     "by": "Nicole Branagan"
    },
    {
+    "title": "今日は何の日？ PC-FX20周年記念の日だよ！",
+    "url": "https://nlab.itmedia.co.jp/cont/articles/3240189/",
+    "by": "ねとらぼ"
+   },
+   {
     "title": "PC-FX",
     "url": "https://en.wikipedia.org/wiki/PC-FX",
     "by": "Wikipedia"
@@ -2422,6 +2725,16 @@
     "title": "Virtual Boy Architecture",
     "url": "https://www.copetti.org/writings/consoles/virtual-boy/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo Virtual Boy puts you inside the game",
+    "url": "https://www.spokesman.com/stories/1995/aug/30/nintendo-virtual-boy-puts-you-inside-the-game/",
+    "by": "The Spokesman-Review, 1995"
+   },
+   {
+    "title": "任天堂「バーチャルボーイ」が本日7月21日で生誕26周年",
+    "url": "https://game.watch.impress.co.jp/docs/news/1339453.html",
+    "by": "GAME Watch"
    },
    {
     "title": "Virtual Boy",
@@ -2520,14 +2833,6 @@
    "controls": "Analog stick, D-pad, A, B, four C buttons, L, R, Z trigger and Start; Rumble Pak add-on"
   },
   "ramBytes": 4194304,
-  "models": [
-   {
-    "name": "64DD disk add-on",
-    "year": 1999,
-    "note": "Writable 64 MB disks, a real-time clock and the 4 MB Expansion Pak in the box. Sold only in Japan.",
-    "photo": "64dd"
-   }
-  ],
   "lessons": [
    "texture-filtering",
    "anti-aliasing",
@@ -2542,13 +2847,23 @@
     "by": "Rodrigo Copetti"
    },
    {
-    "title": "Nintendo 64",
-    "url": "https://en.wikipedia.org/wiki/Nintendo_64",
-    "by": "Wikipedia"
+    "title": "Nintendo 64 U.S. sales at 460,000",
+    "url": "https://www.upi.com/Archives/1996/10/24/Nintendo-64-US-sales-at-460000/6046846129600/",
+    "by": "UPI, 1996"
    },
    {
-    "title": "64DD",
-    "url": "https://en.wikipedia.org/wiki/64DD",
+    "title": "任天堂、NINTENDO64の値下げを発表",
+    "url": "https://pc.watch.impress.co.jp/docs/article/970221/nintendo.htm",
+    "by": "PC Watch, 1997"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
+   },
+   {
+    "title": "Nintendo 64",
+    "url": "https://en.wikipedia.org/wiki/Nintendo_64",
     "by": "Wikipedia"
    }
   ],
@@ -2642,11 +2957,13 @@
   },
   "specs": {
    "cpu": "Sharp SM8521 at 10 MHz",
+   "memory": "9 KB RAM (1 KB of it in the processor), 16 KB video RAM",
    "display": "200 × 160 LCD, shades of gray, touchscreen",
    "sound": "2 waveform channels, noise, samples",
    "media": "ROM cartridge",
    "controls": "Touchscreen with stylus, D-pad and buttons"
   },
+  "ramBytes": 9216,
   "models": [
    {
     "name": "Game.com Pocket Pro",
@@ -2667,6 +2984,21 @@
     "title": "game.com Review",
     "url": "https://the-gadgeteer.com/1999/03/25/game_com_review/",
     "by": "The Gadgeteer, 1999"
+   },
+   {
+    "title": "Tiger's Game.com pounces",
+    "url": "https://www.gamespot.com/articles/tigers-gamecom-pounces/1100-2467650/",
+    "by": "GameSpot, 1997"
+   },
+   {
+    "title": "SM8521 data sheet",
+    "url": "https://jp.sharp/ic/datasheet/micon/pdf/sm8521.pdf",
+    "by": "Sharp"
+   },
+   {
+    "title": "Game.com driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/tiger/gamecom.cpp",
+    "by": "MAME"
    },
    {
     "title": "Game.com",
@@ -2698,7 +3030,7 @@
    }
   ],
   "discontinued": "2003",
-  "price": "$79.95",
+  "price": "$79.99",
   "sold": {
    "millions": 118.69,
    "note": "with the Game Boy"
@@ -2724,6 +3056,16 @@
     "title": "Game Boy / Color Architecture",
     "url": "https://www.copetti.org/writings/consoles/game-boy/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Gameboy Color review",
+    "url": "https://the-gadgeteer.com/1998/12/06/gameboy_color_review/",
+    "by": "The Gadgeteer, 1998"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
    },
    {
     "title": "Game Boy Color",
@@ -2755,7 +3097,7 @@
    }
   ],
   "discontinued": "2001",
-  "price": "¥29,000 / $199",
+  "price": "¥29,800 / $199",
   "sold": {
    "millions": 9.13
   },
@@ -2781,6 +3123,16 @@
     "title": "Dreamcast Architecture",
     "url": "https://www.copetti.org/writings/consoles/dreamcast/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Dreamcast",
+    "url": "https://sega.jp/history/hard/dreamcast/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Sega kicks off next-gen console wars",
+    "url": "https://money.cnn.com/1999/09/09/technology/dreamcast/",
+    "by": "CNNMoney, 1999"
    },
    {
     "title": "Dreamcast",
@@ -2850,6 +3202,16 @@
     "title": "A look back at the WonderSwan Color catalog (Japanese)",
     "url": "https://www.inside-games.jp/article/2021/06/27/133158.html",
     "by": "Inside Games"
+   },
+   {
+    "title": "やじうまPC Watch",
+    "url": "https://pc.watch.impress.co.jp/docs/article/yajiuma/9809_10.htm",
+    "by": "PC Watch, 1998"
+   },
+   {
+    "title": "ワンダースワンが発売された日",
+    "url": "https://www.famitsu.com/news/202303/04294502.html",
+    "by": "Famitsu"
    },
    {
     "title": "WonderSwan",
@@ -2991,6 +3353,16 @@
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
    },
    {
+    "title": "PlayStation hardware launch dates and prices",
+    "url": "https://dengekionline.com/articles/56407/",
+    "by": "Dengeki Online"
+   },
+   {
+    "title": "PlayStation 2 officially available across North America",
+    "url": "https://sony.mediaroom.com/2000-10-26-The-Biggest-Consumer-Electronics-Product-Launch-in-History-Is-Here-PlayStation-2-Computer-Entertainment-System-Officially-Available-Across-North-America",
+    "by": "Sony Computer Entertainment America, 2000"
+   },
+   {
     "title": "PlayStation 2",
     "url": "https://en.wikipedia.org/wiki/PlayStation_2",
     "by": "Wikipedia"
@@ -3074,7 +3446,7 @@
    }
   ],
   "discontinued": "2010",
-  "price": "$99.99",
+  "price": "$99.95",
   "sold": {
    "millions": 81.51
   },
@@ -3114,6 +3486,16 @@
     "title": "Game Boy Advance Architecture",
     "url": "https://www.copetti.org/writings/consoles/game-boy-advance/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Nintendo announces North American GBA launch details",
+    "url": "https://www.gamespot.com/articles/nintendo-announces-north-american-gba-launch-details/1100-2693383/",
+    "by": "GameSpot, 2001"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
    },
    {
     "title": "Game Boy Advance",
@@ -3194,6 +3576,21 @@
     "by": "Rodrigo Copetti"
    },
    {
+    "title": "任天堂「ゲームキューブ」発売価格は25,000円",
+    "url": "https://game.watch.impress.co.jp/docs/20010522/nintendo.htm",
+    "by": "GAME Watch, 2001"
+   },
+   {
+    "title": "Nintendo launches GameCube console system",
+    "url": "https://money.cnn.com/2001/11/16/technology/gamecube/index.htm",
+    "by": "CNNMoney, 2001"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
+   },
+   {
     "title": "GameCube",
     "url": "https://en.wikipedia.org/wiki/GameCube",
     "by": "Wikipedia"
@@ -3235,7 +3632,7 @@
    }
   ],
   "discontinued": "2006",
-  "price": "$299",
+  "price": "$299.99",
   "sold": {
    "millions": 24
   },
@@ -3263,6 +3660,21 @@
     "by": "Rodrigo Copetti"
    },
    {
+    "title": "Xbox manufacturing underway for Nov. 15 launch date",
+    "url": "https://news.microsoft.com/source/2001/09/21/xbox-manufacturing-underway-for-nov-15-launch-date/",
+    "by": "Microsoft, 2001"
+   },
+   {
+    "title": "Xbox hits stores in Japan",
+    "url": "https://news.microsoft.com/source/2002/02/21/xbox-hits-stores-in-japan/",
+    "by": "Microsoft, 2002"
+   },
+   {
+    "title": "Xbox goes on sale in the UK",
+    "url": "https://www.theguardian.com/technology/2002/mar/14/microsoftxbox.microsoft",
+    "by": "The Guardian, 2002"
+   },
+   {
     "title": "Xbox (console)",
     "url": "https://en.wikipedia.org/wiki/Xbox_(console)",
     "by": "Wikipedia"
@@ -3284,15 +3696,19 @@
    }
   ],
   "discontinued": "2005",
+  "price": "$299",
   "sold": {
-   "millions": 3
+   "millions": 3,
+   "note": "an estimate; Nokia had reported 1.3 million by the end of 2004"
   },
   "specs": {
    "cpu": "ARM920T at 104 MHz",
+   "memory": "16 MB RAM, about 10 MB free to a game",
    "display": "176 × 208 LCD, 4,096 colors",
    "media": "MultiMediaCard",
    "controls": "D-pad and a phone's number keys"
   },
+  "ramBytes": 16777216,
   "models": [
    {
     "name": "N-Gage QD",
@@ -3319,6 +3735,31 @@
     "title": "Nokia N-Gage specifications",
     "url": "https://www.gsmarena.com/nokia_n_gage-390.php",
     "by": "GSMArena"
+   },
+   {
+    "title": "Let the sales begin: Nokia N-Gage game deck sales to start",
+    "url": "https://globenewswire.com/news-release/2003/10/06/1847313/0/en/Let-the-sales-begin-Nokia-N-GageTM-game-deck-sales-to-start.html",
+    "by": "Nokia, 2003"
+   },
+   {
+    "title": "N-Gage pricing announced",
+    "url": "https://www.gamedeveloper.com/game-platforms/n-gage-pricing-announced",
+    "by": "Game Developer, 2003"
+   },
+   {
+    "title": "Nokia releases N-Gage sales data",
+    "url": "https://www.gamespot.com/articles/nokia-releases-n-gage-sales-data/1100-6117376/",
+    "by": "GameSpot, 2005"
+   },
+   {
+    "title": "Assigning some memory from disk C: to working memory",
+    "url": "https://allaboutsymbian.com/forum/thread/13636/",
+    "by": "All About Symbian forum"
+   },
+   {
+    "title": "Nokia N-Gage specifications",
+    "url": "https://www.phonemore.com/specs/nokia/n-gage/",
+    "by": "PhoneMore"
    },
    {
     "title": "N-Gage (device)",
@@ -3395,6 +3836,16 @@
     "title": "Nintendo DS Architecture",
     "url": "https://www.copetti.org/writings/consoles/nintendo-ds/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "ニンテンドーDSの発売日と価格",
+    "url": "https://www.inside-games.jp/article/2004/09/21/14741.html",
+    "by": "Inside Games, 2004"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
    },
    {
     "title": "Nintendo DS",
@@ -3512,6 +3963,11 @@
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
    },
    {
+    "title": "PSP set to release on March 24 across North America",
+    "url": "https://sony.mediaroom.com/2005-02-03-PSP-PlayStation-Portable-Set-to-Release-on-March-24-Across-North-America",
+    "by": "Sony Computer Entertainment America, 2005"
+   },
+   {
     "title": "PlayStation Portable",
     "url": "https://en.wikipedia.org/wiki/PlayStation_Portable",
     "by": "Wikipedia"
@@ -3582,6 +4038,21 @@
     "title": "Xbox 360 Architecture",
     "url": "https://www.copetti.org/writings/consoles/xbox-360/",
     "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "Microsoft announces Xbox 360 price for Europe and North America",
+    "url": "https://news.microsoft.com/source/2005/08/17/microsoft-announces-xbox-360-price-for-europe-and-north-america-starts-at-299-99-u-s-e299-99209-99/",
+    "by": "Microsoft, 2005"
+   },
+   {
+    "title": "The countdown begins: Xbox 360 to hit store shelves",
+    "url": "https://news.microsoft.com/source/2005/09/14/the-countdown-begins-xbox-360-to-hit-store-shelves-nov-22-in-north-america-dec-2-in-europe-and-dec-10-in-japan/",
+    "by": "Microsoft, 2005"
+   },
+   {
+    "title": "Xbox at E3 2014",
+    "url": "https://news.xbox.com/en-us/2014/06/09/events-e3-2014-recap/",
+    "by": "Microsoft, 2014"
    },
    {
     "title": "Xbox 360",
@@ -3674,6 +4145,16 @@
    {
     "title": "Sony Interactive Entertainment: business data and sales",
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation hardware launch dates and prices",
+    "url": "https://dengekionline.com/articles/56407/",
+    "by": "Dengeki Online"
+   },
+   {
+    "title": "PlayStation 3 launches in North America",
+    "url": "https://sony.mediaroom.com/2006-11-17-PlayStation-3-Launches-Next-Generation-of-Entertainment-in-North-America",
+    "by": "Sony Computer Entertainment America, 2006"
    },
    {
     "title": "PlayStation 3",
@@ -3809,6 +4290,21 @@
     "by": "Rodrigo Copetti"
    },
    {
+    "title": "Official Wii launch details",
+    "url": "http://www.nintendoworldreport.com/pr/12050/official-wii-launch-details",
+    "by": "Nintendo press release, 2006"
+   },
+   {
+    "title": "Nintendo: 25,000-yen Wii hitting Japan December 2",
+    "url": "https://www.gamespot.com/articles/nintendo-25000-yen-wii-hitting-japan-december-2/1100-6157573/",
+    "by": "GameSpot, 2006"
+   },
+   {
+    "title": "Historical data: consolidated sales transition by region",
+    "url": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+    "by": "Nintendo"
+   },
+   {
     "title": "Wii",
     "url": "https://en.wikipedia.org/wiki/Wii",
     "by": "Wikipedia"
@@ -3913,6 +4409,16 @@
     "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
    },
    {
+    "title": "「ニンテンドー3DS」発売日と価格のお知らせ",
+    "url": "https://www.nintendo.co.jp/ir/pdf/2010/100929.pdf",
+    "by": "Nintendo, 2010"
+   },
+   {
+    "title": "3DS in North America: March 27 for $249.99",
+    "url": "https://www.engadget.com/2011/01/19/nintendo-3ds-price-release-date/",
+    "by": "Engadget, 2011"
+   },
+   {
     "title": "Nintendo 3DS",
     "url": "https://en.wikipedia.org/wiki/Nintendo_3DS",
     "by": "Wikipedia"
@@ -4003,6 +4509,11 @@
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
    },
    {
+    "title": "PlayStation Vita launches February 22, 2012 in the United States",
+    "url": "https://sonyinteractive.com/en/press-releases/2011/playstationvita-launches-february-22-2012-in-the-united-states/",
+    "by": "Sony Computer Entertainment, 2011"
+   },
+   {
     "title": "PlayStation Vita",
     "url": "https://en.wikipedia.org/wiki/PlayStation_Vita",
     "by": "Wikipedia"
@@ -4032,7 +4543,7 @@
    }
   ],
   "discontinued": "2017",
-  "price": "$299 or $349",
+  "price": "$299.99 or $349.99",
   "sold": {
    "millions": 13.56
   },
@@ -4059,6 +4570,11 @@
    {
     "title": "Nintendo: dedicated video game sales units",
     "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Nintendo announces Nov. 18 launch date and details for the Wii U console",
+    "url": "https://www.nintendoworldreport.com/pr/31694/nintendo-announces-nov-18-launch-date-and-details-for-revolutionary-wii-u-console",
+    "by": "Nintendo press release, 2012"
    },
    {
     "title": "Wii U",
@@ -4183,6 +4699,16 @@
    {
     "title": "Sony Interactive Entertainment: business data and sales",
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
+   },
+   {
+    "title": "PlayStation hardware launch dates and prices",
+    "url": "https://dengekionline.com/articles/56407/",
+    "by": "Dengeki Online"
+   },
+   {
+    "title": "PlayStation 4 launches across the United States and Canada",
+    "url": "https://sony.mediaroom.com/2013-11-15-PlayStation-4-Launches-Across-the-United-States-and-Canada",
+    "by": "Sony Computer Entertainment, 2013"
    },
    {
     "title": "PlayStation 4",
@@ -4363,6 +4889,11 @@
     "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
    },
    {
+    "title": "Nintendo Switch to launch on March 3",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2017/170113.html",
+    "by": "Nintendo, 2017"
+   },
+   {
     "title": "Nintendo Switch",
     "url": "https://en.wikipedia.org/wiki/Nintendo_Switch",
     "by": "Wikipedia"
@@ -4504,6 +5035,11 @@
     "url": "https://sonyinteractive.com/en/our-company/business-data-sales/"
    },
    {
+    "title": "PlayStation 5 launches in November",
+    "url": "https://blog.playstation.com/2020/09/16/playstation-5-launches-in-november-starting-at-399-for-ps5-digital-edition-and-499-for-ps5-with-ultra-hd-blu-ray-disc-drive/",
+    "by": "PlayStation.Blog, 2020"
+   },
+   {
     "title": "PlayStation 5",
     "url": "https://en.wikipedia.org/wiki/PlayStation_5",
     "by": "Wikipedia"
@@ -4580,6 +5116,11 @@
     "url": "https://www.steamdeck.com/en/tech"
    },
    {
+    "title": "Valve's Steam Deck will go on sale February 25th",
+    "url": "https://www.engadget.com/valve-steam-deck-february-28th-183933216.html",
+    "by": "Engadget, 2022"
+   },
+   {
     "title": "Steam Deck",
     "url": "https://en.wikipedia.org/wiki/Steam_Deck",
     "by": "Wikipedia"
@@ -4597,7 +5138,7 @@
   "released": [
    {
     "region": "North America",
-    "date": "2022-04-19"
+    "date": "2022-04-18"
    }
   ],
   "price": "$179",
@@ -4624,6 +5165,16 @@
    {
     "title": "Playdate",
     "url": "https://play.date/"
+   },
+   {
+    "title": "Panic's Playdate handheld will be available for pre-order on July 29th",
+    "url": "https://www.engadget.com/playdate-pre-order-170055510.html",
+    "by": "Engadget, 2021"
+   },
+   {
+    "title": "First Playdate orders begin shipping today",
+    "url": "https://www.engadget.com/playdate-group-one-orders-shipping-174813662.html",
+    "by": "Engadget, 2022"
    },
    {
     "title": "Playdate (console)",
@@ -4688,6 +5239,11 @@
    {
     "title": "Nintendo: dedicated video game sales units",
     "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+   },
+   {
+    "title": "Nintendo Switch 2 to be released on June 5, 2025",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2025/250402.html",
+    "by": "Nintendo, 2025"
    },
    {
     "title": "Nintendo Switch 2",
@@ -4787,6 +5343,11 @@
     "by": "Valve"
    },
    {
+    "title": "Valve's Steam Machine starts at $1,049 with 512GB storage and no controller",
+    "url": "https://www.engadget.com/2199144/valve-steam-machine-starts-at-1049-with-512gb-storage-and-no-controller/",
+    "by": "Engadget, 2026"
+   },
+   {
     "title": "Steam Machine",
     "url": "https://en.wikipedia.org/wiki/Steam_Machine",
     "by": "Wikipedia"
@@ -4795,6 +5356,754 @@
     "title": "Steam Controller (second generation)",
     "url": "https://en.wikipedia.org/wiki/Steam_Controller_(2nd_generation)",
     "by": "Wikipedia"
+   }
+  ]
+ },
+ {
+  "slug": "famicom-disk-system",
+  "name": "Famicom Disk System",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "nes",
+  "generation": 3,
+  "tagline": "A disk drive that made games bigger, saveable and rewritable.",
+  "text": "Cartridge memory was small and expensive. The Disk System loaded games from magnetic ==disk cards== that held about three times as much as a typical cartridge of its day, kept the player's saves, and could be rewritten with another game at a shop for 500 yen. The cost came in loading time and in turning the card over halfway through some games. The Legend of Zelda started here.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1986-02-21"
+   }
+  ],
+  "price": "¥15,000",
+  "sold": {
+   "millions": 4.44,
+   "note": "from 1986 to 2003, as a museum records it"
+  },
+  "specs": {
+   "media": "Disk Card, two sides",
+   "sound": "Adds a sound source of its own",
+   "storage": "Saves written to the disk"
+  },
+  "lessons": [
+   "save-games",
+   "async-asset-loading",
+   "creative-constraints"
+  ],
+  "refs": [
+   {
+    "title": "Disk System",
+    "url": "https://www.nintendo.com/jp/famicom/hardware/disksystem.html",
+    "by": "Nintendo"
+   },
+   {
+    "title": "「ゼルダの伝説」発売40周年: the Disk System remembered",
+    "url": "https://game.watch.impress.co.jp/docs/kikaku/2086758.html",
+    "by": "GAME Watch"
+   },
+   {
+    "title": "【今日は何の日？】ファミコン ディスクシステムが発売された日",
+    "url": "https://www.famitsu.com/news/202002/21193097.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "Nintendo Famicom Disk System",
+    "url": "https://computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System",
+    "by": "The Centre for Computing History"
+   }
+  ]
+ },
+ {
+  "slug": "sega-cd",
+  "name": "Sega CD",
+  "alsoCalled": "Mega-CD",
+  "maker": "Sega",
+  "kind": "addon",
+  "plugsInto": "genesis",
+  "generation": 4,
+  "tagline": "A CD drive with a processor of its own for the Genesis.",
+  "text": "Cartridges had little room for video or recorded music. The Sega CD added a ==CD drive== and, unlike a plain drive, a second processor and hardware that could scale and rotate pictures, which the Genesis lacked. Developers got space for animated openings and long adventures, and had to plan around a disc that is slow to seek.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1991-12-12"
+   },
+   {
+    "region": "North America",
+    "date": "1992"
+   }
+  ],
+  "price": "¥49,800 / $300",
+  "specs": {
+   "cpu": "A second Motorola 68000 at 12.5 MHz",
+   "graphics": "Adds hardware scaling and rotation",
+   "memory": "768 KB for programs, pictures and sound, and 64 KB for samples",
+   "sound": "Eight-channel stereo sample playback and CD audio",
+   "media": "CD-ROM"
+  },
+  "lessons": [
+   "async-asset-loading",
+   "mode-7",
+   "chunk-streaming"
+  ],
+  "refs": [
+   {
+    "title": "メガCD (Mega-CD)",
+    "url": "https://sega.jp/history/hard/mega-cd/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Get Out Your Earplugs!",
+    "url": "https://www.newsweek.com/get-out-your-earplugs-196732",
+    "by": "Newsweek"
+   }
+  ]
+ },
+ {
+  "slug": "32x",
+  "name": "32X",
+  "alsoCalled": "Super 32X",
+  "maker": "Sega",
+  "kind": "addon",
+  "plugsInto": "genesis",
+  "generation": 4,
+  "tagline": "Two 32-bit processors plugged into the Genesis cartridge slot.",
+  "text": "Sega wanted 3D from the machine people already owned. The 32X sat in the cartridge slot and added two ==SH2 processors==, its own picture memory and 32,768 colors, enough for polygon graphics with no special chip in the cartridge. It reached shops in the same weeks as the Saturn in Japan, and studios got a new target with a short life.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1994-11-21"
+   },
+   {
+    "region": "Japan",
+    "date": "1994-12-03"
+   }
+  ],
+  "price": "¥16,800 / under $160",
+  "specs": {
+   "cpu": "Two Hitachi SH2 at 23 MHz",
+   "graphics": "32,768 colors and software polygons",
+   "memory": "256 KB",
+   "video": "256 KB",
+   "sound": "PWM channels",
+   "media": "Cartridge, on top of the Genesis"
+  },
+  "lessons": [
+   "rasterization",
+   "hardware-generations",
+   "frame-budget"
+  ],
+  "refs": [
+   {
+    "title": "スーパー32X (Super 32X)",
+    "url": "https://sega.jp/history/hard/super32x/index.html",
+    "by": "Sega"
+   },
+   {
+    "title": "Sega unleashes arcade power for the home, 21 November 1994",
+    "url": "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home",
+    "by": "Sega press release, at Sega Retro"
+   }
+  ]
+ },
+ {
+  "slug": "satellaview",
+  "name": "Satellaview",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "snes",
+  "generation": 4,
+  "tagline": "Games sent by satellite, some playable only while the show was on air.",
+  "text": "A cartridge is fixed the day it is made. The Satellaview let a Super Famicom receive games and magazine shows from a ==satellite broadcast==, with a radio station as the partner. Some games followed a live voice track and could be played only during their time slot, so designers built events that everyone shared and that could not be replayed later.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1995-04"
+   }
+  ],
+  "price": "About ¥14,000 announced; ¥18,000 with shipping",
+  "specs": {
+   "memory": "512 KB of added RAM",
+   "media": "Satellite broadcast, saved to a memory pack",
+   "storage": "Memory pack in the BS-X cartridge"
+  },
+  "lessons": [
+   "reward-schedules",
+   "narrative-pacing-and-framing",
+   "save-games"
+  ],
+  "refs": [
+   {
+    "title": "『スーパーファミコンアワー』放送開始から30周年",
+    "url": "https://www.famitsu.com/article/202504/40259",
+    "by": "Famitsu"
+   },
+   {
+    "title": "NEXT Generation, May 1995: a preview of the Satellaview",
+    "url": "https://krokodyl.github.io/post/2023/11/satellaview-article",
+    "by": "Krokodyl, reprinting the article"
+   }
+  ]
+ },
+ {
+  "slug": "nintendo-64dd",
+  "name": "64DD",
+  "maker": "Nintendo",
+  "kind": "addon",
+  "plugsInto": "nintendo-64",
+  "generation": 5,
+  "tagline": "A writable disk drive under the Nintendo 64, sold in Japan by subscription.",
+  "text": "A cartridge could save only a little, and a CD could save nothing. The 64DD read magnetic disks of about ==64 MB== that games could also write to, which suits tools for drawing and building. In Japan it came as part of the Randnet online service, paid monthly. It arrived after numerous delays.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1999-12-01"
+   }
+  ],
+  "price": "¥3,300 a month with a Nintendo 64, through Randnet",
+  "specs": {
+   "memory": "The 4 MB Expansion Pak for the console came in the box",
+   "media": "Magnetic disk of about 64 MB",
+   "storage": "Part of each disk is writable. The drive also has a real-time clock"
+  },
+  "lessons": [
+   "save-games",
+   "chunk-streaming",
+   "scope-and-cutting"
+  ],
+  "refs": [
+   {
+    "title": "ランドネットDDサービス開始のお知らせ, 20 October 1999",
+    "url": "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html",
+    "by": "Randnet DD, at Nintendo"
+   },
+   {
+    "title": "月額3,300円のネット接続／ゲームサービスで「NINTENDO64」無償提供",
+    "url": "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm",
+    "by": "INTERNET Watch"
+   },
+   {
+    "title": "64DD",
+    "url": "https://n64brew.dev/wiki/64DD",
+    "by": "N64brew Wiki"
+   },
+   {
+    "title": "Nintendo 64 Architecture",
+    "url": "https://www.copetti.org/writings/consoles/nintendo-64/",
+    "by": "Rodrigo Copetti"
+   },
+   {
+    "title": "64DD, at Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/64DD",
+    "by": "Wikipedia"
+   }
+  ]
+ },
+ {
+  "slug": "coleco-telstar",
+  "name": "Coleco Telstar",
+  "maker": "Coleco",
+  "kind": "home",
+  "generation": 1,
+  "tagline": "A cheap Pong box that a toy company sold by the million.",
+  "text": "Coleco built the Telstar around one ==off-the-shelf game chip== that already played tennis, hockey and handball, added two dials and difficulty switches, and sold it cheaply. Buying the chip made production quick and simple. It also tied Coleco to its supplier, and that chip ran short in 1977.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1976"
+   }
+  ],
+  "price": "$70 to $80 announced; about $50 in shops by July 1976",
+  "sold": {
+   "millions": 1.0,
+   "note": "black-and-white units shipped May to December 1976, from Coleco's annual report"
+  },
+  "specs": {
+   "cpu": "None. General Instrument AY-3-8500 game chip",
+   "graphics": "Paddles, ball and on-screen score",
+   "sound": "Three ball sounds",
+   "media": "Built-in games",
+   "controls": "Two paddle dials, with switches for game and skill"
+  },
+  "models": [
+   {
+    "name": "Telstar Arcade",
+    "year": 1977,
+    "note": "A triangular programmable version at a $99 list price. One cartridge held tennis, a pistol quick draw and a road race.",
+    "photo": "coleco-telstar-arcade"
+   }
+  ],
+  "lessons": [
+   "first-video-games",
+   "arcade-hardware",
+   "core-loop-and-verbs"
+  ],
+  "refs": [
+   {
+    "title": "Television Digest, 1976 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1976%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1976"
+   },
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
+    "title": "Coleco Telstar",
+    "url": "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/",
+    "by": "HomeComputerMuseum"
+   }
+  ]
+ },
+ {
+  "slug": "bally-astrocade",
+  "name": "Bally Professional Arcade",
+  "alsoCalled": "Astrocade, Bally Home Library Computer",
+  "maker": "Bally",
+  "kind": "home",
+  "generation": 2,
+  "tagline": "A console with a keypad, sold as the start of a home computer.",
+  "text": "In 1977 the line between a game console and a computer was open. Bally built a console with pistol-grip controls and a ==built-in keypad== that worked as a calculator, and promised an upgrade into a computer. A BASIC cartridge followed, so owners could write their own programs in a machine with very little memory, all of it shared with the picture.",
+  "released": [
+   {
+    "region": "North America",
+    "date": "1978"
+   }
+  ],
+  "price": "$299",
+  "specs": {
+   "cpu": "Zilog Z80 at 1.79 MHz",
+   "memory": "4 KB of RAM, which also holds the picture",
+   "media": "ROM cartridge of up to 8 KB",
+   "controls": "Four pistol-grip controls and a keypad on the console"
+  },
+  "ramBytes": 4096,
+  "lessons": [
+   "hardware-generations",
+   "creative-constraints"
+  ],
+  "refs": [
+   {
+    "title": "Television Digest, 1977 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1977"
+   },
+   {
+    "title": "Television Digest, 1978 volume",
+    "url": "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics",
+    "by": "Television Digest, 1978"
+   },
+   {
+    "title": "Bally Astrocade home driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "epoch-cassette-vision",
+  "name": "Cassette Vision",
+  "maker": "Epoch",
+  "kind": "home",
+  "generation": 2,
+  "tagline": "Japan's early cartridge leader, with the processor inside each cartridge.",
+  "text": "Imported consoles were expensive in Japan. Epoch sold a machine for 13,500 yen whose ==cartridges carried a programmed microcontroller==, so the console itself had little to do and each game brought its own brain. The knobs and buttons were fixed to the body. It led the Japanese market until the Famicom arrived.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1981-07-30"
+   }
+  ],
+  "price": "¥13,500",
+  "sold": {
+   "millions": 0.4,
+   "note": "in its first year"
+  },
+  "specs": {
+   "cpu": "In the cartridge: each game has its own microcontroller",
+   "media": "Cartridge with a programmed microcontroller",
+   "controls": "Knobs and buttons built into the console"
+  },
+  "lessons": [
+   "arcade-hardware",
+   "hardware-generations",
+   "tiles-and-sprites"
+  ],
+  "refs": [
+   {
+    "title": "【今日は何の日？】カセットビジョンが発売された日 (2022)",
+    "url": "https://www.famitsu.com/news/202207/30269978.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "ニッポンのゲーム37年史を学ぼう！",
+    "url": "https://www.nippon.com/ja/views/b00108/?pnum=2",
+    "by": "nippon.com"
+   },
+   {
+    "title": "The Japanese Console You Maybe Haven't Heard Of",
+    "url": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of",
+    "by": "Hackaday"
+   }
+  ]
+ },
+ {
+  "slug": "super-cassette-vision",
+  "name": "Super Cassette Vision",
+  "maker": "Epoch",
+  "kind": "home",
+  "generation": 3,
+  "tagline": "Epoch's answer to the Famicom, with sprites and saves on cartridge.",
+  "text": "The Famicom raised what players expected. Epoch moved to a conventional ==8-bit processor== with up to 128 sprites and controllers that had a joystick. Some cartridges added memory, and a battery to keep saves. Its sound and background graphics stayed behind its rivals.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1984-07-17"
+   }
+  ],
+  "sold": {
+   "millions": 0.3,
+   "note": "about, as a museum records it"
+  },
+  "specs": {
+   "cpu": "NEC 8-bit microcontroller",
+   "graphics": "Up to 128 sprites",
+   "memory": "4 KB, more on some cartridges",
+   "media": "ROM cartridge, some with battery saves",
+   "controls": "Two wired controllers and a number pad on the console"
+  },
+  "ramBytes": 4096,
+  "lessons": [
+   "tiles-and-sprites",
+   "hardware-generations",
+   "save-games"
+  ],
+  "refs": [
+   {
+    "title": "Super Cassette Vision",
+    "url": "https://computinghistory.org.uk/det/67123/Super-Cassette-Vision",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "【今日は何の日？】カセットビジョンが発売された日 (2022)",
+    "url": "https://www.famitsu.com/news/202207/30269978.html",
+    "by": "Famitsu"
+   },
+   {
+    "title": "The Japanese Console You Maybe Haven't Heard Of",
+    "url": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of",
+    "by": "Hackaday"
+   }
+  ]
+ },
+ {
+  "slug": "watara-supervision",
+  "name": "Watara Supervision",
+  "maker": "Watara",
+  "kind": "handheld",
+  "generation": 4,
+  "tagline": "A budget handheld aimed straight at the Game Boy.",
+  "text": "The Game Boy set the price of playing on the move, and Watara set out to beat it on ==price==. The Supervision had a monochrome screen of 160 by 160, as wide as its rival's and a little taller, and a body that tilts in the middle. It did not catch the Game Boy: a low price is only one of the things players weigh.",
+  "released": [
+   {
+    "region": "First release",
+    "date": "1992"
+   }
+  ],
+  "specs": {
+   "cpu": "WDC 65C02 at 4 MHz",
+   "memory": "8 KB",
+   "video": "8 KB",
+   "display": "160×160 monochrome LCD",
+   "media": "Cartridge"
+  },
+  "ramBytes": 8192,
+  "lessons": [
+   "hardware-limits-as-creative-catalysts",
+   "value-grouping"
+  ],
+  "refs": [
+   {
+    "title": "Watara Supervision",
+    "url": "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205",
+    "by": "HomeComputerMuseum"
+   },
+   {
+    "title": "Supervision driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "casio-loopy",
+  "name": "Casio Loopy",
+  "alsoCalled": "My Seal Computer SV-100",
+  "maker": "Casio",
+  "kind": "home",
+  "generation": 5,
+  "tagline": "A 32-bit console with a sticker printer, made for girls.",
+  "text": "Casio looked for players the big 3D machines were not courting. The Loopy was marketed to girls and built a ==color sticker printer== into the console, so a session ended with something to keep. An extra unit, the Magical Shop, printed stickers from video. The reward could leave the screen, but the console was judged a failure: guessing what an audience wants is risky.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1995-10"
+   }
+  ],
+  "price": "¥25,000",
+  "specs": {
+   "cpu": "Hitachi SH-1, 32-bit, 16 MHz",
+   "memory": "512 KB",
+   "video": "128 KB",
+   "sound": "Sample playback",
+   "media": "ROM cartridge",
+   "controls": "One port, for a pad or a mouse"
+  },
+  "ramBytes": 524288,
+  "lessons": [
+   "player-motivation-sdt",
+   "reward-schedules",
+   "hardware-generations"
+  ],
+  "refs": [
+   {
+    "title": "Casio Loopy",
+    "url": "https://www.computinghistory.org.uk/det/46785/Casio-Loopy",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "In the Loopy: the story of Casio's crazy 90s console",
+    "url": "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console",
+    "by": "Eurogamer"
+   },
+   {
+    "title": "Casio Loopy driver",
+    "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp",
+    "by": "MAME"
+   }
+  ]
+ },
+ {
+  "slug": "playdia",
+  "name": "Playdia",
+  "maker": "Bandai",
+  "kind": "home",
+  "generation": 5,
+  "tagline": "A CD player for children, with a wireless pad and interactive anime.",
+  "text": "Young children do not need fast 3D. Bandai sold a CD machine for ==interactive video==: quizzes, picture books and stories with characters from popular anime and hero shows, controlled with one infrared pad that stores in the console. Choosing between video clips is easy to learn, and offers little to master.",
+  "released": [
+   {
+    "region": "Japan",
+    "date": "1994-09-23"
+   }
+  ],
+  "specs": {
+   "media": "CD-ROM",
+   "controls": "One infrared wireless pad"
+  },
+  "lessons": [
+   "branching-structures",
+   "onboarding-tutorials"
+  ],
+  "refs": [
+   {
+    "title": "Bandai Playdia",
+    "url": "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/",
+    "by": "The Centre for Computing History"
+   },
+   {
+    "title": "Game Over: Playdia",
+    "url": "https://retrohandhelds.gg/game-over-playdia/",
+    "by": "Retro Handhelds"
+   }
+  ]
+ },
+ {
+  "slug": "zeebo",
+  "name": "Zeebo",
+  "maker": "Tectoy and Qualcomm",
+  "kind": "home",
+  "generation": 7,
+  "tagline": "A Brazilian console with no discs: games came over the phone network.",
+  "text": "Where piracy was common and imported consoles were very expensive, Tectoy sold a box built from ==mobile phone parts== that downloaded games over 3G and kept them on the machine. The team designed it around a chip that was not ready in time and shipped with a weaker one, which a former Tectoy manager says left 3D games short. Plan for the hardware you will ship.",
+  "released": [
+   {
+    "region": "Brazil",
+    "date": "2009-05-25"
+   }
+  ],
+  "price": "R$499",
+  "specs": {
+   "cpu": "Qualcomm mobile-phone chip with an ARM core at 528 MHz, as reported before launch",
+   "memory": "160 MB, as reported before launch",
+   "media": "Downloads over 3G",
+   "storage": "1 GB inside the console"
+  },
+  "lessons": [
+   "frame-budget",
+   "cpu-vs-gpu-bound",
+   "scope-and-cutting"
+  ],
+  "refs": [
+   {
+    "title": "Zeebo, console da Tectoy, é lançado no Rio de Janeiro",
+    "url": "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/",
+    "by": "Tela Viva"
+   },
+   {
+    "title": "Relembre a história do Zeebo",
+    "url": "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/amp/",
+    "by": "Hardware.com.br"
+   },
+   {
+    "title": "More details of Tectoy's Zeebo 3G gaming console emerge",
+    "url": "https://www.engadget.com/2008/11/16/more-details-of-tectoys-zeebo-3g-gaming-console-emerge/",
+    "by": "Engadget, 2008"
+   },
+   {
+    "title": "GDC: Zeebo announces console launch",
+    "url": "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-",
+    "by": "Game Developer"
+   }
+  ]
+ },
+ {
+  "slug": "legion-go",
+  "name": "Lenovo Legion Go",
+  "maker": "Lenovo",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "A Windows handheld with an 8.8-inch screen and controllers that come off.",
+  "text": "A handheld PC runs games made for a desk. Lenovo gave the Legion Go a large ==144 Hz screen== and controllers that detach, one of which can act like a mouse for shooters. The same panel runs from 1600p down to 800p, so text and menus have to stay readable across that whole range on an 8.8-inch screen.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "2023-10"
+   },
+   {
+    "region": "Europe",
+    "date": "2023-11"
+   }
+  ],
+  "price": "From $699",
+  "specs": {
+   "cpu": "AMD Ryzen Z1 series, up to Z1 Extreme",
+   "graphics": "AMD Radeon",
+   "memory": "Up to 16 GB",
+   "display": "8.8-inch 2560×1600 touch screen, 144 Hz",
+   "storage": "Up to 1 TB and a microSD slot",
+   "controls": "Detachable controllers and a touchpad"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "remappable-controls",
+   "render-scale",
+   "readable-text"
+  ],
+  "refs": [
+   {
+    "title": "Lenovo unveils a new Legion gaming handheld",
+    "url": "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/",
+    "by": "Lenovo"
+   },
+   {
+    "title": "Lenovo Legion Go hands-on",
+    "url": "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html",
+    "by": "Engadget"
+   }
+  ]
+ },
+ {
+  "slug": "msi-claw",
+  "name": "MSI Claw",
+  "maker": "MSI",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "The first Windows gaming handheld built on an Intel Core Ultra chip.",
+  "text": "Its main rivals ran on AMD chips. MSI put an ==Intel Core Ultra== processor and Arc graphics behind a 7-inch 120 Hz screen. For developers it is one more reason not to assume a single GPU vendor on a handheld: test upscalers, shader compilation and controller input on both.",
+  "released": [
+   {
+    "region": "United States",
+    "date": "2024-03-08"
+   }
+  ],
+  "price": "From $699",
+  "specs": {
+   "cpu": "Intel Core Ultra 5 135H or Core Ultra 7 155H",
+   "graphics": "Intel Arc",
+   "memory": "16 GB",
+   "display": "7-inch 1920×1080 touch screen, 120 Hz",
+   "storage": "512 GB or 1 TB",
+   "controls": "Built-in gamepad and touch screen"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "upscaling",
+   "shader-compilation-hitches",
+   "frame-pacing"
+  ],
+  "refs": [
+   {
+    "title": "MSI's new Steam Deck challenger",
+    "url": "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/",
+    "by": "GameSpot"
+   },
+   {
+    "title": "MSI's new Claw handheld goes head to head with Lenovo and Asus",
+    "url": "https://pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700",
+    "by": "PC Gamer"
+   },
+   {
+    "title": "MSI Claw A1M lands at retail in USA",
+    "url": "https://techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa",
+    "by": "TechPowerUp"
+   }
+  ]
+ },
+ {
+  "slug": "ayaneo-3",
+  "name": "AYANEO 3",
+  "maker": "AYANEO",
+  "kind": "handheld",
+  "generation": 9,
+  "tagline": "A crowdfunded handheld PC whose controls can be swapped.",
+  "text": "AYANEO sold its first Windows handheld through crowdfunding in 2021. The AYANEO 3 lets the player ==swap the control modules==, including a six-button set and a touchpad, or mount them upside down. A game on it cannot assume where the stick or the buttons are.",
+  "released": [
+   {
+    "region": "Crowdfunding, worldwide",
+    "date": "2025"
+   }
+  ],
+  "price": "From $899 ($699 for early backers)",
+  "specs": {
+   "cpu": "AMD Ryzen 7 8840U or Ryzen AI 9 HX 370",
+   "graphics": "AMD Radeon",
+   "memory": "16 to 64 GB",
+   "display": "7-inch OLED at 144 Hz or LCD at 120 Hz",
+   "storage": "512 GB and up",
+   "controls": "Swappable modules: sticks, D-pad, touchpad or six buttons"
+  },
+  "ramBytes": 17179869184,
+  "lessons": [
+   "remappable-controls",
+   "input-actions",
+   "upscaling"
+  ],
+  "refs": [
+   {
+    "title": "Ayaneo 3 starts at $699",
+    "url": "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699",
+    "by": "Tom's Hardware"
+   },
+   {
+    "title": "The Ayaneo 3 portable is here with the first modular control",
+    "url": "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you",
+    "by": "TechRadar"
+   },
+   {
+    "title": "AYA NEO surpasses its crowdfunding goal",
+    "url": "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814",
+    "by": "International Business Times"
    }
   ]
  }

@@ -200,11 +200,16 @@ def photo_credit(key, where):
 model_photos = set()
 case_titles = {k["title"] for k in cases}
 console_sources = []
+hosts = {c["slug"] for c in consoles if c.get("kind") != "addon"}
 for c in consoles:
     where = f"data/consoles.json: {c['slug']}"
     for field in ("name", "maker", "tagline", "text", "released", "specs", "lessons", "refs"):
         assert c.get(field), f"{where} missing {field}"
-    assert c["kind"] in ("home", "handheld", "hybrid"), f"{where}: unknown kind {c['kind']}"
+    assert c["kind"] in ("home", "handheld", "hybrid", "addon"), f"{where}: unknown kind {c['kind']}"
+    if c["kind"] == "addon":
+        assert c.get("plugsInto") in hosts, f"{where}: plugsInto has to name the console the add-on plugs into"
+    else:
+        assert "plugsInto" not in c, f"{where}: only an add-on has plugsInto"
     assert not set(c["lessons"]) - slugs, f"{where}: unknown lessons {set(c['lessons']) - slugs}"
     assert any("wikipedia.org" not in r["url"] for r in c["refs"]), f"{where}: add a source besides Wikipedia"
     c["photo"] = photo_credit(c["slug"], where)

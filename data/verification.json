@@ -20125,5 +20125,1001 @@
   "final": "https://www.comp.nus.edu.sg/~bleong/hydra/related/baughman01cheatproof.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://www.csmonitor.com/1982/0524/052434.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.csmonitor.com/1982/0524/052434.html",
+  "blocked": false,
+  "page_title": "Computerized games hit profits jackpot for Mattel company\n - CSMonitor.com"
+ },
+ "https://www.upi.com/Archives/1983/02/01/Video-game-business-revives-Rug-City/4279412923600/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1983/02/01/Video-game-business-revives-Rug-City/4279412923600/",
+  "blocked": true
+ },
+ "https://dengekionline.com/article/202411/24004": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dengekionline.com/article/202411/24004",
+  "blocked": false,
+  "page_title": "熾烈なゲームハード競争においてバンダイはどう挑戦してきたのか？ その足跡を振り返る【佐藤辰男の連載コラム：おもちゃとゲームの100年史】 - 電撃オンライン"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1976%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1976%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1979%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1979%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1984%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1984%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://sega.jp/history/hard/sg1000/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/sg1000/index.html",
+  "blocked": true
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1977%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1975%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1975%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://www.famitsu.com/news/202307/15309235.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202307/15309235.html",
+  "blocked": false,
+  "page_title": "ファミコンが発売40周年。『スーパーマリオ』や『ドラクエ』『FF』など、数々の人気のシリーズを生み、ゲーム機を世に根付かせた偉大なゲームハード【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/ir/en/finance/historical_data/index.html",
+  "blocked": false,
+  "page_title": "IR Information : Historical Data"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1972%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1972%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1986%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1986%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://sega.jp/history/hard/segamark3/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/segamark3/index.html",
+  "blocked": true
+ },
+ "https://sega.jp/history/hard/mastersystem/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/mastersystem/index.html",
+  "blocked": true
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1982%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://archive.org/details/atari-corp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/atari-corp",
+  "blocked": false,
+  "page_title": "Atari Corporation Prospectus and Form S-1 : Atari Corporation : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1989%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://www.upi.com/Archives/1991/12/02/Computer-games-complex-and-brightly-colored/6508691650000/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1991/12/02/Computer-games-complex-and-brightly-colored/6508691650000/",
+  "blocked": true
+ },
+ "https://sega.jp/history/hard/megadrive/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/megadrive/index.html",
+  "blocked": true
+ },
+ "https://www.upi.com/Archives/1991/06/03/Nintendo-joined-the-chase-for-the-more-sophisticated-video/2372675921600/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1991/06/03/Nintendo-joined-the-chase-for-the-more-sophisticated-video/2372675921600/",
+  "blocked": true
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1990%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1990%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://www.csmonitor.com/1992/0218/18121.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.csmonitor.com/1992/0218/18121.html",
+  "blocked": false,
+  "page_title": "&#039;Interactive&#039; Video Expands Scope\n - CSMonitor.com"
+ },
+ "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/television-digest-with-consumer-electronics/1978%20Television%20Digest%20with%20Consumer%20Electronics",
+  "blocked": false,
+  "page_title": "Television Digest With Consumer Electronics - video games and computers : Free Download, Borrow, and Streaming : Interne"
+ },
+ "https://interfacemuseum.com/exhibits/philips-cdi/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://interfacemuseum.com/exhibits/philips-cdi/",
+  "blocked": false,
+  "page_title": "Philips CD-i — HCI Museum"
+ },
+ "https://archive.org/details/Digital_Press_Issue_01_1991-09_Santulli_Joe_US": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/Digital_Press_Issue_01_1991-09_Santulli_Joe_US",
+  "blocked": false,
+  "page_title": "Digital Press - Issue 01 (1991-09)(Santulli, Joe)(US) : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://www.famitsu.com/article/202611/94190": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/article/202611/94190",
+  "blocked": false,
+  "page_title": "スーパーファミコンが発売された日。現代でも続く名作シリーズを数多く生み出した16ビットマシン。LRボタンの存在がゲームの新時代を開いた【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://sega.jp/history/hard/gamegear/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/gamegear/index.html",
+  "blocked": true
+ },
+ "https://www.upi.com/Archives/1994/02/22/DO-cuts-price-on-multiplayer/1162761893200/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1994/02/22/DO-cuts-price-on-multiplayer/1162761893200/",
+  "blocked": true
+ },
+ "https://www.sec.gov/Archives/edgar/data/802019/0000802019-95-000003.txt": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sec.gov/Archives/edgar/data/802019/0000802019-95-000003.txt",
+  "blocked": true
+ },
+ "https://www.sec.gov/Archives/edgar/data/802019/0000891618-96-000213.txt": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.sec.gov/Archives/edgar/data/802019/0000891618-96-000213.txt",
+  "blocked": true
+ },
+ "https://www.upi.com/Archives/1995/10/02/Sega-cuts-Saturn-price/9344812606400/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1995/10/02/Sega-cuts-Saturn-price/9344812606400/",
+  "blocked": true
+ },
+ "https://archive.org/details/AtariCorporationAnnualReport1991": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/AtariCorporationAnnualReport1991",
+  "blocked": false,
+  "page_title": "Atari Corporation Annual Report 1991 : Atari Corporation : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://www.guinnessworldrecords.com/world-records/496539-most-expensive-videogame-console-inflation-adjusted": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.guinnessworldrecords.com/world-records/496539-most-expensive-videogame-console-inflation-adjusted",
+  "blocked": false,
+  "page_title": "Most expensive videogame console (inflation-adjusted) | Guinness World Records"
+ },
+ "https://www.upi.com/Archives/1995/10/30/Sony-PlayStation-sales-reach-300000/9048815029200": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1995/10/30/Sony-PlayStation-sales-reach-300000/9048815029200",
+  "blocked": true
+ },
+ "https://famicoms.net/blog-entry-4408.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://famicoms.net/blog-entry-4408.html",
+  "blocked": false,
+  "page_title": "ネオジオ、7月1日を「発売日」でなく「一般販売が開始した日」とされる理由 | ファミコンのネタ!!"
+ },
+ "https://game.watch.impress.co.jp/docs/kikaku/1634927.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/kikaku/1634927.html",
+  "blocked": false,
+  "page_title": "「PCエンジン」生誕37周年！ カートリッジではなくHuCARDを採用。コンシューマ機世界初のCD-ROMにも対応 - GAME Watch"
+ },
+ "https://www.upi.com/Archives/1996/10/24/Nintendo-64-US-sales-at-460000/6046846129600/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.upi.com/Archives/1996/10/24/Nintendo-64-US-sales-at-460000/6046846129600/",
+  "blocked": true
+ },
+ "https://www.inside-games.jp/article/2015/03/08/85682.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.inside-games.jp/article/2015/03/08/85682.html",
+  "blocked": false,
+  "page_title": "【俺の電子遊戯】第11回 マリオの国からこんにちは、スーパーファミコンついに発売 | インサイド"
+ },
+ "https://www.gamespot.com/articles/tigers-gamecom-pounces/1100-2467650/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/tigers-gamecom-pounces/1100-2467650/",
+  "blocked": true
+ },
+ "https://www.spokesman.com/stories/1995/aug/30/nintendo-virtual-boy-puts-you-inside-the-game/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.spokesman.com/stories/1995/aug/30/nintendo-virtual-boy-puts-you-inside-the-game/",
+  "blocked": false,
+  "page_title": "Nintendo Virtual Boy Puts You Inside The Game"
+ },
+ "https://sega.jp/history/hard/segasaturn/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/segasaturn/index.html",
+  "blocked": true
+ },
+ "https://www.muzines.co.uk/articles/amiga-notes/10728": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.muzines.co.uk/articles/amiga-notes/10728",
+  "blocked": false,
+  "page_title": "Amiga Notes (SOS Sep 93)"
+ },
+ "https://jp.sharp/ic/datasheet/micon/pdf/sm8521.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://jp.sharp/ic/datasheet/micon/pdf/sm8521.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/tiger/gamecom.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/tiger/gamecom.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://game.watch.impress.co.jp/docs/kikaku/1585845.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/kikaku/1585845.html",
+  "blocked": false,
+  "page_title": "「ゲームボーイ」生誕35周年！ ゲームを持ち歩くプレイスタイルを確立した携帯ゲーム機の金字塔 - GAME Watch"
+ },
+ "https://the-gadgeteer.com/1998/12/06/gameboy_color_review/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://the-gadgeteer.com/1998/12/06/gameboy_color_review/",
+  "blocked": false,
+  "page_title": "Gameboy Color Review - The Gadgeteer"
+ },
+ "https://dengekionline.com/articles/56407/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dengekionline.com/articles/56407/",
+  "blocked": false,
+  "page_title": "PS5発売にあわせてPlayStationシリーズの発売日と価格を振り返る - 電撃オンライン"
+ },
+ "https://www.gamespot.com/articles/nintendo-announces-north-american-gba-launch-details/1100-2693383/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/nintendo-announces-north-american-gba-launch-details/1100-2693383/",
+  "blocked": true
+ },
+ "https://money.cnn.com/1999/09/09/technology/dreamcast/": {
+  "ok": false,
+  "how": "http",
+  "status": 503,
+  "final": "https://money.cnn.com/1999/09/09/technology/dreamcast/",
+  "blocked": true
+ },
+ "https://sony.mediaroom.com/2000-10-26-The-Biggest-Consumer-Electronics-Product-Launch-in-History-Is-Here-PlayStation-2-Computer-Entertainment-System-Officially-Available-Across-North-America": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sony.mediaroom.com/2000-10-26-The-Biggest-Consumer-Electronics-Product-Launch-in-History-Is-Here-PlayStation-2-Computer-Entertainment-System-Officially-Available-Across-North-America",
+  "blocked": false,
+  "page_title": "The Biggest Consumer Electronics Product Launch in History Is Here: PlayStation®2 Computer Entertainment System Official"
+ },
+ "https://money.cnn.com/2001/11/16/technology/gamecube/index.htm": {
+  "ok": false,
+  "how": "http",
+  "status": 503,
+  "final": "https://money.cnn.com/2001/11/16/technology/gamecube/index.htm",
+  "blocked": true
+ },
+ "https://news.microsoft.com/source/2001/09/21/xbox-manufacturing-underway-for-nov-15-launch-date/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2001/09/21/xbox-manufacturing-underway-for-nov-15-launch-date/",
+  "blocked": false,
+  "page_title": "Xbox Manufacturing Underway for Nov. 15 Launch Date - Source"
+ },
+ "https://news.microsoft.com/source/2002/02/21/xbox-hits-stores-in-japan/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2002/02/21/xbox-hits-stores-in-japan/",
+  "blocked": false,
+  "page_title": "Xbox Hits Stores in Japan - Source"
+ },
+ "https://pc.watch.impress.co.jp/docs/article/970221/nintendo.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pc.watch.impress.co.jp/docs/article/970221/nintendo.htm",
+  "blocked": false,
+  "page_title": "任天堂、64ビットゲーム専用機「NINTENDO64」を3月14日から16,800円に値下げ"
+ },
+ "https://news.microsoft.com/source/2009/01/05/xbox-360-records-its-biggest-year-ever/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2009/01/05/xbox-360-records-its-biggest-year-ever/",
+  "blocked": false,
+  "page_title": "Xbox 360 Records Its Biggest Year Ever - Source"
+ },
+ "https://www.gamedeveloper.com/game-platforms/n-gage-pricing-announced": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/n-gage-pricing-announced",
+  "blocked": false,
+  "page_title": "N-Gage Pricing Announced"
+ },
+ "https://www.computinghistory.org.uk/det/15585/Commodore-announces-the-Amiga-CD32-game-console/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/15585/Commodore-announces-the-Amiga-CD32-game-console/",
+  "blocked": false,
+  "page_title": "Commodore announces the Amiga CD32 game console - Event  - Computing History"
+ },
+ "https://sega.jp/history/hard/dreamcast/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/dreamcast/index.html",
+  "blocked": true
+ },
+ "https://www.gamespot.com/articles/nokia-releases-n-gage-sales-data/1100-6117376/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/nokia-releases-n-gage-sales-data/1100-6117376/",
+  "blocked": true
+ },
+ "https://www.phonemore.com/specs/nokia/n-gage/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.phonemore.com/specs/nokia/n-gage/",
+  "blocked": true
+ },
+ "https://nlab.itmedia.co.jp/cont/articles/3240189/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://nlab.itmedia.co.jp/cont/articles/3240189/",
+  "blocked": false,
+  "page_title": "今日は何の日？　PC-FX20周年記念の日だよ！ | ねとらぼ"
+ },
+ "https://sony.mediaroom.com/2005-02-03-PSP-PlayStation-Portable-Set-to-Release-on-March-24-Across-North-America": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sony.mediaroom.com/2005-02-03-PSP-PlayStation-Portable-Set-to-Release-on-March-24-Across-North-America",
+  "blocked": false,
+  "page_title": "PSP™ (PlayStation® Portable) Set to Release on March 24 Across North America - Feb 3, 2005"
+ },
+ "https://globenewswire.com/news-release/2003/10/06/1847313/0/en/Let-the-sales-begin-Nokia-N-GageTM-game-deck-sales-to-start.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://globenewswire.com/news-release/2003/10/06/1847313/0/en/Let-the-sales-begin-Nokia-N-GageTM-game-deck-sales-to-start.html",
+  "blocked": true
+ },
+ "https://www.theguardian.com/technology/2002/mar/14/microsoftxbox.microsoft": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.theguardian.com/technology/2002/mar/14/microsoftxbox.microsoft",
+  "blocked": false,
+  "page_title": "Xbox goes on sale in the UK | Microsoft | The Guardian"
+ },
+ "https://news.microsoft.com/source/2005/08/17/microsoft-announces-xbox-360-price-for-europe-and-north-america-starts-at-299-99-u-s-e299-99209-99/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2005/08/17/microsoft-announces-xbox-360-price-for-europe-and-north-america-starts-at-299-99-u-s-e299-99209-99/",
+  "blocked": false,
+  "page_title": "Microsoft Announces Xbox 360 Price for Europe and North America: Starts at $299.99 U.S./€299.99/£209.99 - Source"
+ },
+ "https://news.microsoft.com/source/2005/09/14/the-countdown-begins-xbox-360-to-hit-store-shelves-nov-22-in-north-america-dec-2-in-europe-and-dec-10-in-japan/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.microsoft.com/source/2005/09/14/the-countdown-begins-xbox-360-to-hit-store-shelves-nov-22-in-north-america-dec-2-in-europe-and-dec-10-in-japan/",
+  "blocked": false,
+  "page_title": "The Countdown Begins: Xbox 360 to Hit Store Shelves Nov. 22 in North America, Dec. 2 in Europe and Dec. 10 in Japan - So"
+ },
+ "https://sony.mediaroom.com/2006-11-17-PlayStation-3-Launches-Next-Generation-of-Entertainment-in-North-America": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sony.mediaroom.com/2006-11-17-PlayStation-3-Launches-Next-Generation-of-Entertainment-in-North-America",
+  "blocked": false,
+  "page_title": "PlayStation®3 Launches Next Generation of Entertainment in North America - Nov 17, 2006"
+ },
+ "https://news.xbox.com/en-us/2014/06/09/events-e3-2014-recap/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.xbox.com/en-us/2014/06/09/events-e3-2014-recap/",
+  "blocked": false,
+  "page_title": "Xbox Delivers Winning Lineup of Exclusive Games for this Holiday Season - XBOX Wire"
+ },
+ "https://www.gamespot.com/articles/nintendo-25000-yen-wii-hitting-japan-december-2/1100-6157573/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/nintendo-25000-yen-wii-hitting-japan-december-2/1100-6157573/",
+  "blocked": true
+ },
+ "https://www.famitsu.com/news/202303/04294502.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202303/04294502.html",
+  "blocked": false,
+  "page_title": "ワンダースワンが発売された日。縦にも横にも持って遊べたバンダイの携帯型ゲーム機。『シン・エヴァ』でアスカが『GUNPEY』らしきゲームで遊んでいたことも話題に【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://pc.watch.impress.co.jp/docs/article/yajiuma/9809_10.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pc.watch.impress.co.jp/docs/article/yajiuma/9809_10.htm",
+  "blocked": false,
+  "page_title": "やじうまPC Watch"
+ },
+ "https://archive.org/details/radioelectronics50unse_3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://archive.org/details/radioelectronics50unse_3",
+  "blocked": false,
+  "page_title": "Radio-Electronics May 1979 : Free Download, Borrow, and Streaming : Internet Archive"
+ },
+ "https://sony.mediaroom.com/2013-11-15-PlayStation-4-Launches-Across-the-United-States-and-Canada": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sony.mediaroom.com/2013-11-15-PlayStation-4-Launches-Across-the-United-States-and-Canada",
+  "blocked": false,
+  "page_title": "PlayStation®4 Launches Across the United States and Canada - Nov 15, 2013"
+ },
+ "https://www.engadget.com/2011/01/19/nintendo-3ds-price-release-date/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2011-01-19-nintendo-3ds-price-release-date.html",
+  "blocked": false,
+  "page_title": "3DS in North America: March 27 for $249.99"
+ },
+ "https://game.watch.impress.co.jp/docs/20010522/nintendo.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/20010522/nintendo.htm",
+  "blocked": false,
+  "page_title": "任天堂「ゲームキューブ」発売価格は25,000円。同発自社タイトルは2～3本を予定"
+ },
+ "https://allaboutsymbian.com/forum/thread/13636/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://allaboutsymbian.com/forum/thread/13636/",
+  "blocked": false,
+  "page_title": "Assigning some memory from disk C: to Working Memory — Nokia 3650, 3660, and 3620 — All About Symbian Forum Archive"
+ },
+ "https://www.engadget.com/valve-steam-deck-february-28th-183933216.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/valve-steam-deck-february-28th-183933216.html",
+  "blocked": false,
+  "page_title": "Valve's Steam Deck will go on sale February 25th"
+ },
+ "http://www.nintendoworldreport.com/pr/12050/official-wii-launch-details": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://www.nintendoworldreport.com/pr/12050/official-wii-launch-details",
+  "blocked": false,
+  "page_title": "Official Wii Launch Details - Press Release - Nintendo World Report"
+ },
+ "https://www.engadget.com/2199144/valve-steam-machine-starts-at-1049-with-512gb-storage-and-no-controller/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2199144/valve-steam-machine-starts-at-1049-with-512gb-storage-and-no-controller/",
+  "blocked": false,
+  "page_title": "Valve&apos;s Steam Machine Starts At $1,049 With 512GB Storage And No Controller"
+ },
+ "https://www.engadget.com/playdate-pre-order-170055510.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/playdate-pre-order-170055510.html",
+  "blocked": false,
+  "page_title": "Panic's Playdate handheld will be available for pre-order on July 29th"
+ },
+ "https://game.watch.impress.co.jp/docs/news/1339453.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/news/1339453.html",
+  "blocked": false,
+  "page_title": "もう一度めくるめく赤い世界へ。任天堂「バーチャルボーイ」が本日7月21日で生誕26周年 - GAME Watch"
+ },
+ "https://www.engadget.com/playdate-group-one-orders-shipping-174813662.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/playdate-group-one-orders-shipping-174813662.html",
+  "blocked": false,
+  "page_title": "First Playdate orders begin shipping today"
+ },
+ "https://sonyinteractive.com/en/press-releases/2011/playstationvita-launches-february-22-2012-in-the-united-states/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://sonyinteractive.com/en/press-releases/2011/playstationvita-launches-february-22-2012-in-the-united-states/",
+  "blocked": false,
+  "page_title": "PlayStation®Vita Launches February 22, 2012 in the United States - Sony Interactive Entertainment"
+ },
+ "https://www.nintendo.co.jp/corporate/release/en/2017/170113.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/corporate/release/en/2017/170113.html",
+  "blocked": false,
+  "page_title": "News Release : Jan. 13, 2017"
+ },
+ "https://www.nintendo.co.jp/ir/pdf/2010/100929.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/ir/pdf/2010/100929.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendoworldreport.com/pr/31694/nintendo-announces-nov-18-launch-date-and-details-for-revolutionary-wii-u-console": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendoworldreport.com/pr/31694/nintendo-announces-nov-18-launch-date-and-details-for-revolutionary-wii-u-console",
+  "blocked": false,
+  "page_title": "Nintendo Announces Nov. 18 Launch Date and Details for Revolutionary Wii U Console - Press Release - Nintendo World Repo"
+ },
+ "https://blog.playstation.com/2020/09/16/playstation-5-launches-in-november-starting-at-399-for-ps5-digital-edition-and-499-for-ps5-with-ultra-hd-blu-ray-disc-drive/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.playstation.com/2020/09/16/playstation-5-launches-in-november-starting-at-399-for-ps5-digital-edition-and-499-for-ps5-with-ultra-hd-blu-ray-disc-drive/",
+  "blocked": false,
+  "page_title": "PlayStation 5 launches in November, starting at $399 for PS5 Digital Edition and $499 for PS5 with Ultra HD Blu-Ray Disc"
+ },
+ "https://www.inside-games.jp/article/2004/09/21/14741.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.inside-games.jp/article/2004/09/21/14741.html",
+  "blocked": false,
+  "page_title": "ニンテンドーDS、12月2日・15,000円で正式発売決定 (3) | インサイド"
+ },
+ "https://www.nintendo.co.jp/corporate/release/en/2025/250402.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/corporate/release/en/2025/250402.html",
+  "blocked": false,
+  "page_title": "News Release : April. 2, 2025 &quot;Nintendo Switch 2 to be released on June 5, 2025&quot;"
+ },
+ "https://www.newsweek.com/get-out-your-earplugs-196732": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.newsweek.com/get-out-your-earplugs-196732",
+  "blocked": false,
+  "page_title": "Get Out Your Earplugs! - Newsweek"
+ },
+ "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/Press_release:_1994-11-21:_Sega_unleashes_arcade_power_for_the_home",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://n64brew.dev/wiki/64DD": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://n64brew.dev/wiki/64DD",
+  "blocked": true
+ },
+ "https://www.nintendo.com/jp/famicom/hardware/disksystem.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.com/jp/famicom/hardware/disksystem.html",
+  "blocked": false,
+  "page_title": "ファミリーコンピュータ ディスクシステムとは？ | ファミリーコンピュータ | 任天堂"
+ },
+ "https://krokodyl.github.io/post/2023/11/satellaview-article": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://krokodyl.github.io/post/2023/11/satellaview-article/",
+  "blocked": false,
+  "page_title": "NEXT Generation - May 1995 - This is a blog."
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/bally/astrohome.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nintendo.co.jp/corporate/release/1997-99/991020a.html",
+  "blocked": false,
+  "page_title": "j[X[XF1999N1020 - hlbgDDT[rXJn̂m点"
+ },
+ "https://sega.jp/history/hard/mega-cd/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/mega-cd/index.html",
+  "blocked": true
+ },
+ "https://sega.jp/history/hard/super32x/index.html": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://sega.jp/history/hard/super32x/index.html",
+  "blocked": true
+ },
+ "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.homecomputermuseum.nl/en/collectie/coleco/coleco-telstar/",
+  "blocked": false,
+  "page_title": "Coleco Telstar"
+ },
+ "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hackaday.com/2024/11/28/the-japanese-console-you-maybe-havent-heard-of/",
+  "blocked": false,
+  "page_title": "The Japanese Console You Maybe Haven&#8217;t Heard Of | Hackaday"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/svision/svision.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://internet.watch.impress.co.jp/www/article/1999/1021/randnet.htm",
+  "blocked": false,
+  "page_title": "月額3,300円のネット接続／ゲームサービスで「NINTENDO64」無償提供"
+ },
+ "https://www.famitsu.com/article/202504/40259": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/article/202504/40259",
+  "blocked": false,
+  "page_title": "『スーパーファミコンアワー』放送開始から30周年。サテラビューを使って受信する、世界初のパーソナリティといっしょにゲームを楽しむエンタメ番組【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.famitsu.com/news/202002/21193097.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202002/21193097.html",
+  "blocked": false,
+  "page_title": "【今日は何の日？】ファミコン ディスクシステムが発売された日。500円の書き換えサービスが安価で便利だった | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/casio/casloopy.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/amp/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.hardware.com.br/games/relembre-a-historia-do-zeebo-console-brasileiro-que-uniu-tectoy-e-qualcomm/",
+  "blocked": false,
+  "page_title": "Relembre a história do Zeebo, console brasileiro que uniu TecToy e Qualcomm"
+ },
+ "https://www.engadget.com/2008/11/16/more-details-of-tectoys-zeebo-3g-gaming-console-emerge/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/2008-11-16-more-details-of-tectoys-zeebo-3g-gaming-console-emerge.html",
+  "blocked": false,
+  "page_title": "More details of Tectoy's Zeebo 3G gaming console emerge"
+ },
+ "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gdc-zeebo-announces-console-launch-gaming-for-the-next-billion-",
+  "blocked": false,
+  "page_title": "GDC: Zeebo Announces Console Launch, 'Gaming for the Next Billion'"
+ },
+ "https://www.famitsu.com/news/202207/30269978.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.famitsu.com/news/202207/30269978.html",
+  "blocked": false,
+  "page_title": "カセットビジョンが発売された日。LSIゲーム全盛の時代に登場し、驚異の低価格を実現したマシン。ハード＆ソフトが日本開発なのも珍しい時代だった【今日は何の日？】 | ゲーム・エンタメ最新情報のファミ通.com"
+ },
+ "https://www.computinghistory.org.uk/det/46785/Casio-Loopy": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/46785/Casio-Loopy",
+  "blocked": false,
+  "page_title": "Casio Loopy - Game Console  - Computing History"
+ },
+ "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.engadget.com/lenovo-legion-go-hands-on-a-more-switch-like-handheld-gaming-pc-040031587.html",
+  "blocked": false,
+  "page_title": "Lenovo Legion Go hands-on: A more Switch-like handheld gaming PC"
+ },
+ "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.gamespot.com/articles/msis-new-steam-deck-challenger-launches-this-year-with-impressive-hardware-and-a-terrible-name/1100-6520189/",
+  "blocked": true
+ },
+ "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.eurogamer.net/in-the-loopy-the-story-of-casios-crazy-90s-console",
+  "blocked": false,
+  "page_title": "In the Loopy: the story of Casio&#39;s crazy 90s console | Eurogamer.net"
+ },
+ "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/59954/Bandai-Playdia/",
+  "blocked": false,
+  "page_title": "Bandai Playdia - Game Console  - Computing History"
+ },
+ "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://news.lenovo.com/pressroom/press-releases/legion-go-gaming-handheld-device-and-accessories/",
+  "blocked": false,
+  "page_title": "Gaming on the Go: Lenovo Unveils a New Legion Gaming Handheld Device and Accessories that Untether PC Gaming - Lenovo St"
+ },
+ "https://computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/32257/Nintendo-Famicom-Disk-System",
+  "blocked": false,
+  "page_title": "Nintendo Famicom Disk System - Game Console  - Computing History"
+ },
+ "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.ibtimes.com/switch-aya-neo-handheld-gaming-pc-surpasses-crowdfunding-goal-just-hours-3158814",
+  "blocked": false,
+  "page_title": "Switch-Like AYA NEO Handheld Gaming PC Surpasses Crowdfunding Goal In Just Hours | IBTimes"
+ },
+ "https://pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgamer.com/msis-new-claw-handheld-goes-head-to-head-with-lenovo-and-asus-at-dollar700/",
+  "blocked": false,
+  "page_title": "MSI's new Claw handheld goes head to head with Lenovo and Asus at $700 | PC Gamer"
+ },
+ "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://telaviva.com.br/25/05/2009/zeebo-console-da-tectoy-e-lancado-no-rio-de-janeiro/",
+  "blocked": false,
+  "page_title": "Zeebo, console da Tectoy, é lançado no Rio de Janeiro - TELA VIVA News"
+ },
+ "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.techradar.com/gaming/consoles-pc/the-ayaneo-3-portable-is-here-with-the-first-modular-control-heres-how-much-itll-cost-you",
+  "blocked": false,
+  "page_title": "The Ayaneo 3 portable is here with the first modular control - here's how much it'll cost you | TechRadar"
+ },
+ "https://computinghistory.org.uk/det/67123/Super-Cassette-Vision": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/67123/Super-Cassette-Vision",
+  "blocked": false,
+  "page_title": "Super Cassette Vision - Game Console  - Computing History"
+ },
+ "https://game.watch.impress.co.jp/docs/kikaku/2086758.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.watch.impress.co.jp/docs/kikaku/2086758.html",
+  "blocked": false,
+  "page_title": "「ゼルダの伝説」発売40周年。気鋭の拡張デバイス「ファミリーコンピュータ ディスクシステム」とともに生まれたアクションRPGを振り返る - GAME Watch"
+ },
+ "https://techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.techpowerup.com/320102/msi-claw-a1m-lands-at-retail-in-usa",
+  "blocked": false,
+  "page_title": "MSI Claw A1M Lands at Retail in USA | TechPowerUp"
+ },
+ "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.tomshardware.com/video-games/handheld-gaming/zen-5-powered-gaming-handheld-launches-with-modular-controller-design-ayaneo-3-starts-at-usd699",
+  "blocked": false,
+  "page_title": "Zen 5-powered gaming handheld launches with modular controller design — Ayaneo 3 starts at $699 | Tom's Hardware"
+ },
+ "https://retrohandhelds.gg/game-over-playdia/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://retrohandhelds.gg/game-over-playdia/",
+  "blocked": false,
+  "page_title": "Game Over: Playdia | Retro Handhelds"
+ },
+ "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.homecomputermuseum.nl/en/collectie/hartung-spiele-berlin/supervision-9205/",
+  "blocked": false,
+  "page_title": "Watara Supervision"
+ },
+ "https://www.nippon.com/ja/views/b00108/?pnum=2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.nippon.com/ja/articles/-/348?pnum=2",
+  "blocked": false,
+  "page_title": "ニッポンのゲーム37年史を学ぼう！ | nippon.com"
  }
 }

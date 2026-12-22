@@ -25,6 +25,7 @@ export const KIND_LABEL: Record<ConsoleKind, string> = {
   home: 'Home',
   handheld: 'Handheld',
   hybrid: 'Hybrid',
+  addon: 'Add-on',
 };
 
 const GENERATIONS: Record<number, { name: string; summary: string }> = {

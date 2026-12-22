@@ -46,7 +46,7 @@ export interface PersonRecord {
   totalWorks: number;
 }
 
-export type ConsoleKind = 'home' | 'handheld' | 'hybrid';
+export type ConsoleKind = 'home' | 'handheld' | 'hybrid' | 'addon';
 
 export interface ConsoleSource {
   title: string;
@@ -60,6 +60,8 @@ export interface ConsoleRecord {
   alsoCalled?: string;
   maker: string;
   kind: ConsoleKind;
+  /** Only for an add-on: the slug of the console it plugs into. */
+  plugsInto?: string;
   generation: number;
   tagline: string;
   text: string;
