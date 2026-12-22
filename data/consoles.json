@@ -6367,7 +6367,7 @@
   "maker": "Capcom",
   "kind": "arcade",
   "tagline": "Big fighters, built from tiles the artists had to ration.",
-  "text": "CP System draws large sprites out of 16 × 16 tiles in any shape, over tile layers that can be put in any order. It flips sprites but cannot scale or rotate them, so every pose is its own drawing, and ==graphics ROM is the budget==: artists reuse tiles between poses and between fighters. One layer can scroll line by line, which gives a floor its depth. These figures are for the first system.",
+  "text": "CP System draws large sprites out of 16 × 16 tiles in any shape, over tile layers that can be put in any order. It flips sprites but cannot scale or rotate them, so every pose is its own drawing, and ==graphics ROM is the budget==: artists mirror parts and share tiles between fighters. One layer can scroll line by line, which gives a floor its depth. These figures are for the first system.",
   "released": [
    {
     "region": "In arcades",
