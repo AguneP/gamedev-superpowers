@@ -1441,5 +1441,105 @@
     "Inertialization"
    ]
   ]
+ },
+ {
+  "slug": "phase-functioned-nn",
+  "num": "519",
+  "name": "Phase-functioned neural networks",
+  "level": "deep",
+  "tagline": "a network whose weights turn with the walk cycle",
+  "text": "Train an ordinary network to predict a character's next pose from the last one and the stick, and it glides. A left step and a right step can look like the same input, so it answers with the average of both: legs that barely move. Adding the step's timing as one more input helps little, because the network can learn to ignore it.\n\nA ==phase-functioned neural network== cannot ignore it. The ==phase== is a number that runs once around per walk cycle, and the network's weights are computed from it. Four sets of weights sit on a circle and a ==Catmull-Rom spline== blends between them, so the network answering at the left footfall is a different network from the one at the right.\n\nEach frame it reads the previous joints and a window of path, gait and terrain heights from a second behind to almost a second ahead. It returns the new pose, root motion, foot contacts and how far the phase advances. Holden, Komura and Saito trained it on about an hour of motion capture, about 1.5 GB, fitted onto terrain taken from game maps.\n\nThe trained network is about 10 MB and took 1.8 ms per character on one core of an i7-6700. Precomputing 50 sets of weights cut that to 0.8 ms for 125 MB. Training took 30 hours on a GTX 660. You give up direct control: no animator can fix one bad step, and terrain unlike the training data produces odd motion.",
+  "sections": [
+   [
+    "When to use it",
+    "Cyclic movement with many variations, such as walking, running and climbing over rough ground, where you have capture data, someone who can train models and patience for retraining. For a handful of clips on flat ground, blend trees or motion matching are easier to direct and to debug. It is a kinematic method: it does not react to forces."
+   ],
+   [
+    "Implementation example",
+    "```\n// runtime, per character per frame. b = four control sets of all weights and biases\ns  = 4*phase/(2*pi);  t = frac(s);  k = (floor(s) + n - 1) mod 4   for n = 0..3\nnet = b[k1] + t*( 0.5*b[k2] - 0.5*b[k0])\n            + t^2*( b[k0] - 2.5*b[k1] + 2*b[k2] - 0.5*b[k3])\n            + t^3*( 1.5*b[k1] - 1.5*b[k2] + 0.5*b[k3] - 0.5*b[k0])\ny = W2*elu(W1*elu(W0*x + b0) + b1) + b2            // two layers of 512\nelu(z) = max(z, 0) + exp(min(z, 0)) - 1\nphase = (phase + y.phaseDelta) mod 2*pi\nfuture path = (1 - u^tau)*stick + u^tau*predicted   // u: 0 now, 1 at the far end\nfix feet with two-joint IK using y.contacts\n```"
+   ],
+   [
+    "Common mistakes",
+    "Skipping the phase labels or their checks: the authors label foot contacts automatically and correct them by hand, with right foot at 0 and left at pi. Normalizing inputs differently in training and at run time. Feeding the network terrain or speeds it never saw, which it extrapolates badly. Trusting the released demo data in a product: the public follow-up repository is for research and education, and its motion capture is licensed for non-commercial use."
+   ]
+  ],
+  "related": [
+   [
+    "motion-matching",
+    "Motion matching"
+   ],
+   [
+    "learned-motion-matching",
+    "Learned motion matching"
+   ],
+   [
+    "root-motion",
+    "Root motion and motion warping"
+   ],
+   [
+    "chain-ik",
+    "Chain IK"
+   ]
+  ],
+  "family": {
+   "intro": "Data-driven controllers for locomotion, from searching recorded frames to predicting them.",
+   "rows": [
+    {
+     "name": "Motion matching",
+     "when": "2016 (Clavet, GDC)",
+     "idea": "Search the capture database for the frame that fits pose and path.",
+     "cost": "database in memory and a search at run time",
+     "good": "Plays real frames; easy to direct by editing data.",
+     "bad": "Memory grows with the data.",
+     "src": {
+      "ref": "Learned Motion Matching"
+     }
+    },
+    {
+     "name": "PFNN",
+     "when": "2017",
+     "idea": "Network weights are a cyclic spline of the walk phase.",
+     "cost": "about 10 MB, 0.8 to 1.8 ms per character in the paper",
+     "good": "Small, smooth, adapts to terrain.",
+     "bad": "Needs phase labels and cyclic motion.",
+     "src": {
+      "ref": "Phase-Functioned Neural Networks for Character Control"
+     }
+    },
+    {
+     "name": "Mode-adaptive networks (MANN)",
+     "when": "2018",
+     "idea": "A second network learns how to blend several sets of weights.",
+     "cost": "two networks",
+     "good": "No phase or gait labels, shown on quadrupeds.",
+     "bad": "Less explicit about what each set does.",
+     "src": {
+      "ref": "AI4Animation"
+     }
+    },
+    {
+     "name": "Neural State Machine",
+     "when": "2019",
+     "idea": "Extends the approach to goals such as sitting and carrying.",
+     "cost": "larger inputs, including scene geometry",
+     "good": "One model for locomotion and object interaction.",
+     "bad": "Harder data collection and labeling.",
+     "src": {
+      "ref": "AI4Animation"
+     }
+    },
+    {
+     "name": "Learned motion matching",
+     "when": "2020",
+     "idea": "Networks replace the search database of motion matching.",
+     "cost": "fixed-size networks",
+     "good": "Keeps motion matching's behavior with less memory.",
+     "bad": "Training, and errors with no frame to inspect.",
+     "src": {
+      "ref": "Learned Motion Matching"
+     }
+    }
+   ]
+  }
  }
 ]

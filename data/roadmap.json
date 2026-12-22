@@ -1180,7 +1180,7 @@
       "items": [
         {
           "slug": "solver-comparison",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Rigid-body solvers compared",
           "chapter": "physics",
@@ -1195,7 +1195,7 @@
         },
         {
           "slug": "multicore-physics",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Multicore physics architecture",
           "chapter": "physics",
@@ -1210,7 +1210,7 @@
         },
         {
           "slug": "simd-contact-solving",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "SIMD contact solving",
           "chapter": "physics",
@@ -1225,7 +1225,7 @@
         },
         {
           "slug": "vertex-block-descent",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Vertex Block Descent",
           "chapter": "physics",
@@ -1240,7 +1240,7 @@
         },
         {
           "slug": "xpbd-rigid-bodies",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "XPBD rigid bodies",
           "chapter": "physics",
@@ -1255,7 +1255,7 @@
         },
         {
           "slug": "phase-functioned-nn",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Phase-functioned neural networks",
           "chapter": "animation",

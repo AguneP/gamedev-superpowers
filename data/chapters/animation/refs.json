@@ -1042,5 +1042,66 @@
    "url": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-6/news-updates/27176jslYNMPt7vBfCaRQ1/far-cry-6-how-ai-helped-animate-yaras-hero",
    "why": "Compare the cost of the motion database in Far Cry 6 with the learned alternative Ubisoft was researching. The developers explicitly separate the prototype from the shipped game."
   }
+ ],
+ "phase-functioned-nn": [
+  {
+   "kind": "paper",
+   "title": "Phase-Functioned Neural Networks for Character Control",
+   "by": "Daniel Holden, Taku Komura, Jun Saito",
+   "year": 2017,
+   "venue": "ACM Transactions on Graphics 36(4), SIGGRAPH 2017",
+   "url": "https://theorangeduck.com/media/uploads/other_stuff/phasefunction.pdf",
+   "why": "Data processing, the phase function, runtime and measured costs. Start here.",
+   "first": true
+  },
+  {
+   "kind": "article",
+   "title": "Phase-Functioned Neural Networks: project page",
+   "by": "Daniel Holden",
+   "year": 2017,
+   "url": "https://theorangeduck.com/page/phase-functioned-neural-networks-character-control",
+   "why": "Video, slides, demo and code links."
+  },
+  {
+   "kind": "talk",
+   "title": "Character Control with Neural Networks and Machine Learning",
+   "by": "Daniel Holden (Ubisoft)",
+   "year": 2018,
+   "venue": "GDC 2018",
+   "url": "https://www.youtube.com/watch?v=o-QLSjSSyVk",
+   "why": "From state machines to motion matching to the phase function, with what you give up; the network starts near 34:50."
+  },
+  {
+   "kind": "code",
+   "title": "AI4Animation",
+   "by": "Sebastian Starke",
+   "year": 2022,
+   "url": "https://github.com/sebastianstarke/AI4Animation",
+   "why": "The follow-up research code: PFNN demo, mode-adaptive networks and Neural State Machine, with a non-commercial license."
+  },
+  {
+   "kind": "article",
+   "title": "Learned Motion Matching",
+   "by": "Daniel Holden et al.",
+   "year": 2020,
+   "url": "https://theorangeduck.com/page/learned-motion-matching",
+   "why": "Where the same author went next, keeping motion matching's behavior."
+  },
+  {
+   "kind": "doc",
+   "title": "Neural Network Engine in Unreal Engine",
+   "by": "Epic Games",
+   "year": 2024,
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/neural-network-engine-in-unreal-engine",
+   "why": "Running a trained model inside Unreal."
+  },
+  {
+   "kind": "doc",
+   "title": "Unity Inference Engine",
+   "by": "Unity Technologies",
+   "year": 2025,
+   "url": "https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html",
+   "why": "Running an ONNX model inside Unity."
+  }
  ]
 }
