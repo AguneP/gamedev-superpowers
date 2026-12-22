@@ -488,7 +488,9 @@
      "texture-compression",
      "texture-streaming",
      "signed-distance-fields",
-     "virtual-texturing"
+     "virtual-texturing",
+     "stochastic-texture-filtering",
+     "neural-texture-compression"
     ]
    },
    "materials": {
@@ -525,6 +527,8 @@
      "shadow-resolution",
      "ray-tracing",
      "soft-shadows",
+     "ltc-area-lights",
+     "virtual-shadow-maps",
      "light-probes",
      "dynamic-gi",
      "radiance-cascades",
@@ -599,7 +603,8 @@
      "frame-generation",
      "variable-rate-shading",
      "mesh-shaders",
-     "virtualized-geometry"
+     "virtualized-geometry",
+     "visibility-buffer-materials"
     ]
    },
    "gpu": {

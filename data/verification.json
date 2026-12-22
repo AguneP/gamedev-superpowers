@@ -19726,5 +19726,212 @@
   "final": "https://en.wikipedia.org/wiki/Quake_III_Arena",
   "blocked": false,
   "page_title": "Quake III Arena - Wikipedia"
+ },
+ "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/godotengine/godot/master/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_arealight3d.html",
+  "blocked": false,
+  "page_title": "AreaLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://hal.science/hal-01458129": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hal.science/hal-01458129",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://ktstephano.github.io/rendering/stratusgfx/svsm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ktstephano.github.io/rendering/stratusgfx/svsm",
+  "blocked": false,
+  "page_title": "Sparse Virtual Shadow Maps | J Stephano"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html",
+  "blocked": false,
+  "page_title": "DirectionalLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/",
+  "blocked": false,
+  "page_title": "Fitted Virtual Shadow Maps | TU Wien &ndash; Research Unit of Computer Graphics"
+ },
+ "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines-feature-comparison.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/feature-comparison",
+  "blocked": false,
+  "page_title": "Render pipeline feature comparison • Choosing a render pipeline • 6000.0 • Unity Editor"
+ },
+ "https://arxiv.org/pdf/2305.05810": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.05810",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2504.05562": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2504.05562",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/publication/pharr2024stochtex/",
+  "blocked": false,
+  "page_title": "Filtering After Shading with Stochastic Texture Filtering | NVIDIA Real-Time Graphics Research"
+ },
+ "https://github.com/NVIDIA-RTX/RTXTF": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXTF",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXTF: NVIDIA RTX Texture Filtering SDK · GitHub"
+ },
+ "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2022-07_spatiotemporal-blue-noise-masks",
+  "blocked": false,
+  "page_title": "Spatiotemporal Blue Noise Masks | Research"
+ },
+ "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/",
+  "blocked": false,
+  "page_title": "Rendering in Real Time with Spatiotemporal Blue Noise Textures, Part 1 | NVIDIA Technical Blog"
+ },
+ "https://arxiv.org/pdf/2305.17105": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2305.17105",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2506.06040": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2506.06040",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://arxiv.org/pdf/2407.09543": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://arxiv.org/pdf/2407.09543",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/labs/rtr/neural_texture_compression/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/labs/rtr/neural_texture_compression/",
+  "blocked": false,
+  "page_title": "Random-Access Neural Compression of Material Textures"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC-Library": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC-Library",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC-Library: Runtime library for the NVIDIA RTXNTC SDK · GitHub"
+ },
+ "https://github.com/NVIDIA-RTX/RTXNTC": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/NVIDIA-RTX/RTXNTC",
+  "blocked": false,
+  "page_title": "GitHub - NVIDIA-RTX/RTXNTC: NVIDIA Neural Texture Compression SDK · GitHub"
+ },
+ "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.unrealengine.com/en-US/blog/take-a-deep-dive-into-nanite-gpu-driven-materials",
+  "blocked": true
+ },
+ "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-samplegrad",
+  "blocked": false,
+  "page_title": "SampleGrad (DirectX HLSL Texture Object) - Win32 apps | Microsoft Learn"
+ },
+ "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html",
+  "blocked": false,
+  "page_title": "Diary of a Graphics Programmer: Triangle Visibility Buffer"
+ },
+ "http://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://filmicworlds.com/blog/visibility-buffer-rendering-with-material-graphs/",
+  "blocked": false,
+  "page_title": "Visibility Buffer Rendering with Material Graphs &#8211; Filmic Worlds"
  }
 }

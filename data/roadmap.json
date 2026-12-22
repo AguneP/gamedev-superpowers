@@ -1442,7 +1442,7 @@
         },
         {
           "slug": "ltc-area-lights",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Area lights with linearly transformed cosines",
           "chapter": "light",
@@ -1457,7 +1457,7 @@
         },
         {
           "slug": "virtual-shadow-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Virtual shadow maps",
           "chapter": "light",
@@ -1472,7 +1472,7 @@
         },
         {
           "slug": "stochastic-texture-filtering",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Stochastic texture filtering",
           "chapter": "textures",
@@ -1487,7 +1487,7 @@
         },
         {
           "slug": "neural-texture-compression",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Neural texture compression",
           "chapter": "textures",
@@ -1547,7 +1547,7 @@
         },
         {
           "slug": "visibility-buffer-materials",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Visibility buffer material resolve",
           "chapter": "perf",

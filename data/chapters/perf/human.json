@@ -1237,5 +1237,49 @@
     "VR frame budget"
    ]
   ]
+ },
+ {
+  "slug": "visibility-buffer-materials",
+  "num": "532",
+  "name": "Visibility buffer material resolve",
+  "level": "deep",
+  "tagline": "run artists' material graphs from triangle IDs, one material at a time",
+  "text": "A visibility buffer tells you which triangle each pixel shows. It does not tell you how to run the two hundred materials your artists built, each a graph that compiled to its own shader. A compute pass cannot switch shaders per pixel.\n\nSo the pixels are sorted. In John Hable's version, one pass counts the pixels of each material, a ==prefix sum== gives each material a range in one list, a second pass writes the pixel positions into it, and then every material gets one ==indirect dispatch== over its own pixels and writes a normal G-buffer. Unreal's Nanite of 2021 reached the same goal another way, turning material ID into a depth value and drawing screen tiles per material with an equals test.\n\nThe second problem is texture blur and shimmer. A pixel shader gets mip levels free by comparing neighbors in a ==2x2 quad==. Here the neighbor may be another triangle or another material, so the shader computes ==analytic derivatives== from the triangle and carries them through every node that leads to a texture read.\n\nThe prize is that quad cost. Small triangles make hardware run the material several times per pixel. In Hable's test on an RTX 3070 at 1080p, with triangles around a pixel, the passes that differ took 4.34 ms against 6.43 ms for deferred. With huge triangles the visibility path was the slower one.",
+  "sections": [
+   [
+    "When to use it",
+    "Use it when dense geometry makes the material pass run on many helper pixels, and materials are expensive enough to matter. Measure quad overdraw first: with triangles of many pixels and simple materials, the classification passes and vertex fetches are pure cost. Every vertex that reaches the screen, deformed ones included, must sit in buffers a compute shader can read, and the engine needs to generate derivative code for material graphs. The fixed cost weighs most on weak GPUs. Hardware MSAA users and tile-based mobile GPUs have other options that may serve them better."
+   ],
+   [
+    "Implementation example",
+    "```\n// 1. classify\nfor each pixel: count[materialOf(visibility[pixel])] += 1\nstart = prefixSum(count)\nfor each pixel: list[start[m] + atomicAdd(written[m], 1)] = pixel\n\n// 2. resolve, one indirect dispatch per material, in its own compiled shader\npixel = list[start[m] + threadIndex]\ntri   = fetchTriangle(visibility[pixel])      // indices and vertices from buffers\nbary, dbary_dx, dbary_dy = barycentrics(tri, pixel)\nuv, duv_dx, duv_dy = interpolate(tri.uv, bary, dbary_dx, dbary_dy)\n\n// every operation between uv and a sample applies the chain rule\nuv2 = uv * tiling;   d2x = duv_dx * tiling;   d2y = duv_dy * tiling\nalbedo = tex.SampleGrad(sampler, uv2, d2x, d2y)\nwriteGBuffer(pixel, ...)\n```"
+   ],
+   [
+    "Common mistakes",
+    "Differencing neighboring pixels to find the mip, which blurs or sparkles along every triangle edge. Tiling or offsetting a texture coordinate in the graph without applying the same operation to its derivatives. A texture that supplies the coordinate of another texture: it needs derivatives too, and costs extra samples. Wrong barycentric gradients, which look almost right: Hable's first published function had them and was corrected by others. Judging the technique on a scene of big quads, or on a fast GPU only."
+   ]
+  ],
+  "related": [
+   [
+    "visibility-buffer",
+    "The visibility buffer"
+   ],
+   [
+    "virtualized-geometry",
+    "Virtualized geometry (Nanite)"
+   ],
+   [
+    "gpu-driven-rendering",
+    "GPU-driven rendering"
+   ],
+   [
+    "mipmaps",
+    "Mipmaps"
+   ],
+   [
+    "variable-rate-shading",
+    "Variable rate shading"
+   ]
+  ]
  }
 ]
