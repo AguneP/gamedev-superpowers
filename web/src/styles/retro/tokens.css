@@ -130,6 +130,9 @@
   --console-photo-large: 24rem;
   --console-table: 62rem;
   --console-label: 8rem;
+  --chart-height: 26rem;
+  --chart-axis: 3.25rem;
+  --chart-mark: .55rem;
   --pc-size: min(71vw, 99svh, 76rem);
   --floor: light-dark(#7a7a7a5c, #d6d6d63d);
   --mist: light-dark(#76757140, #d3d6d837);
