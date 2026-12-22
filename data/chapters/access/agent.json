@@ -1,6 +1,6 @@
 {
  "planning-accessibility": {
-  "prompt": "Before building features, list everything the game asks of the player: what they must see, hear, press, time and remember, taken from the design document or from the code. For each, name who it stops, the option or design change that gives another way through, the cost, and the system that must exist for it. Do first the items that shape architecture: actions instead of keys, sizes from one style table, text in string tables, one place that owns game speed and settings. Show the list to the developer and let them choose; do not add options nobody asked for without saying so.",
+  "prompt": "Before building features, list everything the game asks of the player: what they must see, hear, press, time and remember, taken from the design document or from the code. For each, name who it stops, the option or design change that gives another way through, the cost, and the system that must exist for it. Do first the items that shape architecture: actions instead of keys, sizes from one style table, text in string tables, one place that owns game speed and settings. Show the list to the developer and let them choose; do not add options nobody asked for without saying so. Order the work by whether a barrier blocks progress, how many players it reaches and how much more it would cost later. Make the options reachable before the first scene.",
   "symptoms": [
    "how do I make my game accessible",
    "which accessibility options should my game have",
@@ -14,8 +14,8 @@
    "godot": "Save options with ConfigFile under user:// and load them in an autoload before the first scene. Engine.time_scale sets game speed, InputMap holds controls and the theme holds text size."
   },
   "vr": "Add the body to the list: height, reach, standing, turning around, using both hands and tolerating camera motion. Each needs a way through, such as seated play, snap turning or a one-controller option.",
-  "avoid": "Do not copy the option list of a large studio game into a small one: an option that is not tested is a bug with a menu entry. Do not claim the game is accessible; say which barriers were removed and how that was checked.",
-  "verify": "Every row of the barrier list ends as built, deferred with a reason, or part of the intended challenge. Walk from first launch to the first minute of play with sound off, with one hand and from three meters away, and check that the options can be reached and read in each case. Ask disabled players to try it; a checklist does not replace them.",
+  "avoid": "Do not copy the option list of a large studio game into a small one: an option that is not tested is a bug with a menu entry. Do not claim the game is accessible; say which barriers were removed and how that was checked. Do not lock rewards or endings behind having the options off.",
+  "verify": "Every row of the barrier list ends as built, deferred with a reason, or part of the intended challenge. Walk from first launch to the first minute of play with sound off, with one hand and from three meters away, and check that the options can be reached and read in each case. Ask disabled players to try it; a checklist does not replace them. Play one level four times: with the sound off, in grayscale, without rapid presses and with one hand. Record where each run stops.",
   "terms": [
    "accessibility",
    "barrier",
@@ -61,7 +61,7 @@
    "godot": "Choose the stretch mode and aspect under Project Settings > Display > Window, and set Theme.default_font_size so that one value scales the Controls that use the theme. Set autowrap_mode on Labels and give backing through the normal StyleBox."
   },
   "vr": "World text is read by the angle it covers, so set it by size at its distance and judge it in the headset. The desktop mirror looks sharper than what the wearer sees.",
-  "avoid": "Do not raise every size by eye. Measure one glyph per font and derive the sizes. Do not force the HUD minimum on decorative lettering inside the world.",
+  "avoid": "Do not raise every size by eye. Measure one glyph per font and derive the sizes. Do not force the HUD minimum on decorative lettering inside the world. Do not turn on automatic font shrinking to make long text fit: it hides the overflow and breaks the minimum size.",
   "verify": "Screenshot each screen at the target resolution. Measure the body height of the smallest string in pixels, counting an outline only if it contrasts with what is behind it by more than 2:1, and compare with the minimum. Capture gameplay text over the brightest and busiest view and compute contrast from the pixels. Set text scale to 200% and check that nothing is clipped, overlaps or needs scrolling in two directions.",
   "terms": [
    "text size",
@@ -85,7 +85,7 @@
   ]
  },
  "subtitles-and-captions": {
-  "prompt": "Make every voice clip carry its text, speaker and kind (conversation, bark, cinematic, sound) and show all of them through one subtitle view. Wrap at 40 characters and show at most 2 lines (3 only as an exception), split longer lines into timed parts, keep each part at least 1 s and no faster than about 180 words a minute unless the speech is faster. Name the speaker when the speaker changes, show a direction for off-screen sources, draw a backing box with opacity from 0 to 100%, offer text size up to 200% and a switch per kind. Caption sounds that change what the player should do. Turn subtitles on by default or ask before the first line of audio.",
+  "prompt": "Make every voice clip carry its text, speaker and kind (conversation, bark, cinematic, sound) and show all of them through one subtitle view. Wrap at 40 characters and show at most 2 lines (3 only as an exception), split longer lines into timed parts, keep each part at least 1 s and no faster than about 180 words a minute unless the speech is faster. Name the speaker when the speaker changes, show a direction for off-screen sources, draw a backing box with opacity from 0 to 100%, offer text size up to 200% and a switch per kind. Caption sounds that change what the player should do. Turn subtitles on by default or ask before the first line of audio. Offer a live preview of the settings before the first cutscene.",
   "symptoms": [
    "subtitles are too small",
    "can't tell who is talking",
@@ -100,7 +100,7 @@
    "godot": "Start the text from the code that plays the voice: pass the line's key through tr() to a Label with autowrap_mode set and a normal StyleBox as its backing, and hide it on a timer."
   },
   "vr": "Keep subtitles in front of the player with a soft follow instead of locking them to the head, at a depth that does not cut into walls, and show direction to the speaker, since anyone can be out of view.",
-  "avoid": "Do not rewrite dialogue to make it shorter without saying so. Do not rely on speaker color alone. Do not bake subtitle text into video files, where it cannot be resized or turned off.",
+  "avoid": "Do not rewrite dialogue to make it shorter without saying so. Do not rely on speaker color alone. Do not bake subtitle text into video files, where it cannot be resized or turned off. Do not shrink the font to fit a long line: split the line.",
   "verify": "With sound muted, play a combat scene and a dialogue scene: everything you learned from audio must still reach the screen. Log each subtitle shown with its characters per line, line count and seconds, and fail lines over 40 characters, more than 2 lines that were not flagged, anything under 1 s and reading speeds above about 180 words a minute that the voice does not force. Read them over the brightest scene at the largest size.",
   "terms": [
    "subtitles",
@@ -134,7 +134,7 @@
   }
  },
  "more-than-one-cue": {
-  "prompt": "List every signal the game relies on (teams, states, rarity, warnings, cooldowns, objectives) with the channels that carry it now. Give each one a channel besides color (shape, icon, pattern, label, position or motion) and besides sound (an on-screen indicator with type and direction). Use rumble as an extra, never as the only one. Where color stays the main cue, let players choose the colors or ship presets. Keep 3:1 contrast for icons and control states against what is next to them.",
+  "prompt": "List every signal the game relies on (teams, states, rarity, warnings, cooldowns, objectives) with the channels that carry it now. Give each one a channel besides color (shape, icon, pattern, label, position or motion) and besides sound (an on-screen indicator with type and direction). Use rumble as an extra, never as the only one. Where color stays the main cue, let players choose the colors or ship presets. Keep 3:1 contrast for icons and control states against what is next to them. Separate paired colors by brightness as well as hue.",
   "symptoms": [
    "colorblind players can't tell teams apart",
    "I didn't see the enemy warning",
@@ -149,7 +149,7 @@
   },
   "vr": "Pair spatial audio with a visible marker kept well inside the view and, where the source has a side, a pulse in that hand's controller.",
   "avoid": "Do not treat a full-screen filter as the fix. Do not add a second cue that only exists in an accessibility mode when it would help everyone.",
-  "verify": "Render each screen through a color vision simulation, such as the matrices of Machado and others at severity 1.0 for the three types, and in grayscale: every pair of states must stay distinct. Then play with audio muted and write down every event you learned about too late or not at all.",
+  "verify": "Render each screen through a color vision simulation, such as the matrices of Machado and others at severity 1.0 for the three types, and in grayscale: every pair of states must stay distinct. Then play with audio muted and write down every event you learned about too late or not at all. Repeat with rumble off, and report every message that disappears in any of the runs.",
   "terms": [
    "color blindness",
    "color vision deficiency",
@@ -180,7 +180,7 @@
   }
  },
  "remappable-controls": {
-  "prompt": "Route all input through named actions grouped by context. Add in-game rebinding for keyboard, mouse and gamepad, stick swap and inversion per axis included; save only overrides; swap on conflict within a context; keep reset to default and a cancel that cannot be bound away. Read every prompt glyph from the current binding. Offer toggle for each held action, a hold or a skip for rapid presses, no required simultaneous presses, and analog sensitivity adjustable at least 50% each way from the default. Keep menus usable with single presses.",
+  "prompt": "Route all input through named actions grouped by context. Add in-game rebinding for keyboard, mouse and gamepad, stick swap and inversion per axis included; save only overrides; swap on conflict within a context; keep reset to default and a cancel that cannot be bound away. Read every prompt glyph from the current binding. Offer toggle for each held action, a hold or a skip for rapid presses, no required simultaneous presses, and analog sensitivity adjustable at least 50% each way from the default. Keep menus usable with single presses. Reset toggled states on death, pause, cutscenes and loss of focus.",
   "symptoms": [
    "can't rebind keys",
    "holding the button hurts my hand",
@@ -195,7 +195,7 @@
   },
   "vr": "Offer a swap of hands, seated play, a grab that toggles so nobody squeezes a grip for minutes and, where the design allows, a way to play with one controller.",
   "avoid": "Do not build a rebinding screen that lists only keyboard keys. Do not count system or Steam Input remapping as enough: it moves buttons but leaves your holds, mashes and prompts as they were.",
-  "verify": "Rebind every action, save, restart and play through: no action is lost and every prompt shows the new input. Turn on every toggle and alternative and finish a section with no held button, no repeated fast presses and never two buttons at once. If the game claims one-handed play, finish it with one side of the controller.",
+  "verify": "Rebind every action, save, restart and play through: no action is lost and every prompt shows the new input. Turn on every toggle and alternative and finish a section with no held button, no repeated fast presses and never two buttons at once. If the game claims one-handed play, finish it with one side of the controller. Search gameplay code for raw key names and expect none. Log presses per minute and the longest hold for one level, with the default settings and then with the alternatives on.",
   "terms": [
    "remapping",
    "rebinding",
@@ -229,7 +229,7 @@
   }
  },
  "photosensitivity": {
-  "prompt": "Find every source of sudden brightness or color change: hit and damage flashes, explosions, lightning, muzzle flashes, blinking UI, transitions, cutscenes, moving stripes. Send large and full-screen flashes through one limiter that counts all sources together, allows no more than three flashes in any one-second window, lowers their luminance change and keeps them off saturated red. Make the default pass, then add a reduce flashing option. Capture the worst moments and analyze the frames. Report what was tested, against which standard, and say that passing is not a medical guarantee.",
+  "prompt": "Find every source of sudden brightness or color change: hit and damage flashes, explosions, lightning, muzzle flashes, blinking UI, transitions, cutscenes, moving stripes. Send large and full-screen flashes through one limiter that counts all sources together, allows no more than three flashes in any one-second window, lowers their luminance change and keeps them off saturated red. Make the default pass, then add a reduce flashing option. Capture the worst moments and analyze the frames. Report what was tested, against which standard, and say that passing is not a medical guarantee. Prefer one peak that fades over several flickers, and keep a minimum time between full-screen flashes.",
   "symptoms": [
    "the screen flashes a lot",
    "the lightning effect is too intense",
@@ -244,7 +244,7 @@
    "godot": "Movie Maker mode, or --write-movie with --fixed-fps, renders at a fixed frame rate, so the frames you analyze do not depend on the speed of your machine."
   },
   "vr": "The image covers most of the view, so assume a flash is large: an area exemption worked out for a monitor at a distance does not carry over. Remove the flash or lower its contrast.",
-  "avoid": "Do not say a game is seizure safe. Do not use Trace PEAT on a game, since its terms prohibit gaming use. Do not rely on a warning or an opt-in setting in place of fixing the effect.",
+  "avoid": "Do not say a game is seizure safe. Do not use Trace PEAT on a game, since its terms prohibit gaming use. Do not rely on a warning or an opt-in setting in place of fixing the effect. Do not name an option \"epilepsy safe\": name it for what it does, such as screen flashes.",
   "verify": "Capture the worst scenes at a fixed frame rate and full size. Run them through EA IRIS, or compute relative luminance per frame (0.2126R + 0.7152G + 0.0722B on linear values), mark opposing changes of 0.1 or more where the darker state is below 0.80, and count flashes and flashing area in every one-second window, plus transitions to or from saturated red. Check striped patterns by eye and tool. Report a pass as lower risk, never as safe for everyone.",
   "terms": [
    "photosensitivity",
@@ -279,7 +279,7 @@
   }
  },
  "localization-ready-text": {
-  "prompt": "Move every player-facing string into the engine's localization tables under a stable key, with a note on where it appears. Replace concatenation with whole sentences and named placeholders. Format counts with the engine's plural support, never with a branch in code. Give identical English words separate keys or a context when their meaning differs. Let labels wrap or containers grow, plan for labels of up to ten characters to reach two to three times their English length, and check that the fonts cover every target language.",
+  "prompt": "Move every player-facing string into the engine's localization tables under a stable key, with a note on where it appears. Replace concatenation with whole sentences and named placeholders. Format counts with the engine's plural support, never with a branch in code. Give identical English words separate keys or a context when their meaning differs. Let labels wrap or containers grow, plan for labels of up to ten characters to reach two to three times their English length, and check that the fonts cover every target language. Format numbers, dates and money by locale.",
   "symptoms": [
    "translated text overflows the buttons",
    "German words don't fit",
@@ -294,7 +294,7 @@
   },
   "vr": "World-space panels sized around English clip or grow into walls. Let them resize with their text and read the longest language at the distance the player stands.",
   "avoid": "Do not concatenate, not even a name and a colon that a language may order or punctuate another way. Do not abbreviate to make a translation fit before trying a layout that grows.",
-  "verify": "Search the code for string concatenation and literals passed to the UI: there should be none. Run with a pseudo-locale: no plain English is left and no label clips. In a language with several plural forms, such as Ukrainian, format each counted string with 1, 2, 5, 21 and 1.5 and have someone who reads it check the results.",
+  "verify": "Search the code for string concatenation and literals passed to the UI: there should be none. Run with a pseudo-locale: no plain English is left and no label clips. In a language with several plural forms, such as Ukrainian, format each counted string with 1, 2, 5, 21 and 1.5 and have someone who reads it check the results. Include 0, 11 and 22 among the counts, and check each form against the Unicode plural rules.",
   "terms": [
    "localization",
    "internationalization",
@@ -332,7 +332,7 @@
    "godot": "Turn on pseudolocalization in Project Settings: accented letters, doubled vowels, fake right-to-left, asterisks, expansion_ratio (0.3 covers most cases), prefix and suffix. TranslationServer.pseudolocalization_enabled switches it while the game runs."
   },
   "vr": "World-space panels and wrist menus need the same pass, checked in the headset at the distance they are read from.",
-  "avoid": "Do not write pseudo text into source tables or ship it. Do not fix a clipped label by shrinking the font below your minimum size.",
+  "avoid": "Do not write pseudo text into source tables or ship it. Do not fix a clipped label by shrinking the font below your minimum size. Do not treat a clean run as proof that a translation is good.",
   "verify": "With the pseudo-locale on, every visible player-facing string starts with [ and ends with ]. Automate it: walk the text nodes of each screen and fail any without both brackets or larger than its box.",
   "terms": [
    "pseudolocalization",

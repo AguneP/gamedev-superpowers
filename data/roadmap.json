@@ -1857,7 +1857,14 @@
               "url": "https://game.ci/"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "next-marketing",
+      "title": "Next: marketing and launch",
+      "description": "How players find a game and decide to try it. Sources are store documentation, GDC talks and developers who published their numbers.",
+      "items": [
         {
           "slug": "store-page-and-wishlists",
           "status": "done",
@@ -1911,6 +1918,206 @@
               "url": "https://www.esrb.org/ratings-guide/"
             }
           ]
+        },
+        {
+          "slug": "know-your-audience",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Positioning: who your game is for",
+          "level": "intro",
+          "summary": "How to name the players your game is for, and the games they will compare it with, before you spend time on marketing.",
+          "sources": [
+            {
+              "title": "Steam Tags (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/store/tags"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: If You Build It They Won't Come: Marketing Fallacies & Missed Opportunities",
+              "url": "https://www.gdcvault.com/play/1027913/Independent-Games-Summit-If-You"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: Don't Be a Copycat: Personalized Marketing for Your Game",
+              "url": "https://gdcvault.com/play/1026980/Independent-Games-Summit-Don-t"
+            },
+            {
+              "title": "[Post Mortem]: I thought I could ship at least 700 units to stay in business",
+              "url": "https://www.gamedeveloper.com/business/-post-mortem-i-thought-i-could-ship-at-least-700-units-to-stay-in-business"
+            }
+          ],
+          "issue": 147
+        },
+        {
+          "slug": "one-line-hook",
+          "status": "open",
+          "kind": "lesson",
+          "title": "The hook: one line, one image",
+          "level": "intro",
+          "summary": "How to find the one thing that makes someone stop and look, and show it in a single line or picture.",
+          "sources": [
+            {
+              "title": "GDC Vault - More Feelings, Fewer Features: Showcasing Your Indie Game Through Messaging and Video",
+              "url": "https://gdcvault.com/play/1026445/More-Feelings-Fewer-Features-Showcasing"
+            },
+            {
+              "title": "GDC Vault - The Golden Rule of Game Promotion: No One Cares About Your Game",
+              "url": "https://gdcvault.com/play/1028869/The-Golden-Rule-of-Game"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: Make the Trailer Before the Game: A Marketing First Way to Prototype",
+              "url": "https://gdcvault.com/play/1034289/Independent-Games-Summit-Make-the"
+            }
+          ],
+          "issue": 148
+        },
+        {
+          "slug": "game-trailers",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Trailers that show the game",
+          "level": "core",
+          "summary": "How to order and cut a trailer so a viewer soon knows what they will do in the game.",
+          "sources": [
+            {
+              "title": "Trailers (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/store/trailer"
+            },
+            {
+              "title": "GDC Vault - More Feelings, Fewer Features: Showcasing Your Indie Game Through Messaging and Video",
+              "url": "https://gdcvault.com/play/1026445/More-Feelings-Fewer-Features-Showcasing"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: Don't Be a Copycat: Personalized Marketing for Your Game",
+              "url": "https://gdcvault.com/play/1026980/Independent-Games-Summit-Don-t"
+            }
+          ],
+          "issue": 149
+        },
+        {
+          "slug": "short-form-video",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Short videos that bring wishlists",
+          "level": "core",
+          "summary": "How to make short clips, and how to judge them by watch time and wishlists instead of views alone.",
+          "sources": [
+            {
+              "title": "From 400 to 20,000 wishlists with 1 video: How Tiktok can make your game go viral",
+              "url": "https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral"
+            },
+            {
+              "title": "This game used TikTok to get 120m views, 60k Steam wishlists!",
+              "url": "https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists-"
+            },
+            {
+              "title": "UTM Analytics (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/marketing/utm_analytics"
+            }
+          ],
+          "issue": 150
+        },
+        {
+          "slug": "press-kits-and-outreach",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Press kits and writing to press and creators",
+          "level": "core",
+          "summary": "How to give press and creators what they need in one place, and write a short email to the right person.",
+          "sources": [
+            {
+              "title": "presskit() - spend time making games, not press",
+              "url": "https://dopresskit.com/"
+            },
+            {
+              "title": "How to email YouTubers and get them to play your game",
+              "url": "https://blog.trampolinetales.com/how-to-email-youtubers-and-get-them-to-play-your-game/"
+            },
+            {
+              "title": "Emailing the press and YouTubers properly (or at least trying)",
+              "url": "https://www.gamedeveloper.com/business/emailing-the-press-and-youtubers-properly-or-at-least-trying-"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: Hitting the Bullseye: Crafting a Winning Strategy for Targeting Creators and Press",
+              "url": "https://gdcvault.com/play/1035084/Independent-Games-Summit-Hitting-the"
+            }
+          ],
+          "issue": 151
+        },
+        {
+          "slug": "building-a-community",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Building a community around a game",
+          "level": "core",
+          "summary": "When to open a place for players to talk, what to give them to do there, and what running it costs you.",
+          "sources": [
+            {
+              "title": "GDC 2019: Building a Community for Your Game From Scratch – How To Market A Game",
+              "url": "https://howtomarketagame.com/2019/03/19/gdc-2019-building-a-community-for-your-game-from-scratch/"
+            },
+            {
+              "title": "Devs share tips on using Discord to build a pre-release community",
+              "url": "https://www.gamedeveloper.com/business/devs-share-tips-on-using-discord-to-build-a-pre-release-community"
+            },
+            {
+              "title": "GDC Vault - Independent Games Summit: A Marketing Double-Bill: Maximizing Your Game's Visibility with Online Festivals // Free During Development: An Unusual Marketing Strategy",
+              "url": "https://gdcvault.com/play/1035077/Independent-Games-Summit-A-Marketing"
+            }
+          ],
+          "issue": 152
+        },
+        {
+          "slug": "pricing-and-discounts",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Pricing and discounts",
+          "level": "deep",
+          "summary": "How to choose a first price, set it for other countries, and plan discounts within the store's rules.",
+          "sources": [
+            {
+              "title": "Pricing (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/store/pricing"
+            },
+            {
+              "title": "Discounting (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/marketing/discounts"
+            },
+            {
+              "title": "Visibility on Steam (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/marketing/visibility"
+            },
+            {
+              "title": "Case study: making Core Defense a solo dev success 2",
+              "url": "https://www.gamedeveloper.com/business/case-study-making-core-defense-a-solo-dev-success-2"
+            }
+          ],
+          "issue": 153
+        },
+        {
+          "slug": "launch-week",
+          "status": "open",
+          "kind": "lesson",
+          "title": "Launch week",
+          "level": "deep",
+          "summary": "What to prepare before release day, what to watch in the first week, and how to read the numbers.",
+          "sources": [
+            {
+              "title": "Release Process (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/store/releasing"
+            },
+            {
+              "title": "Best Practices, Marketing (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/marketing/bestpractices"
+            },
+            {
+              "title": "Visibility on Steam (Steamworks Documentation)",
+              "url": "https://partner.steamgames.com/doc/marketing/visibility"
+            },
+            {
+              "title": "Data Deep Dive: 'Meteorfall: Krumit's Tale' on Steam",
+              "url": "https://www.gamedeveloper.com/business/data-deep-dive-meteorfall-krumit-s-tale-on-steam"
+            }
+          ],
+          "issue": 154
         }
       ]
     },

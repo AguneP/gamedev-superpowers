@@ -691,10 +691,7 @@
      "finishing-a-game",
      "learning-from-postmortems",
      "version-control-for-games",
-     "build-automation",
-     "store-page-and-wishlists",
-     "early-access",
-     "age-ratings"
+     "build-automation"
     ]
    },
    "qa": {
@@ -720,6 +717,15 @@
      "photosensitivity",
      "localization-ready-text",
      "pseudolocalization"
+    ]
+   },
+   "marketing": {
+    "title": "Marketing & launch",
+    "description": "How players find a game and decide to try it: a store page that shows the play first, wishlists, demos and a launch you can plan for.",
+    "lessons": [
+     "store-page-and-wishlists",
+     "early-access",
+     "age-ratings"
     ]
    }
   }

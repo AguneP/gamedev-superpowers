@@ -1,0 +1,288 @@
+{
+ "store-page-and-wishlists": [
+  {
+   "kind": "docs",
+   "title": "Coming Soon (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/coming_soon",
+   "first": true,
+   "why": "When to publish the page, what it needs and how early wishlisters behave."
+  },
+  {
+   "kind": "docs",
+   "title": "Wishlists (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/marketing/wishlist",
+   "why": "Which emails wishlisters get, and why the count does not forecast sales."
+  },
+  {
+   "kind": "docs",
+   "title": "Trailers (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/trailer",
+   "why": "How little time a trailer has and what Valve advises it should show."
+  },
+  {
+   "kind": "docs",
+   "title": "Graphical Asset Rules (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/assets/rules",
+   "why": "What capsule art may and may not contain."
+  },
+  {
+   "kind": "docs",
+   "title": "Demos (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/application/demos",
+   "why": "When a demo helps, and what releasing one involves."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Next Fest (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+   "why": "Dates, eligibility and deadlines for the demo festival."
+  },
+  {
+   "kind": "talk",
+   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
+   "by": "David Wehle",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
+   "why": "How one small game gathered its wishlists, and what its developer would do earlier."
+  },
+  {
+   "kind": "paper",
+   "title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
+   "by": "Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown",
+   "year": 2006,
+   "venue": "Behaviour & Information Technology 25(2)",
+   "url": "https://doi.org/10.1080/01449290500330448",
+   "doi": "10.1080/01449290500330448",
+   "why": "How fast people judge the look of a page."
+  },
+  {
+   "kind": "article",
+   "title": "How Steam users see your game",
+   "by": "Chris Zukowski",
+   "url": "https://www.gamedeveloper.com/business/how-steam-users-see-your-game",
+   "why": "Notes from watching people shop: the four hover screenshots, skipped trailers, and the interface as a sign of genre."
+  },
+  {
+   "kind": "docs",
+   "title": "Visibility on Steam",
+   "by": "Valve, Steamworks",
+   "url": "https://partner.steamgames.com/doc/marketing/visibility",
+   "why": "What does and does not affect where a game appears. Wishlists mostly do not, outside lists such as Popular Upcoming."
+  },
+  {
+   "kind": "docs",
+   "title": "Store Page Written Description",
+   "by": "Valve, Steamworks",
+   "url": "https://partner.steamgames.com/doc/store/page/description",
+   "why": "How to write the short description: what is different first, details later, no dates."
+  }
+ ],
+ "early-access": [
+  {
+   "kind": "docs",
+   "title": "Early Access (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/earlyaccess",
+   "first": true,
+   "why": "Valve's rules and advice, and the questions every early access page has to answer."
+  },
+  {
+   "kind": "talk",
+   "title": "Thriving in Steam Early Access: Turning 20XX's Slow Launch into Success",
+   "by": "Chris King",
+   "year": 2019,
+   "venue": "GDC",
+   "url": "https://www.youtube.com/watch?v=jdc9-N48Cl4",
+   "why": "A very quiet launch turned around with a fixed patch rhythm and careful wording about what comes next."
+  },
+  {
+   "kind": "talk",
+   "title": "'Valheim': Vikings, Roadmaps & Buying a Horse During Early Access",
+   "by": "Jonathan Smårs",
+   "year": 2024,
+   "venue": "GDC Independent Games Summit",
+   "url": "https://www.youtube.com/watch?v=YoOCUpdYYm4",
+   "why": "Iron Gate on a launch far beyond plan, the trouble with a roadmap and which games should not use early access."
+  },
+  {
+   "kind": "paper",
+   "title": "An empirical study of early access games on the Steam platform",
+   "by": "Dayi Lin, Cor-Paul Bezemer, Ahmed E. Hassan",
+   "year": 2018,
+   "venue": "Empirical Software Engineering 23(2)",
+   "url": "https://sail.cs.queensu.ca/data/pdfs/EMSE2017_AnEmpiricalStudyOfEarlyAccessGamesOnTheSteamPlatform.pdf",
+   "doi": "10.1007/s10664-017-9531-3",
+   "why": "Data on how often early access games update and how players review them."
+  },
+  {
+   "kind": "docs",
+   "title": "Steam Playtest (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/features/playtest",
+   "why": "A free way to get players into an unfinished build without selling it."
+  },
+  {
+   "kind": "docs",
+   "title": "Releasing (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/releasing",
+   "why": "The review and release steps that come before any launch."
+  },
+  {
+   "kind": "docs",
+   "title": "User Reviews (Steamworks Documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/store/reviews",
+   "why": "What happens to early access reviews after release: they stay and are marked, while recent reviews get the prominent places."
+  },
+  {
+   "kind": "article",
+   "title": "Offworld Trading Company Early Access Postmortem",
+   "by": "Soren Johnson, Mohawk Games",
+   "url": "https://www.designer-notes.com/offworld-trading-company-early-access-postmortem/",
+   "why": "What 14 months gave and took: problems found a year before release, a public test branch, and the price in reviews, press and tired people."
+  },
+  {
+   "kind": "article",
+   "title": "Making 20XX: Listening Well and Lucking Out",
+   "by": "Chris King",
+   "url": "https://www.gamedeveloper.com/business/making-20xx-listening-well-and-lucking-out",
+   "why": "A promise about rhythm instead of features: 71 updates in a row, one every two weeks, with a clock in the game that showed the next one."
+  },
+  {
+   "kind": "article",
+   "title": "A reflection on Early Access. Was it the right choice?",
+   "by": "Sterling Selover",
+   "year": 2019,
+   "url": "https://www.gamedeveloper.com/business/a-reflection-on-early-access-was-it-the-right-choice-",
+   "why": "The Forbidden Arts entered with less than 30% of its content, and players judged it as a finished product."
+  },
+  {
+   "kind": "article",
+   "title": "Postmortem: The journey of Inkbound through Early Access",
+   "by": "Mark Cooke, Shiny Shoe",
+   "year": 2024,
+   "url": "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access",
+   "why": "How feedback changed the structure of the game and removed its in-game shop."
+  },
+  {
+   "kind": "article",
+   "title": "Under Construction: The Process, Pressure, And Mindset Behind Developing With Early Access",
+   "by": "Derek Swinhart, Game Informer",
+   "year": 2018,
+   "url": "https://gameinformer.com/2018/08/06/under-construction-the-process-pressure-and-mindset-behind-developing-with-early-access",
+   "why": "The teams of Darkest Dungeon, Dead Cells and others on roadmaps, delays and why going silent is a mistake."
+  },
+  {
+   "kind": "article",
+   "title": "Introducing Early Access",
+   "by": "Valve",
+   "url": "https://store.steampowered.com/earlyaccessfaq/",
+   "why": "What the store tells the buyer: if you are not excited to play it as it is today, wait."
+  }
+ ],
+ "age-ratings": [
+  {
+   "kind": "docs",
+   "title": "What do the labels mean?",
+   "by": "PEGI",
+   "url": "https://pegi.info/what-do-the-labels-mean",
+   "first": true,
+   "why": "Every PEGI age and content descriptor, including purchases, random items and chat."
+  },
+  {
+   "kind": "article",
+   "title": "PEGI expands age rating criteria with interactive risk categories",
+   "by": "PEGI",
+   "year": 2026,
+   "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
+   "why": "The 2026 change and what a similar one did to ratings in Germany."
+  },
+  {
+   "kind": "docs",
+   "title": "Ratings Guide",
+   "by": "ESRB",
+   "url": "https://www.esrb.org/ratings-guide/",
+   "why": "The ESRB categories, content descriptors and interactive elements."
+  },
+  {
+   "kind": "docs",
+   "title": "Ratings Process",
+   "by": "ESRB",
+   "url": "https://www.esrb.org/ratings/ratings-process/",
+   "why": "What a publisher submits for boxed and digital games, and what undisclosed content costs."
+  },
+  {
+   "kind": "docs",
+   "title": "About IARC",
+   "by": "International Age Rating Coalition",
+   "url": "https://globalratings.com/",
+   "why": "One questionnaire for ratings in many territories on participating digital stores."
+  },
+  {
+   "kind": "docs",
+   "title": "Content Survey (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
+   "why": "What Steam asks about, including content that players cannot reach."
+  },
+  {
+   "kind": "docs",
+   "title": "Content Survey for Germany (Steamworks documentation)",
+   "by": "Valve",
+   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany",
+   "why": "Why a game without a rating is hidden in Germany and how to get one."
+  },
+  {
+   "kind": "article",
+   "title": "New classifications for gambling content in video games",
+   "by": "Australian Classification",
+   "url": "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games",
+   "why": "Australia's minimum ratings for paid random items and simulated gambling."
+  },
+  {
+   "kind": "article",
+   "title": "Classificação indicativa: principais mudanças no primeiro mês do ECA Digital",
+   "by": "Ministério da Justiça e Segurança Pública",
+   "year": 2026,
+   "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital",
+   "why": "Brazil's justice ministry, in Portuguese, on which games changed rating under the new rules and why."
+  },
+  {
+   "kind": "article",
+   "title": "Agony Avoids Adults Only Rating By Shifting Content To Optional Patch",
+   "by": "Game Informer",
+   "year": 2018,
+   "url": "https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch",
+   "why": "A shipped example of content reframed to stay below the category consoles refuse."
+  },
+  {
+   "kind": "docs",
+   "title": "FAQ",
+   "by": "International Age Rating Coalition",
+   "url": "https://globalratings.com/faq/",
+   "why": "One questionnaire and a rating for each region: where to find it, what it costs and how to ask for a check."
+  },
+  {
+   "kind": "docs",
+   "title": "What are the age categories?",
+   "by": "USK",
+   "url": "https://usk.de/en/the-usk/faqs/age-categories/",
+   "why": "Germany explains what children of each age can handle, and why distance from reality matters more than the presence of a fight."
+  },
+  {
+   "kind": "docs",
+   "title": "Rating System",
+   "by": "CERO",
+   "url": "https://www.cero.gr.jp/en/publics/index/17/",
+   "why": "The list of expressions Japan reviews, with a limit above which a game gets no rating at all."
+  }
+ ]
+}

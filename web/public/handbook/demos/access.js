@@ -1,25 +1,7 @@
-// Accessibility and localization demos: text size and contrast, subtitles, cues that do not rest on color,
-// flash limits, plurals and word order, and pseudolocalization. Each one runs the published rule on what it draws.
+// Accessibility and localization demos: flash limits, plurals and word order, and pseudolocalization.
 (() => {
   const { define, U } = window.Demo; const { C } = U;
 
-  // ---------- shared: color math and text ----------
-  const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
-  const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  const toScreen = (v) => { const c = U.clamp(v, 0, 1); return Math.round((c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055) * 255); };
-  const luminance = (color) => { const [r, g, b] = color.map(toLinear); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  // WCAG contrast ratio of two colors, from 1:1 to 21:1
-  const contrast = (a, b) => { const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y); return (high + 0.05) / (low + 0.05); };
-  // break a text into lines with a test for "does this line still fit"
-  function wrap(text, fits) {
-    const lines = [];
-    let line = '';
-    for (const word of text.split(' ')) {
-      const longer = line ? `${line} ${word}` : word;
-      if (!line || fits(longer)) line = longer; else { lines.push(line); line = word; }
-    }
-    return [...lines, line];
-  }
   function write(ctx, text, x, y, size, color, align = 'left') {
     ctx.font = U.font(size, 600); ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = color; ctx.fillText(text, x, y);
   }

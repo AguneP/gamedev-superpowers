@@ -25,6 +25,15 @@
      "Mashing on normal difficulty, and an automatic door on the easy difficulty"
     ],
     "why": "The option removes the physical barrier without changing anyone else's game. Tying it to difficulty would force a player to accept an easier game to get past a button."
+   },
+   {
+    "question": "You have a week for accessibility in a game that is half built. Which of these do you take first?",
+    "answers": [
+     "The door code that is only spoken aloud and is needed to go on",
+     "The menu animation that some playtesters found slow and annoying",
+     "The optional note in small text that adds a detail to the story"
+    ],
+    "why": "The spoken code stops deaf players and anyone with the sound off, and the game ends there for them. The note deserves larger text too, but missing it does not block progress. The animation is a matter of taste."
    }
   ]
  },
@@ -54,6 +63,15 @@
      "Shrink each name to fit its box, so that the layout stays as designed"
     ],
     "why": "Capping or shrinking takes away the size the player asked for. The layout has to move, and one scroll direction stays usable."
+   },
+   {
+    "question": "Playtesters on a TV say the quest text is hard to read. You raise it from 16 to 30 pixels tall. In the snow level they still miss it. What do you check next?",
+    "answers": [
+     "The contrast between the letters and the brightest snow behind them",
+     "Whether the font should be raised again, to about 40 pixels tall",
+     "Whether the text stays on screen for enough time in that level"
+    ],
+    "why": "At 30 pixels the text passes the console minimum, and it fails only where the background is bright. Size and contrast are separate, so a larger pale letter over pale snow is still pale. Give the text its own background."
    }
   ]
  },
@@ -83,6 +101,15 @@
      "Remove combat subtitles, because barks do not matter to the story"
     ],
     "why": "Barks can carry warnings, so removing them hurts. Separate control and priority let each player choose, without filling the screen."
+   },
+   {
+    "question": "A character says a 110-character sentence in one breath. Your limit is 40 characters a line and two lines at once. What do you do?",
+    "answers": [
+     "Split it into two subtitles that follow each other in time with the voice",
+     "Show three lines at a smaller size, so the sentence stays in one piece",
+     "Let the line run wider for this sentence, since it happens only once"
+    ],
+    "why": "110 characters do not fit in 80. Two subtitles in step with the voice keep both the size and the line length. Shrinking the text or widening the line breaks reading exactly when there is most to read."
    }
   ]
  },
@@ -112,6 +139,15 @@
      "Orange and blue instead of red and green, with no change to the markers"
     ],
     "why": "Orange and blue with equal lightness is better than red and green, but still rests on hue. Lightness and shape keep working without it."
+   },
+   {
+    "question": "Enemies are outlined in red and allies in green. Colorblind testers mix them up in fast matches. Which change helps the most people?",
+    "answers": [
+     "Mark allies with a shape over the head, and let players pick both colors",
+     "Apply a filter to the whole screen that shifts red and green further apart",
+     "Make both outlines thicker and brighter, so that they are easier to notice"
+    ],
+    "why": "The shape works with any color vision, and choosing colors helps when there is no time to read it. A filter also changes everything that was fine, and thicker outlines are noticed sooner but confused just as often."
    }
   ]
  },
@@ -141,6 +177,15 @@
      "Making a two-stick aiming mini-game playable with one hand on one side"
     ],
     "why": "Rebinding only changes what feeds an action. The other two change what the action asks, which is design work in that feature."
+   },
+   {
+    "question": "Players can move every action to any key. One still writes that they cannot get past the boss, where E must be tapped quickly to break free. What do you add?",
+    "answers": [
+     "A setting that lets them hold the button instead of tapping it",
+     "A second key for the same action, so they can choose either one",
+     "A larger prompt on screen that shows which key has to be tapped"
+    ],
+    "why": "The barrier is the speed of the presses, and every key asks for the same speed. Holding changes what the finger has to do. Some players cannot hold for long either, so a skip helps even more people."
    }
   ]
  },
@@ -170,6 +215,15 @@
      "That the game meets the standard, so no flashing warning is needed"
     ],
     "why": "A tool checks the footage it was given against its rules. It cannot promise anything about a person, and the standards say risk cannot be removed for everyone."
+   },
+   {
+    "question": "Each explosion makes one soft flash and passes the test alone. A recording of the final battle fails with six flashes a second. What is the best fix?",
+    "answers": [
+     "Send all flashes through one limiter that spaces them out and caps the total",
+     "Make each explosion's flash shorter, so that it is over before the next one",
+     "Show a warning about flashing lights before the player starts the last battle"
+    ],
+    "why": "The effects add up, so the limit has to sit where they meet. Shorter flashes are just as many, and many people do not know they are at risk until a seizure happens, so a warning protects few of them."
    }
   ]
  },
@@ -199,6 +253,15 @@
      "Shrink the font of each language until its label fits the button"
     ],
     "why": "Short words often double or triple. Limiting translators forces bad abbreviations, and shrinking ends below a readable size."
+   },
+   {
+    "question": "In Polish your counter reads correctly for 1 and for 2 to 4 keys, and wrongly from 5 up. The code picks between two strings with n == 1. What is the right fix?",
+    "answers": [
+     "Use the plural rules of the language, with one full message for each form",
+     "Add a special case to the code that handles five or more keys in Polish",
+     "Rewrite the text as \"Keys: 5\", so that no language needs a plural form"
+    ],
+    "why": "Polish has more forms than English, and which numbers use them follows a rule: 22 goes with 2, and 25 with 5. A special case for five gets 22 wrong. \"Keys: 5\" is a fair way out for a counter on the HUD, but not for speech or a sentence."
    }
   ]
  },
@@ -228,6 +291,15 @@
      "No, because the translators will report every one of these problems when they start"
     ],
     "why": "It finds structural faults that any language would hit. Waiting means fixing many finished screens at once."
+   },
+   {
+    "question": "In the pseudo locale, one sentence on the quest screen reads `[Ţåļķ ţô~~] Mara [ţôñîĝĥţ~~~]`. What did it just find?",
+    "answers": [
+     "The sentence is glued from pieces, so translators cannot change its order",
+     "The name Mara was forgotten and has to be added to the string table too",
+     "The box is too narrow, so the text was cut and the brackets have moved"
+    ],
+    "why": "Each pair of brackets is one string from the table, and here two of them make one sentence. Languages with another word order cannot use it. Both ends are visible, so nothing was cut, and a character's name is usually a placeholder inside one message."
    }
   ]
  }

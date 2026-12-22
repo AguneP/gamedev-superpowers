@@ -21121,5 +21121,253 @@
   "final": "https://www.nippon.com/ja/articles/-/348?pnum=2",
   "blocked": false,
   "page_title": "ニッポンのゲーム37年史を学ぼう！ | nippon.com"
+ },
+ "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+  "blocked": false,
+  "page_title": "Ensure no essential information is conveyed by sounds alone &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/if-any-subtitles-captions-are-used-present-them-in-a-clear-easy-to-read-way/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/if-any-subtitles-captions-are-used-present-them-in-a-clear-easy-to-read-way/",
+  "blocked": false,
+  "page_title": "If any subtitles / captions are used, present them in a clear, easy to read way &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/",
+  "blocked": false,
+  "page_title": "Avoid flickering images and repetitive patterns &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/",
+  "blocked": false,
+  "page_title": "Use an easily readable default font size &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/",
+  "blocked": false,
+  "page_title": "Ensure no essential information is conveyed by a fixed colour alone &#8211; Game Accessibility Guidelines"
+ },
+ "https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html",
+  "blocked": false,
+  "page_title": "Language Plural Rules"
+ },
+ "https://accessible.games/accessible-player-experiences/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://accessible.games/accessible-player-experiences/",
+  "blocked": false,
+  "page_title": "Accessible Player Experiences (APX) - Accessible Games"
+ },
+ "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/",
+  "blocked": false,
+  "page_title": "Avoid / provide alternatives to requiring buttons to be held down &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashingquick-time-events/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashing-quick-time-events/",
+  "blocked": false,
+  "page_title": "Avoid repeated inputs (button-mashing/quick time events) &#8211; Game Accessibility Guidelines"
+ },
+ "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
+  "blocked": false,
+  "page_title": "Allow controls to be remapped / reconfigured &#8211; Game Accessibility Guidelines"
+ },
+ "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+  "blocked": false,
+  "page_title": "Exporting projects &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting",
+  "blocked": false,
+  "page_title": "Best Practices: Five Tips for Better Playtesting"
+ },
+ "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
+  "blocked": false,
+  "page_title": "Evidence Based Scheduling &#8211; Joel on Software"
+ },
+ "https://git-scm.com/docs/git-bisect": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://git-scm.com/docs/git-bisect",
+  "blocked": false,
+  "page_title": "Git - git-bisect Documentation"
+ },
+ "https://game.ci/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://game.ci/",
+  "blocked": false,
+  "page_title": "Unity CI/CD for GitHub Actions, GitLab and more | GameCI"
+ },
+ "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine",
+  "blocked": false,
+  "page_title": "Build Operations: Cooking, Packaging, Deploying, and Running Projects in Unreal Engine | Unreal Engine 5.9 Documentation"
+ },
+ "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://source.firefox.dev/docs/bug-mgmt/guides/priority.html",
+  "blocked": false,
+  "page_title": "Priority Definitions &mdash; Firefox Source Docs  documentation"
+ },
+ "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://source.firefox.dev/docs/bug-mgmt/guides/severity.html",
+  "blocked": false,
+  "page_title": "Defect Severity &mdash; Firefox Source Docs  documentation"
+ },
+ "https://www.gamedeveloper.com/business/how-steam-users-see-your-game": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/how-steam-users-see-your-game",
+  "blocked": false,
+  "page_title": "How Steam users see your game"
+ },
+ "https://www.gamedeveloper.com/business/making-20xx-listening-well-and-lucking-out": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/making-20xx-listening-well-and-lucking-out",
+  "blocked": false,
+  "page_title": "Making 20XX: Listening Well and Lucking Out"
+ },
+ "https://www.gamedeveloper.com/business/a-reflection-on-early-access-was-it-the-right-choice-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/business/a-reflection-on-early-access-was-it-the-right-choice-",
+  "blocked": false,
+  "page_title": "A reflection on Early Access. Was it the right choice?"
+ },
+ "https://partner.steamgames.com/doc/marketing/visibility": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/marketing/visibility",
+  "blocked": false,
+  "page_title": "Visibility on Steam (Steamworks Documentation)"
+ },
+ "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access",
+  "blocked": false,
+  "page_title": "Postmortem: The journey of Inkbound through Early Access"
+ },
+ "https://partner.steamgames.com/doc/store/page/description": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/page/description",
+  "blocked": false,
+  "page_title": "Store Page Written Description (Steamworks Documentation)"
+ },
+ "https://gameinformer.com/2018/08/06/under-construction-the-process-pressure-and-mindset-behind-developing-with-early-access": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gameinformer.com/2018/08/06/under-construction-the-process-pressure-and-mindset-behind-developing-with-early-access",
+  "blocked": false,
+  "page_title": "Under Construction: The Process, Pressure, And Mindset Behind Developing With Early Access"
+ },
+ "https://globalratings.com/faq/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://globalratings.com/faq/",
+  "blocked": false,
+  "page_title": "FAQ | IARC"
+ },
+ "https://store.steampowered.com/earlyaccessfaq/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://store.steampowered.com/earlyaccessfaq/",
+  "blocked": false,
+  "page_title": "Introducing Early Access"
+ },
+ "https://www.designer-notes.com/offworld-trading-company-early-access-postmortem/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.designer-notes.com/offworld-trading-company-early-access-postmortem/",
+  "blocked": false,
+  "page_title": "Offworld Trading Company Early Access Postmortem | DESIGNER NOTES"
+ },
+ "https://www.cero.gr.jp/en/publics/index/17/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cero.gr.jp/en/publics/index/17/",
+  "blocked": false,
+  "page_title": "Rating System｜CERO (official homepage)"
+ },
+ "https://usk.de/en/the-usk/faqs/age-categories/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://usk.de/en/the-usk/faqs/age-categories/",
+  "blocked": false,
+  "page_title": "What are the age categories? - Unterhaltungssoftware Selbstkontrolle"
+ },
+ "https://partner.steamgames.com/doc/store/reviews": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://partner.steamgames.com/doc/store/reviews",
+  "blocked": false,
+  "page_title": "User Reviews (Steamworks Documentation)"
  }
 }

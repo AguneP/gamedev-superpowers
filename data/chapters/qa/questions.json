@@ -25,6 +25,15 @@
      "Add a text pop-up for now and remove it after the last session"
     ],
     "why": "These sessions are for finding and fixing problems. Once the problem and the fix are clear, more players failing the same door teach you nothing, and new players can test the fix."
+   },
+   {
+    "question": "A playtester has been lost in your first level for five minutes and asks you where to go. What do you do?",
+    "answers": [
+     "Ask what they would try next at home, and note where they are lost",
+     "Point them to the exit, so the session can cover the rest of the game",
+     "Explain the idea behind the level, so that they can judge it fairly"
+    ],
+    "why": "The place where they are lost is the most useful thing in the session, and a hint erases it. Turning the question back keeps them playing and shows what they believe. If you must move on to test a later part, write down that you helped."
    }
   ]
  },
@@ -54,6 +63,15 @@
      "As not reproducible, and closed so the list stays easy to read"
     ],
     "why": "Nothing has shown that the crash is gone. Keep it in view and let evidence from the new build close it."
+   },
+   {
+    "question": "Two days are left. You can fix a crash that hits a few players when they save, or a typo and a clipping hat that most players see. Which do you choose?",
+    "answers": [
+     "The crash, because the few players who meet it can lose the whole game",
+     "The typo and the hat, because two fixes seen by most players beat one",
+     "Whichever was reported first, because it has been waiting for the longest"
+    ],
+    "why": "Triage weighs how bad a bug is before how many people see it. Everyone can keep playing past a typo, but a crash while saving can end the game for the person who meets it. Order of arrival says nothing about harm."
    }
   ]
  },

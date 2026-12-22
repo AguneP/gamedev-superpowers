@@ -54,6 +54,15 @@
      "The first building, since players only learn to sneak later in the game"
     ],
     "why": "Ask whether the game is ruined if this part is bland. A plain job map is fine; plain guards or a dull first building are not."
+   },
+   {
+    "question": "Your plan needs six weeks more than you have. Co-op has not been started and would take seven weeks. The game is fun without it. What do you do?",
+    "answers": [
+     "Cut co-op now, and keep the weeks for finishing in the plan",
+     "Keep co-op, and take the six weeks from polish and bug fixing",
+     "Start co-op now, and decide in a month whether it will fit"
+    ],
+    "why": "Co-op has cost nothing yet, so the cut gives back all seven weeks and the core stays whole. In a month, the weeks already spent on it are lost. Taking the time from bug fixing keeps every feature and finishes none of them."
    }
   ]
  },
@@ -228,6 +237,15 @@
      "Keep the full design and count on working faster once the tools are in place"
     ],
     "why": "1,500 hours at ten a week is about three years. The record of past work predicts better than a detailed picture of how this one should go, so change the size of the game or where its parts come from."
+   },
+   {
+    "question": "Your team finishes ten tasks a week, and the list of open tasks has stayed the same length for a month. What does that tell you?",
+    "answers": [
+     "Work arrives as fast as you finish it, so stop adding or cut",
+     "The team is steady, so the game will be finished as planned",
+     "The tasks are too small, so merge them into a shorter list"
+    ],
+    "why": "Finished tasks only bring the release closer when the list gets shorter. Freeze new features first. If the list still does not shrink, the work found on the way is too much for the content you have, so cut some content."
    }
   ]
  },
@@ -286,6 +304,15 @@
      "A branch for each artist, so that both can edit and merge at the end"
     ],
     "why": "Two edits of a binary texture cannot be combined, so one is thrown away. A lock shows the collision before the work is done; separate branches only delay it."
+   },
+   {
+    "question": "Two designers work in different rooms of one level, saved as a single binary file. Every few days one of them loses work. Which change removes the cause?",
+    "answers": [
+     "Save each object in its own file, so their edits land in separate files",
+     "Move the level file to Git LFS, so that large files are handled properly",
+     "Have both of them push more often, so that every conflict stays small"
+    ],
+    "why": "They never edit the same object, only the same file. Splitting the level removes the meeting point. Git LFS changes where the file is stored and not who can edit it, and pushing often makes each loss smaller without preventing it."
    }
   ]
  },
@@ -315,93 +342,15 @@
      "There is little risk, provided that one rerun is green before release"
     ],
     "why": "A test that lies makes every result doubtful. Fix it, or take it out of the gate until it is fixed, and say so."
-   }
-  ]
- },
- "store-page-and-wishlists": {
-  "question": "A page gets many visits and few wishlists. The trailer opens with the studio logo and a slow flight over the town. What should change first?",
-  "answers": [
-   "Open on play as the player sees it, so the first seconds show what you do",
-   "Add a longer story section that explains the town and the main characters",
-   "Shorten the logo and put more dramatic music under the flight over town"
-  ],
-  "why": "A visitor may give you a few seconds, often without sound. The opening has to show what the player does.",
-  "practice": [
-   {
-    "question": "The game releases in three months and has no store page, and a clip of it is spreading today. What is the best move?",
-    "answers": [
-     "Submit an honest basic page now and point people to it once it is live",
-     "Wait for the final trailer, since a first impression happens only once",
-     "Hold the page until launch day, so that interest turns straight into sales"
-    ],
-    "why": "Interest cannot be collected without a page, and the page can be improved after it is public. Review takes several business days, so submit now."
    },
    {
-    "question": "A team's demo still crashes often. Next Fest is a few weeks off, the one after is months later and release is a year away. What should they do?",
+    "question": "A full build for every platform takes an hour, so the team runs it once a week, and it is usually broken. What do you change first?",
     "answers": [
-     "Take the later festival with a solid demo, as each game gets only one",
-     "Join now, because more time in front of players always adds wishlists",
-     "Join now with a clear warning on the page that the demo is still rough"
+     "Build one platform and start it for every change, and all of them at night",
+     "Keep the weekly build, but give one person the job of repairing it on time",
+     "Ask everyone to test in the editor with more care before they send work"
     ],
-    "why": "A game can take part in Next Fest once. A broken demo spends that turn and leaves visitors with the impression of a broken game."
-   }
-  ]
- },
- "early-access": {
-  "question": "A studio has a combat prototype with one enemy and no way to lose. Money is short and they plan early access to fund the rest. What is the best advice?",
-  "answers": [
-   "Do not launch yet: there is no game to judge, and money alone is no reason",
-   "Launch cheaply with a dated roadmap, so that buyers know what is coming",
-   "Launch at full price to hire more people and finish faster with their help"
-  ],
-  "why": "Buyers judge what they can play today, and Steam asks for a playable game. A roadmap does not replace it and turns into a list of promises.",
-  "practice": [
-   {
-    "question": "Players ask when co-op will arrive. The team hopes for summer but has not built the network code. What should they post?",
-    "answers": [
-     "That co-op is being worked on, with more news once it can be played",
-     "The summer date, since players reward teams that share a clear plan",
-     "Nothing until it ships, as any mention of it will be taken as a promise"
-    ],
-    "why": "Say what is true. A date you cannot keep costs trust, and long silence makes a project look abandoned."
-   },
-   {
-    "question": "An update redesigns progression, and old saves cannot load. How should it ship?",
-    "answers": [
-     "Announce it ahead and keep the old version available for a while",
-     "Ship it quietly, since buyers of an unfinished game expect breakage",
-     "Hold the redesign until full release, so that no save is ever broken"
-    ],
-    "why": "Early access leaves room for big changes if players learn beforehand what happens to their progress. Surprising them does not, and freezing the design throws away the reason to be there."
-   }
-  ]
- },
- "age-ratings": {
-  "question": "A puzzle game rated for young children plans to add a paid chest with random cosmetic items. What should the team expect?",
-  "answers": [
-   "A higher rating in some regions, so check each board before building it",
-   "No change, because cosmetic items give no advantage in the game itself",
-   "No change, so long as the store page says that buying them is optional"
-  ],
-  "why": "Several boards now rate paid random items for what they are, whatever is inside: PEGI gives them 16 and Australia M.",
-  "practice": [
-   {
-    "question": "A scrapped gore scene is still in the files, though players cannot reach it. What should happen before submitting?",
-    "answers": [
-     "Remove it from the build, or disclose it to the board with the rest",
-     "Leave it, since only content that players can reach affects a rating",
-     "Rename and compress the file, so that nobody is likely to dig it out"
-    ],
-    "why": "Boards and stores ask about locked and unused content that matters to the rating. Hiding it risks a new rating, fines or removal from sale."
-   },
-   {
-    "question": "A studio has a rating from one store's IARC questionnaire and wants to reuse it on another store and on a boxed release. What is sound?",
-    "answers": [
-     "Check what each store and board accepts, as it may not carry over",
-     "Reuse it everywhere, since an IARC rating is valid for any release",
-     "Put the strictest rating of any country on every copy to be safe"
-    ],
-    "why": "IARC serves the digital stores that take part. Others have their own process, boxed games are submitted to boards separately, and Steam refuses a USK rating made through another store's questionnaire."
+    "why": "A quick build for each change keeps the list of suspects at one, and the slow one still runs daily. A repair person would keep searching a week of changes, and the editor hides exactly the faults that appear only in a build."
    }
   ]
  }

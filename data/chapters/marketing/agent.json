@@ -1,0 +1,142 @@
+{
+ "store-page-and-wishlists": {
+  "prompt": "Ask which store, the planned date and what already exists. Read the store's current rules on its own page and note the date you read them. Draft the short description as genre, what the player does and what is different; propose a trailer order that starts on gameplay; capture screenshots from real play. Never invent review quotes, awards, player numbers or features. Leave publishing, pricing and submission to the person. Make each of the first four screenshots show a different main action with the interface visible. In the demo's menu and end screen, link to the full game's store page.",
+  "symptoms": [
+   "the store page gets visits but few wishlists",
+   "the trailer starts with studio logos",
+   "people cannot tell what you do in the game",
+   "the page is going up days before launch",
+   "the demo is much worse than the game"
+  ],
+  "engines": {
+   "unity": "Capture screenshots from real play with ScreenCapture.CaptureScreenshot behind a debug key, at the sizes the store asks for.",
+   "unreal": "Use the HighResShot console command for screenshots from real play, with debug text hidden.",
+   "godot": "For scripted trailer shots, Movie Maker mode (--write-movie with --fixed-fps) renders every frame offline. For live play, use a screen recorder."
+  },
+  "vr": "Flat footage does not show what being inside the headset is like. Capture a smoothed spectator view for the trailer, since raw head movement is tiring to watch.",
+  "avoid": "Do not fake footage or interface, add links or discount text where the store forbids them, or promise features that are not built.",
+  "verify": "Show the capsule, the short description and the first five seconds of the trailer to someone who does not know the game and ask what you do in it. Check every asset and sentence against the store's current rules. Install the demo from a clean account and play it to its end. Time how many seconds pass in the first trailer before the player is in control.",
+  "terms": [
+   "store page",
+   "steam page",
+   "wishlist",
+   "coming soon",
+   "trailer",
+   "capsule art",
+   "demo",
+   "next fest",
+   "marketing"
+  ],
+  "levers": [
+   "capsule: the first thing seen in lists",
+   "short description: says the genre and the hook",
+   "trailer: what the first seconds show",
+   "screenshots and tags: confirm what kind of game it is",
+   "timing: how long the page collects wishlists before launch",
+   "demo: lets people try, and can also put them off",
+   "events and posts: bring the visitors that the page has to convert"
+  ],
+  "bar": {
+   "shipped": "A first trailer made as Valve advises: mainly gameplay seen as the player sees it, with the HUD where it helps, making its point within seconds and still clear with the sound off.",
+   "tells": [
+    "The trailer opens on a logo or a slow cinematic",
+    "The trailer only makes sense with sound",
+    "The page does not show what the player does"
+   ],
+   "source": "Trailers (Steamworks documentation)"
+  }
+ },
+ "early-access": {
+  "prompt": "Before helping to prepare early access, read the store's current rules on its own page and note the date. Run the build as a new player: is it playable and worth a session today? Make saves carry a version and load old ones, add a visible build number and a way to report a bug, and write update notes from the actual changes. Draft the store's answers about the current state and plans with no dates or features the person has not committed to. Release and price are the person's decision. Write the store text from the current build only, and keep plans in a separate block without dates. Offer a stable default branch and an opt-in test branch.",
+  "symptoms": [
+   "we need money to finish the game",
+   "players ask when a promised feature is coming",
+   "an update broke everyone's saves",
+   "no update has shipped in months",
+   "reviews say there is nothing to do yet"
+  ],
+  "engines": {
+   "unity": "Write Application.version (set in Player Settings) into every save and bug report, and load saves from the previous release before each update.",
+   "unreal": "Keep a version field in your USaveGame class and migrate on load. Test with save files from the previous release.",
+   "godot": "Store a version number in the save file you write with FileAccess under user://, and migrate older ones on load."
+  },
+  "vr": "Say which headsets and controls the early version supports and which comfort options are still missing.",
+  "avoid": "Do not promise dates or features on the store page or in updates that the person has not agreed to, and do not present early access as a pre-order. Do not plan the budget around early access sales, and do not enter early access only to find bugs in a finished game.",
+  "verify": "Install the previous public build, play to a save, update to the new one and load it. Check that the build number shows in the game and in reports. Read the store text for dated promises. After release, report the days since the last build and update post. Compare each claim in the store text with the current public build: outside the plans, every one must be true today.",
+  "terms": [
+   "early access",
+   "roadmap",
+   "update cadence",
+   "1.0 launch",
+   "save compatibility",
+   "community feedback",
+   "live development"
+  ],
+  "levers": [
+   "first build: a smaller part that is finished, or everything half done",
+   "price: now and at 1.0",
+   "update rhythm: what the team can hold for years",
+   "roadmap wording: a direction or a promise",
+   "feedback: where it arrives and who answers",
+   "saves: whether an update keeps progress",
+   "length: how long until 1.0",
+   "genre: a replayable game gives players a reason to come back after each update"
+  ],
+  "bar": {
+   "shipped": "The early access release is treated as the only launch the game will get: what is in it is finished and good, and later parts are left out instead of all being half made.",
+   "tells": [
+    "Menus lead to content marked coming soon",
+    "A roadmap with dates nobody can keep",
+    "An update that deletes progress without warning",
+    "No way to report a bug from the game"
+   ],
+   "source": "'Valheim': Vikings, Roadmaps & Buying a Horse During Early Access"
+  }
+ },
+ "age-ratings": {
+  "prompt": "Keep a log of everything a rating board asks about: violence, language, sex, drugs, fear, discrimination, gambling, purchases, paid random items, timed offers, daily rewards, chat and data sharing, with where each appears. Before adding one of these, say that it may change the rating, read the current page of the relevant board and store, note the date and let the person decide. Fill in questionnaires only with the person, and never soften an answer to get a lower rating. For each logged item, quote the line it touches on each board's current page, name the item that sets the age in each region, and offer a cut, a softer version or acceptance.",
+  "symptoms": [
+   "we want to add loot boxes",
+   "the store asks for a content questionnaire",
+   "the rating came back higher than expected",
+   "the game is not visible in one country",
+   "cut content is still inside the build"
+  ],
+  "engines": {
+   "unity": "If a market needs different content, switch it with a custom scripting symbol set on its own build profile, and check that the removed assets are not included in that build.",
+   "unreal": "Package the exact build you submit and list the maps and content cooked into it, since content that players cannot reach may still have to be disclosed.",
+   "godot": "Add a custom feature tag to the export preset, switch content with OS.has_feature and exclude the unused files from that export."
+  },
+  "vr": "Read the headset store's own submission rules along with the rating board's.",
+  "avoid": "Do not suggest hiding content to get a lower rating, and do not copy a rating from one region or store to another without checking that it is accepted there. Do not state a final rating as a fact.",
+  "verify": "Compare the content log with the submitted questionnaire item by item, search the build for cut and debug content, and after release check the rating each target store shows. Record the date each rule was read.",
+  "terms": [
+   "age rating",
+   "pegi",
+   "esrb",
+   "iarc",
+   "usk",
+   "content survey",
+   "loot boxes",
+   "rating questionnaire"
+  ],
+  "levers": [
+   "content: how violent, sexual or frightening it is, and how real it looks",
+   "gambling: themes, simulated casino games, real money",
+   "money: paid random items, timed offers, currencies",
+   "retention: rewards for returning daily and penalties for staying away",
+   "online: chat with or without blocking, muting and moderation",
+   "region: each board weighs these in its own way",
+   "platform: some refuse the highest categories"
+  ],
+  "bar": {
+   "shipped": "Everything in the build is disclosed to the board, including the most extreme content and locked-out content that matters to the rating, with video of play for a boxed release, and add-on content that goes beyond the rating is submitted too.",
+   "tells": [
+    "The questionnaire is answered from memory the night before release",
+    "Cut scenes are still in the files and undeclared",
+    "An update added paid random items and the rating was not revisited"
+   ],
+   "source": "Ratings Process"
+  }
+ }
+}

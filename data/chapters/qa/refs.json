@@ -63,6 +63,21 @@
    "venue": "GDC 2019",
    "url": "https://www.gdcvault.com/play/1025978/Playtesting-God-of-War",
    "why": "A large studio's account of how playtests shaped a shipped game."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total."
+  },
+  {
+   "kind": "article",
+   "title": "Best Practices: Five Tips for Better Playtesting",
+   "by": "Vin St. John",
+   "year": 2013,
+   "url": "https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting",
+   "why": "Whom to invite, how to put them at ease, how to word a survey, and why to look at all players together."
   }
  ],
  "bug-reports-and-triage": [
@@ -137,6 +152,27 @@
    "venue": "Factorio blog",
    "url": "https://factorio.com/blog/post/fff-366",
    "why": "Factorio's rule that a found bug gets a test before it gets a fix."
+  },
+  {
+   "kind": "docs",
+   "title": "Defect Severity",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html",
+   "why": "Real bugs sorted by severity, with the reason each one is not a level higher."
+  },
+  {
+   "kind": "docs",
+   "title": "Priority Definitions",
+   "by": "Mozilla",
+   "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html",
+   "why": "Priority as a promise about when: this release, the next ones, the backlog, or never."
+  },
+  {
+   "kind": "article",
+   "title": "The Cabal: Valve's Design Process For Creating Half-Life",
+   "by": "Ken Birdwell",
+   "url": "https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-",
+   "why": "Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix."
   }
  ],
  "embedded-qa": [

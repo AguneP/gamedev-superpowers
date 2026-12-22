@@ -112,6 +112,20 @@
    "venue": "Game Developer",
    "url": "https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem",
    "why": "A studio that planned five episodes a year, then had to refocus everyone on the first."
+  },
+  {
+   "kind": "article",
+   "title": "Evidence Based Scheduling",
+   "by": "Joel Spolsky",
+   "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
+   "why": "How to correct estimates with your own history, why to plan a buffer, and the wood blocks that do not shrink."
+  },
+  {
+   "kind": "book",
+   "title": "Set Boundaries",
+   "by": "Basecamp, Shape Up",
+   "url": "https://basecamp.com/shapeup/1.2-chapter-03",
+   "why": "Start from the time you want to spend and shape the feature to fit it: fixed time, variable scope."
   }
  ],
  "one-page-design-docs": [
@@ -445,6 +459,41 @@
    "book": "spelunky",
    "where": "The pages on finishing the first version and remaking it",
    "why": "Yu follows one game from a small free version to a released remake."
+  },
+  {
+   "kind": "docs",
+   "title": "Release Process",
+   "by": "Valve, Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/store/releasing",
+   "why": "The checklists, the reviews and the two weeks as coming soon that stand between a finished build and a sale on Steam."
+  },
+  {
+   "kind": "docs",
+   "title": "Review Process",
+   "by": "Valve, Steamworks Documentation",
+   "url": "https://partner.steamgames.com/doc/store/review_process",
+   "why": "What Valve checks in the store page and the build, and why to submit at least seven business days ahead."
+  },
+  {
+   "kind": "article",
+   "title": "Evidence Based Scheduling",
+   "by": "Joel Spolsky",
+   "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
+   "why": "Shows how to track the ship date over time, and what it means when it moves away faster than the days pass."
+  },
+  {
+   "kind": "book",
+   "title": "Decide When to Stop",
+   "by": "Basecamp, Shape Up",
+   "url": "https://basecamp.com/shapeup/3.5-chapter-14",
+   "why": "How a team tells must-haves from nice-to-haves at the end, and treats found bugs as optional until proven otherwise."
+  },
+  {
+   "kind": "docs",
+   "title": "Exporting projects",
+   "by": "Godot Engine documentation",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+   "why": "How to make a release build from the command line in one engine, so that it can happen every week."
   }
  ],
  "learning-from-postmortems": [
@@ -626,198 +675,34 @@
    "by": "Epic Games",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine",
    "why": "Unreal's scripted build steps that run across several machines."
-  }
- ],
- "store-page-and-wishlists": [
+  },
   {
-   "kind": "docs",
-   "title": "Coming Soon (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/coming_soon",
-   "first": true,
-   "why": "When to publish the page, what it needs and how early wishlisters behave."
+   "kind": "tool",
+   "title": "GameCI",
+   "by": "GameCI",
+   "url": "https://game.ci/",
+   "why": "Open source build and test actions for Unity, with a workflow file you can copy."
   },
   {
    "kind": "docs",
-   "title": "Wishlists (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/marketing/wishlist",
-   "why": "Which emails wishlisters get, and why the count does not forecast sales."
+   "title": "Build Operations: Cooking, Packaging, Deploying, and Running Projects in Unreal Engine",
+   "by": "Epic Games",
+   "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine",
+   "why": "The stages of an Unreal build and the command that runs them without the editor window."
   },
   {
    "kind": "docs",
-   "title": "Trailers (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/trailer",
-   "why": "How little time a trailer has and what Valve advises it should show."
+   "title": "Exporting projects",
+   "by": "Godot Engine",
+   "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+   "why": "Exporting from the command line, and which export files should stay out of version control."
   },
   {
    "kind": "docs",
-   "title": "Graphical Asset Rules (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/assets/rules",
-   "why": "What capsule art may and may not contain."
-  },
-  {
-   "kind": "docs",
-   "title": "Demos (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/application/demos",
-   "why": "When a demo helps, and what releasing one involves."
-  },
-  {
-   "kind": "docs",
-   "title": "Steam Next Fest (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
-   "why": "Dates, eligibility and deadlines for the demo festival."
-  },
-  {
-   "kind": "talk",
-   "title": "No Time, No Budget, No Problem: Finishing The First Tree",
-   "by": "David Wehle",
-   "year": 2019,
-   "venue": "GDC",
-   "url": "https://www.youtube.com/watch?v=g5f7yixtQPc",
-   "why": "How one small game gathered its wishlists, and what its developer would do earlier."
-  },
-  {
-   "kind": "paper",
-   "title": "Attention web designers: You have 50 milliseconds to make a good first impression!",
-   "by": "Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown",
-   "year": 2006,
-   "venue": "Behaviour & Information Technology 25(2)",
-   "url": "https://doi.org/10.1080/01449290500330448",
-   "doi": "10.1080/01449290500330448",
-   "why": "How fast people judge the look of a page."
-  }
- ],
- "early-access": [
-  {
-   "kind": "docs",
-   "title": "Early Access (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/earlyaccess",
-   "first": true,
-   "why": "Valve's rules and advice, and the questions every early access page has to answer."
-  },
-  {
-   "kind": "talk",
-   "title": "Thriving in Steam Early Access: Turning 20XX's Slow Launch into Success",
-   "by": "Chris King",
-   "year": 2019,
-   "venue": "GDC",
-   "url": "https://www.youtube.com/watch?v=jdc9-N48Cl4",
-   "why": "A very quiet launch turned around with a fixed patch rhythm and careful wording about what comes next."
-  },
-  {
-   "kind": "talk",
-   "title": "'Valheim': Vikings, Roadmaps & Buying a Horse During Early Access",
-   "by": "Jonathan Smårs",
-   "year": 2024,
-   "venue": "GDC Independent Games Summit",
-   "url": "https://www.youtube.com/watch?v=YoOCUpdYYm4",
-   "why": "Iron Gate on a launch far beyond plan, the trouble with a roadmap and which games should not use early access."
-  },
-  {
-   "kind": "paper",
-   "title": "An empirical study of early access games on the Steam platform",
-   "by": "Dayi Lin, Cor-Paul Bezemer, Ahmed E. Hassan",
-   "year": 2018,
-   "venue": "Empirical Software Engineering 23(2)",
-   "url": "https://sail.cs.queensu.ca/data/pdfs/EMSE2017_AnEmpiricalStudyOfEarlyAccessGamesOnTheSteamPlatform.pdf",
-   "doi": "10.1007/s10664-017-9531-3",
-   "why": "Data on how often early access games update and how players review them."
-  },
-  {
-   "kind": "docs",
-   "title": "Steam Playtest (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/features/playtest",
-   "why": "A free way to get players into an unfinished build without selling it."
-  },
-  {
-   "kind": "docs",
-   "title": "Releasing (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/store/releasing",
-   "why": "The review and release steps that come before any launch."
-  }
- ],
- "age-ratings": [
-  {
-   "kind": "docs",
-   "title": "What do the labels mean?",
-   "by": "PEGI",
-   "url": "https://pegi.info/what-do-the-labels-mean",
-   "first": true,
-   "why": "Every PEGI age and content descriptor, including purchases, random items and chat."
-  },
-  {
-   "kind": "article",
-   "title": "PEGI expands age rating criteria with interactive risk categories",
-   "by": "PEGI",
-   "year": 2026,
-   "url": "https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories",
-   "why": "The 2026 change and what a similar one did to ratings in Germany."
-  },
-  {
-   "kind": "docs",
-   "title": "Ratings Guide",
-   "by": "ESRB",
-   "url": "https://www.esrb.org/ratings-guide/",
-   "why": "The ESRB categories, content descriptors and interactive elements."
-  },
-  {
-   "kind": "docs",
-   "title": "Ratings Process",
-   "by": "ESRB",
-   "url": "https://www.esrb.org/ratings/ratings-process/",
-   "why": "What a publisher submits for boxed and digital games, and what undisclosed content costs."
-  },
-  {
-   "kind": "docs",
-   "title": "About IARC",
-   "by": "International Age Rating Coalition",
-   "url": "https://globalratings.com/",
-   "why": "One questionnaire for ratings in many territories on participating digital stores."
-  },
-  {
-   "kind": "docs",
-   "title": "Content Survey (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
-   "why": "What Steam asks about, including content that players cannot reach."
-  },
-  {
-   "kind": "docs",
-   "title": "Content Survey for Germany (Steamworks documentation)",
-   "by": "Valve",
-   "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany",
-   "why": "Why a game without a rating is hidden in Germany and how to get one."
-  },
-  {
-   "kind": "article",
-   "title": "New classifications for gambling content in video games",
-   "by": "Australian Classification",
-   "url": "https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games",
-   "why": "Australia's minimum ratings for paid random items and simulated gambling."
-  },
-  {
-   "kind": "article",
-   "title": "Classificação indicativa: principais mudanças no primeiro mês do ECA Digital",
-   "by": "Ministério da Justiça e Segurança Pública",
-   "year": 2026,
-   "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital",
-   "why": "Brazil's justice ministry, in Portuguese, on which games changed rating under the new rules and why."
-  },
-  {
-   "kind": "article",
-   "title": "Agony Avoids Adults Only Rating By Shifting Content To Optional Patch",
-   "by": "Game Informer",
-   "year": 2018,
-   "url": "https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch",
-   "why": "A shipped example of content reframed to stay below the category consoles refuse."
+   "title": "git-bisect",
+   "by": "Git",
+   "url": "https://git-scm.com/docs/git-bisect",
+   "why": "The search by halves the demo runs, for the day a fault did get past the builds."
   }
  ]
 }

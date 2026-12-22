@@ -4,8 +4,8 @@
   "num": "452",
   "name": "Accessibility from the start",
   "level": "intro",
-  "tagline": "Decide which barriers your game has before its design sets them in",
-  "text": "Some players cannot read small text, some cannot hear the warning, some cannot press two buttons at once. Each of those is a ==barrier==: a place where the game asks for an ability and offers no other way through. Some barriers are the point, since a shooter asks you to aim. Most are accidents, such as a quest log in tiny gray type.\n\nLook for them while the game is still a document. Write down what it asks of eyes, ears, hands and memory, and next to each one the option that would let someone else through.\n\nThe Last of Us Part II shipped more than 60 accessibility settings, with presets for vision, hearing and motor needs so nobody had to find them one by one. Celeste has an ==Assist Mode== that can slow the game, give endless stamina or skip chapters. A small game can start with less: remapping, text size, color and subtitles are what players complain about most.\n\nThe cost is real, because every option has to be built and tested. It is lowest when the design still has room for it, and highest when a finished system has to be opened again.",
+  "tagline": "Find what stops people from playing, while it is still cheap to change",
+  "text": "Your level has a rock that falls after a rumble. You stop in time, every time. A friend plays with the sound off and dies again and again, with no idea why. The level was meant to test reactions. It also tests hearing, and nobody chose that.\n\nThat is a ==barrier==: a spot where the game asks for an ability that is not part of the challenge you wanted, and offers no other way through. An ==option== opens a second way: a caption for the rumble, a symbol on the bottle, a hold in place of fast taps. The person does not have to change. The game does.\n\nLook for barriers while the game is still a document. Write down what it asks of eyes, ears, hands and memory, and begin with those that stop someone completely. The Last of Us Part II shipped more than 60 accessibility settings, with presets for vision, hearing and motor needs so nobody had to find them one by one. Celeste has an ==Assist Mode== that can slow the game, give endless stamina or skip chapters. A small game can start with less: remapping, text size, color and subtitles are what players complain about most.\n\nThe cost is real, because every option has to be built and tested. A second cue costs little while the rock is a sketch. Near release it means new art, new code and new tests.",
   "sections": [
    [
     "When to use it",
@@ -17,7 +17,7 @@
    ],
    [
     "Common mistakes",
-    "Leaving accessibility to a final pass, when the HUD is laid out and the controls are wired to keys. Adding an easy mode and calling it done, although difficulty does not help someone who cannot read the screen. Hiding options in a submenu that itself needs sharp eyes and two hands. Naming an option after the player instead of after what it does: Celeste's help was first called Cheat Mode and was renamed because that sounded like a judgment."
+    "Leaving accessibility to a final pass, when the HUD is laid out and the controls are wired to keys. Adding an easy mode and calling it done, although difficulty does not help someone who cannot read the screen. Hiding options in a submenu that itself needs sharp eyes and two hands. Naming an option after the player instead of after what it does: Celeste's help was first called Cheat Mode and was renamed because that sounded like a judgment. Calling the options an easy mode, which mixes up challenge and access."
    ]
   ],
   "related": [
@@ -49,7 +49,7 @@
   "name": "Text people can read",
   "level": "intro",
   "tagline": "Size text for the distance it is read from",
-  "text": "A font size that looks fine on your monitor can vanish on a TV across the room or on a small handheld. What matters is how big a letter looks to the eye, so set a minimum for each screen and check it on that screen.\n\nXbox asks for a default ==body height==, measured from the bottom of a descender to the top of an ascender, of at least 26 pixels on a console at 1080p and 18 on a PC. Steam Deck review asks that no character be smaller than 9 pixels tall at 1280x800, and recommends 12.\n\nSize is only half of it. Text also needs ==contrast== with whatever is behind it, and over a moving 3D scene that keeps changing, so a panel or an outline does more than a brighter color. Xbox asks for a ratio of 4.5:1 for ordinary text and 3:1 for large text, against the worst patch behind the letters. Fenyx Immortals Rising puts a black outline on its in-world text so that it holds over any background.\n\nThe cost is room: bigger text means less of it on screen, and a HUD built around tiny labels has to be laid out again.",
+  "text": "You build the menu on a monitor an arm's length away. A player sees it on a TV across the room and leans forward to read a word. Nothing in the game is broken, and they still miss the quest.\n\nTwo separate things decide whether text can be read. One is its size on the screen the player uses. Xbox asks for a default ==body height==, measured from the bottom of a descender to the top of an ascender, of at least 26 pixels on a console at 1080p and 18 on a PC. Steam Deck review asks that no character be smaller than 9 pixels tall at 1280x800, and recommends 12.\n\nThe other is ==contrast==: how much lighter one color is than the other, from 1:1 (the same) to 21:1 (black on white). Xbox asks for 4.5:1 for ordinary text and 3:1 for large text, against the worst patch behind the letters. A moving 3D scene keeps changing that patch, so a panel or an outline does more than a brighter color. Fenyx Immortals Rising puts a black outline on its in-world text for that reason.\n\nFixing one does not fix the other: a larger pale letter over pale snow is still pale. The cost is room. Large text needs shorter sentences and boxes that grow, which is cheap to plan at the start and painful to add to a finished HUD.",
   "sections": [
    [
     "When to use it",
@@ -61,7 +61,7 @@
    ],
    [
     "Common mistakes",
-    "Judging size in the editor, half a meter from the screen. Assuming a layout that reads on a TV also reads on a handheld. Thin type over a moving scene with only a soft shadow. A text size slider that clips labels at its largest step, or that grows the menus and not the HUD. Checking contrast against the average color of the sky and not the white cloud the text passes over."
+    "Judging size in the editor, half a meter from the screen. Assuming a layout that reads on a TV also reads on a handheld. Thin type over a moving scene with only a soft shadow. A text size slider that clips labels at its largest step, or that grows the menus and not the HUD. Checking contrast against the average color of the sky and not the white cloud the text passes over. Adding a text size option whose larger sizes overflow every box."
    ]
   ],
   "related": [
@@ -96,8 +96,8 @@
   "num": "454",
   "name": "Subtitles and captions",
   "level": "intro",
-  "tagline": "Write down what was said, who said it and what was heard",
-  "text": "==Subtitles== are the words people say. ==Captions== add the sounds a player needs: a door opening behind them, an enemy growling. Deaf players depend on both, and so does anyone with the volume down, a noisy room or a second language.\n\nEach line is read while the player is also playing, so keep it small. Xbox asks for no more than 40 characters on a line and two lines on screen, with three as an exception. Name the speaker when a new one starts, and point toward a voice that is off screen. Put a box behind the text and let the player set how dark it is and how large the letters are. Time each line by the speech, with a floor so short ones do not blink past: the BBC recommends 160 to 180 words a minute.\n\nThe Last of Us Part II offers story lines alone or with combat lines, three sizes, speaker names with their own colors and an arrow toward who is talking. The Outer Worlds switches conversations, barks and cinematics separately.\n\nThe cost is a text entry for every voiced line, and it is far smaller when the dialogue system carries the text with each clip from the first day.",
+  "tagline": "Show who speaks, what they say and what else can be heard",
+  "text": "Turn the sound off and play your own game. Someone is talking, and you cannot tell who. Something is coming from the right, and you find out when it hits you.\n\n==Subtitles== write down speech. ==Captions== write down every sound that matters: footsteps, a knock, an enemy growling behind a door. Deaf players depend on both, and so does anyone with a sleeping baby, a noisy train or a second language.\n\nEach line is read while the player is also playing, so keep it small. Xbox asks for no more than 40 characters on a line and two lines on screen, with three as an exception. Name the speaker when a new one starts, and point toward a voice that is off screen. Put a box behind the text and let the player set how dark it is and how large the letters are. Time each line by the speech, with a floor so short ones do not blink past: the BBC recommends 160 to 180 words a minute.\n\nThe Last of Us Part II offers story lines alone or with combat lines, three sizes, speaker names with their own colors and an arrow toward who is talking. The Outer Worlds switches conversations, barks and cinematics separately.\n\nThe cost is data more than code. Each line needs a speaker, a time and a source in the world, so store them with the audio from the first recording.",
   "sections": [
    [
     "When to use it",
@@ -109,7 +109,7 @@
    ],
    [
     "Common mistakes",
-    "Putting a whole speech on screen as one wall of text. Telling speakers apart by color alone. White text with only a drop shadow over a bright sky. Subtitles off by default, with the switch behind an intro that cannot be skipped. Trimming lines to fit, so that readers get less than listeners. Captioning every footstep until the sound that matters is buried."
+    "Putting a whole speech on screen as one wall of text. Telling speakers apart by color alone. White text with only a drop shadow over a bright sky. Subtitles off by default, with the switch behind an intro that cannot be skipped. Trimming lines to fit, so that readers get less than listeners. Captioning every footstep until the sound that matters is buried. Setting subtitles as small as menu text, although they vanish after two seconds."
    ]
   ],
   "related": [
@@ -140,8 +140,8 @@
   "num": "455",
   "name": "More than color, more than sound",
   "level": "core",
-  "tagline": "Give every important signal a second way to be noticed",
-  "text": "If red against green is all that tells a friend from a foe, some of your players cannot tell: about 1 in 12 men have a color vision deficiency, most often between those two. If the only warning of a grenade is its beep, a player with the sound off never gets it.\n\nThe fix is a rule rather than a special mode: everything the game depends on arrives through at least ==two channels==. Color travels with a shape, an icon, a label or a position. A sound travels with something on screen, and a controller rumble can add a third. Grounded draws symbols on its HUD meters and Sea of Thieves marks locked items with a lock, so neither leans on hue. Call of Duty: Black Ops Cold War lets players pick the colors of the triangles on its map.\n\nA ==colorblind filter== over the whole image is not enough on its own, because it shifts colors without adding anything else to go by.\n\nThe cost is design work at the source: every new status effect, rarity tier and team color needs its second signal before it ships.",
+  "tagline": "Give every important message a second way in",
+  "text": "Poison is red, health is green. It reads at once, for most people. About 1 in 12 men have a color vision deficiency, most often between those two, and for some of them the two bottles are the same bottle. Sound has the same problem: if the only warning of a grenade is its beep, a player with the sound off never gets it.\n\nThe fix is a rule rather than a special mode: say everything the game depends on through at least ==two channels== that fail separately. Color travels with a shape, an icon, a label or a position. A sound travels with something on screen, and a controller rumble can add a third. If one is lost, the other still arrives. Grounded draws symbols on its HUD meters and Sea of Thieves marks locked items with a lock, so neither leans on hue. Call of Duty: Black Ops Cold War lets players pick the colors of the triangles on its map.\n\nA ==colorblind filter== over the whole image is not enough on its own. It shifts every color, including those that were never a problem, and adds nothing else to go by.\n\nThe cost is clutter and design work. Every extra cue takes room and attention, so spend them on what a player must know, and let the rest stay simple.",
   "sections": [
    [
     "When to use it",
@@ -153,7 +153,7 @@
    ],
    [
     "Common mistakes",
-    "A second cue so small or so alike that it disappears at play distance. Two hues of the same lightness, which merge for more people than a light and a dark one. A grayed-out button with nothing else to say it is off. Stereo sound as the only hint of where a threat is. Judging from a color blindness simulator and never asking a colorblind player."
+    "A second cue so small or so alike that it disappears at play distance. Two hues of the same lightness, which merge for more people than a light and a dark one. A grayed-out button with nothing else to say it is off. Stereo sound as the only hint of where a threat is. Judging from a color blindness simulator and never asking a colorblind player. Swapping red and green for red and orange and calling it done."
    ]
   ],
   "related": [
@@ -188,8 +188,8 @@
   "num": "456",
   "name": "Controls people can change",
   "level": "core",
-  "tagline": "Let every player put each action where their hands can reach it",
-  "text": "A control scheme assumes two hands, ten fingers and quick ones. A player may have one hand, a tremor, a joint that hurts after a few seconds of holding, or an adapted controller with buttons in places you did not expect.\n\n==Remapping== lets them move any action to any input, and it only counts if every prompt and tutorial then shows the new one. The second half is what an action asks of the hand. A hold can become a ==toggle==, rapid tapping can become one steady hold, and two buttons at once can become one.\n\nThe Last of Us Part II remaps every command, touchpad swipes and controller shake included, turns any button hold into a toggle and any rapid press into a hold, and has schemes for the right hand alone and the left alone. Stick sensitivity, inversion and dead zones belong to the same screen.\n\nThe cost is mostly architecture. If gameplay code asks about actions and never about keys, all of this is a settings menu. If it reads keys directly, every system has to be touched.",
+  "tagline": "Let players choose the key, and how it has to be pressed",
+  "text": "Your game opens a gate by hammering E. One player has a broken arm and plays with the other hand. Another has hands that hurt when they tap fast. To you the gate is a small moment. For them it is the end of the game.\n\nTwo separate things need to change. The first is where the control sits. ==Remapping== lets the player move any action to any key or button they can reach, and it only counts if every prompt and tutorial then shows the new one. The second is what the finger has to do there. A steady ==hold== can replace fast taps, and a ==toggle== can replace a hold: one press starts the action and the next one stops it.\n\nThe demo counts this. A pretend player taps too slowly, so the gate keeps falling, and moving the action to another key changes nothing. Hold takes few presses, but the hand has to last. With toggle, one short press opens the gate.\n\nThe Last of Us Part II remaps every command, touchpad swipes and controller shake included, turns any button hold into a toggle and any rapid press into a hold, and has schemes for the right hand alone and the left alone.\n\nThe cost depends on when you start. If your code asks for the action and never for the key, all of this is a settings menu. If the letter E is written all over the code, it is a rewrite.",
   "sections": [
    [
     "When to use it",
@@ -201,7 +201,7 @@
    ],
    [
     "Common mistakes",
-    "Remapping buttons but not sticks, sensitivity or inversion. Prompts that still show the default button. A swap that leaves the menus without a confirm button because UI and gameplay share one action. Printing the US letter for a physical key to a player with another keyboard layout. A toggle for sprint, and then a mash prompt in the one boss fight."
+    "Remapping buttons but not sticks, sensitivity or inversion. Prompts that still show the default button. A swap that leaves the menus without a confirm button because UI and gameplay share one action. Printing the US letter for a physical key to a player with another keyboard layout. A toggle for sprint, and then a mash prompt in the one boss fight. Leaving a toggle switched on after a death or a cutscene, so the character sprints alone."
    ]
   ],
   "related": [
@@ -232,8 +232,8 @@
   "num": "457",
   "name": "Flashing and photosensitivity",
   "level": "core",
-  "tagline": "Find the flashes that can trigger a seizure and take them out",
-  "text": "Some people have seizures triggered by flashing light or strong repeating patterns. Xbox guidance puts it at about 1 in 4,000 people, and many do not know until it happens, so a warning screen alone cannot protect them.\n\nWhat matters can be measured: how often the picture flashes, how much of the view flashes, how big the jump in brightness is and whether ==saturated red== is involved. The web standard WCAG draws its line at ==three flashes== in any one second, unless they stay small or below its thresholds, and the game and broadcast guidance use a similar count with different area rules.\n\nGames get there by accident: stacked explosions, lightning, a strobing damage overlay, a boss that blinks white. Fix the flash where it is made. Lower its contrast, slow it, shrink it or take out the red. An option to reduce flashing helps, but the default should already pass.\n\nElectronic Arts built a video analyzer called IRIS, used it on several EA Sports games and then released its code. Passing a check like that lowers the risk. It is not a medical guarantee, and no setting makes a game safe for everyone.",
+  "tagline": "Which flashes can hurt someone, how to count them and how to take them out",
+  "text": "An explosion turns the screen white, then black, then white again. It looks great. For a small number of people, about 1 in 4,000 by Xbox guidance, images like that can start a seizure, and many do not know it until it happens. So a warning screen alone cannot protect them.\n\nWhat matters can be measured: how ==often== the picture flashes, how ==large== the flashing area is, how ==strong== the change in brightness is, and whether ==saturated red== is involved. Xbox counts a flash when brightness changes by 10% or more, and warns above roughly three flashes a second over about a fifth of the screen. The web standard WCAG also draws its line at three in any one second, with its own area rule. High-contrast stripes can do harm with no flashing at all.\n\nThe demo never flashes. It draws the brightness of an effect as a line and counts the flashes with the Xbox limits. Slow the effect, shrink it or soften it, and any one of the three can bring it under.\n\nGames get there by accident: stacked explosions, lightning, a strobing damage overlay. Fix the flash where it is made, so that the default already passes. Electronic Arts built a video analyzer called IRIS, used it on several EA Sports games and then released its code.\n\nThe cost is some spectacle, though less than you might expect. Passing a check lowers the risk, and no setting makes a game safe for everyone.",
   "sections": [
    [
     "When to use it",
@@ -245,7 +245,7 @@
    ],
    [
     "Common mistakes",
-    "Treating the warning screen as the fix. Checking one effect alone and then letting ten fire together. A reduce flashing option that is off by default, behind a menu that flashes. Testing in a small window when players run full screen. Taking the area rule from one standard and the count from another. Reaching for the free PEAT analyzer: its owner prohibits using it for games."
+    "Treating the warning screen as the fix. Checking one effect alone and then letting ten fire together. A reduce flashing option that is off by default, behind a menu that flashes. Testing in a small window when players run full screen. Taking the area rule from one standard and the count from another. Reaching for the free PEAT analyzer: its owner prohibits using it for games. Flashing at the frame rate, as a damage blink on every other frame does."
    ]
   ],
   "related": [
@@ -276,8 +276,8 @@
   "num": "458",
   "name": "Text that survives translation",
   "level": "core",
-  "tagline": "Prepare your strings so a translator can change their length and order",
-  "text": "Translate a game and English habits break. A button label doubles, a sentence wants its words in another order, and a count needs more forms than \"coin\" and \"coins\".\n\nThe fix is to treat text as data. Every string lives in a table under a key, sentences stay whole, and whatever changes, a name or a number, is a named ==placeholder== the translator can move. Never build a sentence from pieces, because the gender or article of one word can change the rest. Counts go through ==plural rules==: the CLDR data that engines and libraries follow has six categories, and each language uses its own set.\n\nThen give text room. Short labels grow the most: figures from IBM, reported by the W3C, expect English strings of up to ten characters to take two to three times the space in other European languages. Easy-to-reach text also pays off: the four-person team behind Gone Home got it into more than ten languages by supporting fan translations.\n\nThe cost is small at the start and large later, when strings are scattered through code and painted into textures.",
+  "tagline": "Hand translators whole sentences, plural forms and room to grow",
+  "text": "`\"You found \" + n + \" key\" + (n == 1 ? \"\" : \"s\")` works, and it can never be translated. German puts the verb at the end. Polish says 1 klucz, 2 klucze, 5 kluczy. The code has already decided the word order and the number of plural forms, and it decided in English.\n\nThe idea is to treat text as data and keep each sentence whole. Every string lives in a table under a key. Whatever changes, a name or a number, is a named ==placeholder== the translator can move, as in `Znaleziono {n} kluczy`. Counts go through ==plural rules==: the CLDR data that engines, libraries and browsers follow has six categories, and each language uses its own set. The demo asks your browser for them live.\n\nThen leave room. Short labels grow the most: figures from IBM, reported by the W3C, expect English strings of up to ten characters to take two to three times the space in other European languages. Text that is easy to reach also pays off. The four-person team behind Gone Home got it into more than ten languages by supporting fan translations.\n\nThe cost is discipline while nobody is translating yet: every string goes through the table, with a note about where it appears. Doing that later means finding thousands of strings by hand, some of them painted into textures.",
   "sections": [
    [
     "When to use it",
@@ -289,7 +289,7 @@
    ],
    [
     "Common mistakes",
-    "Joining sentences from fragments. One Close key for a button and for a distance. Buttons sized around the English word. Text painted into a texture with no string behind it. A font without the accents or scripts you plan to ship. Writing count == 1 to choose singular or plural, which is wrong in languages with other categories."
+    "Joining sentences from fragments. One Close key for a button and for a distance. Buttons sized around the English word. Text painted into a texture with no string behind it. A font without the accents or scripts you plan to ship. Writing count == 1 to choose singular or plural, which is wrong in languages with other categories. Placeholders that translators cannot reorder."
    ]
   ],
   "related": [
@@ -312,8 +312,8 @@
   "num": "459",
   "name": "Pseudolocalization",
   "level": "core",
-  "tagline": "Translate the game into nonsense and see what breaks",
-  "text": "Real translations arrive late, cost money and come in languages you may not read. ==Pseudolocalization== fakes one today.\n\nA switch or a build step rewrites every string so that you can still read it but it behaves like a foreign one. Letters get accents, so a missing glyph shows. Text is padded, so a tight box clips. Each string is wrapped in ==brackets==, so a cut-off end or a sentence glued from two pieces stands out. And anything still in plain English never went through the localization system. A button that reads [Éxîţ Gàmé ····] and fits is ready, and one that still says Exit Game is hard-coded.\n\nAn article on Game Developer shows a French pseudo pass on Mad Max that caught a capital É drawn as é and the word NAVIGATE typed straight into the game. Unity and Godot have this built in.\n\nThe cost is a little setup and the habit of walking through every screen. It says nothing about whether the real translation is good, only whether the game is ready to receive one.",
+  "tagline": "Fake a translation today and see what the real one would break",
+  "text": "Real translations arrive late, often weeks before release, and in languages you may not read. That is when a build shows a menu with its words cut in half, and when someone finds a sentence that was never in the string table.\n\n==Pseudolocalization== brings those faults forward. A small function turns every string from the table into a fake language that you can still read: `Options` becomes `[Ôþţîôñš~~~]`. Each part is a test. The ==accents== show which text went through translation, and whether the font has the letters. The ==padding== makes it longer, the way a translation would. The ==brackets== mark both ends, so a missing one means the text was cut, and a pair in the middle means a sentence was glued from pieces.\n\nThe demo runs that on a menu. Three labels lose their closing bracket and one badge stays in plain English. Switch to German: two of those three labels are cut for real. The fake language is a little too strict on purpose, because the next language may be longer.\n\nAn article on Game Developer shows a French pseudo pass on Mad Max that caught a capital É drawn as é and the word NAVIGATE typed straight into the game. Unity and Godot have this built in.\n\nIt costs an afternoon to add, and the habit of walking through every screen. It cannot tell you whether a translation is right, or natural, or funny.",
   "sections": [
    [
     "When to use it",
@@ -325,7 +325,7 @@
    ],
    [
     "Common mistakes",
-    "Padding so little that German would still break the box. Mangling placeholders and tags, which reports bugs that do not exist. Saving pseudo text into the translation database. Checking the main menu only. Forgetting that text in images and recorded voice is untouched."
+    "Padding so little that German would still break the box. Mangling placeholders and tags, which reports bugs that do not exist. Saving pseudo text into the translation database. Checking the main menu only. Forgetting that text in images and recorded voice is untouched. Running it once, a week before release, when the point was to run it early."
    ]
   ],
   "related": [

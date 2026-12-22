@@ -1,4 +1,4 @@
-// Controls and accessibility demos: one action with three ways to press, and one level whose barriers have options.
+// Controls demo: one action with three ways to press.
 (() => {
   const { define, U } = window.Demo; const { C } = U;
 

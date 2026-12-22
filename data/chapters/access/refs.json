@@ -53,6 +53,20 @@
    "venue": "GDC 2021",
    "url": "https://www.gdcvault.com/play/1027451/Independent-Games-Summit-Accessibility-on",
    "why": "Accessibility for a team with little money. The public page has only the summary."
+  },
+  {
+   "kind": "article",
+   "title": "Full list",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/full-list/",
+   "why": "A checklist sorted by motor, cognitive, vision, hearing and speech needs, from easy and wide reaching to complex."
+  },
+  {
+   "kind": "article",
+   "title": "Accessible Player Experiences (APX)",
+   "by": "Accessible Games",
+   "url": "https://accessible.games/accessible-player-experiences/",
+   "why": "Design patterns that start from the barrier instead of the disability, and put access first when time is short."
   }
  ],
  "readable-text": [
@@ -105,6 +119,13 @@
    "by": "Unity Technologies",
    "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-CanvasScaler.html",
    "why": "How uGUI sizes follow the screen, the first thing to check when text is right on one resolution only."
+  },
+  {
+   "kind": "article",
+   "title": "Use an easily readable default font size",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/",
+   "why": "Players on small text, and the 28 px at 1080p that TV interface guidelines ask for as a minimum."
   }
  ],
  "subtitles-and-captions": [
@@ -162,6 +183,20 @@
    "by": "Epic Games",
    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/subtitles-and-closed-captions-plugin-in-unreal-engine",
    "why": "Unreal's own data type for subtitle lines, with priority and type on each."
+  },
+  {
+   "kind": "article",
+   "title": "If any subtitles / captions are used, present them in a clear, easy to read way",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/if-any-subtitles-captions-are-used-present-them-in-a-clear-easy-to-read-way/",
+   "why": "A short summary of what makes game subtitles readable."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by sounds alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "why": "The simplest test: let someone play for the first time with the sound muted."
   }
  ],
  "more-than-one-cue": [
@@ -233,6 +268,20 @@
    "by": "Epic Games",
    "url": "https://docs.unrealengine.com/4.26/BlueprintAPI/Widget/Accessibility/SetColorVisionDeficiencyType/",
    "why": "The engine node for simulating and correcting color vision deficiencies."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by a fixed colour alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/",
+   "why": "How common red and green confusion is, why free color choice beats presets, and why whole-screen filters are a blunt tool."
+  },
+  {
+   "kind": "article",
+   "title": "Ensure no essential information is conveyed by sounds alone",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/",
+   "why": "The same rule for sound, with the mute test."
   }
  ],
  "remappable-controls": [
@@ -303,6 +352,27 @@
    "venue": "GDC 2021",
    "url": "https://www.gdcvault.com/play/1027139/Accessibility-Best-Practices-Mobility",
    "why": "Adapted devices, assists and simpler controls. The public page has only the summary."
+  },
+  {
+   "kind": "article",
+   "title": "Allow controls to be remapped / reconfigured",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
+   "why": "Who needs it, and why the console's own remapping does not replace the game's."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid / provide alternatives to requiring buttons to be held down",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/",
+   "why": "Why holding is harder than pressing, and what toggles and automatic actions each give up."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid repeated inputs (button-mashing/quick time events)",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashingquick-time-events/",
+   "why": "Players describe being stopped by fast presses, and the advice is to simplify them, skip them or turn them off."
   }
  ],
  "photosensitivity": [
@@ -364,6 +434,13 @@
    "by": "Trace Research and Development Center",
    "url": "https://trace.umd.edu/peat/",
    "why": "Read this before using it: it is free for web and software work and prohibited for games."
+  },
+  {
+   "kind": "article",
+   "title": "Avoid flickering images and repetitive patterns",
+   "by": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/",
+   "why": "What happened in 1997 with a television cartoon, the triggers to avoid in games, and why no mode should be called safe."
   }
  ],
  "localization-ready-text": [
@@ -425,6 +502,13 @@
    "venue": "GDC 2014",
    "url": "https://www.gdcvault.com/play/1020482/Crowdsourcing-the-Localization-of-Gone",
    "why": "A tiny team that opened its game to fan translators. The public page has only the summary."
+  },
+  {
+   "kind": "docs",
+   "title": "Language Plural Rules",
+   "by": "Unicode CLDR",
+   "url": "https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html",
+   "why": "The plural forms of each language, with the numbers that use each one."
   }
  ],
  "pseudolocalization": [
@@ -486,6 +570,13 @@
    "year": 2025,
    "url": "https://crdg.jp/studio-tech-1/en/2025/07/10/3588/",
    "why": "A studio's notes on the workflow, including Unreal's leetspeak test switch."
+  },
+  {
+   "kind": "article",
+   "title": "Text size in translation",
+   "by": "W3C Internationalization",
+   "url": "https://www.w3.org/International/articles/article-text-size",
+   "why": "How much short and long English text grows in other languages."
   }
  ]
 }
