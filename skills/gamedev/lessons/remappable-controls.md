@@ -2,7 +2,7 @@
 
 Also called: remapping, rebinding, key bindings, hold to toggle, quick time event, one-handed, adaptive controller, motor accessibility, input actions.
 
-Let every player put each action where their hands can reach it. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/remappable-controls/
+Let players choose the key, and how it has to be pressed. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/remappable-controls/
 
 ## Symptoms
 
@@ -47,13 +47,13 @@ From [The Last of Us Part II: Accessibility features detailed](https://blog.play
 
 ## Targets and checks
 
-Rebind every action, save, restart and play through: no action is lost and every prompt shows the new input. Turn on every toggle and alternative and finish a section with no held button, no repeated fast presses and never two buttons at once. If the game claims one-handed play, finish it with one side of the controller.
+Rebind every action, save, restart and play through: no action is lost and every prompt shows the new input. Turn on every toggle and alternative and finish a section with no held button, no repeated fast presses and never two buttons at once. If the game claims one-handed play, finish it with one side of the controller. Search gameplay code for raw key names and expect none. Log presses per minute and the longest hold for one level, with the default settings and then with the alternatives on.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Route all input through named actions grouped by context. Add in-game rebinding for keyboard, mouse and gamepad, stick swap and inversion per axis included; save only overrides; swap on conflict within a context; keep reset to default and a cancel that cannot be bound away. Read every prompt glyph from the current binding. Offer toggle for each held action, a hold or a skip for rapid presses, no required simultaneous presses, and analog sensitivity adjustable at least 50% each way from the default. Keep menus usable with single presses.
+Route all input through named actions grouped by context. Add in-game rebinding for keyboard, mouse and gamepad, stick swap and inversion per axis included; save only overrides; swap on conflict within a context; keep reset to default and a cancel that cannot be bound away. Read every prompt glyph from the current binding. Offer toggle for each held action, a hold or a skip for rapid presses, no required simultaneous presses, and analog sensitivity adjustable at least 50% each way from the default. Keep menus usable with single presses. Reset toggled states on death, pause, cutscenes and loss of focus.
 
 - **Unity:** With the Input System, start a rebind with PerformInteractiveRebinding on the action, save with SaveBindingOverridesAsJson and restore with LoadBindingOverridesFromJson. Hold and Tap are Interactions on a binding or action.
 - **Unreal:** With Enhanced Input and UEnhancedInputUserSettings, MapPlayerKey and UnMapPlayerKey change a mapping, ResetAllPlayerKeysInRow restores it and ApplySettings with SaveSettings keep it. Press and hold are Triggers; build the toggle in your own state.
@@ -61,7 +61,7 @@ Route all input through named actions grouped by context. Add in-game rebinding 
 
 ## Traps
 
-Remapping buttons but not sticks, sensitivity or inversion. Prompts that still show the default button. A swap that leaves the menus without a confirm button because UI and gameplay share one action. Printing the US letter for a physical key to a player with another keyboard layout. A toggle for sprint, and then a mash prompt in the one boss fight.
+Remapping buttons but not sticks, sensitivity or inversion. Prompts that still show the default button. A swap that leaves the menus without a confirm button because UI and gameplay share one action. Printing the US letter for a physical key to a player with another keyboard layout. A toggle for sprint, and then a mash prompt in the one boss fight. Leaving a toggle switched on after a death or a cutscene, so the character sprints alone.
 
 ## In VR
 
@@ -80,3 +80,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [InputEventKey](https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html) (Godot Engine). The difference between physical keycode, keycode and the label on the key, with a drawing of two layouts.
 - [KeyboardEvent: code property](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) (MDN). The same trap on the web: the physical key is not the letter printed on it.
 - [Accessibility Best Practices: Mobility Considerations](https://www.gdcvault.com/play/1027139/Accessibility-Best-Practices-Mobility) (Karen Stevens, 2021). Adapted devices, assists and simpler controls. The public page has only the summary.
+- [Allow controls to be remapped / reconfigured](https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/) (Game Accessibility Guidelines). Who needs it, and why the console's own remapping does not replace the game's.
+- [Avoid / provide alternatives to requiring buttons to be held down](https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/) (Game Accessibility Guidelines). Why holding is harder than pressing, and what toggles and automatic actions each give up.
+- [Avoid repeated inputs (button-mashing/quick time events)](https://gameaccessibilityguidelines.com/avoid-repeated-inputs-button-mashingquick-time-events/) (Game Accessibility Guidelines). Players describe being stopped by fast presses, and the advice is to simplify them, skip them or turn them off.

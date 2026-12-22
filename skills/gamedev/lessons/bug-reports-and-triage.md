@@ -2,7 +2,7 @@
 
 Also called: bug report, repro steps, triage, severity, priority, regression, won't fix, crash log.
 
-Steps anyone can follow, then what to fix first. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/bug-reports-and-triage/
+Write bugs others can repeat, then choose which ones to fix. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/bug-reports-and-triage/
 
 ## Symptoms
 
@@ -44,7 +44,7 @@ From [Friday Facts #366 - The only way to go fast, is to go well!](https://facto
 
 ## Targets and checks
 
-Give the report to someone with no context and check they reproduce the bug from the steps alone. After the fix, run the same steps on the new build and record its id. Press the report key once and open the folder: every file it promises is there and matches that moment.
+Give the report to someone with no context and check they reproduce the bug from the steps alone. After the fix, run the same steps on the new build and record its id. Press the report key once and open the folder: every file it promises is there and matches that moment. Repeat the steps at least as many times after the fix as before it, and report both rates.
 
 ## Reference design
 
@@ -58,7 +58,7 @@ When you find or are told about a bug, write the report before changing code: a 
 
 ## Traps
 
-A title such as "crash" or "it's broken" that nobody can search for. Writing your theory of the cause in place of what you saw. Leaving out the build, so a programmer hunts a bug that was fixed last week. Sorting by how annoying a bug felt instead of how many players meet it and what it costs them. Keeping every bug open for ever until nobody reads the list. Marking a bug fixed because the code changed, without running the steps again on a new build.
+A title such as "crash" or "it's broken" that nobody can search for. Writing your theory of the cause in place of what you saw. Leaving out the build, so a programmer hunts a bug that was fixed last week. Sorting by how annoying a bug felt instead of how many players meet it and what it costs them. Keeping every bug open for ever until nobody reads the list. Marking a bug fixed because the code changed, without running the steps again on a new build. Putting three bugs in one report, so it can never be closed. Marking everything urgent, which is the same as having no order.
 
 ## In VR
 
@@ -76,3 +76,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Life of a Bug](https://developer.blender.org/docs/handbook/bug_reports/a_bugs_life/) (Blender developers, 2026). How a large project confirms, rates and schedules reports before anyone fixes them.
 - [Introducing the Quality Assurance Pipeline](https://www.gamedeveloper.com/production/introducing-the-quality-assurance-pipeline) (Game Developer community blog, 2018). The game studio version: find, report, assign, fix and check again, with severity classes.
 - [Friday Facts #366 - The only way to go fast, is to go well!](https://factorio.com/blog/post/fff-366) (kovarex (Wube Software), 2021). Factorio's rule that a found bug gets a test before it gets a fix.
+- [Defect Severity](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html) (Mozilla). Real bugs sorted by severity, with the reason each one is not a level higher.
+- [Priority Definitions](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html) (Mozilla). Priority as a promise about when: this release, the next ones, the backlog, or never.
+- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Half-Life's automatic saves loaded in later versions of the engine, so rare bugs from playtests became fairly easy to repeat and fix.

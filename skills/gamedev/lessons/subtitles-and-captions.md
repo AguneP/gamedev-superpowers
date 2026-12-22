@@ -2,7 +2,7 @@
 
 Also called: subtitles, captions, closed captions, speaker name, reading speed, barks, deaf and hard of hearing.
 
-Write down what was said, who said it and what was heard. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/subtitles-and-captions/
+Show who speaks, what they say and what else can be heard. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/subtitles-and-captions/
 
 ## Symptoms
 
@@ -19,7 +19,7 @@ Subtitle every spoken line, barks and cutscenes included. Caption a sound when a
 
 ## Not when
 
-Do not rewrite dialogue to make it shorter without saying so. Do not rely on speaker color alone. Do not bake subtitle text into video files, where it cannot be resized or turned off.
+Do not rewrite dialogue to make it shorter without saying so. Do not rely on speaker color alone. Do not bake subtitle text into video files, where it cannot be resized or turned off. Do not shrink the font to fit a long line: split the line.
 
 ## Levers
 
@@ -55,7 +55,7 @@ With sound muted, play a combat scene and a dialogue scene: everything you learn
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Make every voice clip carry its text, speaker and kind (conversation, bark, cinematic, sound) and show all of them through one subtitle view. Wrap at 40 characters and show at most 2 lines (3 only as an exception), split longer lines into timed parts, keep each part at least 1 s and no faster than about 180 words a minute unless the speech is faster. Name the speaker when the speaker changes, show a direction for off-screen sources, draw a backing box with opacity from 0 to 100%, offer text size up to 200% and a switch per kind. Caption sounds that change what the player should do. Turn subtitles on by default or ask before the first line of audio.
+Make every voice clip carry its text, speaker and kind (conversation, bark, cinematic, sound) and show all of them through one subtitle view. Wrap at 40 characters and show at most 2 lines (3 only as an exception), split longer lines into timed parts, keep each part at least 1 s and no faster than about 180 words a minute unless the speech is faster. Name the speaker when the speaker changes, show a direction for off-screen sources, draw a backing box with opacity from 0 to 100%, offer text size up to 200% and a switch per kind. Caption sounds that change what the player should do. Turn subtitles on by default or ask before the first line of audio. Offer a live preview of the settings before the first cutscene.
 
 - **Unity:** Key each line by its clip in a Localization string table and show it with TextMeshPro with wrapping on. Drive the on-screen time from the clip's length with the floor above.
 - **Unreal:** The Subtitles and Closed Captions plugin attaches USubtitleAssetUserData (text, duration, start offset, priority, type) to a sound, and QueueSingleSubtitle shows one by hand. Set Duration on each entry, since it starts at 3 seconds.
@@ -63,7 +63,7 @@ Make every voice clip carry its text, speaker and kind (conversation, bark, cine
 
 ## Traps
 
-Putting a whole speech on screen as one wall of text. Telling speakers apart by color alone. White text with only a drop shadow over a bright sky. Subtitles off by default, with the switch behind an intro that cannot be skipped. Trimming lines to fit, so that readers get less than listeners. Captioning every footstep until the sound that matters is buried.
+Putting a whole speech on screen as one wall of text. Telling speakers apart by color alone. White text with only a drop shadow over a bright sky. Subtitles off by default, with the switch behind an intro that cannot be skipped. Trimming lines to fit, so that readers get less than listeners. Captioning every footstep until the sound that matters is buried. Setting subtitles as small as menu text, although they vanish after two seconds.
 
 ## In VR
 
@@ -80,3 +80,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Timed Text Style Guide: General Requirements](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements) (Netflix). Minimum and maximum time on screen and where to break a line.
 - [Subtitles Are Changing, Don't Be Left Behind](https://www.gdcvault.com/play/1025738/Subtitles-Are-Changing-Don-t) (Ian Hamilton, 2019). Why subtitles became something most players use. The public page has only the summary.
 - [Subtitles and Closed Captions Plugin](https://dev.epicgames.com/documentation/en-us/unreal-engine/subtitles-and-closed-captions-plugin-in-unreal-engine) (Epic Games). Unreal's own data type for subtitle lines, with priority and type on each.
+- [If any subtitles / captions are used, present them in a clear, easy to read way](https://gameaccessibilityguidelines.com/if-any-subtitles-captions-are-used-present-them-in-a-clear-easy-to-read-way/) (Game Accessibility Guidelines). A short summary of what makes game subtitles readable.
+- [Ensure no essential information is conveyed by sounds alone](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/) (Game Accessibility Guidelines). The simplest test: let someone play for the first time with the sound muted.

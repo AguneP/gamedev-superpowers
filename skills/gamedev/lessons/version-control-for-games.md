@@ -2,7 +2,7 @@
 
 Also called: version control, source control, git, git lfs, perforce, merge conflict, binary files, file locking, one file per actor, smart merge.
 
-Code merges. Textures, models and sound do not. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/version-control-for-games/
+Keep every version, and keep two people out of the same file. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/version-control-for-games/
 
 ## Symptoms
 
@@ -46,13 +46,13 @@ From [The Legends Of Runeterra CI/CD Pipeline](https://www.riotgames.com/en/news
 
 ## Targets and checks
 
-Clone into an empty folder, open the project and run it: no missing references and no files copied by hand. Run `git lfs ls-files` and check that the large types are listed. Check that `git status` is clean after opening the project. Try `git lfs lock` on a file someone else has locked and confirm it is refused.
+Clone into an empty folder, open the project and run it: no missing references and no files copied by hand. Run `git lfs ls-files` and check that the large types are listed. Check that `git status` is clean after opening the project. Try `git lfs lock` on a file someone else has locked and confirm it is refused. On two clones, edit two different objects of one level and combine them: both edits must survive.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before changing files, check the version control: is there a repository, what does .gitignore exclude, which large or binary types are committed without LFS, and is there uncommitted work you could overwrite. Commit in small steps that each run. Before editing a scene or binary asset, ask who else is editing it and lock it where the system supports locking. Never resolve a binary or scene conflict by silently taking one side. If the repository has no rules for large files, propose .gitattributes and .gitignore before adding any.
+Before changing files, check the version control: is there a repository, what does .gitignore exclude, which large or binary types are committed without LFS, and is there uncommitted work you could overwrite. Commit in small steps that each run. Before editing a scene or binary asset, ask who else is editing it and lock it where the system supports locking. Never resolve a binary or scene conflict by silently taking one side. If the repository has no rules for large files, propose .gitattributes and .gitignore before adding any. Commit an asset together with its metadata and everything that references it.
 
 - **Unity:** Set Asset Serialization Mode to Force Text, commit every .meta file with its asset, set UnityYAMLMerge as the merge tool for scenes and prefabs, and ignore Library/, Temp/ and Logs/.
 - **Unreal:** Turn on One File Per Actor (on by default with World Partition), connect source control in the editor and check out an asset before editing it. Ignore Intermediate/, Saved/ and DerivedDataCache/.
@@ -60,7 +60,7 @@ Before changing files, check the version control: is there a repository, what do
 
 ## Traps
 
-Committing large files first and adding LFS later. Committing the engine's cache folders. Two people editing one big scene and merging by picking a side. Keeping the only copy of the project on one computer, or calling a shared drive version control.
+Committing large files first and adding LFS later. Committing the engine's cache folders. Two people editing one big scene and merging by picking a side. Keeping the only copy of the project on one computer, or calling a shared drive version control. Moving an object and sending only some of the files that changed, so the level points at something that is missing. Keeping a lock over a holiday.
 
 ## In VR
 

@@ -2,7 +2,7 @@
 
 Also called: store page, steam page, wishlist, coming soon, trailer, capsule art, demo, next fest, marketing.
 
-Your page is judged in seconds, long before anyone plays. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/store-page-and-wishlists/
+Show what the player will do before they scroll past. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/store-page-and-wishlists/
 
 ## Symptoms
 
@@ -45,13 +45,13 @@ From [Trailers (Steamworks documentation)](https://partner.steamgames.com/doc/st
 
 ## Targets and checks
 
-Show the capsule, the short description and the first five seconds of the trailer to someone who does not know the game and ask what you do in it. Check every asset and sentence against the store's current rules. Install the demo from a clean account and play it to its end.
+Show the capsule, the short description and the first five seconds of the trailer to someone who does not know the game and ask what you do in it. Check every asset and sentence against the store's current rules. Install the demo from a clean account and play it to its end. Time how many seconds pass in the first trailer before the player is in control.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Ask which store, the planned date and what already exists. Read the store's current rules on its own page and note the date you read them. Draft the short description as genre, what the player does and what is different; propose a trailer order that starts on gameplay; capture screenshots from real play. Never invent review quotes, awards, player numbers or features. Leave publishing, pricing and submission to the person.
+Ask which store, the planned date and what already exists. Read the store's current rules on its own page and note the date you read them. Draft the short description as genre, what the player does and what is different; propose a trailer order that starts on gameplay; capture screenshots from real play. Never invent review quotes, awards, player numbers or features. Leave publishing, pricing and submission to the person. Make each of the first four screenshots show a different main action with the interface visible. In the demo's menu and end screen, link to the full game's store page.
 
 - **Unity:** Capture screenshots from real play with ScreenCapture.CaptureScreenshot behind a debug key, at the sizes the store asks for.
 - **Unreal:** Use the HighResShot console command for screenshots from real play, with debug text hidden.
@@ -59,7 +59,7 @@ Ask which store, the planned date and what already exists. Read the store's curr
 
 ## Traps
 
-A trailer that opens with logos and a slow camera. Review quotes, awards or discount text on a capsule, which Steam's rules do not allow. Publishing the page the week of launch. A demo made as an afterthought. Reading a wishlist count as a sales forecast: Valve says there is no formula.
+A trailer that opens with logos and a slow camera. Review quotes, awards or discount text on a capsule, which Steam's rules do not allow. Publishing the page the week of launch. A demo made as an afterthought. Reading a wishlist count as a sales forecast: Valve says there is no formula. Showing four beautiful landscapes and no play. Hiding the interface, which is what tells people the genre.
 
 ## In VR
 
@@ -77,3 +77,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Steam Next Fest (Steamworks documentation)](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) (Valve). Dates, eligibility and deadlines for the demo festival.
 - [No Time, No Budget, No Problem: Finishing The First Tree](https://www.youtube.com/watch?v=g5f7yixtQPc) (David Wehle, 2019). How one small game gathered its wishlists, and what its developer would do earlier.
 - [Attention web designers: You have 50 milliseconds to make a good first impression!](https://doi.org/10.1080/01449290500330448) (Gitte Lindgaard, Gary Fernandes, Cathy Dudek, J. Brown, 2006). How fast people judge the look of a page.
+- [How Steam users see your game](https://www.gamedeveloper.com/business/how-steam-users-see-your-game) (Chris Zukowski). Notes from watching people shop: the four hover screenshots, skipped trailers, and the interface as a sign of genre.
+- [Visibility on Steam](https://partner.steamgames.com/doc/marketing/visibility) (Valve, Steamworks). What does and does not affect where a game appears. Wishlists mostly do not, outside lists such as Popular Upcoming.
+- [Store Page Written Description](https://partner.steamgames.com/doc/store/page/description) (Valve, Steamworks). How to write the short description: what is different first, details later, no dates.

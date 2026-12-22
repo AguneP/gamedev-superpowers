@@ -2,7 +2,7 @@
 
 Also called: finishing a game, shipping, release checklist, planning fallacy, scope, last 10 percent, estimation, unfinished game.
 
-The part still to do is bigger than it looks from the start. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/finishing-a-game/
+Why the last part takes so long, and habits that get you to release. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/finishing-a-game/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ From the first week of any project you mean to release, and again when a game ha
 
 ## Not when
 
-Do not refactor, change engine or add systems to a project that is trying to release unless a named blocker requires it. Do not cut features on your own: propose each cut with what it saves.
+Do not refactor, change engine or add systems to a project that is trying to release unless a named blocker requires it. Do not cut features on your own: propose each cut with what it saves. Do not call the game finished because it runs in the editor.
 
 ## Levers
 
@@ -47,13 +47,13 @@ From [Finishing a Game](https://makegames.tumblr.com/post/1136623767/finishing-a
 
 ## Targets and checks
 
-Run the exported build with no saved data and complete the whole path without the editor: first launch, new game, pause, settings kept after a restart, save and continue, ending, quit. Report which steps fail or are missing. State the items left, the closing rate of the last four weeks and the date that rate implies.
+Run the exported build with no saved data and complete the whole path without the editor: first launch, new game, pause, settings kept after a restart, save and continue, ending, quit. Report which steps fail or are missing. State the items left, the closing rate of the last four weeks and the date that rate implies. Record the number of open must-fix items each week: it has to fall. If it does not, something must be cut.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before adding content, check that the game has one complete path: start an exported build, reach a level from a title screen, pause, change a setting, quit, relaunch and continue, finish or fail, and return to the title. Build the missing parts first, in their plainest form. Then list what is left as items of a day or less, ask the person how many hours a week they have and when they want to release, and compare the list with the rate at which items have been closed (from git history or the tracker). If it does not fit, propose cuts of whole features and let the person choose.
+Before adding content, check that the game has one complete path: start an exported build, reach a level from a title screen, pause, change a setting, quit, relaunch and continue, finish or fail, and return to the title. Build the missing parts first, in their plainest form. Then list what is left as items of a day or less, ask the person how many hours a week they have and when they want to release, and compare the list with the rate at which items have been closed (from git history or the tracker). If it does not fit, propose cuts of whole features and let the person choose. From the feature freeze on, mark each open item as must fix (crash, lost progress, blocked player, store requirement) or nice to have, and work on the must-fix items only.
 
 - **Unity:** Make a release build profile early (File > Build Profiles) and run the built player on a second computer, not only Play mode.
 - **Unreal:** Package the project early for the target platform and test the packaged build, not only Play In Editor.
@@ -61,7 +61,7 @@ Before adding content, check that the game has one complete path: start an expor
 
 ## Traps
 
-Counting features that exist as features that are done. Starting over because the code is messy. Adding the new idea to this game instead of saving it for the next one. Building an engine or tools the game does not need. Leaving menus, saves and the first export to the last week.
+Counting features that exist as features that are done. Starting over because the code is messy. Adding the new idea to this game instead of saving it for the next one. Building an engine or tools the game does not need. Leaving menus, saves and the first export to the last week. Polishing the first level while the last one does not exist. Treating every bug as equally urgent.
 
 ## In VR
 
@@ -77,3 +77,8 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - ["What Went Right and What Went Wrong": An Analysis of 155 Postmortems from Game Development](https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf) (Michael Washburn Jr., Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, Christian Bird, 2016). What 155 game teams said went wrong, with obstacles and schedule at the top.
 - [Game Industry Problems: an Extensive Analysis of the Gray Literature](https://arxiv.org/abs/2009.02440) (Cristiano Politowski, Fabio Petrillo, Gabriel C. Ullmann, Yann-Gaël Guéhéneuc, 2020). Underestimation and missing people are among the most repeated problems in 200 postmortems.
 - [Spelunky](https://bossfightbooks.com/products/spelunky-by-derek-yu) (Derek Yu, 2016, The pages on finishing the first version and remaking it). Yu follows one game from a small free version to a released remake.
+- [Release Process](https://partner.steamgames.com/doc/store/releasing) (Valve, Steamworks Documentation). The checklists, the reviews and the two weeks as coming soon that stand between a finished build and a sale on Steam.
+- [Review Process](https://partner.steamgames.com/doc/store/review_process) (Valve, Steamworks Documentation). What Valve checks in the store page and the build, and why to submit at least seven business days ahead.
+- [Evidence Based Scheduling](https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/) (Joel Spolsky). Shows how to track the ship date over time, and what it means when it moves away faster than the days pass.
+- [Decide When to Stop](https://basecamp.com/shapeup/3.5-chapter-14) (Basecamp, Shape Up). How a team tells must-haves from nice-to-haves at the end, and treats found bugs as optional until proven otherwise.
+- [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) (Godot Engine documentation). How to make a release build from the command line in one engine, so that it can happen every week.

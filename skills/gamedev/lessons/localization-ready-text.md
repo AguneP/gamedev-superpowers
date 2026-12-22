@@ -2,7 +2,7 @@
 
 Also called: localization, internationalization, i18n, string table, placeholder, plural rules, CLDR, ICU MessageFormat, text expansion.
 
-Prepare your strings so a translator can change their length and order. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/localization-ready-text/
+Hand translators whole sentences, plural forms and room to grow. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/localization-ready-text/
 
 ## Symptoms
 
@@ -35,13 +35,13 @@ Everything that moves this result. A complaint usually involves more than one, s
 
 ## Targets and checks
 
-Search the code for string concatenation and literals passed to the UI: there should be none. Run with a pseudo-locale: no plain English is left and no label clips. In a language with several plural forms, such as Ukrainian, format each counted string with 1, 2, 5, 21 and 1.5 and have someone who reads it check the results.
+Search the code for string concatenation and literals passed to the UI: there should be none. Run with a pseudo-locale: no plain English is left and no label clips. In a language with several plural forms, such as Ukrainian, format each counted string with 1, 2, 5, 21 and 1.5 and have someone who reads it check the results. Include 0, 11 and 22 among the counts, and check each form against the Unicode plural rules.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Move every player-facing string into the engine's localization tables under a stable key, with a note on where it appears. Replace concatenation with whole sentences and named placeholders. Format counts with the engine's plural support, never with a branch in code. Give identical English words separate keys or a context when their meaning differs. Let labels wrap or containers grow, plan for labels of up to ten characters to reach two to three times their English length, and check that the fonts cover every target language.
+Move every player-facing string into the engine's localization tables under a stable key, with a note on where it appears. Replace concatenation with whole sentences and named placeholders. Format counts with the engine's plural support, never with a branch in code. Give identical English words separate keys or a context when their meaning differs. Let labels wrap or containers grow, plan for labels of up to ten characters to reach two to three times their English length, and check that the fonts cover every target language. Format numbers, dates and money by locale.
 
 - **Unity:** Use the Localization package: string tables, and Smart Strings with the plural formatter, such as {0:plural:an apple|{} apples}, which follows the plural rules of the locale.
 - **Unreal:** Mark text with LOCTEXT or NSLOCTEXT or keep it in String Tables, fill it with FText::Format and named arguments, and write counts as {NumCats}|plural(one=cat,other=cats) instead of branching in code.
@@ -49,7 +49,7 @@ Move every player-facing string into the engine's localization tables under a st
 
 ## Traps
 
-Joining sentences from fragments. One Close key for a button and for a distance. Buttons sized around the English word. Text painted into a texture with no string behind it. A font without the accents or scripts you plan to ship. Writing count == 1 to choose singular or plural, which is wrong in languages with other categories.
+Joining sentences from fragments. One Close key for a button and for a distance. Buttons sized around the English word. Text painted into a texture with no string behind it. A font without the accents or scripts you plan to ship. Writing count == 1 to choose singular or plural, which is wrong in languages with other categories. Placeholders that translators cannot reorder.
 
 ## In VR
 
@@ -67,3 +67,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Text Localization in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/text-localization-in-unreal-engine) (Epic Games). FText, named arguments, plural forms and advice on what not to build from parts.
 - [Plural Localization Formatter](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Smart/Plural-Formatter.html) (Unity Technologies). The plural syntax of Smart Strings and the rules behind it.
 - [Crowdsourcing the Localization of Gone Home](https://www.gdcvault.com/play/1020482/Crowdsourcing-the-Localization-of-Gone) (Johnnemann Nordhagen, 2014). A tiny team that opened its game to fan translators. The public page has only the summary.
+- [Language Plural Rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) (Unicode CLDR). The plural forms of each language, with the numbers that use each one.

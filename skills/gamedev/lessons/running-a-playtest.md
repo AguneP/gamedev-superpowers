@@ -2,7 +2,7 @@
 
 Also called: playtest, think aloud, observation, usability test, user research, RITE, session script.
 
-Watch them get stuck and do not help. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/running-a-playtest/
+Say nothing, watch what they do, and check one guess at a time. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/running-a-playtest/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ Playtest as soon as something can be played, a paper version or a gray box inclu
 
 ## Not when
 
-Do not mix a playtest with a bug hunt, a balance survey or a marketing focus group; each needs different people and questions. Do not build an analytics service for a round of five players. A text log and a screen recording are enough.
+Do not mix a playtest with a bug hunt, a balance survey or a marketing focus group; each needs different people and questions. Do not build an analytics service for a round of five players. A text log and a screen recording are enough. Do not count a success after a hint as a pass.
 
 ## Levers
 
@@ -44,13 +44,13 @@ From [Halo 3: How Microsoft Labs Invented a New Science of Play](https://www.wir
 
 ## Targets and checks
 
-Open the log of one full session and answer from it alone where the player died most, how long each section took and where they quit. Read the session sheet for any task that names a control or a solution. Every proposed change cites at least one observation with its time.
+Open the log of one full session and answer from it alone where the player died most, how long each section took and where they quit. Read the session sheet for any task that names a control or a solution. Every proposed change cites at least one observation with its time. For each guess, report the measured value for every player beside the limit. After a change, run new players through the same task and compare.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before building anything, state the one or two questions the playtest must answer and what behavior would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest.
+Before building anything, state the one or two questions the playtest must answer and what behavior would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest. Turn each question into a guess with a measure and a limit, such as time from the closed door to the lever under 10 seconds. Mark any moment where someone helped.
 
 - **Unity:** Write the log with File.AppendAllText under Application.persistentDataPath and put Application.version in the first line. Unity Recorder records video only in Play mode in the Editor, so record a player build with a screen capture tool.
 - **Unreal:** Record sessions with the Replay System (console commands demorec, demostop and demoplay) so a designer can watch a stuck moment again. Write the event log too, because a replay counts nothing for you.
@@ -58,7 +58,7 @@ Before building anything, state the one or two questions the playtest must answe
 
 ## Traps
 
-Explaining the game while the player plays, or rescuing them at the first hesitation, so you never learn where the game fails to explain itself. Testing only with friends, teammates and people who watched it grow. Asking "did you like it?" or "would you like a map?", which invite polite or made-up answers. Writing down the player's suggested fix instead of the problem that made them suggest it. Waiting until the game looks finished, when changing the level that confused everyone costs too much.
+Explaining the game while the player plays, or rescuing them at the first hesitation, so you never learn where the game fails to explain itself. Testing only with friends, teammates and people who watched it grow. Asking "did you like it?" or "would you like a map?", which invite polite or made-up answers. Writing down the player's suggested fix instead of the problem that made them suggest it. Waiting until the game looks finished, when changing the level that confused everyone costs too much. Redesigning after one loud opinion that no other player shares.
 
 ## In VR
 
@@ -75,3 +75,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [RITE Method](https://en.wikipedia.org/wiki/RITE_Method) (Wikipedia contributors, 2026). The Microsoft practice of fixing a problem as soon as it and its solution are clear, then testing the fix on the next participant.
 - [Steam Playtest](https://partner.steamgames.com/doc/features/playtest) (Valve, 2026). How to hand a separate playtest build to strangers through Steam, and what it does not provide.
 - [Playtesting 'God of War'](https://www.gdcvault.com/play/1025978/Playtesting-God-of-War) (Ed Dearien (Santa Monica Studio), 2019). A large studio's account of how playtests shaped a shipped game.
+- [The Cabal: Valve's Design Process For Creating Half-Life](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-) (Ken Birdwell). Silent observers, two-hour sessions with about 100 things to change each, and more than 200 sessions in total.
+- [Best Practices: Five Tips for Better Playtesting](https://www.gamedeveloper.com/design/best-practices-five-tips-for-better-playtesting) (Vin St. John, 2013). Whom to invite, how to put them at ease, how to word a survey, and why to look at all players together.

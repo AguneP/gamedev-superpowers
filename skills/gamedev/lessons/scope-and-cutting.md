@@ -2,7 +2,7 @@
 
 Also called: scope creep, feature creep, cut list, descoping, scope hammering, nice to have, production planning.
 
-Cut whole things early instead of polishing late. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/scope-and-cutting/
+The deadline stays, so features have to leave, and early is cheaper. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/scope-and-cutting/
 
 ## Symptoms
 
@@ -17,7 +17,7 @@ Use it when you write the first plan, again each time something is added, and as
 
 ## Not when
 
-Do not cut silently or decide for the person what matters: propose, with the cost of keeping. Do not cut saving, settings or accessibility basics only because they are not fun.
+Do not cut silently or decide for the person what matters: propose, with the cost of keeping. Do not cut saving, settings or accessibility basics only because they are not fun. Do not present a guessed estimate as a measured one.
 
 ## Levers
 
@@ -43,13 +43,13 @@ From [Dealing with Scope Change in Heat Signature and Gunpoint](https://www.yout
 
 ## Targets and checks
 
-Each week, count the features that are done (playable, tested, no blocking bug) against the features listed. If finished work grows more slowly than time runs out, cut again. After a cut, run the game from the title screen and confirm that no menu, prompt or save still points at the removed part.
+Each week, count the features that are done (playable, tested, no blocking bug) against the features listed. If finished work grows more slowly than time runs out, cut again. After a cut, run the game from the title screen and confirm that no menu, prompt or save still points at the removed part. Search the project for the removed feature's name: no menu entry, tutorial line, save field or store text may still mention it.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-When asked to add a feature, or when the listed work is larger than the time left, write the list of features with a rough estimate for each and the date it is all due. Sort them into: the game is broken without it, a rough version is enough, nobody would miss it. Propose whole cuts first, say what each saves and what depends on it, and let the person decide. When something is added, name what comes out.
+When asked to add a feature, or when the listed work is larger than the time left, write the list of features with a rough estimate for each and the date it is all due. Sort them into: the game is broken without it, a rough version is enough, nobody would miss it. Propose whole cuts first, say what each saves and what depends on it, and let the person decide. When something is added, name what comes out. Multiply the estimate by the team's measured ratio of actual to planned time, and say where that ratio came from. Remove a cut feature completely, including its UI, data and references.
 
 - **Unity:** Give a Build Profile its own scene list, so a cut level or mode leaves the build without being deleted, and keep a cut system's entry points behind a custom scripting symbol.
 - **Unreal:** Keep optional features in their own Game Feature plugins, so one can be left out without breaking the base game.
@@ -57,7 +57,7 @@ When asked to add a feature, or when the listed work is larger than the time lef
 
 ## Traps
 
-Taking a little polish from everything instead of removing something. Keeping a feature because of the work already in it. Counting the building and forgetting testing, bug fixing and release. Accepting small requests without taking anything out. Waiting for the last month to cut.
+Taking a little polish from everything instead of removing something. Keeping a feature because of the work already in it. Counting the building and forgetting testing, bug fixing and release. Accepting small requests without taking anything out. Waiting for the last month to cut. Hoping to work faster later instead of using the speed you have measured.
 
 ## In VR
 
@@ -75,3 +75,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [What Went Right and What Went Wrong: An Analysis of 155 Postmortems from Game Development](https://thomas-zimmermann.com/publications/files/washburn-icse-2016.pdf) (Washburn and others, 2016). What 155 postmortems list as going right and wrong, with scope as one category.
 - [Simulating a City, One Page at a Time](https://www.stonetronix.com/gdc-2013/SimCity-OnePage.pdf) (Stone Librande, 2013). Includes a scoping pass down to ten resources, made by looking at a printed diagram of how they connect.
 - [République: Episode 1 Postmortem](https://www.gamedeveloper.com/production/r-publique-episode-1-postmortem) (Camouflaj). A studio that planned five episodes a year, then had to refocus everyone on the first.
+- [Evidence Based Scheduling](https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/) (Joel Spolsky). How to correct estimates with your own history, why to plan a buffer, and the wood blocks that do not shrink.
+- [Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03) (Basecamp, Shape Up). Start from the time you want to spend and shape the feature to fit it: fixed time, variable scope.

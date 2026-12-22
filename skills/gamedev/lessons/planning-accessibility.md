@@ -2,7 +2,7 @@
 
 Also called: accessibility, barrier, assist mode, presets, options menu, disabled players, Xbox Accessibility Guidelines, Game Accessibility Guidelines.
 
-Decide which barriers your game has before its design sets them in. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/planning-accessibility/
+Find what stops people from playing, while it is still cheap to change. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/planning-accessibility/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ At the design document stage, then again at every milestone that adds a new thin
 
 ## Not when
 
-Do not copy the option list of a large studio game into a small one: an option that is not tested is a bug with a menu entry. Do not claim the game is accessible; say which barriers were removed and how that was checked.
+Do not copy the option list of a large studio game into a small one: an option that is not tested is a bug with a menu entry. Do not claim the game is accessible; say which barriers were removed and how that was checked. Do not lock rewards or endings behind having the options off.
 
 ## Levers
 
@@ -46,13 +46,13 @@ From [The Last of Us Part II: Accessibility features detailed](https://blog.play
 
 ## Targets and checks
 
-Every row of the barrier list ends as built, deferred with a reason, or part of the intended challenge. Walk from first launch to the first minute of play with sound off, with one hand and from three meters away, and check that the options can be reached and read in each case. Ask disabled players to try it; a checklist does not replace them.
+Every row of the barrier list ends as built, deferred with a reason, or part of the intended challenge. Walk from first launch to the first minute of play with sound off, with one hand and from three meters away, and check that the options can be reached and read in each case. Ask disabled players to try it; a checklist does not replace them. Play one level four times: with the sound off, in grayscale, without rapid presses and with one hand. Record where each run stops.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before building features, list everything the game asks of the player: what they must see, hear, press, time and remember, taken from the design document or from the code. For each, name who it stops, the option or design change that gives another way through, the cost, and the system that must exist for it. Do first the items that shape architecture: actions instead of keys, sizes from one style table, text in string tables, one place that owns game speed and settings. Show the list to the developer and let them choose; do not add options nobody asked for without saying so.
+Before building features, list everything the game asks of the player: what they must see, hear, press, time and remember, taken from the design document or from the code. For each, name who it stops, the option or design change that gives another way through, the cost, and the system that must exist for it. Do first the items that shape architecture: actions instead of keys, sizes from one style table, text in string tables, one place that owns game speed and settings. Show the list to the developer and let them choose; do not add options nobody asked for without saying so. Order the work by whether a barrier blocks progress, how many players it reaches and how much more it would cost later. Make the options reachable before the first scene.
 
 - **Unity:** Keep options in one settings class saved with PlayerPrefs or your save system and loaded before the first scene. Let each system read from it: Time.timeScale for game speed, Input System binding overrides for controls, the Canvas Scaler for UI size.
 - **Unreal:** UEnhancedInputUserSettings is made for player-facing settings such as key mappings, aim sensitivity and accessibility options, and saves them with SaveSettings. Put the rest behind one subsystem so that menus and gameplay read the same values.
@@ -60,7 +60,7 @@ Before building features, list everything the game asks of the player: what they
 
 ## Traps
 
-Leaving accessibility to a final pass, when the HUD is laid out and the controls are wired to keys. Adding an easy mode and calling it done, although difficulty does not help someone who cannot read the screen. Hiding options in a submenu that itself needs sharp eyes and two hands. Naming an option after the player instead of after what it does: Celeste's help was first called Cheat Mode and was renamed because that sounded like a judgment.
+Leaving accessibility to a final pass, when the HUD is laid out and the controls are wired to keys. Adding an easy mode and calling it done, although difficulty does not help someone who cannot read the screen. Hiding options in a submenu that itself needs sharp eyes and two hands. Naming an option after the player instead of after what it does: Celeste's help was first called Cheat Mode and was renamed because that sounded like a judgment. Calling the options an easy mode, which mixes up challenge and access.
 
 ## In VR
 
@@ -77,3 +77,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Small But Important Change 'Celeste' Made to Its Celebrated Assist Mode](https://www.vice.com/en/article/celeste-assist-mode-change-and-accessibility) (Vice). How a player's feedback changed the wording that introduces an assist mode, and why wording is part of the design.
 - [Why The Very Hard 'Celeste' is Perfectly Fine With You Breaking Its Rules](https://www.vice.com/en/article/celeste-difficulty-assist-mode) (Vice). Where the assist mode came from and why it stopped being called Cheat Mode.
 - [Independent Games Summit: Accessibility on a Shoestring](https://www.gdcvault.com/play/1027451/Independent-Games-Summit-Accessibility-on) (Ian Hamilton, 2021). Accessibility for a team with little money. The public page has only the summary.
+- [Full list](https://gameaccessibilityguidelines.com/full-list/) (Game Accessibility Guidelines). A checklist sorted by motor, cognitive, vision, hearing and speech needs, from easy and wide reaching to complex.
+- [Accessible Player Experiences (APX)](https://accessible.games/accessible-player-experiences/) (Accessible Games). Design patterns that start from the barrier instead of the disability, and put access first when time is short.

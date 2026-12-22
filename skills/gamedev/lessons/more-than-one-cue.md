@@ -2,7 +2,7 @@
 
 Also called: color blindness, color vision deficiency, redundant coding, colorblind mode, visual sound cue, damage indicator, color alone.
 
-Give every important signal a second way to be noticed. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/more-than-one-cue/
+Give every important message a second way in. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/more-than-one-cue/
 
 ## Symptoms
 
@@ -46,13 +46,13 @@ From [The Last of Us Part II: Accessibility features detailed](https://blog.play
 
 ## Targets and checks
 
-Render each screen through a color vision simulation, such as the matrices of Machado and others at severity 1.0 for the three types, and in grayscale: every pair of states must stay distinct. Then play with audio muted and write down every event you learned about too late or not at all.
+Render each screen through a color vision simulation, such as the matrices of Machado and others at severity 1.0 for the three types, and in grayscale: every pair of states must stay distinct. Then play with audio muted and write down every event you learned about too late or not at all. Repeat with rumble off, and report every message that disappears in any of the runs.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-List every signal the game relies on (teams, states, rarity, warnings, cooldowns, objectives) with the channels that carry it now. Give each one a channel besides color (shape, icon, pattern, label, position or motion) and besides sound (an on-screen indicator with type and direction). Use rumble as an extra, never as the only one. Where color stays the main cue, let players choose the colors or ship presets. Keep 3:1 contrast for icons and control states against what is next to them.
+List every signal the game relies on (teams, states, rarity, warnings, cooldowns, objectives) with the channels that carry it now. Give each one a channel besides color (shape, icon, pattern, label, position or motion) and besides sound (an on-screen indicator with type and direction). Use rumble as an extra, never as the only one. Where color stays the main cue, let players choose the colors or ship presets. Keep 3:1 contrast for icons and control states against what is next to them. Separate paired colors by brightness as well as hue.
 
 - **Unity:** Change the sprite or material pattern together with the color from one data asset per state, so the two cannot drift apart. For rumble call SetMotorSpeeds on Gamepad.current and allow for no gamepad.
 - **Unreal:** The Set Color Vision Deficiency Type node takes a type and a severity and can simulate or correct: use it to review your screens. Add rumble with a Force Feedback effect next to the sound.
@@ -60,7 +60,7 @@ List every signal the game relies on (teams, states, rarity, warnings, cooldowns
 
 ## Traps
 
-A second cue so small or so alike that it disappears at play distance. Two hues of the same lightness, which merge for more people than a light and a dark one. A grayed-out button with nothing else to say it is off. Stereo sound as the only hint of where a threat is. Judging from a color blindness simulator and never asking a colorblind player.
+A second cue so small or so alike that it disappears at play distance. Two hues of the same lightness, which merge for more people than a light and a dark one. A grayed-out button with nothing else to say it is off. Stereo sound as the only hint of where a threat is. Judging from a color blindness simulator and never asking a colorblind player. Swapping red and green for red and orange and calling it done.
 
 ## In VR
 
@@ -79,3 +79,5 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [The Last of Us Part II: Accessibility features detailed](https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed) (Naughty Dog, 2020). Indicators, vibration and audio cues and color options working together in one game.
 - [Game Accessibility: Practical Visual Fixes from EA's 'Madden NFL' Franchise](https://www.gdcvault.com/play/1024114/Game-Accessibility-Practical-Visual-Fixes) (Karen Stevens, 2017). Color blindness support added to a yearly franchise without changing game assets. The public page has only the summary.
 - [Set Color Vision Deficiency Type](https://docs.unrealengine.com/4.26/BlueprintAPI/Widget/Accessibility/SetColorVisionDeficiencyType/) (Epic Games). The engine node for simulating and correcting color vision deficiencies.
+- [Ensure no essential information is conveyed by a fixed colour alone](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/) (Game Accessibility Guidelines). How common red and green confusion is, why free color choice beats presets, and why whole-screen filters are a blunt tool.
+- [Ensure no essential information is conveyed by sounds alone](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-sounds-alone/) (Game Accessibility Guidelines). The same rule for sound, with the mute test.

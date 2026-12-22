@@ -2,7 +2,7 @@
 
 Also called: photosensitivity, photosensitive epilepsy, seizure, flashing, strobe, three flashes, red flash, reduce flashing, IRIS.
 
-Find the flashes that can trigger a seizure and take them out. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/photosensitivity/
+Which flashes can hurt someone, how to count them and how to take them out. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/photosensitivity/
 
 ## Symptoms
 
@@ -19,7 +19,7 @@ In every game, and again whenever explosions, lightning, hit flashes, strobes, f
 
 ## Not when
 
-Do not say a game is seizure safe. Do not use Trace PEAT on a game, since its terms prohibit gaming use. Do not rely on a warning or an opt-in setting in place of fixing the effect.
+Do not say a game is seizure safe. Do not use Trace PEAT on a game, since its terms prohibit gaming use. Do not rely on a warning or an opt-in setting in place of fixing the effect. Do not name an option "epilepsy safe": name it for what it does, such as screen flashes.
 
 ## Levers
 
@@ -54,7 +54,7 @@ Capture the worst scenes at a fixed frame rate and full size. Run them through E
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Find every source of sudden brightness or color change: hit and damage flashes, explosions, lightning, muzzle flashes, blinking UI, transitions, cutscenes, moving stripes. Send large and full-screen flashes through one limiter that counts all sources together, allows no more than three flashes in any one-second window, lowers their luminance change and keeps them off saturated red. Make the default pass, then add a reduce flashing option. Capture the worst moments and analyze the frames. Report what was tested, against which standard, and say that passing is not a medical guarantee.
+Find every source of sudden brightness or color change: hit and damage flashes, explosions, lightning, muzzle flashes, blinking UI, transitions, cutscenes, moving stripes. Send large and full-screen flashes through one limiter that counts all sources together, allows no more than three flashes in any one-second window, lowers their luminance change and keeps them off saturated red. Make the default pass, then add a reduce flashing option. Capture the worst moments and analyze the frames. Report what was tested, against which standard, and say that passing is not a medical guarantee. Prefer one peak that fades over several flickers, and keep a minimum time between full-screen flashes.
 
 - **Unity:** Record the worst scenes with the Unity Recorder package as video or an image sequence. Put the limiter where the overlay or post-processing weight is set, and count flashes in real time so that slow motion and hit stop do not change the result.
 - **Unreal:** Render cinematics with Movie Render Pipeline and capture gameplay as video. Check what auto exposure does after a bright effect, since the recovery is a brightness change too.
@@ -62,7 +62,7 @@ Find every source of sudden brightness or color change: hit and damage flashes, 
 
 ## Traps
 
-Treating the warning screen as the fix. Checking one effect alone and then letting ten fire together. A reduce flashing option that is off by default, behind a menu that flashes. Testing in a small window when players run full screen. Taking the area rule from one standard and the count from another. Reaching for the free PEAT analyzer: its owner prohibits using it for games.
+Treating the warning screen as the fix. Checking one effect alone and then letting ten fire together. A reduce flashing option that is off by default, behind a menu that flashes. Testing in a small window when players run full screen. Taking the area rule from one standard and the count from another. Reaching for the free PEAT analyzer: its owner prohibits using it for games. Flashing at the frame rate, as a damage blink on every other frame does.
 
 ## In VR
 
@@ -80,3 +80,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Photosensitive epilepsy](https://www.epilepsy.org.uk/info/seizure-triggers/photosensitive-epilepsy) (Epilepsy Action). What the condition is, who it affects and which flash rates are most often a trigger.
 - [Photosensitivity and Seizures](https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity) (Epilepsy Foundation). The same from a second organization, including why people may not know they are at risk.
 - [Photosensitive Epilepsy Analysis Tool (PEAT)](https://trace.umd.edu/peat/) (Trace Research and Development Center). Read this before using it: it is free for web and software work and prohibited for games.
+- [Avoid flickering images and repetitive patterns](https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/) (Game Accessibility Guidelines). What happened in 1997 with a television cartoon, the triggers to avoid in games, and why no mode should be called safe.

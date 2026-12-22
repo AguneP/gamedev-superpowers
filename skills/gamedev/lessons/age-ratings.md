@@ -2,7 +2,7 @@
 
 Also called: age rating, pegi, esrb, iarc, usk, content survey, loot boxes, rating questionnaire.
 
-What is in the game, and where it is sold, decides who it is rated for. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/age-ratings/
+One game, several boards, and one detail that can move the number. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/age-ratings/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ Early in design for anything that touches violence, sex, drugs, gambling, paid r
 
 ## Not when
 
-Do not suggest hiding content to get a lower rating, and do not copy a rating from one region or store to another without checking that it is accepted there.
+Do not suggest hiding content to get a lower rating, and do not copy a rating from one region or store to another without checking that it is accepted there. Do not state a final rating as a fact.
 
 ## Levers
 
@@ -51,7 +51,7 @@ Compare the content log with the submitted questionnaire item by item, search th
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Keep a log of everything a rating board asks about: violence, language, sex, drugs, fear, discrimination, gambling, purchases, paid random items, timed offers, daily rewards, chat and data sharing, with where each appears. Before adding one of these, say that it may change the rating, read the current page of the relevant board and store, note the date and let the person decide. Fill in questionnaires only with the person, and never soften an answer to get a lower rating.
+Keep a log of everything a rating board asks about: violence, language, sex, drugs, fear, discrimination, gambling, purchases, paid random items, timed offers, daily rewards, chat and data sharing, with where each appears. Before adding one of these, say that it may change the rating, read the current page of the relevant board and store, note the date and let the person decide. Fill in questionnaires only with the person, and never soften an answer to get a lower rating. For each logged item, quote the line it touches on each board's current page, name the item that sets the age in each region, and offer a cut, a softer version or acceptance.
 
 - **Unity:** If a market needs different content, switch it with a custom scripting symbol set on its own build profile, and check that the removed assets are not included in that build.
 - **Unreal:** Package the exact build you submit and list the maps and content cooked into it, since content that players cannot reach may still have to be disclosed.
@@ -59,7 +59,7 @@ Keep a log of everything a rating board asks about: violence, language, sex, dru
 
 ## Traps
 
-Finding out the rating at submission. Leaving cut content inside the build without declaring it. Adding loot boxes or timed offers in an update without answering the questionnaire again. Assuming one rating covers every country and store.
+Finding out the rating at submission. Leaving cut content inside the build without declaring it. Adding loot boxes or timed offers in an update without answering the questionnaire again. Assuming one rating covers every country and store. Rating the game by its overall tone and forgetting the one scene that decides.
 
 ## In VR
 
@@ -79,3 +79,6 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [New classifications for gambling content in video games](https://www.classification.gov.au/classification-ratings/new-classifications-for-gambling-content-video-games) (Australian Classification). Australia's minimum ratings for paid random items and simulated gambling.
 - [Classificação indicativa: principais mudanças no primeiro mês do ECA Digital](https://www.gov.br/mj/pt-br/assuntos/noticias/classificacao-indicativa-principais-mudancas-no-primeiro-mes-do-eca-digital) (Ministério da Justiça e Segurança Pública, 2026). Brazil's justice ministry, in Portuguese, on which games changed rating under the new rules and why.
 - [Agony Avoids Adults Only Rating By Shifting Content To Optional Patch](https://gameinformer.com/b/news/archive/2018/04/23/agony-avoids-adults-only-rating-by-shifting-content-to-optional-patch) (Game Informer, 2018). A shipped example of content reframed to stay below the category consoles refuse.
+- [FAQ](https://globalratings.com/faq/) (International Age Rating Coalition). One questionnaire and a rating for each region: where to find it, what it costs and how to ask for a check.
+- [What are the age categories?](https://usk.de/en/the-usk/faqs/age-categories/) (USK). Germany explains what children of each age can handle, and why distance from reality matters more than the presence of a fight.
+- [Rating System](https://www.cero.gr.jp/en/publics/index/17/) (CERO). The list of expressions Japan reviews, with a limit above which a game gets no rating at all.

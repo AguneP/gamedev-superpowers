@@ -2,7 +2,7 @@
 
 Also called: build automation, automatic builds, continuous integration, continuous delivery, ci pipeline, nightly build, broken build, smoke test, headless build.
 
-One command makes the game, and a machine runs it on every change. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/build-automation/
+Every change becomes a game someone can start. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/build-automation/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ As soon as there is a second person, a second platform or a release date. Alone 
 
 ## Not when
 
-Do not put license files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.
+Do not put license files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so. Do not add more changes on top of a broken build: undo the change that broke it.
 
 ## Levers
 
@@ -48,13 +48,13 @@ From [The Legends Of Runeterra CI/CD Pipeline](https://www.riotgames.com/en/news
 
 ## Targets and checks
 
-Run the build script from a fresh clone on a machine without the editor's caches and start the result. Break a script on purpose and check that the pipeline turns red, names the change and exits non-zero. Time a cold build and a cached one.
+Run the build script from a fresh clone on a machine without the editor's caches and start the result. Break a script on purpose and check that the pipeline turns red, names the change and exits non-zero. Time a cold build and a cached one. Break the game on purpose in three ways, on a branch: a compile error, a missing asset and a crash on start. Each must fail the build.
 
 ## Reference design
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Find how the game is built today. If it takes clicks in the editor, write one script that builds a named target from a clean checkout, exits non-zero on failure and writes a log, and run it yourself from an empty clone. Then add a smoke test that starts the built game, loads a level and exits with a status. Only then wire it into the project's CI service, starting with one platform. Report the build time and where it goes before trying to make it faster.
+Find how the game is built today. If it takes clicks in the editor, write one script that builds a named target from a clean checkout, exits non-zero on failure and writes a log, and run it yourself from an empty clone. Then add a smoke test that starts the built game, loads a level and exits with a status. Only then wire it into the project's CI service, starting with one platform. Report the build time and where it goes before trying to make it faster. Name each stored build after its commit.
 
 - **Unity:** Run the editor with -batchmode -quit and -executeMethod calling a static build method, or -build with -activeBuildProfile; an unhandled exception exits with code 1. GameCI's unity-builder action does this on GitHub Actions.
 - **Unreal:** Describe the steps (compile, cook, test, package) as a BuildGraph script and run it with AutomationTool; a node can name who is notified when it fails.
@@ -62,7 +62,7 @@ Find how the game is built today. If it takes clicks in the editor, write one sc
 
 ## Traps
 
-A build that works on one machine because of something installed by hand. Letting a red build stay red. Tests that fail now and then and get run again until they pass. A pipeline so slow that people stop waiting for it.
+A build that works on one machine because of something installed by hand. Letting a red build stay red. Tests that fail now and then and get run again until they pass. A pipeline so slow that people stop waiting for it. Stopping at the compiler, so a missing texture or a crash on start goes through. Storing builds without the change they came from.
 
 ## In VR
 
@@ -80,3 +80,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Unity Editor command line arguments](https://docs.unity3d.com/Manual/EditorCommandLineArguments.html) (Unity). Batch mode, running a build method and the exit codes.
 - [Command line tutorial](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) (Godot Engine). Exporting a Godot project headless from a script.
 - [BuildGraph for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine) (Epic Games). Unreal's scripted build steps that run across several machines.
+- [GameCI](https://game.ci/) (GameCI). Open source build and test actions for Unity, with a workflow file you can copy.
+- [Build Operations: Cooking, Packaging, Deploying, and Running Projects in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine) (Epic Games). The stages of an Unreal build and the command that runs them without the editor window.
+- [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) (Godot Engine). Exporting from the command line, and which export files should stay out of version control.
+- [git-bisect](https://git-scm.com/docs/git-bisect) (Git). The search by halves the demo runs, for the day a fault did get past the builds.

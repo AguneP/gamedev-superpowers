@@ -2,7 +2,7 @@
 
 Also called: pseudolocalization, pseudo-locale, text expansion, hard-coded strings, localization testing, i18n testing, truncation.
 
-Translate the game into nonsense and see what breaks. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/pseudolocalization/
+Fake a translation today and see what the real one would break. Background for people (explanation and interactive demo): https://gamedevsuperpowers.com/lessons/pseudolocalization/
 
 ## Symptoms
 
@@ -18,7 +18,7 @@ As soon as the first strings are in tables, then at every milestone. Real transl
 
 ## Not when
 
-Do not write pseudo text into source tables or ship it. Do not fix a clipped label by shrinking the font below your minimum size.
+Do not write pseudo text into source tables or ship it. Do not fix a clipped label by shrinking the font below your minimum size. Do not treat a clean run as proof that a translation is good.
 
 ## Levers
 
@@ -59,7 +59,7 @@ Add a pseudo-locale, using the engine's own where it has one: accented letters, 
 
 ## Traps
 
-Padding so little that German would still break the box. Mangling placeholders and tags, which reports bugs that do not exist. Saving pseudo text into the translation database. Checking the main menu only. Forgetting that text in images and recorded voice is untouched.
+Padding so little that German would still break the box. Mangling placeholders and tags, which reports bugs that do not exist. Saving pseudo text into the translation database. Checking the main menu only. Forgetting that text in images and recorded voice is untouched. Running it once, a week before release, when the point was to run it early.
 
 ## In VR
 
@@ -77,3 +77,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Pseudolocalization](https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html) (Godot Engine). Every setting of Godot's version and how to change it at run time.
 - [Debugging Localization Keys](https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-localization-keys-in-unreal-engine) (Epic Games). How to show keys instead of text to find what is not localized.
 - [Localization basics in Unreal Engine 5](https://crdg.jp/studio-tech-1/en/2025/07/10/3588/) (Game Foundry, 2025). A studio's notes on the workflow, including Unreal's leetspeak test switch.
+- [Text size in translation](https://www.w3.org/International/articles/article-text-size) (W3C Internationalization). How much short and long English text grows in other languages.
