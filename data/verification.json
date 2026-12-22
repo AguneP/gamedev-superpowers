@@ -13192,5 +13192,261 @@
   "final": "https://www.oocities.org/SiliconValley/Byte/4242/lynx/lynx2.html",
   "blocked": false,
   "page_title": "2. Hardware-Overview"
+ },
+ "https://book.leveldesignbook.com/process/blockout": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/blockout",
+  "blocked": false,
+  "page_title": "Blockout | The Level Design Book"
+ },
+ "https://book.leveldesignbook.com/process/blockout/metrics": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/blockout/metrics",
+  "blocked": false,
+  "page_title": "Metrics | The Level Design Book"
+ },
+ "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-",
+  "blocked": false,
+  "page_title": "Ten Principles of Good Level Design (Part 1)"
+ },
+ "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-2-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-2-",
+  "blocked": false,
+  "page_title": "Ten Principles of Good Level Design (Part 2)"
+ },
+ "https://book.leveldesignbook.com/process/blockout/playtesting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/blockout/playtesting",
+  "blocked": false,
+  "page_title": "Playtesting | The Level Design Book"
+ },
+ "https://book.leveldesignbook.com/process/layout/flow": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/layout/flow",
+  "blocked": false,
+  "page_title": "Flow | The Level Design Book"
+ },
+ "https://book.leveldesignbook.com/process/blockout/wayfinding": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/blockout/wayfinding",
+  "blocked": false,
+  "page_title": "Wayfinding | The Level Design Book"
+ },
+ "https://book.leveldesignbook.com/process/lighting": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/lighting",
+  "blocked": false,
+  "page_title": "Lighting | The Level Design Book"
+ },
+ "https://book.leveldesignbook.com/process/layout/flow/circulation": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/layout/flow/circulation",
+  "blocked": false,
+  "page_title": "Circulation | The Level Design Book"
+ },
+ "https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399",
+  "blocked": false,
+  "page_title": "An inline image version of Matt Walker&#39;s translation of CEDEC 2017 talks by Nintendo · GitHub"
+ },
+ "https://book.leveldesignbook.com/process/layout/typology": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/layout/typology",
+  "blocked": false,
+  "page_title": "Typology | The Level Design Book"
+ },
+ "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow",
+  "blocked": false,
+  "page_title": "Deathmatch Map Design: The Architecture of Flow"
+ },
+ "https://book.leveldesignbook.com/process/combat/encounter": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/combat/encounter",
+  "blocked": false,
+  "page_title": "Encounter | The Level Design Book"
+ },
+ "http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/unexplored-s-secret-cyclic-dungeon-generation-",
+  "blocked": false,
+  "page_title": "Unexplored's Secret: 'Cyclic Dungeon Generation'"
+ },
+ "https://www.wired.com/2007/08/ff-halo-2/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.wired.com/2007/08/ff-halo-2/",
+  "blocked": false,
+  "page_title": "Halo 3: How Microsoft Labs Invented a New Science of Play | WIRED"
+ },
+ "http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html",
+  "blocked": false,
+  "page_title": "Joel Burgess: GDC 2014 Transcript: The Iterative Level Design Process Used to Ship Fallout 3 and Skyrim"
+ },
+ "https://www.blog.radiator.debacle.us/2018/03/gdc-2018-how-to-light-level-slides-and.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.blog.radiator.debacle.us/2018/03/gdc-2018-how-to-light-level-slides-and.html",
+  "blocked": false,
+  "page_title": "Radiator Blog: GDC 2018: How To Light A Level, slides and transcript"
+ },
+ "https://www.gdcvault.com/play/1022444/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1022444/",
+  "blocked": false,
+  "page_title": "GDC Vault - Level Design Fundamentals & Techniques"
+ },
+ "https://book.leveldesignbook.com/process/combat/cover": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://book.leveldesignbook.com/process/combat/cover",
+  "blocked": false,
+  "page_title": "Cover | The Level Design Book"
+ },
+ "https://www.gamedeveloper.com/design/combat-evolved-the-encounter-design-of-halo-3": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/design/combat-evolved-the-encounter-design-of-halo-3",
+  "blocked": false,
+  "page_title": "Combat Evolved: The Encounter Design of Halo 3"
+ },
+ "https://splashdamage.com/?p=5172": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.splashdamage.com/news/blocktober-dirty-bomb/",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1025179/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025179/",
+  "blocked": false,
+  "page_title": "GDC Vault - Level Design Workshop: Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood"
+ },
+ "https://www.johnsto.co.uk/design/making-dust2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.johnsto.co.uk/design/making-dust2/",
+  "blocked": false,
+  "page_title": "The Making Of: Dust 2"
+ },
+ "https://playvalorant.com/en-gb/news/dev/controlled-ruptures-making-valorant-s-fracture/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://playvalorant.com/en-gb/news/dev/controlled-ruptures-making-valorant-s-fracture/",
+  "blocked": false,
+  "page_title": "Controlled Ruptures - Making VALORANT’s Fracture"
+ },
+ "https://andrewyoderdesign.blog/2018/07/07/my-public-work-on-paladins/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://andrewyoderdesign.blog/2018/07/07/my-public-work-on-paladins/",
+  "blocked": false,
+  "page_title": "My Public Work on Paladins | Andrew Yoder"
+ },
+ "https://andrewyoderdesign.blog/2019/08/04/the-door-problem-of-combat-design/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://andrewyoderdesign.blog/2019/08/04/the-door-problem-of-combat-design/",
+  "blocked": false,
+  "page_title": "The Door Problem of Combat Design | Andrew Yoder"
+ },
+ "https://escholarship.org/uc/item/1m25b5j5.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://escholarship.org/content/qt1m25b5j5/qt1m25b5j5.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1025183/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1025183/",
+  "blocked": false,
+  "page_title": "GDC Vault - Level Design Workshop: The Holy Grail of Multiplayer Level Design: Maps for Casual and Competitive Play"
+ },
+ "https://discovery.ucl.ac.uk/10194320/1/sss142024_final_paper_39.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://discovery.ucl.ac.uk/id/eprint/10194320/1/sss142024_final_paper_39.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.pcgworkshop.com/archive/dormans2010adventures.pdf",
+  "blocked": false,
+  "page_title": null
  }
 }
