@@ -517,7 +517,7 @@
    ],
    [
     "Implementation example",
-    "A curve from (0, 0) through control point (64, 64) to (128, 0) reaches height 32 at its middle, halfway to the control point. The straight chord stays at 0, so the error is 32 units, above a limit of 4: split. Each half then misses by 8 and splits again, and each quarter misses by 2 and stops. Two segments of error have become eight flat pieces."
+    "A curve from (0, 0) through control point (64, 64) to (128, 0) reaches height 32 at its middle, halfway to the control point. The straight chord stays at 0, so the error is 32 units, above a limit of 4: split. Each half then misses by 8 and splits again, and each quarter misses by 2 and stops. Two rounds of splitting have turned one chord into four flat pieces."
    ],
    [
     "Why it matters today",
