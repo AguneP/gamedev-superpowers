@@ -137,7 +137,27 @@
    "camera jolt",
    "FastNoiseLite shake",
    "CameraShake"
-  ]
+  ],
+  "levers": [
+   "Amplitude per event: how much each hit, shot and explosion adds, so small ones stay small",
+   "Decay: how fast the shake drains; a long tail blurs the next action",
+   "Signal: smooth noise reads as weight, a new random offset each frame reads as jitter",
+   "Axes: translation, roll and a directional kick; the kick tells where the force came from",
+   "Who was hit: the player's own damage needs less shake than a blow they land",
+   "Companions: contact pause, sound, recoil and target reaction carry most of the impact",
+   "Player setting: a scale down to zero, for comfort"
+  ],
+  "bar": {
+   "shipped": "Vlambeer treats shake as one layer of several on the same impact. A shot also kicks the camera back against the direction of fire, the camera eases after the player and leans toward where they aim, a hit and a death each freeze the game for about 20 ms, and casings, smoke and bodies stay behind afterwards. Nuclear Throne ships an option that turns the shake off, because some players got nauseous.",
+   "tells": [
+    "The shake is the only thing that moves: the view does not kick away from the shot and the gun has no recoil",
+    "The camera is locked to the player and shows as much behind them as in front",
+    "A hit and a kill play through with no frame held",
+    "Nothing is left on the ground or in the air a second after the fight",
+    "There is no setting that turns the shake off"
+   ],
+   "source": "The Art of Screenshake"
+  }
  },
  "acceleration-and-friction": {
   "prompt": "Define movement by top speed, time to reach it and time to stop, then compute the rates from those. Clamp the input vector to length 1, so diagonals are not faster. Each frame, step the velocity toward the requested velocity by rate times dt. Start with 0.15 s to full speed and 0.1 s to stop, double the rate when the input opposes the velocity, and use about half of it in the air.",
@@ -227,7 +247,25 @@
    "press too early",
    "input forgiveness",
    "jump buffer"
-  ]
+  ],
+  "levers": [
+   "Window length: how early a press still counts",
+   "What consumes it: the exact state change that fires the action, such as landing or the end of a recovery",
+   "Held or tapped: whether the button must still be down when the action fires",
+   "What clears it: damage, death, menus and newer presses",
+   "Order in the frame: read input before the state update, or the action is one frame late",
+   "Neighbouring windows: coyote time and corner correction cover the other near misses",
+   "Latency of the chain from button to picture, which no buffer hides"
+  ],
+  "bar": {
+   "shipped": "Celeste lets a jump pressed shortly before landing, and still held, fire on the exact frame of landing. It is one of a set of windows that all lean the player's way, next to coyote time, a lighter gravity at the top of the jump and nudging the character around corners.",
+   "tells": [
+    "Pressing jump a few frames before the feet touch does nothing and the player has to press again",
+    "The buffered action fires a frame or more after the landing instead of on it",
+    "Jump is buffered but every other forgiveness window is strict, so near misses still feel ignored"
+   ],
+   "source": "Celeste & Forgiveness"
+  }
  },
  "invincibility-frames": {
   "prompt": "When damage is accepted, start a timer of 0.5 to 1 s and reject new damage while it runs. Blink or tint the character for exactly that long, and push them away from the source so they are clear when it ends. For a dodge, set the safe window in the animation data. When the window ends, check for overlaps again: an enter event does not fire a second time for something that never left. Pits and scripted deaths ignore the timer.",
@@ -285,7 +323,26 @@
    "2D camera follow",
    "look-ahead",
    "platformer camera"
-  ]
+  ],
+  "levers": [
+   "Window size per axis, measured against the jump height and the run speed",
+   "What happens at the edge: push, speed-up zone or a smoothed catch-up",
+   "Drift fix: snap on landing, or re-center slowly inside the window",
+   "Smoothing, and whether it is independent of frame rate",
+   "Level limits and camera regions, which override the window",
+   "Look-ahead, which decides where in the window the character sits",
+   "Pixel snapping, which makes slow camera motion step"
+  ],
+  "bar": {
+   "shipped": "Shipped side-scrollers shape the window around the moves and then fix its drift. Rayman's window is just taller than the jump, so a jump does not move the view and it eases over when the landing is higher. Super Mario World snaps vertically to the platform landed on. Shinobi uses a very tall window and slowly re-centers inside it. Super Mario Bros. starts speeding the camera up at a point about 25% off center, so it is already at the player's speed when they reach the edge.",
+   "tells": [
+    "The view bobs with every ordinary jump on flat ground",
+    "After climbing, the character stays pinned at the top or side of the window and sees almost nothing that way",
+    "The camera goes from still to full speed in one frame when the player touches the edge",
+    "The window has the same size whatever the jump height and speed of the game"
+   ],
+   "source": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers"
+  }
  },
  "camera-look-ahead": {
   "prompt": "Compute the camera target as player position plus a forward offset of 25-35% of the screen width in the facing direction. Switch the offset side only after the player moves a threshold (for example 70 px or 0.3 s) in the new direction. Smooth the camera toward the target with an exponential filter of 0.15-0.3 s (frame-rate independent: k = 1 - exp(-dt/tau)). Move vertically only when the player lands on a new height, or when they leave a vertical window. Draw the target, window and thresholds in a debug overlay.",
@@ -314,7 +371,26 @@
    "Position Composer",
    "Framing Transposer",
    "camera lag"
-  ]
+  ],
+  "levers": [
+   "Offset distance, set by how far ahead a threat must be seen at run speed",
+   "What picks the side: facing, velocity, aim or a held direction",
+   "Threshold before the side switches",
+   "Speed of the switch, alone or tied to the player's speed",
+   "Vertical rule, separate from the horizontal one",
+   "Level limits and regions, which cut the offset short",
+   "Smoothing, which adds lag on top of the offset"
+  ],
+  "bar": {
+   "shipped": "Shipped games keep the forward offset from flipping on every turn. Super Mario World holds its current anchor while the player heads back, until Mario crosses a set threshold. Cave Story slides the focus from one side to the other and faster the faster the player walks. Bonanza Bros. moves the focus at about twice the walk speed and only while the character moves. Jazz Jackrabbit 2 moves it with the held direction and returns when the button is released.",
+   "tells": [
+    "The camera swings across the screen each time the player taps the other way",
+    "The view jumps to the other side in a frame or two after a turn",
+    "The focus keeps sliding while the character stands still",
+    "Running at full speed, the character sits at center or ahead of it, with less view in front than behind"
+   ],
+   "source": "Scroll Back: The Theory and Practice of Cameras in Side-Scrollers"
+  }
  },
  "attack-phases-and-cancel-windows": {
   "prompt": "Model each attack as data: startup, active and recovery durations in seconds (or frames at a fixed rate), hitbox shape per active frame, and a list of cancel windows (time range plus allowed follow-ups such as dodge, next combo hit or block). Give every attack a startup the animation can show, even a short one, and enable the hitbox only during active frames. Size and time the hitbox for the simulation rate: a fast swing with a weapon-sized hitbox misses targets between steps. For every other action the character has (move, jump, dodge, dash, block, being hit), decide whether it can interrupt each phase, record that in the attack data, and keep every cancel that worked before the change. Run attacks as a state machine on the fixed simulation step. Buffer inputs pressed in recovery and execute them at the first frame a cancel window allows. Log each attack's phases for tuning.",
@@ -449,7 +525,17 @@
    "Impact sound: weight, variation and room in the mix.",
    "Camera: a shake or short push scaled with the hit.",
    "Contact pause: its length per attack weight, and whether the attacker, the target or both hold."
-  ]
+  ],
+  "bar": {
+   "shipped": "Dreamscaper stops only for the player's own attacks and holds only the attacker and the character hit, for about 115 ms (around seven frames at 60 fps), while effects and camera keep moving. An authored curve eases into the stop and out of it, which the team found less disruptive than halting dead. The same system also slows time for attack anticipation, dodges and hit effects.",
+   "tells": [
+    "The whole screen freezes, particles and camera included",
+    "Speed drops to zero and back in one frame, which reads as a dropped frame",
+    "Taking damage stops the game exactly like landing a blow",
+    "The pause lands on a frame where the attack's pose does not read as a strike"
+   ],
+   "source": "Dreamscaper: Killer Combat on an Indie Budget"
+  }
  },
  "forgiveness-mechanics": {
   "prompt": "Find where players fail by a small margin, then forgive that case only. Timing: coyote time and buffered presses. Position: when an upward move hits a corner, test sideways offsets up to a few pixels and move there if the path is clear, keeping the speed; when a dash clips a ledge, lift the body onto it the same way. Apex: scale gravity down (0.5 in Celeste) while the jump is held and vertical speed is small. Shapes: shrink hazard hurt areas inside the drawing, grow pickup areas outside it, and check the favorable result of a contact before the harmful one. Require a short hold for costly buttons such as restart. Express every distance relative to the character's size and put each in data with a toggle.",

@@ -79,7 +79,26 @@
    "submix",
    "snapshot",
    "dialogue intelligibility"
-  ]
+  ],
+  "levers": [
+   "Which sounds win: fixed bus priorities, loudness, or a rank built from game state",
+   "What sets the rank: distance, aim, damage, role in the scene",
+   "How many sit at the top; boosting everyone boosts no one",
+   "What the rank changes: gain, filters, pitch, or ducking of other buses",
+   "Attack and release of each duck, which decide whether the mix pumps",
+   "Voice limits, which remove sounds before the mix sees them",
+   "The assets: two sounds in the same frequency band mask each other at any level"
+  ],
+  "bar": {
+   "shipped": "Overwatch first tried HDR mixing, where the loudest sound wins, and lost the footsteps of an enemy walking up behind. It ranks threats from game state instead (distance, who is aiming at you, who is shooting or damaging you) and drops them into a few buckets: one enemy in the top one, about two in the next, the rest lower and the overflow culled. The bucket drives gain, pitch and low and high-pass filters per sound category, so the mix follows who matters and not who is loud.",
+   "tells": [
+    "Gunfire and explosions hide the footsteps of an enemy close behind the player",
+    "A teammate's sound is as loud as the same sound from an enemy",
+    "With several enemies attacking, all of them are boosted and none stands out",
+    "The only rule is that dialog ducks music"
+   ],
+   "source": "Overwatch: The Elusive Goal: Play by Sound"
+  }
  },
  "sound-occlusion": {
   "prompt": "For each audible 3D voice, cast a few rays (center plus offsets) from listener to source a few times a second, turn the fraction blocked into an occlusion value, smooth it over about 100 to 200 ms, and map it to volume and low-pass cutoff on a logarithmic scale (for example 20000 * (1000 / 20000)^occlusion Hz). Cast at 5 to 10 Hz but smooth every frame. Treat obstruction separately: muffle only the direct path and keep the reverb send. Use the middleware's occlusion parameter (Wwise, FMOD, MetaSounds) and per-material absorption, and route through door portals for room-to-room sound.",
@@ -111,7 +130,26 @@
    "sound propagation",
    "AudioLowPassFilter",
    "audio raycast"
-  ]
+  ],
+  "levers": [
+   "Blocked test: rays, rooms and portals, or the length of the path around",
+   "Range of the value: a yes or no, or a smooth amount",
+   "Curve per sound category: volume and filter cutoff for steps, voices and weapons",
+   "Sends: how much reverb and echo an occluded sound keeps",
+   "Smoothing and update rate of the value",
+   "Distance attenuation, which stacks with occlusion and may already hide the sound",
+   "What else is in the mix: a masked sound cannot tell the player anything"
+  ],
+  "bar": {
+   "shipped": "Overwatch found ray occlusion too close to on or off to say who was dangerous, so it measures how much longer the walkable path to a sound is than the straight line, using the voxel paths its flying AI already had: a short detour muffles a little and about 20 m of detour is fully occluded. Each sound category has its own curve, so footsteps behind a wall drop away much harder than gunfire, and the value drives volume, filters and the sends to reverb and delay.",
+   "tells": [
+    "A source snaps between clear and muffled as a ray crosses a corner",
+    "An enemy a floor above, a few meters away but far to reach, sounds as close as one in the room",
+    "Every kind of sound is muffled by the same curve",
+    "An occluded sound gets quieter and darker but keeps its full reverb and echo sends"
+   ],
+   "source": "Overwatch: The Elusive Goal: Play by Sound"
+  }
  },
  "voice-limiting": {
   "prompt": "Give every event a priority, a max instance count with a steal mode (oldest, quietest or furthest), and a minimum audible distance; cap total real voices per platform (e.g. 32 to 64), let the middleware virtualise inaudible voices instead of stopping them, and keep dialogue and player feedback in a protected high-priority bus. Duck music and ambience under dialogue with a side-chain. Profile voice counts in the worst battle, not in a quiet test scene.",
@@ -176,7 +214,31 @@
    "MetaSounds",
    "AudioStreamInteractive",
    "beat sync"
-  ]
+  ],
+  "levers": [
+   "segment length: how long the music takes to react",
+   "switch points: beat, bar or phrase",
+   "layers or segments: intensity against structure",
+   "hold times: how often the state flips",
+   "segment count and order: how soon repetition is heard",
+   "silence: how much room the player gets",
+   "which game state drives the change"
+  ],
+  "bar": {
+   "shipped": [
+    "The score is cut into segments with markers where the game may switch, on a beat, a bar or a chosen point.",
+    "Progress moves a song on through its own sections, so reaching new content is heard.",
+    "Music that loops under open-ended play has many segments in random order, with room for silence; Spyder has over thirty segments per level.",
+    "A boss track that should sound continuous hides the switches between its three steps of rising drama."
+   ],
+   "tells": [
+    "One loop repeats in the same order for as long as the player stays.",
+    "A change of state cuts the music off mid-bar.",
+    "Puzzle or stealth sections have a full arrangement playing without a break.",
+    "Progress through a level or a fight cannot be heard."
+   ],
+   "source": "Horizontal Resequencing and Dynamic Transitions for Game Music Composers (From Spyder to Sackboy: GDC 2021)"
+  }
  },
  "hrtf-spatial-audio": {
   "prompt": "Spatialize 3D sources binaurally with an HRTF when the output is headphones (VR always; flat games as an option) and with panning for speakers. Use the engine's or middleware's spatializer (Steam Audio, Meta XR Audio, platform spatializers) rather than a custom convolution. Limit HRTF processing to the nearest or most important 16–32 voices and fall back to panning for the rest. Offer HRTF profile selection and an on/off switch; never apply HRTF to music or UI.",

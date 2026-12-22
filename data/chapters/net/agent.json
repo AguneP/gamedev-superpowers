@@ -22,7 +22,27 @@
    "host authority",
    "dedicated server",
    "cheat prevention"
-  ]
+  ],
+  "levers": [
+   "Who decides each outcome: host or server, the owner, or each machine",
+   "What the client may predict, and how a wrong guess is taken back",
+   "Where the wait is hidden: a wind-up animation, an effect, or nowhere",
+   "Whether the mechanic itself can change to make room for the wait",
+   "Who hosts: a dedicated server, a player or peers, which sets cost, cheating and who has the advantage",
+   "Trust: what a modified client could claim",
+   "Round trip, jitter and loss of the connections you actually serve"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach has no dedicated servers: one player's machine hosts and owns almost everything, including health, damage and projectiles, because the game is competitive, and clients get limited authority over their own character. Bungie decides mechanic by mechanic what waits for the host and what is predicted: the throw animation of a grenade starts on the button press while the host alone creates the grenade, so the wait is hidden behind the arm. When hiding it that way failed for the armor lock, the host opened the protection window early by the measured round trip.",
+   "tells": [
+    "With added latency, pressing a button does nothing visible until the round trip ends",
+    "A client can report its own hits, damage or projectiles and the host believes it",
+    "A player raises a shield in time on their screen and takes the damage anyway",
+    "Two machines both decide the same outcome and then disagree",
+    "After an animation that two players share, one of them warps"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  },
  "rpc-replication": {
   "prompt": "Sort every networked message into one of two kinds. A lasting fact (door open, score, owner, health) is a replicated variable that only the server writes: apply its current value without animation when the object appears on a client, and animate only when it changes later. A momentary cue (muzzle flash, hit sound) is an RPC, sent unreliably when losing one does not matter. A client request is a server RPC that carries an object ID and the value it wants (open = true), never a toggle and never a result: check the sender, range and permission on the server, then set the variable once. Do not rely on an RPC and a property from the same tick arriving in order. Test a client that joins before the change, one that joins after it and one that reconnects.",
@@ -52,7 +72,25 @@
    "replication",
    "server RPC",
    "state synchronization"
-  ]
+  ],
+  "levers": [
+   "State or event: whether a client who missed the moment still needs the result",
+   "Reliability and ordering of each message",
+   "Who is sent it: the owner, those who can see it, or everyone",
+   "Priority when the packet is full",
+   "Frequency and size of each update",
+   "What happens to state for a client who joins or returns late"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach keeps two kinds of traffic apart. State data is guaranteed to arrive eventually, so a late or distant client still ends up correct. Events only explain a change, such as why a vehicle lost a wheel, carry no delivery guarantee and can be dropped for someone who could not see it happen. Because nothing is fully reliable, a priority layer can fill each packet with what matters to that client and never build a backlog.",
+   "tells": [
+    "A player who joins late, or walks into the room later, sees a door, pickup or wreck in its old state",
+    "A lasting change is sent only as a one-off call, so one lost or skipped packet leaves machines different",
+    "Cosmetic effects are sent reliably and delay the data that matters when the connection is bad",
+    "Latency grows and stays high during a busy fight because reliable messages queue up"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  },
  "network-interpolation": {
   "prompt": "Buffer snapshots by server timestamp and draw remote objects at estimated server time minus transit minus an interpolation delay. Start the delay at three send intervals plus 20 to 30 ms for jitter (about 130 ms at 30 Hz, 180 ms at 20 Hz) and shorten it only when measured loss allows it. Each frame find the two snapshots around that render time, blend positions linearly (or with a Hermite spline when velocity is sent) and rotations with a spherical interpolation. If the newer snapshot is missing, extrapolate for at most 250 ms and then hold. Keep the render clock smooth: correct drift by running it slightly faster or slower, never by jumping. Flag teleports and clear the buffer when one arrives.",
@@ -139,7 +177,18 @@
    "A server input buffer of one or two ticks: corrections caused by jitter, at the price of that much latency.",
    "Correction smoothing time and snap distance: how visible a correction is, not how often it happens.",
    "Server rewind (lag compensation): 'I shot them and it did not count' is decided there, not in prediction."
-  ]
+  ],
+  "bar": {
+   "shipped": "Rocket League steps physics at a fixed 120 Hz and has each client predict everything: its car, the other cars and the ball. The client records each frame; when the server's state for a frame differs, it rewinds the whole physics scene and reruns it, about 24 steps at 200 ms of ping. The server pulls inputs from a small buffer and consumes zero, one or two per step to keep it from running dry or growing, and it does no lag compensation.",
+   "tells": [
+    "Only the player's own body is predicted, so touching a moving object happens late or rubber-bands",
+    "A correction moves one object while what touches it stays where it was",
+    "Jittery inputs reach the server simulation raw and starve it",
+    "Prediction runs on a variable time step, so replaying the same inputs gives another result",
+    "Correction cost at high ping was never measured"
+   ],
+   "source": "It IS Rocket Science! The Physics of 'Rocket League' Detailed"
+  }
  },
  "tick-rate-bandwidth": {
   "prompt": "Choose the simulation tick and the send rate from the genre: 60–128 Hz for competitive shooters with few players, 20–30 Hz for large-player-count and slower games. Compute bytes per client per second as rate × (packet headers + relevant entities × bytes per entity) and keep it under a per-client budget measured on the worst target connection. Reduce with interest management, per-entity priority and rate, quantization and delta compression before lowering the tick. Set the client interpolation delay to about two send intervals plus expected jitter.",
@@ -172,7 +221,18 @@
    "Send rate: how fresh the data is, in proportion to bandwidth.",
    "Simulation tick: how finely the server resolves movement and shots, in proportion to CPU.",
    "Entities per client and bytes per entity: bandwidth without touching the rate."
-  ]
+  ],
+  "bar": {
+   "shipped": "Riot chose 128 ticks to limit the advantage of the player who peeks a corner, then had to make a server frame cheap enough to host it, from 50 ms at the start to under 2 ms. It measured cost per subsystem and set a budget for each, replaced polled property replication with events sent only when something changes, and computes server animation every fourth frame, interpolating between saved poses when a shot rewinds.",
+   "tells": [
+    "The tick rate is raised and the server frame takes longer than the tick",
+    "Server cost is one number, with no breakdown by system",
+    "Unchanged values are compared for every client on every tick",
+    "The server animates every character fully each tick though only some shots need it"
+   ],
+   "cost": "Budget of 2.34 ms per server frame for three games per core on 36-core hosts; animating every fourth frame cut server animation cost by 75%.",
+   "source": "VALORANT's 128-Tick Servers"
+  }
  },
  "interest-management": {
   "prompt": "For each connection and each network tick, collect candidates from a spatial grid, filter them by distance and by gameplay rules (own team always, enemies you may see, loud events in a wider radius) and keep the set from the previous tick. Subscribe inside the enter radius and unsubscribe only beyond an exit radius about 10% larger. Send a full baseline when an entity enters the set, changes while it stays, and a despawn when it leaves. Set the enter radius a little beyond what the player can see, so nothing pops in on screen. Measure bytes per client in the most crowded area.",
@@ -202,7 +262,25 @@
    "visibility filter",
    "bandwidth reduction",
    "network LOD"
-  ]
+  ],
+  "levers": [
+   "Relevance rule: distance, visibility, team, ownership",
+   "Data structure: a check per pair, or shared lists by cell and class",
+   "Cell size and relevance radius, against how far a player can see",
+   "Hysteresis, so objects at the edge do not flicker in and out",
+   "Update rate by distance for what stays relevant",
+   "What happens when an object becomes relevant again"
+  ],
+  "bar": {
+   "shipped": "Fortnite Battle Royale serves about a hundred clients in a world of thousands of actors, too many to test each actor for each connection every frame. Epic's Replication Graph keeps persistent lists that connections and frames share: a 2D grid holds what is visible from each cell, so a client looks up its cell, and other nodes hold what is always relevant or tied to particular players, each class of object routed by how it behaves.",
+   "tells": [
+    "Server replication time grows with clients times objects",
+    "Every connection repeats the same distance checks on the same objects",
+    "Static and always-relevant objects are re-evaluated like moving ones",
+    "An object that a player must always know about, such as a teammate, vanishes with distance"
+   ],
+   "source": "Replication Graph Overview and Proper Replication Methods"
+  }
  },
  "lag-compensation": {
   "prompt": "Add server-side lag compensation: every server tick, store each player's hitbox transforms in a ring buffer covering MAX_REWIND: the highest ping you want to support plus the interpolation delay, e.g. 150 + 100 = 250 ms. Clients stamp each fire command with the tick and interpolation fraction they were rendering. On receipt, compute targetTime = that render time, clamp it to now - MAX_REWIND, interpolate every other player's hitboxes to targetTime, run the ray or shape test, restore, and apply damage. Never rewind the shooter or static world. Log rewind amounts, and add a debug overlay that draws the rewound hitboxes next to the current ones.",
@@ -241,7 +319,19 @@
    "Interpolation delay and send rate: how far back the rewind has to go in the first place.",
    "Hitbox pose on the server against the animation on the client: hits that fail on one body part or during one animation.",
    "Hit marker shown before the server confirms: a marker with no damage is a feedback bug, not a rewind bug."
-  ]
+  ],
+  "bar": {
+   "shipped": "VALORANT rewinds the world to what the shooter saw: client and server share one timeline of 128 Hz moves, so a shot carries the simulation time it was aimed at. The rewind has a tuned limit, so a player on a very slow link cannot kill someone well after they reached cover. Riot also attacks the advantage of the player who peeks, with shorter buffering, higher tick rate and client frame rate and its own network routing, and backs it with level design and weapon rules that favor the defender.",
+   "tells": [
+    "A player has to lead a moving target by an amount that depends on their ping",
+    "There is no cap on the rewind, and a player dies long after getting behind cover",
+    "The rewind time is estimated from ping alone, not the time the shooter's screen showed",
+    "Hits that look right on the shooter's screen are rejected under normal network conditions",
+    "The peeker's lead in milliseconds has never been added up"
+   ],
+   "cost": "With 35 ms round trip, 128 ticks and a 60 FPS client, Riot puts its changes at about 40 ms (28%) off the peeker's lead.",
+   "source": "Peeking into VALORANT's Netcode"
+  }
  },
  "nat-traversal": {
   "prompt": "For peer-to-peer or player-hosted sessions, use the platform's NAT traversal service (Steam Networking Sockets / SDR, Epic Online Services P2P, console services, or WebRTC ICE with STUN and TURN) instead of writing your own. Gather candidates (local, server-reflexive via STUN, relay via TURN), punch with simultaneous sends, and fall back to the relay automatically within a few seconds. Log the connection type per session and track the relay rate.",
@@ -295,7 +385,32 @@
    "baseline",
    "bit packing",
    "snapshot compression"
-  ]
+  ],
+  "levers": [
+   "field precision: bits per value against visible jitter",
+   "changed-field granularity: what a small change costs",
+   "baseline and loss handling: what is sent again",
+   "relevance scope: how many objects each client pays for",
+   "priority order: what waits when the packet is full",
+   "send rate and packet size: latency against bandwidth",
+   "client interpolation buffer: how loss looks on screen"
+  ],
+  "bar": {
+   "shipped": [
+    "Each client's copy of an object has its own mask of changed state, and an update carries what that mask marks, not the whole object.",
+    "The sender keeps a record of what went into each packet and is told whether it arrived, so lost state is handled from that record and only the latest value matters.",
+    "Each client has a scope of objects it can care about, updated in order of priority until the packet is full.",
+    "The packet rate and size follow the client's connection, and player input is written into three consecutive packets."
+   ],
+   "tells": [
+    "Bytes per second stay the same when nothing on screen changes.",
+    "After a dropped packet an old value overwrites a newer one, or a changed field never arrives.",
+    "Traffic to one client grows with every object in the world, seen or not.",
+    "Under packet loss each packet grows because it carries everything not yet confirmed."
+   ],
+   "cost": "At 10 packets per second of 200 bytes, about 2 KB per second to a client on a 28.8 kbps modem.",
+   "source": "The TRIBES Engine Networking Model"
+  }
  },
  "deterministic-lockstep": {
   "prompt": "Make the simulation deterministic and network it by inputs: fixed tick (e.g. 30 Hz) separate from rendering, one seeded PRNG owned by the simulation, no wall-clock or frame-time reads, stable iteration order (sorted ids, no hash-map order), and integer or fixed-point maths for anything that affects state. Each tick, gather local input, send it scheduled for tick + D (input delay 2-6 ticks, adapted to measured RTT), and step only when all players' inputs for that tick are present. Every N ticks hash the full game state and exchange hashes; on mismatch, stop and dump both states. Record the input log as the replay format.",
@@ -327,7 +442,26 @@
    "Age of Empires networking",
    "Photon Quantum",
    "peer-to-peer lockstep"
-  ]
+  ],
+  "levers": [
+   "Input delay: turns ahead and turn length, fixed or adapted",
+   "How fast the delay rises and falls",
+   "What goes over the wire: commands only, plus how they are resent",
+   "Determinism: math, random streams, iteration order, anything local read by the simulation",
+   "Divergence detection: what is hashed and how often",
+   "Local response to a click before the command executes"
+  ],
+  "bar": {
+   "shipped": "Age of Empires sends only commands and schedules each two communication turns ahead, typically 200 ms per turn, so the game keeps simulating while messages travel. The turn length follows the slowest machine and the longest ping, rising quickly on a spike and settling back slowly, because players accepted a steady delay far better than one that jumped: they did not notice 250 ms of command latency in an RTS, found 250 to 500 ms very playable, and a constant 500 ms felt better than one swinging between 80 and 500. Checksums over world, objects, pathfinding and targeting caught divergence, which ends the game.",
+   "tells": [
+    "The game stops and starts while it waits for each turn's messages",
+    "Command delay swings from short to long from one click to the next",
+    "No checksum is compared, so two machines drift apart unnoticed",
+    "A single extra random call for a sound or an effect changes the simulation on one machine",
+    "One slow machine or one lost packet freezes everyone with no adjustment of the turn"
+   ],
+   "source": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
+  }
  },
  "rollback-netcode": {
   "prompt": "Make the gameplay simulation deterministic and separable from rendering, with save and load of the full state in under about 0.5 ms. Each frame: apply local input after a small fixed input delay (1–3 frames); predict missing remote input as the last confirmed input; save state; simulate. When a remote input for frame f arrives and differs from the prediction, load the state for f and re-simulate to the current frame. Cap the rollback window (for example 8 frames) and stall instead of exceeding it. Exchange state checksums for confirmed frames to detect desyncs.",
@@ -399,7 +533,25 @@
    "world server handover",
    "SpatialOS",
    "zone load balancing"
-  ]
+  ],
+  "levers": [
+   "Where the boundary sits: a passage that hides the swap or open ground",
+   "How early loading and the new connection start, against the time the player takes to reach the swap",
+   "What travels with the player, and what stays with the server",
+   "Who must stay together: party, fighters, onlookers",
+   "Overlap: what is visible or hittable across the boundary",
+   "Failure path when the new server is not ready"
+  ],
+  "bar": {
+   "shipped": "Destiny splits its world into areas that each run as their own simulation, and hides the hand-over in a connecting passage: about 15 seconds before the swap it starts loading the next area, at about the 10-second mark it starts matchmaking a new host, and on arrival it drops the old area and creates the new one at once. A fireteam is guaranteed to land in the same instance on the other side; a stranger running beside you may not and simply fades out. Mission state lives on a host in the cloud, so it does not move with the players.",
+   "tells": [
+    "Crossing a boundary shows a loading screen, a freeze or a black frame",
+    "Loading and finding a new host begin only when the player reaches the line",
+    "Party members end up in different copies of the next area",
+    "Objective progress resets or differs after the crossing"
+   ],
+   "source": "Shared World Shooter: Destiny’s Networked Mission Architecture"
+  }
  },
  "host-migration": {
   "prompt": "Elect one successor through a session service, invalidate the old lease, restore a versioned snapshot and replay available confirmed inputs exactly once. Test an abrupt disconnect between checkpoints.",
@@ -428,7 +580,26 @@
    "listen server host quits",
    "host quit",
    "new host"
-  ]
+  ],
+  "levers": [
+   "What state must survive, and where its copy lives",
+   "Atomicity: which values must change together",
+   "How the new host is chosen and how soon the loss is detected",
+   "What clients keep predicting while no host answers",
+   "Whether mission scripts and physics can be hosted apart",
+   "How often the path is tested, including an unclean disconnect"
+  ],
+  "bar": {
+   "shipped": "Halo: Reach showed a black screen for a few seconds when the host changed and could come back with inconsistent state. In Destiny's public areas a player goes through a migration about every 160 seconds, so Bungie moved the state a mission depends on (which squads are alive, whether a door was opened) to a host in the cloud that never migrates, updates it atomically at 10 Hz, and has a new physics host rebuild a consistent state from it, while combat stays peer to peer.",
+   "tells": [
+    "The game stops on a black or loading screen when the host leaves",
+    "A switch stays pressed but its door is closed, or a flag exists twice, after the change",
+    "Enemies already killed come back, or the mission stops advancing",
+    "Migration is only ever tried by quitting cleanly, never by pulling the cable"
+   ],
+   "cost": "A cloud mission-state process of about 45 MB (29:57).",
+   "source": "Shared World Shooter: Destiny's Networked Mission Architecture"
+  }
  },
  "state-sync-priority": {
   "prompt": "Give each replicated object a priority weight and a float bank per connection. Each tick add the weight to the bank (for example 1,000,000 for the owned player, 100 for objects being interacted with, 10 for visible moving objects, 1 for idle ones), sort by bank descending, and write state updates while they fit the byte budget: packet rate times allowed bits per second, minus header bytes. Reset the bank to zero only for objects whose update was written; objects that did not fit keep their credit into the next tick. With variable-size updates, skip one that does not fit and try the next. Keep an object's weight raised after a state change such as coming to rest until an update carrying it is acknowledged. Log each object's time since its last sent update and its extrapolation error; the oldest age must stay bounded as the run grows.",
@@ -460,6 +631,25 @@
    "GetNetPriority",
    "fair share scheduling",
    "starvation in state sync"
-  ]
+  ],
+  "levers": [
+   "The score: distance, view direction, threat, recent interaction, ownership",
+   "Accumulation, so a low score is still sent in the end",
+   "Bytes per packet and packets per second",
+   "Size of each object's update: precision and which fields",
+   "Which objects are considered at all: interest management comes first",
+   "How the receiver smooths the gaps between updates"
+  ],
+  "bar": {
+   "shipped": "Bungie scores every object for every client, on relevance and on how much it matters to that player: how close it is, whether they are looking at it, whether it can hurt them, whether they damaged it recently. A packet is filled from the top of that list. A body they just dropped is updated as often as possible for the few seconds they watch it fall, a falling gun right in front of them gets little, and special cases were added from player reports, such as their own thrown grenade.",
+   "tells": [
+    "Every object is sent at the same rate whatever the camera sees",
+    "An enemy aiming at the player updates no faster than a box across the map",
+    "A ragdoll or grenade the player is watching stutters while unseen objects use the bandwidth",
+    "Raising the object count makes all of them lag together",
+    "The priority cannot be inspected: there is no view of why an object was or was not sent"
+   ],
+   "source": "I Shot You First: Networking the Gameplay of HALO: REACH"
+  }
  }
 }

@@ -21,6 +21,14 @@
    "book": "animatorskit",
    "where": "Timing and spacing; Walks; Runs",
    "why": "The poses of a walk and a run (contact, down, passing, up), and why 12 drawings per second still read as smooth."
+  },
+  {
+   "kind": "article",
+   "title": "Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells",
+   "by": "Thomas Vasseur (Motion Twin)",
+   "year": 2018,
+   "url": "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-",
+   "why": "How a shipped game timed its attack sprites: few key poses, extra frames only around them, and effects for the impact."
   }
  ],
  "parallax-layers": [
@@ -57,6 +65,14 @@
    "year": "stable",
    "why": "Scroll scale, repeat size and how parallax layers follow the camera.",
    "url": "https://docs.godotengine.org/en/stable/classes/class_parallax2d.html"
+  },
+  {
+   "kind": "article",
+   "title": "Breaking the NES for Shovel Knight",
+   "by": "David D'Angelo (Yacht Club Games)",
+   "year": 2014,
+   "url": "https://www.gamedeveloper.com/design/breaking-the-nes-for-shovel-knight",
+   "why": "A shipped game's choice of 5 to 6 background layers, made partly to keep the play layer readable."
   }
  ],
  "pixel-scaling": [
