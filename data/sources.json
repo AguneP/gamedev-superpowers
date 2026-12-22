@@ -1613,7 +1613,7 @@
  "ltc-code-ltc-reference-implementation-and-webgl-demos": {
   "kind": "code",
   "title": "ltc_code: LTC reference implementation and WebGL demos",
-  "by": "Stephen Hill, Eric Heitz",
+  "by": "Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt",
   "url": "https://github.com/selfshadow/ltc_code"
  },
  "lumen-siggraph-2022": {
