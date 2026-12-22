@@ -104,6 +104,8 @@ body.noscroll {
 .demo[data-slug="what-a-game-engine-does"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="what-a-game-engine-does"] .demo-turn { bottom: 31%; }
 .demo[data-slug="first-game-engines"] .demo-turn { top: var(--space-2); bottom: auto; }
+.demo[data-slug="rage-engine-history"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="rage-engine-history"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 62%; }
 .demo[data-slug="renderware-and-middleware"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="renderware-and-middleware"] .demo-turn { top: var(--space-2); bottom: auto; max-width: 62%; }
 .demo[data-slug="engine-family-trees"].is-your-turn canvas { touch-action: none; }

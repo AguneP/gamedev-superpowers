@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -t 4 -P media/demo-art/engines.py -- SET web/public/handbook/assets/levels [--samples 64]
 
-SET is depot (what a game engine does), caretaker (engine family trees) or harbor (renderware and middleware).
+SET is depot (what a game engine does), caretaker (engine family trees), harbor (renderware and middleware) or island (rage engine history).
 Shapes, colors, baked light and the file layout are those of levels.py.
 Blender faces +y with z up, the file faces -z with y up.
 """
@@ -430,7 +430,7 @@ def basement(room, k):
         r.tube(bezier((1.55, -0.6, 0.015), (1.0, -1.0, 0.015), (0.5, -0.4, 0.015), (0.2, -0.9, 0.015), 26), 0.016, "iron2", RUBBER, 6)
 
 
-def caretaker(new, k):
+def caretaker(new, k, paddle=None):
     b, head, right, left, eyes = new(f"body{k}", (0, 0, 0)), new(f"head{k}", (0, 0, 0.98)), new(f"right{k}", (0.285, 0, 0.84)), new(f"left{k}", (-0.285, 0, 0.84)), new(f"eyes{k}", (0, 0, 0.98))
     b.lathe([(0.001, 0.26), (0.18, 0.27), (0.27, 0.36), (0.295, 0.50), (0.285, 0.68), (0.235, 0.84), (0.15, 0.92), (0.09, 0.94), (0.09, 0.98)], "robot", METAL, scaled(1, 0.82, 1), 30)
     b.lathe([(0.293, 0.465), (0.312, 0.475), (0.312, 0.535), (0.293, 0.545)], "iron2", RUBBER, scaled(1, 0.82, 1), 30)
@@ -450,13 +450,18 @@ def caretaker(new, k):
     head.box((0.36, 0.20, 0.030), "hat", MATTE, at(0, -0.265, 1.372) @ turn("X", 8), 0.014)
     head.box((0.10, 0.02, 0.07), "gold", METAL, at(0, -0.238, 1.425) @ turn("X", -14), 0.012)
     for s in (-1, 1):
-        eyes.ball(0.052, "eyes", GLOW, at(s * 0.092, -0.262 if k > 1 else -0.292, 1.232), 14, 8, (1, 0.45, 1.25))
+        eyes.ball(0.052, "eyes", GLOW, at(s * 0.092, -0.262 if paddle or k > 1 else -0.292, 1.232), 14, 8, (1, 0.45, 1.25))
 
     def arm(p, s, hand):
         p.tube(bezier((s * 0.285, 0, 0.84), (s * 0.40, 0, 0.78), (s * 0.43, -0.04, 0.66), (s * 0.40, -0.10, 0.56), 9), 0.046, "iron", RUBBER, 12, ridges=6)
         p.lathe([(0.055, -0.03), (0.070, -0.02), (0.075, 0.05), (0.060, 0.06)], "robot", METAL, at(s * 0.40, -0.095, 0.565) @ turn("X", 25), 14)
         p.ball(0.072, "shell", METAL, at(s * 0.40, -0.125, 0.50), 14, 8, (0.85, 1, 1))
-        if hand:                                                                       # the spare bulb
+        if hand and paddle:
+            grip = at(s * 0.40, -0.16, 0.47) @ turn("X", 62)
+            p.tube([(0, 0, -0.02), (0, 0, 0.10)], 0.017, "rung", WOOD, 8, grip)
+            for side, tone in ((-1, paddle), (1, "iron2")):
+                p.lathe([(0.001, side * 0.011), (0.088, side * 0.011), (0.092, 0)], tone, RUBBER, grip @ at(0, 0, 0.18) @ turn("X", 90) @ scaled(1, 1, side), 22)
+        elif hand:                                                                       # the spare bulb
             p.lathe([(0.001, -0.03), (0.030, -0.03), (0.030, 0.035)], "rung", METAL, at(s * 0.40, -0.18, 0.56), 12)
             p.lathe([(0.030, 0.035), (0.045, 0.065), (0.072, 0.11), (0.074, 0.15), (0.05, 0.19), (0.001, 0.205)], "porthole", METAL, at(s * 0.40, -0.18, 0.56), 16)
     arm(right, 1, True)
@@ -657,8 +662,222 @@ def harbor():
     return parts
 
 
+# ---------------------------------------------------------------- a rooftop with a table on it, and the island around it
+FACADE, GLASS = 12, 13
+C.update(tabletop="#1f6f8f", tableline="#f6f1e2", netting="#e9e4d4", roofing="#a5644a", roofing2="#8c5440", brick="#a9543c", brick2="#7f3d2e", cornice="#e3d4b4", glassy="#7fb0bd", glassy2="#5f8794", pastel="#f2b8a0", pastel2="#f6e6c8", mint="#a9d8c0", deco="#ead9b0", deco2="#c9a86a",
+         awning="#d8432f", awning2="#2f8f8a", awning3="#e9a52b", foliage="#4f8f45", foliage2="#6fae52", palmleaf="#5f9f4a", trunk="#8a6a4a", carpaint="#ffffff", chrome="#cfd6da", seat="#6a3d2a", tail="#ff3b30", head="#fff3d0", bulbs="#ffd58a", tank="#8a6240", hut="#d9c7a4")
+
+
+def court(new):
+    HIGH = 22.0
+    r = new("roof", 1.6, joint=(0, 0, HIGH))
+    b = new("home", 3.0, True)
+    b.box((17, 17, HIGH - 3.4), "brick", FACADE, at(0, 0, 3.4 + (HIGH - 3.4) / 2), 0)
+    b.box((17.3, 17.3, 3.3), "cornice", MATTE, at(0, 0, 1.65), 0.08)
+    b.box((17.8, 17.8, 0.35), "cornice", MATTE, at(0, 0, 3.45), 0.08)
+    b.box((17.9, 17.9, 0.7), "cornice", MATTE, at(0, 0, HIGH - 0.35), 0.12)
+    n = 17
+    r.add([(-8.5 + 17 * i / n, -8.5 + 17 * j / n, HIGH + 0.02) for j in range(n + 1) for i in range(n + 1)], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)], "roofing", TILE)
+    for x, y, w, d in ((0, 8.6, 17.6, 0.45), (0, -8.6, 17.6, 0.45), (8.6, 0, 0.45, 17.6), (-8.6, 0, 0.45, 17.6)):
+        r.box((w, d, 0.95), "brick", STONE, at(x, y, HIGH + 0.45), 0.03)
+        r.box((w + 0.16, d + 0.16, 0.12), "cornice", MATTE, at(x, y, HIGH + 0.96), 0.03)
+    r.box((3.2, 2.6, 2.7), "hut", MATTE, at(-5.6, 5.9, HIGH + 1.35), 0.05)
+    r.box((3.5, 2.9, 0.18), "cornice", MATTE, at(-5.6, 5.9, HIGH + 2.75), 0.04)
+    r.box((1.0, 0.08, 2.05), "awning2", METAL, at(-5.2, 4.58, HIGH + 1.05), 0.03)
+    r.lathe([(1.15, 2.2), (1.2, 2.3), (1.2, 4.3), (1.28, 4.35), (0.1, 5.2), (0.001, 5.25)], "tank", WOOD, at(5.7, 6.0, HIGH), 22)
+    for z in (2.6, 3.3, 4.0):
+        r.lathe([(1.2, z - 0.04), (1.24, z), (1.2, z + 0.04)], "iron3", METAL, at(5.7, 6.0, HIGH), 22)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            r.tube([(5.7 + sx * 0.9, 6.0 + sy * 0.9, HIGH), (5.7 + sx * 0.75, 6.0 + sy * 0.75, HIGH + 2.3)], 0.07, "iron3", METAL, 6)
+    for x, y in ((1.6, 6.9), (-1.2, 7.1)):
+        r.box((1.5, 1.1, 1.0), "chrome", METAL, at(x, y, HIGH + 0.55), 0.06)
+        r.lathe([(0.40, 0), (0.40, 0.08), (0.34, 0.10), (0.30, 0.02), (0.001, 0.02)], "iron3", METAL, at(x, y, HIGH + 1.05), 18)
+    poles = [(-4.2, 3.9), (4.2, 3.9), (4.2, -4.6), (-4.2, -4.6)]                        # strings of bulbs around the court
+    for x, y in poles:
+        r.tube([(x, y, HIGH), (x, y, HIGH + 3.3)], 0.05, "iron3", METAL, 8)
+        r.box((0.5, 0.5, 0.2), "iron3", METAL, at(x, y, HIGH + 0.1), 0.05)
+    for i in range(3):
+        a, c = Vector((*poles[i], HIGH + 3.25)), Vector((*poles[(i + 1) % 4], HIGH + 3.25))
+        line = [a.lerp(c, t / 12) - Vector((0, 0, 0.55 * math.sin(math.pi * t / 12))) for t in range(13)]
+        r.tube(line, 0.012, "iron3", RUBBER, 5)
+        for p in line[1:-1]:
+            r.ball(0.075, "bulbs", GLOW, at(p.x, p.y, p.z - 0.10), 8, 6)
+    for x, c in ((-3.4, "awning"), (-2.6, "awning3")):                                 # two folding chairs
+        r.box((0.52, 0.50, 0.05), c, CLOTH, at(x, 4.4, HIGH + 0.46), 0.02)
+        r.box((0.52, 0.05, 0.50), c, CLOTH, at(x, 4.66, HIGH + 0.78) @ turn("X", -12), 0.02)
+        for sx in (-0.23, 0.23):
+            r.tube([(x + sx, 4.18, HIGH), (x + sx, 4.72, HIGH + 1.0)], 0.018, "chrome", METAL, 6)
+            r.tube([(x + sx, 4.66, HIGH), (x + sx, 4.18, HIGH + 0.46)], 0.018, "chrome", METAL, 6)
+    t = new("table", 0.6, joint=(0, 0, HIGH))
+    top = HIGH + 0.76
+    t.box((1.525, 2.74, 0.04), "tabletop", PAINTED, at(0, 0, top - 0.02), 0.006, 1)
+    for x in (-0.752, 0.752):
+        t.box((0.02, 2.74, 0.004), "tableline", MATTE, at(x, 0, top + 0.001), 0)
+    for y in (-1.36, 1.36):
+        t.box((1.525, 0.02, 0.004), "tableline", MATTE, at(0, y, top + 0.001), 0)
+    t.box((0.008, 2.74, 0.004), "tableline", MATTE, at(0, 0, top + 0.001), 0)
+    t.box((1.42, 2.6, 0.07), "iron3", METAL, at(0, 0, top - 0.08), 0.01)
+    for x in (-0.6, 0.6):
+        for y in (-1.1, 1.1):
+            t.box((0.06, 0.06, 0.70), "iron3", METAL, at(x, y, HIGH + 0.35), 0.01)
+    for k in range(37):
+        t.box((0.004, 0.004, 0.145), "netting", MATTE, at(-0.90 + k * 0.05, 0, top + 0.075), 0)
+    for k in range(4):
+        t.box((1.82, 0.004, 0.004), "netting", MATTE, at(0, 0, top + 0.02 + k * 0.035), 0)
+    t.box((1.83, 0.012, 0.018), "tableline", MATTE, at(0, 0, top + 0.148), 0)
+    for s in (-1, 1):
+        t.box((0.025, 0.04, 0.20), "iron3", METAL, at(s * 0.915, 0, top + 0.06), 0.006)
+
+
+def town(new):
+    d = new("deco", 4.0, True)                                                         # a stepped tower
+    for w, z0, z1 in ((16, 0, 4.2), (15, 4.2, 22), (11.5, 22, 34), (8, 34, 43)):
+        d.box((w, w, z1 - z0), "deco", FACADE if z0 else MATTE, at(0, 0, (z0 + z1) / 2), 0)
+        d.box((w + 0.5, w + 0.5, 0.6), "deco2", MATTE, at(0, 0, z1), 0.1, 1)
+        for k in range(5 if z0 else 0):
+            for a in range(4):
+                d.box((0.5, 0.45, z1 - z0), "deco2", MATTE, turn("Z", a * 90) @ at(-w / 2 + (k + 0.5) * w / 5, -w / 2 - 0.12, (z0 + z1) / 2), 0)
+    d.lathe([(3.2, 43), (2.6, 46), (1.2, 49), (0.35, 51), (0.12, 58), (0.001, 58.2)], "deco2", METAL, steps=12)
+    b = new("walkup", 3.0, True)                                                       # brick with a fire escape and a water tank
+    b.box((16, 15, 15.5), "brick", FACADE, at(0, 0, 3.4 + 7.75), 0)
+    b.box((16.2, 15.2, 3.4), "brick2", MATTE, at(0, 0, 1.7), 0)
+    b.box((17, 16, 0.8), "cornice", MATTE, at(0, 0, 18.9), 0.15, 1)
+    for k, c in enumerate(("awning", "awning3", "awning2")):
+        b.box((4.4, 1.5, 0.15), c, CLOTH, at(-5.2 + k * 5.2, -8.1, 3.0) @ turn("X", 20), 0.03, 1)
+        b.box((4.0, 0.12, 2.1), "glassy", GLASS, at(-5.2 + k * 5.2, -7.62, 1.45), 0)
+    for k in range(4):
+        b.box((4.2, 1.2, 0.10), "iron3", METAL, at(3.0, -8.1, 6.0 + k * 3.2), 0)
+        b.tube([(1.2, -8.6, 6.0 + k * 3.2), (4.8, -8.6, 9.2 + k * 3.2)], 0.06, "iron3", METAL, 4)
+        b.tube([(0.9, -8.7, 6.9 + k * 3.2), (5.1, -8.7, 6.9 + k * 3.2)], 0.04, "iron3", METAL, 4)
+    b.lathe([(1.5, 21), (1.55, 23.5), (0.1, 24.8)], "tank", WOOD, at(-4, 2, 0), 14)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            b.tube([(-4 + sx, 2 + sy, 19), (-4 + sx, 2 + sy, 21.2)], 0.10, "iron3", METAL, 4)
+    g = new("office", 4.0, True)                                                       # glass
+    g.box((14.5, 14.5, 30), "glassy", GLASS, at(0, 0, 4.5 + 15), 0)
+    g.box((12, 12, 4.5), "glassy2", GLASS, at(0, 0, 2.25), 0)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            g.box((0.9, 0.9, 4.6), "white2", MATTE, at(sx * 6.6, sy * 6.6, 2.3), 0.05, 1)
+            g.box((0.5, 0.5, 30.5), "white2", MATTE, at(sx * 7.2, sy * 7.2, 19.6), 0)
+    g.box((15.2, 15.2, 0.7), "white2", MATTE, at(0, 0, 34.8), 0.1, 1)
+    g.box((6, 5, 2.4), "chrome", METAL, at(1.5, 1, 36), 0.1, 1)
+    g.lathe([(3.2, 35.15), (3.4, 35.3), (3.2, 35.4), (0.001, 35.4)], "awning3", MATTE, at(-3, -3, 0), 20)
+    s = new("shops", 2.0, True)                                                        # a low corner of shops
+    s.box((16, 13, 5.2), "pastel2", MATTE, at(0, 1, 2.6), 0.08, 1)
+    s.box((16.5, 13.5, 0.5), "pastel", MATTE, at(0, 1, 5.3), 0.1, 1)
+    for k, c in enumerate(("awning2", "awning", "awning3")):
+        s.box((4.6, 0.12, 2.5), "glassy", GLASS, at(-5.2 + k * 5.2, -5.55, 1.6), 0)
+        for j in range(6):
+            s.box((0.78, 1.7, 0.10), c if j % 2 else "white", CLOTH, at(-5.2 + k * 5.2 - 1.95 + j * 0.78, -6.3, 3.25) @ turn("X", 24), 0)
+        s.box((3.4, 0.25, 0.9), c, MATTE, at(-5.2 + k * 5.2, -5.6, 4.55), 0.06, 1)
+    for x, y in ((-4, 3), (3, 2)):
+        s.box((2.2, 1.6, 1.2), "chrome", METAL, at(x, y, 6.1), 0.08, 1)
+    h = new("hotel", 2.5, True)                                                        # pastel, with balconies and a sign
+    h.box((15.5, 14, 13.5), "pastel", FACADE, at(0, 0, 3.6 + 6.75), 0)
+    h.box((15.8, 14.3, 3.6), "pastel2", MATTE, at(0, 0, 1.8), 0.1, 1)
+    h.box((9, 0.12, 2.6), "glassy", GLASS, at(0, -7.2, 1.6), 0)
+    for k in range(4):
+        h.box((16.4, 1.6, 0.30), "pastel2", MATTE, at(0, -7.4, 3.7 + k * 3.35), 0.08, 1)
+        h.box((16.2, 0.08, 0.7), "awning2" if k % 2 else "mint", METAL, at(0, -8.1, 4.25 + k * 3.35), 0)
+    h.box((1.5, 2.6, 21), "mint", MATTE, at(0, -7.2, 10.5), 0.3, 2)
+    h.lathe([(1.1, 21), (0.9, 21.6), (0.2, 22.6), (0.08, 25)], "awning", METAL, at(0, -7.2, 0), 14)
+    h.box((16.1, 14.6, 0.5), "pastel2", MATTE, at(0, 0, 17.4), 0.1, 1)
+    p = new("park", 2.0, True)                                                         # a small square with a fountain
+    p.lathe([(3.4, 0.1), (3.6, 0.55), (3.2, 0.6), (3.0, 0.25), (0.6, 0.25), (0.45, 1.6), (1.4, 1.9), (1.3, 2.0), (0.001, 1.9)], "cornice", STONE, steps=26)
+    p.lathe([(3.05, 0.42), (0.55, 0.42)], "glassy", GLASS, scaled(1, -1, 1), 26)
+    bush = Bush(p, 9)
+    for a in range(8):
+        x, y = 6.8 * math.cos(a * math.pi / 4 + 0.39), 6.8 * math.sin(a * math.pi / 4 + 0.39)
+        bush.puff((x, y, 0.7), (1.3, 1.3, 0.8), 34, 0.55, ["foliage", "foliage2"])
+    t = new("tree", 2.0, True)
+    t.tube(bezier((0, 0, 0), (0.1, 0, 1), (-0.1, 0.1, 2), (0, 0, 3.4), 4), lambda u: 0.24 - 0.10 * u, "trunk", WOOD, 7)
+    leaves = Bush(t, 3)
+    for x, y, z, k in ((0, 0, 4.9, 1.0), (1.0, 0.4, 4.2, 0.8), (-0.9, -0.5, 4.3, 0.8)):
+        leaves.puff((x, y, z), (1.7 * k, 1.7 * k, 1.4 * k), 46, 0.62, ["foliage", "foliage2", "foliage"])
+    q = new("palm", 2.0, True)
+    q.tube(bezier((0, 0, 0), (0.2, 0, 2.5), (0.5, 0, 5), (0.9, 0, 7.2), 7), lambda u: 0.26 - 0.10 * u, "trunk", WOOD, 7)
+    for k in range(9):
+        a = 2 * math.pi * k / 9
+        c, sn = math.cos(a), math.sin(a)
+        mid = [(0.9 + c * r, sn * r, 7.2 + z) for r, z in ((0, 0.05), (0.9, 0.65), (1.9, 0.55), (2.8, -0.25), (3.3, -1.1))]
+        w = (0.10, 0.45, 0.50, 0.34, 0.03)
+        verts = [(x - sn * w[i] * s, y + c * w[i] * s, z - 0.12 * abs(s)) for i, (x, y, z) in enumerate(mid) for s in (-1, 0, 1)]
+        q.add(verts, [(i * 3 + j, i * 3 + j + 1, (i + 1) * 3 + j + 1, (i + 1) * 3 + j) for i in range(4) for j in range(2)], "palmleaf", LEAF)
+    l = new("lamppost", 1.0, True)
+    l.tube([(0, 0, 0), (0, 0, 5.6), (0, -0.4, 6.0), (0, -1.6, 6.1)], 0.07, "iron3", METAL, 6)
+    l.box((0.3, 0.8, 0.12), "bulbs", GLOW, at(0, -1.7, 6.02), 0)
+
+
+def cars(new):
+    def wheels(p, r, x, ys, w):
+        for y in ys:
+            for s in (-1, 1):
+                m = at(s * x, y, r) @ turn("Y", 90)
+                p.lathe([(r * 0.62, -w / 2), (r, -w / 2 + 0.02), (r, w / 2 - 0.02), (r * 0.62, w / 2), (0.001, w / 2)] if s > 0 else [(0.001, -w / 2), (r * 0.62, -w / 2), (r, -w / 2 + 0.02), (r, w / 2 - 0.02), (r * 0.62, w / 2)], "rubber2", RUBBER, m, 18)
+                p.lathe([(r * 0.58, 0.0), (r * 0.50, 0.03), (0.001, 0.02)] if s > 0 else [(0.001, -0.02), (r * 0.50, -0.03), (r * 0.58, 0.0)], "chrome", METAL, m @ at(0, 0, s * w / 2), 12)
+
+    def body(p, stations, color, kind, m=14):
+        """A shell through stations of (y, half width, low, high, roundness)."""
+        verts = []
+        for y, w, low, high, e in stations:
+            for k in range(m):
+                a = 2 * math.pi * k / m
+                c, sn = math.cos(a), math.sin(a)
+                verts.append((w * math.copysign(abs(c) ** e, c), y, (low + high) / 2 + (high - low) / 2 * math.copysign(abs(sn) ** e, sn)))
+        n = len(stations)
+        faces = [(i * m + k, i * m + (k + 1) % m, (i + 1) * m + (k + 1) % m, (i + 1) * m + k) for i in range(n - 1) for k in range(m)]
+        faces += [tuple(range(m - 1, -1, -1))[::-1], tuple(range((n - 1) * m, n * m))[::-1]]
+        p.add(verts, [tuple(reversed(f)) for f in faces], color, kind)
+    h = new("hero", 0.8, True)                                                         # an open two-seater, nose to +y
+    body(h, [(-2.12, 0.62, 0.42, 0.74, 0.6), (-2.02, 0.80, 0.34, 0.86, 0.5), (-1.4, 0.90, 0.26, 0.94, 0.45), (-0.5, 0.90, 0.24, 0.90, 0.45), (0.5, 0.90, 0.24, 0.90, 0.45), (1.3, 0.88, 0.26, 0.84, 0.45), (1.9, 0.76, 0.32, 0.70, 0.5), (2.10, 0.56, 0.38, 0.60, 0.6)], "carpaint", PAINTED, 24)
+    h.box((1.36, 1.35, 0.10), "seat", MATTE, at(0, -0.35, 0.875), 0.04)
+    for s in (-1, 1):
+        h.box((0.52, 0.18, 0.46), "seat", MATTE, at(s * 0.35, -0.86, 1.05) @ turn("X", 12), 0.08, 3)
+        h.box((0.30, 0.06, 0.13), "head", GLOW, at(s * 0.52, 2.0, 0.62) @ turn("Z", -s * 18), 0.03)
+        h.box((0.42, 0.05, 0.10), "tail", GLOW, at(s * 0.46, -2.09, 0.68), 0.02)
+        h.box((0.20, 0.10, 0.12), "carpaint", PAINTED, at(s * 1.0, 0.32, 1.0), 0.04)
+    h.box((1.42, 0.04, 0.40), "glassy2", METAL, at(0, 0.42, 1.08) @ turn("X", 28), 0.015)
+    h.box((0.55, 0.03, 0.14), "white", MATTE, at(0, -2.13, 0.52), 0.01)
+    h.box((1.5, 0.30, 0.05), "iron3", METAL, at(0, -1.98, 1.02), 0.02)
+    wheels(h, 0.34, 0.80, (-1.32, 1.30), 0.24)
+    c = new("sedan", 0.8, True)
+    body(c, [(-2.15, 0.74, 0.40, 0.86, 0.5), (-1.95, 0.84, 0.30, 0.98, 0.42), (0, 0.88, 0.28, 0.96, 0.42), (1.9, 0.82, 0.30, 0.84, 0.42), (2.12, 0.70, 0.38, 0.72, 0.5)], "carpaint", PAINTED, 14)
+    body(c, [(-1.55, 0.66, 0.90, 0.98, 0.5), (-1.0, 0.68, 0.90, 1.42, 0.45), (0.2, 0.68, 0.90, 1.44, 0.45), (0.95, 0.70, 0.88, 0.96, 0.5)], "iron2", METAL, 14)
+    c.box((1.18, 1.05, 0.05), "carpaint", PAINTED, at(0, -0.40, 1.44), 0.02, 1)
+    for s in (-1, 1):
+        c.box((0.30, 0.05, 0.12), "head", GLOW, at(s * 0.52, 2.10, 0.64), 0)
+        c.box((0.34, 0.05, 0.12), "tail", GLOW, at(s * 0.50, -2.14, 0.74), 0)
+    wheels(c, 0.34, 0.78, (-1.32, 1.32), 0.22)
+    v = new("van", 0.8, True)
+    v.box((1.9, 3.3, 1.75), "carpaint", PAINTED, at(0, -0.75, 1.35), 0.12, 2)
+    v.box((1.84, 1.5, 1.25), "white", METAL, at(0, 1.55, 1.05), 0.16, 2)
+    v.box((1.62, 0.10, 0.55), "iron2", METAL, at(0, 2.29, 1.35) @ turn("X", 8), 0.02)
+    v.box((1.86, 0.70, 0.5), "iron2", METAL, at(0, 1.70, 1.38), 0.02)
+    for s in (-1, 1):
+        v.box((0.28, 0.05, 0.16), "head", GLOW, at(s * 0.68, 2.31, 0.78), 0)
+        v.box((0.16, 0.05, 0.34), "tail", GLOW, at(s * 0.82, -2.42, 0.95), 0)
+    wheels(v, 0.38, 0.84, (-1.55, 1.50), 0.24)
+
+
+def island():
+    parts = []
+    new = maker(parts)
+
+    def player(name, joint=(0, 0, 0), distance=0.5, floor=False):
+        p = Rough(name, joint, (0.9, True))
+        parts.append((p, distance, floor))
+        return p
+    caretaker(player, "A", "red")
+    caretaker(player, "B", "hat")
+    for build in (court, town, cars):
+        build(new)
+    return parts
+
+
 levels.SETS.clear()
-levels.SETS.update(depot=depot, caretaker=family, harbor=harbor)
+levels.SETS.update(depot=depot, caretaker=family, harbor=harbor, island=island)
 
 if __name__ == "__main__":
     levels.main()
