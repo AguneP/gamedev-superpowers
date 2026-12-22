@@ -177,16 +177,17 @@
   }
 
   // Matte material for Solid shapes: grain that stays on the world, light round the edges, and faces that glow.
-  // uniforms.uShine scales the glow and uniforms.uRim is the color of the light from behind.
+  // uniforms.uShine scales the glow and uniforms.uRim is the color of the light from behind. `color` is a line of shader
+  // that may change diffuseColor. It knows vSpot, the place in the world, and vOwn, the place on the shape.
   function clay({ rough = 0.9, metal = 0, grain = 0.22, scale = 6, rim = [0.1, 0.14, 0.3], shine = 1, vertex = '', color = '', uniforms = {}, ...rest } = {}) {
     const material = new T.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: metal, ...rest });
     material.uniforms = { uShine: { value: shine }, uRim: { value: new T.Vector3(...rim) }, ...uniforms };
     const names = Object.entries(material.uniforms).map(([name, { value }]) => `uniform ${typeof value === 'number' ? 'float' : value.isVector3 ? 'vec3' : value.isVector2 ? 'vec2' : 'vec4'} ${name};`).join(' ');
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, material.uniforms);
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nattribute float glow; varying float vGlow; varying vec3 vSpot; ${names}`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvGlow = glow; ${vertex}\nvec4 spot = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nspot = instanceMatrix * spot;\n#endif\nvSpot = (modelMatrix * spot).xyz;`);
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vGlow; varying vec3 vSpot; ${names} ${NOISE.replaceAll('hash', 'hash2').replaceAll('noise(', 'noise2(')}`)
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nattribute float glow; varying float vGlow; varying vec3 vSpot, vOwn; ${names}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvGlow = glow; vOwn = position; ${vertex}\nvec4 spot = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nspot = instanceMatrix * spot;\n#endif\nvSpot = (modelMatrix * spot).xyz;`);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vGlow; varying vec3 vSpot, vOwn; ${names} ${NOISE.replaceAll('hash', 'hash2').replaceAll('noise(', 'noise2(')}`)
         .replace('#include <color_fragment>', `#include <color_fragment>\nvec2 grainAt = vSpot.xz * ${scale.toFixed(2)} + vSpot.y * ${(scale * 1.37).toFixed(2)}; diffuseColor.rgb *= 1.0 + ${grain.toFixed(3)} * (noise2(grainAt) + noise2(grainAt * 3.7) - 1.0); ${color}`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * vGlow * uShine + uRim * pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);');
     };
