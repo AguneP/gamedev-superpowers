@@ -233,7 +233,7 @@
       { k: 'split', label: 'Copy the screen halfway', type: 'bool', v: false },
       { k: 'speed', label: 'Speed', min: 2, max: 120, step: 1, v: 48, unit: ' tiles a second' },
     ],
-    play: { controls: 'flip the four switches, or drag over the picture' },
+    play: { controls: 'flip the four switches' },
     hint: 'Flip the four switches under the machine and watch the traffic. Three of the four trips can go and the turtle looks the same. Then keep only the depth and see what is left. Press a tile of the picture to send it through slowly: the towers show its pixels, and the taller ones are nearer to you.',
     modelNote: 'A model in slow motion: a real chip works through a frame in a few milliseconds, and it has several cores. The picture is 320 by 192 pixels in tiles of 16 by 16, with 4 bytes of color and 4 of depth and stencil per sample. The bill is plain arithmetic for 2400 by 1080 pixels at 60 frames a second, without the compression that real chips add, and without the bytes of the copy itself.',
     init, update, draw,

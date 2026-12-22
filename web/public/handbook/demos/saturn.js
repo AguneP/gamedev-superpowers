@@ -152,20 +152,20 @@
     planes.water = { n, px };
     planes.tint = Array.from({ length: SH }, (_, y) => {
       const z = (4 * FOCAL) / Math.max(1, y - HORIZON), far = 1 - Math.exp(-z / 46);
-      return Uint32Array.from({ length: 16 }, (_, i) => { const deep = ramp(['#0a5a78', '#0f7f96', '#23a7a8', '#58ccba', '#e8fff0'].map(hex), i / 15); return pack(...blend(deep, ramp([hex('#8fd0d6'), HAZE], far), far * 0.94).map(byte)); });
+      return Int32Array.from({ length: 16 }, (_, i) => { const deep = ramp(['#0a5a78', '#0f7f96', '#23a7a8', '#58ccba', '#e8fff0'].map(hex), i / 15); return pack(...blend(deep, ramp([hex('#8fd0d6'), HAZE], far), far * 0.94).map(byte)); });
     });
   }
 
   // ---------------------------------------------------------------- the drawing chip
-  const frame = { image: null, px: null, count: new Uint16Array(SW * SH), owner: new Int16Array(SW * SH), depth: new Float32Array(SW * SH), dots: 0 };
+  const frame = { image: null, px: null, bits: null, count: new Uint16Array(SW * SH), owner: new Int16Array(SW * SH), depth: new Float32Array(SW * SH), dots: 0 };
   const soft = (r, g, b, below) => pack((r + (below & 255)) >> 1, (g + ((below >> 8) & 255)) >> 1, (b + ((below >> 16) & 255)) >> 1);
 
   // One bent sprite: walk down its left and right edges together and plot a line of texels between the two points.
-  // A diagonal step would leave a hole, so the pixel beside it is plotted too.
-  function bend(q, id, see, px, count, owner) {
+  // A diagonal step would leave a hole, so the pixel beside it is plotted too. note: remember how often a pixel was hit, and by whom.
+  function bend(q, id, see, px, count, owner, note = true) {
     const { p, tex, tint } = q, [ax, ay, bx, by, cx, cy, dx, dy] = p.map(Math.round);
     if (Math.max(ax, bx, cx, dx) < 0 || Math.min(ax, bx, cx, dx) >= SW || Math.max(ay, by, cy, dy) < 0 || Math.min(ay, by, cy, dy) >= SH) return 0;
-    const rows = Math.max(Math.abs(dx - ax), Math.abs(dy - ay), Math.abs(cx - bx), Math.abs(cy - by)), { w, h } = tex, src = tex.px, mode = q.see ? see : 2;
+    const rows = Math.max(Math.abs(dx - ax), Math.abs(dy - ay), Math.abs(cx - bx), Math.abs(cy - by)), { w, h } = tex, src = (tex.bits ||= new Int32Array(tex.px.buffer)), clear = Boolean(q.see) && see === 0, mesh = Boolean(q.see) && see === 1;
     let dots = 0;
     for (let i = 0; i <= rows; i++) {
       const k = rows ? i / rows : 0;
@@ -176,22 +176,21 @@
       let r = tint[0] + (tint[9] - tint[0]) * k, g = tint[1] + (tint[10] - tint[1]) * k, b = tint[2] + (tint[11] - tint[2]) * k;
       const n = len || 1, rr = (tint[3] + (tint[6] - tint[3]) * k - r) / n, gg = (tint[4] + (tint[7] - tint[4]) * k - g) / n, bb = (tint[5] + (tint[8] - tint[5]) * k - b) / n, du = w / (len + 1);
       let slip = len >> 1;
-      for (let j = 0; j <= len; j++) {
-        const texel = src[line + ((j * du) | 0)];
-        let hx = -1, hy = 0;
-        const px0 = x, py0 = y;
-        slip -= lx > ly ? ly : lx;
-        if (lx > ly) { if (slip < 0) { slip += len; hx = x + sx; hy = y; y += sy; } x += sx; } else { if (slip < 0) { slip += len; hx = x; hy = y + sy; x += sx; } y += sy; }
-        if (texel) {
+      const steep = lx <= ly, short = steep ? lx : ly, at0 = steep ? y : x, way = steep ? sy : sx, size = steep ? SH : SW;
+      // start at the edge of the screen and stop at the other one
+      const from = Math.min(len, Math.max(0, (way > 0 ? -at0 : at0 - size + 1) - 1)), to = Math.min(len, (way > 0 ? size - at0 : at0 + 1));
+      if (from > 0) { const turns = Math.max(0, Math.ceil((from * short - slip) / n)); slip += turns * len - from * short; if (steep) { y += sy * from; x += sx * turns; } else { x += sx * from; y += sy * turns; } r += rr * from; g += gg * from; b += bb * from; }
+      for (let j = from; j <= to; j++) {
+        const texel = src[line + ((j * du) | 0)], X = x, Y = y;
+        let hx = x, hy = y, hole = false;
+        slip -= short; if (slip < 0) { slip += len; hole = j < len; if (steep) x += sx; else y += sy; }
+        if (steep) { y += sy; hy = y; } else { x += sx; hx = x; }
+        if (texel !== 0) {
           let tr = (texel & 255) + r, tg = ((texel >> 8) & 255) + g, tb = ((texel >> 16) & 255) + b;
           tr = tr < 0 ? 0 : tr > 255 ? 255 : tr; tg = tg < 0 ? 0 : tg > 255 ? 255 : tg; tb = tb < 0 ? 0 : tb > 255 ? 255 : tb;
-          for (let twice = 0; twice < 2; twice++) {
-            const X = twice ? hx : px0, Y = twice ? hy : py0;
-            if (twice && (hx < 0 || j === len)) break;
-            if (X < 0 || X >= SW || Y < 0 || Y >= SH || (mode === 1 && (X + Y) & 1)) continue;
-            const at = Y * SW + X; dots++; count[at]++;
-            if (px) { px[at] = mode === 0 ? soft(tr, tg, tb, px[at]) : pack(tr, tg, tb); if (owner) owner[at] = id; }
-          }
+          const solid = 0xff000000 | ((tb & 248) << 16) | ((tg & 248) << 8) | (tr & 248);
+          if (X >= 0 && X < SW && Y >= 0 && Y < SH && !(mesh && (X + Y) & 1)) { const at = Y * SW + X; dots++; px[at] = clear ? soft(tr, tg, tb, px[at]) : solid; if (note) { count[at]++; owner[at] = id; } }
+          if (hole && hx >= 0 && hx < SW && hy >= 0 && hy < SH && !(mesh && (hx + hy) & 1)) { const at = hy * SW + hx; dots++; px[at] = clear ? soft(tr, tg, tb, px[at]) : solid; if (note) { count[at]++; owner[at] = id; } }
         }
         r += rr; g += gg; b += bb;
       }
@@ -224,12 +223,12 @@
   }
 
   function backdrop(S) {
-    const { px } = frame, { sky, water, tint } = planes, shift = Math.floor(S.eye.x * 3 + S.z * 0.02);
-    for (let y = 0; y < HORIZON; y++) { const row = y * sky.w; for (let x = 0; x < SW; x++) px[y * SW + x] = sky.px[row + wrap(x + shift, sky.w)]; }
+    const { px, bits } = frame, { sky, water, tint } = planes, shift = Math.floor(S.eye.x * 3 + S.z * 0.02);
+    for (let y = 0; y < HORIZON; y++) { const row = y * sky.w, from = wrap(shift, sky.w), first = Math.min(SW, sky.w - from); px.set(sky.px.subarray(row + from, row + from + first), y * SW); if (first < SW) px.set(sky.px.subarray(row, row + SW - first), y * SW + first); }
     for (let y = HORIZON; y < SH; y++) {
       const z = (S.eye.y * FOCAL) / (y - HORIZON + 0.5), colors = tint[y], step = (z / FOCAL) * 19, n = water.n - 1, wave = Math.sin(z * 0.9 + S.t * 1.9) * 2.4 / (1 + z * 0.05);
       const v = (Math.floor((z + S.z) * 19 + wave) & n) * water.n; let u = S.eye.x * 19 - step * SW * 0.5 + wave + S.t * 3 + 6400;
-      for (let x = 0, at = y * SW; x < SW; x++, u += step) px[at + x] = colors[water.px[v + (u & n)]];
+      for (let x = 0, at = y * SW; x < SW; x++, u += step) bits[at + x] = colors[water.px[v + (u & n)]];
     }
   }
 
@@ -436,14 +435,14 @@
 
   // ---------------------------------------------------------------- the screen
   const HEAT = [[24, 26, 40], [52, 60, 122], [122, 62, 156], [214, 72, 126], [255, 122, 78], [255, 196, 90], [255, 250, 214]].map((c) => pack(...c));
-  const alone = new Uint16Array(SW * SH);
+  const alone = new Uint16Array(SW * SH), spare = { px: new Int32Array(SW * SH), owner: new Int16Array(SW * SH) };
   function render(S, P) {
     const { px, count, owner, depth } = frame, see = SEE.indexOf(P.see), tri = P.with === WITH[1];
-    backdrop(S); count.fill(0); owner.fill(-1); if (tri) depth.fill(0);
+    note = S.still || P.show === SHOW[1]; backdrop(S); if (note || tri) { count.fill(0); owner.fill(-1); } if (tri) depth.fill(0);
     const n = Math.min(S.upto, S.list.length); let all = 0;
     // the see-through sprites wait until the solid ones are in the depth buffer
     if (tri) { for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) if (Boolean(S.list[i].see && see === 0) === Boolean(pass)) all += S.list[i].dots = split(S.list[i], i, see, frame); }
-    else for (let i = 0; i < n; i++) all += S.list[i].dots = bend(S.list[i], i, see, px, count, owner);
+    else for (let i = 0; i < n; i++) all += S.list[i].dots = bend(S.list[i], i, see, frame.bits, count, owner, note);
     frame.dots = all;
     if (P.show === SHOW[1]) for (let i = 0; i < px.length; i++) px[i] = HEAT[Math.min(6, count[i])];
     if (P.tv) { // a composite cable smears each line sideways
@@ -451,11 +450,17 @@
     }
   }
 
+  let sheet = null;
+  function contact() { const c = surface(SPRITE.s * 3, SPRITE.s * 3), g = c.getContext('2d'), cell = c.width / 5; Object.values(textures).forEach((tex, i) => g.drawImage(tex.canvas, (i % 5) * cell + 4.5, Math.floor(i / 5) * cell + 4.5, cell - 9, cell - 9)); return c; }
   const label = (ctx, s, x, y, color, size = 15, align = 'left') => U.text(ctx, s, x, y, color, size, align);
   const plural = (n) => n.toLocaleString('en-US');
 
   function draw(ctx, S, P) {
-    render(S, P);
+    const key = S.still ? [S.upto, P.see, P.with, P.show, P.tv, ...(S.pick >= 0 ? S.list[S.pick].p : [])].join() : ''; const same = frame.of === S;
+    // on a slow phone the picture is drawn 30 times a second while everything else keeps its 60
+    S.rest = !key && same && S.cost > 8 && !S.rest;
+    if (!S.rest && !(key && same && key === S.shown)) { const begin = performance.now(); render(S, P); S.drawn = S.list; S.cost += (performance.now() - begin - S.cost) * 0.1; }
+    S.shown = key; frame.of = S;
     const scale = ctx.getTransform().a, n = clamp(Math.round((U.W * scale) / SW), 1, 4), up = S.up;
     S.screen.getContext('2d').putImageData(frame.image, 0, 0);
     if (up.width !== SW * n) { up.width = SW * n; up.height = SH * n; }
@@ -467,7 +472,7 @@
       const { p } = picked;
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, U.W, VIEW); ctx.clip();
       if (!tri) {
-        alone.fill(0); bend(picked, 0, SEE.indexOf(P.see), null, alone);
+        alone.fill(0); bend(picked, 0, SEE.indexOf(P.see), spare.px, alone, spare.owner);
         ctx.fillStyle = C.accent; ctx.beginPath();
         for (let i = 0; i < alone.length; i++) if (alone[i]) { unique++; if (alone[i] > 1) { twice++; ctx.rect((i % SW) * ZOOM + 0.5, Math.floor(i / SW) * ZOOM + 0.5, 1, 1); } }
         ctx.fill();
@@ -482,12 +487,12 @@
     // the picked sprite as it lies in memory
     const { x: sx, y: sy, s } = SPRITE; ctx.fillStyle = C.bg2; ctx.fillRect(sx, sy, s, s);
     if (picked) { const { tex } = picked, fit = s / Math.max(tex.w, tex.h); ctx.imageSmoothingEnabled = false; const w = tex.w * fit, h = tex.h * fit; ctx.drawImage(tex.canvas, sx + (s - w) / 2, sy + (s - h) / 2, w, h); if (!tri) { ctx.fillStyle = C.info; ctx.fillRect(sx + (s - w) / 2, sy + (s - h) / 2 + S.sweep * h - 1.5, w, 3); } }
-    else { ctx.imageSmoothingEnabled = true; Object.values(textures).forEach((tex, i) => { const cell = s / 5, size = cell - 3; ctx.drawImage(tex.canvas, sx + (i % 5) * cell + 1.5, sy + Math.floor(i / 5) * cell + 1.5, size, size); }); }
+    else { ctx.imageSmoothingEnabled = true; ctx.drawImage(sheet ||= contact(), sx, sy, s, s); }
 
     // the list: one bar for each sprite, far to near
-    const { x, y, w, h } = LIST, bar = w / Math.max(1, S.list.length);
+    const { x, y, w, h } = LIST, bar = w / Math.max(1, S.drawn.length);
     ctx.fillStyle = C.bg2; ctx.fillRect(x, y, w, h);
-    S.list.forEach((q, i) => { const v = i < S.upto ? q.dots || 0 : q.last || 0; if (i < S.upto) q.last = q.dots; const tall = clamp(Math.sqrt(v) / 60, 0.06, 1) * h, [r, gg, b] = q.tex.mean; ctx.globalAlpha = i < S.upto ? 1 : 0.22; ctx.fillStyle = `rgb(${byte(r + q.tint[0])},${byte(gg + q.tint[1])},${byte(b + q.tint[2])})`; ctx.fillRect(x + i * bar, y + h - tall, Math.max(0.8, bar + 0.2), tall); });
+    S.drawn.forEach((q, i) => { const v = i < S.upto ? q.dots || 0 : q.last || 0; if (i < S.upto) q.last = q.dots; const tall = clamp(Math.sqrt(v) / 60, 0.06, 1) * h, [r, gg, b] = q.tex.mean; ctx.globalAlpha = i < S.upto ? 1 : 0.22; ctx.fillStyle = `rgb(${byte(r + q.tint[0])},${byte(gg + q.tint[1])},${byte(b + q.tint[2])})`; ctx.fillRect(x + i * bar, y + h - tall, Math.max(0.8, bar + 0.2), tall); });
     ctx.globalAlpha = 1;
     if (S.still) { const at = x + (S.pick >= 0 ? S.pick + 1 : Math.min(S.upto, S.list.length)) * bar; ctx.fillStyle = C.accent; ctx.fillRect(at - 1.5, y - 3, 3, h + 3); ctx.beginPath(); ctx.moveTo(at, y + 5); ctx.lineTo(at - 7, y - 5); ctx.lineTo(at + 7, y - 5); ctx.fill(); }
     const line = picked ? (tri ? `${plural(unique)} pixels, each written once` : `${plural(picked.dots || unique)} dots on ${plural(unique)} pixels`) : S.still ? `All ${S.list.length} sprites of this frame` : `${S.list.length} sprites, ${plural(frame.dots)} dots`;
@@ -516,8 +521,8 @@
     hint: 'Steer with the pointer or the arrow keys. Stop time and drag along the bars to draw the frame again, one sprite at a time. Tap anything in the picture to pick its sprite, then drag its corners. Pinch two of them together and watch the red dots gather at the point.',
     modelNote: 'A model of the Saturn’s sprite chip in JavaScript, at 320 by 224 pixels and 15 bits of color. It plots each sprite line by line and fills the holes on diagonal steps, but not in the exact pixel order of the real chip. The sky and the water stand for the second video chip, which draws flat layers. The dots are counted in this frame, not measured on a console. The television blur is a simple average of neighbors.',
     init() {
-      if (!textures.stone) { paintAll(); paintPlanes(); frame.image = surface(1, 1).getContext('2d').createImageData(SW, SH); frame.px = new Uint32Array(frame.image.data.buffer); }
-      const S = { t: 0, clock: 0, z: 14, speed: 21, eye: { x: 0, y: 4 }, ship: { x: -1, y: 2, roll: 0, tilt: 0.3, away: 8.2 }, aim: { x: 0, y: 2 }, vx: 0, vy: 0, turn: 0, beat: 0, foam: 0, wake: [], bits: [], got: new Set(), ripple: { x: 0, y: 0, z: -1, t: 0, a: 0 }, rows: world(), random: U.rng(11), list: [], upto: 1e9, pick: -1, grab: -1, still: false, idle: 0, script: 0, sweep: 0, finger: null, screen: surface(SW, SH), up: surface(SW, SH) };
+      if (!textures.stone) { paintAll(); paintPlanes(); frame.image = surface(1, 1).getContext('2d').createImageData(SW, SH); frame.px = new Uint32Array(frame.image.data.buffer); frame.bits = new Int32Array(frame.image.data.buffer); }
+      const S = { t: 0, clock: 0, z: 14, speed: 21, eye: { x: 0, y: 4 }, ship: { x: -1, y: 2, roll: 0, tilt: 0.3, away: 8.2 }, aim: { x: 0, y: 2 }, vx: 0, vy: 0, turn: 0, beat: 0, foam: 0, wake: [], bits: [], got: new Set(), ripple: { x: 0, y: 0, z: -1, t: 0, a: 0 }, rows: world(), random: U.rng(11), list: [], upto: 1e9, pick: -1, grab: -1, still: false, idle: 0, script: 0, sweep: 0, cost: 0, finger: null, screen: surface(SW, SH), up: surface(SW, SH) };
       S.list = gather(S); return S;
     },
     update, draw,
