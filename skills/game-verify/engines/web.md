@@ -17,7 +17,7 @@ Drive a Canvas, WebGL, WebGPU, Three.js, Phaser, or PixiJS game with Playwright,
 | State & fixed-step hook | Dev-only `window.__game = { state, step }` read via `page.evaluate()` | [recipes.md](web-recipes.md) |
 | Jump arc, input, camera, hit stop | `keyboard.down/up` + per-step CSV log | [feel](../feel.md), [recipes.md](web-recipes.md) |
 | Canvas screenshots & pixel diffs | `page.locator('canvas').screenshot()` + `pixelmatch` or `toHaveScreenshot()` | [visual](../visual.md), [recipes.md](web-recipes.md) |
-| Headless WebGL without a GPU | Chromium flags `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` | [recipes.md](web-recipes.md) |
+| Headless WebGL | `args: ['--enable-gpu']`, then read the renderer name. The default headless browser draws on the CPU and can stall the computer | [recipes.md](web-recipes.md#headless-and-gpu) |
 | Frame time & Three.js/Phaser counters | `requestAnimationFrame` deltas + `renderer.info.render` / `.memory` | [performance](../performance.md), [recipes.md](web-recipes.md) |
 | Multiplayer delay / loss | Launch two browser contexts against the local server + proxy/netem delay | [network](../network.md) |
 

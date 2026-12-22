@@ -29,7 +29,7 @@ Reading it from the test is one line: `await page.evaluate(() => window.__game.s
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 
-const browser = await chromium.launch();           // headless by default
+const browser = await chromium.launch({ args: ['--enable-gpu'] });   // headless by default, see "Headless and GPU"
 const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
 
 const problems = [];
@@ -54,6 +54,7 @@ console.log(problems.length ? 'ERRORS:\n' + problems.join('\n') : 'no console er
 await browser.close();
 ```
 
+- Close the browser even when the script fails, with `try { … } finally { await browser.close(); }`. One left open keeps running the game.
 - `keyboard.down(key)` and `keyboard.up(key)` send key events. `keyboard.press(key, { delay })` is down, wait `delay` ms, up. Key names are like `'Space'`, `'ArrowLeft'`, `'KeyA'`.
 - Real-time polling like this is rough: `waitForTimeout` and `evaluate` add jitter. For exact frame numbers, count frames inside the page (next section) or step by hand.
 - `page.addInitScript(fn)` runs before any page script. Use it to patch things before the game boots, such as seeding `Math.random`.
@@ -82,17 +83,24 @@ Background tabs pause `requestAnimationFrame`. Keep the page in the foreground (
 
 ## Headless and GPU
 
-- Playwright launches Chromium headless by default. `channel: 'chromium'` opts into Chrome's new headless mode.
-- Without a GPU, Chromium can draw WebGL in software with SwiftShader. Chromium's docs give these switches:
+Playwright's default headless browser draws WebGL on the CPU (SwiftShader), even on a computer with a graphics card. One such browser can fill most of the CPU, and a few at once can freeze the computer for the person using it. Measured on a 16-thread Ryzen 7 5700X with an RTX 5070, one page with a 3D scene kept 8 to 12 threads busy at 6 to 13 fps in software, and about half a thread at 165 fps on the card.
+
+- **Ask for the graphics card** with `args: ['--enable-gpu']`. On Windows this moved Playwright's default browser from SwiftShader to the card. Installed Edge (`channel: 'msedge'`) and `channel: 'chromium'` (Chrome's new headless mode) used it without the switch. On Linux, Chrome's docs use the new headless mode with `--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface`.
+- **Check which one you got** before the first real run, and print it with the results:
 
 ```js
-const browser = await chromium.launch({
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+const renderer = await page.evaluate(() => {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  return gl ? gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) : 'no WebGL2';
 });
+const software = /swiftshader|llvmpipe|basic render/i.test(renderer);
 ```
 
-  The WebGL fallback form in those docs is `--use-gl=angle --use-angle=swiftshader-webgl --enable-unsafe-swiftshader`. The docs also say the automatic SwiftShader fallback is deprecated, so pass the switches yourself. Software drawing is slow. Do not read frame times from it as a GPU number.
-- Always check what you got: `await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))`.
+- **Draw in software only when the computer has no graphics card**, as on most CI runners. Chromium's docs give `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`, and say the automatic fallback is deprecated. Then use a small viewport, advance the game with `step()` instead of letting its loop run, and take few pictures. Frame times from software drawing say nothing about a GPU.
+- **Open one browser at a time** for a 3D game, and reuse it with a new page for each check. Playwright Test starts several workers by default, so pass `--workers=1`.
+- **Do not count on a low priority or a CPU limit to protect the computer.** On Windows, Chromium's GPU process, which does the software drawing, raised itself above normal priority and ignored the CPU affinity it was started with.
+- **Pages that time out or draw a few frames a second mean the computer is overloaded.** Stop and find out why. Do not retry with more browsers or longer timeouts.
 - WebGPU: Chrome's docs list `chrome://flags` entries (`enable-unsafe-webgpu`, `enable-vulkan`) for platforms without default support. They do not show launch-switch forms, so test `'gpu' in navigator` in your page and log the result before trusting a WebGPU run.
 - Screenshots from headless software GL can differ from your GPU by a few pixels. Compare against a baseline made on the same machine type.
 
@@ -152,6 +160,8 @@ Both images must have the same size. More in [visual.md](../visual.md).
 - https://developer.chrome.com/docs/chromium/new-headless
 - https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips
 - https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/swiftshader.md
+- https://developer.chrome.com/blog/supercharge-web-ai-testing
+- https://playwright.dev/docs/api/class-testconfig#test-config-workers
 - https://github.com/mapbox/pixelmatch
 - https://github.com/pngjs/pngjs
 - https://pptr.dev/api/puppeteer.keyboard
