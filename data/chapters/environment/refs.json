@@ -812,6 +812,15 @@
    "year": 2025,
    "url": "https://docs.unity3d.com/Manual/terrain-OtherSettings.html",
    "why": "Pixel Error, Basemap Distance and Draw Instanced: the knobs of Unity's quadtree terrain LOD."
+  },
+  {
+   "kind": "talk",
+   "title": "Landscape creation and rendering in REDengine 3",
+   "by": "Marcin Gollent",
+   "year": 2014,
+   "venue": "GDC",
+   "url": "https://media.gdcvault.com/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf",
+   "why": "How The Witcher 3 built its terrain on clipmaps, with tessellation driven by height error, terrain shadows and holes for caves."
   }
  ],
  "explosions-fire-and-smoke": [
