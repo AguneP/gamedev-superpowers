@@ -118,6 +118,8 @@ body.noscroll {
 .demo[data-slug="tabletop-roots-of-video-games"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
 .demo[data-slug="arcade-grammar-and-constraints"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="arcade-grammar-and-constraints"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="genre-inventions-and-design-grammar"].is-your-turn canvas { touch-action: none; }
+.demo[data-slug="genre-inventions-and-design-grammar"] .demo-turn { inset: var(--space-2) auto auto var(--space-2); }
 .demo[data-slug="shadow-maps"] .demo-params {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2) var(--space-4);
