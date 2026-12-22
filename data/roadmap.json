@@ -1532,7 +1532,7 @@
         },
         {
           "slug": "deformable-snow",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Deformable snow and mud",
           "chapter": "environment",
@@ -1581,10 +1581,10 @@
         },
         {
           "slug": "svgf-denoising",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Temporal denoising of ray-traced light",
-          "chapter": "perf",
+          "chapter": "light",
           "level": "deep",
           "summary": "Spatiotemporal variance-guided filtering.",
           "sources": [
@@ -1596,7 +1596,7 @@
         },
         {
           "slug": "work-graphs",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "GPU work graphs",
           "chapter": "gpu",
@@ -1611,7 +1611,7 @@
         },
         {
           "slug": "decoupled-lookback-scan",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Single-pass decoupled look-back scan",
           "chapter": "gpu",
@@ -1641,7 +1641,7 @@
         },
         {
           "slug": "nubis-cubed",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Voxel clouds: Nubis³",
           "chapter": "environment",

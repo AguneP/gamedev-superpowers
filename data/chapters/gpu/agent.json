@@ -238,5 +238,75 @@
    "cluster culling",
    "two-phase occlusion"
   ]
+ },
+ "work-graphs": {
+  "prompt": "Decide first whether ExecuteIndirect or DispatchIndirect already does the job: fixed stages with boundable sizes do not need a work graph. If it does need one (D3D12, shader model 6.8), check feature support at startup, draw the graph with each node's launch type (thread, coalescing, broadcasting) and its largest record output, keep a non-work-graph path for unsupported GPUs, query the backing memory requirements, allocate it and initialize it once, and dispatch entry records with DispatchGraph. Allocate only the output records actually needed and complete them. Count records per node in a debug UAV, and capture the graph in PIX.",
+  "symptoms": [
+   "buffers are sized for the worst case and mostly empty",
+   "a long chain of compute passes spends its time on barriers and idle GPU",
+   "the CPU reads back a count to size the next dispatch",
+   "recursive subdivision or generation on the GPU needs a fixed number of passes",
+   "many material shaders each get a dispatch that is often empty"
+  ],
+  "engines": {
+   "unity": "No work graph workflow in Unity's C# compute API to build on: use ComputeShader.DispatchIndirect and Graphics.RenderPrimitivesIndirect. A work graph needs a native D3D12 plugin.",
+   "unreal": "Build on RDG compute with indirect dispatch. Check whether your engine version exposes work graphs, and treat any support as experimental.",
+   "godot": "RenderingDevice offers compute lists and compute_list_dispatch_indirect; it has no work graph API. Use indirect chains."
+  },
+  "vr": "No VR-specific technique. A headset's frame budget leaves no room for non-deterministic spikes, and standalone headsets do not run D3D12, so this is PC VR only.",
+  "avoid": "Do not use it for a fixed pipeline with known sizes, on targets without support, or to replace ordinary culling that indirect draws already handle. Do not rely on record order. Mesh nodes, which draw directly from the graph, arrived as a preview feature: check their status before planning a shipped renderer on them.",
+  "verify": "Compare the graph with an indirect-dispatch version on the same input: GPU time, peak memory (backing memory included) and result. Run on a second GPU vendor. Test with recursion at its declared maximum and confirm records are never exceeded, using the debug layer. Check that the fallback path runs on a device reporting no support.",
+  "terms": [
+   "work graphs",
+   "DispatchGraph",
+   "node shader",
+   "record",
+   "mesh nodes",
+   "backing memory",
+   "ExecuteIndirect",
+   "GPU-driven"
+  ],
+  "levers": [
+   "Launch type: threads per record and how records are packed onto the GPU",
+   "Record size and count: backing memory and the traffic between nodes",
+   "Coalescing: fewer, larger launches and draws",
+   "Declared output limits and recursion depth: memory reserved and how far the graph may expand",
+   "Graph shape: how many nodes and how much state the draws switch between"
+  ]
+ },
+ "decoupled-lookback-scan": {
+  "prompt": "Start from a working reduce-then-scan and keep it as the reference and fallback path. Then build the single-pass version: one tile descriptor per partition holding status and value, cleared each dispatch; partition ids taken from an atomic counter; each tile reduces its items, publishes the aggregate, looks back over predecessors until it finds an inclusive prefix, publishes its own, then writes its outputs. Use device-scope acquire and release, or pack status and value into one atomic word. Bound every spin and on timeout reduce the stalled predecessor's tile yourself. Count spins and fallbacks in a debug buffer.",
+  "symptoms": [
+   "GPU scan is limited by memory bandwidth and reads the data twice",
+   "single-pass scan hangs or triggers a device reset on some GPUs",
+   "scan results are wrong once in a while, only under load",
+   "compaction or radix sort is the largest compute pass in the frame"
+  ],
+  "engines": {
+   "unity": "HLSL compute with a RWStructuredBuffer marked globallycoherent for the descriptors, InterlockedAdd for partition ids and wave intrinsics where supported (`#pragma require wavemath`). The GPUPrefixSums package has a look-back implementation to compare against.",
+   "unreal": "A global compute shader in the render dependency graph; keep the descriptors in a UAV declared globallycoherent and follow with a UAV barrier before readers.",
+   "godot": "GLSL through RenderingDevice with a coherent storage buffer and memoryBarrierBuffer or memory-model scopes. Check device support, and keep the reduce-then-scan path."
+  },
+  "vr": "No VR-specific concerns, except that a hang or a long spin in a compute pass costs a dropped frame in a headset. Progress behavior on mobile GPUs, which standalone headsets use, is not guaranteed: test on the device or keep the multi-pass path.",
+  "avoid": "Do not use it where no progress behavior is known and you have no fallback, for arrays that fit one workgroup, or before measuring the three-pass version. Do not assume WebGPU or Metal behave like CUDA on NVIDIA.",
+  "verify": "Compare with a CPU scan for sizes around tile boundaries and for millions of items, thousands of times in a row. Force the fallback path by skipping a publish in a test build and confirm the result is still right. Time it against reduce-then-scan and a buffer copy on each target GPU. Run on at least NVIDIA, AMD, Intel and, if you ship there, Apple or mobile hardware.",
+  "terms": [
+   "decoupled look-back",
+   "chained scan",
+   "single-pass scan",
+   "forward progress",
+   "decoupled fallback",
+   "reduce-then-scan",
+   "partition descriptor",
+   "prefix sum"
+  ],
+  "levers": [
+   "Tile size: work per tile against the number of signals between tiles",
+   "Partition assignment order: how long a tile can wait on one that has not started",
+   "Spin limit before fallback: wasted waiting against duplicated work",
+   "Descriptor layout and coherence: fences needed per publish",
+   "Wave operations: speed of the reduction and scan inside a tile",
+   "Whether the data is read more than once at all: the method's whole point"
+  ]
  }
 }

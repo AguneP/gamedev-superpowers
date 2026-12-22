@@ -18953,5 +18953,212 @@
   "final": "https://md.railgun.works/index.php?title=VDP",
   "blocked": false,
   "page_title": "VDP - MegaDrive Wiki"
+ },
+ "https://devblogs.microsoft.com/directx/d3d12-work-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/d3d12-work-graphs/",
+  "blocked": false,
+  "page_title": "D3D12 Work Graphs - DirectX Developer Blog"
+ },
+ "https://devblogs.microsoft.com/directx/d3d12-mesh-nodes-in-work-graphs/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://devblogs.microsoft.com/directx/d3d12-mesh-nodes-in-work-graphs/",
+  "blocked": false,
+  "page_title": "D3D12 Preview: Mesh Nodes in Work Graphs - DirectX Developer Blog"
+ },
+ "https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html",
+  "blocked": false,
+  "page_title": "Realtime realistic snow deformation | Niels’ Posts"
+ },
+ "https://gpuopen.com/download/Real-Time_Procedural_Generation_with_GPU_Work_Graphs-GPUOpen_preprint.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/download/Real-Time_Procedural_Generation_with_GPU_Work_Graphs-GPUOpen_preprint.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=87rg95XBalE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=87rg95XBalE",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_subviewport.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_subviewport.html",
+  "blocked": false,
+  "page_title": "SubViewport &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-tips_tricks_best_practices/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://gpuopen.com/learn/work_graphs_mesh_nodes/work_graphs_mesh_nodes-tips_tricks_best_practices/",
+  "blocked": false,
+  "page_title": "Tips, tricks, and best practices - AMD GPUOpen"
+ },
+ "https://www.slideshare.net/EidosMontreal/labs-siggraph15trxno-videos": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/labs-siggraph15trxno-videos/130489149",
+  "blocked": false,
+  "page_title": "Rendering Techniques in Rise of the Tomb Raider | PDF"
+ },
+ "https://www.slideshare.net/colinbb/gdc2014-deformable-snow-rendering-in-batman-arkham-origins": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.slideshare.net/slideshow/gdc2014-deformable-snow-rendering-in-batman-arkham-origins/32839706",
+  "blocked": false,
+  "page_title": "GDC 2014 - Deformable Snow Rendering in Batman: Arkham Origins | PPTX"
+ },
+ "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://microsoft.github.io/DirectX-Specs/d3d/WorkGraphs.html",
+  "blocked": false,
+  "page_title": "DirectX-Specs | Engineering specs for DirectX features."
+ },
+ "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/sites/default/files/pubs/2016-03_Single-pass-Parallel-Prefix/nvr-2016-002.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://research.nvidia.com/publication/2022-06_onesweep-faster-least-significant-digit-radix-sort-gpus",
+  "blocked": false,
+  "page_title": "Onesweep: A Faster Least Significant Digit Radix Sort for GPUs | Research"
+ },
+ "10.1145/3694906.3743326": {
+  "ok": true,
+  "how": "crossref",
+  "found_title": "Decoupled Fallback: A Portable Single-Pass GPU Scan",
+  "found_year": 2025,
+  "score": 1.0
+ },
+ "https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot",
+  "blocked": false,
+  "page_title": "How To Create Snow Deformation System In Godot"
+ },
+ "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFReproject.ps.slang": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFReproject.ps.slang",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://github.com/b0nes164/GPUPrefixSums": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/b0nes164/GPUPrefixSums",
+  "blocked": false,
+  "page_title": "GitHub - b0nes164/GPUPrefixSums: A nearly complete collection of prefix sum algorithms implemented in CUDA, D3D12, Unity"
+ },
+ "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFAtrous.ps.slang": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIAGameWorks/Falcor/master/Source/RenderPasses/SVGFPass/SVGFAtrous.ps.slang",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/NVIDIA-RTX/NRD/master/README.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/NVIDIA-RTX/NRD/master/README.md",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.guerrilla-games.com/read/nubis-cubed": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.guerrilla-games.com/read/nubis-cubed",
+  "blocked": false,
+  "page_title": "Nubis&#xB3;"
+ },
+ "https://www.kodeco.com/5760-creating-snow-trails-in-unreal-engine-4": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.kodeco.com/5760-creating-snow-trails-in-unreal-engine-4",
+  "blocked": false,
+  "page_title": "Creating Snow Trails in Unreal Engine 4 | Kodeco"
+ },
+ "https://www.gdcvault.com/play/1035577/Advanced-Graphics-Summit-GPU-Work": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1035577/Advanced-Graphics-Summit-GPU-Work",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced Graphics Summit: GPU Work Graphs: Towards GPU-Driven Games"
+ },
+ "https://www.gdcvault.com/play/1028023/The-Real-Time-Volumetric-Superstorms": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1028023/The-Real-Time-Volumetric-Superstorms",
+  "blocked": false,
+  "page_title": "GDC Vault - The Real-Time Volumetric Superstorms of 'Horizon Forbidden West'"
+ },
+ "https://docs.unity3d.com/Manual/class-CustomRenderTexture.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.7/manual/materials-and-shaders/textures/textures-reference/class-custom-render-texture",
+  "blocked": false,
+  "page_title": "Custom Render Texture Inspector window reference • Textures reference • 6000.7 • Unity Editor"
+ },
+ "https://cg.ivd.kit.edu/publications/2017/svgf/svgf_preprint.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cg.ivd.kit.edu/publications/2017/svgf/svgf_preprint.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://cg.ivd.kit.edu/publications/2018/adaptive_temporal_filtering/adaptive_temporal_filtering.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gdcvault.com/play/1034630/Advanced-Graphics-Summit-GPU-Work",
+  "blocked": false,
+  "page_title": "GDC Vault - Advanced Graphics Summit: GPU Work Graphs: Welcome to the Future of GPU Programming"
  }
 }

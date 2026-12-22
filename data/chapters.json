@@ -516,7 +516,8 @@
      "bvh-construction",
      "path-tracing",
      "restir",
-     "denoising"
+     "denoising",
+     "svgf-denoising"
     ]
    },
    "post": {
@@ -543,6 +544,7 @@
     "lessons": [
      "foliage-wind",
      "weather-effects",
+     "deformable-snow",
      "grass-rendering",
      "flow-maps",
      "water-shading",
@@ -552,6 +554,7 @@
      "explosions-fire-and-smoke",
      "ocean-waves",
      "volumetric-clouds",
+     "nubis-cubed",
      "terrain-clipmaps"
     ]
    },
@@ -595,7 +598,9 @@
      "parallel-prefix-sum",
      "async-compute",
      "gpu-radix-sort",
-     "gpu-driven-rendering"
+     "decoupled-lookback-scan",
+     "gpu-driven-rendering",
+     "work-graphs"
     ]
    }
   }
