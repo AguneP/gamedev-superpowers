@@ -434,5 +434,52 @@
    "dynamic resolution",
    "GPU timer"
   ]
+ },
+ "vr-throwing": {
+  "prompt": "Record position, rotation and timestamp of the controller's grip pose every rendered frame while an object is held, in tracking space, in a ring buffer of about 0.3 s. Do not record the object's own transform. On release, compute the least-squares slope of position over time for every window of 5 consecutive samples that ends within the last 90 ms, and take the fastest. Compute the slope of the last 4 samples as well; if its length is under 35% of the fastest, use it instead, because the hand had stopped and the player is putting the object down. Skip samples that repeat the previous pose. Take angular velocity from the same window. Rotate both vectors by the rig's current rotation, add the rig's own velocity, make the body dynamic, then set linear and angular velocity in the same physics step. Ignore collisions between the object and the releasing hand until they no longer overlap. Trigger the release when the trigger falls a set amount below its highest value since the grab, not when it reaches zero. Expose the window length, the look-back time and the stop ratio as settings: 5 samples, 90 ms and 35% come from a simulated swing and have to be tuned with players.",
+  "symptoms": [
+   "thrown objects drop at the player's feet in VR",
+   "throwing in VR feels weak, as if underwater",
+   "the same throw flies a different distance every time in VR",
+   "throws go in the wrong direction after a snap turn",
+   "a small flick of the wrist sends the object across the room",
+   "object flies away when the player only wants to put it down",
+   "throwing feels different on a 72 Hz and a 120 Hz headset"
+  ],
+  "engines": {
+   "unity": "XRGrabInteractable averages velocity over throwSmoothingDuration (0.25 s by default, at most 20 frames), weighted by throwSmoothingCurve (flat by default), then multiplies by throwVelocityScale (1.5 by default). First try: a duration near 0.1 s, a curve that favors recent frames, and a scale of 1. For the peak and line method, turn throwOnDetach off and set Rigidbody.linearVelocity and angularVelocity yourself on selectExited after isKinematic is false. Raise Rigidbody.maxAngularVelocity, which is 7 rad/s by default; Valve's Throwable sets 50.",
+   "unreal": "Sample the MotionControllerComponent's transform relative to the VR origin each tick into a ring buffer. On release call DetachFromComponent with KeepWorldTransform, SetSimulatePhysics(true), then SetPhysicsLinearVelocity (cm/s) and SetPhysicsAngularVelocityInRadians. Add the pawn's velocity.",
+   "godot": "Godot XR Tools averages velocity_samples (5 by default) in function_pickup.gd and multiplies by impulse_factor (1.0). Replace XRToolsVelocityAverager with a buffer that keeps times and positions. On a RigidBody3D set freeze to false before linear_velocity and angular_velocity."
+  },
+  "vr": "This lesson is VR-specific. Hand tracking has no trigger: the release comes from a pinch or grab opening, which has to be recognized from finger poses, and the hand can leave the cameras' view behind the head. Measure the delay there separately, look back further, and discard samples the runtime marks as not tracked. OpenXR gives velocity in the base space of the xrLocateSpace call, with flags that say whether it is valid.",
+  "avoid": "Do not add a multiplier before checking which samples the average contains. Do not smooth the held object's visible motion to calm the throw, because that adds latency the player sees. Do not use the peak without the stop check. Do not add aim help until the release velocity is right, or it hides the error and fails at other distances. Do not judge throwing with a mouse or a simulator; the late finger is missing there.",
+  "verify": "Record controller poses with timestamps for at least 20 real throws at one target, in a headset, from two or more people, and replay them through each estimator offline. Log the miss distance and its spread for each one: a constant miss means bias, a wide spread means noise or timing. Log the time between the fastest sample and the release event; the look-back must cover nearly all of them. Replay the same recording resampled to 72, 90 and 120 Hz and compare the speeds. Throw facing north, then after a 180 degree snap turn, and compare the direction with the hand's. Put an object down quickly 20 times and count how many fly off; the target is zero.",
+  "levers": [
+   "which samples are read: decides both the speed and the direction of the throw",
+   "the point that is measured: controller or object, which differ by angular velocity times distance",
+   "the trigger threshold for release: moves the release earlier or later",
+   "the look-back time: how late a finger is forgiven, and how easily a put-down turns into a throw",
+   "line fit or average: noise against lag",
+   "velocity multiplier: changes the distance and leaves the direction and the spread alone",
+   "aim help: bends a near miss toward a target",
+   "gravity and drag of the object: change the arc after a correct release",
+   "target size and distance: often the cheapest way to make throwing feel fair",
+   "the space of the velocity: tracking space against world space after a turn or while moving"
+  ],
+  "terms": [
+   "release velocity",
+   "throw velocity",
+   "throwing objects",
+   "XRGrabInteractable",
+   "throwSmoothingDuration",
+   "throwVelocityScale",
+   "velocity estimator",
+   "point of release",
+   "grab and throw",
+   "controller velocity",
+   "linear regression",
+   "ring buffer",
+   "XRToolsVelocityAverager"
+  ]
  }
 }

@@ -664,6 +664,7 @@
      "world-scale-ipd",
      "haptics",
      "physics-hands",
+     "vr-throwing",
      "vr-ui",
      "single-pass-stereo",
      "foveated-rendering",

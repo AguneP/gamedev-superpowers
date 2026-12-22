@@ -440,5 +440,93 @@
    "where": "Variable rate shading and instanced stereo",
    "why": "Unreal's fixed foveation settings and their limits."
   }
+ ],
+ "vr-throwing": [
+  {
+   "kind": "article",
+   "title": "Why Throwing in VR Sucks--and How to Make it Better",
+   "by": "Charlie Deck",
+   "year": 2016,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/design/why-throwing-in-vr-sucks-and-how-to-make-it-better",
+   "why": "The maker of a game about throwing tries the average, then the peak, then a line through the last frames, and says what players felt each time. Also covers the controller's center of mass and the trigger threshold.",
+   "first": true
+  },
+  {
+   "kind": "code",
+   "title": "SteamVR Unity Plugin: Throwable.cs",
+   "by": "Valve",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/InteractionSystem/Core/Scripts/Throwable.cs",
+   "where": "GetReleaseVelocities",
+   "why": "Three ways to pick the release velocity side by side, and a curve that scales slow releases."
+  },
+  {
+   "kind": "code",
+   "title": "SteamVR Unity Plugin: SteamVR_RingBuffer.cs",
+   "by": "Valve",
+   "year": 2019,
+   "venue": "GitHub",
+   "url": "https://github.com/ValveSoftware/steamvr_unity_plugin/blob/master/Assets/SteamVR/Scripts/SteamVR_RingBuffer.cs",
+   "where": "GetTopVelocity and GetAverageVelocities",
+   "why": "The look back for the fastest frame. SteamVR_Behaviour_Pose asks for the last 10 frames and averages two."
+  },
+  {
+   "kind": "docs",
+   "title": "XRGrabInteractable",
+   "by": "Unity",
+   "year": "",
+   "venue": "XR Interaction Toolkit 3.0",
+   "url": "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/api/UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable.html",
+   "where": "throwSmoothingDuration, throwSmoothingCurve, throwVelocityScale",
+   "why": "What each throw setting in Unity does, including the limit of 20 frames."
+  },
+  {
+   "kind": "code",
+   "title": "XRGrabInteractable.cs",
+   "by": "Unity (package mirror by Needle)",
+   "year": "",
+   "venue": "GitHub",
+   "url": "https://github.com/needle-mirror/com.unity.xr.interaction.toolkit/blob/master/Runtime/Interaction/Interactables/XRGrabInteractable.cs",
+   "where": "k_DefaultThrowSmoothingDuration and GetSmoothedVelocityValue",
+   "why": "The defaults, 0.25 s and a scale of 1.5, and the weighted average itself."
+  },
+  {
+   "kind": "code",
+   "title": "Godot XR Tools: velocity_averager.gd",
+   "by": "Godot XR Tools contributors",
+   "year": "",
+   "venue": "GitHub",
+   "url": "https://github.com/GodotVR/godot-xr-tools/blob/master/addons/godot-xr-tools/misc/velocity_averager.gd",
+   "why": "A short, readable average: total distance over total time. function_pickup.gd uses 5 samples."
+  },
+  {
+   "kind": "article",
+   "title": "Object Interaction Part 3: Releasing Objects",
+   "by": "Eric Cosky (Oculus)",
+   "year": 2017,
+   "venue": "Meta developer blog",
+   "url": "https://developers.meta.com/vr/blog/object-interaction-part-3-releasing-objects/",
+   "why": "Why a held object may have no useful velocity of its own, and how far to go with aim help."
+  },
+  {
+   "kind": "paper",
+   "title": "FauxThrow: Exploring the Effects of Incorrect Point of Release in Throwing Motions",
+   "by": "Goksu Yamac, Carol O'Sullivan",
+   "year": 2022,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2208.02166",
+   "why": "People watched throws released up to 50 ms early or late. Errors of 20 ms and more were noticed. The related work covers accuracy of real throws in VR."
+  },
+  {
+   "kind": "docs",
+   "title": "XrSpaceVelocity",
+   "by": "Khronos Group",
+   "year": 2026,
+   "venue": "OpenXR 1.1 reference",
+   "url": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrSpaceVelocity.html",
+   "why": "Which point the runtime's velocity belongs to, in which space it is expressed, and the flags that say it is valid."
+  }
  ]
 }
