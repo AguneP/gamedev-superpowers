@@ -215,6 +215,16 @@
    "venue": "Unity 6 Manual",
    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/unity-events.html",
    "why": "UnityEvent: serialized, Inspector-wired callbacks."
+  },
+  {
+   "kind": "paper",
+   "title": "The Many Faces of Publish/Subscribe",
+   "by": "Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui, Anne-Marie Kermarrec",
+   "year": 2003,
+   "venue": "ACM Computing Surveys 35(2)",
+   "url": "https://members.unine.ch/pascal.felber/publications/CS-03.pdf",
+   "doi": "10.1145/857076.857078",
+   "why": "Splits what a bus decouples into three: who the other side is, whether both are active at the same time, and whether either one blocks. Use it to decide which of the three a game really needs."
   }
  ],
  "command-pattern": [
@@ -263,6 +273,16 @@
    "venue": "Unity Scripting API",
    "url": "https://docs.unity3d.com/ScriptReference/Undo.html",
    "why": "Editor undo by recording object state before changes, the store-the-old-value approach."
+  },
+  {
+   "kind": "talk",
+   "title": "Automated Testing and Instant Replays in Retro City Rampage",
+   "by": "Brian Provinciano (Vblank Entertainment)",
+   "year": 2015,
+   "venue": "GDC 2015",
+   "url": "https://www.youtube.com/watch?v=W20t1zCZv8M",
+   "why": "A shipped game that records only button input, a few kilobytes, to reproduce bugs and share runs, and what stops replays drifting: its own random generators, one per use, and no timing from system callbacks.",
+   "where": "Replays from minute 3, determinism from minute 10"
   }
  ],
  "game-state-stack": [
@@ -357,6 +377,16 @@
    "venue": "Entities 1.3 manual",
    "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/systems-update-order.html",
    "why": "Explicit ECS ordering with system groups and UpdateBefore/UpdateAfter attributes."
+  },
+  {
+   "kind": "talk",
+   "title": "Overwatch Gameplay Architecture and Netcode",
+   "by": "Timothy Ford (Blizzard)",
+   "year": 2017,
+   "venue": "GDC 2017",
+   "url": "https://www.youtube.com/watch?v=W3aieHjyNvw",
+   "why": "Order in a shipped entity component system: systems ticked in a listed order, large side effects put off to one place in the frame, and the one-frame delays that late entity creation caused.",
+   "where": "Minute 2 for the order, 18 to 21 for deferred effects, 45 for entity creation"
   }
  ],
  "service-locator-and-dependency-injection": [
@@ -414,6 +444,15 @@
    "venue": "VContainer documentation",
    "url": "https://vcontainer.hadashikick.jp/",
    "why": "A lightweight Unity DI container built with IL2CPP and allocation cost in mind."
+  },
+  {
+   "kind": "paper",
+   "title": "Effects of Dependency Injection on Maintainability",
+   "by": "Ekaterina Razina, David S. Janzen",
+   "year": 2007,
+   "venue": "IASTED International Conference on Software Engineering and Applications",
+   "url": "https://digitalcommons.calpoly.edu/csse_fac/34",
+   "why": "A measurement to weigh before adding a container: across 20 pairs of open-source projects, using dependency injection showed no correlation with coupling or cohesion, only a trend towards lower coupling where it was used more."
   }
  ],
  "data-oriented-design": [
