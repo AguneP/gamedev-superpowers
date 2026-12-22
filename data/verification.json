@@ -21121,5 +21121,537 @@
   "final": "https://www.nippon.com/ja/articles/-/348?pnum=2",
   "blocked": false,
   "page_title": "ニッポンのゲーム37年史を学ぼう！ | nippon.com"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/layout/invaders.lay": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/layout/invaders.lay",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.h": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/midw8080/mw8080bw.h",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian_v.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian_v.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://fabiensanglard.net/cps1_gfx/index.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/cps1_gfx/index.html",
+  "blocked": false,
+  "page_title": "Capcom CPS-1 Graphic system study"
+ },
+ "https://fabiensanglard.net/sf2_sheets/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/sf2_sheets/",
+  "blocked": false,
+  "page_title": "Street Fighter II, paper trails"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps1.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps1.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segahang.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segahang.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps2.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps2.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://fabiensanglard.net/sf2_sound_system/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://fabiensanglard.net/sf2_sound_system/",
+  "blocked": false,
+  "page_title": "Street Fighter II, Sound System internals"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaorun.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaorun.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaxbd.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaxbd.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.nintendolife.com/news/2019/05/feature_the_history_of_virtua_racing_one_of_the_most_influential_coin-ops_of_all_time": {
+  "ok": false,
+  "how": "http",
+  "status": 403,
+  "final": "https://www.nintendolife.com/news/2019/05/feature_the_history_of_virtua_racing_one_of_the_most_influential_coin-ops_of_all_time",
+  "blocked": true
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaybd.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/segaybd.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model2.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model2.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://segaretro.org/Model_1": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/Model_1",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model1.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model1.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://artsandculture.google.com/story/RgURNd2cWGbNPQ": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://artsandculture.google.com/story/RgURNd2cWGbNPQ",
+  "blocked": false,
+  "page_title": "Insert Coin to Start: A History of Arcade Video Games in the 1970s — Google Arts &amp; Culture"
+ },
+ "https://computerarcheology.com/Arcade/Frogger/Hardware.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://computerarcheology.com/Arcade/Frogger/Hardware.html",
+  "blocked": false,
+  "page_title": "Frogger Main Board Hardware"
+ },
+ "https://segaretro.org/Model_2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://segaretro.org/Model_2",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://computerarcheology.com/Arcade/SpaceInvaders/Hardware.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://computerarcheology.com/Arcade/SpaceInvaders/Hardware.html",
+  "blocked": false,
+  "page_title": "Space Invaders Hardware"
+ },
+ "https://itsfantastic.moe/darkstalkers-developer-interview/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://itsfantastic.moe/darkstalkers-developer-interview/",
+  "blocked": false,
+  "page_title": "Darkstalkers Developer Interview - It&#039;s Fantastic!"
+ },
+ "https://en.wikipedia.org/wiki/Namco_System_22": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Namco_System_22",
+  "blocked": false,
+  "page_title": "List of Namco arcade system boards - Wikipedia"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model3.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sega/model3.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/Apple_IIe": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Apple_IIe",
+  "blocked": false,
+  "page_title": "Apple IIe - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Apple_IIGS": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Apple_IIGS",
+  "blocked": false,
+  "page_title": "Apple IIGS - Wikipedia"
+ },
+ "https://jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.jalopnik.com/daytona-usa-lockheed-martin-military-sim-defense-tech-1850248936/",
+  "blocked": false,
+  "page_title": "The Racing Game That Changed Everything Was Built On Lockheed Martin Technology"
+ },
+ "https://aarongiles.com/old/?p=211": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://aarongiles.com/old/?p=211",
+  "blocked": false,
+  "page_title": "Aaron's Almanac (Home of Aaron Giles)"
+ },
+ "https://en.wikipedia.org/wiki/ZX_Spectrum": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/ZX_Spectrum",
+  "blocked": false,
+  "page_title": "ZX Spectrum - Wikipedia"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/namco/namcos22.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/namco/namcos22.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.youtube.com/watch?v=sw0VfmXKq54": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=sw0VfmXKq54",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://downloads.reactivemicro.com/Users/Grant_Stockley/Apple2WozSystemDescription.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://downloads.reactivemicro.com/Users/Grant_Stockley/Apple2WozSystemDescription.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://computerarcheology.com/Arcade/SpaceInvaders/Code.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://computerarcheology.com/Arcade/SpaceInvaders/Code.html",
+  "blocked": false,
+  "page_title": "Space Invaders Code"
+ },
+ "https://raw.githubusercontent.com/Konamiman/MSX2-Technical-Handbook/master/md/Chapter1.md": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/Konamiman/MSX2-Technical-Handbook/master/md/Chapter1.md",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/video/tms9928a.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/video/tms9928a.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://spectrum.ieee.org/commodore-64": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://spectrum.ieee.org/commodore-64",
+  "blocked": false,
+  "page_title": "Creating the Commodore 64: The Engineers’ Story - IEEE Spectrum"
+ },
+ "https://www.gamedeveloper.com/game-platforms/gdc-how-kojima-defied-the-impossible-throughout-i-metal-gear-i-s-history": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.gamedeveloper.com/game-platforms/gdc-how-kojima-defied-the-impossible-throughout-i-metal-gear-i-s-history",
+  "blocked": false,
+  "page_title": "GDC: How Kojima Defied The 'Impossible' Throughout Metal Gear's History"
+ },
+ "https://en.wikipedia.org/wiki/MSX": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/MSX",
+  "blocked": false,
+  "page_title": "MSX - Wikipedia"
+ },
+ "https://itsfantastic.moe/?p=576": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://itsfantastic.moe/sega-arcade-history-yu-suzuki-interview/",
+  "blocked": false,
+  "page_title": "Sega Arcade History - Yu Suzuki Interview - It&#039;s Fantastic!"
+ },
+ "https://en.wikipedia.org/wiki/Amiga_1000": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Amiga_1000",
+  "blocked": false,
+  "page_title": "Amiga 1000 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Amiga_500": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Amiga_500",
+  "blocked": false,
+  "page_title": "Amiga 500 - Wikipedia"
+ },
+ "https://en.wikipedia.org/wiki/Amiga_1200": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Amiga_1200",
+  "blocked": false,
+  "page_title": "Amiga 1200 - Wikipedia"
+ },
+ "https://worldofspectrum.org/ZXBasicManual/zxmanchap16.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://worldofspectrum.org/ZXBasicManual/zxmanchap16.html",
+  "blocked": false,
+  "page_title": "World of Spectrum - Documentation - ZX Spectrum manual - Chapter 16"
+ },
+ "https://www.computinghistory.org.uk/det/424/sinclair-zx-spectrum-48k": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computinghistory.org.uk/det/424/sinclair-zx-spectrum-48k",
+  "blocked": false,
+  "page_title": "Sinclair ZX Spectrum 48k - Computer  - Computing History"
+ },
+ "https://worldofspectrum.org/faq/reference/48kreference.htm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://worldofspectrum.org/faq/reference/48kreference.htm",
+  "blocked": false,
+  "page_title": "48K ZX Spectrum Technical Information"
+ },
+ "https://www.youtube.com/watch?v=ybs5FR-uUNI": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.youtube.com/watch?v=ybs5FR-uUNI",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-1": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-1",
+  "blocked": false,
+  "page_title": "Birth of a Paradroid Part 1 &raquo; Codetapper's C64 Site"
+ },
+ "https://en.wikipedia.org/wiki/Atari_STE": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/Atari_STE",
+  "blocked": false,
+  "page_title": "Atari ST - Wikipedia"
+ },
+ "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://codetapper.com/c64/diary-of-a-game/paradroid/birth-of-a-paradroid-part-2",
+  "blocked": false,
+  "page_title": "Birth of a Paradroid Part 2 &raquo; Codetapper's C64 Site"
+ },
+ "https://www.computerhistory.org/revolution/artifact/298/1177": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.computerhistory.org/revolution/artifact/298/1177",
+  "blocked": false,
+  "page_title": "Amiga 1000 CPU - CHM Revolution"
+ },
+ "https://csclub.uwaterloo.ca/~pbarfuss/C64_Programmers_Reference_Guide.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://csclub.uwaterloo.ca/~pbarfuss/C64_Programmers_Reference_Guide.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/atari/atarist.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/atari/atarist.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.wikipedia.org/wiki/PC-9800_series": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.wikipedia.org/wiki/PC-9800_series",
+  "blocked": false,
+  "page_title": "PC-98 - Wikipedia"
+ },
+ "https://www.hardcoregaming101.net/virtua-fighter-3/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://hardcoregaming101.net/virtua-fighter-3/",
+  "blocked": false,
+  "page_title": "Virtua Fighter 3 &#8211; Hardcore Gaming 101"
+ },
+ "https://spectrumcomputing.co.uk/zxsr.php?id=9366": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://spectrumcomputing.co.uk/zxsr.php?id=9366",
+  "blocked": false,
+  "page_title": "Making sure you&#39;re not a bot!"
+ },
+ "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sharp/x68k.cpp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/sharp/x68k.cpp",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://en.touhougarakuta.com/article/specialtaidan_zun_hiroyuki_2-en": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://en.touhougarakuta.com/article/specialtaidan_zun_hiroyuki_2-en/",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://www.filfre.net/2015/12/dungeon-master-part-1-the-making-of/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.filfre.net/2015/12/dungeon-master-part-1-the-making-of/",
+  "blocked": false,
+  "page_title": "&raquo; Dungeon Master, Part 1: The Making of The Digital Antiquarian"
+ },
+ "https://github.com/yosshin4004/x68k_xsp": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://github.com/yosshin4004/x68k_xsp",
+  "blocked": false,
+  "page_title": "GitHub - yosshin4004/x68k_xsp: A sprite driver for the SHARP X680x0. · GitHub"
+ },
+ "https://codetapper.com/amiga/sprite-tricks/shadow-of-the-beast": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://codetapper.com/amiga/sprite-tricks/shadow-of-the-beast",
+  "blocked": false,
+  "page_title": "Shadow of the Beast &raquo; Codetapper's Amiga Site"
+ },
+ "https://codetapper.com/atari-st/st-games/st-turrican-2": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://codetapper.com/atari-st/st-games/st-turrican-2",
+  "blocked": false,
+  "page_title": "Turrican 2 &raquo; Codetapper's Atari ST Site"
+ },
+ "https://atarimagazines.com/compute/issue65/520st.php": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.atarimagazines.com/compute/issue65/520st.php",
+  "blocked": false,
+  "page_title": "Atari 520ST: A Hands-On Report"
+ },
+ "https://museum.ipsj.or.jp/en/computer/personal/0011.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://museum.ipsj.or.jp/en/computer/personal/0011.html",
+  "blocked": false,
+  "page_title": "PC-9801-Computer Museum"
+ },
+ "https://museum.ipsj.or.jp/en/computer/personal/0038.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://museum.ipsj.or.jp/en/computer/personal/0038.html",
+  "blocked": false,
+  "page_title": "X68000-Computer Museum"
+ },
+ "https://archive.org/download/Amiga_Hardware_Reference_Manual_1985_Commodore/Amiga_Hardware_Reference_Manual_1985_Commodore_djvu.txt": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://dn721809.ca.archive.org/0/items/Amiga_Hardware_Reference_Manual_1985_Commodore/Amiga_Hardware_Reference_Manual_1985_Commodore_djvu.txt",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://shmuplations.com/spaceharrier/": {
+  "ok": true,
+  "how": "manual",
+  "note": "checked by hand: loads in curl and a reader, closes the connection on the checker"
  }
 }
