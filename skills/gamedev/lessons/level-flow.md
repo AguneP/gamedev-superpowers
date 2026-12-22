@@ -75,7 +75,7 @@ Layouts repeat a few shapes. Each sets how much the player chooses and how much 
 
 ## In VR
 
-Artificial turning and long walks cost comfort: favour routes with few forced reversals, shorter return trips, and landmarks that keep the player oriented after a teleport.
+Artificial turning and long walks cost comfort: favor routes with few forced reversals, shorter return trips, and landmarks that keep the player oriented after a teleport.
 
 ## Sources
 

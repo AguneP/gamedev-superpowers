@@ -58,4 +58,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 Shipped games:
 
-- **Battlefield V**: Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut bottom-level rebuilds from 5,000 to 400 a frame. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms. [It Just Works: Ray-Traced Reflections in Battlefield V](https://www.youtube.com/watch?v=ncUNLDQZMzQ)
+- **Battlefield V**: Spend rays where reflections matter, sort them by position and direction, and try a screen-space trace first, which removes about 40% of them. Culling objects that look small cut most of the bottom-level rebuilds. Staggered refits, a fast-build flag and skipping unchanged meshes then brought the build to 1.15 ms. [It Just Works: Ray-Traced Reflections in Battlefield V](https://www.youtube.com/watch?v=ncUNLDQZMzQ)

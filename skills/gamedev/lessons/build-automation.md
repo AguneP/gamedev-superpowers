@@ -18,7 +18,7 @@ As soon as there is a second person, a second platform or a release date. Alone 
 
 ## Not when
 
-Do not put licence files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.
+Do not put license files, passwords or signing keys in the repository or the log: use the CI service's secrets. Do not make a red build green by disabling a test without saying so.
 
 ## Levers
 
@@ -76,7 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Adopting Continuous Delivery (In Sea of Thieves)](https://www.youtube.com/watch?v=cKfz2nEgaX8) (Jafar Soltani, 2018). Automated tests, a locked repository on a broken build and builds in hours on Sea of Thieves.
 - [The Legends Of Runeterra CI/CD Pipeline](https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline) (Guy Kisel). A real game pipeline: scale, build machines, branches, caching and failure notices.
 - [Automated Testing for League of Legends](https://www.riotgames.com/en/news/automated-testing-league-legends) (Jim Merrill). What running tests on every new build looks like at a large studio.
-- [Builder](https://game.ci/docs/github/builder) (GameCI). A free action that builds Unity projects in GitHub Actions, with licence and cache setup.
+- [Builder](https://game.ci/docs/github/builder) (GameCI). A free action that builds Unity projects in GitHub Actions, with license and cache setup.
 - [Unity Editor command line arguments](https://docs.unity3d.com/Manual/EditorCommandLineArguments.html) (Unity). Batch mode, running a build method and the exit codes.
 - [Command line tutorial](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) (Godot Engine). Exporting a Godot project headless from a script.
 - [BuildGraph for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/buildgraph-for-unreal-engine) (Epic Games). Unreal's scripted build steps that run across several machines.

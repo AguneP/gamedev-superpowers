@@ -14,7 +14,7 @@ Watch them get stuck and do not help. Background for people (explanation and int
 
 ## Use it when
 
-Playtest as soon as something can be played, a paper version or a grey box included, and again after any change to what a player has to understand. A round of about five people is enough to find places where players get stuck; then fix and run another round. That number comes from usability research. It is about finding problems, not about proving that the game is fun or balanced, which takes many more players or logged data. Skip the watched session when the only question is whether the code works. That is a test, not a playtest.
+Playtest as soon as something can be played, a paper version or a gray box included, and again after any change to what a player has to understand. A round of about five people is enough to find places where players get stuck; then fix and run another round. That number comes from usability research. It is about finding problems, not about proving that the game is fun or balanced, which takes many more players or logged data. Skip the watched session when the only question is whether the code works. That is a test, not a playtest.
 
 ## Not when
 
@@ -29,7 +29,7 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Task wording: a goal in the player's words shows whether the game explains itself
 - Round size: small rounds with a fix in between find more than one large round
 - Recording: video shows why, event logs show how often
-- Timing: a grey box is cheap to change, a finished level is not
+- Timing: a gray box is cheap to change, a finished level is not
 
 ## Shipping bar
 
@@ -50,7 +50,7 @@ Open the log of one full session and answer from it alone where the player died 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before building anything, state the one or two questions the playtest must answer and what behaviour would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest.
+Before building anything, state the one or two questions the playtest must answer and what behavior would answer each. Give the build a playtest mode: a build id on screen, a fresh-save option and an event log written to a file, one line per death, retry, checkpoint, menu opened, hint shown and quit, each with time, level and position. Put it behind a flag and tell testers what is recorded. Write the session sheet: an opening script, tasks in the player's words with no control names or solutions, an observation table (time, what happened, quote) and neutral follow-up questions. After the sessions, group observations into problems, count how many players hit each, and propose the smallest change for the worst ones. Your own run through the game is a test of the code; never report it as a playtest.
 
 - **Unity:** Write the log with File.AppendAllText under Application.persistentDataPath and put Application.version in the first line. Unity Recorder records video only in Play mode in the Editor, so record a player build with a screen capture tool.
 - **Unreal:** Record sessions with the Replay System (console commands demorec, demostop and demoplay) so a designer can watch a stuck moment again. Write the event log too, because a replay counts nothing for you.

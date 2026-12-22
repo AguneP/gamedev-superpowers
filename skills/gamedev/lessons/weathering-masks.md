@@ -76,3 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Mask Editor generator](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/mask-editor) (Adobe (Substance 3D Painter), 2026). A general mask builder that combines textures, AO, curvature, world-space normal, position gradient and thickness. A good map of which baked inputs a weathering mask can use.
 - [Utility Material Expressions (Distance Field nodes)](https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine) (Epic Games, 2026). DistanceToNearestSurface and DistanceFieldGradient, which sample distance and direction in the global distance field (they need Generate Mesh Distance Fields in the project settings).
 - [Spatial shaders](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) (Godot Engine contributors, 2026). NORMAL, INV_VIEW_MATRIX and the world_vertex_coords render mode, which is what you need to get a world-space up mask in a Godot shader.
+
+Shipped games:
+
+- **Company of Heroes 2**: Relic builds the mask in the shader. Surfaces whose normal points up collect snow, and a top-down depth map limits it to the topmost surface, so nothing gets snow under a roof. Filtering that map and adding noise thins the snow toward the edges. [Company of Heroes 2 Rendering Tech: The cold facts of recreating the hardest winter conditions of World War 2](https://www.slideshare.net/proyZ/daniel-barrero-coh2renderingtech)

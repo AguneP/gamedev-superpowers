@@ -62,7 +62,7 @@ Treating the embedded tester as the only person who tests, so developers stop tr
 
 ## In VR
 
-Put a tester in a headset from the first grey box of a VR feature: reach, comfort and play space limits are design problems, and they are cheap to change only before content is built around them.
+Put a tester in a headset from the first gray box of a VR feature: reach, comfort and play space limits are design problems, and they are cheap to change only before content is built around them.
 
 ## Sources
 

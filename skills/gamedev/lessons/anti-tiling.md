@@ -79,3 +79,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Terrain Shaders sample: Performance Comparison](https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3/manual/Shader-Graph-Sample-Terrain-Performance.html) (Unity Technologies, 2026). Relative GPU cost of the same terrain with simple, rotation, procedural and hex break-up (hex is about 3 to 4 times the cost of the basic shader).
 - [Terrain3DMaterial](https://terrain3d.readthedocs.io/en/latest/api/class_terrain3dmaterial.html) (Terrain3D contributors, 2026). Godot's ready-made options: macro variation noise, dual scaling by camera distance, and the per-texture detiling settings on the texture asset.
 - [Free tool: Hextile for Houdini and Unreal Engine](https://www.cgchannel.com/2023/02/free-tool-hextile-for-houdini-and-unreal-engine/) (Jim Thacker, CG Channel, 2023). Where to get a free HLSL implementation of Mikkelsen's hex tiling for Unreal, and the honest note that regular patterns such as brick get a crazy-paving look.
+
+Shipped games:
+
+- **Call of Duty**: Each terrain vertex gets one of 16 rotations, chosen from its world position, and the material is sampled with rotated UVs. The team calls it tile hiding and found it very effective. [Large Scale Terrain Rendering in Call of Duty](https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf)

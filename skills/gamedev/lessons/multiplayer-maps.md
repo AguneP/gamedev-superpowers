@@ -68,11 +68,11 @@ Judging balance from the top view. Trusting a team that knows every angle. Readi
 
 Teams measure maps in different ways, and each way answers a different question. None replaces the others.
 
-- **Timed runs** (before the first playtest): Plot the main routes and time them from spawn to objective. Cost: minutes per change, no players needed. Good: catches arrival and respawn problems in grey boxes. Watch out: says nothing about who wins the fight on arrival.
+- **Timed runs** (before the first playtest): Plot the main routes and time them from spawn to objective. Cost: minutes per change, no players needed. Good: catches arrival and respawn problems in gray boxes. Watch out: says nothing about who wins the fight on arrival.
 - **Watching engagements** (early playtests): Watch where players meet and stop to shoot, and whether they find each other at all. Cost: playtests and an attentive designer. Good: finds empty areas and overlooks that are too strong. Watch out: impressions from a small group who know the map.
-- **Death heatmaps** (once many matches are played): Plot where players die across many matches. Cost: logging and enough matches to mean something. Good: shows a side or position that is favoured. Watch out: shows where, not why: you still need the shooter's position and the footage.
+- **Death heatmaps** (once many matches are played): Plot where players die across many matches. Cost: logging and enough matches to mean something. Good: shows a side or position that is favored. Watch out: shows where, not why: you still need the shooter's position and the footage.
 - **Telemetry around patterns** (testing a design idea): Record what players do near a choke point, arena or sniper spot and compare it with what you intended. Cost: instrumentation and a designed comparison. Good: tests the design idea itself. Watch out: results depend on the other features of the spot.
-- **Public test queue** (grey boxes, before art): Put grey-box maps in front of live players before art starts. Cost: players willing to play unfinished maps. Good: results your own team would not have predicted. Watch out: designers end up reading data, and players judge rough maps.
+- **Public test queue** (gray boxes, before art): Put gray-box maps in front of live players before art starts. Cost: players willing to play unfinished maps. Good: results your own team would not have predicted. Watch out: designers end up reading data, and players judge rough maps.
 
 ## In VR
 
@@ -83,7 +83,7 @@ Players move more slowly or by teleport and aim with their hands, so measure run
 This page is a summary. Open a source when a number, a limit or a failure case decides the work and the page does not settle it. Lines marked "Verified fact" were read in the source when the lesson was written. Start with the first.
 
 - [Blocktober: Dirty Bomb](https://splashdamage.com/?p=5172) (Splash Damage, 2020). Designers on a shipped objective shooter: path timing from spawn, combat ranges, daily playtests and what the art pass can break.
-- [Level Design Workshop: The Holy Grail of Multiplayer Level Design: Maps for Casual and Competitive Play](https://www.gdcvault.com/play/1025183/) (Andrew Yoder, 2018). The session summary: a public queue of grey-box maps as outside, data-driven iteration, and whether one map can serve both audiences.
+- [Level Design Workshop: The Holy Grail of Multiplayer Level Design: Maps for Casual and Competitive Play](https://www.gdcvault.com/play/1025183/) (Andrew Yoder, 2018). The session summary: a public queue of gray-box maps as outside, data-driven iteration, and whether one map can serve both audiences.
 - [My Public Work on Paladins](https://andrewyoderdesign.blog/2018/07/07/my-public-work-on-paladins/) (Andrew Yoder, 2018). What the designer concluded afterwards about competitive maps on Paladins and what it cost other players.
 - [The Making Of: Dust 2](https://www.johnsto.co.uk/design/making-dust2) (Dave Johnston). Arches, chokepoints and sightlines in one of the most played shooter maps, from its author.
 - [Deathmatch Map Design: The Architecture of Flow](https://www.gamedeveloper.com/design/deathmatch-map-design-the-architecture-of-flow) (James Holloway, 2013). Designers from 343, Certain Affinity and Respawn on distances, time between objectives and what to watch in early tests.

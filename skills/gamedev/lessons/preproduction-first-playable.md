@@ -26,7 +26,7 @@ Everything that moves this result. A complaint usually involves more than one, s
 - what is built first: the riskiest question or the easiest
 - size and experience of the group doing it
 - time limit and the decision taken at its end
-- fidelity of each test: grey for questions of play, finished for questions of look or speed
+- fidelity of each test: gray for questions of play, finished for questions of look or speed
 - whether measurements and budgets are written down before content starts
 
 ## Shipping bar

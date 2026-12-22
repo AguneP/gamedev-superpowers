@@ -70,4 +70,4 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 
 Shipped games:
 
-- **Far Cry 5**: Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a colour. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it. [Water Rendering in 'Far Cry 5'](https://www.youtube.com/watch?v=4oDtGnQNCx4)
+- **Far Cry 5**: Artists pick a water type defined by RGB scattering coefficients and turbidity instead of a color. The water writes depth and is lit in screen space. A signed distance field places foam around shores and rocks, and flow maps baked offline move it. [Water Rendering in 'Far Cry 5'](https://www.youtube.com/watch?v=4oDtGnQNCx4)

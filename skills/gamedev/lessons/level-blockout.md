@@ -28,7 +28,7 @@ Everything that moves this result. A complaint usually involves more than one, s
 - Player metrics (size, speed, jump): every gap, door and distance is measured against them
 - Width, height and length of spaces: decide how big and how fast the level feels
 - Camera height and field of view: the same room reads bigger or smaller
-- Surface colour by role: lets testers tell floor, wall and climbable apart before art
+- Surface color by role: lets testers tell floor, wall and climbable apart before art
 - Who tests and what you tell them: the author already knows the route
 - Pass order: rough layout of every level first, or one level polished first
 
@@ -51,7 +51,7 @@ Play from spawn to exit with the real controller: every door, stair and jump on 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-Before any art, build the level from engine primitives or a blockout tool with real collision. Read the player's size, run speed and jump height from the code or a running build and derive door, hall, step and gap sizes from them; build a test room with one of each. Add a player-sized scale reference, give each surface role (floor, wall, climbable, hazard) one flat colour or grid, then play it with the real controller, not a free camera. Record where testers stop, fall or turn back and change geometry until those go away.
+Before any art, build the level from engine primitives or a blockout tool with real collision. Read the player's size, run speed and jump height from the code or a running build and derive door, hall, step and gap sizes from them; build a test room with one of each. Add a player-sized scale reference, give each surface role (floor, wall, climbable, hazard) one flat color or grid, then play it with the real controller, not a free camera. Record where testers stop, fall or turn back and change geometry until those go away.
 
 - **Unity:** ProBuilder for blockout geometry; NavMesh.CalculatePath to measure walking routes between two points.
 - **Unreal:** Modeling Mode and its CubeGrid tool for blockout geometry.

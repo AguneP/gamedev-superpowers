@@ -50,3 +50,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Stochastic sampling in computer graphics](https://doi.org/10.1145/7529.8927) (Robert L. Cook, 1986). Why Poisson disk patterns turn aliasing into noise, with the link to the spacing of cells in the primate retina.
 - [Visualizing Algorithms](https://bost.ocks.org/mike/algorithms/) (Mike Bostock, 2014). An animated Bridson sampler next to uniform random and best-candidate sampling, with the active list drawn.
 - [Making maps with noise functions](https://www.redblobgames.com/maps/terrain-from-noise/) (Amit Patel, 2015). The tree placement section compares noise-based and blue-noise placement on a map.
+
+Shipped games:
+
+- **The Witness**: Muratori sampled around points already placed instead: try candidates between one and two radii away, and retire a point after many failures. The pattern looks much the same and takes far fewer samples. [The Color of Noise](https://caseymuratori.com/blog_0010)

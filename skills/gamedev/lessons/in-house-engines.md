@@ -38,10 +38,10 @@ Run the engine's existing tests and a sample level before and after the change. 
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-In a project on a private engine, treat the engine's source and existing content as the documentation. Before writing a feature, find the nearest thing the engine already does and follow its pattern for update order, memory, saving and editor exposure. Do not assume Unity or Unreal behaviour. Find out who owns the engine code and whether game programmers may change it. When the game needs something the engine lacks, write the gap down with who will use it and what content it needs, then build the smallest version inside the engine's existing structure, including the way a designer edits it. Time the loop from change to play and report it if it takes minutes.
+In a project on a private engine, treat the engine's source and existing content as the documentation. Before writing a feature, find the nearest thing the engine already does and follow its pattern for update order, memory, saving and editor exposure. Do not assume Unity or Unreal behavior. Find out who owns the engine code and whether game programmers may change it. When the game needs something the engine lacks, write the gap down with who will use it and what content it needs, then build the smallest version inside the engine's existing structure, including the way a designer edits it. Time the loop from change to play and report it if it takes minutes.
 
 - **Unity:** A studio's shared packages and editor tools raise the same question: check what they assume about genre before reusing them.
-- **Unreal:** A studio's fork of Unreal is a private engine too. Read the fork's changes before assuming stock behaviour, and prefer a plugin to editing engine source.
+- **Unreal:** A studio's fork of Unreal is a private engine too. Read the fork's changes before assuming stock behavior, and prefer a plugin to editing engine source.
 - **Godot:** A studio build with custom C++ modules behaves like a private engine. Read the modules first, and prefer GDExtension when new native code need not be compiled into the engine.
 
 ## Traps

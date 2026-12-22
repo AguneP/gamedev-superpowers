@@ -67,3 +67,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Landscape Splines in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine) (Epic Games, 2026). Roads and paths that carve the landscape and place meshes along the curve, with tangent editing and auto-rotating control points.
 - [Curve3D](https://docs.godotengine.org/en/stable/classes/class_curve3d.html) (Godot Engine contributors, 2026). Bezier points with in and out handles and tilt, baking at bake_interval, sampling by distance (sample_baked, sample_baked_with_rotation), baked up vectors; pair it with PathFollow3D.
 - [Real-Time Rendering, 4th ed.](https://www.realtimerendering.com/) (Akenine-Möller, Haines, Hoffman, Pesce, Iwanicki, Hillaire, 2018, Ch. 17 Curves and Curved Surfaces). The rendering-side view: Bezier, B-spline and subdivision basics, evaluation cost and how the same math is used for surfaces.
+
+Shipped games:
+
+- **Far Cry 5**: Vegetation is generated from the terrain: each species gets a viability score from data such as altitude and water flow, and a priority radius decides who keeps a spot. Artists draw splines for rivers, roads, fences and power lines, and the tools build along them and clear trees out of the way. A nightly build regenerates the world, giving the same result for the same inputs. [Procedural World Generation of Far Cry 5](https://www.youtube.com/watch?v=JBp8zvLVsgg)

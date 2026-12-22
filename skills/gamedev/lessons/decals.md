@@ -76,3 +76,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Using decals](https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html) (Godot Engine contributors, 2026). Every Decal node parameter (Normal Fade, Upper and Lower Fade, Distance Fade, Cull Mask, Sorting Offset), per-renderer limits, and performance advice.
 - [Decal Materials in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine) (Epic Games, 2026). The Deferred Decal material domain, Decal Response options, DBuffer textures, and the cost notes (depth prepass, no DBuffer on mobile).
 - [Using Mesh Decals in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine) (Epic Games, 2026). Decal materials applied to real meshes, so they wrap edges and follow splines; sorted by depth, with no artist sort order.
+
+Shipped games:
+
+- **Warhammer 40,000: Space Marine**: Relic draws a box instead. The shader reads the scene depth, rebuilds the position under each pixel and clips what falls outside the box, so artists can drop a decal on any geometry. They used it all over the game, not only for effects. [Screen Space Decals in Warhammer 40,000: Space Marine](https://www.slideshare.net/slideshow/screen-space-decals-in-warhammer-40000-space-marine-14699854/14699854)

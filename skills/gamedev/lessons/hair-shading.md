@@ -54,3 +54,7 @@ This page is a summary. Open a source when a number, a limit or a failure case d
 - [Light Scattering from Human Hair Fibers](https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html) (Marschner et al., 2003). Compare measured highlights with the paths through a fiber.
 - [Scattering from Hair](https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair) (Pharr, Jakob and Humphreys). Trace reflection, refraction and internal bounces in code.
 - [Digital Humans](https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27) (Epic Games). The hair section: what the two highlights are, what Scatter does, and how Epic groomed and lit real characters with Unreal’s Hair shading model.
+
+Shipped games:
+
+- **Indiana Jones and the Great Circle**: Most hair and fur is rendered as strands, shaded per vertex with the Marschner model's three paths (R, TT and TRT). Self-shadowing matters because the R and TT paths are very bright. [Strand-based hair and fur in “Indiana Jones and the Great Circle”](https://www.advances.realtimerendering.com/s2025/content/Strand%20Hair%20in%20IJGC%20-%20Final%20Slides%20(Post-Conference).pdf)

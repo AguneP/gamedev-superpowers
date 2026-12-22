@@ -26,7 +26,7 @@ Not where finding the route is the challenge (mazes, exploration, horror meant t
 Everything that moves this result. A complaint usually involves more than one, so check each against the project before choosing.
 
 - Approach direction and camera height: decide what is on screen when the choice is made
-- Brightness and colour contrast at the exit: the cheapest strong pull to tune
+- Brightness and color contrast at the exit: the cheapest strong pull to tune
 - Shape and framing: openings, leading lines and pinches that aim the eye
 - Landmarks: a far goal that stays visible and orients
 - Movement and sound: when a static cue is missed
@@ -69,7 +69,7 @@ Each cue does a different job and fails in a different way. Strong rooms use two
 - **Affordance mark** (climbable and usable things): One color or shape means you can climb or use this, everywhere in the game. Cost: a rule the whole team has to keep. Good: read at a glance once learned. Watch out: one false use breaks the trust in all of them.
 - **Light and contrast** (the player arrives from a known side): The exit is the brightest or most contrasted thing in view. Cost: lighting has to be in the blockout and follow the approach direction. Good: cheap and needs no teaching. Watch out: stops working when the player arrives from another side.
 - **Landmark** (large or open areas): A large shape, visible from far away, gives a direction to walk in. Cost: sightlines kept open for it. Good: orients the player across a whole area. Watch out: says where the goal is, not which path reaches it.
-- **Openings and leading lines** (the first blockout): Doorways, pinches and lines in the geometry aim the eye and the feet. Cost: shapes the layout, so decide early. Good: works in grey boxes. Watch out: clutter added later can bury the line.
+- **Openings and leading lines** (the first blockout): Doorways, pinches and lines in the geometry aim the eye and the feet. Cost: shapes the layout, so decide early. Good: works in gray boxes. Watch out: clutter added later can bury the line.
 - **Partial reveal** (open terrain and exploration): A hill or block hides what is behind it and shows the top of the next thing worth visiting. Cost: terrain shaped around what is hidden. Good: pulls players off the straight line and rewards going around. Watch out: can hide the way forward as easily as a surprise.
 - **Movement** (a static cue was missed): Birds, a swinging door or a flickering lamp catch the eye. Cost: an effect or animation to build. Good: noticed even at the edge of view. Watch out: easy to overuse, and a sign the static layout missed.
 

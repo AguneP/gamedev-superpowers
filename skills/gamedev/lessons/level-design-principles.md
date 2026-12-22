@@ -51,7 +51,7 @@ Each principle you claim the level meets has an observation behind it from someo
 
 One proven design with starting values, not a list to copy. Where it gives a formula, take the numbers from the outcome this game needs. Handle every cause of the complaint, including causes this design does not cover, and let the project's conventions and engine overrule it.
 
-When asked to judge or improve a level, first write its goal in one sentence (what the player should feel, learn and do), pick the two or three principles that serve that goal, and turn each into something observable in a playtest or a log. Report each finding as place, observed behaviour, principle and one change. Do not score all the principles or redesign the whole level.
+When asked to judge or improve a level, first write its goal in one sentence (what the player should feel, learn and do), pick the two or three principles that serve that goal, and turn each into something observable in a playtest or a log. Report each finding as place, observed behavior, principle and one change. Do not score all the principles or redesign the whole level.
 
 - **Unity:** Log positions and deaths per level to a file, then draw them back with Debug.DrawLine.
 - **Unreal:** Log positions and deaths to a file, then draw them back with Draw Debug Line.
