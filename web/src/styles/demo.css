@@ -114,6 +114,11 @@ body.noscroll {
 .demo[data-slug="onboarding-tutorials"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="loops-and-arcs"].is-your-turn canvas { touch-action: none; }
 .demo[data-slug="loops-and-arcs"] .demo-turn { inset: var(--space-2) var(--space-2) auto auto; }
+.demo[data-slug="rules-state-and-formal-systems"] .demo-turn { bottom: 23.5%; }
+.demo[data-slug="agency-and-meaningful-choices"] .demo-turn { bottom: 21%; }
+.demo[data-slug="affordances-signifiers-and-mental-models"] .demo-turn { bottom: 25.5%; }
+.demo[data-slug="information-uncertainty-and-randomness"] .demo-turn { bottom: 82%; }
+.demo[data-slug="time-space-and-game-logic"] .demo-turn { bottom: 28.8%; }
 .demo[data-slug="explosions-fire-and-smoke"] canvas { touch-action: pan-y; cursor: grab; }
 .demo[data-slug="tile-based-gpus"] .demo-turn { bottom: 25%; max-width: 34%; }
 .demo[data-slug="diegetic-and-non-diegetic"] .demo-turn { right: var(--space-2); bottom: calc(25% + var(--space-2)); left: auto; max-width: 58%; }
