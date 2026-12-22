@@ -1375,7 +1375,7 @@
         },
         {
           "slug": "lockstep-architecture",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Network-friendly simulation architecture",
           "chapter": "arch",

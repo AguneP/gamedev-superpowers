@@ -627,5 +627,53 @@
    "url": "https://docs.unity3d.com/Packages/com.unity.collections@2.5/manual/allocator-overview.html",
    "why": "Allocator.Temp, TempJob and Persistent in Unity's Collections package: lifetime-based allocators exposed to C#."
   }
+ ],
+ "lockstep-architecture": [
+  {
+   "first": true,
+   "kind": "article",
+   "title": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
+   "by": "Paul Bettner and Mark Terrano",
+   "year": 2001,
+   "venue": "Game Developer",
+   "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond",
+   "why": "The source of this lesson: turns, speed control, latency that players accept, metering and out-of-sync hunting."
+  },
+  {
+   "kind": "article",
+   "title": "Deterministic Lockstep",
+   "by": "Glenn Fiedler",
+   "year": 2014,
+   "venue": "Gaffer On Games",
+   "url": "https://gafferongames.com/post/deterministic_lockstep/",
+   "why": "The protocol underneath, with inputs resent over UDP and a playout delay buffer."
+  },
+  {
+   "kind": "article",
+   "title": "Floating Point Determinism",
+   "by": "Glenn Fiedler",
+   "year": 2010,
+   "venue": "Gaffer On Games",
+   "url": "https://gafferongames.com/post/floating_point_determinism/",
+   "why": "What it takes for two machines to compute the same numbers, and why it is harder than it sounds."
+  },
+  {
+   "kind": "paper",
+   "title": "Cheat-Proof Playout for Centralized and Distributed Online Games",
+   "by": "Nathaniel Baughman and Brian Neil Levine",
+   "year": 2001,
+   "venue": "IEEE INFOCOM",
+   "url": "https://forensics.umass.edu/pubs/baughman.infocom01.pdf",
+   "why": "How a player can cheat a lockstep-like exchange by waiting to see others' moves, and a commit-then-reveal answer."
+  },
+  {
+   "kind": "docs",
+   "title": "GGPO Developer Guide",
+   "by": "Tony Cannon and GGPO contributors",
+   "year": 2019,
+   "venue": "GitHub (pond3r/ggpo)",
+   "url": "https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md",
+   "why": "The same separation of state, input and drawing, with a test that finds non-determinism offline."
+  }
  ]
 }

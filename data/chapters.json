@@ -427,7 +427,8 @@
      "service-locator-and-dependency-injection",
      "data-oriented-design",
      "entity-component-system",
-     "memory-arenas-and-pools"
+     "memory-arenas-and-pools",
+     "lockstep-architecture"
     ]
    },
    "tools": {

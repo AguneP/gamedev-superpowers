@@ -336,5 +336,55 @@
    "FMemStack",
    "region allocation"
   ]
+ },
+ "lockstep-architecture": {
+  "prompt": "Design for lockstep by layers: input and UI produce commands (player, execution turn, kind, targets) and never write the world; a turn layer runs turn T only when every player's commands for T are present and schedules new ones for T+2; the simulation is a step function of state and commands with no access to clock, camera, local settings, frame rate or UI; presentation only reads state and has its own random generator. Route settings that change rules and debug console commands through the command stream. Make turn length a value the host adjusts from reported frame time and worst ping, rising fast and falling slowly in small steps. Build sync tools first: hashes per subsystem every N turns, a ring of tagged sync records with file and line that both peers dump on a mismatch, and command recording for replay. Meter bytes and commands per turn in a readout testers can see.",
+  "symptoms": [
+   "desync that shows up minutes after its cause",
+   "one slow player makes everyone stutter",
+   "orders respond quickly one moment and late the next",
+   "the replay diverges from the match",
+   "network spikes when players click repeatedly",
+   "adding multiplayer to a single-player RTS touches everything"
+  ],
+  "engines": {
+   "unity": "Keep the simulation in a separate assembly with no UnityEngine.Time, Random or physics references, stepped by your turn layer; MonoBehaviours only display it. Netcode for Entities is snapshot-based, not lockstep.",
+   "unreal": "Put the simulation in its own module on plain data and drive actors from it; do not let actor ticks, Chaos or replication change simulation state. Use replication or a socket only to carry commands.",
+   "godot": "Step the simulation from your turn layer with plain objects, not from _process; send commands with reliable @rpc calls and use your own RandomNumberGenerator with a shared seed."
+  },
+  "vr": "Commands can wait; the head and hands cannot. Show selection and pointing locally at once and let only the resulting order go through the turn.",
+  "avoid": "Do not use it where a player steers a character directly and expects an answer in one frame. Do not trust it to hide information: every machine holds the whole world, so a map hack only has to read memory.",
+  "verify": "Run two clients on different hardware and build types for an hour of AI against AI and compare hashes every turn. Replay the recording and compare the final hash. Throttle one client to half frame rate and add 300 ms to another: turns must lengthen smoothly without stalls. Corrupt one value on purpose and check that the dump names the first differing record.",
+  "terms": [
+   "lockstep",
+   "synchronous simulation",
+   "communication turn",
+   "command scheduling",
+   "speed control",
+   "out of sync",
+   "desync",
+   "sync check",
+   "command latency",
+   "network metering"
+  ],
+  "levers": [
+   "Turns of delay ahead: safety margin against felt lag",
+   "Turn length: how smooth it stays on a bad link",
+   "Consistency of latency against its average",
+   "Command filtering: bandwidth under frantic clicking",
+   "Sync record detail: debugging time against CPU",
+   "Peer to peer or relay: delay against reachability"
+  ],
+  "bar": {
+   "shipped": "Turn length adapts from each client's frame rate and ping, rises quickly and settles slowly; duplicate orders are filtered; every build carries readable network metering; a mismatch stops the game and leaves traces that point at a system; recorded games replay exactly.",
+   "tells": [
+    "Fixed turn length chosen on a LAN",
+    "Delay that swings between fast and slow",
+    "A desync report with no way to find the first difference",
+    "Game code calling the simulation's random generator from sound or effects"
+   ],
+   "cost": "Age of Empires targeted a 16 MB Pentium 90 on a 28.8k modem at 15 frames per second, with turns typically 200 ms.",
+   "source": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
+  }
  }
 }
