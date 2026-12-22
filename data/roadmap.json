@@ -1457,7 +1457,7 @@
         },
         {
           "slug": "virtual-shadow-maps",
-          "status": "open",
+          "status": "done",
           "kind": "lesson",
           "title": "Virtual shadow maps",
           "chapter": "light",

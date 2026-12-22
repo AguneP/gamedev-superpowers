@@ -519,6 +519,7 @@
      "ray-tracing",
      "soft-shadows",
      "ltc-area-lights",
+     "virtual-shadow-maps",
      "light-probes",
      "dynamic-gi",
      "radiance-cascades",

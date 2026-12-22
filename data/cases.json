@@ -1972,7 +1972,8 @@
   "year": 2023,
   "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4",
   "concepts": [
-   "shadow-resolution"
+   "shadow-resolution",
+   "virtual-shadow-maps"
   ],
   "problem": "A mix of cascades, distance field shadows and a far cascade left distant shadows blurry, with visible transitions.",
   "takeaway": "Virtual Shadow Maps replaced the whole mix with one path, paired with Nanite. Epic converted most geometry to Nanite, and kept shadow proxy meshes for trees, which still typically have over 60,000 triangles.",

@@ -19406,5 +19406,45 @@
   "final": "https://blog.selfshadow.com/publications/s2016-advances/s2016_ltc_fresnel.pdf",
   "blocked": false,
   "page_title": null
+ },
+ "https://ktstephano.github.io/rendering/stratusgfx/svsm": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://ktstephano.github.io/rendering/stratusgfx/svsm",
+  "blocked": false,
+  "page_title": "Sparse Virtual Shadow Maps | J Stephano"
+ },
+ "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html",
+  "blocked": false,
+  "page_title": "DirectionalLight3D &mdash; Godot Engine (stable) documentation in English"
+ },
+ "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cg.tuwien.ac.at/research/publications/2007/GIEGL-2007-FVS/",
+  "blocked": false,
+  "page_title": "Fitted Virtual Shadow Maps | TU Wien &ndash; Research Unit of Computer Graphics"
+ },
+ "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://www.cse.chalmers.se/~uffe/ClusteredWithShadows.pdf",
+  "blocked": false,
+  "page_title": null
+ },
+ "https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines-feature-comparison.html": {
+  "ok": true,
+  "how": "http",
+  "status": 200,
+  "final": "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/feature-comparison",
+  "blocked": false,
+  "page_title": "Render pipeline feature comparison • Choosing a render pipeline • 6000.0 • Unity Editor"
  }
 }

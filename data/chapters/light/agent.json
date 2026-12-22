@@ -633,5 +633,49 @@
    "cost": "0.9 ms for diffuse plus specular on a PS4 at 1080p, as reported in the 2016 course.",
    "source": "Real-Time Area Lighting: a Journey from Research to Production"
   }
+ },
+ "virtual-shadow-maps": {
+  "prompt": "In an engine that has virtual shadow maps, enable them and tune; do not write your own. In Unreal: set Shadow Map Method to Virtual Shadow Maps, turn Nanite on for every supported mesh, then open the Cached Page and Shadow Casters visualizations and r.Shadow.Virtual.Stats 1 on the worst view. Reduce invalidations first: tight bounds, WPO Disable Distance or Shadow Cache Invalidation Behavior on animated things far away, static meshes left static. Then reduce pages: resolution LOD bias, light extents, number of shadow casting lights. Read Shadow Depths and Shadow Projection separately, since they answer to different levers. If you are building one yourself, ask first whether cascades plus caching of static casters already meets the target; then build page marking from the depth buffer, a page table, a fixed physical pool with an overflow counter, per-caster invalidation and a coarse fallback.",
+  "symptoms": [
+   "shadows cost much more when trees or grass move",
+   "shadows go blocky, missing or corrupt in heavy views with many lights",
+   "parts of an animated mesh have missing shadows",
+   "shadow depth time spikes on camera cuts and fast turns",
+   "distant non-Nanite foliage dominates the shadow pass"
+  ],
+  "engines": {
+   "unity": "URP and HDRP use conventional shadow maps with up to four directional cascades. HDRP adds shadow caching for punctual and area lights and for directional lights, which is the lever to reach for there.",
+   "unreal": "Virtual Shadow Maps are the default for new UE5 projects (r.Shadow.Virtual.Enable for older ones). Pages are 128x128 in a 16k virtual map, directional lights use clipmaps, soft shadows come from Shadow Map Ray Tracing, and r.Shadow.Virtual.MaxPhysicalPages sizes the pool.",
+   "godot": "DirectionalLight3D uses orthogonal or parallel split shadow maps with 2 or 4 splits. Tune directional_shadow_max_distance and the split distances."
+  },
+  "vr": "Page requests come from what both eyes see, and small head motion keeps asking for new pages at disocclusions. Unreal lists PS5, Xbox Series and recent desktop GPUs as targets, so do not plan on it for standalone headsets. On PC VR measure page counts and shadow time in the headset before adopting it.",
+  "avoid": "Don't write a virtual shadow map system when the engine ships one or cascades meet the target. Don't enable it for a project without Nanite, on mobile, or for a small scene. Don't raise the page pool to hide an invalidation problem. Don't copy Fortnite's decision to turn caching off for the sun without measuring your own scene with it on.",
+  "verify": "Record Shadow Depths and Shadow Projection GPU time and the Allocated, Cached and Invalidated page counts for a still camera, a walking camera, a camera cut and the windiest view. Allocated pages must stay below the physical pool size. With separate static caching, invalidated static pages should be near zero. Compare the final shadows with a reference at the near, middle and far range, and check animated meshes for missing shadow parts.",
+  "terms": [
+   "virtual shadow map",
+   "page table",
+   "physical page pool",
+   "clipmap",
+   "page cache",
+   "invalidation",
+   "Shadow Map Ray Tracing",
+   "coarse pages"
+  ],
+  "levers": [
+   "Invalidation: what moves, deforms or has loose bounds decides how many cached pages redraw.",
+   "Geometry path: Nanite or ordinary meshes changes the cost of filling a page by a large factor.",
+   "Page count: resolution bias, screen resolution, light extents and the number of shadow casting lights.",
+   "Projection: rays and samples per ray, and the light source radius or angle, set the soft shadow cost independently of caching.",
+   "Content: shadow proxies, distance field shadows for distant ordinary meshes, contact shadows instead of casting for grass."
+  ],
+  "bar": {
+   "shipped": "Fortnite converted the vast majority of geometry to Nanite, kept shadow proxy meshes of about 60k triangles for trees, removed alpha testing, gave the water a depth prepass so it marks pages, filtered small objects out of coarse pages, left grass to contact shadows, and dropped sun caching and about half the resolution target to hold 60 fps.",
+   "tells": [
+    "Shadow time that triples when the wind starts",
+    "Low resolution or absent shadows on water and other surfaces that do not write depth",
+    "Large ordinary meshes such as terrain covering many pages"
+   ],
+   "source": "Virtual Shadow Maps in Fortnite Battle Royale Chapter 4"
+  }
  }
 }
