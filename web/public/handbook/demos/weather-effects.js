@@ -336,13 +336,13 @@
       images[name] = image;
     };
     const loading = Promise.all([fetch(at('info.json')).then((r) => r.json()), ...LAYERS.map(load)])
-      .then(([info]) => Object.assign(studio, build(gl, info, images), { ready: true }))
+      .then(async ([info]) => Object.assign(studio, await build(gl, info, images), { ready: true }))
       .catch((error) => { studio.failed = true; console.error('weather-effects', error); });
     window.Demo.art.wait('weather-effects', loading);
     return studio;
   }
 
-  function build(gl, info, images) {
+  async function build(gl, info, images) {
     const texture = (filter, setup) => {
       const x = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, x); setup();
@@ -359,16 +359,23 @@
       return { image, frame, width, height };
     };
 
-    function program(vertex, fragment, fixed = {}) {
-      const id = gl.createProgram();
+    function compile(vertex, fragment) {
+      const id = gl.createProgram(), shaders = [];
       for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
         const s = gl.createShader(kind);
         gl.shaderSource(s, '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n' + source); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-        gl.attachShader(id, s);
+        gl.attachShader(id, s); shaders.push(s);
       }
       gl.bindAttribLocation(id, 0, 'position'); gl.bindAttribLocation(id, 1, 'seed'); gl.linkProgram(id);
-      if (!gl.getProgramParameter(id, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(id));
+      return { id, shaders };
+    }
+    // Asking a program anything before the driver has compiled it freezes the page until it has.
+    async function compiled(programs) {
+      const parallel = gl.getExtension('KHR_parallel_shader_compile');
+      while (parallel && !gl.isContextLost() && !programs.every(({ id }) => gl.getProgramParameter(id, parallel.COMPLETION_STATUS_KHR))) await new Promise((done) => setTimeout(done, 16));
+    }
+    function program({ id, shaders }, fixed = {}) {
+      if (!gl.getProgramParameter(id, gl.LINK_STATUS)) throw new Error(shaders.map((s) => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(id));
       const slots = {}, units = {};
       for (let k = 0; k < gl.getProgramParameter(id, gl.ACTIVE_UNIFORMS); k++) {
         const { name, type } = gl.getActiveUniform(id, k);
@@ -388,14 +395,16 @@
       return { use: (values) => set({ ...fixed, ...values }) };
     }
 
+    const programs = [compile(FULLSCREEN, SCENE), compile(RAIN_VERTEX, RAIN_FRAGMENT), compile(FULLSCREEN, BLUR), compile(FULLSCREEN, FINISH)];
+    await compiled(programs);
     const [cos, sin, houseX, houseY] = [info.house[0][0], info.house[1][0], info.house[0][3], info.house[1][3]];
     const camera = { uCam: info.cam, uRight: info.right, uUp: info.up, uBack: info.back, uTan: info.tan, uNear: info.near, uFar: info.far, uRoof: x.roof, uShape: x.shape };
-    const scene = program(FULLSCREEN, SCENE, {
+    const scene = program(programs[0], {
       ...camera, uColor: x.color, uWarm: x.warm, uCold: x.cold, uMask: x.mask, uNormal: x.normal,
       uBox: info.box, uHouse: [houseX, houseY, cos, sin], uFloor: info.floor, uFirePx: info.firePx, uLanternPx: info.lanternPx, uChimneyPx: info.chimneyPx, uMugPx: info.mugPx,
     });
-    const falling = program(RAIN_VERTEX, RAIN_FRAGMENT, { ...camera, uFloorZ: info.floor, uFireAt: info.fire, uLampAt: info.lamp, uLanternAt: info.lantern });
-    const blur = program(FULLSCREEN, BLUR), finish = program(FULLSCREEN, FINISH);
+    const falling = program(programs[1], { ...camera, uFloorZ: info.floor, uFireAt: info.fire, uLampAt: info.lamp, uLanternAt: info.lantern });
+    const blur = program(programs[2]), finish = program(programs[3]);
 
     const place = (lx, ly) => [houseX + cos * lx - sin * ly, houseY + sin * lx + cos * ly];
     const inside = (gx, gy) => { const dx = gx - houseX, dy = gy - houseY, lx = cos * dx + sin * dy, ly = -sin * dx + cos * dy; return Math.abs(lx) < info.half && ly > 0 && ly < info.depth; };
