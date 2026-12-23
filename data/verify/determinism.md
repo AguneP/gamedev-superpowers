@@ -14,7 +14,7 @@ Engine switches for the second one:
 | --- | --- |
 | Godot | `--fixed-fps 60` on the command line, and `Engine.physics_ticks_per_second` |
 | Unity | `Time.captureDeltaTime = 1f / 60f` (frames advance by that much game time); call `Physics.Simulate(step)` yourself with `Physics.simulationMode = SimulationMode.Script` |
-| Unreal | `-deterministic` (shortcut for `-UseFixedTimeStep -FixedSeed`), `-fps=60` sets the fixed tick rate |
+| Unreal | `-deterministic` (shortcut for `-UseFixedTimeStep -FixedSeed`), `-fps=60` sets the fixed tick rate. It does not make `FMath::Rand` repeat, so seed an `FRandomStream` yourself |
 | Web | Call your own `step(dt)` from the test. Do not wait on `requestAnimationFrame` |
 
 Details are in the engine pages: [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [web](engines/web.md).

@@ -60,7 +60,7 @@ A frame is limited by whichever side finishes last.
 
 | Engine | Where to read it |
 | --- | --- |
-| Unreal | `stat unit` prints Frame, Game, Draw, GPU, RHIT and DynRes times. The largest one is the limit. `stat GPU` breaks the GPU time into passes |
+| Unreal | `stat unit` prints Frame, Game, Draw, RHIT and GPU times. The largest one after Frame is the limit. `stat GPU` breaks the GPU time into passes |
 | Unity | `FrameTimingManager.GetLatestTimings` gives `cpuFrameTime` and `gpuFrameTime` for each frame (a few frames late), as in the sample in the script reference |
 | Godot | `Performance.TIME_PROCESS` and `TIME_PHYSICS_PROCESS` give CPU work. If the frame time is much longer than that, the wait is the GPU or vsync |
 | Web | Compare script time per frame (`performance.now()` around your update and draw calls) with the rAF interval. The gap is the browser and GPU |
