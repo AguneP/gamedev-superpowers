@@ -54,7 +54,7 @@ One proven design with starting values, not a list to copy. Where it gives a for
 Profile a packaged development build on the target device with vsync off and a repeatable capture path (a flythrough or a replay). First find the bound thread (game, render, GPU) with the frame-time overview, then add named scopes around every game system (AI, abilities, UI, spawning) and counters for the things that scale (active AI, projectiles, draw calls). Track the worst frames and the 99th percentile, not the average, and keep the captures so before/after comparisons are real.
 
 - **Unity:** Profiler window (CPU, GPU, Memory modules) attached to a development build; ProfilerMarker.Auto() for your own scopes; Profile Analyzer to compare captures; Memory Profiler package for snapshots.
-- **Unreal:** Unreal Insights with -trace=default,counters (or `trace.start` at runtime); `stat unit`, `stat gpu`, `stat game`; SCOPE_CYCLE_COUNTER / SCOPED_NAMED_EVENT / TRACE_COUNTER_SET for game code; `memreport -full` and `obj list class=` for memory.
+- **Unreal:** Unreal Insights with -trace=default,counters (or `Trace.File` at runtime); `stat unit`, `stat gpu`, `stat game`; SCOPE_CYCLE_COUNTER / SCOPED_NAMED_EVENT / TRACE_COUNTER_SET for game code; `memreport -full` and `obj list class=` for memory.
 - **Godot:** Debugger > Profiler and Visual Profiler (CPU/GPU per frame); Monitors tab for counts and memory; Performance.add_custom_monitor() for your own counters; For a timeline of threads, build Godot 4.6 or later with its Tracy, Perfetto or Instruments support, or use a Tracy GDExtension.
 
 ## Traps
