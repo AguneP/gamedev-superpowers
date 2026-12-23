@@ -364,7 +364,10 @@ export function mountConsole(root: HTMLElement) {
     steer(0);
     release();
   });
-  load(0);
+  // Opening the graphics card can hold up a cold browser, so the page appears first.
+  const boot = () => requestAnimationFrame(() => setTimeout(() => request || load(0)));
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot, { once: true });
 
   // Animate a single composite of the PC. Scaling the whole page can stall the
   // compositor on large viewports, especially with backdrop filters.
